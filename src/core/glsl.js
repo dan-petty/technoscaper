@@ -49,7 +49,7 @@ vec2 tagAt(ivec2 p){ vec3 v = texelFetch(t2, clamp(p, ivec2(0), ivec2(uRes) - 1)
 E edges(vec2 px, G g){
   E e = E(0., 0., 0.); float rs = uSil * .5, rp = uPart * .5, rc = uCrease * .5, r = max(rs, 1.) / uPxW; bool plain = plainAt(ivec2(px)); if (plain) rp *= .6;
   if (!plain) for (int i = 0; i < 8; i += 2) {
-    ivec2 a = off(px, RING[i], rs), b = off(px, RING[i + 1], rs); vec2 A = tagAt(a), B = tagAt(b); if (A.y + B.y > .5) continue;
+    ivec2 a = off(px, RING[i], rs), b = off(px, RING[i + 1], rs); vec2 A = tagAt(a), B = tagAt(b); if (max(A.y, B.y) > .5) continue;
     if ((A.x < .5) != g.bg || (B.x < .5) != g.bg) { e.sil = 1.; break; }
     if (!g.bg && abs(zAt(a) + zAt(b) - 2. * g.z) > uJump * r * 2.) { e.sil = 1.; break; }
   }
