@@ -1,12 +1,13 @@
 // Numbered callouts: leader lines and text on top of the canvas. labels.js finds the places, this file draws them and moves them.
 import { Vector3 } from 'three';
-import { solve, faults } from './labels.js';
+import { solve, faults, fit, cross } from './labels.js';
 import { wrap } from '../graph/letters.js';
 const NS = 'http://www.w3.org/2000/svg', el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p?.append(e); return e; };
 export class Callouts {
   constructor(host, engine) { this.host = host; this.eng = engine; this.svg = el('svg', { class: 'callouts', 'aria-hidden': 'true' }, host); this.items = []; this.marked = []; this.level = 'full'; this.busy = false; }
   /** calm: objects with an even surface that a label may stand on. words: () => [[Vector3 x 4]], the corners of names in the drawing: no line may cross them.
    *  items: [{ n, text, sub, at: () => Vector3, also: () => [Vector3], node, inline, row, ring, dir }]. also: other points that name the same thing, such as points along a cable. inline: sub on the line of the text. row: see labels.js. over: for a line that lies on an object: only its points where that object is in view count, rim: with so many pixels around them. keep: the main name of the picture; when there is no room, others go first. ring: an open ring around a very small object instead of a dot on it. node: the object that the label names; the line then ends on a part of it that is in view.
+   *  own: () => ({ ids: [[a, z]], top, all: [a, z], r }), for one part of a mesh with many parts, such as a country: its numbers, the number of its even upper side, and the numbers of all parts of its kind. The line ends on a part of it that is in view, and no text of a line stands on a part; where there is room, the text stands on the part itself without a line. r: the parts lie on a globe, at this distance from its middle. spare: only when there is room for it on the part itself, and up to ten labels in all.
    *  dir: the side of the text in radians, clockwise from the right; without it the text goes away from the middle. */
   set(items, signs = [], calm = [], words) {
     this.calm = calm; this.words = words;
@@ -24,6 +25,8 @@ export class Callouts {
   /** Show that the pointer is on a label that leads somewhere. */
   /** Light up labels: one, a list, or null. Each is a label on the stage, or the one that a scene gave to set(). */
   mark(items) { const on = [items || []].flat().map(m => (m.g ? m : this.items.find(i => i.from === m))).filter(Boolean); if (on.length === this.marked.length && on.every((m, i) => m === this.marked[i])) return; for (const m of this.marked) m.g.classList.remove('hot'); this.marked = on; for (const m of on) m.g.classList.add('hot'); }
+  /** New words for a label that stays where it is. */
+  reword(i, { n, text, sub }) { const [num, txt] = i.t.children; Object.assign(i, { n, text, note: sub }); num.textContent = n ?? ''; txt.textContent = text; txt.setAttribute('dx', n != null ? 7 : 0); if (i.sub) i.sub.textContent = sub; }
   /** Find label places again on the next draw (after a zoom, a style change or an explode step). */
   replan() { this.plan = true; }
   draw(area, still) {
@@ -34,11 +37,11 @@ export class Callouts {
     if (this.plan) { this.plan = false; this.since = now; this.place(P, area, W, H, full); } // the picture of this frame is on the canvas
     let moved = 0;
     for (const { i, p } of P) {
-      const f = i.off; i.g.style.display = i.halo.style.display = f ? '' : 'none'; if (!f) continue; const c = i.now, near = Math.hypot(f.dx - c.dx, f.dy - c.dy) < .5, s = f.right ? 1 : -1;
+      const f = i.off; i.g.style.display = f ? '' : 'none'; i.halo.style.display = f && !f.flat ? '' : 'none'; if (!f) continue; const c = i.now, near = Math.hypot(f.dx - c.dx, f.dy - c.dy) < .5, s = f.right ? 1 : -1;
       if (still || near) { c.dx = f.dx; c.dy = f.dy; } else { c.dx += (f.dx - c.dx) * .2; c.dy += (f.dy - c.dy) * .2; } moved = Math.max(moved, Math.hypot(p.x - f.x, p.y - f.y));
       const x = p.x + c.dx, y = p.y + c.dy, sx = x + s * f.shelf; let way = `${p.x},${p.y} ${x},${y} ${sx},${y}`;
       if (i.ring) { const k = 8 / Math.max(8, Math.hypot(c.dx, c.dy)); way = way.replace(/^\S+/, `${p.x + c.dx * k},${p.y + c.dy * k}`); } i.line.setAttribute('points', way); i.halo.setAttribute('points', way); for (const e of [i.end, i.casing]) { e?.setAttribute('cx', p.x); e?.setAttribute('cy', p.y); }
-      for (const [t, dy] of [[i.t, 5], [i.sub, 21]]) if (t) { t.setAttribute('text-anchor', f.right ? 'start' : 'end'); t.setAttribute('x', sx + 4 * s); t.setAttribute('y', y + dy); }
+      for (const [t, dy] of [[i.t, 5], [i.sub, 21]]) if (t) { t.setAttribute('text-anchor', f.flat ? 'middle' : f.right ? 'start' : 'end'); t.setAttribute('x', f.flat ? x : sx + 4 * s); t.setAttribute('y', y + dy - (f.flat && f.tall ? 8 : 0)); }
     }
     if (moved > 12 && !this.busy && now - this.since > 1200) this.plan = true; // the parts move by themselves, such as satellites
   }
@@ -54,24 +57,35 @@ export class Callouts {
   }
   /** Solve the places of all labels on the present picture. */
   place(P, area, W, H, full) {
-    const E = this.eng, calm = new Uint8Array(65537), shelf = full ? 10 : 4, bounds = { l: 14, t: 12, r: W - (area.r || 14), b: H - (area.b || 14) }; for (const o of this.calm) for (const [a, z] of E.idsOf(o)) calm.fill(1, a + 1, z + 1); const word = this.written(5), ink = this.ink = E.inkMap(5, calm, this.dotted(5, word)); ink.word = word; let list = []; const named = P.filter(o => o.i.node), found = named.length ? seen(ink, named.map(o => ({ ids: E.idsOf(o.i.node), p: o.p }))) : [], spots = new Map(named.map((o, k) => [o, found[k]]));
+    const E = this.eng, calm = new Uint8Array(65537), shelf = full ? 10 : 4, bounds = { l: 14, t: 12, r: W - (area.r || 14), b: H - (area.b || 14) }; for (const o of this.calm) for (const [a, z] of E.idsOf(o)) calm.fill(1, a + 1, z + 1); const word = this.written(5), ink = this.ink = E.inkMap(5, calm, this.dotted(5, word)); ink.word = word; let list = [];
+    const parts = new Map(P.filter(o => o.i.own).map(o => [o, o.i.own()])), clear = o => { const id = E.pick(o.p.x, o.p.y)?.id; return parts.get(o).ids.some(([a, z]) => id >= a && id < z); }, shut = parts.size && new Uint8Array(ink.id.length); // clear: the middle of the part is in view
+    if (shut) { const fill = (l, t, r, b) => { for (let y = Math.max(0, Math.floor(t / ink.cell)); y < Math.min(ink.rows, b / ink.cell); y++) for (let x = Math.max(0, Math.floor(l / ink.cell)); x < Math.min(ink.cols, r / ink.cell); x++) shut[y * ink.cols + x] = 1; }; for (const q of area.avoid || []) fill(q.x, q.y, q.x + q.w, q.y + q.h); fill(0, 0, bounds.l, H); fill(bounds.r, 0, W, H); fill(0, 0, W, bounds.t); fill(0, bounds.b, W, H); }
+    const named = P.filter(o => o.i.node || (parts.has(o) && !clear(o))), found = named.length ? seen(ink, named.map(o => ({ ids: parts.get(o)?.ids || E.idsOf(o.i.node), p: o.p }))) : [], spots = new Map(named.map((o, k) => [o, found[k]]));
     for (const o of P) {
       const { i, p, v } = o, b = i.t.getBBox(), sb = full && H > 260 && i.sub ? i.sub.getBBox().width : 0; i.lead = null; let targets = [{ x: p.x, y: p.y }];
-      if (i.node) { targets = spots.get(o); if (!targets.length) { i.off = null; continue; } } else if (i.also) for (const a of i.also()) { const q = E.project(a); if (q.x > 0 && q.y > 0 && q.x < W && q.y < H) targets.push({ x: q.x, y: q.y, z: q.z }); }
+      if (spots.has(o)) { targets = spots.get(o); if (!targets.length) { i.off = null; continue; } } else if (i.also) for (const a of i.also()) { const q = E.project(a); if (q.x > 0 && q.y > 0 && q.x < W && q.y < H) targets.push({ x: q.x, y: q.y, z: q.z }); }
       if (i.over) { const own = E.idsOf(i.over), mine = (x, y) => { const k = ink.id[Math.floor(y / ink.cell) * ink.cols + Math.floor(x / ink.cell)] - 1; return own.some(([a, z]) => k >= a && k < z); }; targets = targets.filter(q => [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1]].every(([x, y]) => mine(q.x + x * (i.rim || 0), q.y + y * (i.rim || 0)))); if (!targets.length) { i.off = null; continue; } } // a part that is out of view gets no label
-      list.push({ o, v, z: p.z, row: i.row, targets, w: Math.max(b.width, sb), h: sb ? 36 : full ? 20 : 14, dir: i.dir, way: i.way?.().map(a => E.project(a)), last: i.off });
+      const w = Math.max(b.width, sb), h = sb ? 36 : full ? 20 : 14, part = parts.get(o), more = part && { spot: fit(ink, part.top + 1, w, h, p, shut), bar: q => { for (let y = Math.floor(q.y / ink.cell) - 1; y <= (q.y + q.h) / ink.cell + 1; y++) for (let x = Math.floor(q.x / ink.cell) - 1; x <= (q.x + q.w) / ink.cell + 1; x++) { const k = x < 0 || y < 0 || x >= ink.cols || y >= ink.rows ? -1 : ink.id[y * ink.cols + x] - 1; if (k >= part.all[0] && k < part.all[1]) return true; } return false; } };
+      list.push({ o, v, z: p.z, row: i.row, targets, w, h, dir: i.dir, way: i.way?.().map(a => E.project(a)), last: i.off?.flat ? null : i.off, ...more });
     }
     ink.named = new Uint8Array(65537); for (const { i } of P) if (i.node) for (const [a, z] of E.idsOf(i.node)) ink.named.fill(1, a + 1, z + 1);
-    let set = solve({ items: list, ink, bounds, avoid: area.avoid, shelf, least: full ? 0 : 24 });
-    for (let k = 0; k < 30 && list.length > 1; k++) {
-      const bad = set.map((c, j) => ({ j, cost: c.cost, keep: !!list[j].o.i.keep })).filter(b => b.cost > 1200).sort((a, b) => a.keep - b.keep || b.cost - a.cost || b.j - a.j); if (!bad.length) break;
-      const out = new Set(bad.slice(0, Math.max(1, bad.length >> 2)).map(b => b.j)); /* many at once when many have no room: each round takes time */ for (const j of out) list[j].o.i.off = null; list = list.filter((_, j) => !out.has(j)); set = solve({ items: list, ink, bounds, avoid: area.avoid, shelf, least: full ? 0 : 24 });
-    } // no room: one label less is better than two on top of each other
-    set.forEach((c, j) => { const { o: { i }, v, z } = list[j], dx = c.e.x - c.t.x, dy = c.e.y - c.t.y, jump = !i.off || i.off.right !== c.right; if (i.node || i.also) i.lead = E.unproject(c.t.x, c.t.y, c.t.z ?? z).sub(v); i.off = { dx, dy, right: c.right, shelf, x: c.t.x, y: c.t.y }; const m = ink.at(c.box.x + c.box.w / 2, c.box.y + c.box.h / 2); const on = m >= 0 && !!calm[ink.id[m]]; i.g.classList.toggle('on', on); if (on) i.g.style.setProperty('--on', clearest(ink.color(c.box), [E.style.css.ink, E.style.css.paper, E.style.letters])); if (jump) i.now = { dx, dy }; });
+    const spare = list.filter(l => l.o.i.spare && l.spot); list = list.filter(l => !l.o.i.spare); let set;
+    const most = Math.max(120, Math.min(H / 2, E.scale())), long = c => !c.flat && Math.hypot(c.e.x - c.t.x, c.e.y - c.t.y) > most; // the radius of the globe on the screen
+    const place = () => { set = solve({ items: list, ink, bounds, avoid: area.avoid, shelf, least: full ? 0 : 24 }); }, fill = () => {
+      place();
+      for (let k = 0; k < 30 && list.length > 1; k++) {
+        let bad = set.map((c, j) => ({ j, cost: c.cost, keep: !!list[j].o.i.keep })).filter(b => b.cost > 1200).sort((a, b) => a.keep - b.keep || b.cost - a.cost || b.j - a.j);
+        if (!bad.length && parts.size) bad = set.map((c, j) => ({ j, c })).filter(({ j, c }) => long(c) || set.some((d, i) => i < j && meet(c, d, shelf))).slice(-1); // between many countries, a crossing or a line across the whole map leads the eye to the wrong one
+        if (!bad.length) break; const out = new Set(bad.slice(0, Math.max(1, bad.length >> 2)).map(b => b.j)); /* many at once when many have no room: each round takes time */ for (const j of out) list[j].o.i.off = null; list = list.filter((_, j) => !out.has(j)); place();
+      } // no room: one label less is better than two on top of each other
+    }; fill(); if (spare.length && list.length < 10) { list.push(...spare.slice(0, 10 - list.length)); fill(); }
+    set.forEach((c, j) => { const { o: { i }, v, z } = list[j], dx = c.e.x - c.t.x, dy = c.e.y - c.t.y, jump = !i.off || i.off.right !== c.right || !!i.off.flat !== !!c.flat; if (i.node || i.also || i.own) i.lead = E.unproject(c.t.x, c.t.y, c.t.z ?? z); const { r } = parts.get(list[j].o) || {}; if (r) { const e = E.cam.position.clone().sub(E.ctl.target).normalize(), q = i.lead.dot(e); i.lead.addScaledVector(e, Math.sqrt(Math.max(0, q * q - i.lead.lengthSq() + r * r)) - q); } i.lead?.sub(v); i.off = { dx, dy, right: c.right, shelf, x: c.t.x, y: c.t.y, flat: c.flat, tall: list[j].h > 30 }; i.g.classList.toggle('flat', !!c.flat); const m = ink.at(c.box.x + c.box.w / 2, c.box.y + c.box.h / 2); const on = !!c.flat || (m >= 0 && !!calm[ink.id[m]]); i.g.classList.toggle('on', on); if (on) i.g.style.setProperty('--on', clearest(ink.color(c.box), [E.style.css.ink, E.style.css.paper, E.style.letters])); if (jump) i.now = { dx, dy }; });
     for (const { i } of P) if (i.off && i.lead) { const q = E.project(i.at().clone().add(i.lead)); P.find(o => o.i === i).p = q; }
     this.faults = { ...faults(set, ink), hidden: P.length - set.length }; this.placed?.(this.items.map(i => !!i.off && P.some(o => o.i === i)));
   }
 }
+/** Do the lines of two labels cross or touch, with the short level parts at their texts? Each line counts as 3 px longer at both ends. */
+const meet = (a, b, shelf) => { const long = (p, q) => { const l = Math.hypot(q.x - p.x, q.y - p.y) || 1, x = (q.x - p.x) * 3 / l, y = (q.y - p.y) * 3 / l; return [{ x: p.x - x, y: p.y - y }, { x: q.x + x, y: q.y + y }]; }, [p, q] = [a, b].map(c => (c.flat ? [] : [long(c.t, c.e), long(c.e, { x: c.e.x + (c.right ? shelf : -shelf), y: c.e.y })])); return p.some(l => q.some(m => cross(...l, ...m))); };
 /** The corners of a name on the ground. */
 const corners = s => { const o = s.at(), W = s.wide * s.k / 2, H = s.high * s.k, P = (u, v) => o.clone().addScaledVector(s.right, u).addScaledVector(s.down, v); return [P(-W, 0), P(W, 0), P(W, H), P(-W, H)]; };
 /** Is a point of the stage inside a flat shape of the world? The corners go around it. */

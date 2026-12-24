@@ -4,7 +4,7 @@
 
 The code has the [MIT license](LICENSE). That license does not apply to this data: each data set keeps its own license.
 
-All data sets were changed for this project: cut to the area, resampled, simplified, merged and rounded. The files `data/site.json` and `data/places/*.json` hold data of OpenStreetMap and Overture Maps. They are under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+All data sets were changed for this project: cut to the area, resampled, simplified, merged and rounded. The files `data/site.json` and `data/places/*.json` hold data of OpenStreetMap and Overture Maps. They are under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The file `data/heat/research.json` is adapted from data of the [UNESCO Institute for Statistics](https://api.uis.unesco.org/api/public/data/indicators?indicator=EXPGDP.TOT). It is under the license of that data, [CC BY-SA 4.0](https://databrowser.uis.unesco.org/terms-and-conditions).
 
 | Used for | Source | License |
 | --- | --- | --- |
@@ -54,6 +54,16 @@ All data sets were changed for this project: cut to the area, resampled, simplif
 | Technology sites | [Spanish Wikipedia](https://es.wikipedia.org/wiki/Estaci%C3%B3n_Terrena_Balcarce) | Facts checked in the article: text is CC BY-SA 4.0 and not copied |
 | Technology sites | [English Wikipedia, Andøya Space](https://en.wikipedia.org/wiki/And%C3%B8ya_Space) | Facts checked in the article: text is CC BY-SA 4.0 and not copied |
 | Technology sites | [Portuguese Wikipedia](https://pt.wikipedia.org/wiki/Rua_Santa_Ifig%C3%AAnia) | Facts checked in the article: text is CC BY-SA 4.0 and not copied |
+| Heat maps of the globe | [Measurement Lab, M-Lab Monthly Stats, 2021-01-01 to 2025-12-31](https://www.measurementlab.net/data/monthly-stats/) | [CC0 1.0](https://www.measurementlab.net/data/) |
+| Heat maps of the globe | [World Bank, Digital Progress and Trends Report 2023, table A.3. This is an adaptation of an original work by The World Bank. Views and opinions expressed in the adaptation are the sole responsibility of the author or authors of the adaptation and are not endorsed by The World Bank](https://doi.org/10.1596/978-1-4648-2049-6) | [CC BY 3.0 IGO](https://openknowledge.worldbank.org/server/api/core/bitstreams/8b5d74e4-e98a-4f01-ad30-74036a836f65/content) |
+| Heat maps of the globe | [OECD, Broadband and telecom databases. OECD (2026), Broadband and telecom databases, https://data-explorer.oecd.org/ (accessed on 24 December 2026). Anyone who shares this data again must give the same credit and ask others to do so too](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BB_DATABASE%40DF_BB_TEL_DATABASE&df[ag]=OECD.STI.DEP) | [OECD Terms and Conditions: any use, with credit](https://www.oecd.org/en/about/terms-conditions.html) |
+| Heat maps of the globe | [Ember (2026); population based on various sources (2024), with major processing by Our World in Data. Total electricity demand per person](https://ourworldindata.org/grapher/per-capita-electricity-demand) | [CC BY 4.0](https://ourworldindata.org/faqs) |
+| Heat maps of the globe | [Ember, Yearly Electricity Data, release of April 2026 (the source behind Our World in Data)](https://ember-energy.org/data/yearly-electricity-data/) | [CC BY 4.0](https://ember-energy.org/creative-commons/) |
+| Heat maps of the globe | [Ember (2026), processed by Our World in Data. Net electricity imports and electricity generation](https://ourworldindata.org/grapher/net-electricity-imports) | [CC BY 4.0](https://ourworldindata.org/faqs) |
+| Heat maps of the globe | [Adapted from UNESCO Institute for Statistics (UIS), GERD as a percentage of GDP, November 2026 data release](https://api.uis.unesco.org/api/public/data/indicators?indicator=EXPGDP.TOT) | [CC BY-SA 4.0](https://databrowser.uis.unesco.org/terms-and-conditions) |
+| Heat maps of the globe | [The World Bank, World Development Indicators: GDP per capita (current US$)](https://datacatalog.worldbank.org/search/dataset/0037712/World-Development-Indicators) | [CC BY 4.0](https://datacatalog.worldbank.org/public-licenses) |
+| Heat maps of the globe | [The World Bank, International Comparison Program 2021](https://datacatalog.worldbank.org/search/dataset/0066092/international-comparison-program-2021) | [CC BY 4.0](https://datacatalog.worldbank.org/public-licenses) |
+| Heat maps of the globe | [Made with Natural Earth. De facto borders, 1:50m, simplified. Changed: Crimea is part of Ukraine.](https://www.naturalearthdata.com/about/terms-of-use/) | Public domain |
 | Provider status | [GPS Operational Advisory, U.S. Coast Guard Navigation Center.](https://www.navcen.uscg.gov/gps-constellation) | Public domain (work of the U.S. Government) |
 | Provider status | [© EU 2011-2026. European GNSS Service Centre.](https://www.gsc-europa.eu/terms-of-use) | Reuse authorized with acknowledgment of the source |
 | Provider status | [NOAA Space Weather Prediction Center.](https://www.weather.gov/disclaimer) | Public domain |
@@ -69,6 +79,7 @@ These records quote single facts, each with a link to its source. No text or tab
 - Companies: 1525 references, in `data/companies/`.
 - Backbones over land: 228 references, in `data/backbones.json`. The lines join the cities that the operators name; no map picture is copied.
 - Network cables and wireless protocols: 141 references, in `data/signals/`.
+- Heat maps of the globe: 28 references, in `data/heat/`. Each number of the maps comes from a data set in the table.
 - Reference diagrams: 480 references, in `data/diagrams/`.
 - Diagrams at real companies: drawn for this project from the [end user architectures of the CNCF](https://endusers.cncf.io/architectures/), which the companies wrote ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The words are new, and each diagram shows only a part of its source. No picture is copied.
 - Diagrams on AWS: drawn for this project from the [AWS Reference Architecture Diagrams](https://docs.aws.amazon.com/reference-architecture-diagrams/) and the [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). They are changed: the words are new, and each diagram shows only a part of its source. The files `data/diagrams/aws-*.json` are under the same license. No picture and no AWS icon is copied.

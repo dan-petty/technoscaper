@@ -13,13 +13,14 @@ export default {
     fibre: { color: '#ff5000', width: 5, hidden: 1, pulse: [36, 18, 50], pulseColor: '#0c0b1c', edge: '#ffffff', edgeWidth: 1 }, radio: { color: '#1b1f9e', width: 3, dash: [3, 7], hidden: 0 }, orbit: { color: '#a8968d', width: 1.2, hidden: 0 },
   },
   night: { tint: '#0c0b1c', amount: .86, lamp: '#ff5000' }, // the side of a globe where the sun is down
+  heat: { ramp: ['#ffffff', '#ffd2bb', '#ff9e70', '#ff5000', '#c93600', '#7a1f2d', '#170d1b'], blank: ['#cfccc8', '#8d847f'] },
   uniforms: { uPaper: '#e6ddd8', uDrop: '#c9b9b1', uHotC: '#ff5000', uShade: '#c93600', uWhite: '#ffffff', uGrey: '#cfccc8', uBlue: '#1b1f9e', uInk: '#0c0b1c' },
   paint: `
   // The light of the fields turns with the view, so a box shows three values from every side.
   float turned(vec3 n){ return dot(n, normalize(-.5 * uRight + vec3(0., .8, 0.) + .25 * normalize(vec3(uView.x, 0., uView.z) + 1e-5))); }
   int side(vec3 n){ float v = turned(n); return v > .68 ? 0 : v > .18 ? 1 : 2; }
   vec3 ramp(int i){ return i <= 0 ? uWhite : i == 1 ? uGrey : i == 2 ? uBlue : uInk; }
-  G peek(vec2 px){ ivec2 p = clamp(ivec2(px), ivec2(0), ivec2(uRes) - 1); vec4 a = texelFetch(t0, p, 0); G g; g.id = idAt(p); g.bg = g.id < .5; g.tone = a.r; g.ndl = a.g * 2. - 1.; g.sun = a.b; int k = int(a.a * 255. + .5); g.kind = k >> 4; g.accent = k & 15; g.mark = g.accent == 4; if (g.mark) g.accent = 1; g.n = signAt(p) ? uLevel * nAt(p) : nAt(p); g.z = zAt(p); return g; }
+  G peek(vec2 px){ ivec2 p = clamp(ivec2(px), ivec2(0), ivec2(uRes) - 1); vec4 a = texelFetch(t0, p, 0); G g; g.id = idAt(p); g.bg = g.id < .5; g.tone = a.r; g.ndl = a.g * 2. - 1.; g.sun = a.b; int k = int(a.a * 255. + .5); g.kind = k >> 4; g.accent = k & 15; g.mark = g.accent == 4; if (g.mark) g.accent = 1; g.n = signAt(p) ? uLevel * nAt(p) : nAt(p); g.z = zAt(p); plateau(g); return g; }
   // The flat colour of a surface, before any pattern.
   vec3 field(G g){
     if (g.bg) return uPaper;
@@ -47,7 +48,7 @@ export default {
     return same(field(peek(at)), base) && same(field(peek(px + dir * (r + 2. * uPx))), base);
   }
   vec3 paint(G g, E e, vec2 px){
-    vec2 a = anchored(px); g.tone = texelFetch(t0, ivec2(px), 0).r; float turn = dot(g.n, uRight) > 0. ? 1. : -1.;
+    vec2 a = anchored(px); if (g.heat < 0) g.tone = texelFetch(t0, ivec2(px), 0).r; float turn = dot(g.n, uRight) > 0. ? 1. : -1.;
     if (g.bg) { // everything drops one hard shadow on the page, except specks and wires
       vec2 d = px - vec2(1., -1.) * uAoR * uPxW; bool on = true; for (int i = 0; i < 4; i++) on = on && idAt(ivec2(d + RING[i] * 2.5 * uPx)) > .5;
       if (on) return uDrop;

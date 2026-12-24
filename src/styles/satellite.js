@@ -8,6 +8,7 @@ export default {
     ink: { color: '#f6f7f8', width: 1.1, alpha: .8 }, ghost: { color: '#f6f7f8', width: .8, alpha: .4, hidden: .3 }, assembly: { color: '#f6f7f8', width: 1.2, dash: [6, 4], hidden: 0 },
     signal: { color: '#ffd23f', width: 1.8, hidden: .3, pulse: [90, 18, 70], pulseColor: '#ffffff' }, fibre: { color: '#ffd23f', width: 1.8, hidden: .3, pulse: [120, 18, 110], pulseColor: '#ffffff' }, radio: { color: '#8fe3ff', width: 1.1, dash: [2, 4], hidden: .2 }, orbit: { color: '#f6f7f8', width: .8, alpha: .5, dash: [10, 4], hidden: .1 },
   },
+  heat: { ramp: ['#33204f', '#5c2469', '#94316b', '#cd4b55', '#ee7d3b', '#fab94c', '#fdf1ab'], blank: ['#59616b', '#9aa3ae'] },
   uniforms: { uPaper: '#10141a', uInk: '#0a0c10', uLine: '#f6f7f8', uHotC: '#ffd23f' },
   paint: `
   const vec3 SPOT[4] = vec3[4](vec3(.80, .83, .86), vec3(1., .82, .25), vec3(.36, .74, .95), vec3(.93, .36, .28));

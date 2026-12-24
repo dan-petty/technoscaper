@@ -9,6 +9,7 @@ export default {
     fibre: { color: '#0078d7', width: 1.8, hidden: .35, pulse: [120, 10, 100], pulseColor: '#111214' }, radio: { color: '#009a52', width: 1.7, dash: [1.7, 3.3], hidden: .2 }, orbit: { color: '#111214', width: .8, alpha: .75, dash: [12, 3], hidden: .2 },
   },
   night: { tint: '#1c2130', amount: .82, lamp: '#ffffff' }, // the side of a globe where the sun is down
+  heat: { ramp: ['#e4eef7', '#bbd7ee', '#8bbbe5', '#4f98d9', '#1270c3', '#0a4b8a', '#07274d'], blank: ['#f1f1f3', '#7c7e86'] },
   uniforms: { uPaper: '#f1f1f3', uInk: '#111214', uBlue: '#0078d7', uGreen: '#009a52', uRed: '#e2222d' },
   paint: `
   // Hairlines fixed to the surface at equal steps along a world axis. The step doubles with the zoom, so the

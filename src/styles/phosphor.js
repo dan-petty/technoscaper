@@ -11,6 +11,8 @@ export default {
     fibre: { color: '#8a6a3a', width: 1.5, hidden: .45, pulse: [170, 44, 120, 1], pulseColor: '#ffcf85' }, radio: { color: amber, width: 1.1, alpha: .8, dash: [2, 5], hidden: .25 }, orbit: { color: green, width: 1, alpha: .5, dash: [12, 4], hidden: .2 },
   },
   night: { tint: '#0b0f0c', amount: .8, lamp: '#ffc24a' }, // the side of a globe where the sun is down
+  heat: { ramp: ['#142a1b', '#1f452b', '#2f6641', '#448a5a', '#63ae7a', '#97d4a9', '#dcffe6'], blank: ['#0f1310', '#4e8562'], body: .3, on: `
+  vec3 heatOn(vec3 c, vec3 h, G g, vec2 px){ float e = smoothstep(.14, .75, c.g); vec3 f = h * (.6 + .14 * h.g * h.g); /* the bloom of a large face adds the rest */ return mix(f * mix(.84, 1.04, step(1., mod(anchored(px).y, 3.))), h.g > .5 && !g.wall ? uGlass : uGreen, e); }` }, // the raster shows in the color, and the beam goes dark on a bright plate
   uniforms: { uGlass: '#0f1310', uBand: '#090b0a', uGreen: green, uAmber: amber, uCore: '#effff3' },
   paint: `
   vec3 core(vec3 c){ return mix(uCore, c / max(max(c.r, c.g), .01), .4); } // a hot beam goes to white, but keeps a trace of its color

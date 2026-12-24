@@ -9,6 +9,8 @@ export default {
     fibre: { color: '#f5f5f2', width: 1.6, hidden: .35, pulse: [120, 14, 110], pulseColor: '#ff5a36' }, radio: { color: '#f5f5f2', width: 1, dash: [2, 5], hidden: .2 }, orbit: { color: '#f5f5f2', width: .9, alpha: .7, dash: [14, 4], hidden: .15 },
   },
   night: { tint: '#0b0b0c', amount: .8, lamp: '#ffd9a0' }, // the side of a globe where the sun is down
+  heat: { ramp: ['#242426', '#424245', '#636366', '#868688', '#ababac', '#d1d1cf', '#f5f5f2'], blank: ['#0b0b0c', '#8a8a88'], body: .3, on: `
+  vec3 heatOn(vec3 c, vec3 h, G g, vec2 px){ return mix(h, h.g > .5 && !g.wall ? uPaper : uInk, smoothstep(.2, .9, c.g)); }` }, // black lines on a bright plate
   uniforms: { uPaper: '#0b0b0c', uInk: '#f5f5f2', uFill: '#17171a', uHotC: '#ff5a36' },
   paint: `vec3 paint(G g, E e, vec2 px){
     vec3 c = uPaper; float line = max(e.sil, max(e.part, e.crease)), busy = 0.;

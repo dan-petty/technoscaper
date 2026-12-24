@@ -31,6 +31,12 @@ export default {
     assembly: { color: hex(7), width: 1, dash: [9, 6], hidden: 0 }, signal: { color: hex(16), width: 4, edge: hex(0), edgeWidth: 1, hidden: .7, pulse: [72, 18, 60], pulseColor: hex(7) },
     fibre: { color: hex(15), width: 4, edge: hex(0), edgeWidth: 1, hidden: .7, pulse: [90, 18, 90], pulseColor: hex(16) }, radio: { color: hex(31), width: 4, edge: hex(0), edgeWidth: 1, dash: [6, 4], hidden: .7 }, orbit: { color: hex(4), width: 1, dash: [6, 6], hidden: 0 },
   },
+  heat: { ramp: [1, 12, 13, 14, 15, 16, 7].map(hex), blank: [hex(3), hex(5)], quiet: hex(3), on: `
+  vec3 heatOn(vec3 c, vec3 h, G g, vec2 px){
+    if (distance(c, PAL[0]) < .01) return c; ivec2 p = ivec2(px); int k = g.heat - 1; bool rim = idAt(p + ivec2(1, 0)) != g.id || idAt(p - ivec2(0, 1)) != g.id; vec2 q = floor(px) - floor(uAnchor);
+    if (quiet(g)) return g.wall || rim ? PAL[2] : uQuiet; if (k < 0) return g.wall || rim ? PAL[2] : mod(q.x + q.y, 5.) < 1. ? uBlank[1] : uBlank[0];
+    int low = k - (g.wall && dot(g.n, uRight) > 0. ? 2 : g.wall || rim ? 1 : 0); return low < 0 ? PAL[0] : uHeat[low];
+  }` }, // from night to white heat; a wall is one or two steps darker, and so is the last pixel in front of a border
   uniforms: {},
   paint: `${palette}
   const int RAMP[${flat.length}] = int[${flat.length}](${flat});

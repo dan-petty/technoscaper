@@ -1,0 +1,8 @@
+{ "what": "The heat maps of the globe in the order of the menu: the limits between the seven classes, the same for all years, and the year that opens first. world: what the world value of the map is, when it is not the world. Each map is in data/heat/<id>.json.",
+ "maps": [
+ {"id": "power", "name": "Electric power per person", "limits": [10, 30, 100, 250, 500, 1000], "year": 2024},
+ {"id": "spending", "name": "Phone, internet and mail spending", "limits": [20, 50, 100, 200, 400, 800], "year": 2021, "world": "Average of the survey"},
+ {"id": "research", "name": "Research spending per person", "limits": [3, 10, 30, 100, 300, 1000], "year": 2023},
+ {"id": "mobile-data", "name": "Mobile data per person", "limits": [1, 2, 5, 10, 20, 40], "year": 2022},
+ {"id": "internet-speed", "name": "Measured internet speed", "limits": [5, 10, 20, 40, 60, 80], "year": 2025}
+] }

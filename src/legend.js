@@ -32,6 +32,6 @@ export function legend({ kit, eng, changed }, sections) {
   };
   box.ontoggle = () => { drawn = null; changed(); };
   return { box, root, mark: () => held?.node || null,
-    follow() { if (box.open && box.isConnected && drawn !== eng.style) { drawn = eng.style; snap(); } },
+    follow() { if (box.open && !box.hidden && box.isConnected && drawn !== eng.style) { drawn = eng.style; snap(); } },
     tell() { for (const s of sections) { s.part.hidden = s.when ? !s.when() : false; s.show(box.hidden || s.part.hidden || s.tick.checked); /* a box counts only where the visitor can see it */ } for (const r of rows) if (r.count) { const n = r.count(); r.b.hidden = !n; r.small.textContent = n.toLocaleString('en'); } for (const r of rows) if (r.dots) r.row.replaceChildren(...r.dots().map(k => el('i', null, { className: `state-${k}` }))); if (held?.b.closest('[hidden]')) { hold(null); light(null); } } };
 }

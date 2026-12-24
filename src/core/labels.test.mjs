@@ -1,4 +1,4 @@
-import test from 'node:test'; import assert from 'node:assert/strict'; import { solve, inkMap, faults, through } from './labels.js';
+import test from 'node:test'; import assert from 'node:assert/strict'; import { solve, inkMap, faults, fit, through } from './labels.js';
 const W = 1400, H = 790, cell = 5, cols = W / cell, rows = H / cell, bounds = { l: 14, t: 14, r: W - 14, b: H - 14 };
 /** A picture on white paper: filled boxes [x, y, w, h] in black. */
 const picture = (...shapes) => { const rgb = new Uint8Array(cols * rows * 4).fill(255); for (const [x, y, w, h] of shapes) for (let j = y / cell | 0; j < (y + h) / cell; j++) for (let i = x / cell | 0; i < (x + w) / cell; i++) rgb.fill(0, (j * cols + i) * 4, (j * cols + i) * 4 + 3); return inkMap({ cols, rows, cell, rgb, paper: [255, 255, 255] }); };
@@ -25,6 +25,15 @@ test('a thin line inside a cell counts, and an even plate counts as paper', () =
 test('a line goes around a word of the drawing', () => {
   const n = cols * rows, rgb = new Uint8Array(n * 4).fill(255), word = new Uint8Array(n); for (let y = 330; y < 360; y += cell) for (let x = 560; x < 840; x += cell) word[(y / cell) * cols + x / cell] = 1;
   const ink = inkMap({ cols, rows, cell, rgb, paper: [255, 255, 255], word }); ink.word = word; const [g] = solve({ items: [label(700, 400)], ink, bounds }); assert.ok(!through(g.t, g.e, { x: 560, y: 330, w: 280, h: 30 })); assert.ok(!(g.box.y < 360 && g.box.y + g.box.h > 330 && g.box.x < 840 && g.box.x + g.box.w > 560));
+});
+test('a text finds a free place inside its own country, near the middle', () => {
+  const n = cols * rows, id = new Uint16Array(n), shut = new Uint8Array(n), put = (m, x, y, w, h, v) => { for (let j = y / cell; j < (y + h) / cell; j++) for (let i = x / cell; i < (x + w) / cell; i++) m[j * cols + i] = v; }, ink = { cols, rows, cell, id }, on = (p, w, h, v) => { for (let y = p.y - h / 2; y <= p.y + h / 2; y += 2) for (let x = p.x - w / 2; x <= p.x + w / 2; x += 2) if (id[Math.floor(y / cell) * cols + Math.floor(x / cell)] !== v) return false; return true; };
+  put(id, 300, 200, 400, 200, 7); put(id, 450, 250, 100, 100, 9); const p = fit(ink, 7, 90, 36, { x: 500, y: 300 }); assert.ok(on(p, 90, 36, 7), 'not on the country inside'); assert.ok(Math.hypot(p.x - 500, p.y - 300) < 110);
+  assert.equal(fit(ink, 9, 120, 36, { x: 500, y: 300 }), null, 'too small'); assert.equal(fit(ink, 5, 10, 10, { x: 0, y: 0 }), null, 'not in the picture'); put(shut, 300, 200, 400, 200, 1); assert.equal(fit(ink, 7, 90, 36, { x: 500, y: 300 }, shut), null, 'behind a panel');
+});
+test('a text without a place on its country does not stand on another one', () => {
+  const ink = picture(), land = { x: 500, y: 200, w: 400, h: 400 }, bar = q => q.x < land.x + land.w && q.x + q.w > land.x && q.y < land.y + land.h && q.y + q.h > land.y, [g] = solve({ items: [label(700, 400, { bar })], ink, bounds }); assert.ok(!bar(g.box)); assert.ok(g.cost < 1200);
+  const [f] = solve({ items: [label(700, 400, { bar, spot: { x: 690, y: 380 } })], ink, bounds }); assert.ok(f.flat); assert.deepEqual([f.box.x, f.box.y], [630, 363]);
 });
 test('through finds a line across a box', () => { const q = { x: 10, y: 10, w: 10, h: 10 }; assert.ok(through({ x: 0, y: 0 }, { x: 30, y: 30 }, q)); assert.ok(!through({ x: 0, y: 0 }, { x: 30, y: 5 }, q)); assert.ok(through({ x: 0, y: 8 }, { x: 30, y: 8 }, q, 3)); });
 test('twenty labels take far less than a second', () => { // about 60 ms on a quiet computer; the wide limit keeps a busy one from failing
