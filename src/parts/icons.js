@@ -38,7 +38,12 @@ const braces = (k, w, h) => panel(k, w, h, up(k, brace(1, -.29 * w, h / 2, h * .
 const loop = (k, r = .5) => k.group(...[0, Math.PI].map((a, i) => down(k, curl(r * .88, r * .56, a + 2.6, a + .62, .62, r * .2), .16, i ? { tone: L } : lit(k))));
 const disk = (k, r, h) => k.group(k.cyl(r, r, h * .42, { tone: L }), k.at(k.cyl(r * .93, r * .93, h * .16, lit(k)), 0, h * .42, 0), k.at(k.cyl(r, r, h * .42, { tone: L }), 0, h * .58, 0), k.at(k.cyl(r * .84, r * .84, .012, { tone: M }), 0, h, 0));
 const earth = (k, r) => k.group(k.ball(r, { tone: L }, 48), ...[-.55, .55].map(a => k.at(k.ring(r * Math.cos(a), r * .05, { tone: X }, 48), 0, r * Math.sin(a), 0)), k.ring(r, r * .075, lit(k), 56), ...[0, 1, 2].map(i => { const m = k.mesh(new k.T.TorusGeometry(r, r * .05, 8, 56), { tone: X }); m.rotation.y = Math.PI / 12 + i * Math.PI / 3; return m; }));
-const person = (k, s = 1) => k.group(up(k, [[-.4, 0], [.4, 0], ...arc(.4, 0, Math.PI, 24).map(([x, y]) => [x * s, y * 1.1 + .06])], .4, { tone: M }), k.at(k.ball(.23, { tone: L }, 36), 0, .74, 0), k.at(k.box(.15, .15, .02, lit(k)), .15, .15, .2));
+/** A person as a small figure: a lit shirt, arms, legs and hair. */
+const person = (k, shirt = lit(k)) => {
+  const round = (rx, ry, rz) => { const m = k.ball(1, { tone: L }, 36); m.geometry.scale(rx, ry, rz); return m; };
+  return k.group(k.many(k.slab(.2, .36, .24, .05), [-.115, .115].map(x => [x, 0, 0]), { tone: D }), k.at(up(k, soft([[-.23, 0], [.23, 0], [.27, .3], [.2, .38], [-.2, .38], [-.27, .3]], .04), .3, shirt), 0, .35, 0), ...[-1, 1].map(s => k.at(k.turn(k.at(k.slab(.12, .36, .18, .055, { tone: L }), 0, -.36, 0), 0, 0, s * .1), s * .325, .7, 0)),
+    k.at(round(.165, .18, .17), 0, .87, 0), k.at(k.revolve([[0, 0], [.185, 0], [.18, .06], [.13, .13], [.06, .165], [0, .17]], {}, { tone: X }, 36), 0, .9, -.012));
+};
 const page = (k, w, h, f, hint) => up(k, soft([[-w / 2, 0], [w / 2, 0], [w / 2, h - f], [w / 2 - f, h], [-w / 2, h]], .03), .1, hint);
 const box4 = (k, s, t, list, hint, y = 0) => k.many(k.slab(s, t, s, s * .12), list.map(([x, z]) => [x, y, z]), hint);
 /** The capitals of the signs, one high: each part is an outline and its holes. */
@@ -101,7 +106,7 @@ export const icons = {
   // Signs
   puzzle: k => k.group(k.at(up(k, puzzle(.34), .32, lit(k)), -.07, .34, 0)),
   user: k => k.group(person(k)),
-  users: k => k.group(...[[-.2, -.24, .74], [.16, .2, .84]].map(([x, z, s]) => { const o = person(k); o.scale.setScalar(s); return k.at(o, x, 0, z); })),
+  users: k => k.group(...[[.17, .17], [-.42, .2], [.2, -.42]].map(([x, z], i) => { const o = person(k, i ? { tone: M } : undefined); o.scale.setScalar(.8); return k.at(o, x, 0, z); })),
   cloud: k => { const lobes = [[-.26, .21, .2], [-.01, .38, .27], [.27, .23, .21]], n = 60, pts = Array.from({ length: n + 1 }, (_, i) => { const x = .49 - .96 * i / n; return [x, Math.max(.12, ...lobes.map(([cx, cy, r]) => (Math.abs(x - cx) < r ? cy + Math.sqrt(r * r - (x - cx) ** 2) : 0)))]; }); return k.group(foot(k, .7, .34), k.at(up(k, soft([[-.47, .02], [.49, .02], ...pts], .02, 1), .42, { tone: L }), 0, .14, 0), k.many(k.box(.09, .1, .2), [[-.2, .06, 0], [.2, .06, 0]], { tone: X }), k.at(k.box(.34, .08, .02, lit(k)), 0, .27, .21)); },
   lock: k => { const hoop = k.mesh(k.mergeGeometries([new k.T.TorusGeometry(.2, .075, 14, 40, Math.PI).toNonIndexed(), ...[-.2, .2].map(x => new k.T.CylinderGeometry(.075, .075, .24, 28).translate(x, -.12, 0).toNonIndexed())]), { tone: M }); return k.group(k.at(hoop, 0, .74, 0), up(k, card(.8, .58, .1, 0, .29), .36, { tone: L }), drum(k, .1, .03, lit(k), 0, .35, .175, 28), k.at(k.box(.09, .19, .03, lit(k)), 0, .12, .19)); },
   key: k => k.group(foot(k, .5, .34), k.at(up(k, soft([[-.075, 0], [.075, 0], [.075, .08], [.26, .08], [.26, .2], [.075, .2], [.075, .26], [.2, .26], [.2, .38], [.075, .38], [.075, .5], ...arc(.27, -1.28, 4.42, 40, 0, .76), [-.075, .5]], .01, 2), .18, lit(k), 0, [disc(.15, 0, .78)]), 0, .04, 0)),
