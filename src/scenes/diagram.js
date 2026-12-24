@@ -7,22 +7,23 @@ import { parse } from '../graph/parse.js';
 import { layout } from '../graph/layout.js';
 import { heights, hidden, trace, beside } from '../graph/cables.js';
 import { choose } from '../graph/choose.js';
+import { turn, against } from '../graph/face.js';
 import { letter, letterable, wrap } from '../graph/letters.js';
 import { samples } from '../graph/samples.js';
 import { box as doorOf, go, says } from '../core/doors.js';
 import { library } from '../core/tech.js';
 
-const TILE = 1.16, FOOT = .07, SLAB = .2, SKIN = .035, EPS = .014, NAME = .23, NOTE = .19, TAG = .03, RIM = .085;
+const TILE = 1.16, FOOT = .07, SLAB = .2, SKIN = .035, EPS = .014, NAME = .23, NOTE = .19, TAG = .03, RIM = .085, START = .7;
 const UP_XZ = 1 / Math.sqrt(3), UP_Y = Math.sqrt(2 / 3), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const role = e => ({ dotted: 'radio', thick: 'signal' })[e.line] || 'fibre';
 const clip = (s, n) => (s.length > n ? s.slice(0, n - 1).trimEnd() + '\u2026' : s);
 
 const MANY = new Set(['st-rect', 'docs']), PLATE = .125; // shapes that stand for many equal things: they stand on a pile of plates
 const baked = new Map();
-/** A model as one mesh per kind of surface. Its parts keep their id and tone as vertex data, so that 40 models stay fast. */
-function bake(k, kind) {
-  if (!baked.has(kind)) {
-    const o = icons[kind](k), sets = new Map(), m4 = new T.Matrix4(); o.updateMatrixWorld(true);
+/** A model as one mesh per kind of surface. Its parts keep their id and tone as vertex data, so that 40 models stay fast. a: each part of the model turns by this angle in its place. */
+function bake(k, kind, a = 0) {
+  const name = kind + a; if (!baked.has(name)) {
+    const o = icons[kind](k), sets = new Map(), m4 = new T.Matrix4(); for (const c of o.children) c.rotation.y += a; o.updateMatrixWorld(true);
     o.traverse(m => {
       if (!m.isMesh) return; const d = m.userData, key = `${d.kind ?? 0}/${d.accent ?? 0}`, set = sets.get(key) || sets.set(key, { list: [], ids: 0, d: { kind: d.kind ?? 0, accent: d.accent ?? 0, tone: 0 } }).get(key), n = m.isInstancedMesh ? m.count : 1;
       for (let i = 0; i < n; i++) {
@@ -31,9 +32,9 @@ function bake(k, kind) {
         g.setAttribute('aId', new T.BufferAttribute(new Float32Array(c).fill(set.ids - 1), 1)); g.setAttribute('aTone', new T.BufferAttribute(new Float32Array(c).fill(d.tone ?? .5), 1)); set.list.push(g);
       }
     });
-    baked.set(kind, [...sets.values()].map(s => [k.mergeGeometries(s.list), { ...s.d, idSpan: s.ids }]));
+    baked.set(name, [...sets.values()].map(s => [k.mergeGeometries(s.list), { ...s.d, idSpan: s.ids }]));
   }
-  return k.group(baked.get(kind).map(([g, d]) => k.mesh(g, d)));
+  return k.group(baked.get(name).map(([g, d]) => k.mesh(g, d)));
 }
 
 /** Build the 3D drawing of a placed graph. ref: the reference diagram, with its own words, doors and models for some boxes. */
@@ -60,17 +61,25 @@ function draw(k, g, eng, ref) {
     o.userData.label = { name: a.label || a.id, note: ref?.notes?.[a.id]?.text || 'Group.', from: ref?.notes?.[a.id]?.ref, enter: go(ref?.doors?.[a.id]) }; o.position.set((a.x0 + a.x1) / 2, 0, (a.z0 + a.z1) / 2); root.add(o); rise.push([o, () => a.top - SLAB]);
   }
   for (const n of nodes) {
-    const model = bake(k, n.kind), o = group(...(n.kind === 'junction' || n.planned ? [] : Array.from({ length: n.pile + 1 }, (_, i) => at(slab(TILE, FOOT, TILE, .06, { tone: .8 }), 0, i * PLATE, 0))), at(model, 0, n.foot, 0));
+    const model = n.kind === 'users' ? group(bake(k, n.kind), bake(k, n.kind, Math.PI / 2)) : bake(k, n.kind), o = group(...(n.kind === 'junction' || n.planned ? [] : Array.from({ length: n.pile + 1 }, (_, i) => at(slab(TILE, FOOT, TILE, .06, { tone: .8 }), 0, i * PLATE, 0))), at(model, 0, n.foot, 0));
     if (n.planned) { const r = half - .02, y = EPS * 2; o.add(new Links([[[-r, y, -r], [r, y, -r], [r, y, r], [-r, y, r], [-r, y, -r]]], 'assembly')); } // a dashed frame: it is not there yet, or not any more
     o.userData.label = { name: n.label || 'Junction', note: ref?.notes?.[n.id]?.text || (ref ? '' : `Drawn as: ${names[n.kind]}.`), from: ref?.notes?.[n.id]?.ref, enter: go(ref?.doors?.[n.id]) || doorOf(n.label, n.kind, n.on?.label) }; o.position.set(n.x, 0, n.z); root.add(o); n.o = o; n.model = model; rise.push([o, () => topOf(n.on)]);
     const b = new T.Box3().setFromObject(model); n.aim = new T.Vector3((b.min.x + b.max.x) / 2, n.foot + (b.max.y - b.min.y) * .72, (b.min.z + b.max.z) / 2);
   }
 
-  for (const e of g.edges) if (e.spot && e.text) e.spot = beside(e.spot, nodes.filter(n => n.kind !== 'junction'), TILE, e.path, [...nodes.map(n => ({ x: n.x - half, z: n.z - half, w: TILE, h: TILE })), ...g.edges.filter(o => o !== e).flatMap(o => [...(o.spot && o.text ? [o.spot] : []), ...o.path.slice(1).map((b, i) => { const a = o.path[i]; return { x: Math.min(a[0], b[0]) - .05, z: Math.min(a[1], b[1]) - .05, w: Math.abs(a[0] - b[0]) + .1, h: Math.abs(a[1] - b[1]) + .1 }; })])]);
+  // A model looks along the first cable that leaves its box towards the viewer, or to where a cable comes from, or along the flow of the drawing.
+  const flow = { RL: [-1, 0], TB: [0, 1], TD: [0, 1], BT: [0, -1] }[g.direction] || [1, 0], toward = (p, q) => [0, 1].map(i => Math.sign(Math.round((q[i] - p[i]) * 100))), drawn = g.edges.filter(e => e.line !== 'invisible');
+  for (const n of nodes) { const out = drawn.filter(e => e.from === n.id).map(e => toward(...e.path)), from = drawn.filter(e => e.to === n.id).map(e => toward(e.path.at(-1), e.path.at(-2))); n.out = out[0] || flow; n.turn = (kind, view) => turn(kind, n.out, [...out, ...from, flow], view); }
+  const stand = view => { for (const n of nodes) { const q = n.turn(n.kind, view); n.model.rotation.y = q * Math.PI / 2; if (n.kind === 'queue') n.model.scale.x = against(q, n.out) ? -1 : 1; if (n.kind === 'users') n.model.children.forEach((o, i) => { o.visible = i === Math.abs((n.turn('user', view) - q) % 2); }); } }; stand([1, 1]);
+
+  for (const a of order) a.top = topOf(a.up) + (a.loose ? 0 : SLAB) + a.lift * START; // the heights when the drawing opens: a raised box hides more
+  const rims = areas.filter(a => !a.loose).flatMap(a => { const w = a.x1 - a.x0, h = a.z1 - a.z0, t = a.title ? letter(a.title, NAME) : { width: 0, height: 0 }; return [[a.x0, a.z0, w, 0], [a.x0, a.z1, w, 0], [a.x0, a.z0, 0, h], [a.x1, a.z0, 0, h], [a.word, a.z1 - .22 - t.height, t.width, t.height]].map(([x, z, w, h]) => ({ x, z, w, h })); }); // the edges and the names of the slabs: no tag moves onto them
+  const under = ({ x, z, w, h }, e) => topOf(area(x + w / 2, z + h / 2) || byId.get(e.to) || nodes.find(n => n.id === e.to)?.on);
+  for (const e of g.edges) if (e.spot && e.text) e.spot = beside(e.spot, nodes.filter(n => n.kind !== 'junction').map(n => ({ x: n.x, z: n.z, top: topOf(n.on) - under(e.spot, e) })), TILE, e.path, [...rims, ...nodes.map(n => ({ x: n.x - half, z: n.z - half, w: TILE, h: TILE })), ...g.edges.filter(o => o !== e).flatMap(o => [...(o.spot && o.text ? [o.spot] : []), ...o.path.slice(1).map((b, i) => { const a = o.path[i]; return { x: Math.min(a[0], b[0]) - .05, z: Math.min(a[1], b[1]) - .05, w: Math.abs(a[0] - b[0]) + .1, h: Math.abs(a[1] - b[1]) + .1 }; })])]);
   /** How far along a line the place next to a point is. */
   const way = (pts, x, z) => { let n = 0, best = 0, near = Infinity; for (let i = 1; i < pts.length; i++) { const [a, b] = [pts[i - 1], pts[i]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), t = l ? Math.max(0, Math.min(1, ((x - a[0]) * (b[0] - a[0]) + (z - a[1]) * (b[1] - a[1])) / l / l)) : 0, d = Math.hypot(a[0] + (b[0] - a[0]) * t - x, a[1] + (b[1] - a[1]) * t - z); if (d < near - 1e-9) { near = d; best = n + l * t; } n += l; } return best; };
   // Cables. Each path is cut where it crosses the border of a slab; a crossing of two cables gets a small bridge.
-  const runs = g.edges.filter(e => e.line !== 'invisible').map(e => {
+  const runs = drawn.map(e => {
     const list = []; for (let i = 1; i < e.path.length; i++) {
       const [a, b] = [e.path[i - 1], e.path[i]], len = Math.hypot(b[0] - a[0], b[1] - a[1]), cut = new Set([0, 1]); if (len < 1e-6) continue;
       for (const r of areas) if (!r.loose) for (const [v0, v1, q] of [[a[0], b[0], [r.x0, r.x1]], [a[1], b[1], [r.z0, r.z1]]]) for (const v of q) { const t = (v - v0) / (v1 - v0); if (t > 1e-6 && t < 1 - 1e-6) cut.add(t); }
@@ -104,7 +113,7 @@ function draw(k, g, eng, ref) {
     if (!seen.length) return null; const l = seen.sort((a, b) => a - b)[seen.length >> 1]; return Math.abs(ink - l) >= Math.abs(paper - l) ? c.ink : c.paper;
   };
   const say = (text, size, x, z, y, flip, on) => /* on: the surface under the letters */ { const t = letter(text, size), o = new Links([], 'letter', { hidden: 0 }); plates.add(o); o.onBeforeRender = () => { const c = tint.get(eng.style) || stands(), u = o.material.uniforms; if (c) { tint.set(eng.style, c); u.uColor.value.set(c); } u.uAlpha.value = 1; o.material.uniformsNeedUpdate = true; }; rise.push([o, () => y() + EPS]); texts.push({ o, t, x, z, flip, on, tag: size === NOTE }); };
-  for (const a of areas) if (!a.loose && a.label && letterable(a.label)) say(a.title, NAME, a.x0 + .3, a.z1 - .22, () => a.top, [a.x1 - .3, a.z0 + .24], [a.x0, a.z0, a.x1, a.z1]);
+  for (const a of areas) if (!a.loose && a.label && letterable(a.label)) say(a.title, NAME, a.word, a.z1 - .22, () => a.top, [a.x1 - .3, a.z0 + .24], [a.x0, a.z0, a.x1, a.z1]);
   for (const { e, list } of runs) if (e.spot && e.text) { // on the same level as the nearest piece of its cable
     const s = e.spot, x = s.x + s.w / 2, z = s.z + s.h / 2, off = r => Math.min(...r.pts.slice(1).map((q, i) => { const p = r.pts[i]; return Math.hypot(x - Math.min(Math.max(x, Math.min(p[0], q[0])), Math.max(p[0], q[0])), z - Math.min(Math.max(z, Math.min(p[1], q[1])), Math.max(p[1], q[1]))); }));
     const run = list.reduce((a, b) => (off(b) < off(a) ? b : a)), ends = [[s.x, s.z], [s.x + s.w, s.z + s.h]].map(([u, v]) => way(run.pts, u, v)), tag = box(s.w, TAG, s.h, { tone: .6, cast: false, plain: true }); tag.position.set(x, 0, z); plates.add(tag); run.tag = { ...s, at: Math.min(...ends) - .25 }; /* a tag that a model would hide goes up with its cable */ rise.push([tag, () => run.y(x, z) + .02]);
@@ -114,7 +123,7 @@ function draw(k, g, eng, ref) {
   let side = 0; const face = s => { if (s === side) return; side = s; for (const { o, t, x, z, flip } of texts) o.set(t.strokes.map(p => p.map(([u, v]) => (s > 0 ? [x + u, 0, z - v] : [flip[0] - u, 0, flip[1] + v])))); };
   face(1);
 
-  let bright = [], framed = [], view = [1, 1]; /** The corner that the viewer looks from. Cables take the heights that are in view from there. */ const look = az => { const v = [Math.sin(az), Math.cos(az)].map((q, i) => (Math.abs(q) < 1e-3 ? view[i] : Math.sign(q))); if (v.every((q, i) => q === view[i])) return false; view = v; return true; };
+  let bright = [], framed = [], view = [1, 1]; /** The corner that the viewer looks from. Cables take the heights that are in view from there. */ const look = az => { const v = [Math.sin(az), Math.cos(az)].map((q, i) => (Math.abs(q) < 1e-3 ? view[i] : Math.sign(q))); if (v.every((q, i) => q === view[i])) return false; view = v; stand(v); return true; };
   const begin = ({ list, from }) => (from?.loose || !list.length ? from?.top ?? 0 : list[0].floor());
   const lay = t => {
     const steep = Math.tan(eng.style?.pol ?? Math.acos(UP_XZ)) / Math.SQRT2, corner = view.map(q => q * steep); // some styles look from a little lower, and then a height moves a point farther on the screen
@@ -175,7 +184,7 @@ export default {
     area.setAttribute('aria-label', 'Mermaid text'); area.spellcheck = false; area.wrap = 'off'; area.style.cssText = `margin:8px 0 0;${innerWidth > 620 ? 'height:min(38vh,340px)' : ''}`; note.setAttribute('role', 'status'); note.style.cssText = 'margin:8px 0 0;overflow-wrap:anywhere';
     const desk = document.createElement('div'); desk.append(pick, area, note); side.append(desk);
     if (known(arg)) ref = await fetched(arg).catch(() => null); const start = ref || samples.find(s => s.id === arg) || samples[0], given = arg === 'own' ? mine : q.get('mermaid'); pick.value = given ? 'own' : start.id; if (given) ref = null; area.value = given || start.text; tell(); // ?mermaid=... opens a drawing from a link
-    let amount = .7;
+    let amount = START;
     /** The page about a reference diagram, under its text. */
     function tell() {
       page?.remove(); page = boxes = null; steps = []; pillars = []; area.hidden = !!ref && innerWidth <= 620; area.style.height = innerWidth > 620 ? (ref ? '132px' : 'min(38vh,340px)') : ''; if (!ref) return;
@@ -201,15 +210,15 @@ export default {
       const shelf = ref && boxes;
       const g = await parse(text); if (!g.nodes.length && !g.groups.length) throw new Error('empty');
       for (const a of g.groups) a.title = letterable(a.label) ? wrap(a.label, 28) : ''; for (const e of g.edges) e.text = e.label && letterable(e.label) ? wrap(clip(e.label, 60), /[TB]/.test(g.direction) ? 10 : 18) : '';
-      const placed = await layout(g, { tile: TILE, label: e => { const t = e.text && letter(e.text, NOTE); return t ? { width: t.width + 2 * RIM, height: t.height + 2 * RIM } : null; }, title: a => (a.title ? letter(a.title, NAME) : { width: 0, height: 0 }) });
-      const d = draw(kit, placed, eng, ref), { aim, ...f } = frame(d, placed, ref); d.lay(amount);
+      const placed = await layout(g, { tile: TILE, label: e => { const t = e.text && letter(e.text, NOTE); return t ? { width: t.width + 2 * RIM, height: t.height + 2 * RIM } : null; }, title: a => (a.title ? letter(a.title, NAME) : { width: 0, height: 0 }), ref });
+      const d = draw(kit, { ...placed, direction: g.direction }, eng, ref), { aim, ...f } = frame(d, placed, ref); d.lay(amount);
       const V = (x, y, z) => new kit.T.Vector3(x, y, z);
       const calls = d.nodes.filter(n => n.label).map(n => { const [text, ...more] = wrap(n.label, 26).split('\n'); return { text, sub: clip([...more, ...(n.planned && ref ? [n.ended ? `ended ${n.ended}` : 'planned'] : [])].join(' '), 40), node: n.model, at: () => n.model.localToWorld(n.aim.clone().setY(n.aim.y - n.foot)) }; });
       const own = shelf ? rows(d, calls) : new Map(); shelf?.replaceChildren(...[...own.values()].map(r => r.row)); /** A finger opens the row of a box first; the next tap goes through its door. */ const choose = (x, touch) => { const r = own.get(x.node)?.row; if (!r || (x.enter && (!touch || r.open))) return false; r.open = !r.open; if (r.open) r.scrollIntoView({ block: 'nearest' }); return true; };
       // Names that the plotter letters cannot show: other scripts, and every name when the style draws in big pixels.
       const spare = every => [...d.areas.filter(a => !a.loose && a.label && (every || !a.title)).map(a => ({ text: a.label, at: () => V(a.x0 + .4, a.top, a.z1 - .2) })), ...d.runs.filter(({ e, list }) => e.label && list.length && (every || !e.text)).map(({ e, list }) => { const [run, a, b] = list.flatMap(r => r.pts.slice(1).map((q, i) => [r, r.pts[i], q])).reduce((p, q) => (Math.hypot(q[2][0] - q[1][0], q[2][1] - q[1][1]) > Math.hypot(p[2][0] - p[1][0], p[2][1] - p[1][1]) ? q : p)); return { text: e.label, at: () => { const x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2; return V(x, run.y(x, z), z); } }; })]; // at the middle of the longest straight piece
       let seen = null, az = null; const tick = () => {
-        const now = eng.ctl.getAzimuthalAngle(); d.face(Math.cos(now) > -1e-3 ? 1 : -1); if (d.look(now)) { d.lay(amount); eng.touch(); }
+        const { x, z } = eng.cam.position.clone().sub(eng.ctl.target), now = Math.atan2(x, z); /* the controls learn of a new place of the camera one frame later */ d.face(Math.cos(now) > -1e-3 ? 1 : -1); if (d.look(now)) { d.lay(amount); eng.touch(); }
         if (seen !== eng.style) { const first = !seen; seen = eng.style; d.plates.visible = !(seen.pixel > 1); if (!first) { d.lay(amount); refresh(); } }
         if (eng.anim) requestAnimationFrame(() => eng.touch()); // one more frame after the last step of a turn
         // The view target sits beside the drawing to leave room for the panel. When the view turns, move it so that the drawing stays in its place.

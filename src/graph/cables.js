@@ -61,7 +61,8 @@ export function trace(runs, start, end) {
 }
 /** Take out steps that are too small to mean anything, and points on a straight line. */
 export function straight(path, least = .17) {
-  const p = path.map(q => [...q]); for (let i = 1; i < p.length - 2; i++) {
+  const p = path.map(q => [...q]); for (let i = 1; i < p.length; i++) for (const k of [0, 1]) if (Math.abs(p[i][k] - p[i - 1][k]) < .03) p[i][k] = p[i - 1][k]; // ELK draws a tiny step as a slant
+  for (let i = 1; i < p.length - 2; i++) {
     const [a, b, c, d] = p.slice(i - 1, i + 3), k = Math.abs(b[0] - c[0]) > Math.abs(b[1] - c[1]) ? 0 : 1, step = c[k] - b[k]; if (Math.abs(step) >= least || Math.abs(a[k] - b[k]) > 1e-6 || Math.abs(c[k] - d[k]) > 1e-6) continue; // k: the axis of the step
     const first = i === 1 || (i + 2 < p.length - 1 && Math.abs(a[1 - k] - b[1 - k]) < Math.abs(c[1 - k] - d[1 - k])); if (first) a[k] = b[k] = c[k]; else c[k] = d[k] = b[k];
   }
@@ -69,10 +70,12 @@ export function straight(path, least = .17) {
 }
 /** Does a model hide a tag that lies at the height y? spot: { x, z, w, h }, tall: [{ x, z, top: the surface below }] boxes with models, size: their footprint. */
 export const hidden = (s, y, tall, size, from) => tall.some(n => [.1, .5, .9].some(i => [.2, .8].some(j => covers({ x0: n.x - size * .36, x1: n.x + size * .36, z0: n.z - size * .36, z1: n.z + size * .36, top: (n.top || 0) + 1.1 }, s.x + s.w * i, s.z + s.h * j, y, 1.1, from))));
-/** A tag that a model hides moves to the other side of its cable, when there is room. spot: { x, z, w, h }, tall: [{ x, z }] boxes with models, size: their footprint, path: the cable, others: what is in the way as { x, z, w, h }. */
+/** A tag that a model hides moves to the other side of its cable, or along the cable to the nearest place with room. spot: { x, z, w, h }, tall: [{ x, z, top }] boxes with models, top: how much higher than the tag a box stands, size: their footprint, path: the cable, others: what is in the way as { x, z, w, h }. */
 export function beside(spot, tall, size, path, others) {
-  const hides = s => hidden(s, 0, tall, size); if (!hides(spot)) return spot;
+  const hides = s => hidden(s, 0, tall, size);
+  if (!hides(spot)) return spot;
   const X = spot.x + spot.w / 2, Z = spot.z + spot.h / 2, line = path.slice(1).map((b, i) => [path[i], b]).filter(([a, b]) => (Math.abs(a[0] - b[0]) < 1e-6 ? Z > Math.min(a[1], b[1]) && Z < Math.max(a[1], b[1]) : X > Math.min(a[0], b[0]) && X < Math.max(a[0], b[0])))[0]; if (!line) return spot;
-  const [a, b] = line, other = Math.abs(a[0] - b[0]) < 1e-6 ? { ...spot, x: 2 * a[0] - spot.x - spot.w } : { ...spot, z: 2 * a[1] - spot.z - spot.h }, free = o => other.x > o.x + o.w || other.x + other.w < o.x || other.z > o.z + o.h || other.z + other.h < o.z;
-  return hides(other) || !others.every(free) ? spot : other;
+  const [a, b] = line, k = Math.abs(a[0] - b[0]) < 1e-6 ? 1 : 0, [at, long] = k ? ['z', 'h'] : ['x', 'w'], other = k ? { ...spot, x: 2 * a[0] - spot.x - spot.w } : { ...spot, z: 2 * a[1] - spot.z - spot.h }, low = Math.min(a[k], b[k]) + .1, high = Math.max(a[k], b[k]) - spot[long] - .1, ways = [other]; // k: the axis of the cable
+  for (let d = .2; d < high - low; d += .2) for (const s of [spot, other]) for (const v of [s[at] - d, s[at] + d]) if (v >= low && v <= high) ways.push({ ...s, [at]: v });
+  return ways.find(s => !hides(s) && others.every(o => s.x > o.x + o.w || s.x + s.w < o.x || s.z > o.z + o.h || s.z + s.h < o.z)) || spot;
 }
