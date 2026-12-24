@@ -10,7 +10,7 @@ export const ABOUT = {
   router: 'passive-optical-network', phone: 'smartphone', towerpc: 'ibm-pc', harddisk: 'winchester-disk', modem: 'modem', manhole: 'submarine-fiber-cable', streetduct: 'optical-fiber', repeater: 'erbium-amplifier', cable: 'submarine-fiber-cable', branch: 'branching-unit',
 };
 /** The machine to take apart for a technology. */
-export const APART = { 'submarine-fiber-cable': 'cable', gps: 'gpssat', 'starlink-leo': 'leosat', 'geostationary-relay': 'geosat', modem: 'modem', 'helium-disk': 'harddisk', 'rack-server': 'server', 'cellular-4g': 'cellmast', smartphone: 'phone', 'hyperscale-hall': 'datahall', 'raised-floor-room': 'datahall', 'passive-optical-network': 'router', 'erbium-amplifier': 'repeater', 'branching-unit': 'branch' };
+export const APART = { 'submarine-fiber-cable': 'cable', gps: 'gpssat', 'starlink-leo': 'leosat', 'geostationary-relay': 'geosat', modem: 'modem', 'helium-disk': 'harddisk', 'rack-server': 'server', 'cellular-4g': 'cellmast', smartphone: 'phone', 'hyperscale-hall': 'datahall', 'raised-floor-room': 'datahall', 'passive-optical-network': 'router', 'erbium-amplifier': 'repeater', 'branching-unit': 'branch', 'ibm-pc': 'towerpc', 'winchester-disk': 'harddisk', 'optical-fiber': 'streetduct' };
 /** Parts of the machines, by their names. */
 export const PARTS = {
   geosat: { 'Solar wing': 'tech:solar-cell' },

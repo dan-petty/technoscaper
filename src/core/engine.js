@@ -167,10 +167,11 @@ export class Links extends T.Mesh {
 }
 
 export class Engine {
-  constructor(canvas, { maxPixels = 7e6 } = {}) {
+  constructor(canvas, { maxPixels = 7e6, check = false } = {}) {
     this.canvas = canvas; this.maxPixels = maxPixels;
     const r = this.r = new T.WebGLRenderer({ canvas, antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
     r.outputColorSpace = T.LinearSRGBColorSpace; r.autoClear = false; r.setPixelRatio(1);
+    r.debug.checkShaderErrors = check; // the check waits for the graphics chip at the first use of each shader: only tests do it
     r.debug.onShaderError = (gl, p, vs, fs) => { const l = gl.getShaderInfoLog(fs) || gl.getShaderInfoLog(vs) || gl.getProgramInfoLog(p); console.error('SHADER ' + l); };
     this.scene = new T.Scene(); this.cam = new T.OrthographicCamera(-1, 1, 1, -1, .1, 100);
     this.ctl = new OrbitControls(this.cam, canvas);
@@ -192,7 +193,7 @@ export class Engine {
       uniforms: { uId: { value: 0 }, uTone: { value: .5 }, uInst: { value: 0 }, uKind: { value: 0 }, uAccent: { value: 0 }, uPlain: { value: 0 }, uEra: { value: 0 }, uLight: { value: this.light }, uShadowM: { value: new T.Matrix4() }, tShadow: { value: this.shadow.depthTexture }, uShadowTexel: { value: 1 / 2048 }, uShadowBias: { value: 0 } } });
     // Second material for surfaces with imagery: { tex, mode: 'globe' | 'plan', half: [w, d], texels (per world unit), high: { tex, strength, step } }
     this.gMap = new T.ShaderMaterial({ glslVersion: T.GLSL3, vertexShader: gVert, fragmentShader: gFrag, side: T.DoubleSide, defines: { MAP: 1 }, uniforms: { ...this.gMat.uniforms, tMap: { value: null }, tNight: { value: null }, uNight: { value: 0 }, tHigh: { value: null }, uMap: { value: new T.Vector4() }, uHigh: { value: new T.Vector2() } } });
-    this.photo = 1; this.time = 0; this.w = this.h = 1; this.hot = []; this.names = [];
+    this.made = new Map(); this.photo = 1; this.time = 0; this.w = this.h = 1; this.hot = []; this.names = [];
     this.u = { t0: { value: null }, t1: { value: null }, t2: { value: null }, t3: { value: null }, uPhoto: { value: 1 }, tDepth: { value: null }, tAO: { value: null }, uRes: { value: new T.Vector2() }, uPx: { value: 1 }, uPxW: { value: 1 }, uInvVP: { value: new T.Matrix4() }, uNearFar: { value: new T.Vector2() }, uAnchor: { value: new T.Vector2() }, uLight: { value: this.light }, uView: { value: V() }, uRight: { value: V() }, uUp: { value: V() }, uHot: { value: Array.from({ length: HOTS }, () => new T.Vector2(-1, -1)) }, uTime: { value: 0 }, uSil: { value: 1 }, uPart: { value: 1 }, uCrease: { value: 1 }, uCreaseCos: { value: .8 }, uJump: { value: 5 }, uAoR: { value: 1 } };
     this.uLow = Object.fromEntries(Object.entries(this.u).map(([k, v]) => [k, { value: v.value?.clone && !['uLight', 'uView', 'uRight', 'uUp', 'uInvVP', 'uNearFar', 'uHot'].includes(k) ? v.value.clone() : v.value }])); // the same scene in big pixels
     this.lay = pass(`precision highp float; uniform sampler2D t; in vec2 vUv; out vec4 o; void main(){ vec4 c = texture(t, vUv); if (c.a < .5) discard; o = c; }`, { t: { value: null } });
@@ -202,23 +203,36 @@ export class Engine {
     this.most = pass(MOST, { t0: { value: null }, t1: { value: null }, t2: { value: null }, t3: { value: null }, tDepth: { value: null }, uK: { value: 2 } }, { depthTest: true, depthWrite: true, depthFunc: T.AlwaysDepth });
     this.copy = pass(`precision highp float; uniform sampler2D t; in vec2 vUv; out vec4 o; void main(){ o = texture(t, vUv); }`, { t: { value: null } });
   }
-  setStyle(s) {
-    const was = this.style?.pol ?? ISO; this.style = s; if (this.root && (s.pol ?? ISO) !== was && Math.abs(this.ctl.getPolarAngle() - was) < .02) this.place(this.ctl.getAzimuthalAngle(), s.pol ?? ISO); const e = { sil: 1.6, part: .9, crease: .7, creaseCos: .8, jump: 5, ...s.edge };
-    this.edge = e; const u = { ...this.u, ...uniformsOf(s.uniforms) };
-    this.lamp.set(...(s.light || [-.45, .8, .35])).normalize(); this.light.copy(this.lamp);
-    this.paint?.m.dispose(); this.final?.m.dispose();
-    for (const l of this.layers || []) l.pass.m.dispose(); this.layers = null;
+  /** The shader passes of a style. They are made once and kept, because it is slow to compile them. */
+  passes(s) {
+    const made = this.made.get(s); if (made) return made; const e = { sil: 1.6, part: .9, crease: .7, creaseCos: .8, jump: 5, ...s.edge }, u = { ...this.u, ...uniformsOf(s.uniforms) }; let layers = null;
     if (s.ages) { // a picture in several techniques: each generation of technology is painted by the style of its time
       const own = q => { const z = { sil: 1.6, part: .9, crease: .7, creaseCos: .8, jump: 5, ...q.edge }, set = q.pixel ? this.uLow : this.u, v = { ...set }, k = q.pixel ? 1 : 0; Object.assign(v, { uSil: { value: 1 }, uPart: { value: 1 }, uCrease: { value: 1 }, uCreaseCos: { value: z.creaseCos }, uJump: { value: z.jump } }); return { z, v, low: k }; };
-      this.layers = Object.entries(s.ages).map(([era, q]) => { const { z, v, low } = own(q); Object.assign(v, uniformsOf(q.uniforms)); return { era: +era, z, v, low, pass: pass(LIB + declare(q.uniforms) + q.paint + `layout(location=0) out vec4 o; void main(){ vec2 px = gl_FragCoord.xy; ivec2 p = ivec2(px); if ((int(texelFetch(t2, p, 0).b * 255. + .5) & 127) != ${era} || idAt(p) < .5) discard; G g = sampleG(px); E e = ${q.ownEdges ? 'E(0., 0., 0.)' : 'edges(px, g)'}; o = vec4(paint(g, e, px), 1.); }`, v) }; });
+      layers = Object.entries(s.ages).map(([era, q]) => { const { z, v, low } = own(q); Object.assign(v, uniformsOf(q.uniforms)); return { era: +era, z, v, low, pass: pass(LIB + declare(q.uniforms) + q.paint + `layout(location=0) out vec4 o; void main(){ vec2 px = gl_FragCoord.xy; ivec2 p = ivec2(px); if ((int(texelFetch(t2, p, 0).b * 255. + .5) & 127) != ${era} || idAt(p) < .5) discard; G g = sampleG(px); E e = ${q.ownEdges ? 'E(0., 0., 0.)' : 'edges(px, g)'}; o = vec4(paint(g, e, px), 1.); }`, v) }; });
     }
     const dusk = s.night ? { uDusk: s.night.tint, uDuskA: s.night.amount, uLamp: s.night.lamp } : {}, decl = declare(s.uniforms) + declare(dusk); Object.assign(u, uniformsOf(dusk));
-    this.paint = pass(LIB + decl + s.paint + `layout(location=0) out vec4 o; void main(){ vec2 px = gl_FragCoord.xy; G g = sampleG(px); E e = ${s.ownEdges ? 'E(0., 0., 0.)' : 'edges(px, g)'}; vec3 c = paint(g, e, px); ${s.night ? DUSK : ''} o = vec4(c, 1.); }`, u);
-    this.final = pass(LIB + decl + (s.finish || 'vec3 finish(vec3 c, vec3 glow, vec2 px){ return c; }') + `
+    const paint = pass(LIB + decl + s.paint + `layout(location=0) out vec4 o; void main(){ vec2 px = gl_FragCoord.xy; G g = sampleG(px); E e = ${s.ownEdges ? 'E(0., 0., 0.)' : 'edges(px, g)'}; vec3 c = paint(g, e, px); ${s.night ? DUSK : ''} o = vec4(c, 1.); }`, u);
+    const final = pass(LIB + decl + (s.finish || 'vec3 finish(vec3 c, vec3 glow, vec2 px){ return c; }') + `
       uniform sampler2D tInk; uniform float uGlow; in vec2 vUv; layout(location=0) out vec4 o;
       void main(){ vec3 c = texture(tInk, vUv).rgb, gl = vec3(0.);
         if (uGlow > 0.) { for (int i = 2; i < 7; i++) gl += textureLod(tInk, vUv, float(i)).rgb; gl *= uGlow * .2; }
         o = vec4(finish(c, gl, gl_FragCoord.xy), 1.); }`, { ...u, tInk: { value: null }, uGlow: { value: s.glow || 0 } });
+    const all = { edge: e, paint, final, layers }; this.made.set(s, all); return all;
+  }
+  /** Compile what the first picture in a style needs, while the page goes on. Without this the browser stands still, on some computers for seconds. */
+  ready(s) { const p = this.passes(s); return (p.ready ??= this.basics().then(() => this.warm([p.paint, ...(p.layers || []).map(l => l.pass), p.final]))); }
+  /** Compile passes and use each one once, on a single pixel: a graphics driver does the last part of its work at the first use. One at a time, so that the page can move in between. */
+  async warm(list) {
+    const r = this.r, dot = (this.dot ??= new T.WebGLRenderTarget(1, 1, { depthBuffer: false })); await Promise.all(list.map(q => r.compileAsync(q.s, cam0)));
+    for (const q of list) { const was = r.getRenderTarget(); r.setRenderTarget(dot); r.render(q.s, cam0); r.setRenderTarget(was); r.getContext().flush(); await new Promise(f => setTimeout(f)); }
+  }
+  /** The passes and materials that every drawing uses. The small scene that holds them stays, so that their programs stay too. */
+  basics() {
+    return (this.common ??= (() => { const all = new T.Scene(); for (const m of [this.gMat, this.gMap, this.shadowMat]) all.add(new T.Mesh(quad, m), new T.InstancedMesh(quad, m, 1)); all.add(new Links([[[0, 0, 0], [1, 0, 0]]])); this.kept = all; return Promise.all([this.r.compileAsync(all, cam0), this.warm([this.lay, this.ao, this.sift, this.copy])]); })());
+  }
+  setStyle(s) {
+    const was = this.style?.pol ?? ISO; this.style = s; if (this.root && (s.pol ?? ISO) !== was && Math.abs(this.ctl.getPolarAngle() - was) < .02) this.place(this.ctl.getAzimuthalAngle(), s.pol ?? ISO);
+    this.lamp.set(...(s.light || [-.45, .8, .35])).normalize(); this.light.copy(this.lamp); const { edge, paint, final, layers } = this.passes(s); Object.assign(this, { edge, paint, final, layers });
     this.resize(true); this.touch();
   }
   /** Draw the surfaces of the scene into the buffers. fine: the larger buffers of a style with big pixels. */
@@ -229,18 +243,19 @@ export class Engine {
   resize(force) {
     const c = this.canvas, dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(2, Math.round(c.clientWidth * dpr)), h = Math.max(2, Math.round(c.clientHeight * dpr));
     if (!force && w === this.bw && h === this.bh) return;
-    this.bw = w; this.bh = h; this.w = w / dpr; this.h = h / dpr; this.dpr = dpr; this.r.setSize(w, h, false); // w and h of the engine are css pixels, bw and bh are pixels of the screen
+    if (w !== this.bw || h !== this.bh) this.r.setSize(w, h, false); /* this empties the canvas */ this.bw = w; this.bh = h; this.w = w / dpr; this.h = h / dpr; this.dpr = dpr; // w and h of the engine are css pixels, bw and bh are pixels of the screen
     const s = this.style; let big = s?.pixel; while (big && w * h > this.maxPixels * (big * dpr) ** 2) big++; /* a very large screen gets larger pixels, always whole ones */ let ss = big ? 1 / (big * dpr) : Math.max((s?.ss || 2) / Math.max(1, dpr * .75), s?.ssMin || 0);
     if (!big && w * h * ss * ss > this.maxPixels) ss = Math.sqrt(this.maxPixels / (w * h));
     this.ss = ss; const W = this.W = Math.round(w * ss), H = this.H = Math.round(h * ss), near = { minFilter: T.NearestFilter, magFilter: T.NearestFilter };
-    for (const t of [this.gb, this.fine, this.aoT, this.ink, this.out]) t?.dispose();
-    const buffers = (W, H) => { const t = new T.WebGLRenderTarget(W, H, { count: 4, ...near, depthTexture: new T.DepthTexture(W, H, T.UnsignedIntType) }); t.textures[1].type = T.HalfFloatType; return t; }, finer = (W, H) => { const k = [3, 2].find(k => W * H * k * k < this.maxPixels * 1.3 && Math.max(W, H) * k <= this.r.capabilities.maxTextureSize); return k ? buffers(W * k, H * k) : null; }; // a slow graphics chip does without the finer buffers
-    this.gb = buffers(W, H); this.fine = s?.pixel ? finer(W, H) : null;
-    this.aoT = new T.WebGLRenderTarget(W >> 1 || 1, H >> 1 || 1, { depthBuffer: false });
-    this.ink = new T.WebGLRenderTarget(W, H, { depthBuffer: false, ...near });
-    this.out = new T.WebGLRenderTarget(W, H, { depthBuffer: false, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter, magFilter: s?.pixel ? T.NearestFilter : T.LinearFilter });
-    for (const t of [this.gbLow, this.fineLow, this.inkLow]) t?.dispose(); this.gbLow = null; const k = Object.values(s?.ages || {}).find(q => q.pixel)?.pixel; if (k) {
-      const lw = Math.round(w / k / dpr), lh = Math.round(h / k / dpr); this.gbLow = buffers(lw, lh); this.fineLow = finer(lw, lh); this.inkLow = new T.WebGLRenderTarget(lw, lh, { depthBuffer: false, ...near }); }
+    /* Two styles with the same size of picture share their buffers: it is slow to make them. */ const old = this.held || new Map(), held = (this.held = new Map()), hold = (name, w, h, make) => { const key = `${name} ${w} ${h}`, t = old.get(key) || make(); old.delete(key); held.set(key, t); return t; };
+    const buffers = (name, W, H) => hold(name, W, H, () => { const t = new T.WebGLRenderTarget(W, H, { count: 4, ...near, depthTexture: new T.DepthTexture(W, H, T.UnsignedIntType) }); t.textures[1].type = T.HalfFloatType; return t; }), finer = (name, W, H) => { const k = [3, 2].find(k => W * H * k * k < this.maxPixels * 1.3 && Math.max(W, H) * k <= this.r.capabilities.maxTextureSize); return k ? buffers(name, W * k, H * k) : null; }; // a slow graphics chip does without the finer buffers
+    this.gb = buffers('gb', W, H); this.fine = s?.pixel ? finer('fine', W, H) : null;
+    this.aoT = hold('ao', W, H, () => new T.WebGLRenderTarget(W >> 1 || 1, H >> 1 || 1, { depthBuffer: false }));
+    this.ink = hold('ink', W, H, () => new T.WebGLRenderTarget(W, H, { depthBuffer: false, ...near }));
+    this.out = hold(s?.pixel ? 'out-pixel' : 'out', W, H, () => new T.WebGLRenderTarget(W, H, { depthBuffer: false, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter, magFilter: s?.pixel ? T.NearestFilter : T.LinearFilter }));
+    this.gbLow = this.fineLow = this.inkLow = null; const k = Object.values(s?.ages || {}).find(q => q.pixel)?.pixel; if (k) {
+      const lw = Math.round(w / k / dpr), lh = Math.round(h / k / dpr); this.gbLow = buffers('low', lw, lh); this.fineLow = finer('fine-low', lw, lh); this.inkLow = hold('ink-low', lw, lh, () => new T.WebGLRenderTarget(lw, lh, { depthBuffer: false, ...near })); }
+    for (const t of old.values()) t.dispose();
     this.fit(); this.touch();
   }
   /** content: { root, view:{target,height,az,pol}, radius } */

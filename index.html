@@ -22,6 +22,41 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Source+Code+Pro:wght@400;600&family=Jersey+20&family=Chakra+Petch:wght@400;500;600&family=Michroma&family=Jost:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="src/app.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<!-- preload: made by tools/preload.mjs -->
+<link rel="modulepreload" href="src/app.js">
+<link rel="modulepreload" href="src/core/engine.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/controls/OrbitControls.js">
+<link rel="modulepreload" href="src/core/glsl.js">
+<link rel="modulepreload" href="src/core/labels.js">
+<link rel="modulepreload" href="src/core/wheel.js">
+<link rel="modulepreload" href="src/core/kit.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/utils/BufferGeometryUtils.js">
+<link rel="modulepreload" href="src/core/seams.js">
+<link rel="modulepreload" href="src/core/once.js">
+<link rel="modulepreload" href="src/core/geo.js">
+<link rel="modulepreload" href="src/core/callouts.js">
+<link rel="modulepreload" href="src/graph/letters.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/hershey@2.1.7/src/rowmans.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/hershey@2.1.7/src/characterNumbers.js">
+<link rel="modulepreload" href="src/styles/index.js">
+<link rel="modulepreload" href="src/scenes/index.js">
+<link rel="modulepreload" href="src/core/doors.js">
+<link rel="modulepreload" href="src/core/tech.js">
+<link rel="modulepreload" href="src/parts/index.js">
+<link rel="modulepreload" href="src/styles/ages.js">
+<link rel="modulepreload" href="src/styles/plate.js">
+<link rel="modulepreload" href="src/styles/engraving.js">
+<link rel="modulepreload" href="src/styles/flyer.js">
+<link rel="modulepreload" href="src/styles/manual.js">
+<link rel="modulepreload" href="src/styles/phosphor.js">
+<link rel="modulepreload" href="src/styles/satellite.js">
+<link rel="modulepreload" href="src/styles/sixteen.js">
+<script>/* the first page is the globe: ask for its files too */
+if (/^(#world.*)?$/.test(location.hash) && !/[?&]scene=(?!world)/.test(location.search)) for (const [rel, list] of [['modulepreload', ["src/scenes/world.js","src/live/status.js","src/board.js","src/scenes/hubs.js","src/core/sun.js","src/core/routes.js","src/scenes/backbones.js","src/core/nets.js","src/core/media.js"]], ['preload', ['world.json', 'hubs.json', 'backbones.json', 'status.json', 'earth/index.json', 'places/index.json', 'companies/index.json', ...['wireless', 'wired', 'computing', 'software', 'basics'].map(f => `tech/${f}.json`), ...['color', 'night'].map(f => `earth/${f}${innerWidth < 900 ? '-s' : ''}.jpg`)].map(f => 'data/' + f)]]) for (const href of list) document.head.append(Object.assign(document.createElement('link'), { rel, href, ...(rel === 'preload' && { as: 'fetch', crossOrigin: 'anonymous' }) }));
+</script>
+<!-- /preload -->
 </head>
 <body>
 <main id="stage"><canvas id="view" aria-label="Isometric 3D drawing. Drag to move, or to turn the globe. Scroll or pinch to come closer. Right-drag to turn. Slide two fingers to turn the globe or to move over a company or a diagram. Click a thing or its label to go to its page."></canvas><div id="tip" hidden></div></main>
