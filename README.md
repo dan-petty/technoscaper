@@ -12,7 +12,7 @@ Technoscaper is a 3D world of technology that you can explore in a browser. It s
 | Signals | Twelve ways to carry a signal. The pulses move at their real relative speed |
 | Section | 20 real places as 3D maps, with their data centers, cables and masts |
 | Company | The technology of seven large companies, from public records. The area of a block is its published size |
-| Assembly | 23 machines that you can take apart |
+| Assembly | 23 machines that you can take apart, with a list of their parts. Click a part to read what it does |
 | Diagram | Your Mermaid flowchart as a 3D drawing |
 
 ## Start it
