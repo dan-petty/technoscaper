@@ -45,12 +45,12 @@
  },
  "doors": { "broker": "tech:event-log", "consumers": "tech:serverless", "lake": "diagram:cloud-lake" },
  "how": [
-  { "text": "The customer places an order. The shop stores it and publishes one event to the topic.", "ref": 0 },
-  { "text": "Pub/Sub puts a copy of the event into each subscription. The shop does not wait for the readers.", "ref": 1 },
-  { "text": "For a push subscription, Pub/Sub sends the event to the service as a web request.", "ref": 2 },
-  { "text": "The service does its work and answers with a success code. Only then does Pub/Sub remove the message for this subscription.", "ref": 2 },
-  { "text": "Without this answer in time, Pub/Sub sends the message again. After about five attempts, it moves the message to the dead-letter topic.", "ref": 3 },
-  { "text": "A new team adds a subscription and gets all events from then on. Nobody changes the shop.", "ref": 1 }
+  { "text": "The customer places an order. The shop stores it and publishes one event to the topic.", "ref": 0, "on": ["user", "user>shop", "shop", "shop>topic", "topic"] },
+  { "text": "Pub/Sub puts a copy of the event into each subscription. The shop does not wait for the readers.", "ref": 1, "on": ["topic", "topic>billsub", "topic>shipsub", "topic>lakesub"] },
+  { "text": "For a push subscription, Pub/Sub sends the event to the service as a web request.", "ref": 2, "on": ["billsub>bill", "bill", "shipsub>ship", "ship"] },
+  { "text": "The service does its work and answers with a success code. Only then does Pub/Sub remove the message for this subscription.", "ref": 2, "on": ["consumers", "bill>invoices", "ship>carrier", "billsub", "shipsub"] },
+  { "text": "Without this answer in time, Pub/Sub sends the message again. After about five attempts, it moves the message to the dead-letter topic.", "ref": 3, "on": ["shipsub", "shipsub>ship", "shipsub>dead", "dead"] },
+  { "text": "A new team adds a subscription and gets all events from then on. Nobody changes the shop.", "ref": 1, "on": ["topic", "topic>lakesub", "lakesub", "lakesub>lake"] }
  ],
  "quirks": [
   { "text": "A new subscription gets only messages that come after its creation. If nobody uses a subscription for 31 days, Pub/Sub deletes it by default, together with the messages that wait in it. A test system that is off for more than a month can lose messages this way.", "ref": 1 },

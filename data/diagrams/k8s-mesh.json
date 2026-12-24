@@ -56,12 +56,12 @@
  },
  "doors": {"ctl": "tech:service-mesh", "podA": "diagram:k8s-pod", "way": "diagram:k8s-traffic"},
  "how": [
-  {"text": "The control plane reads services and rules from the Kubernetes API and sends them to the proxies.", "ref": 0},
-  {"text": "It is also a certificate authority: each workload gets a certificate with the name of its service account.", "ref": 3},
-  {"text": "In the sidecar design, both proxies show their certificates to each other. This is mutual TLS (mTLS): encrypted, and both ends are known.", "ref": 6},
-  {"text": "In the ambient design, the node proxies build the encrypted tunnel for the Pods of their nodes.", "ref": 5},
-  {"text": "When the called service has a waypoint proxy, the request goes through it for the rules that need HTTP.", "ref": 5},
-  {"text": "All proxies report metrics, so every service has the same basic numbers without new code.", "ref": 3}
+  {"text": "The control plane reads services and rules from the Kubernetes API and sends them to the proxies.", "ref": 0, "on": ["ctl", "ctl>px1", "ctl>px2", "ctl>n1", "ctl>n2", "ctl>way"]},
+  {"text": "It is also a certificate authority: each workload gets a certificate with the name of its service account.", "ref": 3, "on": ["ctl", "shop", "cart", "order", "pay"]},
+  {"text": "In the sidecar design, both proxies show their certificates to each other. This is mutual TLS (mTLS): encrypted, and both ends are known.", "ref": 6, "on": ["px1", "px1>px2", "px2"]},
+  {"text": "In the ambient design, the node proxies build the encrypted tunnel for the Pods of their nodes.", "ref": 5, "on": ["n1", "n1>way", "way>n2", "n2"]},
+  {"text": "When the called service has a waypoint proxy, the request goes through it for the rules that need HTTP.", "ref": 5, "on": ["n1>way", "way", "way>n2", "n2>pay", "pay"]},
+  {"text": "All proxies report metrics, so every service has the same basic numbers without new code.", "ref": 3, "on": ["px1", "px2", "n1", "way", "n2"]}
  ],
  "quirks": [
   {"text": "In the sidecar design, a new label on a namespace does not change running Pods. A Pod gets its proxy only when it is created, so you must restart all Pods first.", "ref": 3},

@@ -52,14 +52,14 @@
   "wall": {"text": "A NetworkPolicy lists the connections that a selected Pod may have. The network plugin enforces it.", "ref": 7},
   "db": {"text": "When a policy selects this Pod for incoming traffic, only the listed sources can connect.", "ref": 7}
  },
- "doors": {"etcd": "tech:consensus", "web": "diagram:k8s-pod", "wall": "diagram:k8s-network", "user": "diagram:cloud-identity", "net": "diagram:k8s-network", "authn": "tech:tls"},
+ "doors": {"etcd": "tech:consensus", "web": "diagram:k8s-pod", "wall": "diagram:k8s-network", "user": "diagram:cloud-identity", "net": "diagram:k8s-network", "authn": "tech:tls", "authz": "diagram:cloud-identity", "admit": "diagram:k8s-apply", "kms": "tech:public-cloud"},
  "how": [
-  {"text": "A user or a Pod opens an encrypted connection (TLS, Transport Layer Security) to the API server and shows a certificate or a token.", "ref": 0},
-  {"text": "Authentication turns it into a user name and groups.", "ref": 0},
-  {"text": "Authorization looks for a permission. With RBAC, a role must allow the action, because everything else is refused.", "ref": 2},
-  {"text": "For a change, admission checks the object itself: first the controllers that can change it, then the ones that only accept or refuse it.", "ref": 8},
-  {"text": "The API server encrypts the types of object that you configured, and writes to etcd.", "ref": 5},
-  {"text": "At run time, the network plugin applies the network policies to each connection between Pods.", "ref": 7}
+  {"text": "A user or a Pod opens an encrypted connection (TLS, Transport Layer Security) to the API server and shows a certificate or a token.", "ref": 0, "on": ["user", "user>authn", "web", "web>authn", "checks"]},
+  {"text": "Authentication turns it into a user name and groups.", "ref": 0, "on": ["user>authn", "web>authn", "authn"]},
+  {"text": "Authorization looks for a permission. With RBAC, a role must allow the action, because everything else is refused.", "ref": 2, "on": ["authz", "authz>rbac", "rbac"]},
+  {"text": "For a change, admission checks the object itself: first the controllers that can change it, then the ones that only accept or refuse it.", "ref": 8, "on": ["admit", "admit>vap", "vap", "admit>pss", "pss"]},
+  {"text": "The API server encrypts the types of object that you configured, and writes to etcd.", "ref": 5, "on": ["enc", "enc>kms", "kms", "enc>etcd", "etcd"]},
+  {"text": "At run time, the network plugin applies the network policies to each connection between Pods.", "ref": 7, "on": ["web", "web>wall", "wall", "wall>db", "db"]}
  ],
  "quirks": [
   {"text": "A person who may create Pods in a namespace can read every Secret of that namespace, even without the right to read Secrets. A new Pod can mount any of them and show the content.", "ref": 9},

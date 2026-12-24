@@ -1,0 +1,68 @@
+{
+ "id": "run-nytimes",
+ "name": "The New York Times: developer platform",
+ "group": "cases",
+ "asOf": "2026-12-24",
+ "what": "One platform carries most container services of The New York Times. More than a hundred teams share it. A form makes a new service, and Argo CD brings each change from Git to the clusters. The idea: each team has two borders, its own namespaces on shared clusters and its own cloud accounts.",
+ "text": [
+  "flowchart LR",
+  "  subgraph path [From code to clusters]",
+  "    scaf[Scaffolder] -->|create| repo[Service repository]",
+  "    repo -.->|watch Git| argo[Argo CD]",
+  "    repo --> ci[Hosted CI]",
+  "  end",
+  "  argo -->|sync| pods",
+  "  subgraph fleet [Border 1: shared clusters]",
+  "    gw[Ingress gateway] --> mesh[Ambient mesh]",
+  "    mesh --> pods[Service Pods]",
+  "    oper[Tenant Operator] -->|namespaces| pods",
+  "  end",
+  "  pods -->|identity| acct",
+  "  subgraph accounts [Border 2: cloud accounts]",
+  "    acct[Team accounts]",
+  "  end",
+  "  factory[Account factory] -->|create| acct",
+  "  factory -->|Tenant in Git| oper",
+  "  readers[Readers] --> cdn[CDN]",
+  "  cdn --> gw",
+  "  acct@{ shape: procs }"
+ ],
+ "draw": {"scaf": "wrench", "repo": "branch", "ci": "gear", "argo": "loop", "gw": "gateway", "mesh": "hub", "pods": "pods", "oper": "controller", "factory": "factory", "acct": "safe", "readers": "browser", "cdn": "globe"},
+ "notes": {
+  "readers": {"text": "People who read the news. A breaking-news alert can multiply the traffic of a service within minutes.", "ref": 0},
+  "cdn": {"text": "A content delivery network (CDN). It answers from its cache and sends the other requests to a region that is healthy.", "ref": 0},
+  "path": {"text": "The way of a service. An engineer fills in one form, and after that each change is a change in Git.", "ref": 0},
+  "scaf": {"text": "A form and an API (an interface for programs) that make a new service from templates: code, build steps and routes. No ticket is necessary.", "ref": 0},
+  "repo": {"text": "Holds the code and the version of the platform chart. A chart is a package of Kubernetes settings for Helm, a package manager.", "ref": 0},
+  "ci": {"text": "Continuous integration (CI): a hosted service that builds and tests the code and puts the container image into a registry.", "ref": 0},
+  "argo": {"text": "Compares the files in Git with the clusters and applies the difference. It runs on clusters of its own. If it stops, the services still run.", "ref": 0},
+  "accounts": {"text": "The second border. What a team owns stays in its accounts: databases, buckets, queues, cloud roles and the bill.", "ref": 0},
+  "factory": {"text": "Creates the two accounts of a new team with a baseline of settings. This sends an event, which leads to a Tenant object in Git.", "ref": 0},
+  "acct": {"text": "Each team has two accounts: one for development and staging, and one for production. The team manages its own resources there.", "ref": 0},
+  "fleet": {"text": "The first border. A small fleet of Kubernetes clusters serves all teams. Each team has its own namespaces, which are named areas of a cluster.", "ref": 0},
+  "gw": {"text": "The one entrance of a region for public traffic, built on the Envoy proxy. The routes come with each service, in its chart.", "ref": 0},
+  "mesh": {"text": "Istio in ambient mode: one proxy on each node and one for each namespace. They encrypt the traffic and check who sends it.", "ref": 0},
+  "pods": {"text": "The running services. Pods of many teams share one node, so an IP address does not tell which team sends a request.", "ref": 0},
+  "oper": {"text": "A tenant is one team. This controller, which the company wrote, turns a Tenant object into namespaces, access rights and policies.", "ref": 0}
+ },
+ "doors": {"cdn": "diagram:cloud-cdn", "repo": "tech:git", "ci": "diagram:cloud-delivery", "argo": "diagram:k8s-gitops", "factory": "diagram:cloud-landing-zone", "gw": "diagram:k8s-traffic", "mesh": "diagram:k8s-mesh", "oper": "diagram:k8s-operator"},
+ "how": [
+  {"text": "Start: an engineer fills in a form. The scaffolder makes a repository with the code, the build steps and a fixed version of the platform chart.", "ref": 0, "on": ["scaf", "scaf>repo", "repo"]},
+  {"text": "Tenant: a new team first gets two cloud accounts from the account factory. This sends an event, which leads to a Tenant object in Git, and the Tenant Operator makes the namespaces.", "ref": 0, "on": ["factory", "factory>acct", "factory>oper", "oper", "oper>pods"]},
+  {"text": "Build: the CI service builds the container image and puts it into a registry.", "ref": 0, "on": ["repo", "repo>ci", "ci"]},
+  {"text": "Deploy: Argo CD sees the change in Git and brings it to the clusters of each environment, in each region of the service.", "ref": 0, "on": ["repo>argo", "argo", "argo>pods", "pods"]},
+  {"text": "Release: a service can opt in to a canary release. Then Argo Rollouts, another tool, moves traffic to the new version in steps through the mesh. When its checks fail, it stops the release without a person.", "ref": 0, "on": ["mesh", "mesh>pods", "pods"]},
+  {"text": "Serve: a request of a reader goes through the CDN, the gateway of a healthy region and the mesh to the service.", "ref": 0, "on": ["readers>cdn", "cdn>gw", "gw>mesh", "mesh>pods"]},
+  {"text": "Data: the service reaches the databases of its team in the cloud account. The proof is its workload identity, not its network address.", "ref": 0, "on": ["pods", "pods>acct", "acct"]}
+ ],
+ "quirks": [
+  {"text": "The proxies of the service mesh once used about a third of the production CPU, because each Pod had its own. The company says that shared proxies cut this to less than 7 percent. About 630 proxies for the namespaces took the place of about 10,000 proxies in the Pods.", "ref": 0},
+  {"text": "In breaking news, readers can come faster than new nodes can start. So a service can opt in to start more Pods when the newsroom publishes, and not only when the load goes up. KEDA, an autoscaler that reacts to events, does this.", "ref": 0},
+  {"text": "To empty a region, the platform team only removes it from the routing. It restores no cluster. This helps a service only when it has copies in two or more regions, and its data does not move with it.", "ref": 0}
+ ],
+ "see": ["cloud-landing-zone", "k8s-gitops", "k8s-mesh", "k8s-rollout", "k8s-scaling"],
+ "tech": ["kubernetes", "git", "containers", "service-mesh", "cdn", "public-cloud"],
+ "refs": [
+  {"title": "Shared Clusters, Separate Accounts: The New York Times's Multi-Tenant Developer Platform in the Public Cloud (The New York Times)", "publisher": "CNCF", "url": "https://endusers.cncf.io/architectures/nytimes-developer-platform/", "licence": "CC BY 4.0", "read": "2026-12-24"}
+ ]
+}

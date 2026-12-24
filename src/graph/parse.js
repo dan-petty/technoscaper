@@ -5,7 +5,7 @@
 //   type       'flowchart' or 'architecture'
 //   title      text, or ''
 //   direction  'TB', 'BT', 'LR' or 'RL'; null for architecture, where each edge names its sides
-//   nodes      { id, label, shape, icon, group }          group: a group id, or null
+//   nodes      { id, label, shape, icon, group, dashed }  group: a group id, or null; dashed: its border is dashed
 //   edges      { from, to, label, line, fromEnd, toEnd, fromSide, toSide }
 //              from and to can name a group, not only a node
 //   groups     { id, label, icon, parent }                parent: a group id, or null
@@ -48,6 +48,7 @@ export async function parse(text) {
 const readFlowchart = (db) => ({
   direction: db.getDirection(),
   vertices: [...db.getVertices().values()],
+  classes: db.getClasses(),
   edges: db.getEdges(),
   subgraphs: db.getSubGraphs(),
 });
@@ -60,7 +61,8 @@ const readArchitecture = (db) => ({
   edges: db.getEdges(),
 });
 
-function fromFlowchart({ direction, vertices, edges, subgraphs }, title) {
+function fromFlowchart({ direction, vertices, classes, edges, subgraphs }, title) {
+  const looks = (v) => [...(v.styles ?? []), ...(v.classes ?? []).flatMap((c) => classes?.get(c)?.styles ?? [])];
   const groupIds = new Set(subgraphs.map((s) => s.id));
   const parent = parents(subgraphs);
   return {
@@ -78,6 +80,7 @@ function fromFlowchart({ direction, vertices, edges, subgraphs }, title) {
           shape: SHORT_NAME.get(v.type ?? 'square') ?? v.type,
           icon: v.icon ?? icon,
           group: parent.get(v.id) ?? null,
+          dashed: looks(v).some((s) => /^\s*stroke-dasharray\s*:\s*[1-9]/.test(s)),
         };
       }),
     edges: edges.map((e) => {

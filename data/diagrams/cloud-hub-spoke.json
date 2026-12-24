@@ -45,11 +45,11 @@
  },
  "doors": {"office": "diagram:cloud-hybrid", "gw": "diagram:cloud-hybrid", "dns": "tech:dns", "hub": "diagram:cloud-landing-zone"},
  "how": [
-  {"text": "Each spoke is joined to the hub. In Azure this is often a network peering, a direct link between two private networks.", "ref": 0},
-  {"text": "A route in each spoke sends all traffic for other places to the firewall in the hub.", "ref": 0},
-  {"text": "The firewall checks the connection. If a rule allows it, the traffic goes on to the internet, to the office or to another spoke.", "ref": 0},
-  {"text": "Traffic for the office leaves through the gateway. Traffic from the office comes in the same way and passes the firewall too.", "ref": 0},
-  {"text": "In AWS, a transit gateway can do the work of the hub. It is a managed router for the networks of one region.", "ref": 2}
+  {"text": "Each spoke is joined to the hub. In Azure this is often a network peering, a direct link between two private networks.", "ref": 0, "on": ["shop", "pay", "test", "hub"]},
+  {"text": "A route in each spoke sends all traffic for other places to the firewall in the hub.", "ref": 0, "on": ["shopweb>fw", "payapp>fw", "testapp>fw", "fw"]},
+  {"text": "The firewall checks the connection. If a rule allows it, the traffic goes on to the internet, to the office or to another spoke.", "ref": 0, "on": ["fw", "fw>net", "net", "fw>gw", "gw>office"]},
+  {"text": "Traffic for the office leaves through the gateway. Traffic from the office comes in the same way and passes the firewall too.", "ref": 0, "on": ["office", "gw>office", "gw", "fw>gw", "fw"]},
+  {"text": "In AWS, a transit gateway can do the work of the hub. It is a managed router for the networks of one region.", "ref": 2, "on": ["hub"]}
  ],
  "quirks": [
   {"text": "Two spokes that are joined to the same hub still cannot talk to each other. A peering connects only its two networks and passes nothing on. The hub needs a firewall or a router, and each spoke needs a route to it.", "ref": 0},

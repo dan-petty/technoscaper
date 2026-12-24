@@ -53,12 +53,12 @@
  },
  "doors": { "edge": "diagram:cloud-cdn", "net": "tech:cdn", "region": "diagram:cloud-regions", "db": "tech:relational-database" },
  "how": [
-  { "text": "The browser connects to the closest Front Door location. If a firewall policy is on, the rules are checked there first.", "ref": 2 },
-  { "text": "When this location has a fresh copy, Front Door answers at once. If not, it gets the file from Blob Storage or sends the request to the region.", "ref": 2 },
-  { "text": "Application Gateway forwards the request through Private Link, a private way into App Service. The application has no public entrance.", "ref": 0 },
-  { "text": "An instance in one of the zones does the work. It looks in the cache first; if the data is not there, it reads the database and fills the cache.", "ref": 9 },
-  { "text": "The database commits each change on the primary and on the standby.", "ref": 7 },
-  { "text": "When the primary fails, the service promotes the standby in about 60 to 120 seconds and changes the DNS record. The application keeps the same address but must connect again.", "ref": 7 }
+  { "text": "The browser connects to the closest Front Door location. If a firewall policy is on, the rules are checked there first.", "ref": 2, "on": ["user", "user>edge", "edge", "edge>waf", "waf"] },
+  { "text": "When this location has a fresh copy, Front Door answers at once. If not, it gets the file from Blob Storage or sends the request to the region.", "ref": 2, "on": ["edge", "edge>files", "files", "edge>lb", "lb"] },
+  { "text": "Application Gateway forwards the request through Private Link, a private way into App Service. The application has no public entrance.", "ref": 0, "on": ["lb", "lb>app1", "app1", "lb>app2", "app2"] },
+  { "text": "An instance in one of the zones does the work. It looks in the cache first; if the data is not there, it reads the database and fills the cache.", "ref": 9, "on": ["app1", "app1>cache", "cache", "app1>db", "db"] },
+  { "text": "The database commits each change on the primary and on the standby.", "ref": 7, "on": ["db", "db>standby", "standby"] },
+  { "text": "When the primary fails, the service promotes the standby in about 60 to 120 seconds and changes the DNS record. The application keeps the same address but must connect again.", "ref": 7, "on": ["db", "standby", "app"] }
  ],
  "quirks": [
   { "text": "A new firewall policy for Front Door blocks nothing. It starts in detection mode, which only writes a log. You must change it to prevention mode before it stops an attack.", "ref": 4 },

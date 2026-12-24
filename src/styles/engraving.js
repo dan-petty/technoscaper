@@ -152,7 +152,7 @@ export default {
   // The second ink is printed a little off the black plate.
   float spot(vec2 px, vec2 q){
     ivec2 p = ivec2(px + vec2(-1.5, 1.1) * uPx); float id = idAt(p); if (id < .5) return 0.; int k = int(texelFetch(t0, clamp(p, ivec2(0), ivec2(uRes) - 1), 0).a * 255. + .5), a = k & 15;
-    if ((k >> 4) == SIGNAL || a == 1 || a == 4 || (id >= uHot.x && id < uHot.y)) return 1.;
+    if ((k >> 4) == SIGNAL || a == 1 || a == 4 || lit(id)) return 1.;
     return a == 2 ? hatch(q.x + q.y, .5, 5.) : a == 3 ? stipple(px, .4, 4.) : 0.;
   }
 

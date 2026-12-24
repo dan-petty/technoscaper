@@ -35,13 +35,13 @@
   "plugin": { "text": "Software that follows the Container Network Interface (CNI). It is required, and you select it: Kubernetes has no plugin of its own.", "ref": 6 },
   "shop": { "text": "Sees the real address of the web Pod as the sender.", "ref": 3 }
  },
- "doors": { "web": "diagram:k8s-pod", "shop": "diagram:k8s-pod", "dns": "tech:dns", "node1": "diagram:k8s-cluster", "slices": "diagram:k8s-traffic", "netpol": "diagram:k8s-security", "filter": "diagram:k8s-security" },
+ "doors": { "web": "diagram:k8s-pod", "shop": "diagram:k8s-pod", "dns": "tech:dns", "node1": "diagram:k8s-cluster", "slices": "diagram:k8s-traffic", "netpol": "diagram:k8s-security", "filter": "diagram:k8s-security", "rules": "diagram:k8s-traffic" },
  "how": [
-  { "text": "When a Pod starts, the container runtime calls the network plugin. The plugin makes a network interface in the Pod and gives it an address.", "ref": 7 },
-  { "text": "The web Pod asks the cluster DNS for the name of the Service and gets the Service IP.", "ref": 5 },
-  { "text": "The web Pod opens a connection to the Service IP. The rules on its own node pick one ready Pod and change the destination address.", "ref": 3 },
-  { "text": "The Pod network carries the packets to the node of that Pod. No proxy and no address translation is necessary for this part.", "ref": 4 },
-  { "text": "On that node, the policy filter checks if a NetworkPolicy permits the connection. Then the packets reach the shop Pod.", "ref": 1 }
+  { "text": "When a Pod starts, the container runtime calls the network plugin. The plugin makes a network interface in the Pod and gives it an address.", "ref": 7, "on": ["plugin", "shop"] },
+  { "text": "The web Pod asks the cluster DNS for the name of the Service and gets the Service IP.", "ref": 5, "on": ["web", "web>dns", "dns"] },
+  { "text": "The web Pod opens a connection to the Service IP. The rules on its own node pick one ready Pod and change the destination address.", "ref": 3, "on": ["web", "web>rules", "rules", "rules>net"] },
+  { "text": "The Pod network carries the packets to the node of that Pod. No proxy and no address translation is necessary for this part.", "ref": 4, "on": ["net", "net>filter", "node2"] },
+  { "text": "On that node, the policy filter checks if a NetworkPolicy permits the connection. Then the packets reach the shop Pod.", "ref": 1, "on": ["netpol", "filter", "filter>shop", "shop"] }
  ],
  "quirks": [
   { "text": "A NetworkPolicy without a plugin that supports it does nothing. The API server accepts the object and gives no error, so the cluster looks protected but is open. Test each policy with a connection that must fail.", "ref": 1 },

@@ -13,7 +13,7 @@ Technoscaper is a 3D world of technology that you can explore in a browser. It s
 | Section | 20 real places and 36 head offices as 3D maps, with their data centers, cables and masts. The map of a head office highlights the buildings of the company |
 | Company | The technology of 36 companies, from public records: the 25 largest of the Nasdaq-100 and the 25 largest of the technology sector of the S&P 500. The area of a block is its published size. An overview compares all companies and shows who works with whom |
 | Assembly | 23 machines that you can take apart, with a list of their parts. Click a part to read what it does |
-| Diagram | Your Mermaid flowchart as a 3D drawing, and 31 reference diagrams for Kubernetes and the cloud, with their sources. Each box has a small model of its device or the usual symbol for it. A list explains each box |
+| Diagram | Your Mermaid flowchart as a 3D drawing, 31 reference diagrams for Kubernetes and the cloud, and 13 systems that real companies run, with their sources. Choose a step of "How it works", and its path lights up. Each box has a small model of its device or the usual symbol for it. A list explains each box |
 
 ## Start it
 
@@ -57,6 +57,8 @@ The page is plain JavaScript modules. It has no build step.
 | `tools/` | The local server, the picture tool and the scripts that make the maps, the site list and the status snapshot |
 
 The renderer draws the scene once into a set of buffers: surface, depth, object number and light. A style is a small shader that turns these buffers into a drawing. Thus each scene works in each style.
+
+The Diagram scene reads plain Mermaid. The shape `procs` or `docs` puts a box on a pile of plates: there are many of it. The style `stroke-dasharray` gives a box a dashed frame: it is only planned.
 
 The label solver looks at the finished picture. It finds the empty paper near each part and places all labels together, so that lines do not cross and text stays clear of the drawing.
 

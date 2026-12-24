@@ -47,12 +47,12 @@
  },
  "doors": { "client": "tech:world-wide-web", "dns": "tech:dns", "pod1": "diagram:k8s-pod", "pod2": "diagram:k8s-pod", "svc": "diagram:k8s-network", "ctrl": "diagram:k8s-operator" },
  "how": [
-  { "text": "The client asks DNS for the host name and gets the address of the Gateway.", "ref": 0 },
-  { "text": "The client opens a connection to that address. The load balancer passes it to a Gateway proxy.", "ref": 1 },
-  { "text": "The proxy finds the listener for the port and the host name, and usually ends the TLS encryption there.", "ref": 3 },
-  { "text": "The proxy compares the request with the HTTPRoute rules and selects a Service.", "ref": 0 },
-  { "text": "The proxy sends the request to a ready Pod of that Service. Here, the addresses come from the EndpointSlices. Some products use the Service IP instead.", "ref": 0 },
-  { "text": "When a Pod starts, stops or is not ready, its EndpointSlice changes, and the controller updates the proxy.", "ref": 2 }
+  { "text": "The client asks DNS for the host name and gets the address of the Gateway.", "ref": 0, "on": ["client", "client>dns", "dns"] },
+  { "text": "The client opens a connection to that address. The load balancer passes it to a Gateway proxy.", "ref": 1, "on": ["client", "client>lb", "lb", "lb>proxy", "proxy"] },
+  { "text": "The proxy finds the listener for the port and the host name, and usually ends the TLS encryption there.", "ref": 3, "on": ["proxy", "gw"] },
+  { "text": "The proxy compares the request with the HTTPRoute rules and selects a Service.", "ref": 0, "on": ["proxy", "route", "route>svc", "svc"] },
+  { "text": "The proxy sends the request to a ready Pod of that Service. Here, the addresses come from the EndpointSlices. Some products use the Service IP instead.", "ref": 0, "on": ["proxy", "proxy>pod1", "pod1", "slice"] },
+  { "text": "When a Pod starts, stops or is not ready, its EndpointSlice changes, and the controller updates the proxy.", "ref": 2, "on": ["pod2", "slice", "slice>ctrl", "ctrl", "ctrl>proxy"] }
  ],
  "quirks": [
   { "text": "Ingress NGINX, for years the entry of many clusters, is retired. Its repository has been read-only since March 24, 2026: no new releases and no security fixes. Existing installations still run, so check your clusters for them. The project tells people to use an implementation of the Gateway API.", "ref": 4 },

@@ -47,12 +47,12 @@
  },
  "doors": { "plane": "diagram:k8s-ha", "node": "diagram:k8s-cluster", "scaler": "diagram:k8s-scaling", "app": "diagram:k8s-pod", "rules": "diagram:k8s-security", "etcd": "tech:consensus", "lb": "diagram:k8s-traffic", "data": "diagram:k8s-storage" },
  "how": [
-  { "text": "You ask for a cluster. On EKS, each cluster gets a control plane of its own over three Availability Zones, and AWS replaces failed parts.", "ref": 1 },
-  { "text": "Your team sends the wanted state to the address of the API server, for example with kubectl.", "ref": 7 },
-  { "text": "Nodes start as virtual machines. On EKS with managed node groups, they are in your own account.", "ref": 5 },
-  { "text": "An agent on each node, the kubelet, reads its work from the API server and starts your Pods.", "ref": 7 },
-  { "text": "When a Pod finds no free node, the autoscaler adds one. When the load goes down, it removes nodes.", "ref": 0 },
-  { "text": "A new Kubernetes version comes in two steps: first the control plane, then the nodes. EKS recommends the same version on both.", "ref": 5 }
+  { "text": "You ask for a cluster. On EKS, each cluster gets a control plane of its own over three Availability Zones, and AWS replaces failed parts.", "ref": 1, "on": ["plane"] },
+  { "text": "Your team sends the wanted state to the address of the API server, for example with kubectl.", "ref": 7, "on": ["admin", "admin>api", "api"] },
+  { "text": "Nodes start as virtual machines. On EKS with managed node groups, they are in your own account.", "ref": 5, "on": ["node"] },
+  { "text": "An agent on each node, the kubelet, reads its work from the API server and starts your Pods.", "ref": 7, "on": ["node", "node>api", "api", "node>app", "app"] },
+  { "text": "When a Pod finds no free node, the autoscaler adds one. When the load goes down, it removes nodes.", "ref": 0, "on": ["app", "scaler", "scaler>node", "node"] },
+  { "text": "A new Kubernetes version comes in two steps: first the control plane, then the nodes. EKS recommends the same version on both.", "ref": 5, "on": ["plane", "node"] }
  ],
  "quirks": [
   { "text": "When you update an EKS cluster to a new version, managed node groups keep the old version. The word managed does not mean automatic here: the update of the nodes is a second step that you start.", "ref": 5 },

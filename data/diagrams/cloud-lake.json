@@ -49,13 +49,13 @@
   "sql": {"text": "Reads the files directly and answers questions in SQL, the language for tables. Amazon Athena is one example.", "ref": 1},
   "dash": {"text": "Shows the numbers to people who decide. It asks the query engine, not the shop database.", "ref": 0}
  },
- "doors": {"clicks": "tech:event-log", "shop": "tech:relational-database", "sum": "tech:batch-processing"},
+ "doors": {"clicks": "tech:event-log", "shop": "tech:relational-database", "sum": "tech:batch-processing", "train": "tech:batch-processing"},
  "how": [
-  {"text": "Copies of data arrive from the sources, some once a day and some all the time. They go into the raw store without a change.", "ref": 0},
-  {"text": "The cleaning job reads new raw data and writes clean tables. It puts records with errors aside.", "ref": 0},
-  {"text": "The summary job reads the clean tables and makes small tables for reports. They are sorted into parts, for example by date, so that a query reads only the parts it needs.", "ref": 2},
-  {"text": "The catalog keeps the names, the columns and the places of all tables. The query engine looks there first.", "ref": 1},
-  {"text": "A person opens the dashboard. The query engine reads the ready tables and returns the numbers.", "ref": 1}
+  {"text": "Copies of data arrive from the sources, some once a day and some all the time. They go into the raw store without a change.", "ref": 0, "on": ["src", "shop>raw", "clicks>raw", "files>raw", "raw"]},
+  {"text": "The cleaning job reads new raw data and writes clean tables. It puts records with errors aside.", "ref": 0, "on": ["raw>tidy", "tidy", "tidy>clean", "tidy>bad"]},
+  {"text": "The summary job reads the clean tables and makes small tables for reports. They are sorted into parts, for example by date, so that a query reads only the parts it needs.", "ref": 2, "on": ["clean", "clean>sum", "sum", "sum>ready", "ready"]},
+  {"text": "The catalog keeps the names, the columns and the places of all tables. The query engine looks there first.", "ref": 1, "on": ["catalog", "catalog>sql", "sql"]},
+  {"text": "A person opens the dashboard. The query engine reads the ready tables and returns the numbers.", "ref": 1, "on": ["dash", "sql>dash", "sql", "ready>sql", "ready"]}
  ],
  "quirks": [
   {"text": "Do not clean the data on its way in. If a source changes its form, the load fails or data is lost. Raw data that is kept can be cleaned again with better rules.", "ref": 0},

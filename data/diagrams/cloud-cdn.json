@@ -43,12 +43,12 @@
  },
  "doors": { "dns": "tech:dns", "cert": "tech:tls", "edge": "tech:cdn", "author": "tech:git", "pipe": "diagram:cloud-delivery" },
  "how": [
-  { "text": "The browser asks for the address of your domain and gets the CloudFront location that can answer fastest.", "ref": 1 },
-  { "text": "The edge location looks for the file in its own cache. If it is there, the visitor gets it at once.", "ref": 1 },
-  { "text": "If not, it asks the regional edge cache, and this cache asks the bucket. Each place keeps a copy on the way back.", "ref": 1 },
-  { "text": "The request to the bucket is signed. S3 refuses everybody who tries to go around CloudFront.", "ref": 3 },
-  { "text": "For a new version, the build job uploads the files. Pictures and scripts get a new name each time, so an old copy is never wrong.", "ref": 6 },
-  { "text": "Pages keep their name. For these, the build job sends an invalidation: CloudFront drops its copies and gets the new file. It cannot delete copies in the browsers.", "ref": 5 }
+  { "text": "The browser asks for the address of your domain and gets the CloudFront location that can answer fastest.", "ref": 1, "on": ["visitor", "visitor>dns", "dns", "pop"] },
+  { "text": "The edge location looks for the file in its own cache. If it is there, the visitor gets it at once.", "ref": 1, "on": ["visitor", "visitor>pop", "pop"] },
+  { "text": "If not, it asks the regional edge cache, and this cache asks the bucket. Each place keeps a copy on the way back.", "ref": 1, "on": ["pop>regional", "regional", "regional>bucket", "bucket"] },
+  { "text": "The request to the bucket is signed. S3 refuses everybody who tries to go around CloudFront.", "ref": 3, "on": ["regional>bucket", "bucket"] },
+  { "text": "For a new version, the build job uploads the files. Pictures and scripts get a new name each time, so an old copy is never wrong.", "ref": 6, "on": ["build", "build>bucket", "bucket"] },
+  { "text": "Pages keep their name. For these, the build job sends an invalidation: CloudFront drops its copies and gets the new file. It cannot delete copies in the browsers.", "ref": 5, "on": ["build", "build>pop", "pop"] }
  ],
  "quirks": [
   { "text": "The start page works, but /about/ shows an error. The setting for index.html applies only to the first page of the site, not to folders. You need a small function at the edge that adds the file name.", "ref": 8 },

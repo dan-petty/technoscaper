@@ -4,7 +4,7 @@ import { solve, faults } from './labels.js';
 import { wrap } from '../graph/letters.js';
 const NS = 'http://www.w3.org/2000/svg', el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p?.append(e); return e; };
 export class Callouts {
-  constructor(host, engine) { this.host = host; this.eng = engine; this.svg = el('svg', { class: 'callouts', 'aria-hidden': 'true' }, host); this.items = []; this.level = 'full'; this.busy = false; }
+  constructor(host, engine) { this.host = host; this.eng = engine; this.svg = el('svg', { class: 'callouts', 'aria-hidden': 'true' }, host); this.items = []; this.marked = []; this.level = 'full'; this.busy = false; }
   /** calm: objects with an even surface that a label may stand on. words: () => [[Vector3 x 4]], the corners of names in the drawing: no line may cross them.
    *  items: [{ n, text, sub, at: () => Vector3, also: () => [Vector3], node, inline, row, ring, dir }]. also: other points that name the same thing, such as points along a cable. inline: sub on the line of the text. row: see labels.js. over: for a line that lies on an object: only its points where that object is in view count, rim: with so many pixels around them. keep: the main name of the picture; when there is no room, others go first. ring: an open ring around a very small object instead of a dot on it. node: the object that the label names; the line then ends on a part of it that is in view.
    *  dir: the side of the text in radians, clockwise from the right; without it the text goes away from the middle. */
@@ -12,7 +12,7 @@ export class Callouts {
     this.calm = calm; this.words = words;
     this.svg.replaceChildren(); this.svg.style.display = ''; const ground = el('g', { class: 'signs' }, this.svg); this.signs = signs.map(s => sign(s, ground)); const under = el('g', {}, this.svg); // all halos lie below all lines
     this.items = items.map(it => { const halo = el('polyline', { class: 'halo' }, under), g = el('g', { class: 'call' }, this.svg), rim = it.ring ? el('circle', { class: 'case', r: 8 }, g) : null, line = el('polyline', { class: 'lead' }, g), end = el('circle', { class: it.ring ? 'end ring' : 'end', r: it.ring ? 8 : 3 }, g), t = el('text', {}, g), n = el('tspan', { class: 'num' }, t); n.textContent = it.n ?? ''; let sub; if (it.text) { const s = el('tspan', { class: 'txt', dx: it.n != null ? 7 : 0 }, t); s.textContent = it.text; } if (it.sub) { sub = it.inline ? el('tspan', { class: 'sub txt', dx: 9 }, t) : el('text', { class: 'sub' }, g); sub.textContent = it.sub; if (it.inline) sub = null; } return { ...it, from: it, note: it.note ?? it.sub, g, halo, casing: rim, line, end, t, sub, off: null }; });
-    this.plan = true;
+    const hot = this.marked.map(m => m.from); this.marked = []; this.mark(hot); this.plan = true; // a label that was lit stays lit when the labels are made again
   }
   /** The label at a point of the stage: its words, or with dot the end of its line. A name on the ground counts when it has a door of its own (enter). */
   hit(x, y, dot) {
@@ -22,8 +22,8 @@ export class Callouts {
     return live.find(i => on(i.t) || (!short && i.sub && on(i.sub))) || this.signs.find(s => s.enter && s.t.style.display !== 'none' && inside(this.eng, corners(s), x, y)) || null;
   }
   /** Show that the pointer is on a label that leads somewhere. */
-  /** Light up a label. item: a label on the stage, or the one that a scene gave to set(). */
-  mark(item) { if (item && !item.g) item = this.items.find(i => i.from === item) || null; if (item === this.marked) return; this.marked?.g?.classList.remove('hot'); this.marked = item; item?.g?.classList.add('hot'); }
+  /** Light up labels: one, a list, or null. Each is a label on the stage, or the one that a scene gave to set(). */
+  mark(items) { const on = [items || []].flat().map(m => (m.g ? m : this.items.find(i => i.from === m))).filter(Boolean); if (on.length === this.marked.length && on.every((m, i) => m === this.marked[i])) return; for (const m of this.marked) m.g.classList.remove('hot'); this.marked = on; for (const m of on) m.g.classList.add('hot'); }
   /** Find label places again on the next draw (after a zoom, a style change or an explode step). */
   replan() { this.plan = true; }
   draw(area, still) {

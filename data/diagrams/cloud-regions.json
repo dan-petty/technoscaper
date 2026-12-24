@@ -43,11 +43,11 @@
  },
  "doors": {"a": "diagram:cloud-web-aws", "dba": "tech:distributed-database", "dbb": "tech:distributed-database", "baka": "diagram:cloud-recovery"},
  "how": [
-  {"text": "A visitor opens the site. The global load balancer picks the healthy region that is best for this visitor.", "ref": 5},
-  {"text": "The load balancer of that region gives the request to a server. The server uses only the database of its own region.", "ref": 0},
-  {"text": "The database confirms the write and then copies it to the other region. A reader there can see the old value for a moment.", "ref": 2},
-  {"text": "If region A fails, the test requests to it fail too. The global load balancer then sends all visitors to region B.", "ref": 1},
-  {"text": "When region A answers well again, the global load balancer sends visitors to it again.", "ref": 1}
+  {"text": "A visitor opens the site. The global load balancer picks the healthy region that is best for this visitor.", "ref": 5, "on": ["user", "user>front", "front", "health>front", "front>lba"]},
+  {"text": "The load balancer of that region gives the request to a server. The server uses only the database of its own region.", "ref": 0, "on": ["lba", "lba>appa", "appa", "appa>dba", "dba"]},
+  {"text": "The database confirms the write and then copies it to the other region. A reader there can see the old value for a moment.", "ref": 2, "on": ["dba", "dba>copy", "copy", "dbb>copy", "dbb"]},
+  {"text": "If region A fails, the test requests to it fail too. The global load balancer then sends all visitors to region B.", "ref": 1, "on": ["health", "health>front", "front", "front>lbb", "b"]},
+  {"text": "When region A answers well again, the global load balancer sends visitors to it again.", "ref": 1, "on": ["health", "health>front", "front", "front>lba", "a"]}
  ],
  "quirks": [
   {"text": "Two writes to the same record in two regions can both succeed. Amazon DynamoDB keeps the last one by default, and the other one is gone. Its strong mode avoids this, but it needs three regions and makes each write slower.", "ref": 2},
