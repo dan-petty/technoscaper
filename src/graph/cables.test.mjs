@@ -28,5 +28,6 @@ test('lines that do not cross in plan do not cross on the screen: they get one h
 test('a cable stays on its surface and climbs just before the slab that would cover it', () => {
   const high = slab(6, -2, 9, 2, 1), pts = [[0, 0], [6, 0]], [[h]] = heights([{ start: .2, pieces: [{ pts, floor: .2, on: 'ground' }] }], [high], T); assert.equal(h.low, .2); assert.equal(h.y, 1); assert.ok(h.wait > 4.8 && h.wait < 5.2, h.wait);
   const line = trace([{ line: pts, ...h }], .2, 1); assert.deepEqual(line.map(p => p[1]), [.2, .2, 1, 1]); assert.deepEqual(hidden(line, [high]), []);
-  const [[side]] = heights([{ start: .2, pieces: [{ pts: [[12, 0], [9, 0]], floor: 1, on: null }] }], [high], T); assert.equal(side.wait, 3); // from the open side it climbs at the edge
+  const [[side]] = heights([{ start: .2, pieces: [{ pts: [[12, 0], [9, 0]], floor: 1, on: null }] }], [high], T); assert.deepEqual([side.y, side.wait], [.2, 0]); // from the open side nothing covers it, so it only climbs to its arrow
+  const up = trace([{ line: [[12, 0], [9, 0]], ...side }], .2, 1); assert.deepEqual(up.at(-1), [9, 1, 0]); assert.ok(up.at(-2)[0] - 9 > .4 && up.at(-2)[1] === 1, 'the line meets the arrow at its height');
 });

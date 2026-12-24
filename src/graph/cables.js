@@ -25,17 +25,27 @@ const free = (pts, y, slabs, thick, from) => { let n = 0; for (let i = 1; i < pt
  */
 export function heights(cables, slabs, thick, from = [1, 1]) {
   const all = cables.flatMap((c, id) => c.pieces.map((p, k) => ({ ...p, id, k, start: c.start, y: height(p.pts, p.floor, slabs, thick, from), team: {}, soon: false }))), row = cables.map((_, id) => all.filter(p => p.id === id)), plan = new Map();
-  const run = p => { const low = p.k ? row[p.id][p.k - 1].y : p.start; p.low = p.on ? Math.max(low, p.floor) : low; p.wait = p.soon || p.low > p.y - .01 ? 0 : Math.max(0, Math.min(p.by?.(p.low, p.y) ?? Infinity, free(p.pts, p.low, slabs, thick, from))); const [a, b] = split(p.pts, p.wait); p.view = [...seen(a, p.low, from), ...seen(b, p.y, from)]; };
+  let turn = 0; const met = new Map(); all.forEach((p, n) => { p.n = n; });
+  /** Work out where a piece climbs and how it looks from the corner of the reader. */
+  const run = p => {
+    const low = p.k ? row[p.id][p.k - 1].up : p.start; p.low = p.on ? Math.max(low, p.floor) : low; const key = `${p.low} ${p.y} ${p.soon}`; if (p.key === key) return; p.key = key; p.turn = ++turn;
+    p.wait = p.soon || p.low > p.y - .01 ? 0 : Math.max(0, Math.min(p.by?.(p.low, p.y) ?? Infinity, free(p.pts, p.low, slabs, thick, from)));
+    // Nothing covers it up to its end, or up to the place where it comes down to its arrow: then it does not climb at all.
+    const stays = p.wait > 0 && p.wait > size(p.pts) - (p.k === row[p.id].length - 1 ? DROP : 1e-6); p.up = stays ? p.low : p.y; if (stays) p.wait = 0;
+    const [a, b] = split(p.pts, p.wait), v = (p.view = [...seen(a, p.low, from), ...seen(b, p.up, from)]), x = v.map(q => q[0]), z = v.map(q => q[1]); p.box = [Math.min(...x), Math.max(...x), Math.min(...z), Math.max(...z)];
+  };
+  /** How often two pieces cross on the screen. It is counted again only when one of them has changed. */
+  const cross = (a, b) => { if (a.box[0] > b.box[1] || b.box[0] > a.box[1] || a.box[2] > b.box[3] || b.box[2] > a.box[3]) return 0; const k = a.n * all.length + b.n, was = met.get(k); if (was && was[0] === a.turn && was[1] === b.turn) return was[2]; const n = crossings(a.view, b.view); met.set(k, [a.turn, b.turn, n]); return n; };
   const flat = (a, b) => { const k = `${a.id}.${a.k}/${b.id}.${b.k}`; if (!plan.has(k)) plan.set(k, crossings(a.pts, b.pts)); return plan.get(k); };
   for (let again = true, n = 0; again && n < 40; n++) {
     again = false; all.forEach(run); for (let i = 0; i < all.length && !again; i++) for (let j = i + 1; j < all.length && !again; j++) {
-      const a = all[i], b = all[j]; if (a.on !== b.on || a.id === b.id || crossings(a.view, b.view) <= flat(a, b)) continue;
+      const a = all[i], b = all[j]; if (a.on !== b.on || a.id === b.id || cross(a, b) <= flat(a, b)) continue;
       if (a.team === b.team) { for (const p of [a, b]) if (p.wait && !p.soon) again = p.soon = true; continue; } // at one height already: climb at once
       const old = b.team, same = all.filter(p => p.team === a.team || p.team === old); let top = Math.max(a.y, b.y); for (const p of same) p.team = a.team;
       for (let last = -1; last !== top;) { last = top; for (const p of same) top = Math.max(top, height(p.pts, top, slabs, thick, from)); } for (const p of same) p.y = top; again = true;
     }
   }
-  return row.map(r => r.map(({ low, y, wait }) => ({ low, y, wait })));
+  return row.map(r => r.map(({ low, up, wait }) => ({ low, y: up, wait })));
 }
 /** The line of one cable: [[x, y, z], ...]. runs: [{ line: [[x, z, bump], ...], y, low, wait }] (see heights), start and end: the heights of the two boxes. Changes of height are upright. */
 export function trace(runs, start, end) {

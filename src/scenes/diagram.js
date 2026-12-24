@@ -86,8 +86,8 @@ function draw(k, g, eng, ref) {
 
   // Ends: a flat arrowhead that touches the plinth, a disc or a cross.
   const head = extrude([[-.1, 0], [-.42, .14], [-.42, -.14]], .06).geometry.rotateX(-Math.PI / 2).translate(0, .03, 0), hint = { kind: KIND.signal, accent: 1, tone: .5, cast: false, plain: true };
-  const put = (p, q, run, type) => { if (!type || type === 'none') return; const o = type === 'point' ? mesh(head, hint) : type === 'circle' ? at(cyl(.09, .09, .05, hint, 24), -.09, 0, 0) : group([1, -1].map(s => k.turn(at(box(.24, .05, .05, hint), 0, 0, 0), 0, s * Math.PI / 4, 0))) , w = group(o); if (type === 'cross') o.position.x = -.12; w.position.set(q[0], 0, q[1]); w.rotation.y = Math.atan2(-(q[1] - p[1]), q[0] - p[0]); root.add(w); rise.push([w, run.floor]); };
-  for (const { e, list } of runs) { if (!list.length) continue; const a = list[0], b = list.at(-1); put(b.pts.at(-2), b.pts.at(-1), b, e.toEnd ?? 'point'); put(a.pts[1], a.pts[0], a, e.fromEnd); }
+  const put = (p, q, run, type, up) => { if (!type || type === 'none') return; const o = type === 'point' ? mesh(head, hint) : type === 'circle' ? at(cyl(.09, .09, .05, hint, 24), -.09, 0, 0) : group([1, -1].map(s => k.turn(at(box(.24, .05, .05, hint), 0, 0, 0), 0, s * Math.PI / 4, 0))) , w = group(o); if (type === 'cross') o.position.x = -.12; w.position.set(q[0], 0, q[1]); w.rotation.y = Math.atan2(-(q[1] - p[1]), q[0] - p[0]); root.add(w); rise.push([w, up || run.floor]); };
+  for (const { e, list } of runs) { if (!list.length) continue; const a = list[0], b = list.at(-1); put(b.pts.at(-2), b.pts.at(-1), b, e.toEnd ?? 'point'); put(a.pts[1], a.pts[0], a, e.fromEnd, () => a.y(...a.pts[0])); }
 
   // Lettering lies on the slabs. It turns over when the view comes from the other side, so that it stays readable.
   const plates = new T.Group(), texts = [], tint = new Map(); root.add(plates);
@@ -115,7 +115,8 @@ function draw(k, g, eng, ref) {
   let view = [1, 1]; /** The corner that the viewer looks from. Cables take the heights that are in view from there. */ const look = az => { const v = [Math.sin(az), Math.cos(az)].map((q, i) => (Math.abs(q) < 1e-3 ? view[i] : Math.sign(q))); if (v.every((q, i) => q === view[i])) return false; view = v; return true; };
   const begin = ({ list, from }) => (from?.loose || !list.length ? from?.top ?? 0 : list[0].floor());
   const lay = t => {
-    for (const a of order) a.top = topOf(a.up) + (a.loose ? 0 : SLAB) + a.lift * t; const tall = nodes.filter(n => n.kind !== 'junction').map(n => ({ x: n.x, z: n.z, top: topOf(n.on) })); heights(runs.map(r => ({ start: begin(r), pieces: r.list.map(s => ({ pts: s.pts, on: s.on, floor: s.floor(), by: s.tag && ((low, y) => (hidden(s.tag, low, tall, TILE, view) && !hidden(s.tag, y, tall, TILE, view) ? s.tag.at : null)) })) })), areas, SLAB, view).forEach((row, i) => row.forEach((h, k) => Object.assign(runs[i].list[k], { level: h.y, low: h.low, wait: h.wait }))); for (const [i, r] of runs.entries()) for (const s of r.list) s.line = bridge(i, s); for (const [o, y] of rise) o.position.y = y();
+    const steep = Math.tan(eng.style?.pol ?? Math.acos(UP_XZ)) / Math.SQRT2, corner = view.map(q => q * steep); // some styles look from a little lower, and then a height moves a point farther on the screen
+    for (const a of order) a.top = topOf(a.up) + (a.loose ? 0 : SLAB) + a.lift * t; const tall = nodes.filter(n => n.kind !== 'junction').map(n => ({ x: n.x, z: n.z, top: topOf(n.on) })); heights(runs.map(r => ({ start: begin(r), pieces: r.list.map(s => ({ pts: s.pts, on: s.on, floor: s.floor(), by: s.tag && ((low, y) => (hidden(s.tag, low, tall, TILE, corner) && !hidden(s.tag, y, tall, TILE, corner) ? s.tag.at : null)) })) })), areas, SLAB, corner).forEach((row, i) => row.forEach((h, k) => Object.assign(runs[i].list[k], { level: h.y, low: h.low, wait: h.wait }))); for (const [i, r] of runs.entries()) for (const s of r.list) s.line = bridge(i, s); for (const [o, y] of rise) o.position.y = y();
     const paths = { fibre: [], signal: [], radio: [] }, falls = [], prints = [];
     for (const r of runs) {
       const { e, list } = r; if (!list.length) continue; paths[role(e)].push(trace(list.map(s => ({ line: s.line, y: s.level + EPS, low: s.low + EPS, wait: s.wait })), begin(r) + EPS, list.at(-1).floor() + EPS));
@@ -195,7 +196,7 @@ export default {
       const spare = every => [...d.areas.filter(a => !a.loose && a.label && (every || !a.title)).map(a => ({ text: a.label, at: () => V(a.x0 + .4, a.top, a.z1 - .2) })), ...d.runs.filter(({ e, list }) => e.label && list.length && (every || !e.text)).map(({ e, list }) => { const [run, a, b] = list.flatMap(r => r.pts.slice(1).map((q, i) => [r, r.pts[i], q])).reduce((p, q) => (Math.hypot(q[2][0] - q[1][0], q[2][1] - q[1][1]) > Math.hypot(p[2][0] - p[1][0], p[2][1] - p[1][1]) ? q : p)); return { text: e.label, at: () => { const x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2; return V(x, run.y(x, z), z); } }; })]; // at the middle of the longest straight piece
       let seen = null, az = null; const tick = () => {
         const now = eng.ctl.getAzimuthalAngle(); d.face(Math.cos(now) > -1e-3 ? 1 : -1); if (d.look(now)) { d.lay(amount); eng.touch(); }
-        if (seen !== eng.style) { const first = !seen; seen = eng.style; d.plates.visible = !(seen.pixel > 1); if (!first) refresh(); }
+        if (seen !== eng.style) { const first = !seen; seen = eng.style; d.plates.visible = !(seen.pixel > 1); if (!first) { d.lay(amount); refresh(); } }
         if (eng.anim) requestAnimationFrame(() => eng.touch()); // one more frame after the last step of a turn
         // The view target sits beside the drawing to leave room for the panel. When the view turns, move it so that the drawing stays in its place.
         const home = Math.abs(now - eng.view.az) < 1e-4 && eng.ctl.target.distanceTo(eng.view.target) < 1e-4, was = az ?? eng.view.az; az = now; if (home || Math.abs(now - was) < 1e-6) return;
