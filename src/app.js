@@ -74,7 +74,7 @@ addEventListener('hashchange', () => { const [a, b, ...c] = location.hash.slice(
 /** The named thing that an object belongs to. */
 const owner = o => { while (o && !o.userData.part && !o.userData.label) o = o.parent; return o; };
 /** What an object is: { name, note, enter, act, node }. enter: a drawing that a click opens; it can sit on a parent of the part under the pointer. act: something else that a click does. */
-function about(o, hit) { if (!o) return null; const l = o.userData.label, d = { ...(o.userData.part || (typeof l === 'function' ? l(hit?.index ?? 0) : l)), node: o }; for (let p = o; p && !d.enter; p = p.parent) d.enter = p.userData.enter || (typeof p.userData.label === 'object' ? p.userData.label.enter : undefined); if (!d.enter) d.act = app.content.act?.(o, hit); return d; }
+function about(o, hit) { if (!o) return null; const l = o.userData.label, d = { ...(o.userData.part || (typeof l === 'function' ? l(hit?.index ?? 0) : l)), node: o }; for (let p = o; p && !d.enter; p = p.parent) d.enter = p.userData.enter || (typeof p.userData.label === 'object' ? p.userData.label.enter : undefined); if (!d.enter) d.act = app.content.act?.(o, hit) || d.act; return d; }
 /** What a label leads to: its own door, or the one of the object that it names. */
 function door(i) { const d = i.node && about(owner(i.node)), own = i.enter || i.act; return d || own ? { name: i.text?.replace(/\n/g, ' '), note: i.note, ...d, ...(own && { enter: i.enter, act: i.act }), item: i } : null; }
 /** What is at a point of the stage: a label, something that the scene finds itself, such as a line, or an object. */
