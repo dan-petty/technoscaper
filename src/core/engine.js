@@ -415,6 +415,6 @@ export class Engine {
   /** Highlight an object, a list of objects, or null: styles read this through hot(g). */
   highlight(o) {
     const s = [o || []].flat().flatMap(x => this.idsOf(x)).map(([a, z]) => [a + 1, z + 1]); if (String(s) === String(this.hot)) return;
-    const t = this.u.tHot.value, d = t.image.data; for (const [a, z] of this.hot) d.fill(0, a, z); for (const [a, z] of s) d.fill(255, a, z); t.needsUpdate = true; this.hot = s; this.touch();
+    const t = this.u.tHot.value, d = t.image.data; for (const [a, z] of this.hot) d.fill(0, a, z); for (const [a, z] of s) d.fill(255, a, z); for (const [a, z, m] of this.names) if (m.userData.swells) d.fill(0, a + 1, z + 1); /* these get wider and keep their color */ t.needsUpdate = true; this.hot = s; this.touch();
   }
 }

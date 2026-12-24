@@ -3,7 +3,7 @@
 import { all as icons } from '../parts/icons-tech.js';
 import { axes, ISO } from '../core/engine.js';
 import { km } from './hubs.js';
-import { spread } from '../core/spread.js';
+import { spread, untangle } from '../core/spread.js';
 import { signs } from '../core/signs.js';
 
 /** What stands for a company: a thing that it makes, sells or runs. No logos. */
@@ -29,20 +29,21 @@ export function offices({ kit, eng, still }, firms, on, land) {
     return Object.assign(h, { sub: n === 1 ? list[0].city : n < 5 ? [...list].sort((a, b) => rank(a) - rank(b)).map(c => c.name).join(', ') : `${n} head offices`, big: n > 1 || rank(list[0]) <= 15, at: () => (h.now && h.now.at.w ? new T.Vector3(h.now.at.x, h.now.at.y, h.now.at.z) : null) });
   });
   [...homes].sort((a, b) => b.list.length - a.list.length || rank(a.list[0]) - rank(b.list[0])).forEach((h, i) => { h.place = i; });
-  root.add(crowd.build(o => ({ ...o.userData.label, node: o, at: homeOf.get(o).at() }))); root.add(stem); let was = '', calm = false;
+  root.add(crowd.build(o => ({ ...o.userData.label, node: o, at: homeOf.get(o).at() }))); root.add(stem); let was = '', calm = false, solved = false;
   return { root, homes, groups: [...groups.values()].map(g => ({ ...g, model: k => (icons[MODEL[sorted(firms.companies.filter(c => c.group === g.id))[0].id]] || icons.building)(k) })),
     /** Set the places for the view: each model stands at its town, and those that would cover each other or a status ring move apart. A line leads to the town. rings: [{ v: the direction of its place, r: css pixels }]. */
     follow(rings = []) {
-      if (!root.visible) return; const [az, pol] = eng.looks(), z = eng.cam.zoom, px = eng.scale(), key = [az, pol, z, px, rings.length, eng.style?.pol].map(v => (v || 0).toFixed(5)).join(); if (key === was && calm) return; const first = !was; was = key;
+      if (!root.visible) return; const [az, pol] = eng.looks(), z = eng.cam.zoom, px = eng.scale(), key = [az, pol, z, px, rings.length, eng.style?.pol].map(v => (v || 0).toFixed(5)).join(); const rest = key === was; if (rest && calm) return; if (!rest) solved = false; const first = !was, fresh = first || still || (rest && !solved); was = key; // fresh: when the view stands still, the places are worked out once from the towns, so that one view always has the same picture
       const e = axes(az, pol).elements, [R, U, V] = [0, 3, 6].map(i => new T.Vector3(e[i], e[i + 1], e[i + 2])), P = axes(Math.PI / 4, eng.style?.pol ?? ISO).elements, unit = 23 * Math.min(2, Math.max(1, z) ** .36) * Math.min(1, Math.max(.62, px / 185)), few = px < 120 ? 7 : homes.length, seen = []; // px: the radius of the globe. A small globe has small models, and only the largest offices
       for (const v of variants) v.at.w = 0;
       for (const h of homes) {
         const f = h.place < few ? T.MathUtils.smoothstep(h.foot.dot(V), .06, .24) : 0, v = (h.now = h.shut && z < OPEN ? h.shut : h.open); if (!f) { h.now = null; h.x = h.y = 0; h.off = null; continue; } const s = unit * v.share * f, [w, d] = v.half, wide = Math.abs(P[0]) * (w + d) * s, down = Math.abs(P[3]) * (w + d) * s;
         v.size = s; seen.push(Object.assign(h, { X: h.foot.dot(R) * px, Y: h.foot.dot(U) * px, wide, down, up: down + P[4] * (FOOT + .9) * s }));
       }
-      const fixed = root.parent?.visible ? rings.filter(q => q.v.dot(V) > .1).map(q => ({ X: q.v.dot(R) * px, Y: q.v.dot(U) * px, x: 0, y: 0, wide: q.r, up: q.r, down: q.r, fixed: true })) : [], moved = spread([...seen, ...fixed], still ? 120 : first ? 40 : 6), ease = first || still ? 1 : .35, lines = []; let way = 0;
+      const fixed = root.parent?.visible ? rings.filter(q => q.v.dot(V) > .1).map(q => ({ X: q.v.dot(R) * px, Y: q.v.dot(U) * px, x: 0, y: 0, wide: q.r, up: q.r, down: q.r, fixed: true })) : [], ease = first || still ? 1 : .35, lines = []; let way = 0;
+      const all = [...seen, ...fixed]; if (fresh) { for (const h of seen) h.x = h.y = 0; solved = true; } if (fresh || !rest) spread(all, fresh ? 120 : 6); if (fresh) for (let i = 0; i < 6 && untangle(seen); i++) spread(all, 30);
       for (const h of seen) { if (h.off) { const dx = h.x - h.off[0], dy = h.y - h.off[1]; h.off[0] += dx * ease; h.off[1] += dy * ease; way = Math.max(way, Math.abs(dx), Math.abs(dy)); } else h.off = [h.x, h.y]; /* a model slides to a new place, it does not jump */ const { now: { at, size }, off: [ox, oy] } = h, x = (h.X + ox) / px, y = (h.Y + oy) / px; at.set(...R.clone().multiplyScalar(x).addScaledVector(U, y).addScaledVector(V, OUT).toArray(), size / px); h.node.position.set(at.x, at.y, at.z); if (Math.hypot(ox, oy) > size * .5) lines.push([h.node.position.clone().addScaledVector(V, -.02), h.foot]); }
-      calm = still || (moved < .3 && way < .3); stem.set(lines); eng.touch();
+      calm = still || (solved && way < .3); stem.set(lines); eng.touch();
     },
   };
 }

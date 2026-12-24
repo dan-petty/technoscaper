@@ -5,10 +5,10 @@ export function signs({ T, group, pack, mesh, mergeGeometries }) {
   return { spots,
     /** A new place on the screen: a vector [x, y, z, size]; size 0 hides its models. */
     spot() { if (used === spots.length) throw new Error('too many signs'); return used++; },
-    /** Put a model on a spot, moved by x, y, z in its own frame. owners: the objects that stand for it; the first one has the label. */
-    put(o, spot, [x, y, z], owners = []) {
+    /** Put a model on a spot, moved by x, y, z in its own frame. owners: the objects that stand for it; the first one has the label. plain: a small mark with one thin outline. */
+    put(o, spot, [x, y, z], owners = [], plain = false) {
       for (const m of pack(group(o)).children) if (m.isMesh) {
-        const { kind = 0, accent = 0, idSpan = 1 } = m.userData, g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry; g.translate(x, y, z).setAttribute('aSpot', new T.BufferAttribute(new Float32Array(g.attributes.position.count).fill(spot), 1)); pieces.push({ key: `${kind}/${accent}`, d: { kind, accent }, g, ids: idSpan, owners: owners.filter(Boolean) });
+        const { kind = 0, accent = 0, idSpan = 1 } = m.userData, g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry; g.translate(x, y, z).setAttribute('aSpot', new T.BufferAttribute(new Float32Array(g.attributes.position.count).fill(spot), 1)); pieces.push({ key: `${kind}/${accent}/${plain}`, d: { kind, accent, plain }, g, ids: idSpan, owners: owners.filter(Boolean) });
       }
     },
     /** The meshes. Each owner gets the list of its parts in userData.stands. */

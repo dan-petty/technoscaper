@@ -28,7 +28,7 @@ export class Callouts {
   replan() { this.plan = true; }
   draw(area, still) {
     const E = this.eng, W = this.host.clientWidth, H = this.host.clientHeight, now = performance.now(); this.svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    const on = this.level !== 'off', full = this.level === 'full' && W > 620 && (H > 260 || !this.items?.some(i => i.listed)); /* a row of names needs height; numbers do where a list beside the picture has the names */ this.svg.classList.toggle('short', !full); this.svg.style.display = on ? '' : 'none'; if (!on) return;
+    const on = this.level !== 'off', full = this.level === 'full' && W > 620 && (H > 260 || !this.items?.some(i => i.listed)); /* a row of names needs height; numbers do where a list beside the picture has the names */ this.svg.classList.toggle('short', !full); this.svg.classList.toggle('low', H <= 260); /* one line for each label */ this.svg.style.display = on ? '' : 'none'; if (!on) return;
     for (const s of this.signs || []) lay(s, E);
     const P = []; for (const i of this.items) { const v = i.at(), p = v && (full || i.n != null) ? E.project(i.lead && !this.plan ? v.clone().add(i.lead) : v) : null; if (p && p.x > 0 && p.y > 0 && p.x < W && p.y < H) P.push({ i, p, v }); else i.g.style.display = i.halo.style.display = 'none'; }
     if (this.plan) { this.plan = false; this.since = now; this.place(P, area, W, H, full); } // the picture of this frame is on the canvas
@@ -56,14 +56,17 @@ export class Callouts {
   place(P, area, W, H, full) {
     const E = this.eng, calm = new Uint8Array(65537), shelf = full ? 10 : 4, bounds = { l: 14, t: 12, r: W - (area.r || 14), b: H - (area.b || 14) }; for (const o of this.calm) for (const [a, z] of E.idsOf(o)) calm.fill(1, a + 1, z + 1); const word = this.written(5), ink = this.ink = E.inkMap(5, calm, this.dotted(5, word)); ink.word = word; let list = []; const named = P.filter(o => o.i.node), found = named.length ? seen(ink, named.map(o => ({ ids: E.idsOf(o.i.node), p: o.p }))) : [], spots = new Map(named.map((o, k) => [o, found[k]]));
     for (const o of P) {
-      const { i, p, v } = o, b = i.t.getBBox(), sb = full && i.sub ? i.sub.getBBox().width : 0; i.lead = null; let targets = [{ x: p.x, y: p.y }];
+      const { i, p, v } = o, b = i.t.getBBox(), sb = full && H > 260 && i.sub ? i.sub.getBBox().width : 0; i.lead = null; let targets = [{ x: p.x, y: p.y }];
       if (i.node) { targets = spots.get(o); if (!targets.length) { i.off = null; continue; } } else if (i.also) for (const a of i.also()) { const q = E.project(a); if (q.x > 0 && q.y > 0 && q.x < W && q.y < H) targets.push({ x: q.x, y: q.y, z: q.z }); }
       if (i.over) { const own = E.idsOf(i.over), mine = (x, y) => { const k = ink.id[Math.floor(y / ink.cell) * ink.cols + Math.floor(x / ink.cell)] - 1; return own.some(([a, z]) => k >= a && k < z); }; targets = targets.filter(q => [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1]].every(([x, y]) => mine(q.x + x * (i.rim || 0), q.y + y * (i.rim || 0)))); if (!targets.length) { i.off = null; continue; } } // a part that is out of view gets no label
       list.push({ o, v, z: p.z, row: i.row, targets, w: Math.max(b.width, sb), h: sb ? 36 : full ? 20 : 14, dir: i.dir, way: i.way?.().map(a => E.project(a)), last: i.off });
     }
     ink.named = new Uint8Array(65537); for (const { i } of P) if (i.node) for (const [a, z] of E.idsOf(i.node)) ink.named.fill(1, a + 1, z + 1);
     let set = solve({ items: list, ink, bounds, avoid: area.avoid, shelf, least: full ? 0 : 24 });
-    for (let k = 0; k < 8 && list.length > 1; k++) { let bad = -1; const worst = keep => set.forEach((c, j) => { if (c.cost > 1200 && !!list[j].o.i.keep === keep && (bad < 0 || c.cost >= set[bad].cost)) bad = j; }); worst(false); if (bad < 0) worst(true); if (bad < 0) break; list[bad].o.i.off = null; list = list.filter((_, j) => j !== bad); set = solve({ items: list, ink, bounds, avoid: area.avoid, shelf, least: full ? 0 : 24 }); } // no room: one label less is better than two on top of each other
+    for (let k = 0; k < 30 && list.length > 1; k++) {
+      const bad = set.map((c, j) => ({ j, cost: c.cost, keep: !!list[j].o.i.keep })).filter(b => b.cost > 1200).sort((a, b) => a.keep - b.keep || b.cost - a.cost || b.j - a.j); if (!bad.length) break;
+      const out = new Set(bad.slice(0, Math.max(1, bad.length >> 2)).map(b => b.j)); /* many at once when many have no room: each round takes time */ for (const j of out) list[j].o.i.off = null; list = list.filter((_, j) => !out.has(j)); set = solve({ items: list, ink, bounds, avoid: area.avoid, shelf, least: full ? 0 : 24 });
+    } // no room: one label less is better than two on top of each other
     set.forEach((c, j) => { const { o: { i }, v, z } = list[j], dx = c.e.x - c.t.x, dy = c.e.y - c.t.y, jump = !i.off || i.off.right !== c.right; if (i.node || i.also) i.lead = E.unproject(c.t.x, c.t.y, c.t.z ?? z).sub(v); i.off = { dx, dy, right: c.right, shelf, x: c.t.x, y: c.t.y }; const m = ink.at(c.box.x + c.box.w / 2, c.box.y + c.box.h / 2); const on = m >= 0 && !!calm[ink.id[m]]; i.g.classList.toggle('on', on); if (on) i.g.style.setProperty('--on', clearest(ink.color(c.box), [E.style.css.ink, E.style.css.paper, E.style.letters])); if (jump) i.now = { dx, dy }; });
     for (const { i } of P) if (i.off && i.lead) { const q = E.project(i.at().clone().add(i.lead)); P.find(o => o.i === i).p = q; }
     this.faults = { ...faults(set, ink), hidden: P.length - set.length }; this.placed?.(this.items.map(i => !!i.off && P.some(o => o.i === i)));

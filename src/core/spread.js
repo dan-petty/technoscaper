@@ -20,6 +20,17 @@ export function spread(items, rounds = 24, gap = 3) {
   for (let k = 0; k < 16 && push() > .5; k++); // the last word has the space between the boxes, not the way home
   return was.reduce((m, [x, y], i) => Math.max(m, Math.abs(list[i].x - x), Math.abs(list[i].y - y)), 0);
 }
+/** Two boxes whose lines to their own places cross trade places. Both lines get shorter together, so this comes to an end. Returns the number of trades. */
+export function untangle(items) {
+  const list = items.filter(a => !a.fixed), side = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])), home = a => [a.X, a.Y], now = a => [a.X + a.x, a.Y + a.y]; let n = 0;
+  for (let again = true; again && n < 200;) {
+    again = false; for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+      const a = list[i], b = list[j], [A, B, C, D] = [home(a), now(a), home(b), now(b)]; if (side(A, B, C) * side(A, B, D) >= 0 || side(C, D, A) * side(C, D, B) >= 0) continue;
+      [a.x, a.y, b.x, b.y] = [D[0] - A[0], D[1] - A[1], B[0] - C[0], B[1] - C[1]]; again = true; n++;
+    }
+  }
+  return n;
+}
 /** Joins things that touch until none does. touch(a, b): do they? one(a, b): the thing that takes their place. */
 export function join(list, touch, one) {
   const l = [...list];

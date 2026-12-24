@@ -113,7 +113,8 @@ export default {
       if (g.accent == 3 && r == GREEN_R) s -= 1.; // circuit board
       if (g.accent == 2 && H < 6.) r = WHITE_R; // on the globe: green towers would vanish on green land
       if (g.kind == SIGNAL) { r = g.accent == 1 ? BRICK_R : g.accent == 2 ? GREEN_R : SIGNAL_R; s += g.accent > 0 ? 1. : 0.; shade = false; }
-      if (r != BEIGE_R) s += smoothstep(.83, .87, shine) + smoothstep(.95, .985, shine);
+      bool lamp = plain && r == SIGNAL_R; if (lamp) s = min(s, 3.); // the lightest steps of this ramp are white, as a quiet ring
+      if (r != BEIGE_R && !lamp) s += smoothstep(.83, .87, shine) + smoothstep(.95, .985, shine);
       if (shade) s -= g.n.y > .7 ? 2. : 1.;
     }
     // Outlines, one pixel wide and only on the near side of a step. A bar of 3 pixels gets one dark side; a thinner one stays light, or it would vanish.
