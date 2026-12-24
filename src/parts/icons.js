@@ -48,8 +48,8 @@ const page = (k, w, h, f, hint) => up(k, soft([[-w / 2, 0], [w / 2, 0], [w / 2, 
 const box4 = (k, s, t, list, hint, y = 0) => k.many(k.slab(s, t, s, s * .12), list.map(([x, z]) => [x, y, z]), hint);
 /** The capitals of the signs, one high: each part is an outline and its holes. */
 const LETTER = { A: [[[[0, 0], [.2, 0], [.27, .22], [.55, .22], [.62, 0], [.82, 0], [.51, 1], [.31, 1]], [[.32, .38], [.41, .7], [.5, .38]]]], P: [[[[.05, 0], [.24, 0], [.24, .34], [.45, .34], ...arc(.33, -H * .8, H * .8, 10, .42, .67), [.45, 1], [.05, 1]], [[.24, .52], [.24, .82], [.42, .82], [.52, .75], [.52, .59], [.42, .52]]]], I: [[[[.08, 0], [.28, 0], [.28, 1], [.08, 1]]]] };
-/** A word in lit capitals: w and h of one letter, from x, y on the face z. */
-const sign = (k, word, w, h, x0, y0, z, step = w * .92) => k.group(...[...word].flatMap((c, i) => LETTER[c].map(([o, ...holes]) => { const to = l => l.map(([x, y]) => [x * w + x0 + i * step, y * h + y0]); return up(k, to(o), .03, lit(k), z, holes.length ? holes.map(to) : undefined); })));
+/** A word in lit capitals, as wide as `width`, h high, in the middle of a face: y its lower edge, z the face. */
+const WIDE = { A: .86, P: .8, I: .36 }, sign = (k, word, width, h, y, z) => { const w = width / [...word].reduce((s, c) => s + WIDE[c], 0); let x = -width / 2; return k.group(...[...word].flatMap(c => { const at = x; x += WIDE[c] * w; return LETTER[c].map(([o, ...holes]) => { const to = l => l.map(([u, v]) => [u * w + at, v * h + y]); return up(k, to(o), .03, lit(k), z, holes.length ? holes.map(to) : undefined); }); })); };
 /** A network device: a flat body with signs on its top. */
 const top = (k, y, ...signs) => signs.map(p => down(k, p, .045, lit(k), y));
 
@@ -93,11 +93,11 @@ export const icons = {
   loop: k => k.group(k.cyl(.52, .52, .1, { tone: D }), k.at(loop(k, .56), 0, .1, 0)),
   gear: k => k.group(foot(k), k.at(up(k, cog(9, .46, .11), .26, { tone: L }, 0, [disc(.17)]), 0, .54, 0), drum(k, .17, .16, lit(k), 0, .54, -.06), drum(k, .06, .16, { tone: X }, 0, .54, -.03, 20)),
   chip: k => k.group(k.slab(.98, .05, .98, .05, { tone: D }), k.many(k.box(.1, .09, .16), [0, 1, 2, 3].flatMap(s => [-.24, -.08, .08, .24].map(t => { const [x, z] = [[t, .42], [.42, t], [t, -.42], [-.42, t]][s]; return [x, .05, z, s % 2 ? H : 0]; })), { tone: L }), k.at(k.slab(.76, .2, .76, .05, { tone: M }), 0, .07, 0), k.at(k.slab(.44, .06, .44, .04, lit(k)), 0, .27, 0), k.at(k.cyl(.04, .04, .012, { tone: 1 }, 20), -.29, .27, .29)),
-  model: k => k.group(foot(k, .9, .46), k.at(k.slab(.98, .72, .3, .09, { tone: L }), 0, .08, 0), k.at(k.slab(.98, .06, .3, .09, { tone: X }), 0, .8, 0), sign(k, 'AI', .74, .5, -.33, .19, .165)),
+  model: k => k.group(foot(k, .9, .46), k.at(k.slab(.98, .72, .3, .09, { tone: L }), 0, .08, 0), k.at(k.slab(.98, .06, .3, .09, { tone: X }), 0, .8, 0), sign(k, 'AI', .72, .5, .19, .165)),
   // Kubernetes: the signs of its own icon set on the plate with seven sides
   pod: k => hept(k, unit(k, .54)),
   pods: k => hept(k, k.at(unit(k, .3, false), -.17, 0, .17), k.at(unit(k, .3, false), .17, 0, -.17), k.at(unit(k, .3), 0, .32, 0)),
-  apiserver: k => hept(k, k.slab(.7, .06, .3, .05, { tone: D }), k.at(panel(k, .92, .6, sign(k, 'API', .3, .34, -.38, .13, .085, .3)), 0, .06, 0)),
+  apiserver: k => hept(k, k.slab(.7, .06, .3, .05, { tone: D }), k.at(panel(k, .92, .6, sign(k, 'API', .68, .34, .13, .085)), 0, .06, 0)),
   controller: k => hept(k, loop(k, .48)),
   kubelet: k => hept(k, down(k, cog(9, .42, .09), .13, { tone: M }, 0), k.at(unit(k, .34), 0, .13, 0)),
   scheduler: k => hept(k, box4(k, .36, .05, [[-.21, -.21], [.21, -.21], [-.21, .21], [.21, .21]], { tone: D }), box4(k, .3, .26, [[-.21, -.21], [.21, -.21], [-.21, .21]], { tone: L }, .05), k.at(k.slab(.3, .26, .3, .04, lit(k)), .21, .42, .21)),
