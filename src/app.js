@@ -12,7 +12,7 @@ const $ = i => document.getElementById(i), q = new URLSearchParams(location.sear
 const shot = q.has('shot'), still = shot || matchMedia('(prefers-reduced-motion: reduce)').matches; if (still) root.dataset.still = ''; // shot: for a picture that must look the same each time
 const eng = new Engine($('view'), { maxPixels: Math.max(1e5, +q.get('px') || 7e6), check: shot }), calls = new Callouts(stage, eng), cache = {};
 const app = { eng, calls, kit, geo, scene: null, style: null, content: null, explode: .7, arg: '', trail: [], still, shot };
-app.data = name => (cache[name] ??= fetch(`data/${name}.json`).then(r => { if (!r.ok) throw new Error(`data/${name}.json: ${r.status}`); return r.json(); }).catch(e => { delete cache[name]; throw e; }));
+app.data = name => (cache[name] ??= geo.ask(`data/${name}.json`).then(r => { if (!r.ok) throw new Error(`data/${name}.json: ${r.status}`); return r.json(); }).catch(e => { delete cache[name]; throw e; }));
 
 const press = (box, id) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
 function route() { const h = `#${[app.scene.id, app.style.id, app.arg].filter(Boolean).join('-')}`; if (location.hash !== h) try { history.replaceState(null, '', location.search + h); } catch {} /* a sandbox can refuse it */ }

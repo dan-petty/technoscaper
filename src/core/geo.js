@@ -1,6 +1,8 @@
 // Geodata files: height maps in Terrarium code (metres = r * 256 + g + b / 256 - 32768) and photos of the ground.
 import * as T from 'three';
-const pixels = async url => { const r = await fetch(url); if (!r.ok) throw new Error(`${url}: ${r.status}`); return createImageBitmap(await r.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); };
+/** One file. index.html asks for the files of the first page before the scripts are there; each of those answers is good for one reader. */
+export const ask = url => { const first = globalThis.early?.[url]; if (first) delete globalThis.early[url]; return first || fetch(url); };
+const pixels = async url => { const r = await ask(url); if (!r.ok) throw new Error(`${url}: ${r.status}`); return createImageBitmap(await r.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); };
 /** { w, h, data: Float32Array of metres, row by row from the north-west } */
 export async function heights(url) {
   const im = await pixels(url), c = new OffscreenCanvas(im.width, im.height), g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0);
