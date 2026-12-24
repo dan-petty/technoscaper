@@ -13,8 +13,8 @@
       "standard": "Ethernet 1.0 (1980), then IEEE 802.3 as 10BASE5",
       "sinceRef": 0,
       "untilRef": 1,
-      "what": "The first Ethernet cable, stiff and as thick as a finger. One long cable passed through the building and all computers shared it.",
-      "use": "Not used any more; IEEE stopped its upkeep in 2003.",
+      "what": "The cable of the first standard Ethernet, stiff and about 1 cm thick. One long cable passed through the building and all computers shared it.",
+      "use": "Obsolete. One maker still lists it; IEEE upkeep ended in 2003.",
       "quirks": [
         {
           "text": "Installers called it the \"frozen yellow garden hose\". To add a computer, they closed a \"vampire\" clamp around it. A copper spike went through the thick jacket until it touched the copper core.",
@@ -81,7 +81,8 @@
       "velocity": {
         "c": 0.78,
         "ref": 4
-      }
+      },
+      "untilNote": "This is the year in which IEEE stopped its upkeep, not the last day of use."
     },
     {
       "id": "thin-coax",
@@ -94,7 +95,7 @@
       "sinceRef": 5,
       "untilRef": 6,
       "what": "A thinner, cheaper coax that ran from computer to computer. People could build a small network with it on their own.",
-      "use": "Not used any more; IEEE stopped its upkeep in 2011.",
+      "use": "Obsolete. One maker still lists it; IEEE upkeep ended in 2011.",
       "quirks": [
         {
           "text": "One poor end cap, one bad T piece or one fault in the wire stops the whole network, not only one computer. A university course calls it a \"troubleshooting nightmare\".",
@@ -160,7 +161,8 @@
       "velocity": {
         "c": 0.8,
         "ref": 8
-      }
+      },
+      "untilNote": "This is the year in which IEEE stopped its upkeep, not the last day of use."
     },
     {
       "id": "cat-3",
@@ -179,7 +181,7 @@
           "ref": 10
         },
         {
-          "text": "Category 3 wire and copper telephone wire are practically the same thing, says a chip maker's guide. Wire of the kind made for telephones could carry the office network.",
+          "text": "A chip maker's guide says that Category 3 wire and copper telephone wire can take each other's place. So the office network could run on the kind of wire made for telephones.",
           "ref": 11
         }
       ],
@@ -249,7 +251,7 @@
       "use": "Older offices and homes; simple devices with 100 Mbit/s ports.",
       "quirks": [
         {
-          "text": "The signal walks through three voltages in a loop: minus, zero, plus, zero. This lowers its highest frequency from 125 to 31.25 MHz, because rules allow little power above about 30 MHz.",
+          "text": "The signal walks through three voltages in a loop: minus, zero, plus, zero. A full loop takes four steps, so its fastest wave is 31.25 MHz, a quarter of 125 MHz. Rules allow little power above about 30 MHz.",
           "ref": 11
         },
         {
@@ -291,7 +293,9 @@
             "mm": 6.6
           }
         ],
-        "ref": 14
+        "ref": 14,
+        "note": "This sample is a type with foil. Category 5 without a shield exists too.",
+        "noteRef": 11
       },
       "plug": {
         "id": "rj45",
@@ -397,7 +401,7 @@
       "until": null,
       "standard": "IEEE 802.3an, 10GBASE-T (2006)",
       "sinceRef": 5,
-      "what": "A thicker cable with a plastic cross that holds the four pairs apart. It carries 10 gigabits over the full 100 m of an office floor.",
+      "what": "A thicker cable that carries 10 gigabits per second over the full 100 m. In this one, a plastic cross holds the four pairs apart.",
       "use": "New office buildings, Wi-Fi access points and server rooms.",
       "quirks": [
         {
@@ -452,7 +456,7 @@
       "plug": {
         "id": "rj45-shielded",
         "name": "Shielded RJ45 plug",
-        "note": "RJ45 plug in a full metal housing of zinc alloy, with eight gold-plated contacts.",
+        "note": "Same shape as the clear plug, but in a full metal housing of zinc alloy, with gold-plated contacts.",
         "ref": 20
       },
       "code": {
@@ -479,7 +483,7 @@
       "until": null,
       "standard": "IEEE 802.3bq, 40GBASE-T (2016)",
       "sinceRef": 21,
-      "what": "Twisted pairs with a lot of metal. Each pair has its own foil and a copper braid covers all four. Made for short links between servers and switches.",
+      "what": "Twisted pairs with a lot of metal. Here each pair has its own foil and a copper braid covers all four. Made for short links between servers and switches.",
       "use": "Short links in data centers.",
       "quirks": [
         {
@@ -638,7 +642,7 @@
       "id": "twinax",
       "name": "Copper twinax (1.6T DAC)",
       "short": "Twinax",
-      "tech": "fiber-ethernet",
+      "tech": null,
       "since": 2026,
       "until": null,
       "standard": "IEEE 802.3dj, 1.6TBASE-CR8 (2026)",
@@ -647,11 +651,11 @@
       "use": "Inside one rack of a data center, often for AI.",
       "quirks": [
         {
-          "text": "At this speed plain copper is almost too short to use. NVIDIA gives a maximum below 0.7 m, so all its copper cables of this generation contain active chips and reach 2.5 to 3 m.",
+          "text": "At this speed plain copper is almost too short to use. The standard aims at 1 m, but NVIDIA gives a maximum below 0.7 m. So all its copper cables of this generation contain active chips and reach 2.5 to 3 m.",
           "ref": 33
         },
         {
-          "text": "Cable and plugs are one piece. The factory joins them and tests each one, so you cannot put on a new plug. A plain copper version uses almost no power.",
+          "text": "Cable and plugs are one piece. The factory joins them and tests every one. A plain copper version without active chips uses almost no power.",
           "ref": 34
         }
       ],
@@ -663,7 +667,8 @@
       "reach": {
         "m": 1,
         "text": "1 m",
-        "ref": 35
+        "ref": 35,
+        "goalRef": 53
       },
       "build": {
         "kind": "twinax",
@@ -725,7 +730,7 @@
       "quirks": [
         {
           "text": "The common plug holds a row of 12 fibers, but this link needs only 8: four to send and four to receive. The four fibers in the middle stay dark.",
-          "ref": 40
+          "ref": 54
         },
         {
           "text": "Light takes many ways through this wide core, and some are longer. So the glass is made in layers that let light go faster near the edge. All rays then arrive almost together.",
@@ -778,13 +783,14 @@
       },
       "code": {
         "id": "nrz",
-        "name": "NRZ (on and off)",
+        "name": "NRZ (bright or dim)",
         "levels": 2,
         "baud": 25781250000,
         "lanes": 4,
         "says": "Bright is 1, dim is 0. Four fibers each carry a quarter of the data at the same time.",
         "check": "4 fibers x 25.78125 GBd x 1 bit = 103.125 Gbit/s; x 64/66 (coding) = 100 Gbit/s",
-        "ref": 39
+        "ref": 54,
+        "nameRef": 55
       },
       "velocity": {
         "c": 0.676,
@@ -809,7 +815,7 @@
           "ref": 44
         },
         {
-          "text": "The goal was 10 km. Then engineers proposed 6 km, because a shorter fiber smears the four colors less. The final name still shows it: the 6 in LR4-6.",
+          "text": "The goal was 10 km. Then engineers proposed 6 km, because a shorter fiber blurs the light pulses less. The final name still shows it: the 6 in LR4-6.",
           "ref": 45
         }
       ],
@@ -844,6 +850,10 @@
             "name": "Plastic coating",
             "mm": 0.242,
             "ref": 47
+          },
+          {
+            "name": "Plastic buffer, blue or white",
+            "mm": null
           },
           {
             "name": "Yellow jacket around each fiber",
@@ -884,7 +894,7 @@
       "until": null,
       "standard": "OIF 800ZR (2024)",
       "sinceRef": 50,
-      "what": "The same thin glass, but the receiver measures the light wave itself. One color carries 800 gigabits from one city data center to another.",
+      "what": "The same thin glass as single-mode fiber, but the receiver measures the light wave itself. One color carries 800 gigabits per second between two data centers.",
       "use": "Links between data centers of one region.",
       "quirks": [
         {
@@ -892,7 +902,7 @@
           "ref": 50
         },
         {
-          "text": "In a test in 2025, modules of eight makers were connected with each other, and all eight could carry 800 Gbit/s. Three of the combinations first needed more work.",
+          "text": "In a test in 2025, modules of eight makers were connected with each other. All eight could carry 800 Gbit/s, but three of the combinations still needed more work.",
           "ref": 51
         }
       ],
@@ -1279,6 +1289,24 @@
       "title": "ALTOS Loose Tube, Gel-Free Cable, 144 fibers, SMF-28 Ultra (144ZU4-T4122D20)",
       "publisher": "Corning",
       "url": "https://ecatalog.corning.com/optical-communications/CALA/en/Fiber-Optic-Cables/Outdoor/Outdoor-Duct-Cables/ALTOS%C2%AE-Loose-Tube,-Gel-Free-Cable/p/144ZU4-T4122D20",
+      "licence": null
+    },
+    {
+      "title": "IEEE P802.3dj objectives (March 2024)",
+      "publisher": "IEEE 802.3 Working Group",
+      "url": "https://www.ieee802.org/3/dj/projdoc/objectives_P802d3dj_240314.pdf",
+      "licence": null
+    },
+    {
+      "title": "IEEE Draft P802.3bm/D3.2, Clause 95, 100GBASE-SR4 (August 2014)",
+      "publisher": "IEEE 802.3, meeting documents",
+      "url": "https://www.ieee802.org/3/bm/public/mmfadhoc/meetings/aug28_14/8023-95-SRS-revh-post.pdf",
+      "licence": null
+    },
+    {
+      "title": "Next-gen 200 and 400 Gb/s PHYs over Fewer MMF Pairs (September 2017)",
+      "publisher": "IEEE 802.3, meeting documents",
+      "url": "https://ieee802.org/3/ad_hoc/ngrates/public/calls/17_0907/lingle_nea_01_170907.pdf",
       "licence": null
     }
   ]
