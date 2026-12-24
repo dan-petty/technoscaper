@@ -1,11 +1,8 @@
 // Shared shader library: read the buffers, find the edges, and lay down ink (hatch, stipple, dither).
-/** So many separate things can be highlighted at a time. */
-export const HOTS = 8;
 export const LIB = `
 precision highp float; precision highp int; precision highp sampler2D;
 uniform sampler2D t0, t1, t2, t3, tDepth, tAO; uniform vec2 uRes, uNearFar, uAnchor; uniform mat4 uInvVP;
-#define HOTS ${HOTS}
-uniform float uPx, uPxW, uSil, uPart, uCrease, uCreaseCos, uJump, uPhoto, uTime, uAoR; uniform vec3 uLight, uView, uRight, uUp; uniform vec2 uHot[HOTS];
+uniform float uPx, uPxW, uSil, uPart, uCrease, uCreaseCos, uJump, uPhoto, uTime, uAoR; uniform vec3 uLight, uView, uRight, uUp; uniform sampler2D tHot; uniform mat3 uLevel;
 
 #define SOLID 0
 #define CUT 1
@@ -23,11 +20,12 @@ struct G { bool bg; float tone, ndl, sun, z, ao, id, photo, night, elev; int kin
 struct E { float sil, part, crease; };
 
 // True on the part under the pointer.
-bool lit(float id){ for (int i = 0; i < HOTS; i++) if (id >= uHot[i].x && id < uHot[i].y) return true; return false; }
+bool lit(float id){ int i = int(id + .5); return texelFetch(tHot, ivec2(i & 255, i >> 8), 0).r > .5; } // tHot: one point for each id
 #define hot(g) lit(g.id)
 
 float idAt(ivec2 p){ vec2 v = texelFetch(t2, clamp(p, ivec2(0), ivec2(uRes) - 1), 0).rg * 255.; return floor(v.x + .5) * 256. + floor(v.y + .5); }
 float zAt(ivec2 p){ return mix(uNearFar.x, uNearFar.y, texelFetch(tDepth, clamp(p, ivec2(0), ivec2(uRes) - 1), 0).r); }
+bool signAt(ivec2 p){ return (int(texelFetch(t2, clamp(p, ivec2(0), ivec2(uRes) - 1), 0).b * 255. + .5) & 64) != 0; } // a model that turns to the reader
 vec3 nAt(ivec2 p){ return texelFetch(t1, clamp(p, ivec2(0), ivec2(uRes) - 1), 0).xyz; }
 vec3 worldAt(vec2 px, float d01){ vec4 w = uInvVP * vec4(px / uRes * 2. - 1., d01 * 2. - 1., 1.); return w.xyz / w.w; }
 
@@ -37,7 +35,7 @@ G sampleG(vec2 px){
   vec4 nn = texelFetch(t1, p, 0); g.elev = nn.w; vec4 ph = texelFetch(t3, p, 0); g.rgb = ph.rgb; g.photo = step(.5, ph.a) * uPhoto; g.night = step(.5, ph.a) * (1. - ph.a) * 2.5;
   // With a photo, its brightness becomes the tone, so that each style draws the real ground with its own ink.
   if (g.photo > 0.) { float l = dot(g.rgb, vec3(.3, .59, .11)); g.tone = mix(g.tone, clamp((l - .08) * 1.55, .04, 1.), g.photo); }
-  g.n = nn.xyz; float d = texelFetch(tDepth, p, 0).r; g.z = mix(uNearFar.x, uNearFar.y, d); g.w = worldAt(px, d);
+  g.n = signAt(p) ? uLevel * nn.xyz : nn.xyz; float d = texelFetch(tDepth, p, 0).r; g.z = mix(uNearFar.x, uNearFar.y, d); g.w = worldAt(px, d);
   vec2 h = 1. / uRes; g.ao = .25 * (texture(tAO, (px + vec2(1.5, .5) * 2.) * h).r + texture(tAO, (px + vec2(-.5, 1.5) * 2.) * h).r + texture(tAO, (px + vec2(-1.5, -.5) * 2.) * h).r + texture(tAO, (px + vec2(.5, -1.5) * 2.) * h).r);
   return g;
 }
