@@ -126,7 +126,7 @@ function draw(k, g, eng) {
 /** The view that shows the whole drawing in the part of the stage that the panel leaves free. aim(az): the view target for an azimuth. */
 function frame({ nodes, areas, runs, lay, flat }, g) {
   const S = document.getElementById('stage').getBoundingClientRect(), P = document.getElementById('side'), wide = S.width > 620, m = wide ? { l: 70, r: 70, t: 84, b: 50 } : { l: 26, r: 26, t: 120, b: 26 };
-  if (P.style.display !== 'none') wide ? (m.r = Math.min(320, innerWidth * .42) + 40) : (m.b = 190); // the panel is not on the page yet at the first call, so its size comes from app.css
+  if (P.style.display !== 'none') wide ? (m.r = Math.min(innerWidth * .42, Math.max(320, Math.min(innerWidth * .3, 400))) + 40) : (m.b = 190); // the panel is not on the page yet at the first call, so its size comes from app.css
   const pts = [], add = (x, y, z) => pts.push([x, y, z]);
   for (const t of [0, 1]) { lay(t); for (const a of areas) for (const x of [a.x0, a.x1]) for (const z of [a.z0, a.z1]) add(x, a.top, z), add(x, a.top - SLAB, z); for (const { list } of runs) for (const s of list) for (const [x, z] of s.pts) add(x, s.y(), z);
     for (const n of nodes) for (const s of [-1, 1]) for (const r of [-1, 1]) add(n.x + s * .6, n.o.position.y, n.z + r * .6), add(n.x + s * .4, n.o.position.y + 1.2 + (flat ? .55 * t : 0), n.z + r * .4); }
