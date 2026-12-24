@@ -2,9 +2,9 @@
 
 Technoscaper is a 3D world of technology that you can explore in a browser. It shows real places, real networks and real machines, from the satellites to the seabed. Seven drawing styles come from the time of the technology that they show, from a Victorian engraving to a satellite photo.
 
-**[Open Technoscaper](https://dan-petty.github.io/technoscaper/)** in your browser. There is nothing to install.
+**[Open Technoscaper](https://technoscaper.danielpetty.com/)** in your browser. There is nothing to install.
 
-[![The Earth at night with its sea cables, satellites and network providers](assets/preview.jpg)](https://dan-petty.github.io/technoscaper/)
+[![The Earth at night with its sea cables, satellites and network providers](assets/preview.jpg)](https://technoscaper.danielpetty.com/)
 
 ## What you can explore
 
