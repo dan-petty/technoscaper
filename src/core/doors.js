@@ -38,6 +38,8 @@ export const MEDIUM = {
   'telegraph-wire': 'tech:electric-telegraph', 'copper-pair': 'tech:copper-telephone-line', coax: 'tech:coaxial-cable', fiber: 'tech:optical-fiber', 'hollow-fiber': 'tech:hollow-core-fiber', 'radio-hf': 'tech:hf-shortwave', microwave: 'tech:microwave-relay',
   troposcatter: 'tech:troposcatter', 'satellite-geo': 'tech:geostationary-relay', 'satellite-leo': 'tech:starlink-leo', cellular: 'tech:cellular-4g', power: 'tech:power-line-communication',
 };
+/** The network on the globe that shows a technology at work: ids of data/backbones.json. */
+export const NET = { 'optical-telegraph': 'chappe-1840', 'electric-telegraph': 'us-telegraph-1861', 'copper-telephone-line': 'us-telephone-1915', 'coaxial-cable': 'bell-coaxial-1953', 'microwave-relay': 'att-microwave-1951', arpanet: 'arpanet-1977', 'tcp-ip': 'nsfnet-t1-1988', 'microwave-trading': 'chicago-nj-microwave', 'optical-fiber': 'tea-next' };
 /** The machine that stands for each of the seven ages. */
 export const AGE = ['tech:electric-telegraph', 'tech:vacuum-tube', 'tech:magnetic-tape-reel', 'tech:video-terminal', 'assembly:towerpc', 'assembly:rack', 'tech:starlink-leo'];
 /** Satellites on the globe: names of the groups in data/world.json. */

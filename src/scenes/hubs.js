@@ -1,5 +1,5 @@
 // The sites of the technology world on the globe: data/hubs.json. One layer shows one kind of site, each kind with its own small sign.
-const RAD = Math.PI / 180, el = (tag, text, attrs = {}) => { const e = document.createElement(tag); if (text != null) e.textContent = text; for (const [k, v] of Object.entries(attrs)) if (v != null) (k in e ? (e[k] = v) : e.setAttribute(k, v)); return e; };
+const RAD = Math.PI / 180; export const el = (tag, text, attrs = {}) => { const e = document.createElement(tag); if (text != null) e.textContent = text; for (const [k, v] of Object.entries(attrs)) if (v != null) (k in e ? (e[k] = v) : e.setAttribute(k, v)); return e; };
 /** Distance in km. */
 export const km = (a, b) => { const s = Math.sin((b.lat - a.lat) * RAD / 2) ** 2 + Math.cos(a.lat * RAD) * Math.cos(b.lat * RAD) * Math.sin((b.lon - a.lon) * RAD / 2) ** 2; return 12742 * Math.asin(Math.min(1, Math.sqrt(s))); };
 /** What stands behind a kind of site: ids of technologies. */
@@ -17,14 +17,14 @@ const signs = k => { const { box, cyl, ball, at, group, turn, ring, dish, KIND }
   time: group(cyl(.1, .1, .5, {}, 10), at(turn(cyl(.5, .5, .16, {}, 24), H, 0, 0), 0, .95, -.08), at(turn(cyl(.38, .38, .06, {}, 24), H, 0, 0), 0, .95, .08)), lab: group(cyl(.5, .14, .75, {}, 18), at(cyl(.14, .14, .4, {}, 14), 0, .75, 0), at(ring(.17, .05, {}, 16), 0, 1.15, 0)),
   cluster: group(at(box(.3, 1.2, .3), 0, 0, -.1), at(box(.3, .8, .3), -.34, 0, .1), at(box(.3, .6, .3), .34, 0, .14)), supply: group(box(.9, .4, .5), at(box(.42, .4, .5), -.2, .42, 0)),
 }; };
-const link = (text, url) => el('a', text, { href: /^https?:/.test(url) ? url : null, target: '_blank', rel: 'noopener' });
+export const link = (text, url) => el('a', text, { href: /^https?:/.test(url) ? url : null, target: '_blank', rel: 'noopener' });
 /** A page about one thing on the globe: { box, add, go: a button, list: a titled list, behind: a list of technologies by id }. */
 function card(name, when, close, { open, lib }) {
   const box = el('section', null, { id: 'part-panel' }), add = (...n) => box.append(...n.filter(Boolean)), go = (t, f) => { const b = el('button', t, { type: 'button' }); b.onclick = f; return b; }, shut = el('button', 'Close', { type: 'button', className: 'close' }); shut.onclick = close; add(shut, el('h2', name), el('p', when, { className: 'when' }));
   const list = (title, rows) => { if (!rows.length) return; const ul = el('ul'); for (const r of rows) { const li = el('li'); li.append(...[r].flat()); ul.append(li); } add(el('h3', title), ul); }; return { box, add, go, list, behind: ids => list('Technologies behind it', ids.map(i => lib.get(i)).filter(Boolean).map(t => [go(t.name, () => open({ scene: 'tech', arg: t.id })), ` since ${t.from}`])) };
 }
 const n0 = new Intl.NumberFormat('en');
-export const LAYERS = [['', 'Key places'], ['all', 'All sites']];
+export const LAYERS = [['', 'Key places'], ['all', 'All sites'], ['land', 'Backbones over land']];
 
 /** app: the scene arguments. on(lon, lat, r): a point on the globe. places: the slabs that open. */
 export function hubs(app, file, places, on, land) {

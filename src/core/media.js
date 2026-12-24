@@ -23,8 +23,8 @@ export const MEDIA = {
   wifi: { name: 'Wi-Fi', role: 'radio', c: 1, width: 16, form: [4, 8, 1.2], says: 'Everybody listens first, then one speaks.' },
   power: { name: 'Power line', role: 'ink', c: null, sub: 'energy, not data', width: 11, form: [5, 0, 1.5], says: 'Three wires, each a third of a turn behind the last.' },
 };
-/** Lines in the form of a medium. */
-export function medium(paths, id, opt = {}) {
-  const m = MEDIA[id], v = (m.c ?? .2) * PX, o = { width: m.width, dash: [0, 0], pulse: m.pulse ? [m.pulse[0], m.pulse[1], v, 1] : [0, 0, 0], ...(m.alpha && { alpha: m.alpha }) };
-  if (m.form) o.form = [m.form[0], m.form[1], m.form[2], v]; if (m.code) o.code = { ...m.code, speed: v }; return new Links(paths, m.role, { ...o, ...opt });
+/** Lines in the form of a medium. size: smaller than 1 for a map with many short lines. */
+export function medium(paths, id, { size = 1, ...opt } = {}) {
+  const m = MEDIA[id], v = (m.c ?? .2) * PX, o = { width: m.width * size, dash: [0, 0], pulse: m.pulse ? [m.pulse[0], m.pulse[1], v, 1] : [0, 0, 0], ...(m.alpha && { alpha: m.alpha }) };
+  if (m.form) o.form = [m.form[0], m.form[1] * size, m.form[2] * Math.max(size, .8), v]; if (m.code) o.code = { ...m.code, speed: v }; return new Links(paths, m.role, { ...o, ...opt });
 }

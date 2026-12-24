@@ -45,7 +45,7 @@ All data sets were changed for this project: cut to the area, resampled, simplif
 | Places | [Direção-Geral do Território - Digital Elevation Models of mainland Portugal, through Mapterhorn](https://cdd.dgterritorio.gov.pt/dgt-fe/catalogos/colecoes?filter=LiDAR+-+Modelos+Digitais+do+Relevo&language=en) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Places | [Norwegian Polar Institute - Terrengmodell Svalbard (S0 Terrengmodell), through Mapterhorn](https://data.npolar.no/dataset/dce53a47-c726-4845-85c3-a65b46fe2fea) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Places | [Based on Digital Elevation Model (DEM) of Australia derived from LiDAR 5 Metre Grid by Geoscience Australia which is © Commonwealth of Australia and is provided under a Creative Commons Attribution 4.0 International Licence and is subject to the disclaimer of warranties in section 5 of that licence. Through Mapterhorn](https://pid.geoscience.gov.au/dataset/ga/89644) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| Technology sites | [GeoNames, city positions](https://www.geonames.org/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Technology sites, Backbones over land | [GeoNames, city positions](https://www.geonames.org/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Technology sites | [Natural Earth 1:10m countries, used to check positions](https://www.naturalearthdata.com/about/terms-of-use/) | Public domain |
 | Technology sites | [Wikidata and English Wikipedia, the article of the place or its operator (item in wd)](https://www.wikidata.org/wiki/Wikidata:Licensing) | Facts checked in the articles: text is CC BY-SA 4.0 and not copied; Wikidata positions and years are CC0 1.0 |
 | Technology sites | [English Wikipedia, articles on submarine cables](https://en.wikipedia.org/wiki/List_of_international_submarine_communications_cables) | Facts checked in the articles: text is CC BY-SA 4.0 and not copied |
@@ -67,6 +67,7 @@ These records quote single facts, each with a link to its source. No text or tab
 - Technology sites: 236 more sources, in `data/hubs.json`.
 - Technologies: 645 references, in `data/tech/`.
 - Companies: 1525 references, in `data/companies/`.
+- Backbones over land: 228 references, in `data/backbones.json`. The lines join the cities that the operators name; no map picture is copied.
 - Reference diagrams: 265 references, in `data/diagrams/`.
 - Icons of the diagrams: 3D models made for this project. The Kubernetes parts stand on a seven-sided plate, as in the [Kubernetes icon set](https://github.com/kubernetes/community/tree/main/icons) (Apache-2.0 or CC BY 4.0). No drawing of that set is copied.
 - Dimensions of the models: in `data/parts.json`.
