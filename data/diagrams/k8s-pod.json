@@ -1,0 +1,67 @@
+{
+ "id": "k8s-pod",
+ "name": "Inside a Pod",
+ "group": "kubernetes",
+ "asOf": "2026-12-24",
+ "what": "A Pod is a small group of containers that share one address and some storage. Most Pods have only one container. This example shows all common parts: use it to decide what goes into the same Pod and to find out why a Pod does not start.",
+ "text": [
+  "flowchart LR",
+  "  subgraph node [On the node]",
+  "    kubelet[kubelet] -->|CRI| runtime[Container runtime]",
+  "  end",
+  "  subgraph pod [Pod with one IP address]",
+  "    pause[Pause container]",
+  "    setup[Init container] -->|writes files| files[Shared volume]",
+  "    sidecar[Sidecar] -->|reads logs| files",
+  "    app[App container] -->|writes logs| files",
+  "  end",
+  "  runtime -->|1 start| pause",
+  "  runtime -->|2 start| setup",
+  "  runtime -->|3 start| sidecar",
+  "  runtime -->|4 start| app",
+  "  kubelet -->|probes| app",
+  "  clients[Service] -->|requests| app",
+  "  sidecar -->|sends logs| logs[Log store]"
+ ],
+ "draw": {"kubelet": "kubelet", "runtime": "gear", "pause": "pause", "setup": "container", "sidecar": "container", "app": "container", "files": "volume", "clients": "fanout", "logs": "document"},
+ "notes": {
+  "node": { "text": "Two programs that run on each node, outside of all Pods.", "ref": 0 },
+  "kubelet": { "text": "The agent of the node. It asks for the containers, does the health checks (probes) and starts a failed container again.", "ref": 1 },
+  "runtime": { "text": "Creates the containers when the kubelet asks for them through the Container Runtime Interface (CRI).", "ref": 0 },
+  "pod": { "text": "All containers here run on the same node. They have one IP address and find each other at localhost.", "ref": 2 },
+  "pause": { "text": "A very small program that only waits. It keeps the network of the Pod alive when other containers crash.", "ref": 3 },
+  "setup": { "text": "Runs before the app, does its work and ends, for example to prepare files. The next container starts only if this one succeeds.", "ref": 4 },
+  "sidecar": { "text": "A helper that runs beside the app. It is an init container with restartPolicy: Always, so it does not have to end first.", "ref": 5 },
+  "app": { "text": "Your program. A Pod usually has only one of these.", "ref": 5 },
+  "files": { "text": "A volume of the type emptyDir: an empty folder that the containers share. It is deleted when the Pod leaves the node.", "ref": 6 },
+  "clients": { "text": "Sends requests to the Pod only while its readiness probe succeeds.", "ref": 7 },
+  "logs": { "text": "A place outside the cluster nodes that keeps the log lines after the Pod is gone.", "ref": 8 }
+ },
+ "doors": { "clients": "diagram:k8s-traffic", "files": "diagram:k8s-storage", "logs": "diagram:k8s-observability", "node": "diagram:k8s-cluster", "runtime": "tech:containers", "sidecar": "diagram:k8s-mesh" },
+ "how": [
+  { "text": "The scheduler gives the Pod to a node. The kubelet prepares the volumes, and the runtime makes the network and the pause container.", "ref": 1 },
+  { "text": "The init container runs to its end. If it fails, the kubelet starts it again until it succeeds, unless the Pod has restartPolicy: Never.", "ref": 4 },
+  { "text": "The sidecar starts. The next container waits only for its start, not for its end.", "ref": 5 },
+  { "text": "The app container starts. A startup probe, if there is one, runs first. The other probes wait for it.", "ref": 7 },
+  { "text": "When the readiness probe succeeds, the Pod gets requests from its Services.", "ref": 7 },
+  { "text": "At the end, the app stops first. The sidecars stop after it, in the opposite order of their start.", "ref": 5 }
+ ],
+ "quirks": [
+  { "text": "A liveness probe can make a problem worse. Under high load, the app answers slowly, the probe fails, and the kubelet restarts the container. Then the other Pods get even more load. Use it only for states that a restart really repairs.", "ref": 7 },
+  { "text": "A Pod never moves to another node. When the node fails, the Pod is lost, and a controller makes a new Pod with a new identity.", "ref": 1 },
+  { "text": "Two containers in one Pod cannot use the same port, because they share one address. The second one fails to start, although each of them works alone.", "ref": 2 }
+ ],
+ "see": ["k8s-cluster", "k8s-storage", "k8s-traffic", "k8s-rollout", "k8s-mesh"],
+ "tech": ["containers", "kubernetes", "service-mesh"],
+ "refs": [
+  { "title": "Container Runtime Interface (CRI)", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/containers/cri/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Pod Lifecycle", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Pods", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/workloads/pods/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Windows containers in Kubernetes", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/windows/intro/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Init Containers", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/workloads/pods/init-containers/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Sidecar Containers", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Volumes", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/storage/volumes/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Liveness, Readiness, and Startup Probes", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/workloads/pods/probes/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Logging Architecture", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/cluster-administration/logging/", "licence": "CC BY 4.0", "read": "2026-12-24" }
+ ]
+}

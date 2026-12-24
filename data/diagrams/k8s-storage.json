@@ -1,0 +1,69 @@
+{
+ "id": "k8s-storage",
+ "name": "Storage for Pods",
+ "group": "kubernetes",
+ "asOf": "2026-12-24",
+ "what": "A Pod can lose its files at any time. Data that must stay lives on a volume with its own life. This diagram shows how a claim for storage becomes a disk that the Pod can use. Use it when a claim or a Pod stays in the state Pending.",
+ "text": [
+  "flowchart TB",
+  "  subgraph node [Worker node]",
+  "    pod[Pod]",
+  "    kubelet[kubelet] -->|mount this| nplug[CSI node plugin]",
+  "  end",
+  "  pod -->|reads, writes| disk",
+  "  subgraph api [Kubernetes objects]",
+  "    pvc[PersistentVolumeClaim] -.->|kind of storage| sc[StorageClass]",
+  "    pvc -.->|bound to| pv[PersistentVolume]",
+  "  end",
+  "  subgraph store [Storage system]",
+  "    sapi[Storage API] --> disk[Disk]",
+  "    disk -.->|copy| snap[Snapshot]",
+  "  end",
+  "  pod -.->|names| pvc",
+  "  cplug[CSI controller plugin] -.->|watches| pvc",
+  "  cplug -->|creates| pv",
+  "  cplug -->|create, attach| sapi",
+  "  nplug -->|format, mount| disk"
+ ],
+ "draw": {"pod": "pod", "kubelet": "kubelet", "nplug": "extension", "cplug": "extension", "pvc": "claim", "sc": "catalog", "pv": "volume", "sapi": "api", "disk": "drive", "snap": "camera"},
+ "notes": {
+  "node": { "text": "The machine that runs the Pod. The disk must be connected here before the Pod can start.", "ref": 0 },
+  "pod": { "text": "Names a claim, not a disk. So the same file for a Pod works with each storage system.", "ref": 1 },
+  "kubelet": { "text": "Asks the node plugin to mount the volume before the containers of the Pod start.", "ref": 2 },
+  "nplug": { "text": "The part of the storage driver on each node. It makes the disk visible as a folder. CSI means Container Storage Interface.", "ref": 2 },
+  "cplug": { "text": "The part of the storage driver that works for the whole cluster. It asks the storage system to create, attach and delete volumes.", "ref": 2 },
+  "api": { "text": "Records in the API server: what storage people want and what storage exists. They contain no data of the program.", "ref": 1 },
+  "pvc": { "text": "A request for storage: a size, an access mode and usually a StorageClass.", "ref": 1 },
+  "sc": { "text": "A kind of storage that the administrator offers, for example fast or cheap. It names the driver and its settings.", "ref": 3 },
+  "pv": { "text": "The record of one real volume. The driver creates it for a new claim. One claim has exactly one volume.", "ref": 6 },
+  "store": { "text": "The disks behind the cluster, for example a cloud service or a storage server.", "ref": 0 },
+  "sapi": { "text": "The interface of the storage system. Only the driver talks to it, so Kubernetes does not have to know the product.", "ref": 0 },
+  "disk": { "text": "The real volume with the data. It stays when the Pod is gone.", "ref": 1 },
+  "snap": { "text": "A copy of the volume at one point in time. Not every driver supports it.", "ref": 4 }
+ },
+ "doors": { "pod": "diagram:k8s-pod", "cplug": "diagram:k8s-operator", "node": "diagram:k8s-cluster" },
+ "how": [
+  { "text": "A person creates a claim, for example 20 gigabytes of the class fast.", "ref": 1 },
+  { "text": "The controller plugin of the driver sees the claim, reads the StorageClass and asks the storage system for a new volume.", "ref": 6 },
+  { "text": "The controller plugin also creates a PersistentVolume object for the new volume. A control loop of Kubernetes binds the claim and the volume, one to one.", "ref": 1 },
+  { "text": "When the Pod has a node, the controller plugin attaches the volume to that node.", "ref": 0 },
+  { "text": "The kubelet calls the node plugin, which mounts the volume for the Pod.", "ref": 2 },
+  { "text": "The containers start, and they read and write files. When the Pod is replaced, the new Pod can use the same claim.", "ref": 1 }
+ ],
+ "quirks": [
+  { "text": "When you delete a claim, the disk and its data are usually deleted too. The default reclaim policy of a StorageClass is Delete. For data that matters, select Retain.", "ref": 5 },
+  { "text": "ReadWriteOnce means one node, not one Pod. Two Pods on the same node can write to the same volume and damage the data. For exactly one Pod, use ReadWriteOncePod.", "ref": 1 },
+  { "text": "By default, a volume is created at once, before a node is known. In a cloud, the disk can land in a zone where the Pod cannot run. The setting WaitForFirstConsumer waits for the Pod.", "ref": 5 }
+ ],
+ "see": ["k8s-pod", "k8s-cluster", "k8s-operator", "cloud-recovery"],
+ "tech": ["kubernetes", "containers", "nvme-ssd"],
+ "refs": [
+  { "title": "Container Storage Interface (CSI) Specification", "publisher": "Container Storage Interface", "url": "https://github.com/container-storage-interface/spec/blob/master/spec.md", "licence": "Apache-2.0", "read": "2026-12-24" },
+  { "title": "Persistent Volumes", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Deploying CSI Driver on Kubernetes", "publisher": "Kubernetes CSI", "url": "https://kubernetes-csi.github.io/docs/deploying.html", "licence": "Apache-2.0", "read": "2026-12-24" },
+  { "title": "Dynamic Volume Provisioning", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/storage/dynamic-provisioning/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Volume Snapshots", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/storage/volume-snapshots/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Storage Classes", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/storage/storage-classes/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "CSI external-provisioner", "publisher": "Kubernetes CSI", "url": "https://kubernetes-csi.github.io/docs/external-provisioner.html", "licence": "Apache-2.0", "read": "2026-12-24" }
+ ]
+}

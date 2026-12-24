@@ -1,0 +1,71 @@
+{
+ "id": "cloud-delivery",
+ "name": "Delivery without stored keys",
+ "group": "cloud",
+ "asOf": "2026-12-24",
+ "what": "A pipeline builds a program and brings it to the cloud, but no cloud password is stored in it. Each job proves who it is and gets a role for a short time. Use this in place of long-lived access keys in the pipeline settings.",
+ "text": [
+  "flowchart LR",
+  "  dev[Developer] -->|git push| repo",
+  "  subgraph hub [GitHub]",
+  "    repo[Code repository] --> job[Build job]",
+  "    job -->|ask for a token| issuer[Token issuer]",
+  "    job -->|sign the image| sign[Signing service]",
+  "  end",
+  "  job -->|token for a role| sts",
+  "  job -->|image| reg",
+  "  subgraph acct [Cloud account]",
+  "    sts[Role exchange]",
+  "    reg[Image registry] -.-> scan[Vulnerability scan]",
+  "  end",
+  "  subgraph prod [Production cluster]",
+  "    gitops[GitOps tool] --> check[Signature check] --> app[Running app]",
+  "  end",
+  "  repo -.->|new version| gitops",
+  "  reg --> app"
+ ],
+ "draw": {"dev": "user", "repo": "branch", "job": "gear", "issuer": "key", "sign": "certificate", "sts": "lock", "reg": "layers", "scan": "lens", "check": "shield", "app": "container", "gitops": "loop"},
+ "notes": {
+  "dev": {"text": "Sends code only. The developer needs no cloud password for a delivery.", "ref": 0},
+  "hub": {"text": "The place of the code and of the pipeline. GitLab and other systems can work in the same way.", "ref": 0},
+  "repo": {"text": "Holds the code and the description of the pipeline. It holds no cloud key, so nobody can steal one from it.", "ref": 0},
+  "job": {"text": "A short-lived machine that tests the code and builds a container image. It needs the permission id-token: write to ask for a token.", "ref": 1},
+  "issuer": {"text": "Gives each job its own signed token with OpenID Connect (OIDC). The token names the repository, the branch and the environment.", "ref": 0},
+  "sign": {"text": "Gives the job a short-lived certificate, so nobody keeps a signing key. Private repositories use GitHub's own service, public ones use Sigstore, an open project.", "ref": 3},
+  "acct": {"text": "Trusts the token issuer of GitHub, but only for the repositories and branches that you name.", "ref": 1},
+  "sts": {"text": "Checks the token and compares it with the trust rule of the role. Then it gives keys that expire by themselves.", "ref": 2},
+  "reg": {"text": "Stores the images. The role of the job should allow the upload here and little more.", "ref": 0},
+  "scan": {"text": "Looks for known weak points in the image. A continuous scan looks again when new ones become public.", "ref": 5},
+  "prod": {"text": "Runs the program. The build job does not enter it: a tool inside gets the new version from the repository.", "ref": 8},
+  "check": {"text": "An admission controller: Kubernetes asks it before a Pod starts. It refuses images that your own organization did not build and sign.", "ref": 6},
+  "app": {"text": "Runs the image that the job built. The signature covers the fingerprint of the image, so a changed image does not match it.", "ref": 4},
+  "gitops": {"text": "Runs in the cluster, watches the repository and applies each new version. So the build job needs no way into the cluster. Argo CD is one example.", "ref": 8}
+ },
+ "doors": {"repo": "tech:git", "gitops": "diagram:k8s-gitops", "check": "diagram:k8s-security", "app": "diagram:k8s-rollout", "reg": "tech:containers"},
+ "how": [
+  {"text": "Once, an administrator tells the cloud to trust GitHub as an identity provider and writes a trust rule for a role.", "ref": 1},
+  {"text": "A push starts the job. The job asks GitHub for an OIDC token that says which repository and branch it runs for.", "ref": 0},
+  {"text": "The job shows the token to the cloud. The cloud checks the signature and the rule, and gives a short-lived role. In AWS, 15 minutes is the shortest time and one hour is the default.", "ref": 2},
+  {"text": "The job uploads the image with this role and signs it. The registry scans the image for known weak points.", "ref": 5},
+  {"text": "The GitOps tool sees the new version in the repository and applies it. The cluster checks the signature and then pulls the image. Without a good signature, the image does not start.", "ref": 6}
+ ],
+ "quirks": [
+  {"text": "The trust rule must name the repository, not only GitHub. With a rule that is too wide, a job of any stranger on GitHub could ask for your role. AWS now refuses a new rule without this condition, but it does not check old rules.", "ref": 9},
+  {"text": "Repositories made on GitHub after July 15, 2026 have the numbers of the owner and of the repository in the subject of the token, the field that most trust rules check. A rule that you copy from an older repository does not match, and the cloud refuses the role.", "ref": 7},
+  {"text": "A signature does not say that the image is safe. It only says who built it and from what. And if nobody checks it, it has no use at all.", "ref": 3}
+ ],
+ "see": ["k8s-gitops", "cloud-identity", "cloud-landing-zone", "k8s-security", "k8s-rollout"],
+ "tech": ["git", "containers", "kubernetes", "infrastructure-as-code"],
+ "refs": [
+  {"title": "OpenID Connect", "publisher": "GitHub Docs", "url": "https://docs.github.com/en/actions/concepts/security/openid-connect", "licence": "CC BY 4.0", "read": "2026-12-24"},
+  {"title": "Configuring OpenID Connect in Amazon Web Services", "publisher": "GitHub Docs", "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws", "licence": "CC BY 4.0", "read": "2026-12-24"},
+  {"title": "AssumeRoleWithWebIdentity", "publisher": "AWS Security Token Service", "url": "https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html", "licence": null, "read": "2026-12-24"},
+  {"title": "Artifact attestations", "publisher": "GitHub Docs", "url": "https://docs.github.com/en/actions/concepts/security/artifact-attestations", "licence": "CC BY 4.0", "read": "2026-12-24"},
+  {"title": "Overview of identity-based signing", "publisher": "Sigstore", "url": "https://docs.sigstore.dev/cosign/signing/overview/", "licence": null, "read": "2026-12-24"},
+  {"title": "Scan images for software vulnerabilities in Amazon ECR", "publisher": "Amazon Web Services", "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html", "licence": null, "read": "2026-12-24"},
+  {"title": "Enforcing artifact attestations with a Kubernetes admission controller", "publisher": "GitHub Docs", "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/enforce-artifact-attestations", "licence": "CC BY 4.0", "read": "2026-12-24"},
+  {"title": "OpenID Connect reference", "publisher": "GitHub Docs", "url": "https://docs.github.com/en/actions/reference/security/oidc", "licence": "CC BY 4.0", "read": "2026-12-24"},
+  {"title": "Argo CD: overview", "publisher": "Argo CD", "url": "https://argo-cd.readthedocs.io/en/stable/", "licence": "Apache License 2.0", "read": "2026-12-24"},
+  {"title": "Identity-provider controls for shared OIDC providers", "publisher": "AWS Identity and Access Management", "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc_secure-by-default.html", "licence": null, "read": "2026-12-24"}
+ ]
+}

@@ -13,7 +13,7 @@ Technoscaper is a 3D world of technology that you can explore in a browser. It s
 | Section | 20 real places as 3D maps, with their data centers, cables and masts |
 | Company | The technology of seven large companies, from public records. The area of a block is its published size |
 | Assembly | 23 machines that you can take apart, with a list of their parts. Click a part to read what it does |
-| Diagram | Your Mermaid flowchart as a 3D drawing |
+| Diagram | Your Mermaid flowchart as a 3D drawing, and 31 reference diagrams for Kubernetes and the cloud, with their sources. Each box has a small model of its device or the usual symbol for it. A list explains each box |
 
 ## Start it
 

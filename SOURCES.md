@@ -66,5 +66,7 @@ These records quote single facts, each with a link to its source. No text or tab
 - Technology sites: 236 more sources, in `data/hubs.json`.
 - Technologies: 645 references, in `data/tech/`.
 - Companies: 591 references, in `data/companies/`.
+- Reference diagrams: 265 references, in `data/diagrams/`.
+- Icons of the diagrams: 3D models made for this project. The Kubernetes parts stand on a seven-sided plate, as in the [Kubernetes icon set](https://github.com/kubernetes/community/tree/main/icons) (Apache-2.0 or CC BY 4.0). No drawing of that set is copied.
 - Dimensions of the models: in `data/parts.json`.
 - Provider status: the public status page of each provider, named in `src/live/`.

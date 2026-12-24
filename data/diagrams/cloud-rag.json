@@ -1,0 +1,73 @@
+{
+ "id": "cloud-rag",
+ "name": "Answers from your own documents",
+ "group": "cloud",
+ "asOf": "2026-12-24",
+ "what": "Retrieval-augmented generation (RAG): a search finds the right parts of your documents, and a language model writes the answer from them. Use it when the model must know private or new facts. The flow follows the design guide of Microsoft Azure; Google Cloud publishes a similar pattern.",
+ "text": [
+  "flowchart LR",
+  "  user[Employee] -->|question| app",
+  "  subgraph answer [For each question]",
+  "    app[Chat application] --> orch[Orchestrator]",
+  "  end",
+  "  orch -->|best parts| llm",
+  "  orch -->|question| embed",
+  "  orch -->|search as user| rights",
+  "  subgraph models [AI models]",
+  "    llm[Language model]",
+  "    embed[Embedding model]",
+  "  end",
+  "  subgraph search [Search service]",
+  "    rights[Access filter] --> index[(Search index)]",
+  "  end",
+  "  subgraph prepare [In the background]",
+  "    docs[(Your documents)] --> job[Chunk job]",
+  "  end",
+  "  job -->|text parts| embed",
+  "  job -->|parts, vectors| index",
+  "  orch -.->|samples| quality[Quality tests]"
+ ],
+ "draw": {"user": "user", "app": "chat", "orch": "gear", "rights": "shield", "docs": "document", "job": "function", "embed": "model", "llm": "model", "index": "lens", "quality": "gauge"},
+ "notes": {
+  "user": { "text": "Asks a question in normal words, for example: how many vacation days do new employees get?", "ref": 0 },
+  "answer": { "text": "This part works while the person waits. It needs one search and two calls to models: one for the vector of the question, one for the answer.", "ref": 1 },
+  "app": { "text": "The page where the person types. It signs the person in and passes on who is asking.", "ref": 5 },
+  "orch": { "text": "A program that does the steps in order: search, build the prompt, call the model. In agentic RAG, an AI agent decides these steps itself.", "ref": 0 },
+  "models": { "text": "Two different models. One turns text into numbers for the search; the other writes sentences.", "ref": 0 },
+  "llm": { "text": "A large language model (LLM). It gets the question together with the best parts of the documents and writes the answer from them.", "ref": 0 },
+  "embed": { "text": "Turns text into a vector: a list of numbers that stands for its meaning. Questions and documents must use the same model.", "ref": 1 },
+  "search": { "text": "Finds the parts that fit the question by meaning and by exact words. On Azure, this service is Foundry IQ (Azure AI Search).", "ref": 2 },
+  "rights": { "text": "Removes all parts that this person is not allowed to read. The model never sees them, so it cannot repeat them.", "ref": 3 },
+  "index": { "text": "Holds each text part, its vector and details such as title and keywords.", "ref": 0 },
+  "prepare": { "text": "This part runs before anyone asks, and again when documents change.", "ref": 0 },
+  "docs": { "text": "Handbooks, contracts, web pages or tickets. They stay where they are; the index gets a copy of the text.", "ref": 0 },
+  "job": { "text": "Cuts each document into parts (chunks), ideally with one idea each. It adds a title and keywords, and gets a vector for each part.", "ref": 0 },
+  "quality": { "text": "Checks with test questions whether the answer comes only from the parts that were found. This measure is called groundedness.", "ref": 6 }
+ },
+ "doors": { "llm": "tech:large-language-model", "models": "diagram:k8s-ai" },
+ "how": [
+  { "text": "In the background, a job cuts the documents into parts. The embedding model gives a vector for each part, and the job stores both in the index.", "ref": 0 },
+  { "text": "An employee asks a question. The application checks who it is and sends the question to the orchestrator.", "ref": 5 },
+  { "text": "The orchestrator gets a vector for the question from the same embedding model.", "ref": 1 },
+  { "text": "The search service compares this vector with the stored ones, removes parts that this person must not see, and returns the best few.", "ref": 3 },
+  { "text": "The orchestrator writes a prompt with the question and these parts, and sends it to the language model.", "ref": 0 },
+  { "text": "The model writes the answer, and the application shows it. Tests check with samples whether the answer uses only the found parts.", "ref": 6 }
+ ],
+ "quirks": [
+  { "text": "Search by meaning is weak when the exact word counts, for example with product codes, dates and names of people. Hybrid search helps: it asks by meaning and by exact words, then joins the two lists.", "ref": 4 },
+  { "text": "The index has its own copy of the access rights. When somebody loses the right to a file, the chat can still answer from it until the copy is updated. For Azure Data Lake Storage, this happens about once a day by default.", "ref": 3 },
+  { "text": "A deleted document can stay in the answers. On Azure, the indexer must look for deletions from its first run. If not, the old text stays in the index, even when you add the setting later.", "ref": 7 }
+ ],
+ "see": ["k8s-ai", "cloud-lake", "cloud-identity"],
+ "tech": ["large-language-model", "ai-agents", "public-cloud"],
+ "refs": [
+  { "title": "Design and develop a RAG solution", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "RAG infrastructure for generative AI using Agent Platform and Vector Search", "publisher": "Google Cloud", "url": "https://docs.cloud.google.com/architecture/gen-ai-rag-vertex-ai-vector-search", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "What is Foundry IQ (Azure AI Search)?", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Document-level access control in Foundry IQ (Azure AI Search)", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Hybrid search using vectors and full-text search in Foundry IQ (Azure AI Search)", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Design a secure multitenant RAG inferencing solution", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/secure-multitenant-rag", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Large language model end-to-end evaluation", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-llm-evaluation-phase", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Change and delete detection using indexers for Azure Storage in Foundry IQ (Azure AI Search)", "publisher": "Microsoft", "url": "https://learn.microsoft.com/en-us/azure/search/search-how-to-index-azure-blob-changed-deleted", "licence": "CC BY 4.0", "read": "2026-12-24" }
+ ]
+}

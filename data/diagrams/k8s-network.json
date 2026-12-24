@@ -1,0 +1,66 @@
+{
+ "id": "k8s-network",
+ "name": "The network between Pods",
+ "group": "kubernetes",
+ "asOf": "2026-12-24",
+ "what": "Every Pod has its own IP address. By default, it can reach every other Pod on every node, without address translation. This diagram follows one connection from a web Pod to a shop Pod on another node. Use it when two Pods cannot talk.",
+ "text": [
+  "flowchart TB",
+  "  subgraph node1 [Node 1]",
+  "    proxy[kube-proxy] -.->|writes| rules",
+  "    web[Web Pod] -->|to the Service IP| rules[Service rules]",
+  "  end",
+  "  web -->|asks for the name| dns[Cluster DNS]",
+  "  rules -->|to a Pod IP| net[Pod network]",
+  "  proxy -.->|watches| slices[EndpointSlice]",
+  "  subgraph node2 [Node 2]",
+  "    filter[Policy filter] --> shop[Shop Pod]",
+  "    plugin[Network plugin] -.->|writes| filter",
+  "  end",
+  "  net --> filter",
+  "  plugin -.->|watches| netpol[NetworkPolicy]"
+ ],
+ "draw": {"slices": "document", "netpol": "shield", "web": "pod", "rules": "fanout", "proxy": "router", "net": "hub", "dns": "dns", "filter": "wall", "plugin": "extension", "shop": "pod"},
+ "notes": {
+  "slices": { "text": "An object in the API server. It lists the addresses of the Pods behind a Service, with the state of each one.", "ref": 0 },
+  "netpol": { "text": "An object in the API server. In it, people write which connections are permitted for some Pods.", "ref": 1 },
+  "node1": { "text": "The node of the Pod that starts the connection. Both nodes have all of these parts: the diagram shows each part once.", "ref": 2 },
+  "web": { "text": "Has one IP address of its own. The network plugin gave it this address when the Pod started.", "ref": 2 },
+  "rules": { "text": "Rules in the kernel. The Service IP belongs to no machine: the rules replace it with the address of one Pod.", "ref": 3 },
+  "proxy": { "text": "Reads Services and EndpointSlices and writes the rules on its node. Some network plugins do this work themselves.", "ref": 4 },
+  "net": { "text": "Connects all Pods on all nodes. The network plugin builds it, for example with routes or with tunnels between the nodes.", "ref": 10 },
+  "dns": { "text": "Turns the name of a Service into its IP address. Pods use it automatically.", "ref": 5 },
+  "node2": { "text": "The node of the Pod that answers.", "ref": 2 },
+  "filter": { "text": "Drops connections that no policy permits. Without a policy for the Pod, all are open. Node 1 checks the outgoing connection in the same way.", "ref": 1 },
+  "plugin": { "text": "Software that follows the Container Network Interface (CNI). It is required, and you select it: Kubernetes has no plugin of its own.", "ref": 6 },
+  "shop": { "text": "Sees the real address of the web Pod as the sender.", "ref": 3 }
+ },
+ "doors": { "web": "diagram:k8s-pod", "shop": "diagram:k8s-pod", "dns": "tech:dns", "node1": "diagram:k8s-cluster", "slices": "diagram:k8s-traffic", "netpol": "diagram:k8s-security", "filter": "diagram:k8s-security" },
+ "how": [
+  { "text": "When a Pod starts, the container runtime calls the network plugin. The plugin makes a network interface in the Pod and gives it an address.", "ref": 7 },
+  { "text": "The web Pod asks the cluster DNS for the name of the Service and gets the Service IP.", "ref": 5 },
+  { "text": "The web Pod opens a connection to the Service IP. The rules on its own node pick one ready Pod and change the destination address.", "ref": 3 },
+  { "text": "The Pod network carries the packets to the node of that Pod. No proxy and no address translation is necessary for this part.", "ref": 4 },
+  { "text": "On that node, the policy filter checks if a NetworkPolicy permits the connection. Then the packets reach the shop Pod.", "ref": 1 }
+ ],
+ "quirks": [
+  { "text": "A NetworkPolicy without a plugin that supports it does nothing. The API server accepts the object and gives no error, so the cluster looks protected but is open. Test each policy with a connection that must fail.", "ref": 1 },
+  { "text": "The Service rules pick a Pod for each connection, not for each request. gRPC and HTTP/2 keep one connection open for a long time, so one Pod can get all the work while the others wait.", "ref": 8 },
+  { "text": "A Pod that asks for example.com can send several DNS questions. Kubernetes sets the option ndots to 5. So a name with fewer than five dots is first tried with each search domain of the cluster added to its end, and only then as it is.", "ref": 9 }
+ ],
+ "see": ["k8s-traffic", "k8s-security", "k8s-mesh", "k8s-pod", "cloud-hub-spoke"],
+ "tech": ["tcp-ip", "dns", "kubernetes", "containers", "service-mesh"],
+ "refs": [
+  { "title": "EndpointSlices", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Network Policies", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Cluster Networking", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/cluster-administration/networking/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Virtual IPs and Service Proxies", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/reference/networking/virtual-ips/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Services, Load Balancing, and Networking", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/services-networking/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "DNS for Services and Pods", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Network Plugins", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Container Network Interface (CNI) Specification", "publisher": "Container Network Interface", "url": "https://github.com/containernetworking/cni/blob/main/SPEC.md", "licence": "Apache-2.0", "read": "2026-12-24" },
+  { "title": "gRPC Load Balancing on Kubernetes without Tears", "publisher": "Kubernetes", "url": "https://kubernetes.io/blog/2018/11/07/grpc-load-balancing-on-kubernetes-without-tears/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "resolv.conf(5)", "publisher": "Linux man-pages project", "url": "https://man7.org/linux/man-pages/man5/resolv.conf.5.html", "licence": null, "read": "2026-12-24" },
+  { "title": "Installing Addons", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/cluster-administration/addons/", "licence": "CC BY 4.0", "read": "2026-12-24" }
+ ]
+}

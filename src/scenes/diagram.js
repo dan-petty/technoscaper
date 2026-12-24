@@ -1,14 +1,16 @@
 // Mermaid text in, isometric drawing out. Groups are cut slabs, nodes are models on plinths, edges are cables that
 // lie on the slabs and climb their steps. "Take apart" lifts every group off the sheet along dashed lines.
 import * as T from 'three';
-import { icons, names } from '../parts/icons.js';
+import { names } from '../parts/icons.js';
+import { all as icons } from '../parts/icons-tech.js';
 import { parse } from '../graph/parse.js';
 import { layout } from '../graph/layout.js';
 import { height, trace, beside } from '../graph/cables.js';
 import { choose } from '../graph/choose.js';
 import { letter, letterable, wrap } from '../graph/letters.js';
 import { samples } from '../graph/samples.js';
-import { box as doorOf } from '../core/doors.js';
+import { box as doorOf, go, says } from '../core/doors.js';
+import { library } from '../core/tech.js';
 
 const TILE = 1.16, FOOT = .07, SLAB = .2, SKIN = .035, EPS = .014, NAME = .23, NOTE = .19, TAG = .03, RIM = .085;
 const UP_XZ = 1 / Math.sqrt(3), UP_Y = Math.sqrt(2 / 3), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -33,12 +35,12 @@ function bake(k, kind) {
   return k.group(baked.get(kind).map(([g, d]) => k.mesh(g, d)));
 }
 
-/** Build the 3D drawing of a placed graph. */
-function draw(k, g, eng) {
+/** Build the 3D drawing of a placed graph. ref: the reference diagram, with its own words, doors and models for some boxes. */
+function draw(k, g, eng, ref) {
   const { KIND, Links, group, at, box, slab, extrude, mesh, cyl } = k, root = new T.Group(), byId = new Map(), rise = []; // rise: things that move with a surface
   const inside = (r, x, z) => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1, areas = g.groups.map(a => ({ ...a, lift: 0, top: 0 })); areas.forEach(a => byId.set(a.id, a));
   for (const a of areas) a.up = byId.get(a.parent) || null;
-  const flat = !areas.length, half = TILE / 2, nodes = g.nodes.map(n => ({ ...n, on: byId.get(n.group) || null, kind: choose(n) }));
+  const flat = !areas.length, half = TILE / 2, nodes = g.nodes.map(n => ({ ...n, on: byId.get(n.group) || null, kind: icons[ref?.draw?.[n.id]] ? ref.draw[n.id] : choose(n) }));
   // A node that is in no group is a small layer of its own, so nothing in front can hide it.
   if (!flat) for (const n of nodes) if (!n.on) { n.on = { id: n.id, x0: n.x - half, z0: n.z - half, x1: n.x + half, z1: n.z + half, up: null, loose: true, lift: 0, top: 0, level: 1 }; areas.push(n.on); }
   // Lift: the front layer rises least and the back layer most, so the layers open like a stair and never cover each other.
@@ -54,11 +56,11 @@ function draw(k, g, eng) {
 
   for (const a of areas) {
     if (a.loose) continue; const w = a.x1 - a.x0, d = a.z1 - a.z0, skin = at(box(w, SKIN, d, { tone: a.level % 2 ? .97 : .88 }), 0, SLAB - SKIN, 0), o = group(box(w, SLAB - SKIN, d, { kind: KIND.cut, tone: 0 }), skin); a.skin = skin;
-    o.userData.label = { name: a.label || a.id, note: 'Group.' }; o.position.set((a.x0 + a.x1) / 2, 0, (a.z0 + a.z1) / 2); root.add(o); rise.push([o, () => a.top - SLAB]);
+    o.userData.label = { name: a.label || a.id, note: ref?.notes?.[a.id]?.text || 'Group.', enter: go(ref?.doors?.[a.id]) }; o.position.set((a.x0 + a.x1) / 2, 0, (a.z0 + a.z1) / 2); root.add(o); rise.push([o, () => a.top - SLAB]);
   }
   for (const n of nodes) {
     const model = bake(k, n.kind), plinth = n.kind === 'junction' ? null : slab(TILE, FOOT, TILE, .06, { tone: .8 }), o = group(plinth, at(model, 0, plinth ? FOOT : 0, 0));
-    o.userData.label = { name: n.label || 'Junction', note: `Drawn as: ${names[n.kind]}.`, enter: doorOf(n.label, n.kind, n.on?.label) }; o.position.set(n.x, 0, n.z); root.add(o); n.o = o; n.model = model; rise.push([o, () => topOf(n.on)]);
+    o.userData.label = { name: n.label || 'Junction', note: ref?.notes?.[n.id]?.text || (ref ? '' : `Drawn as: ${names[n.kind]}.`), enter: go(ref?.doors?.[n.id]) || doorOf(n.label, n.kind, n.on?.label) }; o.position.set(n.x, 0, n.z); root.add(o); n.o = o; n.model = model; rise.push([o, () => topOf(n.on)]);
     const b = new T.Box3().setFromObject(model); n.aim = new T.Vector3((b.min.x + b.max.x) / 2, FOOT + (b.max.y - b.min.y) * .72, (b.min.z + b.max.z) / 2);
   }
 
@@ -123,17 +125,17 @@ function draw(k, g, eng) {
   return { root, nodes, areas, runs, plates, lay, look, face, flat, words };
 }
 
-/** The view that shows the whole drawing in the part of the stage that the panel leaves free. aim(az): the view target for an azimuth. */
-function frame({ nodes, areas, runs, lay, flat }, g) {
+/** The view that shows the whole drawing in the part of the stage that the panel leaves free. aim(az): the view target for an azimuth. ref: there is a page beside the drawing, and the engine keeps its place free. */
+function frame({ nodes, areas, runs, lay, flat }, g, ref) {
   const S = document.getElementById('stage').getBoundingClientRect(), P = document.getElementById('side'), wide = S.width > 620, m = wide ? { l: 70, r: 70, t: 84, b: 50 } : { l: 26, r: 26, t: 120, b: 26 };
-  if (P.style.display !== 'none') wide ? (m.r = Math.min(innerWidth * .42, Math.max(320, Math.min(innerWidth * .3, 400))) + 40) : (m.b = 190); // the panel is not on the page yet at the first call, so its size comes from app.css
+  const panel = Math.min(innerWidth * .42, Math.max(320, Math.min(innerWidth * .3, 400))), W = ref && wide ? S.width - panel : S.width; if (ref) Object.assign(m, wide ? { t: 64, b: 64 } : { t: 26 }); else if (P.style.display !== 'none') wide ? (m.r = panel + 40) : (m.b = 190); // the panel is not on the page yet at the first call, so its size comes from app.css
   const pts = [], add = (x, y, z) => pts.push([x, y, z]);
   for (const t of [0, 1]) { lay(t); for (const a of areas) for (const x of [a.x0, a.x1]) for (const z of [a.z0, a.z1]) add(x, a.top, z), add(x, a.top - SLAB, z); for (const { list } of runs) for (const s of list) for (const [x, z] of s.pts) add(x, s.y(), z);
     for (const n of nodes) for (const s of [-1, 1]) for (const r of [-1, 1]) add(n.x + s * .6, n.o.position.y, n.z + r * .6), add(n.x + s * .4, n.o.position.y + 1.2 + (flat ? .55 * t : 0), n.z + r * .4); }
   const span = az => { const c = Math.cos(az), n = Math.sin(az), axes = [[c, 0, -n], [-n * UP_XZ, UP_Y, -c * UP_XZ]]; return { axes, box: axes.map(a => { const v = pts.map(p => dot(a, p)); return [Math.min(...v), Math.max(...v)]; }) }; };
-  const { box: [[l, r], [b, t]] } = span(Math.PI / 4), px = Math.min(150, Math.max(40, S.width - m.l - m.r) / (r - l), Math.max(40, S.height - m.t - m.b) / (t - b));
+  const { box: [[l, r], [b, t]] } = span(Math.PI / 4), px = Math.min(150, Math.max(40, W - m.l - m.r) / (r - l), Math.max(40, S.height - m.t - m.b) / (t - b));
   const aim = az => { const { axes: [right, up], box: [h, v] } = span(az), R = (h[0] + h[1]) / 2 + (m.r - m.l) / 2 / px, U = (v[0] + v[1]) / 2 + (m.t - m.b) / 2 / px; return new T.Vector3(...[0, 1, 2].map(i => right[i] * R + up[i] * U)); }, target = aim(Math.PI / 4);
-  return { aim, view: { target: target.toArray(), height: S.height / px, aspect: S.width / S.height }, radius: Math.hypot(g.w, g.d) / 2 + 3 + target.length() };
+  return { aim, view: { target: target.toArray(), ...(ref && !wide ? { height: t - b + 1.4, aspect: (r - l + 1.4) / (t - b + 1.4) } : { height: S.height / px, aspect: W / S.height }) }, radius: Math.hypot(g.w, g.d) / 2 + 3 + target.length() };
 }
 
 /** Mermaid's message in plain words. */
@@ -155,20 +157,37 @@ let mine = '';
 const credits = [{ what: 'Diagram text', text: 'Mermaid', url: 'https://mermaid.js.org/', licence: 'MIT' }, { what: 'Layout', text: 'Eclipse Layout Kernel (elkjs)', url: 'https://eclipse.dev/elk/', licence: 'EPL 2.0' }, { what: 'Lettering', text: 'Hershey Fonts, by Dr. A. V. Hershey at the U.S. National Bureau of Standards; data format by James Hurt, Cognition, Inc.' }];
 
 export default {
-  async build({ kit, eng, side, rebuild, refresh, arg, setArg }) {
+  async build({ kit, eng, calls: marks, side, rebuild, refresh, arg, setArg, data, open }) {
+    const book = await data('diagrams/index').catch(() => ({ groups: [], diagrams: [] })), lib = await library(data), known = id => book.diagrams.find(d => d.id === id), fetched = id => data(`diagrams/${id}`).then(d => ({ ...d, text: d.text.join('\n') })); let ref = null, page = null, boxes = null; // boxes: the place on the page for the list of all boxes
     const q = new URLSearchParams(location.search), pick = document.createElement('select'), area = document.createElement('textarea'), note = document.createElement('p');
-    pick.setAttribute('aria-label', 'Example'); pick.innerHTML = samples.map(s => `<option value="${s.id}">${s.name}</option>`).join('') + '<option value="own" hidden>Your own text</option>';
+    pick.setAttribute('aria-label', 'Example'); for (const [name, list] of [['Examples', samples], ...book.groups.map(g => [g.name, book.diagrams.filter(d => d.group === g.id)])]) { const g = Object.assign(document.createElement('optgroup'), { label: name }); g.append(...list.map(s => new Option(s.name, s.id))); pick.append(g); } pick.append(Object.assign(new Option('Your own text', 'own'), { hidden: true }));
     area.setAttribute('aria-label', 'Mermaid text'); area.spellcheck = false; area.wrap = 'off'; area.style.cssText = `margin:8px 0 0;${innerWidth > 620 ? 'height:min(38vh,340px)' : ''}`; note.setAttribute('role', 'status'); note.style.cssText = 'margin:8px 0 0;overflow-wrap:anywhere';
-    side.append(pick, area, note);
-    const start = samples.find(s => s.id === arg) || samples[0], given = arg === 'own' ? mine : q.get('mermaid'); pick.value = given ? 'own' : start.id; area.value = given || start.text; // ?mermaid=... opens a drawing from a link
+    const desk = document.createElement('div'); desk.append(pick, area, note); side.append(desk);
+    if (known(arg)) ref = await fetched(arg).catch(() => null); const start = ref || samples.find(s => s.id === arg) || samples[0], given = arg === 'own' ? mine : q.get('mermaid'); pick.value = given ? 'own' : start.id; if (given) ref = null; area.value = given || start.text; tell(); // ?mermaid=... opens a drawing from a link
     let amount = .7;
+    /** The page about a reference diagram, under its text. */
+    function tell() {
+      page?.remove(); page = boxes = null; area.hidden = !!ref && innerWidth <= 620; area.style.height = innerWidth > 620 ? (ref ? '132px' : 'min(38vh,340px)') : ''; if (!ref) return;
+      const el = (t, text, o = {}) => Object.assign(document.createElement(t), text == null ? {} : { textContent: text }, o), cite = i => { const r = ref.refs[i]; return r ? [' ', el('a', r.publisher, { href: r.url, target: '_blank', rel: 'noopener', title: r.title })] : []; }, para = (t, text, i, o) => { const p = el(t, text, o); p.append(...cite(i)); return p; }, list = (title, rows, o) => { if (!rows.length) return; const ul = el('ul', null, o); ul.append(...rows); page.append(el('h3', title), ul); }, open2 = (name, to) => { const li = el('li'), b = el('button', name, { type: 'button' }); b.onclick = () => open(go(to)); li.append(b); return li; };
+      page = el('section', null, { id: 'part-panel' }); page.append(el('h2', ref.name), el('p', ref.what)); list('Good to know', (ref.quirks || []).map(q => para('li', q.text, q.ref)), { className: 'quirks' }); list('How it works', (ref.how || []).map((s, i) => para('li', `${i + 1}. ${s.text}`, s.ref)));
+      boxes = el('div', null, { className: 'boxes' }); page.append(el('h3', 'What each box does'), boxes);
+      list('Go deeper', (ref.see || []).filter(known).map(id => open2(known(id).name, `diagram:${id}`))); list('Technologies in it', (ref.tech || []).map(id => lib.get(id)).filter(Boolean).map(t => open2(t.name, `tech:${t.id}`))); list('Sources', ref.refs.map(r => { const li = el('li'); li.append(el('a', r.title, { href: r.url, target: '_blank', rel: 'noopener' }), `, ${r.publisher}`); return li; })); desk.append(page);
+    }
+    /** One row for each box and group that has a text, so that a finger and a keyboard reach them too. Point at a row, and the box shows. */
+    const rows = (d, items) => {
+      const el = (t, text, o = {}) => Object.assign(document.createElement(t), text == null ? {} : { textContent: text }, o), own = new Map(), show = (o, item) => { eng.highlight(o); marks.mark(item || null); }, now = () => { const r = [...own].find(([, r]) => r.row.open); show(r?.[0] || null, r?.[1].item); };
+      const add = (o, item, inside) => { const l = o.userData.label; if (!l.note) return; const row = el('details', null, { name: 'boxes' }), s = el('summary', null, { className: inside ? 'in' : '' }), door = l.enter; if (item?.n != null) s.append(el('b', item.n)); s.append(el('span', l.name)); row.append(s, el('p', l.note)); if (door) row.append(el('button', says(door).replace(/^Click to (.)/, (_, c) => c.toUpperCase()).replace(/\.$/, ''), { type: 'button', onclick: () => open(door) })); own.set(o, { row, item }); s.onpointerenter = () => show(o, item); s.onpointerleave = now; row.ontoggle = now; };
+      const list = up => { for (const a of d.areas.filter(a => a.up === up)) { if (!a.loose) add(a.skin.parent, null, !!up); for (const n of d.nodes.filter(n => n.on === a)) add(n.o, items.find(c => c.node === n.model), !a.loose); list(a); } }; list(null); for (const n of d.nodes.filter(n => !n.on)) add(n.o, items.find(c => c.node === n.model)); return own;
+    };
     const make = async text => {
+      const shelf = ref && boxes;
       const g = await parse(text); if (!g.nodes.length && !g.groups.length) throw new Error('empty');
       for (const a of g.groups) a.title = letterable(a.label) ? wrap(a.label, 28) : ''; for (const e of g.edges) e.text = e.label && letterable(e.label) ? wrap(clip(e.label, 60), /[TB]/.test(g.direction) ? 10 : 18) : '';
       const placed = await layout(g, { tile: TILE, label: e => { const t = e.text && letter(e.text, NOTE); return t ? { width: t.width + 2 * RIM, height: t.height + 2 * RIM } : null; }, title: a => (a.title ? letter(a.title, NAME) : { width: 0, height: 0 }) });
-      const d = draw(kit, placed, eng), { aim, ...f } = frame(d, placed); d.lay(amount);
-      const V = (x, y, z) => new kit.T.Vector3(x, y, z), small = document.getElementById('stage').clientWidth <= 620;
-      const calls = d.nodes.filter(n => n.label).map((n, i) => { const [text, ...more] = wrap(n.label, 26).split('\n'); return { n: small ? i + 1 : undefined, text, sub: more.length ? clip(more.join(' '), 40) : '', node: n.model, at: () => n.model.localToWorld(n.aim.clone().setY(n.aim.y - FOOT)) }; });
+      const d = draw(kit, placed, eng, ref), { aim, ...f } = frame(d, placed, ref); d.lay(amount);
+      const V = (x, y, z) => new kit.T.Vector3(x, y, z);
+      const calls = d.nodes.filter(n => n.label).map(n => { const [text, ...more] = wrap(n.label, 26).split('\n'); return { text, sub: more.length ? clip(more.join(' '), 40) : '', node: n.model, at: () => n.model.localToWorld(n.aim.clone().setY(n.aim.y - FOOT)) }; });
+      const own = shelf ? rows(d, calls) : new Map(); shelf?.replaceChildren(...[...own.values()].map(r => r.row)); /** A finger opens the row of a box first; the next tap goes through its door. */ const choose = (x, touch) => { const r = own.get(x.node)?.row; if (!r || (x.enter && (!touch || r.open))) return false; r.open = !r.open; if (r.open) r.scrollIntoView({ block: 'nearest' }); return true; };
       // Names that the plotter letters cannot show: other scripts, and every name when the style draws in big pixels.
       const spare = every => [...d.areas.filter(a => !a.loose && a.label && (every || !a.title)).map(a => ({ text: a.label, at: () => V(a.x0 + .4, a.top, a.z1 - .2) })), ...d.runs.filter(({ e, list }) => e.label && list.length && (every || !e.text)).map(({ e, list }) => { const [run, a, b] = list.flatMap(r => r.pts.slice(1).map((q, i) => [r, r.pts[i], q])).reduce((p, q) => (Math.hypot(q[2][0] - q[1][0], q[2][1] - q[1][1]) > Math.hypot(p[2][0] - p[1][0], p[2][1] - p[1][1]) ? q : p)); return { text: e.label, at: () => V((a[0] + b[0]) / 2, run.y(), (a[1] + b[1]) / 2) }; })]; // at the middle of the longest straight piece
       let seen = null, az = null; const tick = () => {
@@ -180,7 +199,7 @@ export default {
         // shift: how far the reader has moved the view
         const shift = eng.ctl.target.clone().sub(aim(was)).applyAxisAngle(V(0, 1, 0), now - was), move = aim(now).add(shift).sub(eng.ctl.target); eng.ctl.target.add(move); eng.cam.position.add(move); eng.touch();
       };
-      return { root: d.root, title: 'Diagram', caption: g.title || (pick.value === 'own' ? 'Mermaid text as an isometric drawing' : samples.find(s => s.id === pick.value)?.name) || '', ...f, slides: true, start: amount, explode: t => { amount = t; d.lay(t); }, callouts: () => [...calls, ...spare(eng.style.pixel > 1)], calm: d.areas.filter(a => a.skin).map(a => a.skin), words: () => (eng.style.pixel > 1 ? [] : d.words()), tick, credits };
+      return { root: d.root, title: ref?.name || samples.find(s => s.id === pick.value)?.name || 'Diagram', choose, hint: x => (own.has(x.node) && !x.enter && !own.get(x.node).row.open ? 'Click to open it in the list.' : null), caption: g.title || (pick.value === 'own' ? 'Mermaid text as an isometric drawing' : [...samples, ...book.diagrams].find(s => s.id === pick.value)?.name) || '', ...f, slides: true, start: amount, explode: t => { amount = t; d.lay(t); }, callouts: () => [...(small => calls.map((c, i) => Object.assign(c, { n: small ? i + 1 : undefined })))(document.getElementById('stage').clientWidth <= 620), ...spare(eng.style.pixel > 1)], calm: d.areas.filter(a => a.skin).map(a => a.skin), words: () => (eng.style.pixel > 1 ? [] : d.words()), tick, credits: [...(ref?.refs || []).map(r => ({ what: r.publisher, text: r.title, url: r.url, licence: r.licence })), ...credits] };
     };
     let turn = 0, timer; const update = async () => {
       const at = ++turn, text = area.value; if (!text.trim()) { note.textContent = 'Write a diagram, for example: flowchart LR, and then a --> b on the next line.'; return null; }
@@ -188,8 +207,8 @@ export default {
       catch (err) { if (at === turn) note.textContent = err.message === 'empty' ? 'There is nothing to draw yet. Add a line such as a --> b.' : plain(err, text); return null; }
     };
     const redraw = async () => { const c = await update(); if (c) rebuild(c); };
-    area.oninput = () => { pick.value = 'own'; mine = area.value; setArg('own'); clearTimeout(timer); timer = setTimeout(redraw, 450); };
-    pick.onchange = () => { const s = samples.find(x => x.id === pick.value); if (s) { area.value = s.text; setArg(s.id); redraw(); } };
+    area.oninput = () => { pick.value = 'own'; if (ref) { ref = null; tell(); } mine = area.value; setArg('own'); clearTimeout(timer); timer = setTimeout(redraw, 450); };
+    pick.onchange = async () => { const id = pick.value, s = known(id) ? await fetched(id).catch(() => null) : samples.find(x => x.id === id); if (pick.value !== id) return; if (!s) { note.textContent = 'This diagram did not load. Check the connection.'; return; } ref = known(id) ? s : null; tell(); area.value = s.text; setArg(s.id); redraw(); };
     return (await update()) || make(start.text);
   },
 };

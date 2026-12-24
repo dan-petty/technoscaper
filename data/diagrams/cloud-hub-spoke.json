@@ -1,0 +1,67 @@
+{
+ "id": "cloud-hub-spoke",
+ "name": "A hub and spoke network",
+ "group": "cloud",
+ "asOf": "2026-12-24",
+ "what": "One network in the middle, the hub, holds the shared parts: the firewall, the way to the office and the private name service. Each application lives in its own network, a spoke, and connects only to the hub. Use it when many teams need one controlled way in and out.",
+ "text": [
+  "flowchart LR",
+  "  subgraph shop [Spoke: shop]",
+  "    shopweb[Shop servers] --> shopdb[(Shop database)]",
+  "  end",
+  "  subgraph pay [Spoke: payroll]",
+  "    payapp[Payroll app]",
+  "  end",
+  "  subgraph test [Spoke: test]",
+  "    testapp[Test servers]",
+  "  end",
+  "  shopweb --> fw",
+  "  payapp --> fw",
+  "  testapp --> fw",
+  "  subgraph hub [Hub network]",
+  "    fw[Firewall] ---|both ways| gw[Gateway]",
+  "    fw --> dns[Private DNS]",
+  "  end",
+  "  fw -.->|each connection| logs[Traffic logs]",
+  "  fw --> net[Internet]",
+  "  gw ---|line or VPN| office[Office]"
+ ],
+ "draw": {"shopweb": "server", "payapp": "module", "testapp": "flask", "fw": "wall", "gw": "gateway", "dns": "dns", "logs": "document", "net": "globe", "office": "building"},
+ "notes": {
+  "shop": {"text": "A separate private network for one application. Its team can work in it without risk to the other spokes.", "ref": 0},
+  "shopweb": {"text": "Reach their own database directly. Every request that leaves the spoke goes to the firewall in the hub.", "ref": 0},
+  "shopdb": {"text": "Traffic inside one spoke does not pass the hub, so the firewall does not see it.", "ref": 0},
+  "pay": {"text": "Each business unit can have its own spoke, for example to keep its costs and its systems apart.", "ref": 1},
+  "payapp": {"text": "To reach the shop, it must go through the hub. The firewall decides if this is allowed.", "ref": 0},
+  "test": {"text": "Production and test sit in different spokes, so that a test cannot disturb production.", "ref": 0},
+  "testapp": {"text": "Use the same shared services as production, but the firewall can have other rules for them.", "ref": 0},
+  "hub": {"text": "Holds only shared network services, no applications. A hub belongs to one region, so a second region gets its own hub.", "ref": 0},
+  "fw": {"text": "Checks all traffic between spokes, the office and the internet. It allows or refuses each connection by rules.", "ref": 0},
+  "gw": {"text": "The end of the VPN (virtual private network) or of the private line in the cloud. All spokes share this one.", "ref": 0},
+  "dns": {"text": "The Domain Name System (DNS) for the private services. The firewall passes the questions of the spokes on to it.", "ref": 3},
+  "logs": {"text": "Record which connections the firewall allowed or refused. They go to a separate log service outside the hub network.", "ref": 0},
+  "net": {"text": "Replies from here come back through the same firewall. The spokes do not need their own way to the internet.", "ref": 0},
+  "office": {"text": "The network of the company outside the cloud. People there reach all spokes through one gateway.", "ref": 0}
+ },
+ "doors": {"office": "diagram:cloud-hybrid", "gw": "diagram:cloud-hybrid", "dns": "tech:dns", "hub": "diagram:cloud-landing-zone"},
+ "how": [
+  {"text": "Each spoke is joined to the hub. In Azure this is often a network peering, a direct link between two private networks.", "ref": 0},
+  {"text": "A route in each spoke sends all traffic for other places to the firewall in the hub.", "ref": 0},
+  {"text": "The firewall checks the connection. If a rule allows it, the traffic goes on to the internet, to the office or to another spoke.", "ref": 0},
+  {"text": "Traffic for the office leaves through the gateway. Traffic from the office comes in the same way and passes the firewall too.", "ref": 0},
+  {"text": "In AWS, a transit gateway can do the work of the hub. It is a managed router for the networks of one region.", "ref": 2}
+ ],
+ "quirks": [
+  {"text": "Two spokes that are joined to the same hub still cannot talk to each other. A peering connects only its two networks and passes nothing on. The hub needs a firewall or a router, and each spoke needs a route to it.", "ref": 0},
+  {"text": "If a visitor comes in through Azure Firewall, the application sees the address of the firewall and not the address of the visitor. Put a reverse proxy in front if you need the real address.", "ref": 0},
+  {"text": "All spokes share the public addresses of the firewall, and each address has a limited number of connections. One busy spoke can use them up for everyone.", "ref": 0}
+ ],
+ "see": ["cloud-hybrid", "cloud-landing-zone", "cloud-identity", "k8s-network"],
+ "tech": ["router", "dns", "bgp", "public-cloud"],
+ "refs": [
+  {"title": "Hub-spoke network topology in Azure", "publisher": "Azure Architecture Center", "url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke", "licence": null, "read": "2026-12-24"},
+  {"title": "Hub-and-spoke network architecture", "publisher": "Google Cloud Architecture Center", "url": "https://docs.cloud.google.com/architecture/deploy-hub-spoke-vpc-network-topology", "licence": "CC BY 4.0", "read": "2026-12-24"},
+  {"title": "How AWS Transit Gateway works", "publisher": "Amazon Web Services", "url": "https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html", "licence": null, "read": "2026-12-24"},
+  {"title": "Azure Firewall DNS Proxy details", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/azure/firewall/dns-details", "licence": null, "read": "2026-12-24"}
+ ]
+}

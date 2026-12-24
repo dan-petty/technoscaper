@@ -1,0 +1,70 @@
+{
+ "id": "k8s-rollout",
+ "name": "A rolling update",
+ "group": "kubernetes",
+ "asOf": "2026-12-24",
+ "what": "A rolling update replaces the Pods of a Deployment step by step, so that users see no pause. The picture shows the middle of an update of four Pods with the default limits: three Pods answer, two more start. Use it to understand an update that does not finish.",
+ "text": [
+  "flowchart LR",
+  "  subgraph plan [Control plane]",
+  "    dep[Deployment] -.->|change| ctrl[Deployment controller]",
+  "  end",
+  "  you[You] -->|new image| dep",
+  "  subgraph old [Old version]",
+  "    oldrs[Old ReplicaSet] --> oldpods[2 old Pods]",
+  "  end",
+  "  subgraph new [New version]",
+  "    newrs[New ReplicaSet] --> newpods[1 new Pod]",
+  "    newrs --> start[2 starting Pods]",
+  "  end",
+  "  ctrl -->|fewer Pods| oldrs",
+  "  ctrl -->|more Pods| newrs",
+  "  subgraph traffic [Requests]",
+  "    users[Users] --> svc[Service]",
+  "  end",
+  "  svc --> oldpods",
+  "  svc --> newpods",
+  "  kubelet[kubelet] -->|readiness probe| start"
+ ],
+ "draw": {"users": "users", "dep": "document", "ctrl": "controller", "oldrs": "pods", "newrs": "pods", "oldpods": "pod", "newpods": "pod", "start": "clock", "svc": "fanout", "kubelet": "kubelet"},
+ "notes": {
+  "you": { "text": "You change only the Pod template of the Deployment, for example the image. Everything after that is automatic.", "ref": 0 },
+  "plan": { "text": "The part of the cluster that stores the new version and decides the steps.", "ref": 0 },
+  "dep": { "text": "Holds the template and two limits. maxSurge: how many Pods more than wanted. maxUnavailable: how many Pods fewer. The default for both is 25%.", "ref": 0 },
+  "ctrl": { "text": "Makes the new ReplicaSet larger and the old one smaller, in small steps that respect the limits.", "ref": 0 },
+  "old": { "text": "The version that runs before the update. It goes to zero Pods, but its ReplicaSet stays for a way back.", "ref": 0 },
+  "oldrs": { "text": "Keeps the number of old Pods. The controller lowers this number.", "ref": 1 },
+  "oldpods": { "text": "Still answer requests. The controller stops one of them only if enough other Pods are available.", "ref": 0 },
+  "new": { "text": "A change of the template makes a new ReplicaSet. It has its own Pods.", "ref": 0 },
+  "newrs": { "text": "Keeps the number of new Pods. The controller raises this number.", "ref": 1 },
+  "newpods": { "text": "Its readiness probe succeeds, so it counts as available and gets requests.", "ref": 2 },
+  "start": { "text": "They run, but they are not ready yet. They get no requests, and the update waits for them.", "ref": 2 },
+  "traffic": { "text": "The path of the requests. It stays open during the whole update.", "ref": 3 },
+  "users": { "text": "They see answers from both versions during the update. The two versions must work side by side.", "ref": 0 },
+  "svc": { "text": "Sends requests to all ready Pods with the right labels, old and new.", "ref": 3 },
+  "kubelet": { "text": "Asks each Pod on its node again and again if it is ready.", "ref": 2 }
+ },
+ "doors": { "ctrl": "diagram:k8s-operator", "svc": "diagram:k8s-traffic", "start": "diagram:k8s-pod", "dep": "diagram:k8s-apply" },
+ "how": [
+  { "text": "You change the image in the Deployment. The controller makes a second ReplicaSet for the new template.", "ref": 0 },
+  { "text": "The new ReplicaSet starts its first Pods. With four wanted Pods and the default limits, at most five run and at least three are available. Pods that are stopping do not count.", "ref": 0 },
+  { "text": "The kubelet runs the readiness probe of each new Pod. Until it succeeds, the Pod gets no requests.", "ref": 2 },
+  { "text": "When a new Pod is available, the controller takes a Pod away from the old ReplicaSet and adds one to the new ReplicaSet.", "ref": 0 },
+  { "text": "At the end, the new ReplicaSet has all four Pods and the old one has none.", "ref": 0 },
+  { "text": "If the new version is bad, kubectl rollout undo makes the old ReplicaSet large again.", "ref": 0 }
+ ],
+ "quirks": [
+  { "text": "A Pod without a readiness probe counts as ready when its containers run. Then the update can replace all good Pods with Pods that start but give only errors. The probe is what makes the update safe.", "ref": 2 },
+  { "text": "Kubernetes does not go back by itself. When an update makes no progress for ten minutes, the Deployment only reports ProgressDeadlineExceeded. A person or another tool must do the rollback.", "ref": 0 },
+  { "text": "Only a change of the Pod template starts an update. A new value in a ConfigMap starts nothing. Environment variables that come from a ConfigMap keep the old value until someone replaces the Pod, for example with kubectl rollout restart.", "ref": 4 }
+ ],
+ "see": ["k8s-apply", "k8s-pod", "k8s-traffic", "k8s-scaling", "k8s-gitops"],
+ "tech": ["kubernetes", "containers"],
+ "refs": [
+  { "title": "Deployments", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "ReplicaSet", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Liveness, Readiness, and Startup Probes", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/workloads/pods/probes/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "EndpointSlices", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "ConfigMaps", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/configuration/configmap/", "licence": "CC BY 4.0", "read": "2026-12-24" }
+ ]
+}
