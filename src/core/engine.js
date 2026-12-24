@@ -246,7 +246,7 @@ export class Engine {
   /** content: { root, view:{target,height,az,pol}, radius } */
   setContent(content) {
     if (this.root) { this.scene.remove(this.root); this.root.traverse(o => { o.geometry?.dispose(); if (o.isLinks) o.material.dispose(); const m = o.userData.map; for (const t of [m?.tex, m?.night, m?.high?.tex]) t?.dispose(); }); }
-    this.content = content; this.light.copy(this.lamp); this.root = content.root; this.scene.add(content.root); this.index(); this.steer(!!content.globe); this.home(true);
+    this.anim = null; this.content = content; this.light.copy(this.lamp); this.root = content.root; this.scene.add(content.root); this.index(); this.steer(!!content.globe); this.home(true);
   }
   /** (Re)assign ids after meshes were added or removed. */
   index() {
@@ -262,7 +262,7 @@ export class Engine {
   }
   home(now) {
     const v = { az: Math.PI / 4, pol: this.style?.pol ?? ISO, target: [0, 0, 0], height: 10, ...this.content.view };
-    this.view = { ...v, target: V(...v.target) }; this.radius = this.content.radius || v.height * 1.5; this.ctl.target.copy(this.view.target); this.cam.zoom = 1; this.place(v.az, v.pol); this.fit(); this.ctl.update(); this.touch();
+    this.view = { ...v, target: V(...v.target) }; this.radius = this.content.radius || v.height * 1.5; this.ctl.target.copy(this.view.target); this.cam.zoom = v.zoom || 1; this.place(v.az, v.pol); this.fit(); this.ctl.update(); this.touch();
   }
   /** A globe turns under the pointer around its own middle. Any other drawing moves with the pointer and turns with the right button. */
   steer(globe) { const c = this.ctl; this.globe = globe; Object.assign(c, { enablePan: !globe, zoomToCursor: !globe, maxPolarAngle: globe ? Math.PI - .05 : Math.PI * .495, minZoom: globe ? .4 : 0, maxZoom: globe ? 60 : Infinity, rotateSpeed: 1 }); c.mouseButtons.LEFT = globe ? T.MOUSE.ROTATE : T.MOUSE.PAN; c.touches.ONE = globe ? T.TOUCH.ROTATE : T.TOUCH.PAN; }
@@ -279,12 +279,14 @@ export class Engine {
     if (this.anim?.flight) return; const c = this.cam, m = this.project(this.ctl.target), was = this.scale(); c.zoom = Math.min(this.ctl.maxZoom, Math.max(this.ctl.minZoom, c.zoom * f)); this.anim = null; this.touch(); if (!this.globe || x == null) return;
     const [az, pol] = this.looks(), to = hold((x - m.x) / was, (m.y - y) / was, was / this.scale(), az, pol); if (to) this.tilt(to[0], to[1]);
   }
-  /** The wheel and the trackpad. Two fingers that slide turn a globe; sideways they turn any drawing. A pinch or a mouse wheel comes closer. */
+  /** Move the view over the drawing by css pixels, to the right and down. */
+  slip(dx, dy) { if (this.anim?.flight) return; const k = 1 / this.scale(), m = this.cam.matrixWorld.elements, v = V(m[0], m[1], m[2]).multiplyScalar(dx * k).add(V(m[4], m[5], m[6]).multiplyScalar(-dy * k)); this.anim = null; this.ctl.target.add(v); this.cam.position.add(v); this.touch(); }
+  /** The wheel and the trackpad. Two fingers that slide turn a globe and move a drawing with `slides`; sideways they turn any other drawing. A pinch or a mouse wheel comes closer. */
   wheel(e) {
     if (e.timeStamp - (this.rolled ?? -1e9) > 200) this.from = source(e); this.rolled = e.timeStamp; const from = e.deltaMode ? 'mouse' : e.ctrlKey || e.metaKey ? 'pinch' : this.from === 'pinch' ? source(e) : this.from, [dx, dy] = step(e), slide = from === 'pad' || (e.shiftKey && from !== 'pinch'), side = Math.abs(dx) > Math.abs(dy) || e.shiftKey;
-    if (!this.globe && !(slide && side)) return; e.preventDefault(); e.stopImmediatePropagation();
+    const moves = slide && this.content?.slides; if (!this.globe && !moves && !(slide && side)) return; e.preventDefault(); e.stopImmediatePropagation();
     if (!this.rolling) this.ctl.dispatchEvent({ type: 'start' }); clearTimeout(this.rolling); this.rolling = setTimeout(() => { this.rolling = 0; this.ctl.dispatchEvent({ type: 'end', wheel: true }); }, 180);
-    if (!this.globe) this.tilt((dx || dy) * .005, 0); else if (!slide) this.closer(nearer(dy, from), e.offsetX, e.offsetY); else { const k = 1 / this.scale(); if (e.shiftKey) this.tilt((dx || dy) * k, 0); else this.tilt(dx * k, dy * k); }
+    if (moves) this.slip(...(e.shiftKey && !dx ? [dy, 0] : [dx, dy])); else if (!this.globe) this.tilt((dx || dy) * .005, 0); else if (!slide) this.closer(nearer(dy, from), e.offsetX, e.offsetY); else { const k = 1 / this.scale(); if (e.shiftKey) this.tilt((dx || dy) * k, 0); else this.tilt(dx * k, dy * k); }
   }
   place(az, pol) { const d = this.radius * 3, s = Math.sin(pol); this.cam.position.set(Math.sin(az) * s, Math.cos(pol), Math.cos(az) * s).multiplyScalar(d).add(this.ctl.target); this.cam.near = d - this.radius * 2.6; this.cam.far = d + this.radius * 2.6; this.touch(); }
   /** Turn the view to an azimuth, animated. */
@@ -360,9 +362,10 @@ export class Engine {
   }
   /** Imagery can have a day and a night version. With a real sun both show, each on its own side; without it a dark style takes the night. */
   pickMap(m) { return (!this.content.sun && this.style?.scheme === 'dark' && this.style.map !== 'day' && m.night) || m.tex; }
-  /** Highlight an object (or null): styles read this through hot(g). */
+  /** Highlight an object, a list of objects, or null: styles read this through hot(g). Of a list, all light up when no other thing is numbered between them; else the first does. */
   highlight(o) {
-    let r = null; if (o) { let a = Infinity, b = -1; o.traverse(m => { if (m.isMesh && !m.isLinks) { const n = this.names.find(q => q[2] === m); if (n) { a = Math.min(a, n[0]); b = Math.max(b, n[1]); } } }); if (b > 0) r = [a + 1, b + 1]; }
+    const span = l => { const n = l.flatMap(x => this.idsOf(x)); return n.length ? { a: Math.min(...n.map(q => q[0])), z: Math.max(...n.map(q => q[1])), n: n.length } : null; };
+    let s = o && span([o].flat()); if (s && this.names.filter(q => q[0] >= s.a && q[1] <= s.z).length > s.n) s = span([[o].flat()[0]]); const r = s ? [s.a + 1, s.z + 1] : null;
     if (String(r) !== String(this.hot)) { this.hot = r; this.touch(); }
   }
 }

@@ -7,6 +7,8 @@ const EVERY = 300, WAIT = 8, AT_ONCE = 6;
 /** The site terms of the 'restricted' providers limit reuse (personal or non-commercial use only, or no reading by programs). Set to true only if the owner accepts that. */
 const READ_RESTRICTED = false;
 
+/** A record without a reading: the provider was not asked, or its feed gave nothing. */
+export const unread = r => (r.level === 'unknown' && /^Not read/.test(r.text) ? 'never' : r.level === 'unknown' && /^No reading/.test(r.text) ? 'failed' : null);
 export const LEVELS = ['ok', 'maintenance', 'minor', 'major', 'down'];
 export const kinds = { exchange: 'Internet exchange', carrier: 'Backbone network', research: 'Research network', cdn: 'Edge network', cloud: 'Cloud', dns: 'DNS', satellite: 'Satellite navigation', developer: 'Developer service', signal: 'World signal' };
 
@@ -26,6 +28,8 @@ export const providers = [
   { id: 'cogent', name: 'Cogent', kind: 'carrier', city: 'Washington', lat: 38.9, lon: -77.04, url: 'https://ecogent.cogentco.com/network-status', feed: 'https://ecogent.cogentco.com/api/network-status', format: 'cogent', cors: false, terms: 'public' },
   { id: 'inter-link', name: 'Inter.link', kind: 'carrier', city: 'Berlin', lat: 52.51, lon: 13.46, ...sp('status.inter.link') },
   { id: 'nordunet', name: 'NORDUnet', kind: 'research', city: 'Copenhagen', lat: 55.68, lon: 12.57, ...sio('status.nordu.net', '6135c0c26fcce8052dde4f06') },
+  { id: 'aarnet', name: 'AARNet', kind: 'research', city: 'Canberra', lat: -35.28, lon: 149.13, ...sp('status.aarnet.edu.au') },
+  { id: 'reannz', name: 'REANNZ', kind: 'research', city: 'Wellington', lat: -41.29, lon: 174.78, ...sio('reannz.status.io', '66a9b29008daeb175fa0a504') },
   { id: 'cloudflare', name: 'Cloudflare', kind: 'cdn', city: 'San Francisco', lat: 37.77, lon: -122.42, ...sp('www.cloudflarestatus.com') },
   { id: 'akamai', name: 'Akamai', kind: 'cdn', city: 'Cambridge, Massachusetts', lat: 42.36, lon: -71.09, ...sp('www.akamaistatus.com') },
   { id: 'bunny', name: 'bunny.net', kind: 'cdn', city: 'Ljubljana', lat: 46.05, lon: 14.51, ...sp('status.bunny.net') },
@@ -163,13 +167,13 @@ export const parsers = {
     const rows = blocks(html, 'tr').map(r => blocks(r, 'td').map(c => clean(c))).filter(r => /^GSAT\d+$/.test(r[0])), good = rows.filter(r => r[3] === 'USABLE'), out = rows.filter(r => r[3] !== 'USABLE' && r[5] !== 'GENERAL'); if (rows.length < 20 || !good.length) throw new Error('satellite table not found');
     return { level: out.length ? 'minor' : 'ok', text: `${good.length} of ${rows.length} satellites usable.${out.length ? ` Out of service by notice: ${out.map(r => r[0]).join(', ')}.` : ''}` };
   },
-  scales(d) { // NOAA scales from 0 to 5
+  scales(d) { // NOAA scales from 0 to 5, with the words of NOAA. The highest one comes first, because it sets the level.
     const g = k => { const v = d['0']?.[k]?.Scale; if (!/^[0-5]$/.test(v)) throw new Error(`no ${k} scale`); return +v; }, [r, s, m] = ['R', 'S', 'G'].map(g), top = Math.max(r, s, m);
-    return { level: top > 2 ? 'major' : top ? 'minor' : 'ok', text: `Radio blackout R${r}, radiation storm S${s}, geomagnetic storm G${m} (scales 0 to 5).` };
+    return { level: top > 2 ? 'major' : top ? 'minor' : 'ok', text: `${[['Radio blackout', 'R', r], ['Radiation storm', 'S', s], ['Geomagnetic storm', 'G', m]].sort((a, b) => b[2] - a[2]).map(([name, k, v]) => `${name}: ${SCALE[v]} (${k}${v}).`).join(' ')} The scales go from 0 to 5.` };
   },
   kp(d) { // A storm (G1) starts at Kp 5-, which the feed writes as 4.67; a strong storm (G3) at 7-
     const l = need(Array.isArray(d) && d.at(-1), 'list'), k = l.Kp, step = Math.round(k); if (!(typeof k === 'number' && k >= 0 && k <= 9)) throw new Error('no Kp');
-    return { level: step >= 7 ? 'major' : step >= 5 ? 'minor' : 'ok', text: `Kp ${k.toFixed(1)} of 9, ${step < 5 ? 'no storm' : 'geomagnetic storm'}. Three hours from ${clean(l.time_tag).replace('T', ' ').slice(0, 16)} UTC.` };
+    return { level: step >= 7 ? 'major' : step >= 5 ? 'minor' : 'ok', text: `Kp ${k.toFixed(1)} of 9, ${step < 5 ? 'below a storm' : 'a geomagnetic storm'}, in the three hours from ${clean(l.time_tag).replace('T', ' ').slice(0, 16)} UTC.` };
   },
   cables(d) { // Alarms from changed latency. No alarm does not prove that a cable works, so the level is then 'unknown'.
     need(Array.isArray(d.data), 'list'); const sure = d.data.filter(a => a.confirmed || ['external', 'witnessed', 'hold'].includes(a.check)); if (!d.data.length) return { level: 'unknown', text: 'No latency alarm now. This is not a fault report: we know no open list of cable faults from operators.' };
@@ -177,6 +181,7 @@ export const parsers = {
   },
   countries(d) { const n = l => need(Array.isArray(d.data) && d.data, 'list').filter(c => c.level === l && c.ongoing).length, o = n('outage'), g = n('degraded'), m = n('minor'); return { level: o ? 'major' : g || m ? 'minor' : 'unknown', text: `Countries with an outage: ${o}, degraded: ${g}, small problem: ${m}. Measured from outside.` }; },
 };
+const SCALE = ['none', 'minor', 'moderate', 'strong', 'severe', 'extreme'];
 const TEXT = new Set(['aws', 'hetzner', 'gps', 'galileo']);
 
 /* ---- reading ---- */
@@ -190,11 +195,15 @@ export async function read(p, { live = true, get = fetch, wait = WAIT } = {}) {
     return record(p, level, [text, p.note, words].filter(Boolean).join(' '), live, at);
   } catch { return record(p, 'unknown', 'No reading: the status feed has a form that this page does not know.', live); }
 }
-/** Read many feeds, a few at a time. Gives the records in the order of the list. */
-export async function readAll(list, options) { const out = [], next = list.map((p, i) => [p, i]); await Promise.all(Array.from({ length: AT_ONCE }, async () => { for (let j; (j = next.shift());) out[j[1]] = await read(j[0], options); })); return out; }
+/** Read many feeds, a few at a time. Gives the records in the order of the list. each(record): called for each one as soon as it is there. */
+export async function readAll(list, { each, ...options } = {}) { const out = [], next = list.map((p, i) => [p, i]); await Promise.all(Array.from({ length: AT_ONCE }, async () => { for (let j; (j = next.shift());) { out[j[1]] = await read(j[0], options); each?.(out[j[1]]); } })); return out; }
 
-let last = { at: -Infinity, job: null };
-const round = () => { if (Date.now() - last.at >= EVERY * 1000) last = { at: Date.now(), job: readAll(providers.filter(p => p.cors)) }; return last.job; };
+let last = { at: -Infinity, job: null, got: [] };
+/** One round over all feeds. early(records): the records that are there already, about each half second, so that one slow feed does not hold back the others. */
+function round(early) {
+  if (Date.now() - last.at >= EVERY * 1000) { const got = []; last = { at: Date.now(), got, job: readAll(providers.filter(p => p.cors), { each: r => got.push(r) }) }; }
+  const { got, job } = last; if (!early) return job; let n = 0; const t = setInterval(() => { if (got.length > n) { n = got.length; early([...got]); } }, 500); return job.finally(() => clearInterval(t));
+}
 const until = (signal, start) => new Promise(done => { if (signal?.aborted) return done(); signal?.addEventListener('abort', done, { once: true }); start(done); });
 const visible = signal => until(signal, done => { if (!globalThis.document || document.visibilityState === 'visible') return done(); document.addEventListener('visibilitychange', done, { once: true, signal }); });
 
@@ -203,8 +212,8 @@ const visible = signal => until(signal, done => { if (!globalThis.document || do
  * only while the page is visible, until the signal aborts. Callers share a round, so a new call inside the five minutes sends no request.
  */
 export async function poll({ signal, onUpdate } = {}) {
-  await visible(signal); if (signal?.aborted) return []; const first = await round(); if (!onUpdate || signal?.aborted) return first; onUpdate(first);
-  (async () => { for (;;) { await until(signal, done => { const t = setTimeout(done, Math.max(1000, last.at + EVERY * 1000 - Date.now())); t.unref?.(); }); await visible(signal); if (signal?.aborted) return; const r = await round(); if (signal?.aborted) return; onUpdate(r); } })();
+  const early = onUpdate && (l => { if (!signal?.aborted) onUpdate(l); }); await visible(signal); if (signal?.aborted) return []; const first = await round(early); if (!onUpdate || signal?.aborted) return first; onUpdate(first);
+  (async () => { for (;;) { await until(signal, done => { const t = setTimeout(done, Math.max(1000, last.at + EVERY * 1000 - Date.now())); t.unref?.(); }); await visible(signal); if (signal?.aborted) return; const r = await round(early); if (signal?.aborted) return; onUpdate(r); } })();
   return first;
 }
 

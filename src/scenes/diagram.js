@@ -180,7 +180,7 @@ export default {
         // shift: how far the reader has moved the view
         const shift = eng.ctl.target.clone().sub(aim(was)).applyAxisAngle(V(0, 1, 0), now - was), move = aim(now).add(shift).sub(eng.ctl.target); eng.ctl.target.add(move); eng.cam.position.add(move); eng.touch();
       };
-      return { root: d.root, title: 'Diagram', caption: g.title || (pick.value === 'own' ? 'Mermaid text as an isometric drawing' : samples.find(s => s.id === pick.value)?.name) || '', ...f, start: amount, explode: t => { amount = t; d.lay(t); }, callouts: () => [...calls, ...spare(eng.style.pixel > 1)], calm: d.areas.filter(a => a.skin).map(a => a.skin), words: () => (eng.style.pixel > 1 ? [] : d.words()), tick, credits };
+      return { root: d.root, title: 'Diagram', caption: g.title || (pick.value === 'own' ? 'Mermaid text as an isometric drawing' : samples.find(s => s.id === pick.value)?.name) || '', ...f, slides: true, start: amount, explode: t => { amount = t; d.lay(t); }, callouts: () => [...calls, ...spare(eng.style.pixel > 1)], calm: d.areas.filter(a => a.skin).map(a => a.skin), words: () => (eng.style.pixel > 1 ? [] : d.words()), tick, credits };
     };
     let turn = 0, timer; const update = async () => {
       const at = ++turn, text = area.value; if (!text.trim()) { note.textContent = 'Write a diagram, for example: flowchart LR, and then a --> b on the next line.'; return null; }

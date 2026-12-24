@@ -1,7 +1,7 @@
 // node --test src/live/status.test.mjs  (samples are short copies of real answers, read on 2026-12-23)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LEVELS, clean, kinds, load, noFeed, parsers, poll, providers, read, readAll } from './status.js';
+import { LEVELS, clean, kinds, load, noFeed, parsers, poll, providers, read, readAll, unread } from './status.js';
 
 const page = (indicator, incidents = [], components = []) => ({ page: { name: 'X' }, status: { indicator, description: 'All Systems Operational' }, incidents, components });
 const answer = (body, status = 200) => async () => new Response(typeof body === 'string' ? body : JSON.stringify(body), { status });
@@ -52,7 +52,8 @@ test('satellites: GPS and Galileo', () => {
 });
 test('world signals: space weather, cable alarms, countries', () => {
   const now = (r, s, g) => ({ 0: { R: { Scale: r }, S: { Scale: s }, G: { Scale: g } } }); assert.equal(parsers.scales(now('0', '0', '0')).level, 'ok'); assert.equal(parsers.scales(now('0', '0', '1')).level, 'minor'); assert.equal(parsers.scales(now('3', '0', '1')).level, 'major'); assert.throws(() => parsers.scales(now(null, '0', '0')));
-  const kp = Kp => parsers.kp([{ time_tag: '2026-12-23T15:00:00', Kp }]); assert.deepEqual([4.33, 4.67, 6.67].map(k => kp(k).level), ['ok', 'minor', 'major']); assert.match(kp(4.33).text, /Kp 4\.3 of 9, no storm\. Three hours from 2026-12-23 15:00 UTC\./); assert.throws(() => kp('4')); assert.throws(() => parsers.kp([]));
+  assert.equal(parsers.scales(now('0', '0', '1')).text, 'Geomagnetic storm: minor (G1). Radio blackout: none (R0). Radiation storm: none (S0). The scales go from 0 to 5.', 'the raised scale comes first, and 0 is called none'); assert.equal(parsers.scales(now('0', '0', '0')).text, 'Radio blackout: none (R0). Radiation storm: none (S0). Geomagnetic storm: none (G0). The scales go from 0 to 5.'); assert.match(parsers.scales(now('5', '4', '1')).text, /^Radio blackout: extreme \(R5\)\. Radiation storm: severe \(S4\)\. Geomagnetic storm: minor \(G1\)\./);
+  const kp = Kp => parsers.kp([{ time_tag: '2026-12-23T15:00:00', Kp }]); assert.deepEqual([4.33, 4.67, 6.67].map(k => kp(k).level), ['ok', 'minor', 'major']); assert.match(kp(4.33).text, /Kp 4\.3 of 9, below a storm, in the three hours from 2026-12-23 15:00 UTC\./); assert.throws(() => kp('4')); assert.throws(() => parsers.kp([]));
   assert.equal(parsers.cables({ data: [] }).level, 'unknown', 'no alarm does not prove that the cables work'); assert.equal(parsers.cables({ data: [{ cable_name: 'ARCOS', check: 'refuted', confirmed: false }] }).level, 'unknown'); assert.equal(parsers.cables({ data: [{ cable_name: 'FLAG', check: 'witnessed', confirmed: true }] }).level, 'minor'); assert.throws(() => parsers.cables({ error: 'x' }));
   const c = (level, ongoing = true) => ({ cc: 'TD', level, ongoing }); assert.equal(parsers.countries({ data: [c('minor')] }).level, 'minor'); assert.equal(parsers.countries({ data: [c('outage'), c('minor')] }).level, 'major'); assert.equal(parsers.countries({ data: [c('outage', false)] }).level, 'unknown');
 });
@@ -65,7 +66,7 @@ test('text from outside is plain and short', async () => {
   const r = await read(ams, { get: answer(page('major', [{ name: '<img src=x onerror=alert(1)>Fiber &lt;b&gt;cut&lt;/b&gt;\u202e &amp; <script>alert(2)</script>' + 'x'.repeat(400), impact: 'major', status: 'investigating' }])) });
   assert.equal(r.level, 'major'); assert.doesNotMatch(r.text, /[<>\u202e\n]/); assert.match(r.text, /Fiber cut & alert\(2\)/); assert.equal(r.text.length, 200);
   assert.equal(clean('a\u0000b\n\tc &#60;i&#62;d&#x3c;/i&#x3e; &bogus; &#99999999;'), 'a b c d &bogus; &#99999999;'); assert.ok(clean('\u{1F600}'.repeat(300)).length <= 200); assert.equal(clean(null), '');
-  const t0 = performance.now(); clean('<'.repeat(1e6)); assert.ok(performance.now() - t0 < 500);
+  const t0 = process.cpuUsage(); clean('<'.repeat(1e6)); assert.ok(process.cpuUsage(t0).user < 5e5); // processor time, in microseconds: a busy computer does not change it
 });
 test('a record has a fixed form, and the link comes from our list', async () => {
   const r = await read(ams, { get: answer({ ...page('none'), page: { url: 'javascript:alert(1)' } }) });
@@ -96,8 +97,16 @@ test('a page that may not fetch keeps the snapshot; a hidden page does not ask',
   const first = await fresh.load('data/', { onUpdate: () => told++ }); await new Promise(r => setTimeout(r, 30)); assert.equal(asked, 0); assert.equal(first.find(r => r.id === 'ams-ix').level, 'ok');
   doc.visibilityState = 'visible'; doc.dispatchEvent(new Event('visibilitychange')); await new Promise(r => setTimeout(r, 60)); assert.ok(asked > 20); assert.equal(told, 0);
 });
+test('one slow feed does not hold back the others', async t => {
+  const real = globalThis.fetch, stop = new AbortController(), late = Promise.withResolvers(), seen = Promise.withResolvers(); t.after(() => { globalThis.fetch = real; stop.abort(); });
+  globalThis.fetch = async url => { if (String(url).endsWith('status.json')) return Response.json({ records: [] }); if (String(url).includes('ams-ix')) { await late.promise; return Response.json(page('none')); } if (String(url).includes('noaa-scales')) return Response.json({ 0: { R: { Scale: '0' }, S: { Scale: '0' }, G: { Scale: '1' } } }); throw new TypeError('down'); };
+  const fresh = await import('./status.js?slow'), wait = setTimeout(() => { seen.resolve(null); late.resolve(); }, 3000), get = (l, id) => l.find(r => r.id === id);
+  await fresh.load('data/', { signal: stop.signal, onUpdate: l => { if (get(l, 'space-weather').live) seen.resolve(l); } });
+  const l = await seen.promise; clearTimeout(wait); assert.ok(l, 'the readings come before the slow feed answers'); assert.deepEqual([get(l, 'space-weather').level, get(l, 'ams-ix').live], ['minor', false]); late.resolve();
+});
 test('the stored snapshot has a record for each provider', async () => {
   const { readFile } = await import('node:fs/promises'), d = JSON.parse(await readFile(new URL('../../data/status.json', import.meta.url), 'utf8')); assert.deepEqual(d.records.map(r => r.id), providers.map(p => p.id));
   for (const r of d.records) { assert.ok([...LEVELS, 'unknown'].includes(r.level)); assert.equal(r.live, false); assert.ok(r.text && r.text.length <= 200 && !/[<>]/.test(r.text)); assert.ok(!isNaN(Date.parse(r.at))); }
 });
 test('readAll keeps the order', async () => assert.deepEqual((await readAll(providers, { get: async () => { throw new Error(); } })).map(r => r.id), providers.map(p => p.id)));
+test('a record without a reading says so', async () => { const at = id => providers.find(p => p.id === id); assert.equal(unread(await read(at('aws'))), 'never'); assert.equal(unread(await read(at('npm'), { get: async () => { throw new Error('off'); } })), 'failed'); assert.equal(unread({ level: 'ok', text: 'All systems normal.' }), null); });
