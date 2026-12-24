@@ -1,0 +1,71 @@
+{
+ "id": "cloud-recovery",
+ "name": "Four ways to recover from a disaster",
+ "group": "cloud",
+ "asOf": "2026-12-24",
+ "what": "Four plans for the day when a whole cloud region is lost, in order from cheap and slow to expensive and fast. The time in each title shows about how long the service is down. Pick the cheapest plan that is fast enough.",
+ "text": [
+  "flowchart LR",
+  "  user[Visitors] --> srv",
+  "  user --> full",
+  "  subgraph main [Main region]",
+  "    srv[Main servers] --> db[(Main database)]",
+  "  end",
+  "  subgraph one [1 Backup: up to a day]",
+  "    bak[Backups] -.->|restore| build[Rebuilt system]",
+  "  end",
+  "  subgraph two [2 Pilot light: under an hour]",
+  "    off[Switched-off servers] -.-> rep2[(Replica database)]",
+  "  end",
+  "  subgraph three [3 Warm standby: minutes]",
+  "    few[A few live servers] --> rep3[(Standby database)]",
+  "  end",
+  "  subgraph four [4 Active-active: near zero]",
+  "    full[Full set of servers] --> rep4[(Second database)]",
+  "  end",
+  "  db -.->|backup| bak",
+  "  db -.->|live copy| rep2",
+  "  db -.->|live copy| rep3",
+  "  db -.->|live copy| rep4"
+ ],
+ "draw": {"bak": "bucket", "build": "server", "off": "off", "few": "server", "full": "rack", "srv": "server", "user": "users"},
+ "notes": {
+  "user": {"text": "They use the main region. Only the fourth plan also sends them to the second region on a normal day.", "ref": 1},
+  "main": {"text": "The region that does the daily work. The four plans show what waits in a second region.", "ref": 1},
+  "srv": {"text": "Run the application. Their images and their setup are saved too, so that they can be built again in another region.", "ref": 1},
+  "db": {"text": "The data cannot be built again from code. So each plan starts with a copy of it.", "ref": 1},
+  "one": {"text": "Only copies of the data and the code wait in the second region. You can lose hours of data.", "ref": 0},
+  "bak": {"text": "Copies of the data from fixed times. Every other plan needs them too, against wrong or deleted data.", "ref": 0},
+  "build": {"text": "Code creates the network, the servers and the database again in the second region. Then the data is restored from the last good backup.", "ref": 1},
+  "two": {"text": "The data is copied all the time, but no application server runs. You can lose minutes of data.", "ref": 0},
+  "rep2": {"text": "Gets each change from the main database all the time. It becomes the main database after the disaster.", "ref": 1},
+  "off": {"text": "Images and setup are ready, but no server runs and nothing answers requests. AWS advises you to create the servers only when they are needed.", "ref": 1},
+  "three": {"text": "A small but complete copy of the system runs all the time. You can lose seconds of data.", "ref": 0},
+  "few": {"text": "Can answer requests at once, but only for a part of the visitors. More servers are added after the switch.", "ref": 1},
+  "rep3": {"text": "Gets each change from the main database. It must be made the main database before it takes writes.", "ref": 1},
+  "four": {"text": "Both regions serve visitors every day. This costs the most and is the hardest to build.", "ref": 0},
+  "full": {"text": "Serve visitors on a normal day and can take all the others at once. There is no switch from standby to active.", "ref": 1},
+  "rep4": {"text": "Works with the main database as an equal. If both take writes, you need a rule for two changes to one record.", "ref": 1}
+ },
+ "doors": {"four": "diagram:cloud-regions", "rep4": "tech:distributed-database", "build": "tech:infrastructure-as-code"},
+ "how": [
+  {"text": "Ask the business two questions. How long may the service be down? That is the recovery time objective (RTO). How much new data may be lost? That is the recovery point objective (RPO).", "ref": 2},
+  {"text": "Compare the four plans with these two numbers. Take the cheapest plan that meets both.", "ref": 0},
+  {"text": "On a normal day, data flows to the second region: as backups on a schedule, or as a steady copy of each change.", "ref": 1},
+  {"text": "After a disaster, people or alarms start the move: restore or promote the database, start or add servers, and then send visitors to the second region.", "ref": 1},
+  {"text": "When the main region is back, copy the new data to it first. Only then move the visitors back.", "ref": 0}
+ ],
+ "quirks": [
+  {"text": "A steady copy also copies mistakes. A deleted table is gone in both regions a moment later. All four plans need backups from earlier times as well.", "ref": 0},
+  {"text": "Pilot light and warm standby look alike, but there is one clear difference. A warm standby can answer a request right now. A pilot light cannot, because its servers do not run.", "ref": 1},
+  {"text": "A plan that nobody has tried often fails. Limits, permissions and start times show their problems only in a real test.", "ref": 3}
+ ],
+ "see": ["cloud-regions", "cloud-web-aws", "k8s-ha"],
+ "tech": ["infrastructure-as-code", "distributed-database", "chaos-engineering", "public-cloud"],
+ "refs": [
+  {"title": "REL13-BP02 Use defined recovery strategies to meet the recovery objectives", "publisher": "AWS Well-Architected Framework", "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp02.html", "licence": null, "read": "2026-12-24"},
+  {"title": "Disaster recovery options in the cloud", "publisher": "AWS Whitepapers", "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html", "licence": null, "read": "2026-12-24"},
+  {"title": "REL13-BP01 Define recovery objectives for downtime and data loss", "publisher": "AWS Well-Architected Framework", "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp01.html", "licence": null, "read": "2026-12-24"},
+  {"title": "Plan for Disaster Recovery (DR)", "publisher": "AWS Well-Architected Framework", "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13.html", "licence": null, "read": "2026-12-24"}
+ ]
+}

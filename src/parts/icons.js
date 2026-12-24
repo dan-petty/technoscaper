@@ -1,191 +1,137 @@
-// Small models for the diagram: each is (k) => Object3D on a 1 x 1 footprint, up to 1.2 high, standing on y = 0.
-// They face +z and +x, the two sides that the isometric camera sees. The one part in KIND.signal is the live part.
-const HALF = Math.PI / 2;
-/** A standing plate on the xy plane from an outline, moved to x, y, z (z is its middle). */
-const plate = (k, pts, d, h, x = 0, y = 0, z = 0, holes) => k.at(k.extrude(pts, d, h, holes), x, y, z);
-const rect = (w, h, x = 0, y = 0) => [[x - w / 2, y - h / 2], [x + w / 2, y - h / 2], [x + w / 2, y + h / 2], [x - w / 2, y + h / 2]];
+// Small models for diagrams: each is (k) => Object3D on a 1 x 1 footprint, about 1 high, standing on y = 0.
+// An icon is a model of a real device or a sign that the industry knows. It has few and large parts, because it is often only 80 pixels wide.
+// A device has one lit lamp or part; a sign is lit itself. All of them stand along the axes, so that they lie in the perspective of the drawing: none turns to the reader.
+// The faces +z and +x look at the isometric camera. The Kubernetes models follow the icon set of the Kubernetes community (Apache-2.0 or CC BY 4.0).
+const H = Math.PI / 2, TAU = Math.PI * 2, L = .94, M = .74, D = .42, X = .16;
+const lit = k => ({ kind: k.KIND.signal, tone: .5 }), pane = k => ({ kind: k.KIND.screen, tone: .15 });
 const arc = (r, a, b, n = 24, x = 0, y = 0) => Array.from({ length: n + 1 }, (_, i) => { const t = a + (b - a) * i / n; return [x + Math.cos(t) * r, y + Math.sin(t) * r]; });
-const round = (w, h, r, x = 0, y = 0) => [[1, 1, 0], [-1, 1, 1], [-1, -1, 2], [1, -1, 3]].flatMap(([sx, sy, q]) => arc(r, q * HALF, (q + 1) * HALF, 6, x + sx * (w / 2 - r), y + sy * (h / 2 - r)));
-/** Cylinder with its axis along z. */
-const drum = (k, r1, r2, d, h, x, y, z, seg) => { const m = k.cyl(r1, r2, d, h, seg); m.geometry.rotateX(HALF); return k.at(m, x, y, z); };
-const lying = (k, r, len, h, x, y, z) => { const m = k.cyl(r, r, len, h, 24); m.geometry.rotateZ(-HALF); return k.at(m, x, y, z); }; // along +x from x
-const signal = k => ({ kind: k.KIND.signal, tone: .5 });
+const disc = (r, x = 0, y = 0, n = 32) => arc(r, 0, TAU, n, x, y).slice(0, -1);
+/** An outline with round corners. */
+const soft = (pts, r, n = 4) => pts.flatMap((p, i) => {
+  const a = pts[(i + pts.length - 1) % pts.length], b = pts[(i + 1) % pts.length], to = q => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]), d = Math.min(r, l * .48); return [p[0] + (q[0] - p[0]) / l * d, p[1] + (q[1] - p[1]) / l * d]; }, u = to(a), v = to(b);
+  return Array.from({ length: n + 1 }, (_, j) => { const t = j / n, s = 1 - t; return [0, 1].map(c => s * s * u[c] + 2 * s * t * p[c] + t * t * v[c]); });
+});
+const rect = (w, h, x = 0, y = 0) => [[x - w / 2, y - h / 2], [x + w / 2, y - h / 2], [x + w / 2, y + h / 2], [x - w / 2, y + h / 2]];
+const card = (w, h, r, x = 0, y = 0) => soft(rect(w, h, x, y), r);
+/** An arrow from a to b: w the shaft, hw and hl the head. */
+const arrow = (a, b, w, hw, hl) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], at = (s, t) => [a[0] + u[0] * s - u[1] * t, a[1] + u[1] * s + u[0] * t]; return [at(0, w / 2), at(0, -w / 2), at(l - hl, -w / 2), at(l - hl, -hw / 2), at(l, 0), at(l - hl, hw / 2), at(l - hl, w / 2)]; };
+/** A part of a ring with an arrowhead at its end; it runs from angle a to b. */
+const curl = (R, r, a, b, head = .45, out = .09) => { const s = Math.sign(b - a), m = (R + r) / 2; return [...arc(R, a, b, 20), [Math.cos(b) * (R + out), Math.sin(b) * (R + out)], [Math.cos(b + s * head) * m, Math.sin(b + s * head) * m], [Math.cos(b) * (r - out), Math.sin(b) * (r - out)], ...arc(r, b, a, 20)]; };
+const cog = (n, r, t) => soft(Array.from({ length: n }, (_, i) => i).flatMap(i => [[-.58, r - t], [-.32, r], [.32, r], [.58, r - t]].map(([f, q]) => { const a = (i + f / 2 + .5) * TAU / n; return [Math.cos(a) * q, Math.sin(a) * q]; })), .02, 2);
+/** Upright: an outline in the xy plane with depth d around z. */
+const up = (k, pts, d, hint, z = 0, holes) => { const m = k.extrude(pts, d, hint, holes); m.geometry.translate(0, 0, z); return m; };
+/** Lying: an outline seen from above, y of the outline points away from the reader, from height y up. */
+const down = (k, pts, h, hint, y = 0, holes) => { const m = k.extrude(pts, h, hint, holes); m.geometry.rotateX(-H).translate(0, h / 2 + y, 0); return m; };
+const drum = (k, r, d, hint, x, y, z, seg = 40) => { const m = k.cyl(r, r, d, hint, seg); m.geometry.rotateX(H); return k.at(m, x, y, z); };
+const foot = (k, w = .78, d = .42) => k.slab(w, .08, d, .07, { tone: D });
+const line = (k, w, x, y, z, hint, h = .05) => k.at(k.box(w, h, .02, hint), x + w / 2, y - h / 2, z);
+/** One container of software: a block with a lit seam. */
+const unit = (k, s, live = true) => k.group(k.slab(s, s * .46, s, s * .12, { tone: L }), k.at(k.slab(s * .88, s * .1, s * .88, s * .09, live ? lit(k) : { tone: X }), 0, s * .46, 0), k.at(k.slab(s, s * .46, s, s * .12, { tone: L }), 0, s * .56, 0));
+/** The seven-sided plate of the Kubernetes icon set, with a corner away from the reader. */
+const hept = (k, ...o) => { const p = r => soft(Array.from({ length: 7 }, (_, i) => { const a = Math.PI * .75 + i * TAU / 7; return [Math.cos(a) * r, Math.sin(a) * r]; }), .1); return k.group(down(k, p(.57), .08, { tone: D }), down(k, p(.52), .05, { tone: L }, .08), k.at(k.group(...o), 0, .13, 0)); };
+/** One brace, s = 1 for the left one, h high around x, y. */
+const brace = (s, x, y, h) => soft([[.17, .5], [.02, .5], [-.08, .42], [-.08, .13], [-.2, 0], [-.08, -.13], [-.08, -.42], [.02, -.5], [.17, -.5], [.17, -.34], [.09, -.33], [.09, -.08], [.01, 0], [.09, .08], [.09, .33], [.17, .34]].map(([u, v]) => [x + s * u * h, y + v * h]), .02, 2);
+/** A panel that leans back a little, with things on its screen. */
+const panel = (k, w, h, ...on) => k.turn(k.group(up(k, card(w, h, .07, 0, h / 2), .12, { tone: L }), up(k, card(w - .12, h - .12, .03, 0, h / 2), .02, pane(k), .065), ...on), -.12, 0, 0);
+const braces = (k, w, h) => panel(k, w, h, up(k, brace(1, -.29 * w, h / 2, h * .62), .03, lit(k), .085), up(k, brace(-1, .29 * w, h / 2, h * .62), .03, lit(k), .085), ...[-.12, 0, .12].map(x => drum(k, .038 * w, .03, { tone: 1 }, x * w, h / 2, .07, 16)));
+/** Two arrows that run after each other, lying: the sign for work that repeats. */
+const loop = (k, r = .5) => k.group(...[0, Math.PI].map((a, i) => down(k, curl(r * .88, r * .56, a + 2.6, a + .62, .62, r * .2), .16, i ? { tone: L } : lit(k))));
+const disk = (k, r, h) => k.group(k.cyl(r, r, h * .42, { tone: L }), k.at(k.cyl(r * .93, r * .93, h * .16, lit(k)), 0, h * .42, 0), k.at(k.cyl(r, r, h * .42, { tone: L }), 0, h * .58, 0), k.at(k.cyl(r * .84, r * .84, .012, { tone: M }), 0, h, 0));
+const earth = (k, r) => k.group(k.ball(r, { tone: L }, 48), ...[-.55, .55].map(a => k.at(k.ring(r * Math.cos(a), r * .05, { tone: X }, 48), 0, r * Math.sin(a), 0)), k.ring(r, r * .075, lit(k), 56), ...[0, 1, 2].map(i => { const m = k.mesh(new k.T.TorusGeometry(r, r * .05, 8, 56), { tone: X }); m.rotation.y = Math.PI / 12 + i * Math.PI / 3; return m; }));
+const person = (k, s = 1) => k.group(up(k, [[-.4, 0], [.4, 0], ...arc(.4, 0, Math.PI, 24).map(([x, y]) => [x * s, y * 1.1 + .06])], .4, { tone: M }), k.at(k.ball(.23, { tone: L }, 36), 0, .74, 0), k.at(k.box(.15, .15, .02, lit(k)), .15, .15, .2));
+const page = (k, w, h, f, hint) => up(k, soft([[-w / 2, 0], [w / 2, 0], [w / 2, h - f], [w / 2 - f, h], [-w / 2, h]], .03), .1, hint);
+const box4 = (k, s, t, list, hint, y = 0) => k.many(k.slab(s, t, s, s * .12), list.map(([x, z]) => [x, y, z]), hint);
+/** The capitals of the signs, one high: each part is an outline and its holes. */
+const LETTER = { A: [[[[0, 0], [.2, 0], [.27, .22], [.55, .22], [.62, 0], [.82, 0], [.51, 1], [.31, 1]], [[.32, .38], [.41, .7], [.5, .38]]]], P: [[[[.05, 0], [.24, 0], [.24, .34], [.45, .34], ...arc(.33, -H * .8, H * .8, 10, .42, .67), [.45, 1], [.05, 1]], [[.24, .52], [.24, .82], [.42, .82], [.52, .75], [.52, .59], [.42, .52]]]], I: [[[[.08, 0], [.28, 0], [.28, 1], [.08, 1]]]] };
+/** A word in lit capitals: w and h of one letter, from x, y on the face z. */
+const sign = (k, word, w, h, x0, y0, z, step = w * .92) => k.group(...[...word].flatMap((c, i) => LETTER[c].map(([o, ...holes]) => { const to = l => l.map(([x, y]) => [x * w + x0 + i * step, y * h + y0]); return up(k, to(o), .03, lit(k), z, holes.length ? holes.map(to) : undefined); })));
+/** A network device: a flat body with signs on its top. */
+const top = (k, y, ...signs) => signs.map(p => down(k, p, .045, lit(k), y));
 
 export const icons = {
-  server(k) {
-    const { group, at, box, many, weld } = k, unit = (y, out = 0, live) => group(
-      at(box(.54, .125, .5, { tone: .92 }), 0, y, .1 + out), at(weld(group(...[0, 1, 2].map(i => at(box(.2, .014, .01), 0, .03 + i * .03, 0)))), -.11, y + .005, .352 + out),
-      at(box(.06, .06, .02, live ? signal(k) : { tone: .15 }), .18, y + .035, .355 + out));
-    return group(at(box(.66, .05, .74, { tone: .3 }), 0, 0, 0), at(box(.05, 1, .7, { tone: .75 }), -.305, .05, 0), at(box(.05, 1, .7, { tone: .75 }), .305, .05, 0), at(box(.56, 1, .04, { tone: .5 }), 0, .05, -.33), at(box(.66, .05, .7, { tone: .85 }), 0, 1.05, 0),
-      [.1, .255, .41, .72, .875].map(y => unit(y)), unit(.565, .26, true), many(box(.012, .02, .42), [.2, .3, .4, .5, .6, .7, .8, .9].map(y => [.334, y, 0]), { tone: .2, eachId: false }));
-  },
-  database(k) {
-    const { group, at, cyl, washer, revolve, many } = k, R = .42, whole = y => group(at(cyl(R, R, .25, { tone: .85 }), 0, y, 0), at(washer(R + .02, R - .02, .035, { tone: .5 }), 0, y + .205, 0), at(cyl(.3, .3, .06, { tone: .1 }), 0, y + .25, 0));
-    const top = revolve([[0, 0], [R, 0], [R, .3], [R - .055, .3], [R - .055, .045], [0, .045]], { open: HALF * 1.15 }, { tone: .85 });
-    return group(whole(0), whole(.31), at(top, 0, .62, 0), at(cyl(.05, .05, .25, { tone: .4 }), 0, .66, 0), many(washer(.33, .06, .022), [.69, .76, .83].map(y => [0, y, 0]), { tone: .97 }), at(cyl(.085, .085, .03, signal(k)), 0, .9, 0));
-  },
-  queue(k) {
-    const { group, at, box, many, extrude } = k, belt = r => [...arc(r, -HALF, HALF, 12, .4, 0), ...arc(r, HALF, HALF * 3, 12, -.4, 0)];
-    const rail = z => at(extrude(belt(.1), .035, { tone: .9 }, [belt(.066)]), 0, .3, z), roll = drum(k, .062, .062, .42, {}, 0, 0, 0, 16).geometry.translate(0, 0, -.21);
-    return group([-.32, .32].flatMap(x => [-.2, .2].map(z => at(box(.05, .24, .05, { tone: .5 }), x, 0, z))), at(box(.7, .03, .03, { tone: .6 }), 0, .1, .2), rail(-.25), rail(.25), many(roll, [-.4, -.24, -.08, .08, .24, .4].map(x => [x, .3, 0]), { tone: .35 }),
-      at(box(.92, .012, .4, { tone: .6 }), 0, .372, 0), [-.32, 0, .32].map((x, i) => group(at(box(.23, .23, .27, i === 2 ? signal(k) : { tone: .95 }), x, .385, 0), at(box(.05, .234, .274, { tone: .4 }), x, .385, 0))));
-  },
-  cache(k) {
-    const { group, at, box, many, extrude } = k, pcb = [[-.43, 0], [-.05, 0], [-.05, .04], [.02, .04], [.02, 0], [.43, 0], [.43, .16], [.39, .16], [.39, .24], [.43, .24], [.43, .46], [-.43, .46], [-.43, .24], [-.39, .24], [-.39, .16], [-.43, .16]];
-    const stick = (z, y, live) => group(at(box(.96, .1, .13, { tone: .3 }), 0, .1, z), [-.46, .46].map(x => at(box(.05, .24, .09, { tone: .8 }), x, .12, z)), at(extrude(pcb, .035, { tone: .8 }), 0, y, z), many(box(.13, .22, .03), [-.32, -.14, .14, .32].map(x => [x, y + .2, z + .03]), { tone: .12 }), live && at(box(.13, .22, .036, signal(k)), -.14, y + .2, z + .03));
-    return group(at(box(.98, .1, .86, { tone: .9 }), 0, 0, 0), stick(-.27, .16), stick(0, .36, true), stick(.27, .16));
-  },
-  browser(k) {
-    const { group, at, box, many, extrude, turn } = k, line = (w, x, y) => at(box(w, .03, .012, { tone: .95 }), x + w / 2, y, .062);
-    const pane = group(at(extrude(round(.96, .82, .05, 0, .41), .08, { tone: .92 }), 0, 0, 0), at(box(.88, .58, .02, { kind: k.KIND.screen, tone: .2 }), 0, .05, .04), at(box(.96, .012, .02, { tone: .1 }), 0, .67, .036),
-      many(drum(k, .032, .032, .02, {}, 0, 0, 0, 16), [-.41, -.32, -.23].map(x => [x, .74, .04]), { tone: .25 }), at(box(.52, .06, .02, { tone: .6 }), .16, .71, .04), at(box(.26, .2, .02, signal(k)), -.24, .34, .055), line(.34, -.02, .5), line(.38, -.02, .43), line(.28, -.02, .36), line(.72, -.36, .24), line(.76, -.36, .17), line(.5, -.36, .1));
-    return group(at(box(.6, .05, .42, { tone: .55 }), 0, 0, 0), at(box(.3, .1, .1, { tone: .4 }), 0, .05, -.02), at(turn(pane, -.13, 0, 0), 0, .13, .06));
-  },
-  phone(k) {
-    const { group, at, box, many, extrude, cyl, turn } = k, body = group(at(extrude(round(.4, .84, .08, 0, .42), .17, { tone: .9 }), 0, 0, 0), at(extrude(round(.32, .3, .04, 0, .6), .02, { tone: .5 }), 0, 0, .09), at(box(.25, .17, .02, { kind: k.KIND.screen, tone: .2 }), 0, .52, .095), at(box(.12, .02, .02, { tone: .1 }), 0, .785, .085),
-      many(box(.075, .045, .03), [0, 1, 2, 3].flatMap(r => [-1, 0, 1].map(c => [c * .105, .07 + r * .08, .09])), { tone: .3 }), at(box(.14, .035, .035, signal(k)), 0, .395, .09), at(cyl(.038, .032, .05, { tone: .4 }, 16), -.13, .84, 0), at(cyl(.026, .026, .27, { tone: .85 }, 16), -.13, .88, 0));
-    return group(at(box(.5, .07, .44, { tone: .55 }), 0, 0, 0), at(box(.42, .16, .06, { tone: .75 }), 0, .05, -.15), at(turn(body, -.16, 0, 0), 0, .06, .06));
-  },
-  computer(k) {
-    const { group, at, box, many, extrude, turn } = k, tail = turn(at(extrude([[-.05, .02], [.42, .1], [.42, .46], [-.05, .56]], .5, { tone: .7 }), 0, 0, 0), 0, HALF, 0);
-    return group(at(box(.86, .17, .58, { tone: .85 }), 0, 0, -.18), at(box(.26, .03, .02, { tone: .1 }), .22, .09, .11), at(box(.26, .02, .01, { tone: .3 }), -.24, .1, .11), at(box(.3, .06, .3, { tone: .4 }), 0, .17, -.18),
-      at(tail, 0, .23, -.12), at(extrude([...rect(.74, .62, 0, .31)], .14, { tone: .92 }, [round(.56, .44, .06, 0, .33)]), 0, .22, .02), at(box(.6, .5, .04, { kind: k.KIND.screen, tone: .15 }), 0, .29, .01), at(box(.05, .1, .02, signal(k)), .04, .56, .05), at(k.weld(group(at(turn(box(.12, .025, .01), 0, 0, -.6), -.1, .635, 0), at(turn(box(.12, .025, .01), 0, 0, .6), -.1, .585, 0)), { tone: 1 }), -.05, 0, .045),
-      at(turn(group(box(.84, .045, .24, { tone: .9 }), many(box(.05, .02, .045), [0, 1, 2].flatMap(r => Array.from({ length: 11 }, (_, i) => [-.35 + i * .07, .045, -.07 + r * .065])), { tone: .55, eachId: false })), .06, 0, 0), 0, .01, .34));
-  },
-  user(k) {
-    const { group, at, revolve, ball } = k;
-    return group(revolve([[0, 0], [.34, 0], [.34, .07], [.3, .1], [.3, .14], [.24, .2], [.17, .34], [.125, .52], [.115, .66], [0, .66]], { crease: .75 }, { tone: .9 }), at(revolve([[0, 0], [.17, 0], [.21, .035], [.17, .07], [0, .07]], { crease: .95 }, { tone: .4 }), 0, .66, 0), at(ball(.2, { tone: .95 }), 0, .9, 0));
-  },
-  cloud(k) {
-    const { group, at, cyl, box, extrude, weld } = k, y = .3, lobes = [[-.29, .15, .2], [-.05, .27, .3], [.24, .19, .24]]; // discs with a common flat base, in four sheets
-    const sheet = (f, z, d, tone) => at(weld(group(lobes.map(([x, h, r]) => { const R = r * f, H = h * f, a = Math.asin(Math.min(1, H / R)); return at(extrude(arc(R, -a, Math.PI + a, 48), d, {}), x * f, H, 0); }), at(box(.56 * f, .2 * f, d), 0, 0, 0)), { tone }), 0, y, z);
-    return group(at(box(.8, .05, .6, { tone: .55 }), 0, 0, 0), [-.22, .22].map(x => at(cyl(.03, .03, .26, { tone: .4 }, 14), x, .05, 0)), at(box(.98, .035, .62, { tone: .5 }), 0, y - .035, 0), sheet(1, -.18, .14, .8), sheet(.86, -.03, .14, .95), sheet(.68, .11, .12, .85), sheet(.48, .23, .1, 1), at(box(.1, .06, .02, signal(k)), .32, y + .06, -.1));
-  },
-  gear(k) {
-    const { group, at, cyl, extrude, washer, T } = k, wheel = (n, r, tooth, th, hint, bore, holes) => {
-      const p = []; for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI, s = Math.PI / n; for (const [f, q] of [[-.62, r - tooth], [-.34, r], [.34, r], [.62, r - tooth]]) p.push([Math.cos(a + f * s) * q, Math.sin(a + f * s) * q]); }
-      const g = extrude(p, th, hint, [arc(bore, 0, 2 * Math.PI, 24).slice(0, -1), ...Array.from({ length: holes }, (_, i) => { const a = (i + .5) / holes * 2 * Math.PI; return arc(r * .17, 0, 2 * Math.PI, 16, Math.cos(a) * r * .52, Math.sin(a) * r * .52).slice(0, -1); })]); g.geometry.rotateX(-HALF).translate(0, th / 2, 0); return g; };
-    const a = wheel(10, .38, .09, .17, { tone: .92 }, .07, 0), b = wheel(6, .235, .08, .17, { tone: .6 }, .05, 0); b.geometry.rotateY(.25);
-    return group(k.slab(.98, .08, .98, .08, { tone: .75 }), at(cyl(.13, .13, .14, { tone: .4 }), -.1, .08, -.1), at(a, -.1, .22, -.1), at(washer(.13, .07, .06, { tone: .8 }), -.1, .37, -.1), at(cyl(.065, .065, .5, { tone: .3 }), -.1, .08, -.1), at(cyl(.08, .08, .14, { tone: .4 }), .265, .08, .265), at(b, .265, .22, .265), at(cyl(.05, .05, .36, signal(k)), .265, .08, .265));
-  },
-  chip(k) {
-    const { group, at, box, many, cyl, slab } = k, legs = []; for (let s = 0; s < 4; s++) for (let i = 0; i < 4; i++) { const t = -.24 + i * .16, [x, z] = [[t, .4], [.4, t], [t, -.4], [-.4, t]][s]; legs.push([x, .1, z, s % 2 ? HALF : 0]); }
-    const leg = k.weld(group(at(box(.075, .035, .12), 0, .1, 0), at(box(.075, .13, .035), 0, 0, .04))); // rotated copies: the foot sits under the shoulder
-    return group(at(slab(.98, .06, .98, .05, { tone: .85 }), 0, 0, 0), many(leg, legs.map(([x, , z, r]) => [x, .06, z, r]), { tone: .95 }), at(box(.7, .2, .7, { tone: .25 }), 0, .12, 0), at(slab(.46, .06, .46, .04, { tone: .92 }), 0, .32, 0), at(slab(.2, .03, .2, .02, signal(k)), 0, .38, 0), at(cyl(.035, .035, .012, { tone: .95 }, 20), -.28, .32, .28));
-  },
-  gate(k) {
-    const { group, at, box, extrude, turn } = k, r = .24, R = .4, spring = .5, D = .42, n = 7, ring = Array.from({ length: n }, (_, i) => { const a = Math.PI * i / n, b = Math.PI * (i + 1) / n, key = i === 3, o = key ? R + .06 : R; return at(extrude([...arc(r, a, b, 5), ...arc(o, b, a, 5)], key ? D + .08 : D, key ? signal(k) : { tone: i % 2 ? .95 : .7 }), 0, spring, 0); });
-    const pier = s => [0, 1, 2].map(i => at(box(.2 + (i ? 0 : .06), .15, D + (i ? 0 : .06), { tone: i % 2 ? .7 : .92 }), s * .34, .05 + i * .15, 0)), spandrel = extrude([[-.46, 0], [-R, 0], ...arc(R, Math.PI, 0, 20), [.46, 0], [.46, .48], [-.46, .48]], D * .8, { tone: .55 });
-    return turn(group(at(box(.98, .05, D + .16, { tone: .5 }), 0, 0, 0), pier(-1), pier(1), ring, at(spandrel, 0, spring, 0), at(box(1, .07, D + .08, { tone: .92 }), 0, spring + .48, 0)), 0, HALF, 0);
-  },
-  balancer(k) {
-    const { group, at, cyl, tube, washer, ball } = k, pipe = z => k.tube([[.1, .3, z * .3], [.22, .3, z * .9], [.32, .3, z], [.5, .3, z]], .06, { tone: .9 }, 24, 16), flange = (x, z) => lying(k, .1, .05, { tone: .5 }, x, .3, z);
-    return group(at(cyl(.24, .24, .06, { tone: .5 }), 0, 0, 0), at(cyl(.1, .1, .1, { tone: .4 }), 0, .05, 0), lying(k, .06, .4, { tone: .9 }, -.5, .3, 0), flange(-.5, 0), pipe(-.34), pipe(.34), lying(k, .06, .4, { tone: .9 }, .1, .3, 0), flange(.45, -.34), flange(.45, 0), flange(.45, .34),
-      at(cyl(.21, .21, .28, { tone: .75 }), 0, .15, 0), at(washer(.24, .1, .05, { tone: .92 }), 0, .43, 0), at(cyl(.1, .06, .12, { tone: .6 }), 0, .48, 0), at(cyl(.03, .03, .2, { tone: .4 }), 0, .58, 0), at(k.ring(.17, .03, signal(k), 40), 0, .78, 0), at(k.weld(group([0, 1].map(i => k.turn(at(k.box(.32, .025, .03), 0, 0, 0), 0, i * HALF, 0))), { tone: .7 }), 0, .765, 0), at(ball(.045, { tone: .9 }, 16), 0, .79, 0));
-  },
-  wall(k) {
-    const { group, at, box, many, turn } = k, H = .145, L = .3, D = .26, lite = [], dark = [];
-    for (let r = 0; r < 7; r++) { const cuts = [[-.48, .48]].flatMap(([a, b]) => (r < 4 ? [[a, -.15], [.15, b]] : [[a, b]])); for (const [a, b] of cuts) for (let x = -.48 - (r % 2 ? L / 2 : 0), i = 0; x < b; x += L, i++) { const u = Math.max(a, x), v = Math.min(b, x + L); if (v - u > .03) (((i * 7 + r * 3) % 5 === 0) ? dark : lite).push([(u + v) / 2, .05 + r * H, 0, 0, v - u, H, D]); } }
-    return turn(group(at(box(1, .05, .42, { tone: .5 }), 0, 0, 0), many(box(1, 1, 1), lite, { tone: .92 }), many(box(1, 1, 1), dark, { tone: .45 }), at(box(.44, .07, D + .07, { tone: .3 }), 0, .05 + 4 * H - .035, 0), at(box(.28, .03, D + .1, signal(k)), 0, .05, 0)), 0, HALF, 0);
-  },
-  lock(k) {
-    const { group, at, extrude, cyl, mesh, T, box } = k, hoop = mesh(k.mergeGeometries([new T.TorusGeometry(.2, .062, 14, 40, Math.PI).toNonIndexed(), ...[-.2, .2].map(x => new T.CylinderGeometry(.062, .062, .2, 28).translate(x, -.1, 0).toNonIndexed())]), { tone: .95 });
-    return group(at(box(.86, .05, .5, { tone: .5 }), 0, 0, 0), at(hoop, 0, .82, 0), at(extrude(round(.7, .56, .07, 0, .28), .3, { tone: .85 }), 0, .05, 0), at(extrude(round(.58, .44, .04, 0, .28), .02, { tone: .6 }), 0, .05, .16), drum(k, .085, .085, .02, { tone: .05 }, 0, .38, .165, 28), plate(k, [[-.035, 0], [.035, 0], [.06, -.18], [-.06, -.18]], .02, { tone: .05 }, 0, .37, .175), at(k.many(cyl(.03, .03, .02, {}, 12), [[-.25, .61, .1], [.25, .61, .1]]), 0, 0, 0));
-  },
-  key(k) {
-    const { group, at, cyl, extrude, washer, revolve } = k, blade = [...arc(.23, -HALF + .2, HALF * 3 - .2, 40, 0, .86), [-.055, .16], [0, .1], [.055, .16], [.055, .22], [.16, .22], [.16, .28], [.1, .28], [.1, .34], [.18, .34], [.18, .41], [.055, .41]];
-    return group(k.slab(.9, .06, .9, .06, { tone: .75 }), at(revolve([[.09, 0], [.34, 0], [.34, .3], [.09, .3]], { open: HALF * 1.05 }, { tone: .6 }), 0, .06, 0), at(washer(.38, .345, .05, { tone: .92 }), 0, .06, 0), at(cyl(.15, .15, .03, signal(k)), 0, .06, 0), at(extrude(blade, .075, { tone: .95 }, [arc(.12, 0, Math.PI * 2, 28, 0, .92).slice(0, -1)]), 0, .02, 0));
-  },
-  document(k) {
-    const { group, at, box, extrude, turn } = k, w = .33, h = .92, f = .2, page = [[-w, 0], [w, 0], [w, h - f], [w - f, h], [-w, h]], line = (len, y, live) => at(box(len, .036, .014, live ? signal(k) : { tone: .15 }), -.25 + len / 2, y, .02);
-    const front = group(extrude(page, .03, { tone: 1 }), plate(k, [[w - f, h - f], [w, h - f], [w - f, h]], .02, { tone: .5 }, 0, 0, .024), line(.26, .76, true), line(.5, .6), line(.44, .51), line(.5, .42), line(.36, .33), line(.5, .2), line(.3, .11));
-    return group(at(box(.86, .08, .5, { tone: .55 }), 0, 0, 0), at(turn(extrude(page, .03, { tone: .75 }), -.12, 0, 0), .1, .07, -.12), at(turn(extrude(page, .03, { tone: .88 }), -.12, 0, 0), .04, .07, -.01), at(turn(front, -.12, 0, 0), -.03, .07, .11));
-  },
-  decision(k) {
-    const { group, at, extrude, cyl, turn } = k, dia = r => [[0, -r], [r, 0], [0, r], [-r, 0]], y = .7; // turned to the camera: seen along an axis a diamond looks like a box
-    return group(at(cyl(.3, .3, .06, { tone: .55 }), 0, 0, 0), at(cyl(.2, .14, .06, { tone: .9 }), 0, .06, 0), at(cyl(.05, .05, .14, { tone: .4 }, 20), 0, .1, 0), turn(group(at(extrude(dia(.5), .16, { tone: .92 }, [dia(.36)]), 0, y, 0), at(extrude(dia(.36), .05, { tone: .35 }), 0, y, -.04), [-1, 1].map(s => lying(k, .055, .1, { tone: .5 }, s > 0 ? .46 : -.56, y, 0)),
-      at(turn(extrude([[-.045, -.2], [.045, -.2], [.045, .05], [.12, .05], [0, .22], [-.12, .05], [-.045, .05]], .05, signal(k)), 0, 0, -HALF / 1.7), 0, y, .03), drum(k, .05, .05, .06, { tone: .95 }, 0, y, .05, 20)), 0, Math.PI / 4, 0));
-  },
-  globe(k) {
-    const { group, at, ball, ring, cyl, turn, mesh, T } = k, R = .34, sphere = group(ball(R, { tone: .92 }, 48), [-.5, 0, .5].map(a => at(ring(R * Math.cos(a) + .002, .011, { tone: .25 }, 48), 0, R * Math.sin(a), 0)), [0, 1, 2, 3].map(i => { const m = mesh(new T.TorusGeometry(R + .002, .011, 8, 64), { tone: .25 }); m.rotation.y = i * Math.PI / 4; return m; }));
-    const orbit = group(ring(.49, .016, { tone: .6 }, 80), at(ball(.06, signal(k), 20), .49 * Math.sin(.9), 0, .49 * Math.cos(.9)));
-    return group(at(cyl(.24, .2, .06, { tone: .5 }), 0, 0, 0), at(cyl(.045, .045, .3, { tone: .7 }), 0, .05, 0), at(turn(sphere, 0, 0, -.41), 0, .66, 0), at(turn(orbit, -.22, 0, .3), 0, .66, 0));
-  },
-  model(k) {
-    const { group, at, many, bar, weld, slab, ball } = k, L = [[.17, 3, .34], [.58, 2, .34], [.99, 1, 0]], P = L.map(([y, n, s]) => Array.from({ length: n * n }, (_, i) => [(i % n - (n - 1) / 2) * s, y, (Math.floor(i / n) - (n - 1) / 2) * s])), rods = [];
-    for (let l = 1; l < 3; l++) for (const p of P[l]) for (const q of P[l - 1]) if (Math.abs(p[0] - q[0]) < .2 && Math.abs(p[2] - q[2]) < .2) rods.push(bar(p, q, .013));
-    return group(slab(.98, .06, .98, .06, { tone: .7 }), weld(group(rods), { tone: .3 }), many(ball(.085, {}, 24), P[0], { tone: .9 }), many(ball(.1, {}, 24), P[1], { tone: .55 }), at(ball(.125, signal(k), 28), ...P[2][0]));
-  },
-  robot(k) {
-    const { group, at, box, cyl, ball, extrude, bar } = k, limb = { tone: .55 };
-    return group(at(box(.62, .06, .5, { tone: .5 }), 0, 0, 0), [-1, 1].map(s => group(at(box(.17, .07, .26, { tone: .85 }), s * .13, .06, .03), at(cyl(.05, .05, .12, limb, 20), s * .13, .12, 0), bar([s * .26, .6, 0], [s * .36, .42, .04], .042, limb, 14), bar([s * .36, .42, .04], [s * .33, .33, .2], .042, limb, 14), at(ball(.066, { tone: .9 }, 20), s * .33, .32, .21), at(ball(.075, { tone: .8 }, 20), s * .26, .6, 0), lying(k, .06, .05, { tone: .5 }, s * .2 - .025, .87, 0))),
-      at(extrude(round(.46, .42, .06, 0, .21), .3, { tone: .92 }), 0, .23, 0), at(box(.26, .17, .02, { tone: .5 }), 0, .4, .15), drum(k, .04, .04, .02, { tone: .95 }, -.055, .5, .16, 20), at(box(.05, .1, .02, { tone: .15 }), .06, .435, .16), at(cyl(.07, .07, .08, limb, 24), 0, .64, 0),
-      at(extrude(round(.38, .27, .05, 0, .135), .28, { tone: .95 }), 0, .71, 0), at(box(.3, .13, .02, { tone: .1 }), 0, .79, .14), [-1, 1].map(s => drum(k, .042, .042, .03, signal(k), s * .075, .855, .145, 20)), at(cyl(.014, .014, .13, limb, 10), 0, .98, 0), at(ball(.042, signal(k), 18), 0, 1.13, 0));
-  },
-  bank(k) {
-    const { group, at, box, cyl, extrude, many } = k, xs = [-.33, -.11, .11, .33];
-    return group(at(box(.98, .07, .86, { tone: .85 }), 0, 0, 0), at(box(.9, .07, .78, { tone: .95 }), 0, .07, 0), at(box(.6, .5, .4, { tone: .4 }), 0, .14, -.08), at(box(.15, .32, .02, { tone: .1 }), 0, .14, .125), many(cyl(.055, .045, .42, {}, 20), xs.flatMap(x => [[x, .18, .27], [x, .18, -.27]]).concat([[.33, .18, 0], [-.33, .18, 0]]), { tone: .95 }), many(box(.14, .04, .14), xs.flatMap(x => [[x, .14, .27], [x, .6, .27]]).concat([[.33, .14, 0], [.33, .6, 0], [.33, .14, -.27], [.33, .6, -.27]]), { tone: .7 }),
-      at(box(.86, .08, .74, { tone: .9 }), 0, .64, 0), at(extrude([[-.46, 0], [.46, 0], [0, .26]], .78, { tone: .85 }), 0, .72, 0), at(extrude([[-.32, .035], [.32, .035], [0, .21]], .02, { tone: .4 }), 0, .72, .39), drum(k, .055, .055, .03, signal(k), 0, .8, .395, 24));
-  },
-  lens(k) {
-    const { group, at, box, cyl, ring, turn } = k, tone = .3, R = .25, glass = group(ring(R, .035, { tone: .9 }, 56), at(cyl(R - .02, R - .02, .02, { kind: k.KIND.glass, tone: .95 }), 0, -.01, 0), at(cyl(.03, .03, .1, { tone: .4 }, 16), 0, 0, 0)); // the lens lies flat here, then tilts
-    glass.children[2].geometry.rotateX(HALF).translate(0, 0, R + .03); glass.add(drum(k, .05, .058, .34, { tone: .55 }, 0, 0, R + .12, 20));
-    return group(at(box(.98, .05, .9, { tone: .55 }), 0, 0, 0), at(box(.4, .05, .78, { tone: 1 }), -.215, .05, 0), at(box(.4, .05, .78, { tone: 1 }), .215, .05, 0), [-1, 1].flatMap(s => [-.27, -.15, -.03, .09, .21].map((z, i) => at(box(i === 3 && s < 0 ? .16 : .29, .012, .04, i === 1 && s < 0 ? signal(k) : { tone }), s * .215 - (i === 3 && s < 0 ? .065 : 0), .1, z))), at(turn(turn(glass, .62, 0, 0), 0, .65, 0), -.02, .46, -.06));
-  },
-  bucket(k) {
-    const { group, at, revolve, box, ring, mesh, T, turn } = k, handle = mesh(new T.TorusGeometry(.4, .02, 10, 40, Math.PI), { tone: .4 });
-    return group(revolve([[0, 0], [.27, 0], [.38, .62], [.34, .62], [.235, .04], [0, .04]], {}, { tone: .88 }), at(ring(.385, .026, { tone: .6 }), 0, .62, 0), at(ring(.327, .014, { tone: .4 }), 0, .3, 0), at(turn(box(.24, .24, .24, { tone: .95 }), .2, .5, .15), -.1, .48, -.08), at(turn(box(.2, .2, .2, { tone: .5 }), -.25, .2, .3), .15, .5, -.06), at(turn(box(.17, .17, .17, signal(k)), .3, .9, 0), .0, .52, .17), at(turn(handle, -.55, 0, 0), 0, .62, 0));
-  },
-  clock(k) {
-    const { group, at, many, box, turn, ball, revolve, cyl, bar } = k, y = .5, hand = (len, a, w, h) => at(turn(at(box(w, len, .025, h), 0, -.03, 0), 0, 0, a), 0, y, .155), ticks = Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return at(turn(at(box(.026, i % 3 ? .04 : .08, .02), 0, .28 - (i % 3 ? 0 : .04), 0), 0, 0, a), 0, 0, 0); });
-    const bell = s => at(turn(revolve([[0, .13], [.09, .11], [.145, .04], [.15, 0], [.12, 0], [0, .08]].reverse(), { crease: .3 }, { tone: .7 }, 32), 0, 0, -s * .62), s * .24, y + .36, 0);
-    return group([-1, 1].map(s => bar([s * .2, y - .3, 0], [s * .34, 0, 0], .035, { tone: .4 }, 12)), drum(k, .4, .4, .24, { tone: .65 }, 0, y, -.13, 56), drum(k, .345, .345, .02, { tone: 1 }, 0, y, .105, 56), at(k.weld(group(ticks), { tone: .1 }), 0, y, .125), hand(.2, .9, .045, { tone: .1 }), hand(.29, -.7, .03, signal(k)), drum(k, .035, .035, .06, { tone: .2 }, 0, y, .13, 20), bell(-1), bell(1), at(cyl(.02, .02, .14, { tone: .4 }, 10), 0, y + .39, 0), at(ball(.05, { tone: .9 }, 18), 0, y + .55, 0));
-  },
-  mail(k) {
-    const { group, at, box, extrude, turn } = k, W = .46, H = .62, env = group(extrude(rect(W * 2, H, 0, H / 2), .07, { tone: 1 }), plate(k, [[-W, H], [0, H * .36], [W, H], [W - .07, H], [0, H * .36 + .075], [-W + .07, H]], .02, { tone: .2 }, 0, 0, .04), at(box(.16, .16, .03, signal(k)), .32, .06, .04), at(box(.3, .03, .015, { tone: .3 }), -.24, .16, .04), at(box(.22, .03, .015, { tone: .3 }), -.28, .09, .04));
-    return group(at(box(.98, .1, .46, { tone: .55 }), 0, 0, 0), at(turn(extrude(rect(W * 2, H, 0, H / 2), .05, { tone: .75 }), -.2, 0, 0), .03, .16, -.17), at(turn(extrude(rect(W * 2, H, 0, H / 2), .05, { tone: .88 }), -.2, 0, 0), .015, .12, -.05), at(turn(env, -.2, 0, 0), 0, .08, .1));
-  },
-  signpost(k) {
-    const { group, at, cyl, ball, extrude, turn } = k, sign = (len, back, h) => extrude([[-back, -.085], [len - .11, -.085], [len, 0], [len - .11, .085], [-back, .085]], .05, h), on = (o, y, a) => at(turn(at(o, 0, 0, .045), 0, a, 0), 0, y, 0);
-    return group(at(cyl(.22, .16, .08, { tone: .5 }), 0, 0, 0), at(cyl(.04, .04, 1.08, { tone: .75 }, 20), 0, .06, 0), on(sign(.48, .16, { tone: .95 }), .94, 0), on(sign(.46, .14, signal(k)), .71, -HALF), on(sign(.44, .16, { tone: .8 }), .48, Math.PI), at(ball(.06, { tone: .4 }, 20), 0, 1.15, 0));
-  },
-  plug(k) {
-    const { group, at, box, many, extrude } = k, y = .42, grip = [[-.02, -.2], [-.02, .2], [-.16, .2], [-.26, .1], [-.26, -.1], [-.16, -.2]];
-    return group(at(box(.98, .06, .5, { tone: .6 }), 0, 0, 0), at(box(.1, .3, .16, { tone: .4 }), -.26, .05, 0), at(box(.1, .3, .16, { tone: .4 }), .3, .05, 0), at(extrude(grip, .34, { tone: .9 }), -.12, y, 0), at(many(lying(k, .035, .17, {}, 0, 0, 0), [[-.14, y, -.09], [-.14, y, .09]], { tone: .35 }), 0, 0, 0), lying(k, .055, .14, { tone: .3 }, -.5, y, 0), lying(k, .08, .05, { tone: .6 }, -.42, y, 0),
-      at(extrude(rect(.24, .44), .4, { tone: .75 }), .26, y, 0), at(extrude(rect(.05, .5), .46, { tone: .95 }), .14, y, 0), lying(k, .055, .14, { tone: .3 }, .37, y, 0), at(box(.07, .05, .1, signal(k)), .27, y + .22, 0));
-  },
-  gauge(k) {
-    const { group, at, box, extrude, turn } = k, y = .2, c = arc(.44, 0, Math.PI, 40, 0, y), tick = (a, l) => turn(at(box(.024, l, .015), 0, .38 - l, 0), 0, 0, a), needle = extrude([[-.025, -.05], [.025, -.05], [.008, .33], [-.008, .33]], .03, signal(k));
-    return group(at(box(.98, .07, .5, { tone: .5 }), 0, 0, 0), at(extrude([[.44, .06], ...c, [-.44, .06]], .34, { tone: .65 }), 0, 0, 0), at(extrude([...arc(.38, 0, Math.PI, 40, 0, y), [-.38, y - .06], [.38, y - .06]], .02, { tone: 1 }), 0, 0, .175), at(k.weld(group([-2, -1, 0, 1, 2].map(i => tick(i * .7, .1)), [-1.5, -.5, .5, 1.5].map(i => tick(i * .7, .05))), { tone: .1 }), 0, y, .18), at(turn(needle, 0, 0, -.55), 0, y, .21), drum(k, .06, .06, .05, { tone: .2 }, 0, y, .18, 24));
-  },
-  wrench(k) {
-    const { group, at, extrude, cyl, box, turn } = k, a = .62, o = [...arc(.23, -HALF + .3, HALF - a, 14, 0, .84), [.09, .8], [-.09, .8], ...arc(.23, HALF + a, HALF * 3 - .3, 14, 0, .84), [-.075, .52], [-.075, .3], ...arc(.17, Math.PI * .7, Math.PI * 2.3, 24, 0, .19), [.075, .3], [.075, .52]];
-    return group(at(box(.8, .06, .8, { tone: .7 }), 0, 0, 0), at(turn(extrude(o, .1, { tone: .95 }, [arc(.085, 0, Math.PI * 2, 6, 0, .19).slice(0, -1)]), 0, 0, -.32), -.1, .1, .02), at(box(.16, .26, .3, { tone: .5 }), -.12, .06, -.14), at(cyl(.17, .17, .1, { tone: .8 }, 6), .24, .06, .22), at(cyl(.08, .08, .26, signal(k), 24), .24, .06, .22));
-  },
-  flag(k) {
-    const { group, at, cyl, ball, extrude } = k, n = 12, wave = Array.from({ length: n + 1 }, (_, i) => { const t = i / n; return [t * .5, .035 * Math.sin(t * 6.3)]; }), cloth = extrude([...wave.map(([x, z]) => [x, z + .012]), ...wave.reverse().map(([x, z]) => [x, z - .012])], .34, signal(k)); cloth.geometry.rotateX(-HALF);
-    return group(at(cyl(.3, .3, .06, { tone: .55 }), 0, 0, 0), at(cyl(.2, .2, .06, { tone: .9 }), 0, .06, 0), at(cyl(.028, .028, 1, { tone: .9 }, 16), 0, .1, 0), at(cloth, .02, .9, 0), at(ball(.05, { tone: .5 }, 18), 0, 1.13, 0));
-  },
-  card(k) {
-    const { group, at, box, extrude, many, turn } = k, side = [[-.44, 0], [.4, 0], [.4, .16], [-.02, .3], [-.44, .3]]; // seen from the side, front to the right
-    return group(at(turn(extrude(side, .6, { tone: .85 }), 0, -HALF, 0), 0, 0, 0), at(box(.42, .02, .26, { kind: k.KIND.screen, tone: .2 }), 0, .295, -.14), at(turn(many(box(.1, .03, .055), [0, 1, 2, 3].flatMap(r => [-1, 0, 1].map(c => [c * .15, 0, r * .085])), { tone: .45 }), .32, 0, 0), 0, .288, .065),
-      at(extrude(round(.84, .52, .05, 0, .26), .03, { tone: 1 }), 0, .46, -.36), at(box(.84, .09, .034, { tone: .15 }), 0, .82, -.36), at(box(.13, .1, .04, signal(k)), -.26, .62, -.36), at(box(.68, .2, .1, { tone: .55 }), 0, .28, -.36));
-  },
-  crate(k) {
-    const { group, at, box, turn } = k, S = .8, H = .74, y = .05, b = { tone: .95 }, face = tilt => group([-1, 1].map(s => at(box(.09, H, .05, b), s * (S / 2 - .045), y, S / 2)), at(box(S - .18, .09, .05, b), 0, y, S / 2), at(box(S - .18, .09, .05, b), 0, y + H - .09, S / 2), at(turn(at(box(.075, .86, .035, { tone: .8 }), 0, -.43, 0), 0, 0, tilt), 0, y + H / 2, S / 2));
-    return group(at(box(.2, .05, .8, { tone: .4 }), -.26, 0, 0), at(box(.2, .05, .8, { tone: .4 }), .26, 0, 0), at(box(S, H, S, { tone: .5 }), 0, y, 0), face(.86), turn(face(-.86), 0, HALF, 0), turn(face(.86), 0, Math.PI, 0), turn(face(-.86), 0, -HALF, 0), at(box(S + .05, .05, S + .05, { tone: .9 }), 0, y + H, 0), at(box(.3, .012, .2, signal(k)), .12, y + H + .05, .14));
-  },
-  mast(k) {
-    const { group, at, box, lattice, cyl, ring, turn, dish, ball } = k, pan = a => at(turn(at(box(.09, .28, .04, { tone: .95 }), 0, 0, .1), 0, a, 0), 0, .8, 0);
-    const plate = turn(dish(.17, .06, .02, { tone: .95 }, 32), HALF, 0, 0);
-    return group(at(box(.86, .06, .86, { tone: .75 }), 0, 0, 0), [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, z]) => at(box(.14, .06, .14, { tone: .45 }), x * .22, .06, z * .22)), at(lattice(.44, .13, .98, 5, .018, { tone: .5 }), 0, .1, 0), [0, 1, 2].map(i => pan(Math.PI / 4 + i * Math.PI * 2 / 3)), at(box(.18, .03, .18, { tone: .8 }), 0, 1.06, 0), at(turn(plate, 0, .2, 0), .02, .52, .15), at(cyl(.014, .014, .12, { tone: .4 }, 10), 0, 1.08, 0), at(ball(.035, signal(k), 16), 0, 1.2, 0), at(box(.24, .22, .18, { tone: .9 }), .28, .06, -.02));
-  },
-  satellite(k) {
-    const { group, at, box, cyl, turn, many, dish, bar, ball } = k, wing = s => group(at(box(.3, .02, .26, { tone: .2 }), s * .34, 0, 0), many(box(.012, .026, .26), [-.075, 0, .075].map(x => [s * .34 + x, -.003, 0]), { tone: .9 }), at(box(.3, .026, .012, { tone: .9 }), s * .34, -.003, 0));
-    const craft = group(at(box(.26, .32, .26, { tone: .92 }), 0, -.16, 0), at(box(.2, .22, .02, { tone: .5 }), 0, -.11, .13), at(box(.07, .07, .02, signal(k)), .05, .02, .145), turn(group(wing(-1), wing(1)), .7, 0, 0), bar([-.2, 0, 0], [.2, 0, 0], .02, { tone: .5 }, 10), at(turn(dish(.17, .06, .02, { tone: .97 }, 36), Math.PI, 0, 0), 0, -.18, 0), at(cyl(.012, .012, .12, { tone: .4 }, 8), 0, -.36, 0), at(ball(.03, { tone: .4 }, 14), 0, -.37, 0));
-    return group(at(cyl(.24, .24, .05, { tone: .55 }), 0, 0, 0), at(cyl(.3, .3, .02, { tone: .9 }), 0, .05, 0), at(cyl(.02, .02, .52, { tone: .6 }, 12), 0, .06, -.09), at(turn(turn(craft, 0, 0, .16), 0, .25, 0), 0, .82, 0));
-  },
+  // Machines
+  server: k => k.group(k.slab(.62, .94, .62, .06, { tone: X }), ...[0, 1, 2].map(i => k.group(k.at(k.slab(.78, .27, .74, .08, { tone: L }), 0, .02 + i * .315, 0), k.at(k.box(.34, .05, .02, { tone: X }), -.14, .13 + i * .315, .37), k.at(k.box(.09, .09, .02, i === 2 ? lit(k) : { tone: X }), .24, .11 + i * .315, .37)))),
+  computer: k => k.group(k.slab(.96, .07, .62, .06, { tone: L }), k.at(k.box(.78, .012, .26, { tone: D }), 0, .07, -.06), k.at(k.box(.24, .012, .13, { tone: M }), 0, .07, .2), k.at(k.turn(k.group(up(k, card(.96, .66, .06, 0, .33), .06, { tone: M }), up(k, card(.86, .54, .03, 0, .34), .02, pane(k), .035), up(k, soft([[-.32, .46], [-.27, .51], [-.12, .37], [-.27, .23], [-.32, .28], [-.22, .37]], .01), .02, lit(k), .05), line(k, .2, -.06, .29, .05, { tone: 1 })), -.2, 0, 0), 0, .06, -.29)),
+  phone: k => k.group(foot(k, .6, .46), k.at(k.turn(k.group(up(k, card(.5, .94, .1, 0, .47), .1, { tone: L }), up(k, card(.42, .84, .06, 0, .47), .02, pane(k), .055), k.at(k.box(.12, .03, .02, { tone: L }), 0, .83, .07), k.at(k.box(.3, .26, .02, lit(k)), 0, .5, .07), k.many(k.box(.12, .1, .02), [[-.09, .32, .07], [.09, .32, .07], [-.09, .16, .07], [.09, .16, .07]], { tone: M })), -.16, 0, 0), 0, .06, .02)),
+  router: k => k.group(k.cyl(.46, .46, .07, { tone: D }), k.at(k.cyl(.5, .5, .26, { tone: L }), 0, .07, 0), ...top(k, .33, arrow([.1, 0], [.43, 0], .09, .24, .16), arrow([-.1, 0], [-.43, 0], .09, .24, .16), arrow([0, .43], [0, .1], .09, .24, .16), arrow([0, -.43], [0, -.1], .09, .24, .16))),
+  switch: k => k.group(k.slab(.9, .06, .7, .06, { tone: D }), k.at(k.slab(.98, .26, .78, .07, { tone: L }), 0, .06, 0), k.many(k.box(.09, .09, .02), [-.32, -.19, -.06, .07, .2, .33].map(x => [x, .12, .39]), { tone: X }), ...top(k, .32, arrow([-.06, .24], [.4, .24], .07, .19, .15), arrow([.06, .08], [-.4, .08], .07, .19, .15), arrow([-.06, -.08], [.4, -.08], .07, .19, .15), arrow([.06, -.24], [-.4, -.24], .07, .19, .15))),
+  balancer: k => k.group(k.slab(.84, .06, .84, .08, { tone: D }), k.at(k.slab(.94, .3, .94, .1, { tone: L }), 0, .06, 0), k.many(k.box(.1, .1, .02), [-.24, 0, .24].map(x => [x, .16, .47]), { tone: X }), ...top(k, .36, rect(.36, .08, -.24, 0), arrow([-.07, 0], [.42, 0], .08, .2, .15), arrow([-.09, .02], [.38, .32], .08, .2, .15), arrow([-.09, -.02], [.38, -.32], .08, .2, .15))),
+  hub: k => { const p = Array.from({ length: 6 }, (_, i) => { const a = (i + .5) * TAU / 6; return [Math.cos(a) * .4, Math.sin(a) * .4]; }); return k.group(...p.map(([x, z]) => k.bar([0, .14, 0], [x, .14, z], .035, { tone: D }, 10)), k.many(k.cyl(.13, .13, .24, {}, 28), p.map(([x, z]) => [x, 0, z]), { tone: L }), k.cyl(.2, .2, .36, { tone: M }), k.at(k.cyl(.2, .2, .07, lit(k)), 0, .36, 0)); },
+  dns: k => k.group(k.slab(.94, .26, .7, .08, { tone: L }), k.at(k.box(.4, .05, .02, { tone: X }), -.16, .1, .35), k.at(k.box(.08, .08, .02, lit(k)), .3, .09, .35), k.at(k.cyl(.14, .1, .06, { tone: D }), 0, .26, 0), k.at(earth(k, .32), 0, .63, 0)),
+  cache: k => k.group(k.slab(.98, .16, .34, .05, { tone: D }), k.at(k.box(.9, .52, .07, { tone: L }), 0, .28, 0), k.many(k.box(.055, .13, .05), Array.from({ length: 9 }, (_, i) => [-.4 + i * .1, .16, 0]), { tone: X, eachId: false }), ...[-.33, -.11, .11, .33].map((x, i) => k.at(k.box(.17, .34, .04, i === 2 ? lit(k) : { tone: X }), x, .38, .05))),
+  drive: k => k.group(k.slab(.78, .18, .98, .07, { tone: M }), k.at(k.cyl(.34, .34, .03, { tone: 1 }, 56), 0, .18, -.09), k.at(k.cyl(.1, .1, .06, { tone: D }, 28), 0, .18, -.09), k.at(k.turn(k.at(k.box(.08, .05, .42, lit(k)), 0, 0, -.19), 0, .42, 0), .27, .23, .34), k.at(k.cyl(.1, .1, .08, { tone: D }, 24), .27, .18, .34)),
+  volume: k => disk(k, .48, .42),
+  claim: k => hept(k, disk(k, .27, .4), ...Array.from({ length: 8 }, (_, i) => down(k, [...arc(.45, i * TAU / 8, (i + .6) * TAU / 8, 8), ...arc(.35, (i + .6) * TAU / 8, i * TAU / 8, 8)], .09, lit(k)))),
+  database: k => k.group(k.cyl(.41, .41, .96, { tone: X }), ...[0, .33, .66].map(y => k.at(k.cyl(.46, .46, .27, { tone: L }), 0, y, 0)), k.at(k.washer(.462, .4, .06, lit(k)), 0, .6, 0), k.at(k.cyl(.39, .39, .012, { tone: M }), 0, .93, 0)),
+  terminal: k => k.group(k.slab(.84, .8, .7, .1, { tone: L }), k.at(k.box(.66, .54, .02, pane(k)), 0, .14, .35), up(k, soft([[-.25, .54], [-.18, .61], [-.01, .42], [-.18, .23], [-.25, .3], [-.14, .42]], .01), .02, lit(k), .37), k.at(k.box(.2, .06, .02, { tone: 1 }), .15, .23, .37), k.many(k.box(.02, .05, .5), [0, 1, 2, 3].map(i => [.42, .18 + i * .14, 0]), { tone: X, eachId: false })),
+  card: k => k.group(k.turn(k.extrude(soft([[-.44, 0], [.44, 0], [.44, .14], [-.06, .34], [-.44, .34]], .03), .66, { tone: L }), 0, -H, 0), k.at(k.box(.48, .02, .26, pane(k)), 0, .335, -.22), k.at(k.turn(k.many(k.box(.12, .04, .1), [0, 1, 2].flatMap(r => [-1, 0, 1].map(c => [c * .17, 0, r * .13 - .13])), { tone: X }), .38, 0, 0), 0, .245, .19), k.at(k.box(.52, .5, .04, lit(k)), 0, .36, -.38), k.at(k.box(.52, .1, .045, { tone: X }), 0, .7, -.38)),
+  wall: k => { const h = .19, w = .42, b = []; for (let r = 0; r < 5; r++) for (let x = -.5 - (r % 2 ? w / 2 : 0); x < .5 - 1e-6; x += w) { const a = Math.max(-.5, x), z = Math.min(.5, x + w); if (z - a > .02) b.push([(a + z) / 2, r * h + .01, 0, 0, z - a - .025, h - .025, .3]); } const hot = b[6]; return k.group(k.box(.97, 5 * h - .01, .25, { tone: X }), k.many(k.box(1, 1, 1), b.filter(q => q !== hot), { tone: L }), k.at(k.box(hot[4], hot[5], .32, lit(k)), hot[0], hot[1], 0)); },
+  bank: k => k.group(k.slab(.98, .09, .8, .04, { tone: D }), k.at(k.box(.62, .44, .42, { tone: X }), 0, .09, -.06), k.many(k.cyl(.075, .065, .44, {}, 24), [-.33, 0, .33].map(x => [x, .09, .27]).concat([[.33, .09, -.05], [.33, .09, -.3]]), { tone: L }), k.at(k.box(.94, .08, .76, { tone: L }), 0, .53, 0), k.at(up(k, [[-.49, 0], [.49, 0], [0, .32]], .8, { tone: L }), 0, .61, 0), drum(k, .085, .03, lit(k), 0, .72, .39, 28)),
+  safe: k => k.group(k.many(k.box(.14, .06, .14), [[-.3, 0, -.24], [.3, 0, -.24], [-.3, 0, .24], [.3, 0, .24]], { tone: X }), k.at(k.slab(.88, .84, .74, .07, { tone: M }), 0, .06, 0), up(k, card(.72, .68, .06, 0, .48), .04, { tone: L }, .38), drum(k, .17, .05, lit(k), 0, .48, .39), ...[0, 1, 2].map(i => k.at(k.turn(k.at(k.box(.05, .5, .04, { tone: X }), 0, -.25, 0), 0, 0, i * Math.PI / 3), 0, .48, .45)), drum(k, .06, .06, { tone: L }, 0, .48, .45, 20)),
+  robot: k => k.group(k.cyl(.3, .24, .1, { tone: D }), k.at(k.cyl(.12, .12, .1, { tone: X }), 0, .1, 0), k.at(up(k, card(.84, .58, .16, 0, .29), .56, { tone: L }), 0, .2, 0), k.at(up(k, card(.64, .32, .1, 0, 0), .02, { tone: X }), 0, .5, .285), drum(k, .08, .03, lit(k), -.15, .5, .295, 24), drum(k, .08, .03, lit(k), .15, .5, .295, 24), k.many(k.box(.06, .2, .2), [[-.45, .4, 0], [.45, .4, 0]], { tone: D }), k.at(k.cyl(.025, .025, .14, { tone: X }, 12), 0, .78, 0), k.at(k.ball(.065, lit(k), 20), 0, .96, 0)),
+  // Software
+  container: k => k.group(k.many(k.box(.08, .06, .08), [[-.47, 0, .2], [-.47, 0, -.2], [.47, 0, .2], [.47, 0, -.2]], { tone: X }), k.at(k.box(.96, .4, .42, { tone: M }), 0, .06, 0), ...[.05, .42].map(y => k.at(k.box(1.02, .06, .48, { tone: L }), 0, y, 0)), k.many(k.box(.07, .32, .04), [-.42, -.28, -.14, 0, .14, .28, .42].map(x => [x, .11, .215]), { tone: L, eachId: false }), k.many(k.box(.04, .32, .035), [-.13, -.05, .05, .13].map(z => [.49, .11, z]), { tone: X, eachId: false }), k.at(k.box(.02, .1, .14, lit(k)), .52, .28, .1)),
+  layers: k => k.group(...[.42, L, .66].map((tone, i) => k.at(k.slab(.9, .1, .9, .1, { tone }), 0, i * .2, 0)), k.at(k.slab(.9, .1, .9, .1, lit(k)), 0, .6, 0), k.at(k.slab(.72, .6, .72, .08, { tone: X }), 0, .03, 0)),
+  module: k => k.group(k.slab(.84, .1, .84, .12, { tone: D }), k.at(k.slab(.9, .58, .9, .12, { tone: L }), 0, .1, 0), k.at(k.box(.5, .08, .02, lit(k)), 0, .48, .45), k.many(k.box(.5, .045, .02), [.22, .34].map(y => [0, y, .45]), { tone: X, eachId: false }), k.at(k.slab(.52, .05, .52, .08, { tone: M }), 0, .68, 0)),
+  parcel: k => k.group(k.box(.84, .6, .7, { tone: M }), k.at(k.box(.85, .605, .16, lit(k)), 0, 0, 0), k.at(k.box(.24, .18, .02, { tone: 1 }), .2, .1, .35)),
+  function: k => k.group(foot(k, .84, .5), k.at(k.extrude(soft([[-.36, 0], [-.2, 0], [.02, .4], [.2, 0], [.36, 0], [-.04, .86], [-.28, .86], [-.28, .73], [-.13, .73], [-.07, .58]], .012), .2, lit(k)), 0, .08, 0)),
+  api: k => k.group(foot(k), k.at(braces(k, .96, .74), 0, .08, 0)),
+  code: k => k.group(foot(k), k.at(panel(k, .96, .74, ...[-1, 1].map(s => up(k, soft([[s * .15, .53], [s * .21, .59], [s * .38, .37], [s * .21, .15], [s * .15, .21], [s * .27, .37]], .01), .02, { tone: 1 }, .08)), up(k, [[-.1, .14], [-.02, .14], [.1, .6], [.02, .6]], .02, lit(k), .08)), 0, .08, 0)),
+  browser: k => k.group(foot(k), k.at(k.turn(k.group(up(k, card(.98, .8, .07, 0, .4), .12, { tone: L }), k.at(k.box(.88, .56, .02, pane(k)), 0, .05, .065), k.many(drum(k, .038, .02, {}, 0, 0, 0, 20), [-.4, -.28, -.16].map(x => [x, .705, .06]), { tone: X }), k.at(k.box(.32, .32, .02, lit(k)), -.23, .22, .08), ...[.52, .4, .28].map((y, i) => line(k, [.34, .26, .34][i], .02, y, .08, { tone: 1 }, .06)), line(k, .76, -.38, .15, .08, { tone: 1 }, .06)), -.12, 0, 0), 0, .08, 0)),
+  branch: k => { const y = .13, z = [.24, -.24]; return k.group(k.slab(1.08, .07, .86, .1, { tone: M }), k.bar([-.42, y, z[0]], [.42, y, z[0]], .05, { tone: X }, 14), k.tube([[-.42, y, z[0]], [-.34, y, .1], [-.3, y, -.12], [-.18, y, z[1]], [.18, y, z[1]], [.3, y, -.12], [.34, y, .1], [.42, y, z[0]]], .05, { tone: X }, 60, 14), k.many(k.cyl(.13, .13, .13, {}, 28), [-.42, 0, .42].map(x => [x, .07, z[0]]), { tone: L }), k.many(k.cyl(.13, .13, .13, {}, 28), [-.17, .17].map(x => [x, .07, z[1]]), lit(k))); },
+  document: k => k.group(foot(k), k.at(k.turn(k.group(page(k, .7, .92, .2, { tone: 1 }), up(k, soft([[.15, .72], [.35, .72], [.15, .92]], .02), .02, { tone: D }, .055), k.at(k.box(.26, .11, .02, lit(k)), -.14, .72, .055), ...[.58, .44, .3, .16].map((y, i) => line(k, [.5, .42, .5, .32][i], -.27, y, .055, { tone: X }))), -.12, 0, 0), 0, .07, .02)),
+  table: k => k.group(foot(k, .9), k.at(k.turn(k.group(up(k, card(1.02, .84, .04, 0, .42), .1, { tone: X }), k.many(k.box(.345, .16, .025), [-.1, .275].flatMap(x => [0, 1, 2].map(r => [x, .04 + r * .195, .05])), { tone: L }), k.many(k.box(.345, .16, .025), [-.1, .275].map(x => [x, .635, .05]), lit(k)), k.many(k.box(.15, .16, .025), [0, 1, 2, 3].map(r => [-.375, .04 + r * .195 + (r === 3 ? .01 : 0), .05]), lit(k))), -.12, 0, 0), 0, .08, 0)),
+  catalog: k => k.group(k.slab(.98, .06, .7, .05, { tone: D }), ...[-.31, 0, .31].map((x, i) => k.group(k.at(k.slab(.28, .82, .58, .04, { tone: [L, M, L][i] }), x, .06, 0), k.at(k.box(.16, .3, .02, i === 1 ? lit(k) : { tone: 1 }), x, .48, .29), drum(k, .055, .02, { tone: X }, x, .22, .285, 20)))),
+  queue: k => { const ring = r => arc(r, 0, TAU, 40).slice(0, -1), shell = k.extrude([...arc(.36, 2.0, TAU - .5, 30), ...arc(.29, TAU - .5, 2.0, 30)], .74, { tone: L }), cap = z => k.at(k.extrude(ring(.4), .1, { tone: M }, [ring(.29)]), 0, 0, z); return k.group(k.many(k.box(.08, .16, .5), [[-.34, 0, 0], [.34, 0, 0]], { tone: D }), k.at(k.turn(k.group(shell, cap(-.42), cap(.42)), 0, -H, 0), 0, .46, 0), ...[-.27, 0, .27].map((x, i) => k.at(k.slab(.2, .3, .3, .04, i === 2 ? lit(k) : { tone: M }), x, .29, .02))); },
+  fanout: k => k.group(k.many(k.slab(.28, .26, .36, .04), [-.38, 0, .38].map(x => [x, 0, 0]), { tone: L }), k.weld(k.group(k.at(k.box(.84, .08, .12), 0, .42, 0), k.at(k.box(.08, .2, .12), 0, .46, 0), ...[-.38, 0, .38].map(x => k.at(k.box(.08, .2, .12), x, .24, 0))), { tone: X }), k.at(k.slab(.38, .3, .4, .04, lit(k)), 0, .62, 0)),
+  gateway: k => k.group(k.slab(.5, .08, .92, .07, { tone: D }), k.at(k.turn(k.extrude(card(.86, .86, .16, 0, .43), .18, { tone: L }, [card(.56, .56, .08, 0, .43)]), 0, H, 0), 0, .08, 0), k.at(up(k, arrow([-.5, 0], [.54, 0], .13, .38, .27), .13, lit(k)), 0, .51, 0)),
+  loop: k => k.group(k.cyl(.52, .52, .1, { tone: D }), k.at(loop(k, .56), 0, .1, 0)),
+  gear: k => k.group(foot(k), k.at(up(k, cog(9, .46, .11), .26, { tone: L }, 0, [disc(.17)]), 0, .54, 0), drum(k, .17, .16, lit(k), 0, .54, -.06), drum(k, .06, .16, { tone: X }, 0, .54, -.03, 20)),
+  chip: k => k.group(k.slab(.98, .05, .98, .05, { tone: D }), k.many(k.box(.1, .09, .16), [0, 1, 2, 3].flatMap(s => [-.24, -.08, .08, .24].map(t => { const [x, z] = [[t, .42], [.42, t], [t, -.42], [-.42, t]][s]; return [x, .05, z, s % 2 ? H : 0]; })), { tone: L }), k.at(k.slab(.76, .2, .76, .05, { tone: M }), 0, .07, 0), k.at(k.slab(.44, .06, .44, .04, lit(k)), 0, .27, 0), k.at(k.cyl(.04, .04, .012, { tone: 1 }, 20), -.29, .27, .29)),
+  model: k => k.group(foot(k, .9, .46), k.at(k.slab(.98, .72, .3, .09, { tone: L }), 0, .08, 0), k.at(k.slab(.98, .06, .3, .09, { tone: X }), 0, .8, 0), sign(k, 'AI', .74, .5, -.33, .19, .165)),
+  // Kubernetes: the signs of its own icon set on the plate with seven sides
+  pod: k => hept(k, unit(k, .54)),
+  pods: k => hept(k, k.at(unit(k, .3, false), -.17, 0, .17), k.at(unit(k, .3, false), .17, 0, -.17), k.at(unit(k, .3), 0, .32, 0)),
+  apiserver: k => hept(k, k.slab(.7, .06, .3, .05, { tone: D }), k.at(panel(k, .92, .6, sign(k, 'API', .3, .34, -.38, .13, .085, .3)), 0, .06, 0)),
+  controller: k => hept(k, loop(k, .48)),
+  kubelet: k => hept(k, down(k, cog(9, .42, .09), .13, { tone: M }, 0), k.at(unit(k, .34), 0, .13, 0)),
+  scheduler: k => hept(k, box4(k, .36, .05, [[-.21, -.21], [.21, -.21], [-.21, .21], [.21, .21]], { tone: D }), box4(k, .3, .26, [[-.21, -.21], [.21, -.21], [-.21, .21]], { tone: L }, .05), k.at(k.slab(.3, .26, .3, .04, lit(k)), .21, .42, .21)),
+  etcd: k => hept(k, k.cyl(.27, .27, .56, { tone: X }), ...[0, .2, .4].map(y => k.at(k.cyl(.32, .32, .16, { tone: L }), 0, y, 0)), k.at(k.washer(.322, .27, .04, lit(k)), 0, .36, 0)),
+  extension: k => hept(k, k.group(k.at(up(k, puzzle(.25), .26, lit(k)), -.05, .25, 0))),
+  // Signs
+  puzzle: k => k.group(k.at(up(k, puzzle(.34), .32, lit(k)), -.07, .34, 0)),
+  user: k => k.group(person(k)),
+  users: k => k.group(...[[-.2, -.24, .74], [.16, .2, .84]].map(([x, z, s]) => { const o = person(k); o.scale.setScalar(s); return k.at(o, x, 0, z); })),
+  cloud: k => { const lobes = [[-.26, .21, .2], [-.01, .38, .27], [.27, .23, .21]], n = 60, pts = Array.from({ length: n + 1 }, (_, i) => { const x = .49 - .96 * i / n; return [x, Math.max(.12, ...lobes.map(([cx, cy, r]) => (Math.abs(x - cx) < r ? cy + Math.sqrt(r * r - (x - cx) ** 2) : 0)))]; }); return k.group(foot(k, .7, .34), k.at(up(k, soft([[-.47, .02], [.49, .02], ...pts], .02, 1), .42, { tone: L }), 0, .14, 0), k.many(k.box(.09, .1, .2), [[-.2, .06, 0], [.2, .06, 0]], { tone: X }), k.at(k.box(.34, .08, .02, lit(k)), 0, .27, .21)); },
+  lock: k => { const hoop = k.mesh(k.mergeGeometries([new k.T.TorusGeometry(.2, .075, 14, 40, Math.PI).toNonIndexed(), ...[-.2, .2].map(x => new k.T.CylinderGeometry(.075, .075, .24, 28).translate(x, -.12, 0).toNonIndexed())]), { tone: M }); return k.group(k.at(hoop, 0, .74, 0), up(k, card(.8, .58, .1, 0, .29), .36, { tone: L }), drum(k, .1, .03, lit(k), 0, .35, .175, 28), k.at(k.box(.09, .19, .03, lit(k)), 0, .12, .19)); },
+  key: k => k.group(foot(k, .5, .34), k.at(up(k, soft([[-.075, 0], [.075, 0], [.075, .08], [.26, .08], [.26, .2], [.075, .2], [.075, .26], [.2, .26], [.2, .38], [.075, .38], [.075, .5], ...arc(.27, -1.28, 4.42, 40, 0, .76), [-.075, .5]], .01, 2), .18, lit(k), 0, [disc(.15, 0, .78)]), 0, .04, 0)),
+  shield: k => k.group(foot(k, .6, .34), k.at(up(k, soft([[0, 0], [.32, .24], [.42, .56], [.42, .86], [0, .98], [-.42, .86], [-.42, .56], [-.32, .24]], .08), .26, { tone: L }), 0, .04, 0), k.at(up(k, soft([[-.25, .53], [-.17, .61], [-.06, .5], [.18, .74], [.26, .66], [-.06, .34]], .01), .04, lit(k), .14), 0, .03, 0)),
+  certificate: k => k.group(foot(k), k.at(k.turn(k.group(up(k, card(.96, .72, .04, 0, .36), .1, { tone: 1 }), ...[.6, .47, .34].map((y, i) => line(k, [.72, .56, .3][i], -.37, y, .055, { tone: X }, .055)), up(k, [[.1, .26], [.2, .26], [.2, -.02], [.15, .04], [.1, -.02]], .03, { tone: D }, .075), up(k, [[.24, .26], [.34, .26], [.34, -.02], [.29, .04], [.24, -.02]], .03, { tone: D }, .075), up(k, cog(12, .19, .035).map(([x, y]) => [x + .22, y + .26]), .05, lit(k), .09)), -.12, 0, 0), 0, .08, 0)),
+  decision: k => k.group(k.cyl(.24, .24, .08, { tone: D }), k.group(k.at(up(k, soft([[0, -.47], [.47, 0], [0, .47], [-.47, 0]], .05), .28, { tone: L }), 0, .54, 0), k.at(up(k, [...arc(.17, 2.9, -.75, 20, 0, .13), [.055, -.02], [.055, -.09], [-.055, -.09], [-.055, .02], ...arc(.065, -.75, 2.9, 14, 0, .13)], .04, lit(k), .15), 0, .54, 0), k.at(k.box(.11, .1, .04, lit(k)), 0, .29, .15))),
+  globe: k => k.group(k.cyl(.26, .22, .07, { tone: D }), k.at(k.cyl(.06, .06, .08, { tone: X }), 0, .07, 0), k.at(earth(k, .44), 0, .56, 0)),
+  bucket: k => { const h = k.mesh(new k.T.TorusGeometry(.43, .028, 10, 44, Math.PI), { tone: D }); return k.group(k.revolve([[0, 0], [.3, 0], [.45, .7], [.38, .7], [.25, .06], [0, .06]], {}, { tone: L }), k.at(k.ring(.44, .04, { tone: M }), 0, .7, 0), k.at(k.cyl(.36, .37, .05, lit(k)), 0, .58, 0), k.at(k.turn(h, -.62, 0, 0), 0, .72, 0)); },
+  clock: k => k.group(foot(k, .6, .36), drum(k, .46, .24, { tone: M }, 0, .53, -.12, 56), drum(k, .385, .02, { tone: 1 }, 0, .53, .115, 56), ...[0, 1, 2, 3].map(i => k.at(k.turn(k.at(k.box(.05, .09, .02, { tone: X }), 0, .26, 0), 0, 0, i * H), 0, .53, .14)), k.at(k.turn(k.at(k.box(.07, .22, .03, { tone: X }), 0, -.03, 0), 0, 0, -1.1), 0, .53, .15), k.at(k.turn(k.at(k.box(.06, .33, .03, lit(k)), 0, -.03, 0), 0, 0, 0), 0, .53, .165)),
+  mail: k => k.group(foot(k), k.at(k.turn(k.group(up(k, card(.98, .68, .05, 0, .34), .16, { tone: 1 }), up(k, [[-.47, .66], [-.41, .66], [0, .34], [.41, .66], [.47, .66], [.47, .6], [0, .245], [-.47, .6]], .02, { tone: X }, .085), drum(k, .1, .03, lit(k), 0, .28, .085, 28)), -.12, 0, 0), 0, .08, 0)),
+  bell: k => k.group(k.cyl(.3, .3, .06, { tone: D }), k.at(k.ball(.11, { tone: X }, 24), 0, .16, 0), k.at(k.revolve([[0, .02], [.42, .02], [.42, .1], [.33, .2], [.28, .5], [.2, .66], [0, .7]], { crease: .6 }, lit(k), 56), 0, .16, 0), k.at(k.ball(.08, { tone: L }, 20), 0, .9, 0)),
+  plug: k => k.group(k.slab(.8, .06, .5, .1, { tone: D }), k.tube([[0, .3, 0], [0, .16, 0], [.08, .1, .02], [.3, .1, .1], [.5, .1, .1]], .05, { tone: X }, 40, 12), k.at(k.cyl(.13, .09, .12, { tone: M }, 24), 0, .24, 0), k.at(k.slab(.56, .3, .36, .1, { tone: L }), 0, .36, 0), k.many(k.box(.1, .3, .07), [[-.14, .66, 0], [.14, .66, 0]], lit(k))),
+  gauge: k => k.group(foot(k, .98), k.at(up(k, [...arc(.48, 0, Math.PI, 40), [-.48, -.12], [.48, -.12]], .28, { tone: M }), 0, .2, 0), k.at(up(k, [...arc(.4, 0, Math.PI, 40), [-.4, -.06], [.4, -.06]], .02, { tone: 1 }, .145), 0, .2, 0), ...[-1.2, -.6, 0, .6, 1.2].map(a => k.at(k.turn(k.at(k.box(.045, .1, .02, { tone: X }), 0, .27, 0), 0, 0, a), 0, .2, .16)), k.at(k.turn(up(k, [[-.045, 0], [.045, 0], [.012, .35], [-.012, .35]], .03, lit(k)), 0, 0, -.6), 0, .2, .18), drum(k, .075, .06, { tone: X }, 0, .2, .15, 24)),
+  chart: k => k.group(k.slab(.98, .08, .62, .07, { tone: D }), ...[.28, .48, .38, .84].map((h, i) => k.at(k.slab(.18, h, .34, .03, i === 3 ? lit(k) : { tone: [M, L, M][i] }), -.35 + i * .233, .08, 0))),
+  lens: k => k.group(k.cyl(.24, .24, .07, { tone: D }), k.at(k.turn(k.group(k.mesh(new k.T.TorusGeometry(.31, .075, 14, 56), { tone: L }), drum(k, .27, .02, { kind: k.KIND.glass, tone: .95 }, 0, 0, -.01, 48), k.at(k.cyl(.075, .06, .42, lit(k), 24), 0, -.76, 0)), 0, 0, .5), .1, .72, 0)),
+  wrench: k => k.group(foot(k, .6, .36), k.at(k.turn(up(k, soft([...arc(.26, -H + .35, H - .62, 14, 0, .8), [.1, .78], [-.1, .78], ...arc(.26, H + .62, 3 * H - .35, 14, 0, .8), [-.095, .5], [-.095, 0], [.095, 0], [.095, .5]], .015, 2), .16, { tone: L }), 0, 0, -.35), -.14, .07, 0), k.at(k.turn(k.at(k.box(.1, .3, .18, lit(k)), 0, .06, 0), 0, 0, -.35), -.14, .07, 0)),
+  flag: k => k.group(k.cyl(.26, .26, .08, { tone: D }), k.at(k.cyl(.045, .045, .96, { tone: L }, 20), -.16, .06, 0), k.at(down(k, (n => { const w = Array.from({ length: n + 1 }, (_, i) => [i / n * .56, .05 * Math.sin(i / n * 6.3)]); return [...w.map(([x, z]) => [x, z + .025]), ...w.reverse().map(([x, z]) => [x, z - .025])]; })(14), .42, lit(k)), -.12, .56, 0)),
+  warning: k => k.group(foot(k), k.at(up(k, soft([[-.5, 0], [.5, 0], [0, .9]], .1), .28, { tone: L }), 0, .07, 0), up(k, soft([[-.055, .36], [.055, .36], [.08, .68], [-.08, .68]], .01), .04, lit(k), .15), k.at(k.box(.13, .12, .04, lit(k)), 0, .17, .15)),
+  funnel: k => k.group(k.cyl(.2, .2, .08, { tone: D }), k.at(k.revolve([[0, 0], [.1, 0], [.1, .34], [.48, .74], [.48, .86], [.4, .86], [.4, .76], [0, .4]], { crease: .8 }, { tone: L }, 56), 0, .08, 0), k.at(k.cyl(.4, .4, .03, lit(k)), 0, .86, 0)),
+  scale: k => k.group(k.slab(.98, .06, .5, .08, { tone: D }), ...[1, -1].map(s => down(k, arrow([s * .1, 0], [s * .6, 0], .2, .46, .26), .12, lit(k), .06)), k.at(unit(k, .36, false), 0, .06, 0)),
+  link: k => { const o = () => k.extrude(card(.56, .34, .17), .1, {}, [card(.36, .15, .075)]), a = o(), b = o(); Object.assign(a.userData, { tone: L }); Object.assign(b.userData, lit(k)); return k.group(foot(k, .9), k.at(a, -.2, .4, 0), k.at(k.turn(b, H, 0, 0), .2, .4, 0)); },
+  pause: k => k.group(foot(k), ...[-.19, .19].map(x => k.at(k.slab(.22, .74, .24, .04, lit(k)), x, .08, 0))),
+  off: k => k.group(foot(k), k.at(up(k, [...arc(.42, H + .6, H + TAU - .6, 40), ...arc(.28, H + TAU - .6, H + .6, 40)], .24, { tone: L }), 0, .5, 0), k.at(k.slab(.15, .48, .24, .03, lit(k)), 0, .54, 0)),
+  plus: k => k.group(foot(k), k.at(up(k, soft([[-.13, 0], [.13, 0], [.13, .28], [.41, .28], [.41, .54], [.13, .54], [.13, .82], [-.13, .82], [-.13, .54], [-.41, .54], [-.41, .28], [-.13, .28]], .02), .24, lit(k)), 0, .08, 0)),
+  camera: k => k.group(foot(k, .7, .36), k.at(up(k, soft([[-.48, 0], [.48, 0], [.48, .54], [.24, .54], [.16, .68], [-.16, .68], [-.24, .54], [-.48, .54]], .05), .34, { tone: L }), 0, .1, 0), drum(k, .23, .12, { tone: X }, 0, .37, .15, 40), drum(k, .15, .03, lit(k), 0, .37, .26, 32), k.at(k.box(.1, .06, .02, { tone: X }), .34, .53, .17)),
+  flask: k => k.group(k.revolve([[0, 0], [.4, 0], [.45, .06], [.15, .6], [.15, .84], [.2, .84], [.2, .9], [0, .9]], { crease: .8 }, { tone: L }, 48), k.at(k.revolve([[.3, 0], [.455, 0], [.345, .2], [.2, .2]], { crease: .8 }, lit(k), 48), 0, .07, 0)),
   /** A plain meeting point of lines. */
-  junction(k) { return k.group(k.cyl(.2, .2, .08, { tone: .5 }), k.at(k.cyl(.12, .12, .1, { tone: .95 }), 0, .08, 0)); },
+  junction: k => k.group(k.cyl(.2, .2, .08, { tone: D }), k.at(k.cyl(.12, .12, .1, { tone: L }), 0, .08, 0)),
 };
-export const names = { server: 'server', database: 'database', queue: 'queue', cache: 'memory module', browser: 'browser window', phone: 'mobile phone', computer: 'computer', user: 'person', cloud: 'cloud', gear: 'gear for a task', chip: 'chip for a service', gate: 'gateway', balancer: 'manifold that splits a flow', wall: 'firewall', lock: 'padlock', key: 'key', document: 'document', decision: 'decision', globe: 'internet', model: 'AI model', bucket: 'storage bucket', clock: 'clock', mail: 'message', signpost: 'signpost for a lookup', plug: 'connection', gauge: 'gauge', wrench: 'tool', flag: 'start or end', card: 'payment terminal', crate: 'crate', robot: 'robot', bank: 'bank building', lens: 'magnifying glass', mast: 'radio mast', satellite: 'satellite', junction: 'junction' };
+/** What each model is, in words: the page shows them for a box that somebody typed. */
+export const names = { server: 'server', computer: 'laptop computer', phone: 'mobile phone', router: 'router', switch: 'network switch', balancer: 'load balancer', hub: 'hub with its spokes', dns: 'name server', cache: 'memory module', drive: 'hard disk', volume: 'storage volume', claim: 'request for storage', database: 'database', terminal: 'terminal', card: 'payment terminal', wall: 'firewall', bank: 'bank building', safe: 'safe', robot: 'robot', container: 'container', layers: 'image made of layers', module: 'program', parcel: 'parcel', function: 'function', api: 'interface for programs', code: 'source code', browser: 'browser window', branch: 'code repository', document: 'document', table: 'table', catalog: 'catalog', queue: 'queue', fanout: 'one to many', gateway: 'gateway', loop: 'loop', gear: 'gear for a task', chip: 'chip', model: 'AI model', pod: 'Pod', pods: 'group of Pods', apiserver: 'Kubernetes API server', controller: 'Kubernetes controller', kubelet: 'node agent', scheduler: 'Kubernetes scheduler', etcd: 'cluster database', extension: 'Kubernetes extension', puzzle: 'extension', user: 'person', users: 'group of people', cloud: 'cloud', lock: 'padlock', key: 'key', shield: 'shield', certificate: 'certificate', decision: 'decision', globe: 'internet', bucket: 'storage bucket', clock: 'clock', mail: 'message', bell: 'alert', plug: 'connection', gauge: 'gauge', chart: 'chart', lens: 'magnifying glass', wrench: 'tool', flag: 'start or end', warning: 'warning', funnel: 'filter', scale: 'automatic scaling', link: 'link', pause: 'pause', off: 'switched off', plus: 'one more', camera: 'camera', flask: 'test', junction: 'junction', mast: 'radio mast', satellite: 'satellite', chat: 'chat', cart: 'shopping cart', truck: 'truck', store: 'shop', building: 'building', datahall: 'data hall', rack: 'rack of servers' };
+/** A piece of a jigsaw: a square of half side s with a knob at the top and at the right, and a bay at the left and below. */
+function puzzle(s) { const r = s * .42, o = s * .3, a = Math.asin(.75), n = 14; return [[-s, -s], ...arc(r, Math.PI + a - .0, -a, n, 0, -s + o), [s, -s], ...arc(r, -Math.PI + a, Math.PI - a, n, s + o, 0), [s, s], ...arc(r, -a, Math.PI + a, n, 0, s + o), [-s, s], ...arc(r, Math.PI - a, -Math.PI + a, n, -s + o, 0)]; }

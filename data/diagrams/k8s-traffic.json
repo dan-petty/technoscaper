@@ -1,0 +1,72 @@
+{
+ "id": "k8s-traffic",
+ "name": "The way of a request to a Pod",
+ "group": "kubernetes",
+ "asOf": "2026-12-24",
+ "what": "How an HTTP request from outside finds one of your Pods. The solid lines show the path of the request. The dotted lines show how the rules that you write reach the proxy. Use it when a page answers with an error and you do not know where the request stops.",
+ "text": [
+  "flowchart TB",
+  "  client[Client] -->|asks for the name| dns[DNS]",
+  "  subgraph app [Application]",
+  "    pod2[Pod 2]",
+  "    pod1[Pod 1]",
+  "  end",
+  "  subgraph entry [Entry]",
+  "    ctrl[Gateway controller] -.->|configures| proxy",
+  "    lb[Load balancer] --> proxy[Gateway proxy]",
+  "  end",
+  "  client -->|HTTPS request| lb",
+  "  proxy -->|request| pod1",
+  "  proxy --> pod2",
+  "  subgraph rules [Rules]",
+  "    route[HTTPRoute] -.->|parentRefs| gw[Gateway]",
+  "    route -.->|backendRefs| svc[Service]",
+  "    gw -.->|gatewayClassName| gwc[GatewayClass]",
+  "    svc -.->|selector| slice[EndpointSlice]",
+  "  end",
+  "  gwc -.->|controllerName| ctrl",
+  "  slice -.->|Pod addresses| ctrl"
+ ],
+ "draw": {"client": "browser", "dns": "dns", "lb": "balancer", "proxy": "router", "ctrl": "controller", "pod1": "pod", "pod2": "pod", "route": "decision", "gw": "gateway", "gwc": "catalog", "svc": "fanout", "slice": "document"},
+ "notes": {
+  "client": { "text": "A browser or another program outside the cluster.", "ref": 0 },
+  "dns": { "text": "The Domain Name System. It turns the host name of the site into the address of the Gateway.", "ref": 0 },
+  "entry": { "text": "The way into the cluster. Kubernetes itself does not contain it: you install one of many implementations of the Gateway API.", "ref": 0 },
+  "lb": { "text": "Gives the entry one address that is reachable from outside. In a cloud, the provider makes it. In some products, it does the work of the proxy too.", "ref": 0 },
+  "proxy": { "text": "Receives each request, compares the host name and the path with the rules, and sends the request to a Pod.", "ref": 0 },
+  "ctrl": { "text": "Watches the objects of the Gateway API and the EndpointSlices, and sets up the proxy to match them.", "ref": 0 },
+  "rules": { "text": "Objects in the API server. People write them, or Kubernetes makes them. No request passes through them: they only say where requests go.", "ref": 0 },
+  "route": { "text": "The rule of the application team: requests for this host name and this path go to this Service.", "ref": 0 },
+  "gw": { "text": "Asks for an entry point: which ports, which protocols, which certificates. The cluster team usually owns it.", "ref": 0 },
+  "svc": { "text": "A fixed name for a changing set of Pods. A selector on labels says which Pods belong to it.", "ref": 1 },
+  "slice": { "text": "The list of Pod addresses behind a Service, with the state of each one. Kubernetes keeps it current.", "ref": 2 },
+  "app": { "text": "Copies of the same program. Each one can answer the request.", "ref": 1 },
+  "pod1": { "text": "Gets requests only while it is ready. The state comes from its readiness probe.", "ref": 2 },
+  "pod2": { "text": "A second copy. Pods come and go, so no rule names the address of a Pod: the rules name the Service.", "ref": 1 },
+  "gwc": { "text": "Names the controller that takes care of all Gateways of this class.", "ref": 0 }
+ },
+ "doors": { "client": "tech:world-wide-web", "dns": "tech:dns", "pod1": "diagram:k8s-pod", "pod2": "diagram:k8s-pod", "svc": "diagram:k8s-network", "ctrl": "diagram:k8s-operator" },
+ "how": [
+  { "text": "The client asks DNS for the host name and gets the address of the Gateway.", "ref": 0 },
+  { "text": "The client opens a connection to that address. The load balancer passes it to a Gateway proxy.", "ref": 1 },
+  { "text": "The proxy finds the listener for the port and the host name, and usually ends the TLS encryption there.", "ref": 3 },
+  { "text": "The proxy compares the request with the HTTPRoute rules and selects a Service.", "ref": 0 },
+  { "text": "The proxy sends the request to a ready Pod of that Service. Here, the addresses come from the EndpointSlices. Some products use the Service IP instead.", "ref": 0 },
+  { "text": "When a Pod starts, stops or is not ready, its EndpointSlice changes, and the controller updates the proxy.", "ref": 2 }
+ ],
+ "quirks": [
+  { "text": "Ingress NGINX, for years the entry of many clusters, is retired. Its repository has been read-only since March 24, 2026: no new releases and no security fixes. Existing installations still run, so check your clusters for them. The project tells people to use an implementation of the Gateway API.", "ref": 4 },
+  { "text": "Ingress NGINX is gone, but the Ingress API is not. The API is frozen: it stays stable and gets no new features. Kubernetes recommends the Gateway API for new work.", "ref": 5 },
+  { "text": "An HTTPRoute in another namespace does nothing at first. By default, a Gateway accepts only routes from its own namespace. The owner of the Gateway must permit others with allowedRoutes.", "ref": 0 }
+ ],
+ "see": ["k8s-network", "k8s-pod", "k8s-mesh", "k8s-security", "cloud-cdn"],
+ "tech": ["kubernetes", "dns", "tls", "world-wide-web", "tcp-ip"],
+ "refs": [
+  { "title": "Gateway API", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Service", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/services-networking/service/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "EndpointSlices", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "API Overview", "publisher": "Kubernetes Gateway API", "url": "https://gateway-api.sigs.k8s.io/docs/concepts/api-overview/", "licence": "Apache-2.0", "read": "2026-12-24" },
+  { "title": "ingress-nginx (archived repository)", "publisher": "Kubernetes", "url": "https://github.com/kubernetes/ingress-nginx", "licence": "Apache-2.0", "read": "2026-12-24" },
+  { "title": "Ingress Controllers", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/", "licence": "CC BY 4.0", "read": "2026-12-24" }
+ ]
+}

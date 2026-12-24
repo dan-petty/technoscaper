@@ -8,7 +8,7 @@ for (const a of read('world.json').attribution) add('The Earth: coasts, satellit
 for (const f of ['site.json', ...files('places').filter(f => !f.endsWith('/index.json'))]) for (const a of read(f).attribution) if (a.layer !== 'this file') add('Places', a.text.replace(/ data (\d{4}(, \d{4})*) \(median of \d Sentinel-2/, ' data 2023 to 2026 (median of up to 5 Sentinel-2'), a);
 for (const s of read('hubs.json').sources) if (!/^No open licence/.test(s.licence || '')) add('Technology sites', s.name, s);
 for (const a of read('status.json').attribution) add('Provider status', a.text, a);
-const table = [...rows.values()].map(r => `| ${[...r.parts].join(', ')} | ${link(r.text, r.url)} | ${r.licence ? link(r.licence, r.licenceUrl) : 'See the source'} |`), facts = read('hubs.json').sources.filter(s => /^No open licence/.test(s.licence || '')).length, tech = files('tech').reduce((n, f) => n + read(f).refs.length, 0), firms = files('companies').reduce((n, f) => n + (read(f).refs || []).length, 0);
+const table = [...rows.values()].map(r => `| ${[...r.parts].join(', ')} | ${link(r.text, r.url)} | ${r.licence ? link(r.licence, r.licenceUrl) : 'See the source'} |`), facts = read('hubs.json').sources.filter(s => /^No open licence/.test(s.licence || '')).length, tech = files('tech').reduce((n, f) => n + read(f).refs.length, 0), firms = files('companies').reduce((n, f) => n + (read(f).refs || []).length, 0), plans = files('diagrams').reduce((n, f) => n + (read(f).refs || []).length, 0);
 fs.writeFileSync(path.join(root, 'SOURCES.md'), `# Sources
 
 \`node tools/sources.mjs\` writes this file from the credits in \`data/\`. Do not edit it by hand.
@@ -28,7 +28,9 @@ These records quote single facts, each with a link to its source. No text or tab
 - Technology sites: ${facts} more sources, in \`data/hubs.json\`.
 - Technologies: ${tech} references, in \`data/tech/\`.
 - Companies: ${firms} references, in \`data/companies/\`.
+- Reference diagrams: ${plans} references, in \`data/diagrams/\`.
+- Icons of the diagrams: 3D models made for this project. The Kubernetes parts stand on a seven-sided plate, as in the [Kubernetes icon set](https://github.com/kubernetes/community/tree/main/icons) (Apache-2.0 or CC BY 4.0). No drawing of that set is copied.
 - Dimensions of the models: in \`data/parts.json\`.
 - Provider status: the public status page of each provider, named in \`src/live/\`.
 `);
-console.log(`SOURCES.md: ${table.length} data sources, ${facts + tech + firms} references to single facts`);
+console.log(`SOURCES.md: ${table.length} data sources, ${facts + tech + firms + plans} references to single facts`);

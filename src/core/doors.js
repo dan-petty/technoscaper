@@ -1,7 +1,7 @@
 // Where a click leads, in one table for all scenes. A door is 'scene:arg'. A thing without an entry has no page of its own.
 export const go = door => { if (!door) return undefined; const i = door.indexOf(':'); return i < 0 ? { scene: door, arg: '' } : { scene: door.slice(0, i), arg: door.slice(i + 1) }; };
 /** What a click does, in words. title: the name of the page that opens, or 'it' for the thing itself. */
-export const says = ({ scene, arg }, title) => (/^age-/.test(arg) ? 'Click to see all its technologies.' : title ? { tech: title === 'it' ? 'Click to read about it.' : `Click to read about: ${title}.`, assembly: title === 'it' ? 'Click to take it apart.' : `Click to take apart: ${title}.`, section: title === 'it' ? 'Click to go there.' : `Click to go to ${title}.` }[scene] : null) || { tech: 'Click to read about the technology.', assembly: 'Click to take one apart.', section: 'Click to go to the place.', stack: 'Click to open the company.', links: 'Click to compare the ways to carry a signal.', world: 'Click to go to the globe.', diagram: 'Click to go in.' }[scene];
+export const says = ({ scene, arg }, title) => (/^age-/.test(arg) ? 'Click to see all its technologies.' : /^all-/.test(arg) ? 'Click to compare its companies.' : title ? { tech: title === 'it' ? 'Click to read about it.' : `Click to read about: ${title}.`, assembly: title === 'it' ? 'Click to take it apart.' : `Click to take apart: ${title}.`, section: title === 'it' ? 'Click to go there.' : `Click to go to ${title}.` }[scene] : null) || { tech: 'Click to read about the technology.', assembly: 'Click to take one apart.', section: 'Click to go to the place.', stack: 'Click to open the company.', links: 'Click to compare the ways to carry a signal.', world: 'Click to go to the globe.', diagram: 'Click to go in.' }[scene];
 const all = (names, door) => Object.fromEntries(names.map(n => [n, door]));
 
 /** The technology page of each machine. */
@@ -43,7 +43,10 @@ export const AGE = ['tech:electric-telegraph', 'tech:vacuum-tube', 'tech:magneti
 /** Satellites on the globe: names of the groups in data/world.json. */
 export const ORBIT = { GPS: 'tech:gps', Galileo: 'tech:gps', Geostationary: 'tech:geostationary-relay', Starlink: 'tech:starlink-leo', ISS: 'tech:tdrs', Hubble: 'tech:tdrs' };
 /** Models of a diagram, by their ids in parts/icons.js: only those that stand for one real machine or one technology. */
-export const KIND = { server: 'assembly:server', computer: 'assembly:towerpc', phone: 'assembly:phone', mast: 'assembly:cellmast', satellite: 'assembly:leosat', globe: 'world', database: 'tech:relational-database', queue: 'tech:event-log', browser: 'tech:world-wide-web', cloud: 'tech:public-cloud', model: 'tech:large-language-model' };
+export const KIND = {
+  server: 'assembly:server', phone: 'assembly:phone', drive: 'assembly:harddisk', datahall: 'assembly:datahall', rack: 'assembly:rack', mast: 'assembly:cellmast', satellite: 'assembly:leosat', globe: 'world', database: 'tech:relational-database', queue: 'tech:event-log', browser: 'tech:world-wide-web', cloud: 'tech:public-cloud', model: 'tech:large-language-model', robot: 'tech:ai-agents',
+  router: 'tech:router', switch: 'tech:ethernet', dns: 'tech:dns', chip: 'tech:microprocessor', container: 'tech:containers', layers: 'tech:containers', function: 'tech:serverless', branch: 'tech:git', certificate: 'tech:tls', etcd: 'tech:consensus', ...all(['pod', 'pods', 'apiserver', 'controller', 'kubelet', 'scheduler', 'extension'], 'tech:kubernetes'),
+};
 /** Words in a diagram that name a technology. The first match counts, so the narrow ones stand first. */
 export const WORDS = {
   'smtp-email': /\be-?mails?\b|\bSMTP\b/i, tls: /\b(m?TLS|SSL|HTTPS)\b|\bcertificates?\b|\bencrypt/i, ssh: /\bSSH\b/i, 'quic-http3': /\bQUIC\b|\bHTTP\/3\b/i, 'tcp-ip': /\b(TCP|UDP|SYN|ACK)\b/i, 'world-wide-web': /\b(HTTP|HTML|browser)\b|\bweb ?(page|site)s?\b/i, dns: /\bDNS\b|\bresolvers?\b|\bname ?servers?\b/i, cdn: /\bCDNs?\b/i, bgp: /\bBGP\b/i, ntp: /\bNTP\b/i, ptp: /\bPTP\b/i, snmp: /\bSNMP\b/i,

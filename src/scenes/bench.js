@@ -1,6 +1,18 @@
 // Test bench for styles: every kind of surface, tone and line role in one small scene. Not part of the product.
+import { icon } from '../parts/icons-tech.js';
+
+/** The icons of the diagrams on their tiles: arg=server.router.pod, with `~` in front for a sheet without names. */
+function sheet(kit, arg) {
+  const { T, group, at, slab } = kit, quiet = arg.startsWith('~'), list = arg.replace('~', '').split('.'), n = list.length, cols = Math.ceil(Math.sqrt(n * 1.6)), rows = Math.ceil(n / cols), root = new T.Group(), G = 2.1;
+  // the grid stands along the picture and not along the axes, so that nothing hides anything
+  const spot = i => { const x = (i % cols - (cols - 1) / 2) * G, y = (Math.floor(i / cols) - (rows - 1) / 2) * G, c = Math.SQRT1_2; return [x * c + y * c * 1.9, -x * c + y * c * 1.9]; };
+  list.forEach((name, i) => { const [x, z] = spot(i); root.add(at(group(slab(1.34, .1, 1.34, .06, { tone: .95 }), at(icon(kit, name), 0, .1, 0)), x, 0, z)); });
+  return { root, caption: 'Icons', view: { target: [0, .4, 0], height: rows * G * 1.12 + .6, aspect: cols / rows * .9 }, radius: 20, callouts: () => list.map((name, i) => ({ n: i + 1, text: quiet ? '' : name, at: () => new T.Vector3(spot(i)[0], .5, spot(i)[1]) })) };
+}
+
 export default {
-  async build({ kit }) {
+  async build({ kit, arg }) {
+    if (arg) return sheet(kit, arg);
     const { T, KIND, Links, mesh, group, at, box, cyl, ball, revolve, lattice, dish, many, ghost, circle, tube } = kit, root = new T.Group(), N = 60, W = 12;
     const hgt = (x, z) => Math.max(-1.6, 1.1 * Math.sin(x * .5 + 1) * Math.cos(z * .4) + (x + 1.5) * .28), g = new T.PlaneGeometry(W, W, N, N).rotateX(-Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, hgt(p.getX(i), p.getZ(i))); g.computeVertexNormals();
     root.add(mesh(g, { kind: KIND.ground, tone: .8 }));

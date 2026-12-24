@@ -1,0 +1,73 @@
+{
+ "id": "cloud-cdn",
+ "name": "A static site behind a CDN",
+ "group": "cloud",
+ "asOf": "2026-12-24",
+ "what": "A website that is only files: pages, scripts and pictures. A content delivery network (CDN) keeps copies near the visitors, so no web server is necessary. The example uses Amazon CloudFront and Amazon S3. Use it for documentation, blogs and the web part of an application.",
+ "text": [
+  "flowchart LR",
+  "  visitor[Visitor] -->|look up name| dns[Route 53]",
+  "  visitor -->|HTTPS| pop",
+  "  subgraph edge [CloudFront, many places]",
+  "    cert[Certificate] -.->|proves the domain| pop",
+  "    pop[Edge location] --> fn[Path function]",
+  "    pop -->|if missing| regional[Regional edge cache]",
+  "  end",
+  "  regional -->|if missing, signed| bucket",
+  "  pop -.->|access log| logs",
+  "  subgraph home [One AWS Region]",
+  "    bucket[Private S3 bucket]",
+  "    logs[Log bucket]",
+  "  end",
+  "  subgraph pipe [Your pipeline]",
+  "    author[Author] -->|push| build[Build job]",
+  "  end",
+  "  build -->|upload| bucket",
+  "  build -.->|invalidate| pop"
+ ],
+ "draw": {"visitor": "browser", "dns": "dns", "pop": "cache", "fn": "function", "regional": "rack", "cert": "certificate", "bucket": "bucket", "author": "user", "build": "gear", "logs": "bucket"},
+ "notes": {
+  "visitor": { "text": "The browser asks DNS, the name system of the internet, for the address. Then it asks the nearest CloudFront site for the page.", "ref": 1 },
+  "dns": { "text": "Amazon Route 53 answers name questions. An alias record connects your domain to CloudFront, with or without www in the name.", "ref": 2 },
+  "edge": { "text": "The delivery network of AWS. Your settings, called a distribution, apply at all its places.", "ref": 1 },
+  "cert": { "text": "Proves to each browser that this is the real server for your domain. AWS Certificate Manager (ACM) makes it, and CloudFront uses it for HTTPS.", "ref": 0 },
+  "pop": { "text": "A small site near visitors, also called a point of presence. It answers from its own copies when it can.", "ref": 1 },
+  "fn": { "text": "A few lines of JavaScript (CloudFront Functions) that run on each request, before CloudFront looks for the file. Here they change /about/ to /about/index.html.", "ref": 4 },
+  "regional": { "text": "A larger cache between the edge locations and your bucket. It keeps a file longer when only a few people ask for it.", "ref": 1 },
+  "home": { "text": "The place where the originals are. Only a small part of the requests comes this far.", "ref": 1 },
+  "bucket": { "text": "Amazon Simple Storage Service (S3) holds the files. It is closed to the public; origin access control (OAC) lets only your distribution read it.", "ref": 3 },
+  "logs": { "text": "CloudFront writes one line for each request: time, path and result. The files arrive with a delay, and a line can be missing.", "ref": 7 },
+  "pipe": { "text": "The way from a changed text to the live site. It starts by itself when the source files change.", "ref": 10 },
+  "author": { "text": "Writes a page and sends it to the source repository, for example with Git.", "ref": 10 },
+  "build": { "text": "Makes the finished files, uploads them to the bucket, and tells CloudFront which old copies to forget.", "ref": 5 }
+ },
+ "doors": { "dns": "tech:dns", "cert": "tech:tls", "edge": "tech:cdn", "author": "tech:git", "pipe": "diagram:cloud-delivery" },
+ "how": [
+  { "text": "The browser asks for the address of your domain and gets the CloudFront location that can answer fastest.", "ref": 1 },
+  { "text": "The edge location looks for the file in its own cache. If it is there, the visitor gets it at once.", "ref": 1 },
+  { "text": "If not, it asks the regional edge cache, and this cache asks the bucket. Each place keeps a copy on the way back.", "ref": 1 },
+  { "text": "The request to the bucket is signed. S3 refuses everybody who tries to go around CloudFront.", "ref": 3 },
+  { "text": "For a new version, the build job uploads the files. Pictures and scripts get a new name each time, so an old copy is never wrong.", "ref": 6 },
+  { "text": "Pages keep their name. For these, the build job sends an invalidation: CloudFront drops its copies and gets the new file. It cannot delete copies in the browsers.", "ref": 5 }
+ ],
+ "quirks": [
+  { "text": "The start page works, but /about/ shows an error. The setting for index.html applies only to the first page of the site, not to folders. You need a small function at the edge that adds the file name.", "ref": 8 },
+  { "text": "A page that you delete from the bucket stays on the internet. CloudFront shows its copy until the time limit ends, 24 hours by default if you use no cache policy. Send an invalidation when something must go away now.", "ref": 9 },
+  { "text": "The access log is not an exact counter. AWS delivers it as well as it can: a line can come late, and in rare cases it never comes. Do not use it to calculate a bill.", "ref": 7 }
+ ],
+ "see": ["cloud-web-aws", "cloud-delivery", "cloud-serverless", "cloud-regions"],
+ "tech": ["cdn", "dns", "tls", "world-wide-web"],
+ "refs": [
+  { "title": "Get started with a secure static website", "publisher": "AWS", "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/getting-started-secure-static-website-cloudformation-template.html", "licence": null, "read": "2026-12-24" },
+  { "title": "How CloudFront delivers content", "publisher": "AWS", "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html", "licence": null, "read": "2026-12-24" },
+  { "title": "Routing traffic to an Amazon CloudFront distribution by using your domain name", "publisher": "AWS", "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-to-cloudfront-distribution.html", "licence": null, "read": "2026-12-24" },
+  { "title": "Restrict access to an Amazon S3 origin", "publisher": "AWS", "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html", "licence": null, "read": "2026-12-24" },
+  { "title": "Add index.html to request URLs without a file name in a CloudFront Functions viewer request event", "publisher": "AWS", "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/example_cloudfront_functions_url_rewrite_single_page_apps_section.html", "licence": null, "read": "2026-12-24" },
+  { "title": "Invalidate files to remove content", "publisher": "AWS", "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html", "licence": null, "read": "2026-12-24" },
+  { "title": "Use file versioning to update or remove content with a CloudFront distribution", "publisher": "AWS", "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/UpdatingExistingObjects.html", "licence": null, "read": "2026-12-24" },
+  { "title": "Access logs (standard logs)", "publisher": "AWS", "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/AccessLogs.html", "licence": null, "read": "2026-12-24" },
+  { "title": "Specify a default root object", "publisher": "AWS", "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DefaultRootObject.html", "licence": null, "read": "2026-12-24" },
+  { "title": "Manage how long content stays in the cache (expiration)", "publisher": "AWS", "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html", "licence": null, "read": "2026-12-24" },
+  { "title": "Tutorial: Create a pipeline that uses Amazon S3 as a deployment provider", "publisher": "AWS", "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/tutorials-s3deploy.html", "licence": null, "read": "2026-12-24" }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "id": "k8s-cluster",
+ "name": "The parts of a cluster",
+ "group": "kubernetes",
+ "asOf": "2026-12-24",
+ "what": "A Kubernetes cluster has a control plane, which makes the decisions, and worker nodes, which run the containers. Use this map to find out which part does what. All parts meet at the API server.",
+ "text": [
+  "flowchart LR",
+  "  subgraph node [Worker node]",
+  "    kubelet[kubelet] -->|CRI| runtime[Container runtime]",
+  "    proxy[kube-proxy] -.->|writes| rules[Service rules]",
+  "    rules --> pods",
+  "    runtime --> pods[Pods]",
+  "  end",
+  "  subgraph plane [Control plane]",
+  "    api[API server] --> etcd[(etcd)]",
+  "    api -.->|changes| sched[Scheduler]",
+  "    api -.->|changes| ctrl[Controller manager]",
+  "    api -.->|changes| ccm[Cloud controller manager]",
+  "  end",
+  "  ccm --> cloud[Cloud provider API]",
+  "  admin[Admin] -->|kubectl| api",
+  "  kubelet -.->|watch, report| api",
+  "  proxy -.->|watch| api"
+ ],
+ "draw": {"api": "apiserver", "kubelet": "kubelet", "runtime": "gear", "pods": "pods", "proxy": "router", "rules": "fanout", "sched": "scheduler", "ctrl": "controller", "ccm": "controller", "cloud": "cloud", "etcd": "etcd"},
+ "notes": {
+  "admin": { "text": "A person or a script. kubectl sends each command to the API server over HTTPS, never directly to a node.", "ref": 1 },
+  "plane": { "text": "The part that decides. In production it usually runs on more than one machine, so that one failure does not stop it.", "ref": 0 },
+  "api": { "text": "The front door of the cluster. All parts read and write the cluster state here, and they get each change that they watch for.", "ref": 0 },
+  "etcd": { "text": "A key-value store that holds all cluster data. Make backups of it. Ideally, only the API server can reach it.", "ref": 2 },
+  "sched": { "text": "Watches for new Pods that have no node, and selects a node for each one.", "ref": 0 },
+  "ctrl": { "text": "One program with many control loops. Each loop compares the wanted state with the real state and asks the API server for changes.", "ref": 0 },
+  "ccm": { "text": "Control loops for one cloud provider: it checks nodes, sets routes and makes load balancers. A cluster in your own data center does not have it.", "ref": 0 },
+  "cloud": { "text": "The interface of the cloud provider, for example to create a load balancer. It is outside the cluster.", "ref": 0 },
+  "node": { "text": "A machine, real or virtual, that runs Pods. A cluster needs at least one and usually has many.", "ref": 0 },
+  "kubelet": { "text": "The agent on each node. It makes sure that the containers of its Pods run and are healthy, and reports back.", "ref": 0 },
+  "runtime": { "text": "The software that runs containers, for example containerd or CRI-O. The kubelet talks to it through the Container Runtime Interface (CRI).", "ref": 0 },
+  "pods": { "text": "The smallest units that Kubernetes runs. A Pod holds one or more containers.", "ref": 5 },
+  "proxy": { "text": "Turns each Service into network rules on its node. It is optional: some network plugins do this work.", "ref": 0 },
+  "rules": { "text": "Packet rules in the operating system of the node. They send traffic for a Service to one of its Pods.", "ref": 4 }
+ },
+ "doors": { "pods": "diagram:k8s-pod", "etcd": "tech:consensus", "plane": "diagram:k8s-ha", "rules": "diagram:k8s-network", "runtime": "tech:containers", "api": "diagram:k8s-apply" },
+ "how": [
+  { "text": "An admin sends the wanted state to the API server, for example: run three copies of this program.", "ref": 6 },
+  { "text": "The API server checks the request and stores the object in etcd.", "ref": 7 },
+  { "text": "Controllers see the change and create the missing objects, for example new Pods.", "ref": 0 },
+  { "text": "The scheduler selects a node for each new Pod and tells the API server.", "ref": 8 },
+  { "text": "The kubelet on that node sees its new Pod and tells the container runtime to start the containers.", "ref": 0 },
+  { "text": "kube-proxy on each node updates the network rules, so that a Service can reach the new Pod.", "ref": 4 }
+ ],
+ "quirks": [
+  { "text": "When the API server is down, Pods that already run keep running, and Services usually still work. But nobody can start, change or stop anything until it is back.", "ref": 3 },
+  { "text": "Some commands use the other direction. For kubectl logs and kubectl port-forward, the API server opens a connection to the kubelet. A firewall that allows only traffic from the nodes to the control plane stops them, unless you add the Konnectivity service.", "ref": 1 },
+  { "text": "A person who can write to etcd directly has the same power as root on the whole cluster. The access rules of Kubernetes work only in the API server, not in etcd.", "ref": 2 }
+ ],
+ "see": ["k8s-apply", "k8s-pod", "k8s-ha", "k8s-network", "cloud-kubernetes"],
+ "tech": ["kubernetes", "containers", "consensus", "public-cloud"],
+ "refs": [
+  { "title": "Cluster Architecture", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/architecture/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Communication between Nodes and the Control Plane", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/architecture/control-plane-node-communication/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Operating etcd clusters for Kubernetes", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Troubleshooting Clusters", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Virtual IPs and Service Proxies", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/reference/networking/virtual-ips/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Pods", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/workloads/pods/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Objects In Kubernetes", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Controlling Access to the Kubernetes API", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/security/controlling-access/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Kubernetes Scheduler", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/", "licence": "CC BY 4.0", "read": "2026-12-24" }
+ ]
+}

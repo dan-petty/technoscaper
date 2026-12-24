@@ -1,0 +1,73 @@
+{
+ "id": "k8s-ha",
+ "name": "A control plane that survives a failure",
+ "group": "kubernetes",
+ "asOf": "2026-12-24",
+ "what": "Three equal control plane nodes behind one load balancer. When one node fails, the other two go on, and the cluster still accepts changes. etcd runs on the same nodes: this is called stacked etcd, and it is the default of the setup tool kubeadm.",
+ "text": [
+  "flowchart LR",
+  "  admin[Admin] -->|kubectl| lb",
+  "  workers[Worker nodes] -->|kubelet| lb[Load balancer]",
+  "  subgraph node2 [Control plane node 2]",
+  "    api2[API server 2] --> etcd2[etcd 2]",
+  "    api2 -.->|changes| ctrl2[Controllers 2, active]",
+  "  end",
+  "  subgraph node1 [Control plane node 1]",
+  "    api1[API server 1] --> etcd1[etcd 1, leader]",
+  "    api1 -.->|changes| ctrl1[Controllers 1]",
+  "  end",
+  "  subgraph node3 [Control plane node 3]",
+  "    api3[API server 3] --> etcd3[etcd 3]",
+  "    api3 -.->|changes| ctrl3[Controllers 3]",
+  "  end",
+  "  lb --> api2",
+  "  lb --> api1",
+  "  lb --> api3",
+  "  etcd1 -.->|copy| etcd2",
+  "  etcd1 -.->|copy| etcd3"
+ ],
+ "draw": {"workers": "server", "lb": "balancer", "api1": "apiserver", "api2": "apiserver", "api3": "apiserver", "etcd1": "etcd", "etcd2": "etcd", "etcd3": "etcd", "ctrl1": "controller", "ctrl2": "controller", "ctrl3": "controller"},
+ "notes": {
+  "admin": { "text": "Uses one address for the cluster: the address of the load balancer.", "ref": 0 },
+  "workers": { "text": "The nodes that run the programs. Their kubelets also use the address of the load balancer, never one fixed API server.", "ref": 1 },
+  "lb": { "text": "Sends each connection to an API server that is healthy. It needs a second copy too, or it is the new weak point.", "ref": 7 },
+  "node1": { "text": "Each control plane node has the same parts: an API server, the controllers and one member of etcd, the database of the cluster.", "ref": 1 },
+  "node2": { "text": "When this node fails, the cluster loses one API server and one etcd member at the same time.", "ref": 1 },
+  "node3": { "text": "The third node makes a majority possible: two of three members are enough.", "ref": 2 },
+  "api1": { "text": "All API servers work at the same time. Each one talks only to the etcd member of its own node.", "ref": 1 },
+  "api2": { "text": "Does the same work as the others. All of them serve the same cluster, so any one can answer a request.", "ref": 3 },
+  "api3": { "text": "When it fails, the load balancer sends no more connections to it.", "ref": 0 },
+  "ctrl1": { "text": "The scheduler and the controller manager of this node. They wait: when the active copy does not renew its Lease in time, a waiting copy takes over.", "ref": 4 },
+  "ctrl2": { "text": "The scheduler and the controller manager. These copies are active: each program holds a lock object of its own, called a Lease.", "ref": 4 },
+  "ctrl3": { "text": "They wait too. Only one copy of each program may work, or two would do the same job.", "ref": 4 },
+  "etcd1": { "text": "The members elect one leader. A write is valid when a majority of the members, here two of three, agrees.", "ref": 2 },
+  "etcd2": { "text": "A follower. It has all the data and confirms each write to the leader.", "ref": 2 },
+  "etcd3": { "text": "A second follower. When the leader fails, the members that are left elect a new one.", "ref": 5 }
+ },
+ "doors": { "etcd2": "tech:consensus", "etcd1": "tech:consensus", "etcd3": "tech:consensus", "workers": "diagram:k8s-cluster", "ctrl2": "diagram:k8s-operator" },
+ "how": [
+  { "text": "Admins and nodes connect to the load balancer, and it selects one of the API servers.", "ref": 0 },
+  { "text": "The API server gives a write to the etcd member of its own node. A member that is not the leader passes it on to the leader.", "ref": 2 },
+  { "text": "The leader copies the write to the followers. It is valid when two of the three members have it.", "ref": 2 },
+  { "text": "One copy of the scheduler and one of the controller manager are active, on the same node or on two nodes. The others wait for the Lease.", "ref": 4 },
+  { "text": "One node fails. The load balancer uses the other API servers, etcd elects a new leader if necessary, and a waiting copy of the controllers takes over.", "ref": 5 },
+  { "text": "A second node fails before the first one is back. Now there is no majority, and etcd accepts no more writes.", "ref": 5 }
+ ],
+ "quirks": [
+  { "text": "Two control plane nodes are not safer than one. With two etcd members, the majority is two, so each failure stops all writes. Four members survive one failure, the same as three. So use an odd number: three or five.", "ref": 2 },
+  { "text": "When a node is lost for good, first remove its etcd member, and only then add the new one. If you add first, the majority grows to three of four, and one more fault can stop the cluster for good. etcd refuses such a step by default.", "ref": 2 },
+  { "text": "When the whole control plane is down, the programs on the worker nodes still run and answer. But nothing is repaired, moved or scaled until it is back.", "ref": 6 }
+ ],
+ "see": ["k8s-cluster", "cloud-kubernetes", "cloud-regions", "cloud-recovery"],
+ "tech": ["consensus", "kubernetes", "distributed-database"],
+ "refs": [
+  { "title": "Creating Highly Available Clusters with kubeadm", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Options for Highly Available Topology", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/ha-topology/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "etcd: Frequently Asked Questions", "publisher": "etcd", "url": "https://etcd.io/docs/v3.7/faq/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Cluster Architecture", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/architecture/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Leases", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/architecture/leases/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "etcd: Failure modes", "publisher": "etcd", "url": "https://etcd.io/docs/v3.7/op-guide/failures/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "Troubleshooting Clusters", "publisher": "Kubernetes", "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/", "licence": "CC BY 4.0", "read": "2026-12-24" },
+  { "title": "High Availability Considerations", "publisher": "Kubernetes (kubeadm)", "url": "https://github.com/kubernetes/kubeadm/blob/main/docs/ha-considerations.md", "licence": "Apache-2.0", "read": "2026-12-24" }
+ ]
+}

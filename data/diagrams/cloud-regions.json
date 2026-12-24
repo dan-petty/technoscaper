@@ -1,0 +1,68 @@
+{
+ "id": "cloud-regions",
+ "name": "Two regions at the same time",
+ "group": "cloud",
+ "asOf": "2026-12-24",
+ "what": "The same application runs in two regions, and both serve visitors. This is called active-active. Use it when visitors live far apart, or when the service must stay up even if a whole region fails. For most systems, several zones (separate data centers) in one region are enough.",
+ "text": [
+  "flowchart LR",
+  "  user[Visitor] --> front",
+  "  subgraph world [Worldwide]",
+  "    health[Health checks] -.->|who is healthy| front[Global load balancer]",
+  "  end",
+  "  front --> lba",
+  "  front --> lbb",
+  "  subgraph a [Region A]",
+  "    lba[Load balancer A] --> appa[Servers A] --> dba[(Database A)]",
+  "    dba -.-> baka[Backups A]",
+  "  end",
+  "  subgraph b [Region B]",
+  "    lbb[Load balancer B] --> appb[Servers B] --> dbb[(Database B)]",
+  "    dbb -.-> bakb[Backups B]",
+  "  end",
+  "  dba -.- copy[Two-way copy]",
+  "  dbb -.- copy"
+ ],
+ "draw": {"front": "globe", "health": "gauge", "lba": "balancer", "lbb": "balancer", "appa": "server", "appb": "server", "baka": "bucket", "bakb": "bucket", "copy": "loop"},
+ "notes": {
+  "user": {"text": "A person with a browser. The person uses one address and does not see which region answers.", "ref": 5},
+  "world": {"text": "Parts that do not belong to one region. They must keep working when a region is down.", "ref": 1},
+  "front": {"text": "One entry point for the whole world. It sends each request to a healthy region near the visitor. AWS Global Accelerator is one example.", "ref": 5},
+  "health": {"text": "Small test requests to each region. Azure Front Door sends them every 30 seconds by default. A region that gives no good answer gets no visitors.", "ref": 6},
+  "a": {"text": "A full copy of the system: network, servers and data. In normal work its servers do not call the other region.", "ref": 0},
+  "b": {"text": "The second full copy, with the same setup and the same version of the code. It is not a spare: it serves visitors too.", "ref": 1},
+  "lba": {"text": "Shares the requests of this region among servers in several zones.", "ref": 0},
+  "lbb": {"text": "Does the same work for region B. The two never send requests to each other.", "ref": 0},
+  "appa": {"text": "Run the application in several zones. There is room for the visitors of the other region, so nothing must start during a failure.", "ref": 3},
+  "appb": {"text": "The same application and the same amount of room as in region A.", "ref": 3},
+  "dba": {"text": "Answers the reads and writes of its own region. The copy to the other region follows a moment later.", "ref": 2},
+  "dbb": {"text": "A full copy that also takes writes. When both copies change one record at the same time, a rule must pick the winner.", "ref": 2},
+  "baka": {"text": "Older states of the data. They are the only help when bad data or a deletion was copied to both regions.", "ref": 4},
+  "bakb": {"text": "Backups in the second region, so that they are still there when region A is lost.", "ref": 4},
+  "copy": {"text": "The database service sends each write of one region to the other region. This takes a moment, because the regions are far apart.", "ref": 2}
+ },
+ "doors": {"a": "diagram:cloud-web-aws", "dba": "tech:distributed-database", "dbb": "tech:distributed-database", "baka": "diagram:cloud-recovery"},
+ "how": [
+  {"text": "A visitor opens the site. The global load balancer picks the healthy region that is best for this visitor.", "ref": 5},
+  {"text": "The load balancer of that region gives the request to a server. The server uses only the database of its own region.", "ref": 0},
+  {"text": "The database confirms the write and then copies it to the other region. A reader there can see the old value for a moment.", "ref": 2},
+  {"text": "If region A fails, the test requests to it fail too. The global load balancer then sends all visitors to region B.", "ref": 1},
+  {"text": "When region A answers well again, the global load balancer sends visitors to it again.", "ref": 1}
+ ],
+ "quirks": [
+  {"text": "Two writes to the same record in two regions can both succeed. Amazon DynamoDB keeps the last one by default, and the other one is gone. Its strong mode avoids this, but it needs three regions and makes each write slower.", "ref": 2},
+  {"text": "Each region must be able to carry the full load alone. If both regions are 70 percent busy, the loss of one overloads the other. New servers are hard to get at that moment.", "ref": 3},
+  {"text": "Copies are not backups. A wrong deletion reaches the other region as fast as good data does.", "ref": 4}
+ ],
+ "see": ["cloud-recovery", "cloud-web-aws", "cloud-cdn", "k8s-ha"],
+ "tech": ["distributed-database", "consensus", "public-cloud", "dns", "chaos-engineering"],
+ "refs": [
+  {"title": "REL10-BP01 Deploy the workload to multiple locations", "publisher": "AWS Well-Architected Framework", "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel10-bp01.html", "licence": null, "read": "2026-12-24"},
+  {"title": "Multiple-region architectures for Azure App Service disaster recovery", "publisher": "Azure Architecture Center", "url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/guides/multi-region-app-service/multi-region-app-service", "licence": null, "read": "2026-12-24"},
+  {"title": "How DynamoDB global tables work", "publisher": "Amazon Web Services", "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html", "licence": null, "read": "2026-12-24"},
+  {"title": "REL11-BP05 Use static stability to prevent bimodal behavior", "publisher": "AWS Well-Architected Framework", "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel11-bp05.html", "licence": null, "read": "2026-12-24"},
+  {"title": "REL13-BP02 Use defined recovery strategies to meet the recovery objectives", "publisher": "AWS Well-Architected Framework", "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp02.html", "licence": null, "read": "2026-12-24"},
+  {"title": "What is AWS Global Accelerator?", "publisher": "Amazon Web Services", "url": "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html", "licence": null, "read": "2026-12-24"},
+  {"title": "Health probes", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/azure/frontdoor/health-probes", "licence": null, "read": "2026-12-24"}
+ ]
+}
