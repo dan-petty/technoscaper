@@ -53,11 +53,11 @@
  },
  "doors": {"app": "diagram:k8s-pod", "kubelet": "diagram:k8s-cluster", "otel": "tech:opentelemetry"},
  "how": [
-  {"text": "The application counts, writes logs, and marks each step of a request with the same trace ID.", "ref": 5},
-  {"text": "Prometheus finds its targets by itself (service discovery) and pulls their numbers over HTTP at a fixed interval.", "ref": 3},
-  {"text": "The collector on the node reads the log files and receives the traces, then sends both to their stores.", "ref": 2},
-  {"text": "Prometheus checks its rules. When a rule fires, it sends an alert to the Alertmanager, which informs the engineer.", "ref": 7},
-  {"text": "The engineer can start with the metric (what is wrong), use the trace (where), and read the logs (why).", "ref": 0}
+  {"text": "The application counts, writes logs, and marks each step of a request with the same trace ID.", "ref": 5, "on": ["app", "app>prom", "app>otel"]},
+  {"text": "Prometheus finds its targets by itself (service discovery) and pulls their numbers over HTTP at a fixed interval.", "ref": 3, "on": ["prom", "ksm>prom", "kubelet>prom", "app>prom"]},
+  {"text": "The collector on the node reads the log files and receives the traces, then sends both to their stores.", "ref": 2, "on": ["app>otel", "otel", "otel>tempo", "otel>loki"]},
+  {"text": "Prometheus checks its rules. When a rule fires, it sends an alert to the Alertmanager, which informs the engineer.", "ref": 7, "on": ["prom", "prom>am", "am", "am>eng", "eng"]},
+  {"text": "The engineer can start with the metric (what is wrong), use the trace (where), and read the logs (why).", "ref": 0, "on": ["prom>graf", "tempo>graf", "loki>graf", "graf", "graf>eng"]}
  ],
  "quirks": [
   {"text": "Do not use a user ID or an e-mail address as a metric label. Prometheus creates a new time series for each different value, so one such label can multiply the stored data.", "ref": 8},

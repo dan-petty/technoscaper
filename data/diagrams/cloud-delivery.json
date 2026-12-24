@@ -41,13 +41,13 @@
   "app": {"text": "Runs the image that the job built. The signature covers the fingerprint of the image, so a changed image does not match it.", "ref": 4},
   "gitops": {"text": "Runs in the cluster, watches the repository and applies each new version. So the build job needs no way into the cluster. Argo CD is one example.", "ref": 8}
  },
- "doors": {"repo": "tech:git", "gitops": "diagram:k8s-gitops", "check": "diagram:k8s-security", "app": "diagram:k8s-rollout", "reg": "tech:containers"},
+ "doors": {"repo": "tech:git", "gitops": "diagram:k8s-gitops", "check": "diagram:k8s-security", "app": "diagram:k8s-rollout", "reg": "tech:containers", "sign": "tech:tls"},
  "how": [
-  {"text": "Once, an administrator tells the cloud to trust GitHub as an identity provider and writes a trust rule for a role.", "ref": 1},
-  {"text": "A push starts the job. The job asks GitHub for an OIDC token that says which repository and branch it runs for.", "ref": 0},
-  {"text": "The job shows the token to the cloud. The cloud checks the signature and the rule, and gives a short-lived role. In AWS, 15 minutes is the shortest time and one hour is the default.", "ref": 2},
-  {"text": "The job uploads the image with this role and signs it. The registry scans the image for known weak points.", "ref": 5},
-  {"text": "The GitOps tool sees the new version in the repository and applies it. The cluster checks the signature and then pulls the image. Without a good signature, the image does not start.", "ref": 6}
+  {"text": "Once, an administrator tells the cloud to trust GitHub as an identity provider and writes a trust rule for a role.", "ref": 1, "on": ["issuer", "sts"]},
+  {"text": "A push starts the job. The job asks GitHub for an OIDC token that says which repository and branch it runs for.", "ref": 0, "on": ["dev>repo", "repo>job", "job", "job>issuer", "issuer"]},
+  {"text": "The job shows the token to the cloud. The cloud checks the signature and the rule, and gives a short-lived role. In AWS, 15 minutes is the shortest time and one hour is the default.", "ref": 2, "on": ["job", "job>sts", "sts"]},
+  {"text": "The job uploads the image with this role and signs it. The registry scans the image for known weak points.", "ref": 5, "on": ["job", "job>reg", "reg", "job>sign", "reg>scan"]},
+  {"text": "The GitOps tool sees the new version in the repository and applies it. The cluster checks the signature and then pulls the image. Without a good signature, the image does not start.", "ref": 6, "on": ["repo>gitops", "gitops>check", "check", "check>app", "reg>app"]}
  ],
  "quirks": [
   {"text": "The trust rule must name the repository, not only GitHub. With a rule that is too wide, a job of any stranger on GitHub could ask for your role. AWS now refuses a new rule without this condition, but it does not check old rules.", "ref": 9},

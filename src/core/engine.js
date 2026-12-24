@@ -2,7 +2,7 @@
 // picture from those buffers, so every scene works in every style.
 import * as T from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { LIB } from './glsl.js';
+import { LIB, HOTS } from './glsl.js';
 import { inkMap } from './labels.js';
 import { source, step, nearer, hold } from './wheel.js';
 
@@ -192,8 +192,8 @@ export class Engine {
       uniforms: { uId: { value: 0 }, uTone: { value: .5 }, uInst: { value: 0 }, uKind: { value: 0 }, uAccent: { value: 0 }, uPlain: { value: 0 }, uEra: { value: 0 }, uLight: { value: this.light }, uShadowM: { value: new T.Matrix4() }, tShadow: { value: this.shadow.depthTexture }, uShadowTexel: { value: 1 / 2048 }, uShadowBias: { value: 0 } } });
     // Second material for surfaces with imagery: { tex, mode: 'globe' | 'plan', half: [w, d], texels (per world unit), high: { tex, strength, step } }
     this.gMap = new T.ShaderMaterial({ glslVersion: T.GLSL3, vertexShader: gVert, fragmentShader: gFrag, side: T.DoubleSide, defines: { MAP: 1 }, uniforms: { ...this.gMat.uniforms, tMap: { value: null }, tNight: { value: null }, uNight: { value: 0 }, tHigh: { value: null }, uMap: { value: new T.Vector4() }, uHigh: { value: new T.Vector2() } } });
-    this.photo = 1; this.time = 0; this.w = this.h = 1; this.hot = null; this.names = [];
-    this.u = { t0: { value: null }, t1: { value: null }, t2: { value: null }, t3: { value: null }, uPhoto: { value: 1 }, tDepth: { value: null }, tAO: { value: null }, uRes: { value: new T.Vector2() }, uPx: { value: 1 }, uPxW: { value: 1 }, uInvVP: { value: new T.Matrix4() }, uNearFar: { value: new T.Vector2() }, uAnchor: { value: new T.Vector2() }, uLight: { value: this.light }, uView: { value: V() }, uRight: { value: V() }, uUp: { value: V() }, uHot: { value: new T.Vector2(-1, -1) }, uTime: { value: 0 }, uSil: { value: 1 }, uPart: { value: 1 }, uCrease: { value: 1 }, uCreaseCos: { value: .8 }, uJump: { value: 5 }, uAoR: { value: 1 } };
+    this.photo = 1; this.time = 0; this.w = this.h = 1; this.hot = []; this.names = [];
+    this.u = { t0: { value: null }, t1: { value: null }, t2: { value: null }, t3: { value: null }, uPhoto: { value: 1 }, tDepth: { value: null }, tAO: { value: null }, uRes: { value: new T.Vector2() }, uPx: { value: 1 }, uPxW: { value: 1 }, uInvVP: { value: new T.Matrix4() }, uNearFar: { value: new T.Vector2() }, uAnchor: { value: new T.Vector2() }, uLight: { value: this.light }, uView: { value: V() }, uRight: { value: V() }, uUp: { value: V() }, uHot: { value: Array.from({ length: HOTS }, () => new T.Vector2(-1, -1)) }, uTime: { value: 0 }, uSil: { value: 1 }, uPart: { value: 1 }, uCrease: { value: 1 }, uCreaseCos: { value: .8 }, uJump: { value: 5 }, uAoR: { value: 1 } };
     this.uLow = Object.fromEntries(Object.entries(this.u).map(([k, v]) => [k, { value: v.value?.clone && !['uLight', 'uView', 'uRight', 'uUp', 'uInvVP', 'uNearFar', 'uHot'].includes(k) ? v.value.clone() : v.value }])); // the same scene in big pixels
     this.lay = pass(`precision highp float; uniform sampler2D t; in vec2 vUv; out vec4 o; void main(){ vec4 c = texture(t, vUv); if (c.a < .5) discard; o = c; }`, { t: { value: null } });
     this.ao = pass(LIB + `layout(location=0) out vec4 o; void main(){ o = vec4(occlusion(gl_FragCoord.xy * 2.)); }`, this.u);
@@ -318,7 +318,7 @@ export class Engine {
       u.uInvVP.value.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse).invert(); u.uNearFar.value.set(c.near, c.far);
       const o = V(0, 0, 0).project(c); u.uAnchor.value.set((o.x * .5 + .5) * this.W, (o.y * .5 + .5) * this.H);
       const m = c.matrixWorld.elements; u.uRight.value.set(m[0], m[1], m[2]); u.uUp.value.set(m[4], m[5], m[6]); u.uView.value.set(m[8], m[9], m[10]);
-      const e = this.edge; u.uSil.value = e.sil * px; u.uPart.value = e.part * px; u.uCrease.value = e.crease * px; u.uCreaseCos.value = e.creaseCos; u.uJump.value = e.jump; u.uHot.value.set(...(this.hot || [-1, -1]));
+      const e = this.edge; u.uSil.value = e.sil * px; u.uPart.value = e.part * px; u.uCrease.value = e.crease * px; u.uCreaseCos.value = e.creaseCos; u.uJump.value = e.jump; u.uHot.value.forEach((v, i) => v.set(...(this.hot[i] || [-1, -1])));
       u.tAO.value = null; u.uAoR.value = (this.style.aoRadius || .06) * this.view.height;
       if (this.style.ao) { r.setRenderTarget(this.aoT); r.render(this.ao.s, cam0); } else { r.setRenderTarget(this.aoT); r.setClearColor(0xffffff, 1); r.clear(); }
       u.tAO.value = this.aoT.texture; r.setRenderTarget(this.ink); r.render(this.paint.s, cam0); if (this.layers) this.paintAges(px);
@@ -362,10 +362,10 @@ export class Engine {
   }
   /** Imagery can have a day and a night version. With a real sun both show, each on its own side; without it a dark style takes the night. */
   pickMap(m) { return (!this.content.sun && this.style?.scheme === 'dark' && this.style.map !== 'day' && m.night) || m.tex; }
-  /** Highlight an object, a list of objects, or null: styles read this through hot(g). Of a list, all light up when no other thing is numbered between them; else the first does. */
+  /** Highlight an object, a list of objects, or null: styles read this through hot(g). Parts that are numbered side by side count as one; of a list with more than HOTS separate parts only the first object lights up. */
   highlight(o) {
-    const span = l => { const n = l.flatMap(x => this.idsOf(x)); return n.length ? { a: Math.min(...n.map(q => q[0])), z: Math.max(...n.map(q => q[1])), n: n.length } : null; };
-    let s = o && span([o].flat()); if (s && this.names.filter(q => q[0] >= s.a && q[1] <= s.z).length > s.n) s = span([[o].flat()[0]]); const r = s ? [s.a + 1, s.z + 1] : null;
-    if (String(r) !== String(this.hot)) { this.hot = r; this.touch(); }
+    const spans = l => { const out = []; for (const [a, z] of l.flatMap(x => this.idsOf(x)).sort((p, q) => p[0] - q[0])) { const old = out.at(-1); if (old && a + 1 <= old[1]) old[1] = Math.max(old[1], z + 1); else out.push([a + 1, z + 1]); } return out; };
+    const l = [o || []].flat(); let s = spans(l); if (s.length > HOTS) s = spans(l.slice(0, 1)).slice(0, HOTS);
+    if (String(s) !== String(this.hot)) { this.hot = s; this.touch(); }
   }
 }

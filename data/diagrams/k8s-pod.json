@@ -39,12 +39,12 @@
  },
  "doors": { "clients": "diagram:k8s-traffic", "files": "diagram:k8s-storage", "logs": "diagram:k8s-observability", "node": "diagram:k8s-cluster", "runtime": "tech:containers", "sidecar": "diagram:k8s-mesh" },
  "how": [
-  { "text": "The scheduler gives the Pod to a node. The kubelet prepares the volumes, and the runtime makes the network and the pause container.", "ref": 1 },
-  { "text": "The init container runs to its end. If it fails, the kubelet starts it again until it succeeds, unless the Pod has restartPolicy: Never.", "ref": 4 },
-  { "text": "The sidecar starts. The next container waits only for its start, not for its end.", "ref": 5 },
-  { "text": "The app container starts. A startup probe, if there is one, runs first. The other probes wait for it.", "ref": 7 },
-  { "text": "When the readiness probe succeeds, the Pod gets requests from its Services.", "ref": 7 },
-  { "text": "At the end, the app stops first. The sidecars stop after it, in the opposite order of their start.", "ref": 5 }
+  { "text": "The scheduler gives the Pod to a node. The kubelet prepares the volumes, and the runtime makes the network and the pause container.", "ref": 1, "on": ["kubelet", "files", "runtime", "runtime>pause", "pause"] },
+  { "text": "The init container runs to its end. If it fails, the kubelet starts it again until it succeeds, unless the Pod has restartPolicy: Never.", "ref": 4, "on": ["kubelet", "kubelet>runtime", "runtime>setup", "setup"] },
+  { "text": "The sidecar starts. The next container waits only for its start, not for its end.", "ref": 5, "on": ["runtime>sidecar", "sidecar", "app"] },
+  { "text": "The app container starts. A startup probe, if there is one, runs first. The other probes wait for it.", "ref": 7, "on": ["runtime>app", "app", "kubelet>app"] },
+  { "text": "When the readiness probe succeeds, the Pod gets requests from its Services.", "ref": 7, "on": ["kubelet>app", "app", "clients>app", "clients"] },
+  { "text": "At the end, the app stops first. The sidecars stop after it, in the opposite order of their start.", "ref": 5, "on": ["app", "sidecar"] }
  ],
  "quirks": [
   { "text": "A liveness probe can make a problem worse. Under high load, the app answers slowly, the probe fails, and the kubelet restarts the container. Then the other Pods get even more load. Use it only for states that a restart really repairs.", "ref": 7 },

@@ -44,14 +44,14 @@
   "job": { "text": "Cuts each document into parts (chunks), ideally with one idea each. It adds a title and keywords, and gets a vector for each part.", "ref": 0 },
   "quality": { "text": "Checks with test questions whether the answer comes only from the parts that were found. This measure is called groundedness.", "ref": 6 }
  },
- "doors": { "llm": "tech:large-language-model", "models": "diagram:k8s-ai" },
+ "doors": { "llm": "tech:large-language-model", "models": "diagram:k8s-ai", "rights": "diagram:cloud-identity", "index": "tech:distributed-database" },
  "how": [
-  { "text": "In the background, a job cuts the documents into parts. The embedding model gives a vector for each part, and the job stores both in the index.", "ref": 0 },
-  { "text": "An employee asks a question. The application checks who it is and sends the question to the orchestrator.", "ref": 5 },
-  { "text": "The orchestrator gets a vector for the question from the same embedding model.", "ref": 1 },
-  { "text": "The search service compares this vector with the stored ones, removes parts that this person must not see, and returns the best few.", "ref": 3 },
-  { "text": "The orchestrator writes a prompt with the question and these parts, and sends it to the language model.", "ref": 0 },
-  { "text": "The model writes the answer, and the application shows it. Tests check with samples whether the answer uses only the found parts.", "ref": 6 }
+  { "text": "In the background, a job cuts the documents into parts. The embedding model gives a vector for each part, and the job stores both in the index.", "ref": 0, "on": ["docs>job", "job", "job>embed", "embed", "job>index"] },
+  { "text": "An employee asks a question. The application checks who it is and sends the question to the orchestrator.", "ref": 5, "on": ["user", "user>app", "app", "app>orch", "orch"] },
+  { "text": "The orchestrator gets a vector for the question from the same embedding model.", "ref": 1, "on": ["orch", "orch>embed", "embed"] },
+  { "text": "The search service compares this vector with the stored ones, removes parts that this person must not see, and returns the best few.", "ref": 3, "on": ["orch>rights", "rights", "rights>index", "index"] },
+  { "text": "The orchestrator writes a prompt with the question and these parts, and sends it to the language model.", "ref": 0, "on": ["orch", "orch>llm", "llm"] },
+  { "text": "The model writes the answer, and the application shows it. Tests check with samples whether the answer uses only the found parts.", "ref": 6, "on": ["llm", "app", "orch>quality", "quality"] }
  ],
  "quirks": [
   { "text": "Search by meaning is weak when the exact word counts, for example with product codes, dates and names of people. Hybrid search helps: it asks by meaning and by exact words, then joins the two lists.", "ref": 4 },

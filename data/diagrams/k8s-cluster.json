@@ -42,12 +42,12 @@
  },
  "doors": { "pods": "diagram:k8s-pod", "etcd": "tech:consensus", "plane": "diagram:k8s-ha", "rules": "diagram:k8s-network", "runtime": "tech:containers", "api": "diagram:k8s-apply" },
  "how": [
-  { "text": "An admin sends the wanted state to the API server, for example: run three copies of this program.", "ref": 6 },
-  { "text": "The API server checks the request and stores the object in etcd.", "ref": 7 },
-  { "text": "Controllers see the change and create the missing objects, for example new Pods.", "ref": 0 },
-  { "text": "The scheduler selects a node for each new Pod and tells the API server.", "ref": 8 },
-  { "text": "The kubelet on that node sees its new Pod and tells the container runtime to start the containers.", "ref": 0 },
-  { "text": "kube-proxy on each node updates the network rules, so that a Service can reach the new Pod.", "ref": 4 }
+  { "text": "An admin sends the wanted state to the API server, for example: run three copies of this program.", "ref": 6, "on": ["admin", "admin>api", "api"] },
+  { "text": "The API server checks the request and stores the object in etcd.", "ref": 7, "on": ["api", "api>etcd", "etcd"] },
+  { "text": "Controllers see the change and create the missing objects, for example new Pods.", "ref": 0, "on": ["api", "api>ctrl", "ctrl"] },
+  { "text": "The scheduler selects a node for each new Pod and tells the API server.", "ref": 8, "on": ["api", "api>sched", "sched", "node"] },
+  { "text": "The kubelet on that node sees its new Pod and tells the container runtime to start the containers.", "ref": 0, "on": ["kubelet>api", "kubelet", "kubelet>runtime", "runtime", "runtime>pods"] },
+  { "text": "kube-proxy on each node updates the network rules, so that a Service can reach the new Pod.", "ref": 4, "on": ["proxy", "proxy>rules", "rules", "rules>pods", "pods"] }
  ],
  "quirks": [
   { "text": "When the API server is down, Pods that already run keep running, and Services usually still work. But nobody can start, change or stop anything until it is back.", "ref": 3 },

@@ -1,0 +1,73 @@
+{
+ "id": "run-cmb",
+ "name": "China Merchants Bank: training and serving",
+ "group": "cases",
+ "asOf": "2026-12-24",
+ "what": "China Merchants Bank trains AI models and answers requests with them on one shared pool of nearly 10,000 accelerator cards. The idea to take from it: share the hardware, but keep separate rules for training, which can wait, and for serving, which cannot.",
+ "text": [
+  "flowchart LR",
+  "  subgraph training [Training path]",
+  "    tapi[Training API] --> kueue[Kueue]",
+  "    kueue -->|admit| train[Training Pods]",
+  "  end",
+  "  subgraph data [Shared models and data]",
+  "    store[Dataset store] --> fluid[Fluid cache]",
+  "    reg[Model registry] --> fluid",
+  "  end",
+  "  subgraph serving [Inference path]",
+  "    gw[Inference gateway] -->|prompt| srv[Model servers]",
+  "    keda[KEDA] -->|add or remove| srv",
+  "    keda -.->|read| prom[Prometheus]",
+  "    prom -.->|collect| srv",
+  "  end",
+  "  subgraph pool [Shared scheduling and cards]",
+  "    sched[Kubernetes scheduler] --> hami[HAMi]",
+  "    hami -->|allocate| cards[Accelerator cards]",
+  "  end",
+  "  fluid -->|data| train",
+  "  fluid -->|weights| srv",
+  "  train -->|new Pods| sched",
+  "  srv -->|new Pods| sched",
+  "  srv@{ shape: procs }"
+ ],
+ "draw": {"tapi": "api", "kueue": "queue", "train": "gear", "gw": "gateway", "srv": "model", "keda": "scale", "prom": "gauge", "sched": "scheduler", "hami": "puzzle", "cards": "chip", "fluid": "cache", "store": "bucket", "reg": "catalog"},
+ "notes": {
+  "training": {"text": "Long jobs that need many cards at once. They wait in a queue until the capacity is there.", "ref": 0},
+  "tapi": {"text": "The entry for training work, built by the bank. It has a user interface and pipelines, and it gives each job to the queue.", "ref": 0},
+  "kueue": {"text": "A job queue for Kubernetes. It decides when a job may start, by queue and quota. It does not choose the node.", "ref": 0},
+  "train": {"text": "The training programs run on Ray, a system that spreads work over many machines. Twinkle trains small adapters for several tenants (separate user groups) on one model.", "ref": 0},
+  "serving": {"text": "Online requests that need a quick answer. The number of copies follows the traffic. Inference means the use of a finished model.", "ref": 0},
+  "gw": {"text": "The entry for all online requests in production, built by the bank.", "ref": 0},
+  "srv": {"text": "Copies of vLLM or SGLang, two programs that run language models. RBG, a workload type for Kubernetes, manages models that need several nodes.", "ref": 0},
+  "prom": {"text": "Prometheus collects numbers from the services: requests per second, length of the queue, and time to answer.", "ref": 0},
+  "keda": {"text": "An autoscaler that reacts to events and metrics. Here it reads the numbers and changes the count of model servers.", "ref": 0},
+  "pool": {"text": "The Kubernetes parts that both paths use to get hardware. The cards come from three Chinese vendors.", "ref": 0},
+  "sched": {"text": "The normal scheduler of Kubernetes. It selects a node for each new Pod, no matter from which path.", "ref": 0},
+  "hami": {"text": "HAMi is an open source tool to share accelerators. A small workload gets a part of the memory and compute of a card, not the whole card.", "ref": 1},
+  "cards": {"text": "Nearly 10,000 cards of different types. They work for several model families, for example Qwen models from 4 billion to 1.6 trillion parameters.", "ref": 0},
+  "data": {"text": "One place for the files of both paths: data for training, versions of models, and checkpoints (saved states of a model).", "ref": 0},
+  "fluid": {"text": "Fluid gives Pods access to data and keeps copies near the cards. So the same large file is not read from far away again.", "ref": 0},
+  "store": {"text": "Object storage with training data and checkpoints. Finished checkpoints also go to an evaluation and then to the registry.", "ref": 0},
+  "reg": {"text": "Keeps the versions of models, adapters and tokenizers. A tokenizer cuts text into the units that a model reads.", "ref": 0}
+ },
+ "doors": {"gw": "diagram:k8s-ai", "srv": "tech:large-language-model", "keda": "diagram:k8s-scaling", "prom": "diagram:k8s-observability", "sched": "diagram:k8s-apply", "cards": "tech:gpu-server", "kueue": "diagram:k8s-ai"},
+ "how": [
+  {"text": "A training job enters through the Training API. Kueue holds it until its quota and all its resources are free. So no job starts with only half of its workers.", "ref": 0, "on": ["tapi", "tapi>kueue", "kueue", "kueue>train"]},
+  {"text": "The Kubernetes scheduler selects the nodes for the new Pods. HAMi then assigns the cards, or parts of cards.", "ref": 0, "on": ["train>sched", "sched", "sched>hami", "hami>cards", "cards"]},
+  {"text": "The training reads its data through Fluid and writes checkpoints. After an evaluation, the result goes into the model registry as a new version.", "ref": 0, "on": ["store>fluid", "fluid", "fluid>train", "train", "reg"]},
+  {"text": "An online request enters through the inference gateway, and a model server answers. The goal is at most 5 seconds until the first piece of the answer.", "ref": 0, "on": ["gw", "gw>srv", "srv"]},
+  {"text": "Prometheus collects the load of the servers. KEDA reads it, and adds or removes copies.", "ref": 0, "on": ["prom>srv", "prom", "keda>prom", "keda", "keda>srv"]},
+  {"text": "A new copy takes the same way to a card as a training job. It loads its weights, the numbers of the model, from the Fluid cache.", "ref": 0, "on": ["srv>sched", "sched>hami", "hami>cards", "reg>fluid", "fluid", "fluid>srv"]}
+ ],
+ "quirks": [
+  {"text": "A new copy of a server helps only when its model is loaded. So the cache is a part of the scaling. In the bank's test with the model Qwen3-14B, the load from the cache took less than 2 seconds.", "ref": 0},
+  {"text": "Two kinds of sharing remove two kinds of waste. HAMi shares the card. Twinkle shares the base model: five tenants (separate user groups) train their own small adapters on one copy, in place of five copies. The bank has tested eight tenants.", "ref": 0},
+  {"text": "The bank says that the average use of its cards went from 35% to more than 60%. It also names the price of many separate parts: it must test all of them together, again and again.", "ref": 0}
+ ],
+ "see": ["k8s-ai", "k8s-scaling", "run-ningbo", "run-cern", "k8s-observability"],
+ "tech": ["large-language-model", "gpu-server", "kubernetes", "containers", "batch-processing"],
+ "refs": [
+  {"title": "Unified Training and Inference on Kubernetes for Heterogeneous AI Compute at China Merchants Bank (China Merchants Bank)", "publisher": "CNCF", "url": "https://endusers.cncf.io/architectures/china-merchants-bank/", "licence": "CC BY 4.0", "read": "2026-12-24"},
+  {"title": "What is HAMi?", "publisher": "HAMi", "url": "https://project-hami.io/docs/", "licence": "CC BY 4.0", "read": "2026-12-24"}
+ ]
+}

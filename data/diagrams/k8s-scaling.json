@@ -51,11 +51,11 @@
  },
  "doors": {"deploy": "diagram:k8s-rollout", "sched": "diagram:k8s-apply", "pods": "diagram:k8s-pod", "queue": "tech:event-log", "cloud": "tech:public-cloud", "nodes": "tech:virtual-machine"},
  "how": [
-  {"text": "The load goes up. The Metrics Server reports more CPU use, or KEDA sees a longer queue.", "ref": 1},
-  {"text": "The HPA multiplies the number of replicas by the measured value divided by the target value, and rounds up. It writes the result to the Deployment.", "ref": 0},
-  {"text": "New Pods appear. The scheduler puts each one on a node with room. When no node has room, the Pod stays pending.", "ref": 4},
-  {"text": "The node autoscaler sees the pending Pods and asks the cloud for a machine that fits their requests. The scheduler then uses the new node.", "ref": 3},
-  {"text": "The load goes down. The HPA removes Pods after a delay. The node autoscaler empties an underused node and deletes the machine. The Pods of that node start again on other nodes.", "ref": 3}
+  {"text": "The load goes up. The Metrics Server reports more CPU use, or KEDA sees a longer queue.", "ref": 1, "on": ["metrics", "keda", "keda>queue", "queue"]},
+  {"text": "The HPA multiplies the number of replicas by the measured value divided by the target value, and rounds up. It writes the result to the Deployment.", "ref": 0, "on": ["hpa>metrics", "hpa>keda", "hpa", "hpa>deploy", "deploy"]},
+  {"text": "New Pods appear. The scheduler puts each one on a node with room. When no node has room, the Pod stays pending.", "ref": 4, "on": ["pods", "pods>sched", "sched", "sched>nodes", "nodes"]},
+  {"text": "The node autoscaler sees the pending Pods and asks the cloud for a machine that fits their requests. The scheduler then uses the new node.", "ref": 3, "on": ["auto", "auto>pods", "auto>cloud", "cloud", "cloud>nodes"]},
+  {"text": "The load goes down. The HPA removes Pods after a delay. The node autoscaler empties an underused node and deletes the machine. The Pods of that node start again on other nodes.", "ref": 3, "on": ["hpa", "hpa>deploy", "auto", "auto>cloud", "nodes"]}
  ],
  "quirks": [
   {"text": "The node autoscaler does not look at the real CPU use. It counts only the resource requests of the Pods. When requests are too high, you pay for nodes that are almost idle.", "ref": 3},

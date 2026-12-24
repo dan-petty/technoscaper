@@ -1,0 +1,71 @@
+{
+ "id": "run-sncf",
+ "name": "SNCF: a cluster that makes clusters",
+ "group": "cases",
+ "asOf": "2026-12-24",
+ "what": "SNCF, the state railway company of France, has software that cannot move to a public cloud. For this software, one management cluster makes many Kubernetes clusters in the data centers of the company. The idea: a cluster is one more object in Git, and a controller builds it.",
+ "text": [
+  "flowchart LR",
+  "  subgraph mgmt [Management cluster]",
+  "    ca[Cluster autoscaler] -->|more nodes| capi[Cluster API]",
+  "    argo[Argo CD] -->|clusters| capi",
+  "  end",
+  "  tf[Terraform] -->|networks| os",
+  "  capi -->|order machines| os",
+  "  argo -->|install| tools",
+  "  argo -->|read| repos",
+  "  subgraph cloud [Private cloud]",
+  "    os[OpenStack] --> more[More workload clusters]",
+  "    subgraph work [Workload cluster]",
+  "      nodes[Talos nodes] -->|run| apps[Application Pods]",
+  "      tools[Platform tools] -->|rules| apps",
+  "    end",
+  "  end",
+  "  os -->|machines| nodes",
+  "  subgraph shared [Shared services]",
+  "    renov[Renovate] -->|new versions| repos[Internal repositories]",
+  "  end",
+  "  more@{ shape: procs }"
+ ],
+ "draw": {"ca": "scale", "capi": "factory", "argo": "loop", "tf": "code", "os": "datahall", "nodes": "server", "apps": "pods", "tools": "puzzle", "renov": "robot", "repos": "branch", "more": "rack"},
+ "notes": {
+  "mgmt": {"text": "The cluster of the platform team. Its work is to make the other clusters and to keep them correct. It runs on the private cloud too.", "ref": 0},
+  "ca": {"text": "Watches the nodes and Pods of a workload cluster. It changes the number of nodes through Cluster API.", "ref": 2},
+  "capi": {"text": "A Kubernetes project in which a cluster and its machines are objects. Providers do the real work: here one for OpenStack and others for Talos.", "ref": 1},
+  "argo": {"text": "Compares Git with the real state and applies the difference: the clusters here, and the tools inside each workload cluster.", "ref": 0},
+  "cloud": {"text": "The data centers of SNCF, used as a cloud. Another team runs it on hardware that belongs to the company.", "ref": 0},
+  "tf": {"text": "Builds infrastructure from code. Here it prepares the ground: private networks, routers and object storage. The clusters themselves do not come from Terraform now.", "ref": 0},
+  "os": {"text": "Open-source software that gives machines, networks, disks, DNS names and load balancers on request. The machines are virtual machines for now.", "ref": 0},
+  "work": {"text": "One cluster for application teams, with its parts.", "ref": 0},
+  "nodes": {"text": "Machines with Talos Linux, an operating system only for Kubernetes. It has no shell and no remote login, and its system image is never modified.", "ref": 3},
+  "tools": {"text": "The basic set of a cluster, for example Cilium for the network, External Secrets for passwords and Kyverno for rules.", "ref": 0},
+  "apps": {"text": "The software of the application teams. Kyverno checks it against rules, for example that images come only from the company registry.", "ref": 0},
+  "shared": {"text": "Services for all clusters. Harbor, the registry for all container images of SNCF, is also here, but this drawing leaves it out.", "ref": 0},
+  "renov": {"text": "Looks for new versions of Talos, Kubernetes and the tools, and brings them into the repositories.", "ref": 0},
+  "repos": {"text": "Git repositories that describe the clusters and the tools in them. They are the source of truth.", "ref": 0},
+  "more": {"text": "All clusters are made in the same way. A goal of SNCF is that a small team can run a large number of them.", "ref": 0}
+ },
+ "doors": {"ca": "diagram:k8s-scaling", "capi": "diagram:k8s-operator", "argo": "diagram:k8s-gitops", "tf": "tech:infrastructure-as-code", "work": "diagram:k8s-cluster", "nodes": "tech:virtual-machine", "repos": "tech:git", "renov": "tech:git"},
+ "how": [
+  {"text": "Terraform prepares the networks and the storage in OpenStack.", "ref": 0, "on": ["tf", "tf>os", "os"]},
+  {"text": "The platform team describes a new cluster in Git. Argo CD reads this and gives the objects to Cluster API.", "ref": 0, "on": ["repos", "argo>repos", "argo", "argo>capi", "capi"]},
+  {"text": "Cluster API orders virtual machines from OpenStack. They start with Talos Linux and become the nodes of the new cluster.", "ref": 0, "on": ["capi", "capi>os", "os", "os>nodes", "nodes"]},
+  {"text": "Capix, a controller that SNCF wrote, gives Argo CD the access to the new cluster. Argo CD then installs the network, the secrets, DNS and the rules.", "ref": 0, "on": ["argo", "argo>tools", "tools"]},
+  {"text": "The cluster is ready for the application teams. Users log in with their company account.", "ref": 0, "on": ["work", "nodes>apps", "tools>apps", "apps"]},
+  {"text": "When a cluster needs more room, the autoscaler tells Cluster API, and one more machine starts.", "ref": 2, "on": ["ca", "ca>capi", "capi>os", "os>nodes"]},
+  {"text": "Updates of all clusters use the same way. Renovate brings a new version into Git, and the clusters follow. The company says that a full upgrade of a cluster takes about 15 minutes.", "ref": 0, "on": ["renov", "renov>repos", "argo>repos", "argo>capi", "capi>os", "os>more", "more"]}
+ ],
+ "quirks": [
+  {"text": "The first version was built with Terraform. But the part of Terraform for Kubernetes wants to reach the API server at the start, before the cluster exists. The team had to cut the code into two parts and run them one after the other.", "ref": 0},
+  {"text": "One missing feature led to the big change: automatic scaling, which adds and removes nodes. SNCF says that the standard cluster autoscaler did not support this on OpenStack, so the team moved to Cluster API. It then also got easier replacement of nodes and upgrades of whole clusters.", "ref": 0},
+  {"text": "The main problem now is a connecting part. The Talos providers of Cluster API do not always keep up with the main project, so SNCF cannot use its newest version. The company plans to work on them together with the open-source community.", "ref": 0}
+ ],
+ "see": ["k8s-operator", "k8s-scaling", "k8s-gitops", "k8s-cluster", "run-swisscom"],
+ "tech": ["kubernetes", "virtual-machine", "infrastructure-as-code", "git", "containers"],
+ "refs": [
+  {"title": "A Private Cloud \"Kubernetes Service\" deployable anywhere. (SNCF)", "publisher": "CNCF", "url": "https://endusers.cncf.io/architectures/sncf-onprem/", "licence": "CC BY 4.0", "read": "2026-12-24"},
+  {"title": "Concepts", "publisher": "Cluster API", "url": "https://cluster-api.sigs.k8s.io/user/concepts", "licence": "Apache-2.0", "read": "2026-12-24"},
+  {"title": "Cluster Autoscaler on Cluster API", "publisher": "Kubernetes", "url": "https://github.com/kubernetes/autoscaler/blob/master/cluster-autoscaler/cloudprovider/clusterapi/README.md", "licence": "Apache-2.0", "read": "2026-12-24"},
+  {"title": "Philosophy", "publisher": "Talos Linux", "url": "https://docs.siderolabs.com/talos/v1.13/learn-more/philosophy", "licence": null, "read": "2026-12-24"}
+ ]
+}

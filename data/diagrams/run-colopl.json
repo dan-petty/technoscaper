@@ -1,0 +1,71 @@
+{
+ "id": "run-colopl",
+ "name": "Colopl: many rooms on one game server",
+ "group": "cases",
+ "asOf": "2026-12-24",
+ "what": "The company Colopl runs the servers of its game FESTIBATTLE on Kubernetes. Open Match forms groups of players, and Agones gives each group a place on a running game server. The app then talks directly to that server. Only this part is special: the rest is close to a normal web application.",
+ "text": [
+  "flowchart LR",
+  "  player[Player app]",
+  "  subgraph web [Web application]",
+  "    api[API servers] --> userdata[(User data)]",
+  "  end",
+  "  subgraph match [Matchmaking: Open Match]",
+  "    front[Match frontend] --> tickets[Ticket store]",
+  "    mmf[Match function] -->|read| tickets",
+  "    backend[Match backend] -->|run| mmf",
+  "    director[Director] -->|get matches| backend",
+  "  end",
+  "  subgraph game [Game clusters: Agones]",
+  "    auto[Fleet autoscaler] -.->|number| games[Game servers]",
+  "    alloc[Allocator] -->|reserve| games",
+  "  end",
+  "  player -->|game traffic| games",
+  "  player --> api",
+  "  api --> alloc",
+  "  api -->|ticket| front",
+  "  director -->|need a server| alloc",
+  "  games@{ shape: procs }"
+ ],
+ "draw": {"player": "phone", "api": "api", "userdata": "database", "front": "gateway", "tickets": "cache", "mmf": "puzzle", "backend": "gear", "director": "controller", "alloc": "balancer", "games": "game", "auto": "scale"},
+ "notes": {
+  "player": {"text": "The game on the device of a player. It calls the API servers, and it connects directly to a game server to play.", "ref": 0},
+  "web": {"text": "Runs on Google Kubernetes Engine (GKE), the managed Kubernetes of Google Cloud. Colopl says that this side is not far from a typical web service.", "ref": 0},
+  "api": {"text": "The web application, written in PHP. It asks for a place in a match and for a game server.", "ref": 0},
+  "userdata": {"text": "The data of the players, in Cloud Spanner, a distributed SQL database of Google Cloud.", "ref": 0},
+  "match": {"text": "Open Match is an open-source framework for matchmaking: it decides who plays with whom. Colopl runs it on two more GKE clusters.", "ref": 0},
+  "front": {"text": "The door of Open Match. It creates a ticket for a player who wants to play.", "ref": 1},
+  "tickets": {"text": "Holds the open tickets in memory, in a managed Redis service. It stands outside the two matchmaking clusters.", "ref": 0},
+  "director": {"text": "Knows which kinds of matches exist. It asks for finished matches and then gets a game server for each of them.", "ref": 1},
+  "backend": {"text": "Starts the match function when the director asks, and gives the finished matches back.", "ref": 1},
+  "mmf": {"text": "The rules of the game studio: which players fit together. It reads the tickets through a query service, which the drawing leaves out.", "ref": 1},
+  "game": {"text": "Two GKE clusters with Agones, an open-source extension that lets Kubernetes run game servers. It does not stop a server while players are on it.", "ref": 2},
+  "alloc": {"text": "Decides which game server gets the request. Colopl puts its own service in front of the standard one of Agones. Here both are one box.", "ref": 0},
+  "auto": {"text": "Changes the number of game servers, so that some are always started and free.", "ref": 4},
+  "games": {"text": "The programs that run the game. Colopl shows two kinds: party and in-game. A server has rooms, and the players in one room can communicate.", "ref": 0}
+ },
+ "doors": {"web": "diagram:cloud-kubernetes", "userdata": "tech:distributed-database", "auto": "diagram:k8s-scaling"},
+ "how": [
+  {"text": "The app calls the API servers. They keep the data of the player in the database, as in a normal web application.", "ref": 0, "on": ["player", "player>api", "api", "api>userdata"]},
+  {"text": "The player wants a match. The API server asks Open Match for a ticket, and the match frontend puts it into the ticket store.", "ref": 1, "on": ["api>front", "front", "front>tickets", "tickets"]},
+  {"text": "The director asks the match backend for matches again and again. The backend runs the match function, which reads the tickets and forms groups.", "ref": 1, "on": ["director", "director>backend", "backend>mmf", "mmf", "mmf>tickets"]},
+  {"text": "The director has a match, but no place to play. It asks the allocator for a game server. In the picture of Colopl, the API servers also ask the allocator directly.", "ref": 0, "on": ["director", "director>alloc", "alloc", "api>alloc", "api"]},
+  {"text": "With the pattern that Colopl uses, the allocator first looks for a busy server that can take one more session. If there is none, it takes an empty server.", "ref": 3, "on": ["alloc", "alloc>games", "games"]},
+  {"text": "The app gets the address of the server and connects to it. From now on the players in a room play over this one process.", "ref": 1, "on": ["player", "player>games", "games"]},
+  {"text": "New matches fill the free servers. The autoscaler starts more, so that some are always ready for the next players.", "ref": 4, "on": ["auto", "auto>games", "games"]}
+ ],
+ "quirks": [
+  {"text": "One game server can hold many rooms, so one process serves many small groups at the same time. At first Agones could not give out a server that was already in use. That is one reason why Colopl wrote its own allocator.", "ref": 0},
+  {"text": "Colopl wants to remove its own allocator again, because the care for it costs time in every game. A new function of Agones, still in Beta, can help: Counters and Lists. It stores values such as a room ID with each server, and the standard allocator can use them in its choice.", "ref": 0},
+  {"text": "The API servers, the matchmaking and the game servers run in Google Cloud. But the picture of Colopl also shows a line from the app to CloudFront and on to S3: a delivery network and a file storage of another cloud, AWS.", "ref": 0}
+ ],
+ "see": ["cloud-web-google", "k8s-scaling", "k8s-operator", "cloud-kubernetes"],
+ "tech": ["kubernetes", "containers", "distributed-database", "public-cloud"],
+ "refs": [
+  {"title": "Colopl's FESTIBATTLE Infrastructure Architecture: Dedicated Game Servers with Agones on Kubernetes (Colopl)", "publisher": "CNCF", "url": "https://endusers.cncf.io/architectures/colopl/", "licence": "CC BY 4.0", "read": "2026-12-24"},
+  {"title": "Matchmaking using Open Match", "publisher": "Open Match", "url": "https://open-match.dev/site/docs/guides/matchmaker/", "licence": null, "read": "2026-12-24"},
+  {"title": "Overview", "publisher": "Agones", "url": "https://agones.dev/site/docs/overview/", "licence": null, "read": "2026-12-24"},
+  {"title": "High Density GameServers", "publisher": "Agones", "url": "https://agones.dev/site/docs/integration-patterns/high-density-gameservers/", "licence": null, "read": "2026-12-24"},
+  {"title": "Fleet Autoscaler Specification", "publisher": "Agones", "url": "https://agones.dev/site/docs/reference/fleetautoscaler/", "licence": null, "read": "2026-12-24"}
+ ]
+}

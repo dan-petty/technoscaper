@@ -52,12 +52,12 @@
  },
  "doors": { "edge": "diagram:cloud-cdn", "net": "tech:cdn", "region": "diagram:cloud-regions", "app1": "tech:virtual-machine", "db": "tech:relational-database" },
  "how": [
-  { "text": "The request arrives at a Google Front End near the visitor. This is already the load balancer.", "ref": 2 },
-  { "text": "When Cloud CDN has a copy of the file, the visitor gets it at once. When it has no copy, the load balancer sends the request to a backend.", "ref": 2 },
-  { "text": "For files, the backend is a Cloud Storage bucket. For pages and API calls, it is the group of virtual machines in the region.", "ref": 11 },
-  { "text": "A machine in one of the zones does the work. It takes data from memory when it can, which removes load from the database.", "ref": 7 },
-  { "text": "Cloud SQL writes each change to disks in two zones before the write counts as done.", "ref": 6 },
-  { "text": "When the primary does not answer several heartbeat checks, the standby takes over with the same address. This takes about 60 seconds, and connections close.", "ref": 6 }
+  { "text": "The request arrives at a Google Front End near the visitor. This is already the load balancer.", "ref": 2, "on": ["user", "user>lb", "lb"] },
+  { "text": "When Cloud CDN has a copy of the file, the visitor gets it at once. When it has no copy, the load balancer sends the request to a backend.", "ref": 2, "on": ["lb", "lb>edge", "edge"] },
+  { "text": "For files, the backend is a Cloud Storage bucket. For pages and API calls, it is the group of virtual machines in the region.", "ref": 11, "on": ["lb>files", "files", "lb>app1", "lb>app2", "app"] },
+  { "text": "A machine in one of the zones does the work. It takes data from memory when it can, which removes load from the database.", "ref": 7, "on": ["app1", "app1>cache", "cache", "app1>db", "db"] },
+  { "text": "Cloud SQL writes each change to disks in two zones before the write counts as done.", "ref": 6, "on": ["db", "db>standby", "standby"] },
+  { "text": "When the primary does not answer several heartbeat checks, the standby takes over with the same address. This takes about 60 seconds, and connections close.", "ref": 6, "on": ["db", "standby"] }
  ],
  "quirks": [
   { "text": "The usual Cloud Armor policy, the backend policy, does not see answers from the cache. It checks only requests that go to your servers. To filter visitors before the cache answers, you need a second type, the edge security policy.", "ref": 3 },

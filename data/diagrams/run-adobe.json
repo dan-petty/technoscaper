@@ -1,0 +1,71 @@
+{
+ "id": "run-adobe",
+ "name": "Adobe: a delivery platform in cells",
+ "group": "cases",
+ "asOf": "2026-12-24",
+ "what": "Flex is the platform that brings the software of Adobe teams from Git to more than 360 Kubernetes clusters (October 2024). One central cluster became too small, and tuning helped only for some time. The idea: add complete copies of the center, called Flexboxes, and give each service to one of them.",
+ "text": [
+  "flowchart LR",
+  "  gh[GitHub] -->|events| redir",
+  "  subgraph front [Shared by all Flexboxes]",
+  "    redir[Redirector] -->|look up| db[(Service map)]",
+  "    reloc[Relocator]",
+  "  end",
+  "  redir -->|service A| ev1",
+  "  redir -->|service B| ev2",
+  "  subgraph box1 [Flexbox 1]",
+  "    ev1[Argo Events 1] --> prov1[Provisioner 1]",
+  "    ev1 --> wf1[Argo Workflows 1]",
+  "    prov1 -->|create app| cd1[Argo CD 1]",
+  "  end",
+  "  subgraph box2 [Flexbox 2]",
+  "    ev2[Argo Events 2] --> prov2[Provisioner 2]",
+  "    ev2 --> wf2[Argo Workflows 2]",
+  "    prov2 -->|create app| cd2[Argo CD 2]",
+  "  end",
+  "  cd1 -->|sync| remote[Remote clusters]",
+  "  cd2 -->|sync| remote",
+  "  remote@{ shape: procs }",
+  "  reloc -.->|stop| cd1",
+  "  reloc -.->|start| cd2"
+ ],
+ "draw": {"gh": "branch", "redir": "router", "db": "table", "reloc": "truck", "ev1": "bell", "ev2": "bell", "prov1": "wrench", "prov2": "wrench", "wf1": "gear", "wf2": "gear", "cd1": "loop", "cd2": "loop", "remote": "rack"},
+ "notes": {
+  "gh": {"text": "Holds two repositories for each service: one for the code, and one for the pipeline and the Kubernetes settings. It sends an event for each change.", "ref": 0},
+  "front": {"text": "The parts that know all Flexboxes. The service teams do not need to know on which one they are.", "ref": 0},
+  "redir": {"text": "Receives each event and sends it to the Flexbox of the service. The platform admins write its rules in Git.", "ref": 0},
+  "db": {"text": "A database that remembers which Flexbox has which service. A service belongs to one Flexbox at a time.", "ref": 0},
+  "reloc": {"text": "Moves the pipeline of a service from one Flexbox to another. The company says that the team of the service has no work with it.", "ref": 0},
+  "box1": {"text": "The first central cluster, on Amazon EKS (managed Kubernetes). It is now one cell: a complete unit that does the whole job for some services.", "ref": 0},
+  "box2": {"text": "A second complete cell. A pipeline builds it from a configuration in Git, so the company can add the next one in the same way.", "ref": 0},
+  "ev1": {"text": "Argo Events: catches the incoming events and starts the right work.", "ref": 0},
+  "ev2": {"text": "The same part as in Flexbox 1. If one Flexbox fails, only its own services lose their pipeline.", "ref": 0},
+  "prov1": {"text": "A tool that Adobe wrote. During a deployment it makes what is missing: namespaces, DNS names and the application in Argo CD.", "ref": 0},
+  "prov2": {"text": "The same tool as in Flexbox 1. It serves only the services of this Flexbox.", "ref": 0},
+  "wf1": {"text": "Argo Workflows: runs the pipeline of each service step by step. Each service has its own namespace here.", "ref": 0},
+  "wf2": {"text": "The same part as in Flexbox 1. A Flexbox can also have other tools or versions, but the company is careful with special cases.", "ref": 0},
+  "cd1": {"text": "Argo CD: compares the settings in Git with the clusters and applies the difference. This is GitOps.", "ref": 0},
+  "cd2": {"text": "Takes over a service after a move. The Relocator makes the resources of its pipeline again in this Flexbox.", "ref": 0},
+  "remote": {"text": "The clusters where the services run. Argo Rollouts is there too, for releases that go to a few users first.", "ref": 0}
+ },
+ "doors": {"gh": "tech:git", "cd1": "diagram:k8s-gitops", "cd2": "diagram:k8s-gitops", "remote": "diagram:k8s-cluster"},
+ "how": [
+  {"text": "A developer changes a repository. GitHub sends an event to the Redirector.", "ref": 0, "on": ["gh", "gh>redir", "redir"]},
+  {"text": "At the first event of a service, the Redirector uses the rules to choose a Flexbox and stores the choice. Later it only looks it up.", "ref": 0, "on": ["redir", "redir>db", "db"]},
+  {"text": "It sends the event to the right Flexbox. The service team does not choose the Flexbox and does not need to know it.", "ref": 0, "on": ["redir>ev1", "redir>ev2", "ev1", "ev2"]},
+  {"text": "In the Flexbox, the Provisioner makes the missing parts, for example the namespace and the Argo CD application. Then Argo Workflows runs the pipeline.", "ref": 0, "on": ["ev1>prov1", "prov1", "prov1>cd1", "ev1>wf1", "wf1"]},
+  {"text": "Argo CD brings the new state to the remote cluster of the service.", "ref": 0, "on": ["cd1", "cd1>remote", "remote"]},
+  {"text": "When Flexbox 1 is too full, the Relocator stops the pipeline of a service there and makes it again in Flexbox 2. The Redirector then sends the events to the new place, and the old pipeline is deleted.", "ref": 0, "on": ["reloc", "reloc>cd1", "reloc>cd2", "redir>ev2", "box2"]},
+  {"text": "The service itself runs all the time, because it is on a remote cluster. Only its pipeline has a break. The company says that this takes less than 15 minutes.", "ref": 0, "on": ["cd2", "cd2>remote", "remote"]}
+ ],
+ "quirks": [
+  {"text": "The weak part was the Kubernetes control plane below the tools. At about 2,500 Argo CD applications, Argo CD and Argo Workflows together put too much load on the API server and the etcd database of the one central cluster. Deployments became slow or failed.", "ref": 0},
+  {"text": "Cells make one new weak point: the Redirector. If it stops, no Flexbox gets events. Adobe lists this as a risk of the design, together with the cost of one more control plane for each Flexbox.", "ref": 0},
+  {"text": "The cells are not completely separate. When the page was written, each remote cluster was registered in both Flexboxes, so two copies of Argo CD watched it. Adobe wants to give each Flexbox its own clusters.", "ref": 0}
+ ],
+ "see": ["k8s-gitops", "k8s-rollout", "k8s-cluster", "run-nytimes", "cloud-regions"],
+ "tech": ["kubernetes", "git", "containers", "public-cloud"],
+ "refs": [
+  {"title": "Scaling Adobe’s Service Delivery Foundation with a Cell-based Architecture (Adobe)", "publisher": "CNCF", "url": "https://endusers.cncf.io/architectures/adobe/", "licence": "CC BY 4.0", "read": "2026-12-24"}
+ ]
+}

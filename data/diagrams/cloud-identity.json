@@ -53,11 +53,11 @@
  },
  "doors": {},
  "how": [
-  {"text": "An employee opens the payroll app. The laptop reaches the gateway, not the app.", "ref": 0},
-  {"text": "The gateway asks the policy administrator. Laptops and applications cannot reach the decision part themselves.", "ref": 0},
-  {"text": "The policy engine looks at the account, the device, the rules and the threat reports. Then it decides.", "ref": 0},
-  {"text": "If the answer is yes, the policy administrator tells the gateway to open a way for this session and only for this app.", "ref": 0},
-  {"text": "The check goes on during the session. If the device becomes unsafe or the behavior is strange, the gateway closes the way again.", "ref": 0}
+  {"text": "An employee opens the payroll app. The laptop reaches the gateway, not the app.", "ref": 0, "on": ["person", "person>laptop", "laptop", "laptop>pep", "pep"]},
+  {"text": "The gateway asks the policy administrator. Laptops and applications cannot reach the decision part themselves.", "ref": 0, "on": ["pep", "pep>pa", "pa"]},
+  {"text": "The policy engine looks at the account, the device, the rules and the threat reports. Then it decides.", "ref": 0, "on": ["pe", "idp>pe", "device>pe", "rules>pe", "threat>pe"]},
+  {"text": "If the answer is yes, the policy administrator tells the gateway to open a way for this session and only for this app.", "ref": 0, "on": ["pa", "pep", "pep>app", "app"]},
+  {"text": "The check goes on during the session. If the device becomes unsafe or the behavior is strange, the gateway closes the way again.", "ref": 0, "on": ["device", "device>pe", "pe", "pep", "pep>app"]}
  ],
  "quirks": [
   {"text": "The office network gives no extra rights. A request from the desk next to the server gets the same check as a request from a hotel.", "ref": 0},

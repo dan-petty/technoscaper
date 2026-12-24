@@ -48,12 +48,12 @@
  },
  "doors": {"hub": "diagram:cloud-hub-spoke", "router": "tech:bgp", "cloudr": "tech:router", "linegw": "tech:leased-line"},
  "how": [
-  {"text": "The company orders a private line to a colocation site. AWS calls the service Direct Connect, Azure calls it ExpressRoute, and Google Cloud calls it Cloud Interconnect.", "ref": 7},
-  {"text": "A fiber cable joins the two routers at the colocation site. They tell each other which addresses they can reach, with the Border Gateway Protocol (BGP).", "ref": 0},
-  {"text": "On a normal day the office router sends all traffic for the cloud into the private line.", "ref": 1},
-  {"text": "The transit hub passes the traffic on to the right private network. One line serves many networks.", "ref": 3},
-  {"text": "If the line fails, the routers notice the missing BGP messages. The traffic then moves to the VPN. Open connections usually break and must start again.", "ref": 1},
-  {"text": "When the line works again, the traffic goes back to it. This can break open connections a second time.", "ref": 1}
+  {"text": "The company orders a private line to a colocation site. AWS calls the service Direct Connect, Azure calls it ExpressRoute, and Google Cloud calls it Cloud Interconnect.", "ref": 7, "on": ["router>cust", "site"]},
+  {"text": "A fiber cable joins the two routers at the colocation site. They tell each other which addresses they can reach, with the Border Gateway Protocol (BGP).", "ref": 0, "on": ["cust", "cust>cloudr", "cloudr"]},
+  {"text": "On a normal day the office router sends all traffic for the cloud into the private line.", "ref": 1, "on": ["router", "router>cust", "cust>cloudr", "cloudr>linegw"]},
+  {"text": "The transit hub passes the traffic on to the right private network. One line serves many networks.", "ref": 3, "on": ["linegw>hub", "hub", "hub>shop", "hub>data"]},
+  {"text": "If the line fails, the routers notice the missing BGP messages. The traffic then moves to the VPN. Open connections usually break and must start again.", "ref": 1, "on": ["router", "router>net", "net>vpngw", "vpngw", "vpngw>hub"]},
+  {"text": "When the line works again, the traffic goes back to it. This can break open connections a second time.", "ref": 1, "on": ["router", "router>cust", "cust>cloudr", "cloudr>linegw", "linegw>hub"]}
  ],
  "quirks": [
   {"text": "A private line is private, but it is not encrypted. AWS Direct Connect does not encrypt the traffic by default. If you need that, turn on encryption for the line or run a VPN inside it.", "ref": 5},

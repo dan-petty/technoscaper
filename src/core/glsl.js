@@ -1,8 +1,11 @@
 // Shared shader library: read the buffers, find the edges, and lay down ink (hatch, stipple, dither).
+/** So many separate things can be highlighted at a time. */
+export const HOTS = 8;
 export const LIB = `
 precision highp float; precision highp int; precision highp sampler2D;
 uniform sampler2D t0, t1, t2, t3, tDepth, tAO; uniform vec2 uRes, uNearFar, uAnchor; uniform mat4 uInvVP;
-uniform float uPx, uPxW, uSil, uPart, uCrease, uCreaseCos, uJump, uPhoto, uTime, uAoR; uniform vec3 uLight, uView, uRight, uUp; uniform vec2 uHot;
+#define HOTS ${HOTS}
+uniform float uPx, uPxW, uSil, uPart, uCrease, uCreaseCos, uJump, uPhoto, uTime, uAoR; uniform vec3 uLight, uView, uRight, uUp; uniform vec2 uHot[HOTS];
 
 #define SOLID 0
 #define CUT 1
@@ -20,7 +23,8 @@ struct G { bool bg; float tone, ndl, sun, z, ao, id, photo, night, elev; int kin
 struct E { float sil, part, crease; };
 
 // True on the part under the pointer.
-#define hot(g) (g.id >= uHot.x && g.id < uHot.y)
+bool lit(float id){ for (int i = 0; i < HOTS; i++) if (id >= uHot[i].x && id < uHot[i].y) return true; return false; }
+#define hot(g) lit(g.id)
 
 float idAt(ivec2 p){ vec2 v = texelFetch(t2, clamp(p, ivec2(0), ivec2(uRes) - 1), 0).rg * 255.; return floor(v.x + .5) * 256. + floor(v.y + .5); }
 float zAt(ivec2 p){ return mix(uNearFar.x, uNearFar.y, texelFetch(tDepth, clamp(p, ivec2(0), ivec2(uRes) - 1), 0).r); }

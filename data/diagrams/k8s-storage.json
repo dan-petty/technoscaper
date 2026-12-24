@@ -43,12 +43,12 @@
  },
  "doors": { "pod": "diagram:k8s-pod", "cplug": "diagram:k8s-operator", "node": "diagram:k8s-cluster" },
  "how": [
-  { "text": "A person creates a claim, for example 20 gigabytes of the class fast.", "ref": 1 },
-  { "text": "The controller plugin of the driver sees the claim, reads the StorageClass and asks the storage system for a new volume.", "ref": 6 },
-  { "text": "The controller plugin also creates a PersistentVolume object for the new volume. A control loop of Kubernetes binds the claim and the volume, one to one.", "ref": 1 },
-  { "text": "When the Pod has a node, the controller plugin attaches the volume to that node.", "ref": 0 },
-  { "text": "The kubelet calls the node plugin, which mounts the volume for the Pod.", "ref": 2 },
-  { "text": "The containers start, and they read and write files. When the Pod is replaced, the new Pod can use the same claim.", "ref": 1 }
+  { "text": "A person creates a claim, for example 20 gigabytes of the class fast.", "ref": 1, "on": ["pvc", "pvc>sc", "sc"] },
+  { "text": "The controller plugin of the driver sees the claim, reads the StorageClass and asks the storage system for a new volume.", "ref": 6, "on": ["cplug", "cplug>pvc", "sc", "cplug>sapi", "sapi"] },
+  { "text": "The controller plugin also creates a PersistentVolume object for the new volume. A control loop of Kubernetes binds the claim and the volume, one to one.", "ref": 1, "on": ["cplug", "cplug>pv", "pv", "pvc>pv", "pvc"] },
+  { "text": "When the Pod has a node, the controller plugin attaches the volume to that node.", "ref": 0, "on": ["cplug", "cplug>sapi", "sapi>disk", "disk", "node"] },
+  { "text": "The kubelet calls the node plugin, which mounts the volume for the Pod.", "ref": 2, "on": ["kubelet", "kubelet>nplug", "nplug", "nplug>disk", "disk"] },
+  { "text": "The containers start, and they read and write files. When the Pod is replaced, the new Pod can use the same claim.", "ref": 1, "on": ["pod", "pod>disk", "disk", "pod>pvc", "pvc"] }
  ],
  "quirks": [
   { "text": "When you delete a claim, the disk and its data are usually deleted too. The default reclaim policy of a StorageClass is Delete. For data that matters, select Retain.", "ref": 5 },

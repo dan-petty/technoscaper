@@ -49,11 +49,11 @@
  },
  "doors": {"four": "diagram:cloud-regions", "rep4": "tech:distributed-database", "build": "tech:infrastructure-as-code"},
  "how": [
-  {"text": "Ask the business two questions. How long may the service be down? That is the recovery time objective (RTO). How much new data may be lost? That is the recovery point objective (RPO).", "ref": 2},
-  {"text": "Compare the four plans with these two numbers. Take the cheapest plan that meets both.", "ref": 0},
-  {"text": "On a normal day, data flows to the second region: as backups on a schedule, or as a steady copy of each change.", "ref": 1},
-  {"text": "After a disaster, people or alarms start the move: restore or promote the database, start or add servers, and then send visitors to the second region.", "ref": 1},
-  {"text": "When the main region is back, copy the new data to it first. Only then move the visitors back.", "ref": 0}
+  {"text": "Ask the business two questions. How long may the service be down? That is the recovery time objective (RTO). How much new data may be lost? That is the recovery point objective (RPO).", "ref": 2, "on": ["srv", "db"]},
+  {"text": "Compare the four plans with these two numbers. Take the cheapest plan that meets both.", "ref": 0, "on": ["one", "two", "three", "four"]},
+  {"text": "On a normal day, data flows to the second region: as backups on a schedule, or as a steady copy of each change.", "ref": 1, "on": ["db", "db>bak", "db>rep2", "db>rep3", "db>rep4"]},
+  {"text": "After a disaster, people or alarms start the move: restore or promote the database, start or add servers, and then send visitors to the second region.", "ref": 1, "on": ["bak>build", "off>rep2", "few>rep3", "user>full"]},
+  {"text": "When the main region is back, copy the new data to it first. Only then move the visitors back.", "ref": 0, "on": ["db", "user", "user>srv", "srv"]}
  ],
  "quirks": [
   {"text": "A steady copy also copies mistakes. A deleted table is gone in both regions a moment later. All four plans need backups from earlier times as well.", "ref": 0},

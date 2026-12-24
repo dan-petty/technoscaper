@@ -46,15 +46,15 @@
   "runtime": { "text": "Gets the image from a registry, if necessary, and starts the containers. The kubelet talks to it through the Container Runtime Interface (CRI).", "ref": 10 },
   "app": { "text": "Your program runs. The kubelet watches it, and starts it again after a crash, as the restart policy says.", "ref": 9 }
  },
- "doors": { "api": "diagram:k8s-security", "etcd": "tech:consensus", "dc": "diagram:k8s-rollout", "app": "diagram:k8s-pod", "loops": "diagram:k8s-operator" },
+ "doors": { "api": "diagram:k8s-security", "etcd": "tech:consensus", "dc": "diagram:k8s-rollout", "app": "diagram:k8s-pod", "loops": "diagram:k8s-operator", "watch": "diagram:k8s-operator" },
  "how": [
-  { "text": "kubectl sends your file to the API server. If the object is already there, it sends only the difference.", "ref": 0 },
-  { "text": "The API server checks who you are and what you may do. Admission then changes and checks the object. After that, the object is stored.", "ref": 1 },
-  { "text": "Event 1: the Deployment controller sees the new Deployment and creates a ReplicaSet.", "ref": 6 },
-  { "text": "Event 2: the ReplicaSet controller sees the ReplicaSet and creates the Pod objects.", "ref": 7 },
-  { "text": "Event 3: the scheduler sees a Pod without a node, picks a node and tells the API server.", "ref": 8 },
-  { "text": "Event 4: the kubelet on that node sees the Pod and calls the container runtime.", "ref": 9 },
-  { "text": "The runtime gets the image from the registry, if it is not on the node, and starts the containers.", "ref": 11 }
+  { "text": "kubectl sends your file to the API server. If the object is already there, it sends only the difference.", "ref": 0, "on": ["you", "you>access", "api"] },
+  { "text": "The API server checks who you are and what you may do. Admission then changes and checks the object. After that, the object is stored.", "ref": 1, "on": ["access", "access>admit", "admit", "admit>etcd", "etcd"] },
+  { "text": "Event 1: the Deployment controller sees the new Deployment and creates a ReplicaSet.", "ref": 6, "on": ["watch", "watch>dc", "dc", "dc>rs", "rs"] },
+  { "text": "Event 2: the ReplicaSet controller sees the ReplicaSet and creates the Pod objects.", "ref": 7, "on": ["watch", "watch>rc", "rc", "rc>pod", "pod"] },
+  { "text": "Event 3: the scheduler sees a Pod without a node, picks a node and tells the API server.", "ref": 8, "on": ["watch", "watch>sched", "sched", "sched>bind", "bind"] },
+  { "text": "Event 4: the kubelet on that node sees the Pod and calls the container runtime.", "ref": 9, "on": ["watch", "watch>kubelet", "kubelet", "kubelet>runtime", "runtime"] },
+  { "text": "The runtime gets the image from the registry, if it is not on the node, and starts the containers.", "ref": 11, "on": ["runtime", "runtime>app", "app"] }
  ],
  "quirks": [
   { "text": "The answer \"created\" means only that the object is stored. The Pods can still fail, for example because no node has room or because the image name is wrong. Use kubectl rollout status to wait for the real result.", "ref": 6 },

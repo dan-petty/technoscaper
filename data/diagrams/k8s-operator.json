@@ -58,12 +58,12 @@
  },
  "doors": {"svc": "diagram:k8s-traffic", "disk": "diagram:k8s-storage", "pods": "diagram:k8s-pod", "api": "diagram:k8s-cluster"},
  "how": [
-  {"text": "An administrator installs the operator and its resource definition. From now on, the API server knows the new type.", "ref": 0},
-  {"text": "A developer applies a database object. The API server checks it against the schema and stores it.", "ref": 1},
-  {"text": "The operator gets the event, reads the object and creates the missing parts through the API server.", "ref": 2},
-  {"text": "The normal Kubernetes controllers start the Pods and attach the volumes.", "ref": 4},
-  {"text": "The operator writes the result to the status of the object, where the developer and other tools can read it.", "ref": 1},
-  {"text": "Any later change starts the loop again, for example a new number of copies in the database object or a deleted Service.", "ref": 2}
+  {"text": "An administrator installs the operator and its resource definition. From now on, the API server knows the new type.", "ref": 0, "on": ["op", "crd"]},
+  {"text": "A developer applies a database object. The API server checks it against the schema and stores it.", "ref": 1, "on": ["dev", "dev>cr", "cr", "crd>cr", "crd"]},
+  {"text": "The operator gets the event, reads the object and creates the missing parts through the API server.", "ref": 2, "on": ["watch>cr", "watch>loop", "loop", "loop>sts", "loop>svc", "loop>job"]},
+  {"text": "The normal Kubernetes controllers start the Pods and attach the volumes.", "ref": 4, "on": ["sts", "sts>pods", "pods", "pods>disk", "disk"]},
+  {"text": "The operator writes the result to the status of the object, where the developer and other tools can read it.", "ref": 1, "on": ["loop", "loop>cr", "cr", "dev"]},
+  {"text": "Any later change starts the loop again, for example a new number of copies in the database object or a deleted Service.", "ref": 2, "on": ["cr", "svc", "watch", "watch>loop", "loop"]}
  ],
  "quirks": [
   {"text": "When you delete the resource definition (CRD), Kubernetes also deletes all objects of that type, in every namespace. The databases that belong to them can disappear too.", "ref": 5},

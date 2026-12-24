@@ -54,11 +54,11 @@
  },
  "doors": {"hub": "diagram:cloud-hub-spoke", "net": "diagram:cloud-hub-spoke", "sso": "diagram:cloud-identity"},
  "how": [
-  {"text": "One team prepares the shared part first: the units, the rules, the sign-in, the logs and the network. Other teams move in after that.", "ref": 7},
-  {"text": "A team asks for an account. The factory creates it in the right unit, and the rules of the unit apply at once.", "ref": 4},
-  {"text": "A person signs in and gets a role in one account. A request works only if the role allows it and the limits of the unit allow it too.", "ref": 2},
-  {"text": "Production and test use the shared network. The sandbox usually stays apart from it.", "ref": 6},
-  {"text": "Every account sends its audit logs to the log archive. The security team reads them with its own tools.", "ref": 1}
+  {"text": "One team prepares the shared part first: the units, the rules, the sign-in, the logs and the network. Other teams move in after that.", "ref": 7, "on": ["mgmt", "net", "sec"]},
+  {"text": "A team asks for an account. The factory creates it in the right unit, and the rules of the unit apply at once.", "ref": 4, "on": ["staff>factory", "factory", "factory>next", "next", "rails"]},
+  {"text": "A person signs in and gets a role in one account. A request works only if the role allows it and the limits of the unit allow it too.", "ref": 2, "on": ["staff>sso", "sso", "sso>rails", "rails", "rails>prod"]},
+  {"text": "Production and test use the shared network. The sandbox usually stays apart from it.", "ref": 6, "on": ["prod", "prod>hub", "test", "test>hub", "hub"]},
+  {"text": "Every account sends its audit logs to the log archive. The security team reads them with its own tools.", "ref": 1, "on": ["prod>logs", "test>logs", "sand>logs", "logs", "logs>tools"]}
  ],
  "quirks": [
   {"text": "The limits do not work in the management account. An administrator there can do everything. This is one strong reason to run nothing in it.", "ref": 3},

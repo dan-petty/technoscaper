@@ -68,7 +68,8 @@ These records quote single facts, each with a link to its source. No text or tab
 - Technologies: 645 references, in `data/tech/`.
 - Companies: 1525 references, in `data/companies/`.
 - Backbones over land: 228 references, in `data/backbones.json`. The lines join the cities that the operators name; no map picture is copied.
-- Reference diagrams: 265 references, in `data/diagrams/`.
+- Reference diagrams: 296 references, in `data/diagrams/`.
+- Diagrams at real companies: drawn for this project from the [end user architectures of the CNCF](https://endusers.cncf.io/architectures/), which the companies wrote ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The words are new, and each diagram shows only a part of its source. No picture is copied.
 - Icons of the diagrams: 3D models made for this project. The Kubernetes parts stand on a seven-sided plate, as in the [Kubernetes icon set](https://github.com/kubernetes/community/tree/main/icons) (Apache-2.0 or CC BY 4.0). No drawing of that set is copied.
 - Dimensions of the models: in `data/parts.json`.
 - Provider status: the public status page of each provider, named in `src/live/`.

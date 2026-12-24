@@ -46,12 +46,12 @@
  },
  "doors": { "etcd2": "tech:consensus", "etcd1": "tech:consensus", "etcd3": "tech:consensus", "workers": "diagram:k8s-cluster", "ctrl2": "diagram:k8s-operator" },
  "how": [
-  { "text": "Admins and nodes connect to the load balancer, and it selects one of the API servers.", "ref": 0 },
-  { "text": "The API server gives a write to the etcd member of its own node. A member that is not the leader passes it on to the leader.", "ref": 2 },
-  { "text": "The leader copies the write to the followers. It is valid when two of the three members have it.", "ref": 2 },
-  { "text": "One copy of the scheduler and one of the controller manager are active, on the same node or on two nodes. The others wait for the Lease.", "ref": 4 },
-  { "text": "One node fails. The load balancer uses the other API servers, etcd elects a new leader if necessary, and a waiting copy of the controllers takes over.", "ref": 5 },
-  { "text": "A second node fails before the first one is back. Now there is no majority, and etcd accepts no more writes.", "ref": 5 }
+  { "text": "Admins and nodes connect to the load balancer, and it selects one of the API servers.", "ref": 0, "on": ["admin>lb", "workers>lb", "lb", "lb>api2", "api2"] },
+  { "text": "The API server gives a write to the etcd member of its own node. A member that is not the leader passes it on to the leader.", "ref": 2, "on": ["api2", "api2>etcd2", "etcd2", "etcd1"] },
+  { "text": "The leader copies the write to the followers. It is valid when two of the three members have it.", "ref": 2, "on": ["etcd1", "etcd1>etcd2", "etcd2", "etcd1>etcd3", "etcd3"] },
+  { "text": "One copy of the scheduler and one of the controller manager are active, on the same node or on two nodes. The others wait for the Lease.", "ref": 4, "on": ["ctrl1", "ctrl2", "ctrl3"] },
+  { "text": "One node fails. The load balancer uses the other API servers, etcd elects a new leader if necessary, and a waiting copy of the controllers takes over.", "ref": 5, "on": ["lb", "lb>api1", "lb>api3", "node1", "node3"] },
+  { "text": "A second node fails before the first one is back. Now there is no majority, and etcd accepts no more writes.", "ref": 5, "on": ["node3", "etcd3"] }
  ],
  "quirks": [
   { "text": "Two control plane nodes are not safer than one. With two etcd members, the majority is two, so each failure stops all writes. Four members survive one failure, the same as three. So use an odd number: three or five.", "ref": 2 },

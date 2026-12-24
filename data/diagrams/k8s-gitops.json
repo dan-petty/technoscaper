@@ -50,12 +50,12 @@
  },
  "doors": {"api": "diagram:k8s-apply", "pods": "diagram:k8s-rollout", "ci": "diagram:cloud-delivery", "config": "tech:git", "code": "tech:git", "ctl": "diagram:k8s-operator"},
  "how": [
-  {"text": "A developer pushes code. The pipeline builds an image and pushes it to the registry.", "ref": 1},
-  {"text": "The pipeline, or a person, changes the version in the config repository. This commit is the deployment.", "ref": 1},
-  {"text": "The agent reads the repository every few minutes, or at once after a webhook (a message from the Git server).", "ref": 1},
-  {"text": "It compares the manifests with the live objects. When something differs, the application is out of sync.", "ref": 3},
-  {"text": "The agent applies the difference through the API server, and Kubernetes starts the new Pods.", "ref": 5},
-  {"text": "To go back, revert the commit. The agent then applies the old state again.", "ref": 0}
+  {"text": "A developer pushes code. The pipeline builds an image and pushes it to the registry.", "ref": 1, "on": ["dev>code", "code>ci", "ci", "ci>registry", "registry"]},
+  {"text": "The pipeline, or a person, changes the version in the config repository. This commit is the deployment.", "ref": 1, "on": ["ci", "ci>config", "config"]},
+  {"text": "The agent reads the repository every few minutes, or at once after a webhook (a message from the Git server).", "ref": 1, "on": ["agent", "reader>config", "config"]},
+  {"text": "It compares the manifests with the live objects. When something differs, the application is out of sync.", "ref": 3, "on": ["reader", "ctl>reader", "ctl", "ctl>api", "api"]},
+  {"text": "The agent applies the difference through the API server, and Kubernetes starts the new Pods.", "ref": 5, "on": ["ctl", "ctl>api", "api", "api>pods", "pods"]},
+  {"text": "To go back, revert the commit. The agent then applies the old state again.", "ref": 0, "on": ["config", "reader>config", "ctl>reader", "ctl", "ctl>api"]}
  ],
  "quirks": [
   {"text": "Automatic sync in Argo CD does not delete by default. When you remove a file from Git, the object stays in the cluster until you turn on pruning.", "ref": 5},

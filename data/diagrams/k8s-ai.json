@@ -51,13 +51,13 @@
   "gpus": {"text": "A driver tells the cluster which GPUs each node has. Dynamic Resource Allocation (DRA) is the newer way, device plugins are the older one.", "ref": 6},
   "store": {"text": "Holds the files of the model (the weights): object storage, a model hub, or a container image.", "ref": 7}
  },
- "doors": {"gw": "diagram:k8s-traffic", "kserve": "diagram:k8s-operator", "srv": "tech:large-language-model", "gpus": "tech:gpu-server", "app": "diagram:cloud-rag"},
+ "doors": {"gw": "diagram:k8s-traffic", "kserve": "diagram:k8s-operator", "srv": "tech:large-language-model", "gpus": "tech:gpu-server", "app": "diagram:cloud-rag", "kueue": "tech:batch-processing"},
  "how": [
-  {"text": "The engineer applies one object for the model. KServe creates the server Pods, and the scheduler puts them on nodes with free GPUs.", "ref": 2},
-  {"text": "Each server downloads the weights from the model store and loads them into GPU memory. Only then is it ready.", "ref": 7},
-  {"text": "A prompt arrives. The gateway asks the endpoint picker for the best server and sends the prompt there.", "ref": 0},
-  {"text": "The server puts prompts from many users into one batch and sends each answer back in small pieces.", "ref": 5},
-  {"text": "Training jobs wait in the queue. Kueue starts a job when there is quota, and can stop one of lower priority.", "ref": 3}
+  {"text": "The engineer applies one object for the model. KServe creates the server Pods, and the scheduler puts them on nodes with free GPUs.", "ref": 2, "on": ["eng>kserve", "kserve", "kserve>srv", "srv", "srv>gpus"]},
+  {"text": "Each server downloads the weights from the model store and loads them into GPU memory. Only then is it ready.", "ref": 7, "on": ["srv", "srv>store", "store", "srv>gpus", "gpus"]},
+  {"text": "A prompt arrives. The gateway asks the endpoint picker for the best server and sends the prompt there.", "ref": 0, "on": ["app>gw", "gw", "gw>epp", "epp", "gw>srv"]},
+  {"text": "The server puts prompts from many users into one batch and sends each answer back in small pieces.", "ref": 5, "on": ["app", "app>gw", "gw>srv", "srv"]},
+  {"text": "Training jobs wait in the queue. Kueue starts a job when there is quota, and can stop one of lower priority.", "ref": 3, "on": ["eng>kueue", "kueue", "kueue>train", "train"]}
  ],
  "quirks": [
   {"text": "A new server is not ready in seconds. The download and the start of a large model can take 15 to 20 minutes. KServe can keep the model on the disks of the nodes, and the start then takes about 1 minute.", "ref": 8},

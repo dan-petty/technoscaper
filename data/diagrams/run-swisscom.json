@@ -1,0 +1,72 @@
+{
+ "id": "run-swisscom",
+ "name": "Swisscom: Kubernetes inside Kubernetes",
+ "group": "cases",
+ "asOf": "2026-12-24",
+ "what": "Swisscom, a telecom company in Switzerland, offers Kubernetes clusters as a service to other companies. One shared Kubernetes cluster runs on the physical servers. It runs virtual machines (VMs), and these VMs are the nodes of the customer clusters. The idea to take from it: Kubernetes can supply the machines for more Kubernetes.",
+ "text": [
+  "flowchart LR",
+  "  admin[Customer admin] --> portal[Self-service portal]",
+  "  portal -->|order cluster| seed",
+  "  subgraph infra [Infrastructure cluster]",
+  "    subgraph env [Environment of one customer]",
+  "      seed[Kubermatic platform] -->|create| cp[Control planes]",
+  "      cp -->|start containers| vms[Worker VMs]",
+  "    end",
+  "    ovn[Kube-OVN] --> fr[Edge routers]",
+  "    csi[Trident CSI]",
+  "    kv[KubeVirt]",
+  "  end",
+  "  core[Core network]",
+  "  subgraph metal [Swisscom data centers]",
+  "    disk[NetApp storage]",
+  "    bare[Bare-metal servers]",
+  "  end",
+  "  vms -->|network| ovn",
+  "  vms -->|storage| csi",
+  "  vms -->|compute| kv",
+  "  seed -->|order VMs| kv",
+  "  fr --> core",
+  "  csi --> disk",
+  "  kv --> bare",
+  "  cp@{ shape: procs }",
+  "  vms@{ shape: procs }"
+ ],
+ "draw": {"admin": "user", "portal": "browser", "seed": "factory", "cp": "apiserver", "vms": "computer", "kv": "layers", "ovn": "switch", "fr": "router", "csi": "plug", "bare": "rack", "core": "globe", "disk": "drive"},
+ "notes": {
+  "admin": {"text": "Works for one customer. This person orders clusters and selects options, for example the network plugin: Cilium, Canal or none.", "ref": 0},
+  "portal": {"text": "The website for customers. Behind it, an interface in the Open Service Broker format gives the orders to the platform.", "ref": 0},
+  "infra": {"text": "The outer Kubernetes cluster. All customers share it. One Swisscom team, the Pathfinders, builds it and delivers the virtual machines.", "ref": 0},
+  "env": {"text": "A namespace, a closed part of the cluster, with its own private network. A customer can have several. A second team, the Guardians, runs Kubernetes in it.", "ref": 0},
+  "seed": {"text": "Kubermatic Kubernetes Platform (KKP) manages the customer clusters. It runs in a cluster of its own, the seed cluster, on virtual machines.", "ref": 0},
+  "cp": {"text": "The part of a customer cluster that decides what runs where. Each cluster has its own. Swisscom operates it with high availability.", "ref": 0},
+  "vms": {"text": "Each virtual machine is one node of a customer cluster and runs the customer's containers. After a failure, the platform can make a new one at once.", "ref": 0},
+  "kv": {"text": "KubeVirt lets Kubernetes run virtual machines next to containers. The machines use KVM, the hypervisor in the Linux kernel.", "ref": 0},
+  "ovn": {"text": "The network of the infrastructure cluster. Each customer gets a virtual private cloud (VPC), a network that is separate from all others.", "ref": 0},
+  "fr": {"text": "Swisscom built this part itself: Pods with the open source software FRRouting. They connect an environment to the outside and filter its traffic.", "ref": 0},
+  "csi": {"text": "The driver for NetApp storage. CSI means Container Storage Interface. Inside a customer cluster, another driver does this job: kubevirt-csi.", "ref": 0},
+  "metal": {"text": "The hardware below all levels. It is in Switzerland, and Swisscom promises that the data of the customers stays there.", "ref": 0},
+  "bare": {"text": "Physical servers. Kubernetes runs on them directly, without another product for virtual machines in between.", "ref": 0},
+  "core": {"text": "The large network of Swisscom. The edge routers tell it the routes to each environment with BGP, the Border Gateway Protocol.", "ref": 0},
+  "disk": {"text": "Physical storage for the volumes. Trident can also connect a shared file service that works in all Availability Zones (separate areas of the data centers).", "ref": 0}
+ },
+ "doors": {"cp": "diagram:k8s-cluster", "vms": "tech:virtual-machine", "ovn": "diagram:k8s-network", "csi": "diagram:k8s-storage", "fr": "tech:bgp", "bare": "tech:rack-server", "kv": "tech:virtual-machine"},
+ "how": [
+  {"text": "The admin of a customer orders a cluster in the portal. The order goes to the Kubermatic platform in the environment of this customer.", "ref": 0, "on": ["admin", "admin>portal", "portal", "portal>seed", "seed"]},
+  {"text": "The platform creates a control plane for the new cluster. For the nodes, it orders virtual machines from KubeVirt.", "ref": 0, "on": ["seed", "seed>cp", "cp", "seed>kv", "kv"]},
+  {"text": "KubeVirt runs these virtual machines in the infrastructure cluster, on the physical servers.", "ref": 0, "on": ["vms", "vms>kv", "kv", "kv>bare", "bare"]},
+  {"text": "The customer deploys applications. The control plane starts their containers on the worker VMs.", "ref": 0, "on": ["cp", "cp>vms", "vms"]},
+  {"text": "The traffic goes through the private network of the customer. The edge routers connect this network to the core network.", "ref": 0, "on": ["vms>ovn", "ovn>fr", "fr", "fr>core", "core"]},
+  {"text": "When an application needs a volume, the storage drivers ask for space on the NetApp systems.", "ref": 0, "on": ["vms>csi", "csi", "csi>disk", "disk"]}
+ ],
+ "quirks": [
+  {"text": "There are three kinds of clusters here, not two. The infrastructure cluster runs virtual machines. Some of them form the Kubermatic cluster. That one holds the control planes of the customer clusters, and their workers are again virtual machines of the first cluster.", "ref": 0},
+  {"text": "The virtual machine is the border between two teams. One team delivers the VMs, the other team builds Kubernetes on top of them. Swisscom chose this split so that it can later combine each layer with other technology.", "ref": 0},
+  {"text": "The service started in August 2025. Swisscom uses it inside the company too, and says that more than 60% of its internal workloads moved in the first 9 months. It also warns that there are few real examples of KubeVirt at a large size.", "ref": 0}
+ ],
+ "see": ["run-sncf", "k8s-cluster", "k8s-network", "k8s-storage", "cloud-kubernetes"],
+ "tech": ["kubernetes", "virtual-machine", "containers", "bgp", "rack-server"],
+ "refs": [
+  {"title": "A modern and sovereign Private Cloud «Kubernetes Service» for Swiss-based enterprises (Swisscom)", "publisher": "CNCF", "url": "https://endusers.cncf.io/architectures/swisscom-kubernetes-service/", "licence": "CC BY 4.0", "read": "2026-12-24"}
+ ]
+}

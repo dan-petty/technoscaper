@@ -46,12 +46,12 @@
  },
  "doors": { "ctrl": "diagram:k8s-operator", "svc": "diagram:k8s-traffic", "start": "diagram:k8s-pod", "dep": "diagram:k8s-apply" },
  "how": [
-  { "text": "You change the image in the Deployment. The controller makes a second ReplicaSet for the new template.", "ref": 0 },
-  { "text": "The new ReplicaSet starts its first Pods. With four wanted Pods and the default limits, at most five run and at least three are available. Pods that are stopping do not count.", "ref": 0 },
-  { "text": "The kubelet runs the readiness probe of each new Pod. Until it succeeds, the Pod gets no requests.", "ref": 2 },
-  { "text": "When a new Pod is available, the controller takes a Pod away from the old ReplicaSet and adds one to the new ReplicaSet.", "ref": 0 },
-  { "text": "At the end, the new ReplicaSet has all four Pods and the old one has none.", "ref": 0 },
-  { "text": "If the new version is bad, kubectl rollout undo makes the old ReplicaSet large again.", "ref": 0 }
+  { "text": "You change the image in the Deployment. The controller makes a second ReplicaSet for the new template.", "ref": 0, "on": ["you>dep", "dep", "dep>ctrl", "ctrl>newrs", "newrs"] },
+  { "text": "The new ReplicaSet starts its first Pods. With four wanted Pods and the default limits, at most five run and at least three are available. Pods that are stopping do not count.", "ref": 0, "on": ["newrs", "newrs>start", "start", "newpods", "oldpods"] },
+  { "text": "The kubelet runs the readiness probe of each new Pod. Until it succeeds, the Pod gets no requests.", "ref": 2, "on": ["kubelet", "kubelet>start", "start"] },
+  { "text": "When a new Pod is available, the controller takes a Pod away from the old ReplicaSet and adds one to the new ReplicaSet.", "ref": 0, "on": ["ctrl", "ctrl>oldrs", "oldrs", "ctrl>newrs", "newrs"] },
+  { "text": "At the end, the new ReplicaSet has all four Pods and the old one has none.", "ref": 0, "on": ["new", "oldrs"] },
+  { "text": "If the new version is bad, kubectl rollout undo makes the old ReplicaSet large again.", "ref": 0, "on": ["you", "oldrs", "oldrs>oldpods", "oldpods"] }
  ],
  "quirks": [
   { "text": "A Pod without a readiness probe counts as ready when its containers run. Then the update can replace all good Pods with Pods that start but give only errors. The probe is what makes the update safe.", "ref": 2 },
