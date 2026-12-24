@@ -32,28 +32,28 @@ export async function page(app, id, first) {
   const list = rowsOf({ eng, calls, panel, changed: n => setArg(n == null ? id : `${id}-${rows[n - 1].d.id}`) }, rows.map(({ d }, i) => {
     const facts = el('ul', null, { className: 'facts' }), quirks = el('ul', null, { className: 'quirks' }), t = about(i), b = t && el('button', `Read about: ${t.name}`, { type: 'button', className: 'line', onclick: () => open({ scene: 'tech', arg: t.id }) });
     facts.append(...FACTS[id](d, rows[i].piece).filter(Boolean).map(f => line('li', ...f))); quirks.append(...d.quirks.map(q => line('li', q.text, q.ref)));
-    return { n: i + 1, name: d.name, nodes: () => rows[i].lit, body: [line('p', `${d.what} ${d.until ? `Used until ${d.until}.` : `Since ${d.since}.`}`), facts, quirks, ...(b ? [b] : [])] };
+    return { n: i + 1, name: d.name, nodes: () => rows[i].lit, body: [line('p', `${d.what} Since ${d.since}.${d.until ? ` IEEE stopped the upkeep of this standard in ${d.until}.` : ''}`), facts, quirks, ...(b ? [b] : [])] };
   })); panel.append(...list.rows); side.append(panel); const open1 = rows.findIndex(r => r.d.id === first); if (open1 >= 0) list.rows[open1].open = true;
   return {
     root, title: P.title, caption: P.caption(COUNT[rows.length] || rows.length), radius: 34, view: l.view, aim: l.aim, ...list.ways,
     credits: file.refs.map(r => ({ text: `${r.publisher}: ${r.title}`, url: r.url, ...(r.licence && { licence: r.licence }) })),
     tick(dt) { l.tick(dt); if (dt && !still) { let on = false; for (const r of rows) on = r.tick?.(eng.time) || on; if (on) eng.touch(); } },
-    callouts: () => rows.map((r, i) => ({ n: i + 1, text: r.d.short, sub: rate(r.d.speed.bps), inline: true, row: 'lanes', act: () => {}, at: l.label(r) })), // a click opens the row in the list
-    signs: () => Array.from({ length: hi - lo + 1 }, (_, k) => k).filter(k => (hi - lo < 8 || k % 2 === 0)).map(k => { const s = l.side, m = 10 ** (lo + k); return { text: metres(m), bare: true, at: () => new T.Vector3(x(m), .01, s * (l.deep / 2 + rows.at(-1).deep / 2 + .12)), right: new T.Vector3(s, 0, 0), down: new T.Vector3(0, 0, s), w: 1.9, h: .5, big: .46 }; }),
+    callouts: () => rows.map((r, i) => ({ n: i + 1, text: r.d.short, sub: rate(r.d.speed.bps), inline: true, listed: true, ...(eng.w > 620 ? { row: 'lanes' } : { also: () => [new T.Vector3(l.side * (L + 1.1), 0, r.g.position.z)] }), act: () => {}, at: l.label(r) })), // a click opens the row in the list
+    signs: () => Array.from({ length: hi - lo + 1 }, (_, k) => k).filter(k => (hi - lo < 8 || k % 2 === 0)).map(k => { const s = l.side, m = 10 ** (lo + k); return { text: metres(m), bare: true, at: () => new T.Vector3(x(m), .01, s * (l.deep / 2 + rows.at(-1).deep / 2 + .28)), right: new T.Vector3(s, 0, 0), down: new T.Vector3(0, 0, s), w: 1.9, h: .5, big: .46 }; }),
   };
 }
 const percent = c => `${Math.round(c * 100)}% of light speed`;
 const FACTS = {
   cables: d => [[['Speed', d.speed.text], d.speed.ref], [['Longest link', d.reach.text], d.reach.ref], [['Signal', `${d.code.name}. ${d.code.says}`], d.code.ref], [['Plug', d.plug.name], d.plug.ref], [['Thickness', `${d.build.outerMm} mm`], d.build.ref], d.velocity && [['Signal speed in the cable', percent(d.velocity.c)], d.velocity.ref]],
-  wireless: (d, p) => [[['Speed', d.speed.text], d.speed.ref], [[REACH[d.reach.kind], d.reach.text], d.reach.ref], [['Band', d.band.text], d.band.ref], [['Channel', d.channel.text], d.channel.ref], [['In the air', d.air.says], d.air.ref], [['Drawn here', `${unit(p.ms / 1e3, [[1, 's'], [1e-3, 'ms'], [1e-6, '\u00b5s']])} of time, ${unit(p.hz, [[1e6, 'MHz'], [1e3, 'kHz']])} of frequency`]], d.power && [['Power', d.power.text], d.power.ref], [['Who may speak', d.turns]]],
+  wireless: (d, p) => [[['Speed', d.speed.text], d.speed.ref], [[REACH[d.reach.kind], d.reach.text], d.reach.ref], [['Band', d.band.text], d.band.ref], [['Channel', d.channel.text], d.channel.ref], [['In the air', d.air.says], d.air.ref], [['Drawn here', `${unit(p.ms / 1e3, [[1, 's'], [1e-3, 'ms'], [1e-6, '\u00b5s']])} of time, ${unit(p.hz, [[1e6, 'MHz'], [1e3, 'kHz']])} of frequency${p.says ? `. ${p.says}` : ''}`]], d.power && [['Power', d.power.text], d.power.ref], [['Who may speak', d.turns]]],
 };
 /** A lane with a cable that is cut open at both ends. Between them runs its line code, one line for each pair, lane or color. */
 function cable({ kit }) {
   const { Links, at } = kit, { end } = plugs(kit);
   return d => {
-    const { code: c, build: b } = d, n = c.lanes, deep = Math.max(1.75, n * .3 + .35), y = Math.max(.42, b.outerMm * MM / 2 + .06, /osfp/.test(d.plug.id) ? .5 : /tap|bnc/.test(d.plug.id) ? .72 : 0), pitch = n > 4 ? .29 : .36, glass = b.kind === 'fiber', back = b.kind === 'pairs' && b.used === 2; // back: one pair sends, the other one answers
-    const z = Array.from({ length: back ? 2 : n }, (_, i) => (i - ((back ? 2 : n) - 1) / 2) * (back ? .55 : pitch) - .12), tips = d.plug.id === 'lc' ? [0] : z, colors = glass && b.count === 2, wide = n === 1 && !back ? 26 : back ? 18 : n > 4 ? 8 : 11;
-    const lines = z.map((v, i) => { const r = row(c.id, 7 + 5 * i), s = (back && i ? -1 : 1) * PX * (d.velocity?.c ?? .7); return new Links([colors ? [[-W, y, .205], [-W + .7, y, v], [W - .7, y, v], [W, y, .205]] : [[-W, y, v], [W, y, v]]], glass ? 'fibre' : 'ink', { width: wide, dash: [0, 0], pulse: [0, 0, 0], hidden: .25, wave: { bits: pack(r.cells), cell: cell(c.baud) * (r.carrier ? 5 : 1), carrier: r.carrier, speed: s, stroke: n > 4 ? 1.1 : 1.5 } }); });
-    return { deep, high: y + .75, parts: [at(end(d, -1, tips), -W, y, 0), at(end(d, 1, tips.map(v => -v)), W, y, 0), ...lines] };
+    const { code: c, build: b } = d, w = W - (/osfp/.test(d.plug.id) ? .7 : 0), n = c.lanes, deep = Math.max(1.75, n * .3 + .35), y = Math.max(.42, b.outerMm * MM / 2 + .06, /osfp/.test(d.plug.id) ? .5 : /tap|bnc/.test(d.plug.id) ? .72 : 0), pitch = n > 4 ? .29 : .36, glass = b.kind === 'fiber', back = b.kind === 'pairs' && b.used === 2; // back: one pair sends, the other one answers
+    const z = Array.from({ length: back ? 2 : n }, (_, i) => (i - ((back ? 2 : n) - 1) / 2) * (back ? .55 : pitch) - .12), tips = d.plug.id === 'lc' ? [0] : z, colors = glass && b.count === 2, wide = n === 1 && !back ? (y > .5 ? 26 : 17) : back ? 18 : n > 4 ? 8 : 11;
+    const lines = z.map((v, i) => { const r = row(c.id, 7 + 5 * i), s = (back && i ? -1 : 1) * PX * (d.velocity?.c ?? .7); return new Links([colors ? [[-W + .7, y, v], [W - .7, y, v]] : [[-w, y, v], [w, y, v]]], glass ? 'fibre' : 'ink', { width: wide, dash: [0, 0], pulse: [0, 0, 0], hidden: .25, wave: { bits: pack(r.cells), cell: cell(c.baud) * (r.carrier ? 5 : 1), carrier: r.carrier, speed: s, stroke: n > 4 ? 1.1 : 1.5 } }); });
+    return { deep, high: y + .75, parts: [at(end(d, -1, tips), -w, y, 0), at(end(d, 1, tips.map(v => -v)), w, y, 0), ...lines, ...(colors ? [new Links(z.flatMap(v => [-1, 1].map(s => [[s * W, y, .205], [s * (W - .7), y, v]])), 'fibre', { width: 1.4, pulse: [0, 0, 0], hidden: 0 })] : [])] };
   };
 }

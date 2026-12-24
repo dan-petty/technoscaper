@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { AIR } from './air.js'; import { row } from './linecode.js'; import { radii } from '../parts/plugs.js'; import { inside } from '../parts/air.js';
+import { AIR } from './air.js'; import { row } from './linecode.js'; import { radii } from '../parts/plugs.js'; import { ahead, inside } from '../parts/air.js';
 const read = f => JSON.parse(fs.readFileSync(new URL(`../../data/${f}.json`, import.meta.url))), files = { cables: read('signals/cables'), wireless: read('signals/wireless') }, air = Object.fromEntries(files.wireless.items.map(d => [d.id, d]));
 const techs = new Set(fs.readdirSync(new URL('../../data/tech/', import.meta.url)).filter(f => f.endsWith('.json')).flatMap(f => { const d = read(`tech/${f.slice(0, -5)}`); return (d.technologies || d.items || (Array.isArray(d) ? d : [])).map(t => t.id); }));
 for (const [id, file] of Object.entries(files)) test(`${id}: each item has its facts, and each fact its source`, () => {
@@ -17,3 +17,13 @@ test('Wi-Fi 7 fills 320 MHz with pieces of 20 MHz; 5G has three slots down for o
 test('a block that passes the end comes in again at the start', () => { const l = [...inside([{ t: [.9, 1], f: [0, 1], w: 1, h: 1, who: 0 }], .05)].map(x => [x.p, x.q, ...x.f].map(v => +v.toFixed(3))); assert.deepEqual(l, [[.95, 1, 0, .5], [0, .05, .5, 1]]); });
 test('a burst of ultra-wideband sits in the first two places of a half symbol', () => { const { blocks } = AIR.uwb(air.uwb); const p = blocks.map((b, i) => Math.round((b.t[0] * blocks.length - i) * 8)); assert.ok(p.every(v => [0, 1, 4, 5].includes(v)), String(p)); assert.ok(new Set(p).size > 2); });
 test('each reach over the air says what kind of number it is', () => { for (const d of files.wireless.items) assert.match(d.reach.kind, /^(typical|product|design|measured|calculated|height)$/, d.id); });
+test('what is sent first arrives first', () => { // at a line across the lane, while the blocks move toward the receiver
+  const first = (blocks, at = .999) => { for (let s = 0; s < 1; s += .001) for (const { b, p, q } of inside(blocks, s)) if (p <= at && at < q) return b; };
+  const wifi = AIR['wifi-1999'](air['wifi-1999']).blocks, sent = [...wifi].sort((a, b) => a.t[0] - b.t[0])[0], got = first(ahead(wifi)); assert.deepEqual([1 - got.t[1], got.who].map(v => +v.toFixed(6)), [sent.t[0], sent.who].map(v => +v.toFixed(6)));
+  const slide = []; for (let s = 0; s < .1; s += .002) for (const { p, q, f } of inside(ahead(AIR.lorawan(air.lorawan).blocks), s)) if (p <= .8 && .8 < q) slide.push(f[0] + (f[1] - f[0]) * (.8 - p) / (q - p)); assert.ok(slide.slice(1).filter((v, i) => v > slide[i]).length > slide.length * .7, 'a chirp of LoRa rises');
+});
+test('each text over the air holds its number', () => {
+  const U = { cm: .01, m: 1, km: 1e3, kHz: 1e3, MHz: 1e6, GHz: 1e9, 'bit/s': 1, 'kbit/s': 1e3, 'Mbit/s': 1e6, 'Gbit/s': 1e9 }, dbm = { dBm: n => n, W: n => 10 * Math.log10(n * 1e3), mW: n => 10 * Math.log10(n) };
+  const all = (text, units) => [...text.matchAll(/(-?[\d,]*\.?\d+)(?: to [\d.]+)? ?(cm|km|m|kHz|MHz|GHz|[kMG]?bit\/s|dBm|mW|W)\b/g)].filter(m => units.test(m[2])).map(m => { const n = +m[1].replace(/,/g, ''); return dbm[m[2]] ? dbm[m[2]](n) : n * U[m[2]]; });
+  for (const d of files.wireless.items) for (const [k, f, units] of [['reach', 'm', /^(cm|m|km)$/], ['channel', 'hz', /Hz$/], ['speed', 'bps', /bit/], ['power', 'dbm', /dBm|W/]]) if (d[k]) assert.ok(all(d[k].text, units).some(v => (k === 'power' ? Math.abs(v - d[k][f]) < .3 : Math.abs(v / d[k][f] - 1) < .03)), `${d.id} ${k}: ${d[k][f]} is not in "${d[k].text}"`);
+});

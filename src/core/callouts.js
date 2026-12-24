@@ -28,7 +28,7 @@ export class Callouts {
   replan() { this.plan = true; }
   draw(area, still) {
     const E = this.eng, W = this.host.clientWidth, H = this.host.clientHeight, now = performance.now(); this.svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    const on = this.level !== 'off', full = this.level === 'full' && W > 620; this.svg.classList.toggle('short', !full); this.svg.style.display = on ? '' : 'none'; if (!on) return;
+    const on = this.level !== 'off', full = this.level === 'full' && W > 620 && (H > 260 || !this.items?.some(i => i.listed)); /* a row of names needs height; numbers do where a list beside the picture has the names */ this.svg.classList.toggle('short', !full); this.svg.style.display = on ? '' : 'none'; if (!on) return;
     for (const s of this.signs || []) lay(s, E);
     const P = []; for (const i of this.items) { const v = i.at(), p = v && (full || i.n != null) ? E.project(i.lead && !this.plan ? v.clone().add(i.lead) : v) : null; if (p && p.x > 0 && p.y > 0 && p.x < W && p.y < H) P.push({ i, p, v }); else i.g.style.display = i.halo.style.display = 'none'; }
     if (this.plan) { this.plan = false; this.since = now; this.place(P, area, W, H, full); } // the picture of this frame is on the canvas

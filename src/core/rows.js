@@ -6,6 +6,7 @@ export function rowsOf({ eng, calls, panel, changed }, items) {
   const now = () => { const r = rows.find(x => x.open); return r ? +r.dataset.n : null; }, row = n => rows.find(r => +r.dataset.n === n), into = r => { const a = r.getBoundingClientRect(), b = panel.getBoundingClientRect(); if (a.top < b.top || a.bottom > b.bottom) panel.scrollTop += a.top - b.top - Math.max(0, (b.height - a.height) / 2); };
   const rows = items.map(i => { const d = document.createElement('details'), s = document.createElement('summary'), b = document.createElement('b'), w = document.createElement('span'); d.name = 'parts'; d.dataset.n = b.textContent = i.n; w.textContent = i.name; s.append(b, w); d.append(s, ...i.body); d.ontoggle = () => { show(now()); if (d.open) into(d); changed?.(now()); }; s.onpointerenter = () => show(i.n); s.onpointerleave = () => show(now()); return d; });
   const num = d => d?.n ?? d?.item?.n; /* a part, or its label */ return { rows, ways: {
+    shown: () => { const r = row(now()); if (r) { show(now()); into(r); } },
     point: d => show(num(d) ?? now(), d?.node), // the pointer is on a part, or on nothing
     hint: d => (row(num(d)) && num(d) !== now() ? 'Click to open it in the list.' : null),
     choose: d => { const r = row(num(d)); if (!r || (r.open && d.enter)) return false; r.open = !r.open; return true; }, // the first click opens the row, the next one goes into the part

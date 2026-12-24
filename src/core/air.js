@@ -60,11 +60,11 @@ export const AIR = {
       if (k < 3) out.push(block(s / n, (s + .88) / n, f, w * .84, .85, who)); else if (k === 3) { out.push(block(s / n, (s + 10 / sym) / n, f, w * .84, .85, who)); if (i > 3 && i < 8) out.push(block((s + 12 / sym) / n, (s + .98) / n, f, w * .84, .4, 3)); } else if (i > 2 && i < 10) out.push(block(s / n, (s + .88) / n, f, w * .84, .45, 3)); } }
     return { blocks: out, ms: n * slot, hz: d.channel.hz, rows };
   },
-  // Every millisecond the blocks are dealt out again. In the middle, the sync signal comes back every five milliseconds.
+  // Every millisecond the blocks are dealt out again. One drawn piece is 4 blocks wide (180 kHz each, with the edge of the channel) and 2 blocks long.
   lte(d) {
     const ms = 2 * num(d, 'frameLength'), turns = ms / (2 * num(d, 'slotLength')), rows = 25 /* the base station deals them out by fours */, w = 2 / rows * 1, r = random(41), out = [], group = 5; let users = [];
     for (let s = 0; s < turns; s++) { users = users.map(u => (r() < .45 ? Math.floor(r() * 4) - 1 : u)); if (!s) users = Array.from({ length: rows / group }, () => Math.floor(r() * 3)); users.forEach((u, i) => { if (u >= 0) for (let q = 0; q < group; q += 1) { const c = i * group + q; if (q % 5 < 5) out.push(block(s / turns, (s + .84) / turns, (c + .5) * w - 1, w * .8, .8, u)); } }); }
-    return { blocks: out, ms, hz: d.channel.hz, rows };
+    return { blocks: out, ms, hz: d.channel.hz, rows, says: 'One drawn piece is 1 ms long and stands for eight blocks.' };
   },
   // Tones that slide up across the channel: eight equal ones, two and a quarter downwards, then the data: where a slide starts is the message.
   lorawan(d) {
