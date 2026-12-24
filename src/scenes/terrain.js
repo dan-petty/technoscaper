@@ -1,5 +1,7 @@
 // Geometry from the site file: a thin land sheet with a true coastline, the sea, the seabed block and the city.
 // Scene units: 1 = 100 m. Heights are multiplied by `lift`, so that low relief stays readable.
+/** Is a point inside the outline of a building? All in metres. */
+export const holds = (b, x, z) => { let c = false; const p = b.p; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) if ((p[i + 1] > z) !== (p[j + 1] > z) && x < (p[j] - p[i]) * (z - p[i + 1]) / (p[j + 1] - p[i + 1]) + p[i]) c = !c; return c; };
 export function terrain(kit, site, { lift = 2, map } = {}) {
   const { T, KIND, mesh, mergeGeometries } = kit, { nx, nz, step, elev } = site.grid, U = .01, W = site.size[0] * U / 2, D = site.size[1] * U / 2, S = step * U;
   const cell = (i, j) => elev[Math.min(nz - 1, Math.max(0, j)) * nx + Math.min(nx - 1, Math.max(0, i))];
@@ -29,18 +31,20 @@ export function terrain(kit, site, { lift = 2, map } = {}) {
     side([-W, D], [W, D], nx - 1); side([W, D], [W, -D], nz - 1); side([W, -D], [-W, -D], nx - 1); side([-W, -D], [-W, D], nz - 1);
     return kit.group(mesh(g, { kind: KIND.ground, tone: .7, ...hint }), mesh(geo(cut), { kind: KIND.cut, tone: 0 }));
   }
+  /** The height of the roof of a building. */
+  const roof = b => { let y = -Infinity; for (let i = 0; i < b.p.length; i += 2) y = Math.max(y, land(b.p[i] * U, b.p[i + 1] * U)); return y + b.h * U * lift; };
   /** Buildings as one mesh; each has its own id, so the styles draw a line between neighbours. */
   function city(list = site.buildings, hint = {}) {
     const pos = [], nor = [], ids = []; list.forEach((b, k) => {
       let p = []; for (let i = 0; i < b.p.length; i += 2) p.push(new T.Vector2(b.p[i] * U, b.p[i + 1] * U)); if (p.length > 3 && p[0].distanceTo(p.at(-1)) < 1e-5) p.pop(); if (p.length < 3) return; if (T.ShapeUtils.area(p) > 0) p.reverse(); if (p.some(v => Math.abs(v.x) > W || Math.abs(v.y) > D)) return;
+      const yards = (b.i || []).map(r => { const q = []; for (let i = 0; i < r.length; i += 2) q.push(new T.Vector2(r[i] * U, r[i + 1] * U)); if (q[0].distanceTo(q.at(-1)) < 1e-5) q.pop(); if (T.ShapeUtils.area(q) < 0) q.reverse(); return q; }), all = [p, ...yards].flat();
       const hs = p.map(v => land(v.x, v.y)), y0 = Math.min(...hs) - .05, y1 = Math.max(...hs) + b.h * U * lift, put = (v, y, n) => { pos.push(v.x, y, v.y); nor.push(...n); ids.push(k); };
-      for (const f of T.ShapeUtils.triangulateShape(p, [])) { const [a, c, d] = f.map(i => p[i]), s = (c.x - a.x) * (d.y - a.y) - (c.y - a.y) * (d.x - a.x); for (const v of s < 0 ? [a, c, d] : [a, d, c]) put(v, y1, [0, 1, 0]); }
-      p.forEach((a, i) => { const c = p[(i + 1) % p.length], l = Math.hypot(c.x - a.x, c.y - a.y) || 1, m = [(c.y - a.y) / l, 0, -(c.x - a.x) / l]; for (const [v, y] of [[a, y0], [a, y1], [c, y1], [a, y0], [c, y1], [c, y0]]) put(v, y, m); });
+      for (const f of T.ShapeUtils.triangulateShape(p, yards)) { const [a, c, d] = f.map(i => all[i]), s = (c.x - a.x) * (d.y - a.y) - (c.y - a.y) * (d.x - a.x); for (const v of s < 0 ? [a, c, d] : [a, d, c]) put(v, y1, [0, 1, 0]); }
+      for (const r of [p, ...yards]) r.forEach((a, i) => { const c = r[(i + 1) % r.length], l = Math.hypot(c.x - a.x, c.y - a.y) || 1, m = [(c.y - a.y) / l, 0, -(c.x - a.x) / l]; for (const [v, y] of [[a, y0], [a, y1], [c, y1], [a, y0], [c, y1], [c, y0]]) put(v, y, m); });
     });
     const g = geo(pos, nor); g.setAttribute('aId', new T.Float32BufferAttribute(ids, 1)); return mesh(g, { tone: .92, idSpan: list.length, map, ...hint });
   }
   /** A flat [x, z, ...] line in metres to points that lie on a surface. */
   const drape = (flat, on = land, up = .03) => { const out = []; for (let i = 0; i + 3 < flat.length; i += 2) { const a = [flat[i] * U, flat[i + 1] * U], b = [flat[i + 2] * U, flat[i + 3] * U], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / (S * 2))); for (let k = out.length ? 1 : 0; k <= n; k++) { const x = a[0] + (b[0] - a[0]) * k / n, z = a[1] + (b[1] - a[1]) * k / n; out.push([x, on(x, z) + up, z]); } } return out; };
-  const holds = (b, x, z) => { let c = false; const p = b.p; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) if ((p[i + 1] > z) !== (p[j + 1] > z) && x < (p[j] - p[i]) * (z - p[i + 1]) / (p[j + 1] - p[i + 1]) + p[i]) c = !c; return c; };
-  return { holds, W, D, U, lift, height, land, bed, inside, sheet, block, city, drape, mergeGeometries };
+  return { roof, holds, W, D, U, lift, height, land, bed, inside, sheet, block, city, drape, mergeGeometries };
 }

@@ -1,0 +1,1143 @@
+{
+ "id": "adi",
+ "name": "Analog Devices",
+ "ticker": "ADI",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "Analog Devices headquarters",
+  "city": "Wilmington, Massachusetts",
+  "lat": 42.5318,
+  "lon": -71.1476,
+  "ref": 21,
+  "note": "One Analog Way."
+ },
+ "summary": "Analog Devices makes chips that connect the physical world to computers, in its own factories and in those of partners.",
+ "quirk": {
+  "text": "In 2003, Analog Devices described a gyroscope chip that senses a silicon beam moving only 16 femtometers. That is much less than the width of one atom.",
+  "ref": 9
+ },
+ "figures": {
+  "revenue": {
+   "value": 15179047000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-10-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "capex": {
+   "value": 732910000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-10-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "property-net": {
+   "value": 3537488000,
+   "unit": "USD",
+   "period": "2026-10-31, end of FY2026",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "research-development": {
+   "value": 2084560000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-10-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "employees": {
+   "value": 24800,
+   "unit": "people",
+   "period": "2026-10-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": "The report says approximately 24,800; about 14,500 are engineers."
+  },
+  "electricity-total": {
+   "value": 663000,
+   "unit": "MWh/year",
+   "period": "FY2025, ended 2025-11-01",
+   "basis": "reported",
+   "ref": 2,
+   "note": "The report prints 663 GWh. It includes the plant in Penang, which ADI sold in May 2026."
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": null
+ },
+ "components": [
+  {
+   "id": "electricity",
+   "name": "Electricity use",
+   "layer": "energy",
+   "what": "All electricity that ADI used in its factories, laboratories and offices in one fiscal year.",
+   "how": "ADI says that it covered all electricity of its factories with renewable power at the end of 2025. The average for the full year was 67%.",
+   "icon": "transformer",
+   "size": {
+    "value": 663000,
+    "unit": "MWh/year",
+    "measure": "Electricity that ADI used; printed as 663 GWh",
+    "asOf": "FY2025, ended 2025-11-01",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 117,
+     "unit": "GWh/year",
+     "measure": "Energy from burned fuel, in addition to electricity",
+     "asOf": "FY2025, ended 2025-11-01",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 217000,
+     "unit": "MWh/year",
+     "measure": "Part that is not renewable; printed as 217 GWh",
+     "asOf": "FY2025, ended 2025-11-01",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "renewable-power",
+     "why": "covers part of the use"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "renewable-power",
+   "name": "Direct renewable power",
+   "layer": "energy",
+   "what": "Renewable electricity that ADI makes on its sites or buys with a contract or a green tariff.",
+   "how": "ADI also bought certificates for another 180 GWh. A certificate proves that a wind or solar plant somewhere made the electricity.",
+   "icon": "solar",
+   "size": {
+    "value": 264000,
+    "unit": "MWh/year",
+    "measure": "Direct renewable electricity; printed as 264 GWh",
+    "asOf": "FY2025, ended 2025-11-01",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 180000,
+     "unit": "MWh/year",
+     "measure": "Separate certificates; printed as 180 GWh",
+     "asOf": "FY2025, ended 2025-11-01",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "us-solar",
+     "why": "adds certificates"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "us-solar",
+   "name": "Two US solar projects",
+   "layer": "energy",
+   "what": "Two large solar plants in the United States that ADI helps to pay for. Other companies build them.",
+   "how": "ADI expects certificates for this quantity each year for ten years, about half from each plant. They cover the electricity in the United States that is not renewable.",
+   "icon": "solar",
+   "size": {
+    "value": 300000,
+    "unit": "MWh/year",
+    "measure": "Certificates that ADI expects each year",
+    "asOf": "2025",
+    "basis": "estimate",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "distributors",
+   "name": "Distributors",
+   "layer": "network",
+   "what": "Dealers that buy chips from ADI and sell them to many smaller customers. More than half of the revenue goes this way.",
+   "how": null,
+   "icon": "pallet",
+   "size": {
+    "value": 8668914000,
+    "unit": "USD/year",
+    "measure": "Revenue through distributors",
+    "asOf": "FY2026, ended 2026-10-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "limerick",
+     "why": "has a distribution warehouse"
+    },
+    {
+     "to": "chonburi",
+     "why": "has a warehouse"
+    },
+    {
+     "to": "cavite",
+     "why": "has a warehouse"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "direct-sales",
+   "name": "Direct customers",
+   "layer": "network",
+   "what": "Large customers that buy directly from ADI.",
+   "how": null,
+   "icon": "cart",
+   "size": {
+    "value": 6265033000,
+    "unit": "USD/year",
+    "measure": "Revenue from direct customers",
+    "asOf": "FY2026, ended 2026-10-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "limerick",
+     "why": "has a distribution warehouse"
+    },
+    {
+     "to": "chonburi",
+     "why": "has a warehouse"
+    },
+    {
+     "to": "cavite",
+     "why": "has a warehouse"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "foundries",
+   "name": "Outside chip factories",
+   "layer": "network",
+   "what": "Factories of other companies, such as TSMC. They make more than half of the wafers that ADI needs.",
+   "how": "A long-term agreement gives ADI capacity in a TSMC factory in Kumamoto, Japan. It is for finer circuits, such as car video links and wireless battery control.",
+   "icon": "wafer",
+   "size": {
+    "value": 50,
+    "unit": "percent",
+    "measure": "Share of wafers from outside; the report says more than half",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Kumamoto, Japan (TSMC)",
+     "lat": 32.79,
+     "lon": 130.74,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "wilmington",
+   "name": "Wilmington headquarters",
+   "layer": "sites",
+   "what": "The head office in Massachusetts. A chip factory, test rooms and engineering teams are on the same site.",
+   "how": null,
+   "icon": "building",
+   "size": {
+    "value": 826000,
+    "unit": "square feet",
+    "measure": "Floor area of the site",
+    "asOf": "2026-10-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Wilmington, Massachusetts, USA",
+     "lat": 42.5465,
+     "lon": -71.1737,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "powers the machines"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "limerick",
+   "name": "Limerick chip factory",
+   "layer": "sites",
+   "what": "The European chip factory, in Ireland. It opened in 1977 as the first semiconductor site in the country.",
+   "how": "In 2023, ADI announced a new building of 45,000 square feet for 630 million euros. The plan is to make three times as many wafers in Europe.",
+   "icon": "factory",
+   "size": {
+    "value": 708500,
+    "unit": "square feet",
+    "measure": "Floor area of the site",
+    "asOf": "2026-10-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Limerick, Ireland",
+     "lat": 52.6613,
+     "lon": -8.6301,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "powers the machines"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "beaverton",
+   "name": "Beaverton chip factory",
+   "layer": "sites",
+   "what": "A chip factory in Oregon, built in 1978. In 2023, ADI said that it made more wafers than any other ADI factory.",
+   "how": "In 2023, ADI announced more than 1 billion dollars to extend it to a clean room of about 118,000 square feet. The added capacity is for chips with lines of 180 nanometers and wider.",
+   "icon": "factory",
+   "size": {
+    "value": 458000,
+    "unit": "square feet",
+    "measure": "Floor area of the site",
+    "asOf": "2026-10-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 118000,
+     "unit": "square feet",
+     "measure": "Clean room size that the extension leads to, about",
+     "asOf": "2023-07",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [
+    {
+     "name": "Beaverton, Oregon, USA",
+     "lat": 45.4872,
+     "lon": -122.8038,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "powers the machines"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "camas",
+   "name": "Camas chip factory",
+   "layer": "sites",
+   "what": "A chip factory in the state of Washington. ADI wants to double its capacity by the end of 2027.",
+   "how": null,
+   "icon": "factory",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "Camas, Washington, USA",
+     "lat": 45.5863,
+     "lon": -122.4033,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "powers the machines"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "cavite",
+   "name": "Cavite test factory",
+   "layer": "sites",
+   "what": "The largest building site of ADI, in the Philippines. Machines test the chips on the wafer and again in the finished package.",
+   "how": null,
+   "icon": "robot",
+   "size": {
+    "value": 1486000,
+    "unit": "square feet",
+    "measure": "Floor area of the site",
+    "asOf": "2026-10-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Cavite province, Philippines",
+     "lat": 14.2854,
+     "lon": 120.8543,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "limerick",
+     "why": "gets finished wafers"
+    },
+    {
+     "to": "beaverton",
+     "why": "gets finished wafers"
+    },
+    {
+     "to": "foundries",
+     "why": "gets finished wafers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "chonburi",
+   "name": "Chonburi test factory",
+   "layer": "sites",
+   "what": "The test factory in Thailand, with solar panels on the roof.",
+   "how": "The chip tests need liquid nitrogen. This was the first chip site in Thailand to use a type that is made with less carbon.",
+   "icon": "robot",
+   "size": {
+    "value": 744000,
+    "unit": "square feet",
+    "measure": "Floor area of the site",
+    "asOf": "2026-10-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Chonburi province, Thailand",
+     "lat": 13.1857,
+     "lon": 101.1211,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "limerick",
+     "why": "gets finished wafers"
+    },
+    {
+     "to": "beaverton",
+     "why": "gets finished wafers"
+    },
+    {
+     "to": "foundries",
+     "why": "gets finished wafers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "gyroscope",
+   "name": "MEMS gyroscope",
+   "layer": "hardware",
+   "what": "A chip with moving parts that senses rotation. Tiny silicon beams vibrate, and rotation pushes them to one side.",
+   "how": "The first ADXRS chips could sense a beam that moved 16 femtometers. This works only because the amplifier is on the same chip as the beams.",
+   "icon": "gear",
+   "size": {
+    "value": 16,
+    "unit": "femtometers",
+    "measure": "Smallest beam motion that the ADXRS electronics sense",
+    "asOf": "2003",
+    "basis": "reported",
+    "ref": 9
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    9,
+    0
+   ]
+  },
+  {
+   "id": "apollo",
+   "name": "AD9084 radio converter",
+   "layer": "hardware",
+   "what": "A chip, also called Apollo, that turns fast radio signals into numbers and back. An FPGA chip then processes the numbers.",
+   "how": "The chip has two halves. Each half can send its data to the FPGA over up to 12 fast serial lanes.",
+   "icon": "chip",
+   "size": {
+    "value": 24,
+    "unit": "lanes",
+    "measure": "Fast serial lanes in the largest mode of the design",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 11
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "hdl-designs",
+     "why": "has an open FPGA design"
+    },
+    {
+     "to": "drivers",
+     "why": "drives converter chips"
+    }
+   ],
+   "status": null,
+   "refs": [
+    11
+   ]
+  },
+  {
+   "id": "max78000",
+   "name": "MAX78000 AI chip",
+   "layer": "hardware",
+   "what": "A microcontroller that runs a neural network on a small battery. It can find a word in speech or a face in a picture.",
+   "how": "It has 64 small processors that work at the same time. Each one has its own memory for the numbers of the model.",
+   "icon": "chip",
+   "size": {
+    "value": 64,
+    "unit": "processors",
+    "measure": "Parallel processors in the AI part",
+    "asOf": "2024-11",
+    "basis": "reported",
+    "ref": 13
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "ai-model-tools",
+     "why": "runs these models"
+    },
+    {
+     "to": "codefusion",
+     "why": "programmed with it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12,
+    13,
+    14
+   ]
+  },
+  {
+   "id": "pluto",
+   "name": "PlutoSDR learning radio",
+   "layer": "hardware",
+   "what": "A radio in a small box for students. Software decides which signals it receives and sends.",
+   "how": "It covers 325 to 3,800 MHz and gets its power from a USB port. The same open library, libiio, connects it to a computer.",
+   "icon": "mast",
+   "size": {
+    "value": 61.44,
+    "unit": "million samples/second",
+    "measure": "Highest sample rate",
+    "asOf": "2021-10",
+    "basis": "reported",
+    "ref": 15
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "drivers",
+     "why": "uses libiio"
+    }
+   ],
+   "status": null,
+   "refs": [
+    15,
+    18,
+    22
+   ]
+  },
+  {
+   "id": "gmsl",
+   "name": "GMSL car video link",
+   "layer": "hardware",
+   "what": "Pairs of chips that send camera and screen video through one cable in a car.",
+   "how": "More than 25 car makers use it. In 2025, ADI and other companies started a group that makes the link an open standard, OpenGMSL.",
+   "icon": "cable",
+   "size": {
+    "value": 1000000000,
+    "unit": "chips",
+    "measure": "GMSL chips shipped; the source says over 1 billion",
+    "asOf": "2025-06",
+    "basis": "reported",
+    "ref": 19
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "foundries",
+     "why": "Kumamoto capacity also serves GMSL"
+    }
+   ],
+   "status": null,
+   "refs": [
+    19,
+    7
+   ]
+  },
+  {
+   "id": "codefusion",
+   "name": "CodeFusion Studio",
+   "layer": "platform",
+   "what": "The open-source programming environment for ADI microcontrollers and signal processors. It works in Visual Studio Code.",
+   "how": "It checks if an AI model fits on the chip, then builds the code. A preview function lets an AI agent join a live debug session through MCP.",
+   "icon": "code",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    16,
+    0
+   ]
+  },
+  {
+   "id": "drivers",
+   "name": "no-OS and libiio",
+   "layer": "platform",
+   "what": "Open-source software that connects ADI chips to a computer. no-OS works without an operating system; libiio works with Linux.",
+   "how": "Most ADI parts work beside a processor of another company. So the same driver must run on many types of processor.",
+   "icon": "function",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    17,
+    18
+   ]
+  },
+  {
+   "id": "ltspice",
+   "name": "LTspice",
+   "layer": "platform",
+   "what": "A free program that simulates an electronic circuit before an engineer builds it.",
+   "how": "It came from Linear Technology, a company that ADI bought. It includes models of ADI parts.",
+   "icon": "chart",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    20
+   ]
+  },
+  {
+   "id": "hdl-designs",
+   "name": "HDL design library",
+   "layer": "data",
+   "what": "A public library of FPGA designs for ADI converter boards. Customers can use them as a start for their own product.",
+   "how": "The designs are in Verilog or VHDL. They run on FPGA boards from AMD Xilinx and Intel.",
+   "icon": "code",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "ai-model-tools",
+   "name": "AI models for MAX78000",
+   "layer": "data",
+   "what": "Example models, data loaders and training tools for the small AI chip.",
+   "how": "You train the model with PyTorch. A second tool converts the model into C code for the chip.",
+   "icon": "model",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    13,
+    14
+   ]
+  },
+  {
+   "id": "industrial",
+   "name": "Industrial chips",
+   "layer": "product",
+   "what": "Chips for factories, test machines, medical devices, defense and energy. This is the largest market of ADI.",
+   "how": null,
+   "icon": "robot",
+   "size": {
+    "value": 7453059000,
+    "unit": "USD/year",
+    "measure": "Revenue from the industrial market",
+    "asOf": "FY2026, ended 2026-10-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "beaverton",
+     "why": "serves this market"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "automotive",
+   "name": "Car chips",
+   "layer": "product",
+   "what": "Chips for batteries, cameras, screens and sound in cars.",
+   "how": null,
+   "icon": "car",
+   "size": {
+    "value": 3724729000,
+    "unit": "USD/year",
+    "measure": "Revenue from the automotive market",
+    "asOf": "FY2026, ended 2026-10-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "gmsl",
+     "why": "moves camera video"
+    },
+    {
+     "to": "beaverton",
+     "why": "serves this market"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "communications",
+   "name": "Data center and radio chips",
+   "layer": "product",
+   "what": "Chips for AI data centers, mobile networks and optical links. Revenue rose by 74% in one year.",
+   "how": "In July 2026, ADI bought Empower Semiconductor. It makes small voltage regulators that bring power to AI processors.",
+   "icon": "mast",
+   "size": {
+    "value": 2374003000,
+    "unit": "USD/year",
+    "measure": "Revenue from the communications market",
+    "asOf": "FY2026, ended 2026-10-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "beaverton",
+     "why": "serves this market"
+    },
+    {
+     "to": "apollo",
+     "why": "converts radio signals"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    6,
+    3
+   ]
+  },
+  {
+   "id": "consumer",
+   "name": "Consumer chips",
+   "layer": "product",
+   "what": "Chips for phones, watches, earphones and audio equipment.",
+   "how": null,
+   "icon": "headset",
+   "size": {
+    "value": 1627256000,
+    "unit": "USD/year",
+    "measure": "Revenue from the consumer market",
+    "asOf": "FY2026, ended 2026-10-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "beaverton",
+     "why": "serves this market"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    3
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "TSMC",
+   "kind": "buys",
+   "what": "Wafers for ADI chips",
+   "asOf": "2026",
+   "ref": 0
+  },
+  {
+   "to": "ASE",
+   "kind": "buys",
+   "what": "Packaging and tests in Penang, per 2025 plan",
+   "asOf": "2025",
+   "ref": 5
+  },
+  {
+   "to": "nvidia",
+   "kind": "builds-with",
+   "what": "Sensor and motor parts for humanoid robots",
+   "asOf": "2025",
+   "ref": 8
+  },
+  {
+   "to": "amd",
+   "kind": "builds-with",
+   "what": "Reference designs for Xilinx FPGA boards",
+   "asOf": "2026",
+   "ref": 10
+  },
+  {
+   "to": "intel",
+   "kind": "builds-with",
+   "what": "Reference designs for Intel FPGA boards",
+   "asOf": "2026",
+   "ref": 10
+  },
+  {
+   "to": "qualcomm",
+   "kind": "builds-with",
+   "what": "Open standard for video links in cars",
+   "asOf": "2025",
+   "ref": 19
+  },
+  {
+   "to": "Cornell Lab of Ornithology",
+   "kind": "builds-with",
+   "what": "Sound recorder for wild animals",
+   "asOf": "2026",
+   "ref": 2
+  }
+ ],
+ "refs": [
+  {
+   "title": "2026 Annual Report on Form 10-K",
+   "publisher": "Analog Devices",
+   "url": "https://investor.analog.com/static-files/8be4db8c-5ca1-4fe1-9f72-2a498228f414",
+   "kind": "filing",
+   "date": "2026-11",
+   "supports": "Revenue by market and channel, sites, employees, foundries, products",
+   "opened": true
+  },
+  {
+   "title": "Company facts, CIK 0000006281",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000006281.json",
+   "kind": "filing",
+   "date": "2026-11",
+   "supports": "Exact figures of the 2026 annual report",
+   "opened": true
+  },
+  {
+   "title": "2025 ESG Report",
+   "publisher": "Analog Devices",
+   "url": "https://www.analog.com/media/en/company-csr/2025-esg-report.pdf",
+   "kind": "report",
+   "date": "2026-07",
+   "supports": "Electricity, renewable sources, factory projects, Cornell recorder",
+   "opened": true
+  },
+  {
+   "title": "Analog Devices invests more than $1 billion in Oregon",
+   "publisher": "Analog Devices",
+   "url": "https://investor.analog.com/news-releases/news-release-details/analog-devices-invests-more-1-billion-semiconductor-facility",
+   "kind": "press",
+   "date": "2023-07",
+   "supports": "Beaverton clean room, process node and history",
+   "opened": true
+  },
+  {
+   "title": "ADI announces 630 million euro investment in Limerick",
+   "publisher": "Analog Devices",
+   "url": "https://www.analog.com/en/newsroom/press-releases/2023/5-15-23-adi-announces-investment-in-next-gen-semiconductor-facility-in-limerick.html",
+   "kind": "press",
+   "date": "2023-05",
+   "supports": "New Limerick building and European wafer capacity",
+   "opened": true
+  },
+  {
+   "title": "ASE and ADI announce strategic collaboration",
+   "publisher": "Analog Devices",
+   "url": "https://www.analog.com/en/newsroom/press-releases/2025/10-21-2025-ase-adi-announce-strategic-collaboration.html",
+   "kind": "press",
+   "date": "2025-10",
+   "supports": "ASE buys the Penang plant and signs a supply agreement",
+   "opened": true
+  },
+  {
+   "title": "ADI completes acquisition of Empower Semiconductor",
+   "publisher": "Analog Devices",
+   "url": "https://www.analog.com/en/newsroom/press-releases/2026/7-7-26-adi-completes-acquisition-of-empower-semiconductor.html",
+   "kind": "press",
+   "date": "2026-07",
+   "supports": "Power parts for AI processors",
+   "opened": true
+  },
+  {
+   "title": "Analog Devices expands partnership with TSMC",
+   "publisher": "EE Times Asia",
+   "url": "https://www.eetasia.com/analog-devices-expands-partnership-with-tsmc/",
+   "kind": "press",
+   "date": "2024-02",
+   "supports": "Long-term wafer capacity at JASM in Kumamoto",
+   "opened": true
+  },
+  {
+   "title": "ADI adopts NVIDIA Jetson Thor for humanoid robots",
+   "publisher": "Electronics Media",
+   "url": "https://www.electronicsmedia.info/2025/08/28/adi-adopts-nvidia-jetson-thor-to-advance-physical-intelligence-and-reasoning-for-humanoids/",
+   "kind": "press",
+   "date": "2025-08",
+   "supports": "Work with NVIDIA on robot sensors and simulation",
+   "opened": true
+  },
+  {
+   "title": "New iMEMS angular-rate-sensing gyroscope",
+   "publisher": "Analog Devices",
+   "url": "https://www.analog.com/media/en/analog-dialogue/volume-37/number-1/articles/imems-angular-rate-sensing-gyroscope.pdf",
+   "kind": "paper",
+   "date": "2003",
+   "supports": "How the gyroscope works and the smallest motion it senses",
+   "opened": true
+  },
+  {
+   "title": "ADI HDL reference designs repository",
+   "publisher": "Analog Devices",
+   "url": "https://github.com/analogdevicesinc/hdl",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "FPGA designs for AMD Xilinx and Intel boards",
+   "opened": true
+  },
+  {
+   "title": "AD9084-EBZ HDL project",
+   "publisher": "Analog Devices",
+   "url": "https://analogdevicesinc.github.io/hdl/projects/ad9084_ebz/index.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "How the Apollo converter chip connects to an FPGA",
+   "opened": true
+  },
+  {
+   "title": "MAX78000 and MAX78002 documentation",
+   "publisher": "Analog Devices",
+   "url": "https://github.com/analogdevicesinc/MaximAI_Documentation",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "AI microcontroller for small batteries and its guides",
+   "opened": true
+  },
+  {
+   "title": "ai8x-training README",
+   "publisher": "Analog Devices",
+   "url": "https://raw.githubusercontent.com/analogdevicesinc/ai8x-training/develop/README.md",
+   "kind": "repository",
+   "date": "2024-11",
+   "supports": "Training of models and the 64 processors of the chip",
+   "opened": true
+  },
+  {
+   "title": "L3U-net: low-latency image segmentation",
+   "publisher": "arXiv",
+   "url": "https://arxiv.org/abs/2203.16528",
+   "kind": "paper",
+   "date": "2022-03",
+   "supports": "Image model on a MAX78000 at ten frames per second",
+   "opened": true
+  },
+  {
+   "title": "ADALM-PLUTO overview",
+   "publisher": "Analog Devices Wiki",
+   "url": "https://wiki.analog.com/university/tools/pluto",
+   "kind": "docs",
+   "date": "2021-10",
+   "supports": "Radio range and speed of the learning module",
+   "opened": true
+  },
+  {
+   "title": "CodeFusion Studio repository",
+   "publisher": "Analog Devices",
+   "url": "https://github.com/analogdevicesinc/codefusion-studio",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Programming environment, AI tools and debug assistant",
+   "opened": true
+  },
+  {
+   "title": "no-OS repository",
+   "publisher": "Analog Devices",
+   "url": "https://github.com/analogdevicesinc/no-OS",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Drivers for systems without an operating system",
+   "opened": true
+  },
+  {
+   "title": "libiio repository",
+   "publisher": "Analog Devices",
+   "url": "https://github.com/analogdevicesinc/libiio",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Library for sensors and converters on Linux",
+   "opened": true
+  },
+  {
+   "title": "OpenGMSL Association announces formation",
+   "publisher": "OpenGMSL Association",
+   "url": "https://www.opengmsl.org/news/opengmsl-association-announces-formation/",
+   "kind": "press",
+   "date": "2025-06",
+   "supports": "Number of GMSL chips, car makers and the open standard",
+   "opened": true
+  },
+  {
+   "title": "LTspice",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/LTspice",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Free circuit simulator, now from Analog Devices",
+   "opened": true
+  },
+  {
+   "title": "Way 214114859, Analog Devices",
+   "publisher": "OpenStreetMap",
+   "url": "https://api.openstreetmap.org/api/0.6/way/214114859/full.json",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the headquarters building in Wilmington",
+   "opened": true
+  },
+  {
+   "title": "ADALM-PLUTO for end users",
+   "publisher": "Analog Devices Wiki",
+   "url": "https://wiki.analog.com/university/tools/pluto/users",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Control of the radio from a computer with libiio",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "ADI does not publish the number of wafers that its factories make.",
+  "ADI does not publish electricity use for each factory or for its computer rooms.",
+  "The floor area of the Camas factory is not in the 2026 annual report.",
+  "The annual report lists only the important sites, so a total floor area is not public.",
+  "The share of TSMC in the wafers of ADI is not public; the report says only more than half for all outside factories.",
+  "There is no data here on battery control chips, isolators or LTspice.",
+  "The electricity for fiscal 2026 is not published yet; the figure is for fiscal 2025 and includes the plant in Penang.",
+  "The revenue of single products, such as gyroscopes or GMSL chips, is not public.",
+  "The sale of the Penang plant is complete, but the start of the planned supply agreement with ASE is not on a page that we could open."
+ ]
+}

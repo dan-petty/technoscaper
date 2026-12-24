@@ -1,0 +1,1333 @@
+{
+ "id": "lam",
+ "name": "Lam Research",
+ "ticker": "LRCX",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "Lam Research head office",
+  "city": "Fremont, California",
+  "lat": 37.4886,
+  "lon": -121.957,
+  "ref": 0
+ },
+ "summary": "Lam Research makes the machines that cut tiny holes and lines into silicon wafers, add thin layers and clean the wafers.",
+ "quirk": {
+  "text": "In a virtual etch test by Lam, AI alone beat the best engineer in under 5% of tries. The engineer followed by AI cut the cost in half.",
+  "ref": 24
+ },
+ "figures": {
+  "revenue": {
+   "value": 23232690000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-06-28",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "capex": {
+   "value": 966405000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-06-28",
+   "basis": "reported",
+   "ref": 1,
+   "note": "Includes the purchase of intangible assets."
+  },
+  "property-net": {
+   "value": 2936003000,
+   "unit": "USD",
+   "period": "2026-06-28, end of FY2026",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "research-development": {
+   "value": 2375873000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-06-28",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "employees": {
+   "value": 23300,
+   "unit": "people",
+   "period": "2026-08-04",
+   "basis": "reported",
+   "ref": 28,
+   "note": "About 23,300 regular full-time employees. The slides of the company say about 22,400 on 2026-06-28."
+  },
+  "electricity-total": null,
+  "electricity-datacentres": null,
+  "floor-area-total": null
+ },
+ "components": [
+  {
+   "id": "renewable-power",
+   "name": "Renewable electricity",
+   "layer": "energy",
+   "what": "More than half of the electricity of Lam came from renewable sources in 2024. The goal is 100% by 2030.",
+   "how": null,
+   "icon": "plug",
+   "size": {
+    "value": 55,
+    "unit": "% of electricity",
+    "measure": "Renewable share of all electricity",
+    "asOf": "2024",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "solar-power",
+     "why": "counts as renewable electricity"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4
+   ]
+  },
+  {
+   "id": "solar-power",
+   "name": "Solar panels at Lam sites",
+   "layer": "energy",
+   "what": "Solar panels at several sites of the company.",
+   "how": null,
+   "icon": "solar",
+   "size": {
+    "value": 5500,
+    "unit": "MWh/year",
+    "measure": "Solar electricity made worldwide; printed as 5.5 million kWh",
+    "asOf": "2023",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    7
+   ]
+  },
+  {
+   "id": "villach-solar",
+   "name": "Solar roof in Villach",
+   "layer": "energy",
+   "what": "Solar panels at the plant in Villach, Austria.",
+   "how": null,
+   "icon": "solar",
+   "size": {
+    "value": 699.72,
+    "unit": "kWp",
+    "measure": "Highest power of the panels",
+    "asOf": "2018-10",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [
+    {
+     "value": 2499,
+     "unit": "modules",
+     "measure": "Solar modules",
+     "asOf": "2018-10",
+     "basis": "reported",
+     "ref": 8
+    }
+   ],
+   "places": [
+    {
+     "name": "Villach, Austria",
+     "lat": 46.6167,
+     "lon": 13.85,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    8
+   ]
+  },
+  {
+   "id": "site-network",
+   "name": "Main locations",
+   "layer": "network",
+   "what": "The main offices, labs and factories. They are in the United States, Austria, India, Korea, Malaysia and Taiwan.",
+   "how": "Lam also has smaller offices for sales and service in the regions of its customers.",
+   "icon": "globe",
+   "size": {
+    "value": 14,
+    "unit": "locations",
+    "measure": "Main locations that Lam names",
+    "asOf": "2026-07",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Fremont, California",
+     "lat": 37.4886,
+     "lon": -121.957,
+     "kind": "office"
+    },
+    {
+     "name": "Livermore, California",
+     "lat": 37.6821,
+     "lon": -121.7681,
+     "kind": "factory"
+    },
+    {
+     "name": "Tualatin, Oregon",
+     "lat": 45.3809,
+     "lon": -122.7694,
+     "kind": "factory"
+    },
+    {
+     "name": "Sherwood, Oregon",
+     "lat": 45.3569,
+     "lon": -122.8404,
+     "kind": "factory"
+    },
+    {
+     "name": "Springfield, Ohio",
+     "lat": 39.9234,
+     "lon": -83.8101,
+     "kind": "factory"
+    },
+    {
+     "name": "Eaton, Ohio",
+     "lat": 39.7439,
+     "lon": -84.6365,
+     "kind": "factory"
+    },
+    {
+     "name": "Villach, Austria",
+     "lat": 46.6167,
+     "lon": 13.85,
+     "kind": "factory"
+    },
+    {
+     "name": "Yongin, South Korea",
+     "lat": 37.2406,
+     "lon": 127.1786,
+     "kind": "office"
+    },
+    {
+     "name": "Taoyuan, Taiwan",
+     "lat": 24.993,
+     "lon": 121.301,
+     "kind": "office"
+    },
+    {
+     "name": "Bengaluru, India",
+     "lat": 12.9768,
+     "lon": 77.5901,
+     "kind": "office"
+    },
+    {
+     "name": "Batu Kawan, Malaysia",
+     "lat": 5.2626,
+     "lon": 100.4305,
+     "kind": "factory"
+    },
+    {
+     "name": "Hwaseong, South Korea",
+     "lat": 37.1995,
+     "lon": 126.8313,
+     "kind": "office"
+    },
+    {
+     "name": "Osan, South Korea",
+     "lat": 37.1499,
+     "lon": 127.0775,
+     "kind": "office"
+    },
+    {
+     "name": "Hsinchu, Taiwan",
+     "lat": 24.8066,
+     "lon": 120.9687,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    2,
+    28
+   ]
+  },
+  {
+   "id": "warehouses",
+   "name": "Warehouses and transport",
+   "layer": "network",
+   "what": "Stores for parts and finished machines. Other companies do a part of this work for Lam.",
+   "how": "Lam started to use automated warehouses in 2025. They bring parts to the factories faster.",
+   "icon": "truck",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    28,
+    6
+   ]
+  },
+  {
+   "id": "supplier-orders",
+   "name": "Orders to suppliers",
+   "layer": "network",
+   "what": "Orders for parts and services that Lam has promised to pay. One machine can need thousands of parts.",
+   "how": "Some parts come from only one supplier. A late part can delay a machine.",
+   "icon": "pallet",
+   "size": {
+    "value": 1481195000,
+    "unit": "USD",
+    "measure": "Purchase obligations",
+    "asOf": "2026-06-28",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 1056893000,
+     "unit": "USD",
+     "measure": "Part that is due in 12 months",
+     "asOf": "2026-06-28",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    28,
+    5
+   ]
+  },
+  {
+   "id": "fremont-campus",
+   "name": "Fremont head office",
+   "layer": "sites",
+   "what": "The head office and research site. A second large site is in Livermore, also in California.",
+   "how": "Lam owns most of the buildings at both sites.",
+   "icon": "building",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "Fremont, California",
+     "lat": 37.4886,
+     "lon": -121.957,
+     "kind": "office"
+    },
+    {
+     "name": "Livermore, California",
+     "lat": 37.6821,
+     "lon": -121.7681,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    28,
+    0
+   ]
+  },
+  {
+   "id": "batu-kawan",
+   "name": "Batu Kawan factory",
+   "layer": "sites",
+   "what": "The largest factory of Lam, in Penang, Malaysia. It opened in 2021.",
+   "how": "Workers assemble and test machines in cleanrooms. Lam prepares a second factory in Malaysia.",
+   "icon": "factory",
+   "size": {
+    "value": 800000,
+    "unit": "square feet",
+    "measure": "Floor area, more than",
+    "asOf": "2021-08",
+    "basis": "estimate",
+    "ref": 12
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Batu Kawan, Malaysia",
+     "lat": 5.2626,
+     "lon": 100.4305,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    12,
+    6,
+    5,
+    28
+   ]
+  },
+  {
+   "id": "tualatin-campus",
+   "name": "Tualatin campus",
+   "layer": "sites",
+   "what": "A large development and factory site near Portland, Oregon. A new office building, Building G, opened in 2025.",
+   "how": null,
+   "icon": "factory",
+   "size": {
+    "value": 120000,
+    "unit": "square feet",
+    "measure": "Floor area of Building G only",
+    "asOf": "2025-11",
+    "basis": "reported",
+    "ref": 11
+   },
+   "more": [
+    {
+     "value": 700,
+     "unit": "workspaces",
+     "measure": "Workspaces in Building G",
+     "asOf": "2025-11",
+     "basis": "reported",
+     "ref": 11
+    },
+    {
+     "value": 65000000,
+     "unit": "USD",
+     "measure": "Cost of Building G",
+     "asOf": "2025-11",
+     "basis": "reported",
+     "ref": 11
+    },
+    {
+     "value": 3000,
+     "unit": "people",
+     "measure": "Employees in the area, about",
+     "asOf": "2026-08",
+     "basis": "estimate",
+     "ref": 10
+    }
+   ],
+   "places": [
+    {
+     "name": "Tualatin, Oregon",
+     "lat": 45.3809,
+     "lon": -122.7694,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    11,
+    10
+   ]
+  },
+  {
+   "id": "tualatin-lab",
+   "name": "New Tualatin lab",
+   "layer": "sites",
+   "what": "A new research lab. Work on the site started in August 2026.",
+   "how": null,
+   "icon": "flask",
+   "size": {
+    "value": 120000,
+    "unit": "square feet",
+    "measure": "Floor area, plan",
+    "asOf": "2026-08",
+    "basis": "estimate",
+    "ref": 10
+   },
+   "more": [
+    {
+     "value": 620000000,
+     "unit": "USD",
+     "measure": "Cost, plan",
+     "asOf": "2026-08",
+     "basis": "estimate",
+     "ref": 10
+    },
+    {
+     "value": 400,
+     "unit": "people",
+     "measure": "New jobs, plan",
+     "asOf": "2026-08",
+     "basis": "estimate",
+     "ref": 10
+    }
+   ],
+   "places": [
+    {
+     "name": "Tualatin, Oregon",
+     "lat": 45.3809,
+     "lon": -122.7694,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    10
+   ]
+  },
+  {
+   "id": "villach-plant",
+   "name": "Villach plant",
+   "layer": "sites",
+   "what": "A site for research and production in Austria. The company rents the building.",
+   "how": null,
+   "icon": "factory",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "Villach, Austria",
+     "lat": 46.6167,
+     "lon": 13.85,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "villach-solar",
+     "why": "gives power to the plant"
+    }
+   ],
+   "status": null,
+   "refs": [
+    28,
+    2
+   ]
+  },
+  {
+   "id": "lab-network",
+   "name": "Research labs",
+   "layer": "sites",
+   "what": "Labs near customers in several countries. Lam plans to spend more than $3 billion on them in five years.",
+   "how": "The plan gives room for over 50% more experiments. In some recent projects with customers, a new process was ready up to 2.5 times faster.",
+   "icon": "flask",
+   "size": {
+    "value": 3000000000,
+    "unit": "USD",
+    "measure": "Planned spending in five years, more than",
+    "asOf": "2026-08",
+    "basis": "reported",
+    "ref": 9
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "tualatin-lab",
+     "why": "adds a lab"
+    }
+   ],
+   "status": null,
+   "refs": [
+    9
+   ]
+  },
+  {
+   "id": "conductor-etch",
+   "name": "Akara and Kiyo etchers",
+   "layer": "hardware",
+   "what": "Machines that cut the shape of transistors into silicon and metal. They use plasma, a gas with electric charge.",
+   "how": "Akara has a solid-state plasma source. The plasma reacts 100 times faster than with earlier sources.",
+   "icon": "wafer",
+   "size": {
+    "value": 40000,
+    "unit": "chambers",
+    "measure": "Conductor etch chambers at customers, more than",
+    "asOf": "2026-07",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "sense-i",
+     "why": "Akara uses this platform"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    14,
+    28
+   ]
+  },
+  {
+   "id": "cryo-etch",
+   "name": "Lam Cryo 3.0",
+   "layer": "hardware",
+   "what": "A very cold etch process for 3D flash memory. It cuts holes that are more than 50 times deeper than they are wide.",
+   "how": "At low temperature the hole keeps almost the same width from top to bottom. The process also uses 40% less energy for each wafer.",
+   "icon": "flask",
+   "size": {
+    "value": 7500,
+    "unit": "chambers",
+    "measure": "Chambers for deep holes that make flash memory, more than",
+    "asOf": "2024-07",
+    "basis": "reported",
+    "ref": 13
+   },
+   "more": [
+    {
+     "value": 1000,
+     "unit": "chambers",
+     "measure": "Part of them that uses cold etch, nearly",
+     "asOf": "2024-07",
+     "basis": "reported",
+     "ref": 13
+    },
+    {
+     "value": 10,
+     "unit": "micrometers",
+     "measure": "Depth of the holes, up to",
+     "asOf": "2024-07",
+     "basis": "reported",
+     "ref": 13
+    },
+    {
+     "value": 5000000,
+     "unit": "wafers",
+     "measure": "Wafers made with Lam cold etch",
+     "asOf": "2024-07",
+     "basis": "reported",
+     "ref": 13
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    13
+   ]
+  },
+  {
+   "id": "altus-halo",
+   "name": "ALTUS Halo",
+   "layer": "hardware",
+   "what": "A machine that fills the smallest wires in a chip with molybdenum. Micron uses it to make flash memory.",
+   "how": "It builds the metal one layer of atoms at a time. Molybdenum needs no extra lining, so more space is left for the metal.",
+   "icon": "wafer",
+   "size": {
+    "value": 50,
+    "unit": "% lower",
+    "measure": "Electrical resistance against tungsten, more than, in most cases; the release says 50% improvement",
+    "asOf": "2025-02",
+    "basis": "reported",
+    "ref": 15
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    15
+   ]
+  },
+  {
+   "id": "vector-teos-3d",
+   "name": "VECTOR TEOS 3D",
+   "layer": "hardware",
+   "what": "A machine that fills the gaps between chips in one package. The film is much thicker than a normal chip layer.",
+   "how": "It can make a crack-free film of more than 30 micrometers in one pass.",
+   "icon": "wafer",
+   "size": {
+    "value": 60,
+    "unit": "micrometers",
+    "measure": "Film thickness in production, up to",
+    "asOf": "2025-09",
+    "basis": "reported",
+    "ref": 16
+   },
+   "more": [
+    {
+     "value": 100,
+     "unit": "micrometers",
+     "measure": "Thickness that is possible, more than",
+     "asOf": "2025-09",
+     "basis": "reported",
+     "ref": 16
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "tualatin-campus",
+     "why": "develops this machine"
+    }
+   ],
+   "status": null,
+   "refs": [
+    16
+   ]
+  },
+  {
+   "id": "sabre-3d",
+   "name": "SABRE 3D copper plating",
+   "layer": "hardware",
+   "what": "A machine that grows copper from a liquid. The copper connects chips that lie on top of each other.",
+   "how": "Another Lam machine, Syndion, first cuts deep holes through the silicon. The copper then fills these holes.",
+   "icon": "tank",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "tualatin-campus",
+     "why": "develops this machine"
+    }
+   ],
+   "status": null,
+   "refs": [
+    28,
+    11
+   ]
+  },
+  {
+   "id": "dextro",
+   "name": "Dextro service robot",
+   "layer": "hardware",
+   "what": "A robot arm on a mobile unit. It does exact maintenance work inside a chip machine, for example it tightens bolts.",
+   "how": "A technician or engineer operates it. Lam says that it fits some parts more than twice as accurately as a person.",
+   "icon": "robot",
+   "size": {
+    "value": 8,
+    "unit": "machine types",
+    "measure": "Types of machine that it can service, about",
+    "asOf": "2026-09",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    5,
+    17
+   ]
+  },
+  {
+   "id": "sense-i",
+   "name": "Sense.i platform",
+   "layer": "platform",
+   "what": "The common base for new etch machines. It takes less floor space for the same work.",
+   "how": "It has sensors in the machine and calibrates itself. This reduces the hours of manual work.",
+   "icon": "gear",
+   "size": {
+    "value": 50,
+    "unit": "% more",
+    "measure": "Etch output for each floor area, more than",
+    "asOf": "2020-03",
+    "basis": "reported",
+    "ref": 20
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    20,
+    14
+   ]
+  },
+  {
+   "id": "semulator3d",
+   "name": "SEMulator3D",
+   "layer": "platform",
+   "what": "Software that builds a virtual chip step by step. Engineers can test a process without a real wafer.",
+   "how": "It uses the physics of each step. Universities in New York and Arizona plan to teach with it.",
+   "icon": "chip",
+   "size": {
+    "value": 3500,
+    "unit": "students",
+    "measure": "Students in a planned five-year program in New York, about",
+    "asOf": "2026-08",
+    "basis": "reported",
+    "ref": 21
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    21,
+    22,
+    23
+   ]
+  },
+  {
+   "id": "dry-resist",
+   "name": "Aether dry resist",
+   "layer": "platform",
+   "what": "A light-sensitive layer that comes from a gas, not from a liquid. Chip factories can use it to print lines with extreme ultraviolet light.",
+   "how": "A chamber adds the layer, and a second dry step removes the unwanted part. It needs five to ten times less raw material than a liquid.",
+   "icon": "flask",
+   "size": {
+    "value": 28,
+    "unit": "nanometers",
+    "measure": "Smallest line distance in the test with imec",
+    "asOf": "2025-01",
+    "basis": "reported",
+    "ref": 19
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    18,
+    19
+   ]
+  },
+  {
+   "id": "lab-experiments",
+   "name": "Lab experiments",
+   "layer": "data",
+   "what": "Results of tests on wafers in the labs. They show which recipe of gas, power and time works best.",
+   "how": null,
+   "icon": "flask",
+   "size": {
+    "value": 1000000,
+    "unit": "experiments/year",
+    "measure": "Experiments in all labs, more than",
+    "asOf": "2026-08",
+    "basis": "reported",
+    "ref": 9
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "lab-network",
+     "why": "runs the experiments"
+    }
+   ],
+   "status": null,
+   "refs": [
+    9
+   ]
+  },
+  {
+   "id": "equipment-data",
+   "name": "Equipment Intelligence",
+   "layer": "data",
+   "what": "Data from sensors in the machines. Software finds patterns in it and adapts the machine.",
+   "how": "The aim is more equal results and fewer stops for service.",
+   "icon": "chart",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "sense-i",
+     "why": "supplies the data"
+    }
+   ],
+   "status": null,
+   "refs": [
+    20,
+    28
+   ]
+  },
+  {
+   "id": "plasma-model",
+   "name": "AI plasma model",
+   "layer": "data",
+   "what": "An AI model that predicts how plasma acts in a chamber. Lam trains it with software of NVIDIA.",
+   "how": "The usual calculation takes days. The model can give its answer in milliseconds.",
+   "icon": "model",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    23
+   ]
+  },
+  {
+   "id": "recipe-game",
+   "name": "Human and AI recipe test",
+   "layer": "data",
+   "what": "A virtual lab where people and algorithms looked for the cheapest good etch recipe. A recipe has 11 settings.",
+   "how": "An expert is better at the start, and the algorithm is better at the end. The best plan uses both in this order.",
+   "icon": "game",
+   "size": {
+    "value": 52000,
+    "unit": "USD",
+    "measure": "Median cost: expert first, algorithm second",
+    "asOf": "2023",
+    "basis": "reported",
+    "ref": 24
+   },
+   "more": [
+    {
+     "value": 105000,
+     "unit": "USD",
+     "measure": "Cost of the best expert alone",
+     "asOf": "2023",
+     "basis": "reported",
+     "ref": 24
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    24
+   ]
+  },
+  {
+   "id": "systems",
+   "name": "New machines",
+   "layer": "product",
+   "what": "New machines that etch wafers, add layers or clean them. Chip factories for memory and for logic buy them.",
+   "how": "Micron, Samsung Electronics, SK hynix and TSMC were the most important customers in FY2026.",
+   "icon": "wafer",
+   "size": {
+    "value": 14885488000,
+    "unit": "USD/year",
+    "measure": "Revenue of systems",
+    "asOf": "FY2026, ended 2026-06-28",
+    "basis": "reported",
+    "ref": 28
+   },
+   "more": [
+    {
+     "value": 5732907000,
+     "unit": "USD/quarter",
+     "measure": "Revenue of systems, newest quarter",
+     "asOf": "Quarter ended 2026-09-27",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "customer-support",
+     "why": "machines need service later"
+    },
+    {
+     "to": "warehouses",
+     "why": "feeds parts to the factories"
+    },
+    {
+     "to": "supplier-orders",
+     "why": "brings parts for new machines"
+    },
+    {
+     "to": "batu-kawan",
+     "why": "builds machines"
+    }
+   ],
+   "status": null,
+   "refs": [
+    28,
+    3
+   ]
+  },
+  {
+   "id": "customer-support",
+   "name": "Service and spare parts",
+   "layer": "product",
+   "what": "Spare parts, service and upgrades for machines at customers. Spare parts are the largest part.",
+   "how": "More than 100,000 chambers of Lam work in chip factories. This group also sells Reliant machines, repaired or new, for older types of chips.",
+   "icon": "headset",
+   "size": {
+    "value": 8347202000,
+    "unit": "USD/year",
+    "measure": "Revenue of customer support and other",
+    "asOf": "FY2026, ended 2026-06-28",
+    "basis": "reported",
+    "ref": 28
+   },
+   "more": [
+    {
+     "value": 2486511000,
+     "unit": "USD/quarter",
+     "measure": "Revenue, newest quarter",
+     "asOf": "Quarter ended 2026-09-27",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 100000,
+     "unit": "chambers",
+     "measure": "Chambers at customers, more than",
+     "asOf": "2026-09",
+     "basis": "reported",
+     "ref": 5
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "site-network",
+     "why": "service teams work from here"
+    },
+    {
+     "to": "dextro",
+     "why": "does service work"
+    },
+    {
+     "to": "equipment-data",
+     "why": "is part of the service offer"
+    }
+   ],
+   "status": null,
+   "refs": [
+    28,
+    3,
+    5
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "TSMC",
+   "kind": "supplies",
+   "what": "Machines and support, supplier award",
+   "asOf": "2026-11",
+   "ref": 27
+  },
+  {
+   "to": "Samsung Electronics",
+   "kind": "supplies",
+   "what": "Chip machines; Samsung is a main customer",
+   "asOf": "FY2026",
+   "ref": 28
+  },
+  {
+   "to": "micron",
+   "kind": "supplies",
+   "what": "Chip machines; Micron is a main customer",
+   "asOf": "FY2026",
+   "ref": 28
+  },
+  {
+   "to": "ibm",
+   "kind": "builds-with",
+   "what": "Research on chips below 1 nanometer",
+   "asOf": "2026-03",
+   "ref": 25
+  },
+  {
+   "to": "nvidia",
+   "kind": "builds-with",
+   "what": "AI models of plasma, faster virtual chips",
+   "asOf": "2026-10",
+   "ref": 23
+  },
+  {
+   "to": "JSR",
+   "kind": "builds-with",
+   "what": "Materials for dry resist and etching",
+   "asOf": "2025-09",
+   "ref": 26
+  },
+  {
+   "to": "Imec",
+   "kind": "builds-with",
+   "what": "Tests of dry resist",
+   "asOf": "2025-01",
+   "ref": 19
+  },
+  {
+   "to": "Arizona State University",
+   "kind": "builds-with",
+   "what": "Course with SEMulator3D from spring 2027",
+   "asOf": "2026-12",
+   "ref": 22
+  },
+  {
+   "to": "NY Creates",
+   "kind": "builds-with",
+   "what": "Planned training for students with SEMulator3D",
+   "asOf": "2026-08",
+   "ref": 21
+  }
+ ],
+ "refs": [
+  {
+   "title": "Lam Research, way 129929554",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/129929554",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the head office at 4650 Cushing Parkway",
+   "opened": true
+  },
+  {
+   "title": "Company facts from 10-K and 10-Q filings, CIK 0000707549",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000707549.json",
+   "kind": "filing",
+   "date": "2026-08",
+   "supports": "Revenue, capital spending, property, research cost and purchase obligations of FY2026",
+   "opened": true
+  },
+  {
+   "title": "June quarter 2026 results, slides",
+   "publisher": "Lam Research",
+   "url": "https://filecache.investorroom.com/mr5ir_lamresearch2/1500/Q4_2026_slides_full_final.pdf",
+   "kind": "report",
+   "date": "2026-07",
+   "supports": "14 main locations and installed conductor etch chambers",
+   "opened": true
+  },
+  {
+   "title": "Form 10-Q, quarter ended 2026-09-27",
+   "publisher": "Lam Research",
+   "url": "https://filecache.investorroom.com/mr5ir_lamresearch2/1526/LRCX%20%28Lam%20Research%20Corporation%29%20%20%2810-Q%29%202026-10-22.pdf_.pdf",
+   "kind": "filing",
+   "date": "2026-10",
+   "supports": "Revenue of systems and of customer support in the quarter",
+   "opened": true
+  },
+  {
+   "title": "2025 annual report and proxy statement",
+   "publisher": "Lam Research",
+   "url": "https://filecache.investorroom.com/mr5ir_lamresearch2/1461/LAM+RESEARCH+CORP_BOOKMARKS_2025_V1.pdf",
+   "kind": "filing",
+   "date": "2025",
+   "supports": "Renewable electricity share; warehouses and suppliers in FY2025",
+   "opened": true
+  },
+  {
+   "title": "Investor conference transcript, 2026-09-09",
+   "publisher": "Lam Research",
+   "url": "https://filecache.investorroom.com/mr5ir_lamresearch2/1514/download/LRCX-USQ_Transcript_2026-09-09.pdf",
+   "kind": "report",
+   "date": "2026-09",
+   "supports": "Installed chambers, Dextro tool types and spare parts",
+   "opened": true
+  },
+  {
+   "title": "Lam Research Q2 2026 earnings call transcript",
+   "publisher": "The Motley Fool",
+   "url": "https://www.fool.com/earnings/call-transcripts/2026/01/28/lam-research-lrcx-q2-2026-earnings-call-transcript/",
+   "kind": "press",
+   "date": "2026-01",
+   "supports": "Factories, automated warehouses and installed base",
+   "opened": true
+  },
+  {
+   "title": "Progress in the 2023 ESG report",
+   "publisher": "Lam Research",
+   "url": "https://www.prnewswire.com/news-releases/lam-research-highlights-its-progress-to-create-a-better-world-through-semiconductor-innovation-in-2023-esg-report-302184247.html",
+   "kind": "press",
+   "date": "2024-06",
+   "supports": "Solar electricity made in 2023",
+   "opened": true
+  },
+  {
+   "title": "Lam Research AG solar plant",
+   "publisher": "Kärnten Solar",
+   "url": "https://www.kaernten-solar.at/lam-research-ag/",
+   "kind": "docs",
+   "date": "2025-03",
+   "supports": "Power and number of the solar modules in Villach",
+   "opened": true
+  },
+  {
+   "title": "Plan to invest more than $3 billion in the global lab network",
+   "publisher": "Lam Research",
+   "url": "https://www.prnewswire.com/news-releases/lam-research-announces-plans-to-invest-more-than-3b-to-expand-global-lab-network-increase-innovation-velocity-in-the-ai-era-302851309.html",
+   "kind": "press",
+   "date": "2026-08",
+   "supports": "Lab spending, number of experiments and planned growth",
+   "opened": true
+  },
+  {
+   "title": "Lam Research breaks ground on a new lab in Tualatin",
+   "publisher": "Oregon Public Broadcasting",
+   "url": "https://www.opb.org/article/2026/08/26/tualatin-lam-research-breaks-ground-new-lab-computer-chip-manufacturing/",
+   "kind": "press",
+   "date": "2026-08",
+   "supports": "Cost, floor area and jobs of the Tualatin lab",
+   "opened": true
+  },
+  {
+   "title": "Lam Research opens a new building in Tualatin",
+   "publisher": "Lam Research",
+   "url": "https://www.prnewswire.com/news-releases/lam-research-deepens-investment-in-silicon-forest-to-accelerate-semiconductor-industry-leadership-in-the-ai-era-302623054.html",
+   "kind": "press",
+   "date": "2025-11",
+   "supports": "Building G, its cost, and machines developed in Tualatin",
+   "opened": true
+  },
+  {
+   "title": "Lam Research opens its largest factory in Malaysia",
+   "publisher": "Energetica India",
+   "url": "https://www.energetica-india.net/news/lam-research-strengthens-global-manufacturing-network-by-opening-its-largest-manufacturing-facility-in-malaysia-",
+   "kind": "press",
+   "date": "2021-08",
+   "supports": "Floor area of the Batu Kawan factory",
+   "opened": true
+  },
+  {
+   "title": "Lam Cryo 3.0 cryogenic etch technology",
+   "publisher": "Lam Research",
+   "url": "https://www.prnewswire.com/news-releases/lam-research-introduces-lam-cryo-3-0-cryogenic-etch-technology-to-accelerate-scaling-of-3d-nand-for-the-ai-era-302211557.html",
+   "kind": "press",
+   "date": "2024-07",
+   "supports": "Hole depth, energy use and number of chambers",
+   "opened": true
+  },
+  {
+   "title": "Akara conductor etch system",
+   "publisher": "Lam Research",
+   "url": "https://www.prnewswire.com/news-releases/lam-research-unveils-industrys-most-advanced-conductor-etch-technology-to-date-302380153.html",
+   "kind": "press",
+   "date": "2025-02",
+   "supports": "How Akara makes and controls plasma, on the Sense.i platform",
+   "opened": true
+  },
+  {
+   "title": "ALTUS Halo for molybdenum atomic layer deposition",
+   "publisher": "Lam Research",
+   "url": "https://www.prnewswire.com/news-releases/lam-research-ushers-in-new-era-of-semiconductor-metallization-with-altus-halo-for-molybdenum-atomic-layer-deposition-302379972.html",
+   "kind": "press",
+   "date": "2025-02",
+   "supports": "Molybdenum instead of tungsten; use by Micron",
+   "opened": true
+  },
+  {
+   "title": "VECTOR TEOS 3D for advanced packaging",
+   "publisher": "Lam Research",
+   "url": "https://www.prnewswire.com/news-releases/lam-research-introduces-vector-teos-3d-to-address-critical-advanced-packaging-challenges-in-chipmaking-302550493.html",
+   "kind": "press",
+   "date": "2025-09",
+   "supports": "Film thickness and speed",
+   "opened": true
+  },
+  {
+   "title": "Dextro collaborative robot for fab maintenance",
+   "publisher": "Lam Research",
+   "url": "https://www.prnewswire.com/news-releases/lam-research-introduces-the-semiconductor-industrys-first-collaborative-robot-for-fab-maintenance-optimization-302327247.html",
+   "kind": "press",
+   "date": "2024-12",
+   "supports": "Robot arm, accuracy and use by Samsung Electronics",
+   "opened": true
+  },
+  {
+   "title": "Dry photoresist adopted by a memory manufacturer",
+   "publisher": "Lam Research",
+   "url": "https://www.prnewswire.com/news-releases/breakthrough-euv-dry-photoresist-technology-from-lam-research-adopted-by-leading-memory-manufacturer-302363785.html",
+   "kind": "press",
+   "date": "2025-01",
+   "supports": "Dry resist in DRAM production and lower use of chemicals",
+   "opened": true
+  },
+  {
+   "title": "28 nm pitch with dry photoresist",
+   "publisher": "Lam Research",
+   "url": "https://www.prnewswire.com/news-releases/lam-research-establishes-28nm-pitch-in-high-resolution-patterning-through-dry-photoresist-technology-302350356.html",
+   "kind": "press",
+   "date": "2025-01",
+   "supports": "Line test together with imec",
+   "opened": true
+  },
+  {
+   "title": "Sense.i etch platform",
+   "publisher": "Lam Research",
+   "url": "https://www.prnewswire.com/in/news-releases/lam-research-breaks-new-ground-in-etch-technology-and-productivity-for-chipmaking-processes-825314424.html",
+   "kind": "press",
+   "date": "2020-03",
+   "supports": "Self-calibration, Equipment Intelligence and output for each floor area",
+   "opened": true
+  },
+  {
+   "title": "SEMulator3D training with NY Creates",
+   "publisher": "Lam Research",
+   "url": "https://www.prnewswire.com/news-releases/lam-research-and-ny-creates-team-up-to-enable-training-of-university-students-for-the-semiconductor-workforce-302849431.html",
+   "kind": "press",
+   "date": "2026-08",
+   "supports": "What SEMulator3D does; planned number of students",
+   "opened": true
+  },
+  {
+   "title": "Course with Arizona State University",
+   "publisher": "Lam Research",
+   "url": "https://www.prnewswire.com/news-releases/lam-research-teams-up-with-arizona-state-university-to-prepare-future-semiconductor-engineers-for-the-ai-era-302967128.html",
+   "kind": "press",
+   "date": "2026-12",
+   "supports": "University course with SEMulator3D from spring 2027",
+   "opened": true
+  },
+  {
+   "title": "NVIDIA and semiconductor leaders advance AI across chip design and manufacturing",
+   "publisher": "NVIDIA",
+   "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-and-Semiconductor-Leaders-Advance-AI-Across-Chip-Design-and-Manufacturing-for-AI-Defined-Fabs/default.aspx",
+   "kind": "press",
+   "date": "2026-10",
+   "supports": "Plasma model in milliseconds; SEMulator3D speed",
+   "opened": true
+  },
+  {
+   "title": "Human-machine collaboration for improving semiconductor process development",
+   "publisher": "Nature, PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10132970/",
+   "kind": "paper",
+   "date": "2023",
+   "supports": "Virtual etch game with humans and algorithms, and the cost",
+   "opened": true
+  },
+  {
+   "title": "IBM and Lam Research collaborate on logic below 1 nm",
+   "publisher": "Lam Research and IBM",
+   "url": "https://www.prnewswire.com/news-releases/ibm-and-lam-research-announce-collaboration-to-advance-sub-1nm-logic-scaling-302709180.html",
+   "kind": "press",
+   "date": "2026-03",
+   "supports": "Five-year joint work in Albany",
+   "opened": true
+  },
+  {
+   "title": "Cross-licensing and collaboration with JSR and Inpria",
+   "publisher": "Lam Research",
+   "url": "https://www.prnewswire.com/news-releases/lam-research-and-jsr-corporationinpria-corporation-enter-cross-licensing-collaboration-agreement-to-advance-semiconductor-manufacturing-302556926.html",
+   "kind": "press",
+   "date": "2025-09",
+   "supports": "Joint work on resist materials",
+   "opened": true
+  },
+  {
+   "title": "2026 TSMC Excellent Performance Awards",
+   "publisher": "TSMC",
+   "url": "https://pr.tsmc.com/english/news/3355",
+   "kind": "press",
+   "date": "2026-11",
+   "supports": "Supplier awards for Applied Materials, KLA and Lam Research",
+   "opened": true
+  },
+  {
+   "title": "Form 10-K, fiscal year 2026 (copy)",
+   "publisher": "Lam Research, copy at StockTitan",
+   "url": "https://www.stocktitan.net/sec-filings/LRCX/10-k-lam-research-corp-files-annual-report-540ab6d528eb.html",
+   "kind": "filing",
+   "date": "2026-08",
+   "supports": "Revenue split, employees, main customers, sites and products of FY2026",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "The impact report for 2025 could not be opened. Total electricity use stays empty, and the renewable share is from 2024.",
+  "Lam does not print the floor area of its sites in the annual report.",
+  "The release says only that the Lam Cryo process runs well below 0 degrees Celsius.",
+  "No source gives the number or the size of the computer rooms of Lam.",
+  "The number and the cities of the warehouses are not public."
+ ]
+}

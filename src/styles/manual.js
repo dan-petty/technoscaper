@@ -22,6 +22,7 @@ export default {
       if (g.tone < .25 && g.kind != CUT) c = mix(c, uInk, .55 * hatch(across(g, vec3(0,1,0)), .22, 4.));
       if (g.kind == SIGNAL) c = uHotC;
       if (busy > 0.) c = mix(c, uInk, busy * (.14 + .5 * max(0., g.n.y) + .22 * max(0., dot(g.n, -uRight))) * (.5 + .5 * g.tone));
+      if (g.mark) c = uHotC * (.5 + .5 * max(0., g.n.y)) * (.75 + .25 * max(0., g.ndl)); // the buildings of a company on its map
       if (hot(g)) c = mix(c, uHotC, .55);
     }
     return mix(c, uInk, line);

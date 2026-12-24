@@ -11,6 +11,20 @@
   "ref": 0
  },
  "summary": "Alphabet owns Google, YouTube and Waymo, and runs them on its own cables, data centers, chips and software.",
+ "quirk": {
+  "text": "Tiny moving mirrors connect the network switches in Google's data centers. They can send the light from any incoming fiber to any outgoing fiber.",
+  "ref": 26
+ },
+ "figures": {
+  "revenue": {
+   "value": 402836000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": null
+  }
+ },
  "components": [
   {
    "id": "dc-electricity",
@@ -3314,6 +3328,78 @@
    ]
   }
  ],
+ "partners": [
+  {
+   "to": "broadcom",
+   "kind": "buys",
+   "what": "Custom TPU chips and parts for AI racks",
+   "asOf": "2026",
+   "ref": 121
+  },
+  {
+   "to": "nvidia",
+   "kind": "buys",
+   "what": "GPUs for Google Cloud, now Vera Rubin",
+   "asOf": "2026",
+   "ref": 39
+  },
+  {
+   "to": "intel",
+   "kind": "buys",
+   "what": "Xeon processors, and custom chips developed together",
+   "asOf": "2026",
+   "ref": 116
+  },
+  {
+   "to": "spacex",
+   "kind": "buys",
+   "what": "Access to 110,000 NVIDIA GPUs, from October 2026",
+   "asOf": "2026",
+   "ref": 117
+  },
+  {
+   "to": "NextEra Energy",
+   "kind": "buys",
+   "what": "Power from the Duane Arnold plant, once operational",
+   "asOf": "2025",
+   "ref": 36
+  },
+  {
+   "to": "anthropic",
+   "kind": "supplies",
+   "what": "Several gigawatts of TPUs, from 2027",
+   "asOf": "2026",
+   "ref": 115
+  },
+  {
+   "to": "apple",
+   "kind": "supplies",
+   "what": "Gemini models, and TPUs to train models",
+   "asOf": "2026",
+   "ref": 118
+  },
+  {
+   "to": "oracle",
+   "kind": "supplies",
+   "what": "TPU systems for the customers of Oracle",
+   "asOf": "2026",
+   "ref": 118
+  },
+  {
+   "to": "paloalto",
+   "kind": "supplies",
+   "what": "Google Cloud, and Gemini for its AI assistants",
+   "asOf": "2025",
+   "ref": 119
+  },
+  {
+   "to": "walmart",
+   "kind": "builds-with",
+   "what": "Walmart shopping through an integration with Gemini",
+   "asOf": "2026",
+   "ref": 120
+  }
+ ],
  "refs": [
   {
    "title": "Alphabet Form 10-K for fiscal year 2025",
@@ -3555,7 +3641,7 @@
    "url": "https://cloud.google.com/blog/topics/systems/the-evolution-of-googles-jupiter-data-center-network",
    "kind": "blog",
    "date": "2022-08",
-   "supports": "Optical circuit switches and software-defined networking in Jupiter",
+   "supports": "Optical circuit switches with moving mirrors, and software-defined networking in Jupiter",
    "opened": true
   },
   {
@@ -4348,6 +4434,69 @@
    "kind": "docs",
    "date": "2020",
    "supports": "Borg is the compute service for production work at Google",
+   "opened": true
+  },
+  {
+   "title": "Anthropic expands use of Google Cloud and TPUs",
+   "publisher": "Google Cloud",
+   "url": "https://www.googlecloudpresscorner.com/2026-04-06-Anthropic-Expands-Use-of-Google-Cloud-and-TPUs",
+   "kind": "press",
+   "date": "2026-04",
+   "supports": "Several gigawatts of TPUs; Broadcom supplies Google-built TPUs",
+   "opened": true
+  },
+  {
+   "title": "Intel and Google deepen collaboration with Xeon CPUs and custom IPUs",
+   "publisher": "Intel",
+   "url": "https://www.intc.com/news-events/press-releases/detail/1766/intel-and-google-deepen-collaboration-to-advance-ai",
+   "kind": "press",
+   "date": "2026-04",
+   "supports": "Xeon processors for Google and joint work on custom IPUs",
+   "opened": true
+  },
+  {
+   "title": "SpaceX IPO roadshow presentation",
+   "publisher": "SpaceX",
+   "url": "https://content.spacex.com/cms-assets/FINAL_Documents%20and%20Updates/SpaceX_IPO_Roadshow_Final.pdf",
+   "kind": "report",
+   "date": "2026-06",
+   "supports": "Google pays for access to 110,000 NVIDIA GPUs from October 2026",
+   "opened": true
+  },
+  {
+   "title": "Alphabet Q3 2026 earnings call transcript",
+   "publisher": "Alphabet",
+   "url": "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx",
+   "kind": "report",
+   "date": "2026-10",
+   "supports": "TPU work with Apple, Oracle and Meta (TorchTPU)",
+   "opened": true
+  },
+  {
+   "title": "Palo Alto Networks and Google Cloud forge landmark agreement",
+   "publisher": "Google Cloud",
+   "url": "https://www.googlecloudpresscorner.com/2025-12-19-Palo-Alto-Networks-and-Google-Cloud-Forge-Landmark-Agreement-to-Help-Customers-Securely-Accelerate-Cloud-and-AI-Initiatives",
+   "kind": "press",
+   "date": "2025-12",
+   "supports": "Palo Alto Networks moves internal workloads to Google Cloud and uses Gemini",
+   "opened": true
+  },
+  {
+   "title": "Making It Possible for Agents to Shop on Behalf of Customers",
+   "publisher": "Walmart",
+   "url": "https://corporate.walmart.com/news/2026/10/Making-It-Possible-for-Agents-to-Shop-on-Behalf-of-Customers",
+   "kind": "press",
+   "date": "2026-10",
+   "supports": "Walmart serves customers through an integration with Gemini",
+   "opened": true
+  },
+  {
+   "title": "Broadcom Form 8-K, April 6, 2026",
+   "publisher": "Broadcom / SEC",
+   "url": "https://investors.broadcom.com/static-files/c906d370-921b-4bc2-bb7b-57877dfcf1ae",
+   "kind": "filing",
+   "date": "2026-04",
+   "supports": "Broadcom develops and supplies custom TPUs and rack parts for Google",
    "opened": true
   }
  ],

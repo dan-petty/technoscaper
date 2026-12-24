@@ -1,0 +1,1256 @@
+{
+ "id": "qualcomm",
+ "name": "Qualcomm",
+ "ticker": "QCOM",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "Qualcomm head office",
+  "city": "San Diego, California",
+  "lat": 32.8959,
+  "lon": -117.1958,
+  "ref": 0,
+  "note": "Building N, 5775 Morehouse Drive."
+ },
+ "summary": "Qualcomm designs chips for phones, cars and data centers and licenses its radio patents; it stands on outside chip factories and its own radio filter plants.",
+ "quirk": {
+  "text": "The Munich plant that makes its radio filters has been at work since 1968. Qualcomm itself only started in 1985.",
+  "ref": 5
+ },
+ "figures": {
+  "revenue": {
+   "value": 43120000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-09-27",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "capex": {
+   "value": 2494000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-09-27",
+   "basis": "reported",
+   "ref": 1,
+   "note": "Cash paid for property and equipment."
+  },
+  "property-net": {
+   "value": 6104000000,
+   "unit": "USD",
+   "period": "At 2026-09-27",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "research-development": {
+   "value": 10207000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-09-27",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "employees": {
+   "value": 57000,
+   "unit": "people",
+   "period": "At 2026-09-27",
+   "basis": "reported",
+   "ref": 2,
+   "note": "The filing prints \"approximately 57,000\" and includes part-time and temporary workers."
+  },
+  "electricity-total": {
+   "value": 702802.29,
+   "unit": "MWh/year",
+   "period": "FY2024, ended 2024-09-29",
+   "basis": "reported",
+   "ref": 4,
+   "note": "Purchased electricity only. Qualcomm made 60,743.89 MWh more itself, most of it with gas. The report for FY2025 prints three parts and no total."
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": {
+   "value": 15700000,
+   "unit": "square feet",
+   "period": "FY2024, ended 2024-09-29",
+   "basis": "reported",
+   "ref": 4,
+   "note": "The document prints \"approximately 15.7 million\": offices, laboratories and data center space."
+  }
+ },
+ "components": [
+  {
+   "id": "contract-power",
+   "name": "Long power contracts",
+   "layer": "energy",
+   "what": "Renewable electricity that Qualcomm buys through long contracts with the producers.",
+   "how": "One of them is for more than 19 MW of solar power in Spain. The solar contract in Bangalore, India dates from 2018.",
+   "icon": "solar",
+   "size": {
+    "value": 321572,
+    "unit": "MWh/year",
+    "measure": "Electricity bought through power purchase agreements",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 2513,
+     "unit": "MWh/year",
+     "measure": "Electricity from own renewable plants on site",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "certificate-power",
+   "name": "Power with certificates",
+   "layer": "energy",
+   "what": "Electricity from the normal grid, covered with bought certificates for renewable energy.",
+   "how": null,
+   "icon": "plug",
+   "size": {
+    "value": 225941,
+    "unit": "MWh/year",
+    "measure": "Electricity covered by renewable certificates",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "other-grid-power",
+   "name": "Other grid power",
+   "layer": "energy",
+   "what": "The rest of the bought electricity. It does not count as renewable.",
+   "how": "The three filter and packaging plants of the company have a certified system to manage their energy use.",
+   "icon": "transformer",
+   "size": {
+    "value": 224178,
+    "unit": "MWh/year",
+    "measure": "Bought electricity that is not renewable",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "san-diego-generation",
+   "name": "San Diego gas plants",
+   "layer": "energy",
+   "what": "Three gas plants on the campus made electricity and useful heat. Two of them are now shut down.",
+   "how": "A ten-year contract for renewable power replaces the second plant. Renewable power now covers about 85% of the San Diego load.",
+   "icon": "generator",
+   "size": {
+    "value": 60743.89,
+    "unit": "MWh/year",
+    "measure": "Electricity that Qualcomm made on its own sites, most of it with gas",
+    "asOf": "FY2024",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 34000,
+     "unit": "MWh/year",
+     "measure": "Renewable power in the contract that replaces one plant (about)",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [
+    {
+     "name": "San Diego, California",
+     "lat": 32.7157,
+     "lon": -117.1638,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "customer-countries",
+   "name": "Customers by country",
+   "layer": "network",
+   "what": "Customers with a head office in China, with Hong Kong, bring 42% of the revenue. The United States and South Korea follow.",
+   "how": null,
+   "icon": "pallet",
+   "size": {
+    "value": 18079000000,
+    "unit": "USD/year",
+    "measure": "Revenue from customers with a head office in China, with Hong Kong",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 10792000000,
+     "unit": "USD/year",
+     "measure": "Revenue from customers with a head office in the United States",
+     "asOf": "FY2026",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 9467000000,
+     "unit": "USD/year",
+     "measure": "Revenue from customers with a head office in South Korea",
+     "asOf": "FY2026",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "singapore-warehouses",
+     "why": "goods leave from here"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "singapore-warehouses",
+   "name": "Singapore warehouses",
+   "layer": "network",
+   "what": "The main warehouses. Finished chips wait here for the orders of customers.",
+   "how": null,
+   "icon": "truck",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "Singapore",
+     "lat": 1.2899,
+     "lon": 103.8519,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "outside-factories",
+     "why": "stores their finished chips"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "us-sites",
+   "name": "San Diego and US sites",
+   "layer": "sites",
+   "what": "The head office in San Diego and the other offices, laboratories and data center rooms in the United States.",
+   "how": "Most of the space worldwide is offices, laboratories and data centers. Qualcomm also rents space in data centers of other companies; more than 98% of the power there is renewable.",
+   "icon": "building",
+   "size": {
+    "value": 5400000,
+    "unit": "square feet",
+    "measure": "Floor area in the United States (about)",
+    "asOf": "FY2024",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "San Diego, California",
+     "lat": 32.7157,
+     "lon": -117.1638,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "contract-power",
+     "why": "covers most of San Diego"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "world-sites",
+   "name": "Sites in other countries",
+   "layer": "sites",
+   "what": "Offices, laboratories and plants outside the United States. The company has more than 200 locations in 38 countries.",
+   "how": null,
+   "icon": "building",
+   "size": {
+    "value": 10300000,
+    "unit": "square feet",
+    "measure": "Floor area outside the United States (about)",
+    "asOf": "FY2024",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    4,
+    2
+   ]
+  },
+  {
+   "id": "munich-plant",
+   "name": "Munich filter plant",
+   "layer": "sites",
+   "what": "A wafer plant for radio filters that use sound inside the material (BAW).",
+   "how": "It opened in 1968. Qualcomm got it with the radio filter business RF360. In 2021, 1,250 people of the filter business and 120 of the radio module business worked here.",
+   "icon": "wafer",
+   "size": {
+    "value": 32500,
+    "unit": "square meters",
+    "measure": "Size of the site",
+    "asOf": "2021-05",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Munich, Germany",
+     "lat": 48.1371,
+     "lon": 11.5754,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    5,
+    2
+   ]
+  },
+  {
+   "id": "singapore-plant",
+   "name": "Singapore filter plant",
+   "layer": "sites",
+   "what": "A wafer plant for radio filters that use sound on the surface of a crystal (SAW).",
+   "how": "The site has four parts, K1 to K4, and dates from 1997.",
+   "icon": "factory",
+   "size": {
+    "value": 66858,
+    "unit": "square meters",
+    "measure": "Size of the site (printed as 66.858)",
+    "asOf": "2021-05",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Singapore",
+     "lat": 1.2899,
+     "lon": 103.8519,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    5,
+    2
+   ]
+  },
+  {
+   "id": "wuxi-plant",
+   "name": "Wuxi packaging plant",
+   "layer": "sites",
+   "what": "This plant packs and tests the radio filters and modules.",
+   "how": "It dates from 2000. The wafers come from Munich and Singapore.",
+   "icon": "factory",
+   "size": {
+    "value": 34750,
+    "unit": "square meters",
+    "measure": "Size of the site",
+    "asOf": "2021-05",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Wuxi, China",
+     "lat": 31.5777,
+     "lon": 120.2953,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "munich-plant",
+     "why": "filter wafers"
+    },
+    {
+     "to": "singapore-plant",
+     "why": "filter wafers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5,
+    2
+   ]
+  },
+  {
+   "id": "outside-factories",
+   "name": "Outside chip factories",
+   "layer": "sites",
+   "what": "TSMC, Samsung and GlobalFoundries make the processors and radio chips. Amkor, ASE, SPIL and STATS ChipPAC pack and test them.",
+   "how": "Qualcomm owns no plant for these chips. It buys memory from Micron and Samsung.",
+   "icon": "factory",
+   "size": {
+    "value": 18600000000,
+    "unit": "USD",
+    "measure": "Firm purchase obligations, mostly for product inventory",
+    "asOf": "2026-09",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "snapdragon-8",
+   "name": "Snapdragon 8 Elite Gen 6",
+   "layer": "hardware",
+   "what": "The main chip of expensive Android phones. HONOR, OnePlus, OPPO, vivo and Xiaomi are among the users.",
+   "how": "A 2 nm chip that joins the Oryon processor, the Adreno graphics unit and the Hexagon AI unit.",
+   "icon": "phone",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "outside-factories",
+     "why": "made there"
+    },
+    {
+     "to": "oryon",
+     "why": "main processor"
+    },
+    {
+     "to": "hexagon",
+     "why": "AI unit"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6
+   ]
+  },
+  {
+   "id": "oryon",
+   "name": "Oryon processor cores",
+   "layer": "hardware",
+   "what": "Processor cores that Qualcomm designs itself for the Arm instruction set. Phones, laptops, cars and soon servers use them.",
+   "how": "The laptop version runs only 64-bit code and executes instructions out of order. The server chip C1000 is planned for 2028 with more than 250 cores.",
+   "icon": "chip",
+   "size": {
+    "value": 250,
+    "unit": "cores",
+    "measure": "Cores in the planned server chip C1000 (more than)",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 11
+   },
+   "more": [
+    {
+     "value": 12,
+     "unit": "cores",
+     "measure": "Cores in Snapdragon X Elite",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 8
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "outside-factories",
+     "why": "made there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    11,
+    8,
+    2
+   ]
+  },
+  {
+   "id": "hexagon",
+   "name": "Hexagon AI unit",
+   "layer": "hardware",
+   "what": "The part of a Snapdragon chip that runs AI models. Phones, laptops and cars use it.",
+   "how": "A vector unit sits next to the normal core. One instruction packet can mix normal and vector work, and a public manual explains each vector instruction.",
+   "icon": "chip",
+   "size": {
+    "value": 1024,
+    "unit": "bits",
+    "measure": "Length of one vector register",
+    "asOf": "2024-01",
+    "basis": "reported",
+    "ref": 9
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    9,
+    2
+   ]
+  },
+  {
+   "id": "x105-modem",
+   "name": "X105 modem",
+   "layer": "hardware",
+   "what": "The chip set that joins a phone to the 5G network. It can also talk to satellites.",
+   "how": "It is ready for the 5G standard Release 19. The radio chip uses a 6 nm process, and a small AI unit tunes the radio link.",
+   "icon": "mast",
+   "size": {
+    "value": 14.8,
+    "unit": "Gbps",
+    "measure": "Highest download speed",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 4.2,
+     "unit": "Gbps",
+     "measure": "Highest upload speed",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 7
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "radio-filters",
+     "why": "separate the radio bands"
+    },
+    {
+     "to": "radio-standards",
+     "why": "follows the 5G rules"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7
+   ]
+  },
+  {
+   "id": "radio-filters",
+   "name": "Radio filters and modules",
+   "layer": "hardware",
+   "what": "Small parts between the modem and the antenna. They let one radio band pass and amplify the signal.",
+   "how": "These are the only products that Qualcomm mostly makes in its own plants.",
+   "icon": "plug",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "munich-plant",
+     "why": "filter wafers"
+    },
+    {
+     "to": "singapore-plant",
+     "why": "filter wafers"
+    },
+    {
+     "to": "wuxi-plant",
+     "why": "packaging and test"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "ai-racks",
+   "name": "AI200 and AI250 racks",
+   "layer": "hardware",
+   "what": "Racks with AI cards that run finished models. Selected customers have been able to test AI200 since November 2026.",
+   "how": "The AI200 cards use LPDDR memory, the low-power type. AI250 puts compute next to the memory; Qualcomm expects its first samples in mid-2027. Liquid cools both racks.",
+   "icon": "rack",
+   "size": {
+    "value": 160,
+    "unit": "kW",
+    "measure": "Power of one rack",
+    "asOf": "2025-10",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [
+    {
+     "value": 140,
+     "unit": "kW",
+     "measure": "Power of one AI250 rack on the present product page",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 12
+    },
+    {
+     "value": 768,
+     "unit": "GB",
+     "measure": "LPDDR memory on one AI200 card",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 13
+    },
+    {
+     "value": 200,
+     "unit": "MW",
+     "measure": "Target of HUMAIN in Saudi Arabia, start in 2026",
+     "asOf": "2025-10",
+     "basis": "reported",
+     "ref": 14
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "outside-factories",
+     "why": "made there"
+    },
+    {
+     "to": "ai-stack",
+     "why": "software that runs models"
+    }
+   ],
+   "status": null,
+   "refs": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ]
+  },
+  {
+   "id": "ai-stack",
+   "name": "AI card software",
+   "layer": "platform",
+   "what": "An open source library that takes a public AI model and prepares it for Qualcomm AI cards.",
+   "how": "It exports a model from Hugging Face, compiles it and runs it on the card. The list of changes in the repository names each new model.",
+   "icon": "code",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "ai-racks",
+     "why": "runs on these cards"
+    }
+   ],
+   "status": null,
+   "refs": [
+    16
+   ]
+  },
+  {
+   "id": "modular",
+   "name": "Modular: MAX and Mojo",
+   "layer": "platform",
+   "what": "A software platform that runs AI models on chips of different makers, and the programming language Mojo.",
+   "how": "Qualcomm bought the company Modular on 2026-07-28. Much of the code is public.",
+   "icon": "code",
+   "size": {
+    "value": 2600000000,
+    "unit": "USD",
+    "measure": "Purchase price in the accounts (about)",
+    "asOf": "2026-07",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2,
+    17
+   ]
+  },
+  {
+   "id": "gunyah",
+   "name": "Gunyah hypervisor",
+   "layer": "platform",
+   "what": "Open source software that runs directly on a chip and keeps several systems apart from each other.",
+   "how": "It is a type 1 hypervisor: it needs no operating system below it. A Qualcomm team in Sydney, Australia wrote it.",
+   "icon": "container",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    18
+   ]
+  },
+  {
+   "id": "radio-standards",
+   "name": "5G and 6G standards",
+   "layer": "platform",
+   "what": "The common rules for mobile networks from the group 3GPP. Qualcomm helps to write them and owns patents that they need.",
+   "how": "The first 6G specifications are expected in 2029 or 2030.",
+   "icon": "mast",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "ai-hub-models",
+   "name": "AI Hub Models",
+   "layer": "data",
+   "what": "Public AI models that already run fast on Qualcomm chips.",
+   "how": "A command line tool shows the speed of each model and downloads it. Developers can test a model on real devices that Qualcomm hosts.",
+   "icon": "model",
+   "size": {
+    "value": 306,
+    "unit": "models",
+    "measure": "Public models in the Hugging Face account",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 20
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "hexagon",
+     "why": "models are tuned for it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    19,
+    20
+   ]
+  },
+  {
+   "id": "patents",
+   "name": "Radio patents",
+   "layer": "data",
+   "what": "Patents on 3G, 4G and 5G. Each maker of mobile phones needs rights to patents that the standards use.",
+   "how": "Hundreds of companies have a license. The filing does not print the number of patents.",
+   "icon": "lock",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "radio-standards",
+     "why": "rules that need the patents"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "handsets",
+   "name": "Phone chips",
+   "layer": "product",
+   "what": "Processors, modems and radio parts for phones. Apple and Samsung each stand for 10% or more of the total revenue.",
+   "how": "Apple moves to its own modem, so the filing expects less revenue from Apple.",
+   "icon": "phone",
+   "size": {
+    "value": 24072000000,
+    "unit": "USD/year",
+    "measure": "Revenue from handsets",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "snapdragon-8",
+     "why": "main phone chip"
+    },
+    {
+     "to": "x105-modem",
+     "why": "modem"
+    },
+    {
+     "to": "radio-filters",
+     "why": "radio parts"
+    },
+    {
+     "to": "customer-countries",
+     "why": "who buys them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "automotive",
+   "name": "Car computers",
+   "layer": "product",
+   "what": "Chips and software for the screens, the radio link and the driver assistance of cars.",
+   "how": "The driver assistance Snapdragon Ride Pilot, made with BMW, has been in the iX3 since November 2025.",
+   "icon": "car",
+   "size": {
+    "value": 6004000000,
+    "unit": "USD/year",
+    "measure": "Revenue from automotive",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 75000000,
+     "unit": "vehicles",
+     "measure": "Vehicles with a Snapdragon Cockpit (more than)",
+     "asOf": "2025-06",
+     "basis": "reported",
+     "ref": 22
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "oryon",
+     "why": "processor of new car chips"
+    },
+    {
+     "to": "customer-countries",
+     "why": "who buys them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    21,
+    22
+   ]
+  },
+  {
+   "id": "iot",
+   "name": "Laptops, glasses, machines",
+   "layer": "product",
+   "what": "Chips for laptops, smart glasses, home routers and machines in industry. The company calls this group IoT.",
+   "how": null,
+   "icon": "laptop",
+   "size": {
+    "value": 7132000000,
+    "unit": "USD/year",
+    "measure": "Revenue from IoT",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "oryon",
+     "why": "processor of the laptop chips"
+    },
+    {
+     "to": "hexagon",
+     "why": "AI unit"
+    },
+    {
+     "to": "customer-countries",
+     "why": "who buys them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "licensing",
+   "name": "Patent licenses",
+   "layer": "product",
+   "what": "Phone makers pay for the right to use the radio patents of Qualcomm.",
+   "how": "The segment has no factory and no goods. The main licenses, one of them with Apple, end between fiscal years 2030 and 2033.",
+   "icon": "lock",
+   "size": {
+    "value": 5556000000,
+    "unit": "USD/year",
+    "measure": "Revenue from licensing",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "patents",
+     "why": "the rights that it sells"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "TSMC",
+   "kind": "buys",
+   "what": "Makes processors and radio chips",
+   "asOf": "2026",
+   "ref": 2
+  },
+  {
+   "to": "Samsung Electronics",
+   "kind": "buys",
+   "what": "Makes chips and memory",
+   "asOf": "2026",
+   "ref": 2
+  },
+  {
+   "to": "GlobalFoundries",
+   "kind": "buys",
+   "what": "Makes part of the chips",
+   "asOf": "2026",
+   "ref": 2
+  },
+  {
+   "to": "micron",
+   "kind": "buys",
+   "what": "Memory, also for cars",
+   "asOf": "2026",
+   "ref": 2
+  },
+  {
+   "to": "apple",
+   "kind": "supplies",
+   "what": "Modems and a patent license",
+   "asOf": "2026",
+   "ref": 2
+  },
+  {
+   "to": "amazon",
+   "kind": "supplies",
+   "what": "Custom AI chips and fast optical links",
+   "asOf": "2026",
+   "ref": 23
+  },
+  {
+   "to": "meta",
+   "kind": "supplies",
+   "what": "C1000 server processors from 2028",
+   "asOf": "2026",
+   "ref": 15
+  },
+  {
+   "to": "BMW Group",
+   "kind": "builds-with",
+   "what": "Driver assistance and cockpit computers",
+   "asOf": "2026",
+   "ref": 21
+  },
+  {
+   "to": "HUMAIN",
+   "kind": "supplies",
+   "what": "AI200 and AI250 racks, 200 MW target",
+   "asOf": "2025",
+   "ref": 14
+  },
+  {
+   "to": "Amkor",
+   "kind": "buys",
+   "what": "Packs and tests chips",
+   "asOf": "2026",
+   "ref": 2
+  }
+ ],
+ "refs": [
+  {
+   "title": "Qualcomm N, way 133232485",
+   "publisher": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/133232485",
+   "kind": "docs",
+   "date": "2022-02",
+   "supports": "Position and address of the head office building",
+   "opened": true
+  },
+  {
+   "title": "Company facts from 10-K and 10-Q filings, QUALCOMM Incorporated",
+   "publisher": "US SEC",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000804328.json",
+   "kind": "filing",
+   "date": "2026-11",
+   "supports": "Revenue, capital spending, property and research cost of FY2026",
+   "opened": true
+  },
+  {
+   "title": "Form 10-K, fiscal year 2026",
+   "publisher": "Qualcomm",
+   "url": "https://s204.q4cdn.com/645488518/files/content_files/QCOM-09-27-26-10-K_Final-v2-IR.pdf",
+   "kind": "filing",
+   "date": "2026-11",
+   "supports": "Revenue by product and country, plants, suppliers, founding year, Amazon warrant",
+   "opened": true
+  },
+  {
+   "title": "2025 Corporate Responsibility Report",
+   "publisher": "Qualcomm",
+   "url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/qualcomm-2025-corporate-responsibility-report.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Electricity by type, San Diego gas plants, solar contracts",
+   "opened": true
+  },
+  {
+   "title": "2025 CDP survey response",
+   "publisher": "Qualcomm",
+   "url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/qualcomm-2025-cdp-survey-response.pdf",
+   "kind": "report",
+   "date": "2025",
+   "supports": "Electricity, own generation and floor area of FY2024",
+   "opened": true
+  },
+  {
+   "title": "RF360 radio front end, company slides",
+   "publisher": "Qualcomm",
+   "url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/rf360_-_rffe_auto_-_public_-_2021-05.pdf",
+   "kind": "report",
+   "date": "2021-05",
+   "supports": "Floor area, founding year and work of the three filter plants",
+   "opened": true
+  },
+  {
+   "title": "Snapdragon phone platforms, September 2026",
+   "publisher": "Qualcomm",
+   "url": "https://www.qualcomm.com/news/releases/2026/09/snapdragon-leads-the-agentic-ai-age-with-two-of-the-world-s-fast",
+   "kind": "press",
+   "date": "2026-09",
+   "supports": "Snapdragon 8 Elite Gen 6: process, parts and phone makers",
+   "opened": true
+  },
+  {
+   "title": "X105 5G modem-RF system",
+   "publisher": "Qualcomm",
+   "url": "https://www.qualcomm.com/modems/products/qualcomm-x105-5g-modem-rf",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Speeds, satellite support and transceiver process of X105",
+   "opened": true
+  },
+  {
+   "title": "Snapdragon X CPU architecture",
+   "publisher": "Qualcomm",
+   "url": "https://docs.qualcomm.com/doc/80-78185-2/topic/architecture.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Arm version, core count and features of the processor",
+   "opened": false
+  },
+  {
+   "title": "Hexagon V73 HVX Programmer’s Reference Manual",
+   "publisher": "Qualcomm",
+   "url": "https://docs.qualcomm.com/doc/80-N2040-54/80-N2040-54_REV_AB_Qualcomm_Hexagon_V73_HVX_Programmers_Reference_Manual.pdf",
+   "kind": "docs",
+   "date": "2024-01",
+   "supports": "Vector unit, vector length and instruction packets of Hexagon",
+   "opened": true
+  },
+  {
+   "title": "Qualcomm unveils AI200 and AI250",
+   "publisher": "Qualcomm",
+   "url": "https://www.qualcomm.com/news/releases/2025/10/qualcomm-unveils-ai200-and-ai250-redefining-rack-scale-data-cent",
+   "kind": "press",
+   "date": "2025-10",
+   "supports": "Memory per card, cooling, rack power and dates",
+   "opened": true
+  },
+  {
+   "title": "Data center roadmap, June 2026",
+   "publisher": "Qualcomm",
+   "url": "https://www.qualcomm.com/news/releases/2026/06/qualcomm-unveils-comprehensive-data-center-roadmap-for-the-agent",
+   "kind": "press",
+   "date": "2026-06",
+   "supports": "C1000, HBC memory, AI250, AI300 and connectivity plans",
+   "opened": true
+  },
+  {
+   "title": "Data center products",
+   "publisher": "Qualcomm",
+   "url": "https://www.qualcomm.com/data-center",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "AI250 rack power, memory and optical signal chips",
+   "opened": true
+  },
+  {
+   "title": "Qualcomm and Cirrascale",
+   "publisher": "Qualcomm",
+   "url": "https://www.qualcomm.com/news/releases/2026/11/qualcomm-and-cirrascale-collaborate-to-advance-next-generation--",
+   "kind": "press",
+   "date": "2026-11",
+   "supports": "AI200 open for tests by selected customers",
+   "opened": true
+  },
+  {
+   "title": "HUMAIN and Qualcomm to deploy AI infrastructure",
+   "publisher": "HUMAIN and Qualcomm, PR Newswire",
+   "url": "https://www.prnewswire.com/news-releases/humain-and-qualcomm-to-deploy-ai-infrastructure-in-saudi-arabia-for-global-inferencing-302595524.html",
+   "kind": "press",
+   "date": "2025-10",
+   "supports": "Target of 200 megawatts in Saudi Arabia",
+   "opened": true
+  },
+  {
+   "title": "Qualcomm and Meta agreement on data center CPUs",
+   "publisher": "Qualcomm",
+   "url": "https://www.qualcomm.com/news/releases/2026/06/qualcomm-and-meta-announce-strategic-multi-generation-agreement-",
+   "kind": "press",
+   "date": "2026-06",
+   "supports": "Meta uses C1000; production from the second half of 2028",
+   "opened": true
+  },
+  {
+   "title": "efficient-transformers",
+   "publisher": "Qualcomm",
+   "url": "https://github.com/qualcomm/efficient-transformers",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Library that prepares public models for Qualcomm AI cards",
+   "opened": true
+  },
+  {
+   "title": "Modular Platform, MAX and Mojo",
+   "publisher": "Modular",
+   "url": "https://github.com/modular/modular",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Public code of MAX and Mojo",
+   "opened": true
+  },
+  {
+   "title": "Gunyah hypervisor",
+   "publisher": "Qualcomm",
+   "url": "https://github.com/quic/gunyah-hypervisor",
+   "kind": "repository",
+   "date": "2026-11",
+   "supports": "What the hypervisor does and who made it",
+   "opened": true
+  },
+  {
+   "title": "AI Hub Models",
+   "publisher": "Qualcomm",
+   "url": "https://github.com/qualcomm/ai-hub-models",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Collection of models made ready for Qualcomm devices",
+   "opened": true
+  },
+  {
+   "title": "Qualcomm account overview",
+   "publisher": "Hugging Face",
+   "url": "https://huggingface.co/api/organizations/qualcomm/overview",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Number of public models in the account",
+   "opened": true
+  },
+  {
+   "title": "BMW Group chooses Qualcomm as lead compute supplier",
+   "publisher": "Qualcomm, PR Newswire",
+   "url": "https://www.prnewswire.com/news-releases/qualcomm-named-bmw-groups-lead-compute-silicon-provider-for-digital-cockpit-and-automated-driving-through-the-next-decade-302837302.html",
+   "kind": "press",
+   "date": "2026-07",
+   "supports": "BMW agreement; Ride Pilot in the iX3 since November 2025",
+   "opened": true
+  },
+  {
+   "title": "Snapdragon Digital Chassis at CES 2026",
+   "publisher": "Qualcomm, copy at Edge AI and Vision Alliance",
+   "url": "https://www.edge-ai-vision.com/2026/01/qualcomm-drives-the-future-of-mobility-with-strong-snapdragon-digital-chassis-momentum-and-agentic-ai-for-major-global-automakers-worldwide/",
+   "kind": "press",
+   "date": "2026-01",
+   "supports": "Vehicles with Snapdragon Cockpit, as of June 2025",
+   "opened": true
+  },
+  {
+   "title": "Qualcomm announces multi-generation collaboration with Amazon",
+   "publisher": "Qualcomm, PR Newswire",
+   "url": "https://www.prnewswire.com/news-releases/qualcomm-announces-multi-generational-product-collaboration-with-amazon-to-build-next-generation-ai-data-center-infrastructure-302871895.html",
+   "kind": "press",
+   "date": "2026-09",
+   "supports": "Custom chips and optical links for Amazon data centers",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "The floor area and power use of the San Diego campus alone are not public.",
+  "The newest sizes of the three filter plants that we found are from May 2021.",
+  "The report for FY2025 prints no total for electricity, so the total here is from FY2024.",
+  "The electricity use of the data centers is not public.",
+  "Two official sources differ on the power of an AI250 rack: 160 kW (2025-10) and 140 kW (2026-12).",
+  "The number of AI200 racks at customers is not public.",
+  "The number of patents is not printed in the FY2026 filing.",
+  "The revenue from Apple and from Samsung is not given in USD.",
+  "We found no public status page of Qualcomm itself. Its subsidiary Modular has one, but no open interface that we could read."
+ ]
+}

@@ -1,0 +1,1612 @@
+{
+ "id": "amd",
+ "name": "AMD",
+ "ticker": "AMD",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "AMD headquarters",
+  "city": "Santa Clara, California",
+  "lat": 37.383,
+  "lon": -121.9704,
+  "ref": 0
+ },
+ "summary": "AMD designs processors, AI accelerators and programmable chips; other companies make all of them, and AMD joins small dies into large chips.",
+ "quirk": {
+  "text": "AMD says that a technician can pull a tray out of a running Helios AI rack: no coolant to drain, and the other 23 trays keep working.",
+  "ref": 4
+ },
+ "figures": {
+  "revenue": {
+   "value": 34639000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-27",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "capex": {
+   "value": 974000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-27",
+   "basis": "reported",
+   "ref": 1,
+   "note": "Purchases of property and equipment. AMD owns no wafer plants, so this figure is small."
+  },
+  "property-net": {
+   "value": 2312000000,
+   "unit": "USD",
+   "period": "At 2025-12-27",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "research-development": {
+   "value": 8091000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-27",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "employees": {
+   "value": 31000,
+   "unit": "people",
+   "period": "At 2025-12-27",
+   "basis": "reported",
+   "ref": 1,
+   "note": "The filing says \"approximately 31,000\"."
+  },
+  "electricity-total": {
+   "value": 262000,
+   "unit": "MWh/year",
+   "period": "Calendar 2025",
+   "basis": "reported",
+   "ref": 2,
+   "note": "Printed as 262 GWh. Chilled water is not included."
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": {
+   "value": 6800000,
+   "unit": "square feet",
+   "period": "At 2025-12-27",
+   "basis": "reported",
+   "ref": 1,
+   "note": "The filing says approximately 6.8 million: 5.4 million leased and 1.4 million owned."
+  }
+ },
+ "components": [
+  {
+   "id": "electricity",
+   "name": "Electricity",
+   "layer": "energy",
+   "what": "Power for the offices, laboratories and computer rooms of AMD. The plants that make its chips belong to other companies and are not in this figure.",
+   "how": "It comes from the public grid, from green tariffs and from solar panels at some sites.",
+   "icon": "transformer",
+   "size": {
+    "value": 262,
+    "unit": "GWh/year",
+    "measure": "Electricity used by all AMD sites",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 153,
+     "unit": "GWh/year",
+     "measure": "Part of it that counts as renewable",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 181,
+     "unit": "GWh/year",
+     "measure": "Electricity used by all AMD sites, three years before",
+     "asOf": "2022",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "site-fuel",
+   "name": "Fuel and fuel cells",
+   "layer": "energy",
+   "what": "Fuel that AMD burns or converts at its own sites. More than half of it goes to San Jose.",
+   "how": "San Jose has fuel cells. They convert diesel into electricity.",
+   "icon": "generator",
+   "size": {
+    "value": 29,
+    "unit": "GWh/year",
+    "measure": "Fuel used by all AMD sites and vehicles",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 17,
+     "unit": "GWh/year",
+     "measure": "Fuel used at the San Jose site",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [
+    {
+     "name": "San Jose, California",
+     "lat": 37.3382,
+     "lon": -121.8863,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "san-jose-solar",
+   "name": "San Jose solar and battery",
+   "layer": "energy",
+   "what": "Solar panels at the San Jose campus. They stand over a parking lot and give shade to 500 spaces.",
+   "how": "The larger system has 3,600 panels. A battery keeps the surplus until the buildings need it.",
+   "icon": "solar",
+   "size": {
+    "value": 1.4,
+    "unit": "MW",
+    "measure": "Power of the solar system over the parking lot",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 600,
+     "unit": "kW",
+     "measure": "Power of the solar system on the roof",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 1,
+     "unit": "MWh",
+     "measure": "Battery capacity",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 3600,
+     "unit": "panels",
+     "measure": "Panels over the parking lot",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [
+    {
+     "name": "San Jose, California",
+     "lat": 37.3382,
+     "lon": -121.8863,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "adds power to the site"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "infinity-fabric",
+   "name": "Infinity Fabric",
+   "layer": "network",
+   "what": "The network inside AMD chips. It joins the small dies of a processor, its memory and, in some servers, the GPUs.",
+   "how": "Inside an MI350 GPU it joins the two base dies. The same idea, named xGMI, joins processors on a board.",
+   "icon": "cable",
+   "size": {
+    "value": 5.5,
+    "unit": "TB/s",
+    "measure": "Bandwidth between the two halves of an MI350 series GPU",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 11
+   },
+   "more": [
+    {
+     "value": 36,
+     "unit": "GB/s",
+     "measure": "Bandwidth in each direction between CPU and one GPU die in Frontier",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 23
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    11,
+    10,
+    23
+   ]
+  },
+  {
+   "id": "scale-up-network",
+   "name": "Helios scale-up network",
+   "layer": "network",
+   "what": "The network that makes 72 GPUs in one rack work as one machine. Each GPU reaches each other GPU through one switch.",
+   "how": "It sends the UALink protocol over standard Ethernet switch chips. Each GPU has 18 links, spread over the switch trays, so one lost switch costs about 8 percent of the bandwidth.",
+   "icon": "router",
+   "size": {
+    "value": 260,
+    "unit": "TB/s",
+    "measure": "Scale-up bandwidth of one Helios rack, at most",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 12,
+     "unit": "switches",
+     "measure": "Scale-up switches in one rack",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    8,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "network-cards",
+   "name": "Pensando network cards",
+   "layer": "network",
+   "what": "Cards that join racks into a cluster (Vulcano) and cards that take network, storage and security work off the server (Salina).",
+   "how": "The chips have engines that software can program, so a new rule for traffic does not need a new chip.",
+   "icon": "router",
+   "size": {
+    "value": 43,
+    "unit": "TB/s",
+    "measure": "Scale-out bandwidth of one Helios rack, at most",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 2.4,
+     "unit": "Tbit/s",
+     "measure": "Scale-out bandwidth per GPU, at most",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 9
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "chip-makers",
+     "why": "other companies make the chips"
+    }
+   ],
+   "status": null,
+   "refs": [
+    9,
+    1,
+    5
+   ]
+  },
+  {
+   "id": "santa-clara",
+   "name": "Santa Clara head office",
+   "layer": "sites",
+   "what": "The head office, with engineering teams.",
+   "how": null,
+   "icon": "building",
+   "size": {
+    "value": 20,
+    "unit": "GWh/year",
+    "measure": "Electricity used at the Santa Clara site",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 17,
+     "unit": "GWh/year",
+     "measure": "Electricity used at the San Jose site",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [
+    {
+     "name": "Santa Clara, California",
+     "lat": 37.383,
+     "lon": -121.9704,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "uses power"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    1
+   ]
+  },
+  {
+   "id": "austin",
+   "name": "Austin campus",
+   "layer": "sites",
+   "what": "The AMD site that uses the most electricity.",
+   "how": "All of its electricity counted as renewable in 2025.",
+   "icon": "building",
+   "size": {
+    "value": 45,
+    "unit": "GWh/year",
+    "measure": "Electricity used at the Austin site",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 4,
+     "unit": "GWh/year",
+     "measure": "Part of it that counted as renewable, three years before",
+     "asOf": "2022",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [
+    {
+     "name": "Austin, Texas",
+     "lat": 30.2672,
+     "lon": -97.7431,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "uses power"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    1
+   ]
+  },
+  {
+   "id": "singapore",
+   "name": "Singapore sites",
+   "layer": "sites",
+   "what": "Two sites. The second one came with Xilinx, the maker of programmable chips that AMD bought.",
+   "how": null,
+   "icon": "building",
+   "size": {
+    "value": 31,
+    "unit": "GWh/year",
+    "measure": "Electricity used at the Singapore 1 site",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 14,
+     "unit": "GWh/year",
+     "measure": "Electricity used at the Singapore 2, the former Xilinx site",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 157000000,
+     "unit": "USD",
+     "measure": "Property and equipment in Singapore, after depreciation",
+     "asOf": "At 2025-12-27",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [
+    {
+     "name": "Singapore",
+     "lat": 1.3521,
+     "lon": 103.8198,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "uses power"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    1
+   ]
+  },
+  {
+   "id": "india",
+   "name": "Bengaluru and Hyderabad",
+   "layer": "sites",
+   "what": "Three engineering sites in two cities of India.",
+   "how": null,
+   "icon": "building",
+   "size": {
+    "value": 18,
+    "unit": "GWh/year",
+    "measure": "Electricity used at the Bengaluru site",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 15,
+     "unit": "GWh/year",
+     "measure": "Electricity used at the Hyderabad 1 site",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 11,
+     "unit": "GWh/year",
+     "measure": "Electricity used at the Hyderabad 2 site",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [
+    {
+     "name": "Bengaluru, India",
+     "lat": 12.9716,
+     "lon": 77.5946,
+     "kind": "office"
+    },
+    {
+     "name": "Hyderabad, India",
+     "lat": 17.385,
+     "lon": 78.4867,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "uses power"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    1
+   ]
+  },
+  {
+   "id": "chip-makers",
+   "name": "Plants of the chip makers",
+   "layer": "sites",
+   "what": "AMD has no wafer plant. TSMC makes all of its processors and GPUs at 7 nm and smaller; GlobalFoundries, UMC and Samsung make other chips.",
+   "how": "Other companies also cut, package and test the chips. AMD has a share in two of these companies, together with Tongfu Microelectronics.",
+   "icon": "factory",
+   "size": null,
+   "more": [
+    {
+     "value": 12200000000,
+     "unit": "USD",
+     "measure": "Fixed purchase commitments of AMD for wafers, substrates, cloud services and software",
+     "asOf": "At 2025-12-27",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [
+    {
+     "name": "Taiwan",
+     "lat": 23.6978,
+     "lon": 120.9605,
+     "kind": "region"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    13
+   ]
+  },
+  {
+   "id": "epyc",
+   "name": "EPYC server processors",
+   "layer": "hardware",
+   "what": "Processors for servers. The sixth generation, with the code name Venice, has up to 256 cores.",
+   "how": "Several dies with Zen 6 cores sit around dies for memory and input/output. TSMC makes Venice on its 2 nm process.",
+   "icon": "chip",
+   "size": {
+    "value": 1.6,
+    "unit": "TB/s",
+    "measure": "Peak memory bandwidth of one EPYC 9006 processor, about",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [
+    {
+     "value": 256,
+     "unit": "cores",
+     "measure": "Cores in one processor, at most",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 10
+    },
+    {
+     "value": 144,
+     "unit": "processors",
+     "measure": "Venice processors in one Helion rack, at most",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 14
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "chiplets",
+     "why": "joins many small dies"
+    },
+    {
+     "to": "infinity-fabric",
+     "why": "connects the dies"
+    },
+    {
+     "to": "chip-makers",
+     "why": "TSMC makes the wafers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    10,
+    13,
+    14
+   ]
+  },
+  {
+   "id": "instinct",
+   "name": "Instinct accelerators",
+   "layer": "hardware",
+   "what": "GPUs that train and run AI models. The MI455X started to ship in volume in the third quarter of 2026.",
+   "how": "It has 320 billion transistors and 12 stacks of HBM4 memory in one package.",
+   "icon": "chip",
+   "size": {
+    "value": 23.3,
+    "unit": "TB/s",
+    "measure": "Peak memory bandwidth of one MI455X",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 432,
+     "unit": "GB",
+     "measure": "Memory of one MI455X",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 7
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "chiplets",
+     "why": "joins many small dies"
+    },
+    {
+     "to": "infinity-fabric",
+     "why": "connects the dies"
+    },
+    {
+     "to": "chip-makers",
+     "why": "TSMC makes the wafers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    14
+   ]
+  },
+  {
+   "id": "helios",
+   "name": "Helios AI rack",
+   "layer": "hardware",
+   "what": "A full rack that works as one AI computer. Anthropic, Meta, Microsoft, OpenAI and Oracle run the first ones.",
+   "how": "It has 18 computing trays and 6 switch trays, all cooled with liquid. The frame follows Open Rack Wide, an open standard made with Meta.",
+   "icon": "rack",
+   "size": {
+    "value": 72,
+    "unit": "GPUs",
+    "measure": "GPUs in one rack",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 31,
+     "unit": "TB",
+     "measure": "HBM4 memory in one rack, at most",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 5
+    },
+    {
+     "value": 1.7,
+     "unit": "PB/s",
+     "measure": "Memory bandwidth of one rack",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 6
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "instinct",
+     "why": "72 GPUs do the work"
+    },
+    {
+     "to": "epyc",
+     "why": "processors run the trays"
+    },
+    {
+     "to": "scale-up-network",
+     "why": "joins the GPUs"
+    },
+    {
+     "to": "network-cards",
+     "why": "joins racks into a cluster"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4,
+    5,
+    6,
+    14
+   ]
+  },
+  {
+   "id": "adaptive-chips",
+   "name": "FPGAs and adaptive chips",
+   "layer": "hardware",
+   "what": "Chips whose circuits a customer can change after they are made. The Versal, Zynq, Virtex and Spartan families came with Xilinx.",
+   "how": "A designer writes the circuit in the Vivado software. Versal chips add processor cores and engines for AI and signal processing.",
+   "icon": "chip",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "chip-makers",
+     "why": "TSMC, UMC and Samsung make them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    26
+   ]
+  },
+  {
+   "id": "chiplets",
+   "name": "Chiplet design",
+   "layer": "platform",
+   "what": "A way to build one large chip from several small dies. A small die has fewer defects, and each part can use the process that fits it.",
+   "how": "In the MI350 series, eight computing dies in a 3 nm process sit on two base dies in a cheaper 6 nm process.",
+   "icon": "wafer",
+   "size": null,
+   "more": [
+    {
+     "value": 8,
+     "unit": "dies",
+     "measure": "Computing dies in one MI350 series GPU",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 11
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "infinity-fabric",
+     "why": "carries data between dies"
+    },
+    {
+     "to": "chip-makers",
+     "why": "makes and joins the dies"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12,
+    11,
+    10
+   ]
+  },
+  {
+   "id": "rocm",
+   "name": "ROCm",
+   "layer": "platform",
+   "what": "The open software that lets AI and science programs run on AMD GPUs. It has compilers, libraries and tools.",
+   "how": "TheRock is the public repository that builds it. Each night it builds and tests the whole set, and a public page shows the result.",
+   "icon": "code",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "instinct",
+     "why": "runs programs on the GPUs"
+    },
+    {
+     "to": "linux-drivers",
+     "why": "talks to the GPU"
+    }
+   ],
+   "status": {
+    "url": "https://therock-hud.amd.com/",
+    "format": "page",
+    "covers": "Nightly builds, tests and pull requests of the ROCm build project",
+    "cors": false
+   },
+   "refs": [
+    15,
+    16,
+    17
+   ]
+  },
+  {
+   "id": "linux-drivers",
+   "name": "Linux drivers",
+   "layer": "platform",
+   "what": "Drivers in the Linux kernel itself: amdgpu for the graphics chips and amd-pstate for the clock speed of the processors.",
+   "how": "The amd-pstate driver gives the processor a performance hint. The older way knew only three fixed steps.",
+   "icon": "code",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "epyc",
+     "why": "sets the clock speed"
+    },
+    {
+     "to": "instinct",
+     "why": "controls the GPU"
+    }
+   ],
+   "status": null,
+   "refs": [
+    18,
+    19
+   ]
+  },
+  {
+   "id": "memory-encryption",
+   "name": "Encrypted virtual machines",
+   "layer": "platform",
+   "what": "SEV encrypts the memory of each virtual machine, so that the owner of the server cannot read it.",
+   "how": "The newer SEV-SNP also keeps a table of memory pages and their owners. It stops a host that tries to change or swap a page.",
+   "icon": "lock",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "epyc",
+     "why": "a function of the processor"
+    }
+   ],
+   "status": null,
+   "refs": [
+    20,
+    10
+   ]
+  },
+  {
+   "id": "el-capitan",
+   "name": "El Capitan",
+   "layer": "data",
+   "what": "A supercomputer of the Lawrence Livermore National Laboratory. It is number 2 in the world in the list of November 2026.",
+   "how": "HPE built it. Each node has four MI300A chips; one MI300A holds processor cores and a GPU together.",
+   "icon": "rack",
+   "size": {
+    "value": 1809,
+    "unit": "PFlop/s",
+    "measure": "Measured speed in the Linpack test (Rmax)",
+    "asOf": "2026-11",
+    "basis": "reported",
+    "ref": 21
+   },
+   "more": [
+    {
+     "value": 29685,
+     "unit": "kW",
+     "measure": "Power during the test",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 21
+    },
+    {
+     "value": 46080,
+     "unit": "GPUs",
+     "measure": "MI300A chips in the system",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 22
+    }
+   ],
+   "places": [
+    {
+     "name": "Livermore, California",
+     "lat": 37.6819,
+     "lon": -121.768,
+     "kind": "cluster"
+    }
+   ],
+   "links": [
+    {
+     "to": "instinct",
+     "why": "four MI300A per node"
+    },
+    {
+     "to": "infinity-fabric",
+     "why": "joins the chips"
+    }
+   ],
+   "status": null,
+   "refs": [
+    22,
+    21,
+    34
+   ]
+  },
+  {
+   "id": "frontier",
+   "name": "Frontier",
+   "layer": "data",
+   "what": "A supercomputer of the Oak Ridge National Laboratory. It is number 3 in the same list.",
+   "how": "HPE built it. Each of the 9,856 nodes has one 64-core EPYC processor and four MI250X GPUs.",
+   "icon": "rack",
+   "size": {
+    "value": 1353,
+    "unit": "PFlop/s",
+    "measure": "Measured speed in the Linpack test (Rmax)",
+    "asOf": "2026-11",
+    "basis": "reported",
+    "ref": 21
+   },
+   "more": [
+    {
+     "value": 24607,
+     "unit": "kW",
+     "measure": "Power during the test",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 21
+    },
+    {
+     "value": 9856,
+     "unit": "nodes",
+     "measure": "Computing nodes",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 23
+    }
+   ],
+   "places": [
+    {
+     "name": "Oak Ridge, Tennessee",
+     "lat": 36.0104,
+     "lon": -84.2696,
+     "kind": "cluster"
+    }
+   ],
+   "links": [
+    {
+     "to": "epyc",
+     "why": "one processor per node"
+    },
+    {
+     "to": "instinct",
+     "why": "four GPUs per node"
+    },
+    {
+     "to": "infinity-fabric",
+     "why": "joins processor and GPUs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    23,
+    21
+   ]
+  },
+  {
+   "id": "instella",
+   "name": "Instella language models",
+   "layer": "data",
+   "what": "Small open language models from the AI team of AMD. The company gives away the weights, the code and the training data.",
+   "how": "AMD trained them on its own MI300X GPUs.",
+   "icon": "model",
+   "size": {
+    "value": 3,
+    "unit": "billion parameters",
+    "measure": "Size of the Instella-3B models",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 24
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "instinct",
+     "why": "trained on MI300X GPUs"
+    },
+    {
+     "to": "rocm",
+     "why": "training software"
+    }
+   ],
+   "status": null,
+   "refs": [
+    24
+   ]
+  },
+  {
+   "id": "university-cluster",
+   "name": "University cluster",
+   "layer": "data",
+   "what": "A cluster that AMD lets universities use for research at no charge.",
+   "how": null,
+   "icon": "rack",
+   "size": {
+    "value": 54,
+    "unit": "projects",
+    "measure": "Active research projects",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 43,
+     "unit": "organizations",
+     "measure": "Academic organizations that use it",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "instinct",
+     "why": "runs the research jobs"
+    },
+    {
+     "to": "epyc",
+     "why": "runs the research jobs"
+    },
+    {
+     "to": "rocm",
+     "why": "software for the GPUs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    25
+   ]
+  },
+  {
+   "id": "data-center",
+   "name": "Data center products",
+   "layer": "product",
+   "what": "EPYC processors, Instinct GPUs, network cards and full racks for cloud companies, laboratories and firms.",
+   "how": null,
+   "icon": "server",
+   "size": {
+    "value": 16635000000,
+    "unit": "USD/year",
+    "measure": "Revenue of the Data Center segment",
+    "asOf": "FY2025, ended 2025-12-27",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 540,
+     "unit": "instance types",
+     "measure": "Public cloud instance types on fifth-generation EPYC, more than",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 14
+    },
+    {
+     "value": 202,
+     "unit": "systems",
+     "measure": "Systems of the TOP500 list that use AMD chips",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 27
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "epyc",
+     "why": "sells the processors"
+    },
+    {
+     "to": "instinct",
+     "why": "sells the GPUs"
+    },
+    {
+     "to": "helios",
+     "why": "sells full racks"
+    },
+    {
+     "to": "rocm",
+     "why": "software for the GPUs"
+    },
+    {
+     "to": "memory-encryption",
+     "why": "cloud customers use it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    14,
+    27
+   ]
+  },
+  {
+   "id": "client",
+   "name": "Ryzen PC processors",
+   "layer": "product",
+   "what": "Processors for laptops and desktop computers, under the names Ryzen, Ryzen AI and Threadripper.",
+   "how": null,
+   "icon": "laptop",
+   "size": {
+    "value": 10640000000,
+    "unit": "USD/year",
+    "measure": "Revenue from client products",
+    "asOf": "FY2025, ended 2025-12-27",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "chip-makers",
+     "why": "TSMC makes the wafers"
+    },
+    {
+     "to": "linux-drivers",
+     "why": "sets the clock speed on Linux"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    19
+   ]
+  },
+  {
+   "id": "gaming",
+   "name": "Radeon and console chips",
+   "layer": "product",
+   "what": "Radeon graphics cards and custom chips for game consoles. AMD chips run the PlayStation 5, the Xbox Series S and X and the Steam Machine.",
+   "how": null,
+   "icon": "game",
+   "size": {
+    "value": 3910000000,
+    "unit": "USD/year",
+    "measure": "Revenue from gaming products",
+    "asOf": "FY2025, ended 2025-12-27",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "chip-makers",
+     "why": "TSMC makes the wafers"
+    },
+    {
+     "to": "linux-drivers",
+     "why": "Radeon cards on Linux"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    18
+   ]
+  },
+  {
+   "id": "embedded",
+   "name": "Embedded chips",
+   "layer": "product",
+   "what": "Programmable chips and small processors that customers build into cars, factories, radio masts and medical devices.",
+   "how": null,
+   "icon": "gear",
+   "size": {
+    "value": 3454000000,
+    "unit": "USD/year",
+    "measure": "Revenue of the Embedded segment",
+    "asOf": "FY2025, ended 2025-12-27",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "adaptive-chips",
+     "why": "most of the range"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "anthropic",
+   "kind": "supplies",
+   "what": "up to 2 GW of MI450 series GPUs",
+   "asOf": "2026-07",
+   "ref": 28
+  },
+  {
+   "to": "meta",
+   "kind": "supplies",
+   "what": "up to 6 GW of GPUs",
+   "asOf": "2026-02",
+   "ref": 29
+  },
+  {
+   "to": "microsoft",
+   "kind": "supplies",
+   "what": "Helios racks, processors and DPUs for Azure",
+   "asOf": "2026-07",
+   "ref": 30
+  },
+  {
+   "to": "oracle",
+   "kind": "supplies",
+   "what": "50,000 MI450 series GPUs to start",
+   "asOf": "2025-10",
+   "ref": 31
+  },
+  {
+   "to": "OpenAI",
+   "kind": "supplies",
+   "what": "6 GW of GPUs over several years",
+   "asOf": "2025-10",
+   "ref": 1
+  },
+  {
+   "to": "Sony",
+   "kind": "supplies",
+   "what": "custom chip of the PlayStation 5",
+   "asOf": "2025",
+   "ref": 1
+  },
+  {
+   "to": "micron",
+   "kind": "buys",
+   "what": "HBM3E memory for the MI350 series",
+   "asOf": "2025-06",
+   "ref": 33
+  },
+  {
+   "to": "TSMC",
+   "kind": "buys",
+   "what": "processor and GPU wafers, 7 nm and smaller",
+   "asOf": "2025",
+   "ref": 1
+  },
+  {
+   "to": "Samsung Electronics",
+   "kind": "buys",
+   "what": "HBM4 memory for the MI455X, by memorandum",
+   "asOf": "2026-03",
+   "ref": 32
+  },
+  {
+   "to": "Hewlett Packard Enterprise",
+   "kind": "builds-with",
+   "what": "El Capitan and Frontier supercomputers",
+   "asOf": "2026-11",
+   "ref": 21
+  }
+ ],
+ "refs": [
+  {
+   "title": "Node: Advanced Micro Devices (5327261629)",
+   "publisher": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/5327261629",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the head office in Santa Clara",
+   "opened": true
+  },
+  {
+   "title": "Form 10-K for fiscal year 2025",
+   "publisher": "AMD",
+   "url": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-26-000018/0000002488-26-000018.pdf",
+   "kind": "filing",
+   "date": "2026-02",
+   "supports": "Revenue, spending, people, floor area, segments, chip makers, OpenAI and Sony",
+   "opened": true
+  },
+  {
+   "title": "Corporate responsibility data tables",
+   "publisher": "AMD",
+   "url": "https://www.amd.com/en/corporate/corporate-responsibility/cr-data-tables.html",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Electricity, renewable electricity and fuel in 2025, by site",
+   "opened": true
+  },
+  {
+   "title": "Corporate Responsibility Report 2025-26",
+   "publisher": "AMD",
+   "url": "https://www.amd.com/content/dam/amd/en/documents/corporate/cr/corporate-responsibility-report.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "San Jose solar system, battery, and the university cluster",
+   "opened": true
+  },
+  {
+   "title": "Introducing AMD CDNA 5 and the AMD Helios Rackscale Solution",
+   "publisher": "AMD ROCm Blogs",
+   "url": "https://rocm.blogs.amd.com/ecosystems-and-partners/cdna5-helios/README.html",
+   "kind": "blog",
+   "date": "2026-08",
+   "supports": "Helios rack: trays, switches, liquid cooling, live tray removal, Open Rack Wide",
+   "opened": true
+  },
+  {
+   "title": "AMD Helios Rackscale Solution",
+   "publisher": "AMD",
+   "url": "https://www.amd.com/en/products/rackscale-solutions/helios.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Helios: 72 GPUs, 31 TB memory, 260 TB/s scale-up, 43 TB/s scale-out",
+   "opened": true
+  },
+  {
+   "title": "AMD launches Helios",
+   "publisher": "AMD",
+   "url": "https://www.amd.com/en/blogs/2026/amd-launches-helios-the-highest-performing-rackscale-ai-infrastructure-solution.html",
+   "kind": "blog",
+   "date": "2026-07",
+   "supports": "Total memory bandwidth of a Helios rack: 1.7 PB/s",
+   "opened": true
+  },
+  {
+   "title": "AMD Instinct MI455X GPU",
+   "publisher": "AMD",
+   "url": "https://www.amd.com/en/products/accelerators/instinct/mi400/mi455x.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "MI455X: 432 GB HBM4, 23.3 TB/s, 320 billion transistors",
+   "opened": true
+  },
+  {
+   "title": "Resilient Scale-Up Networking Built for Production AI",
+   "publisher": "AMD",
+   "url": "https://www.amd.com/en/blogs/2026/amd-helios-resilient-scale-up-networking-for-ai.html",
+   "kind": "blog",
+   "date": "2026-07",
+   "supports": "Scale-up network: standard Ethernet switch chips, 18 links per GPU, Fabric Manager",
+   "opened": true
+  },
+  {
+   "title": "AI Networking Built for Scale",
+   "publisher": "AMD",
+   "url": "https://www.amd.com/en/blogs/2026/ai-networking-built-for-scale.html",
+   "kind": "blog",
+   "date": "2026-07",
+   "supports": "Vulcano network card, Salina DPU, 2.4 Tbit/s per GPU",
+   "opened": true
+  },
+  {
+   "title": "AMD EPYC Server CPU Architecture and Performance Overview",
+   "publisher": "AMD",
+   "url": "https://www.amd.com/content/dam/amd/en/documents/epyc-business-docs/white-papers/amd-epyc-9006-server-cpus-architectural-leadership.pdf",
+   "kind": "paper",
+   "date": "2026",
+   "supports": "EPYC 9006: 256 cores, 1.6 TB/s, chiplets, Infinity Fabric, memory encryption",
+   "opened": true
+  },
+  {
+   "title": "AMD CDNA 4 architecture white paper",
+   "publisher": "AMD",
+   "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-4-architecture-whitepaper.pdf",
+   "kind": "paper",
+   "date": "2025",
+   "supports": "MI350: eight compute chiplets on two base dies, Infinity Fabric at 5.5 TB/s",
+   "opened": true
+  },
+  {
+   "title": "AMD Chiplet Ecosystem white paper",
+   "publisher": "AMD",
+   "url": "https://www.amd.com/content/dam/amd/en/documents/solutions/technologies/chiplet-architecture-white-paper.pdf",
+   "kind": "paper",
+   "date": "2024-12",
+   "supports": "Why small dies give higher yield, and the UCIe standard",
+   "opened": true
+  },
+  {
+   "title": "AMD announces production ramp of EPYC \"Venice\" on TSMC 2nm",
+   "publisher": "AMD",
+   "url": "https://ir.amd.com/news-events/press-releases/detail/1287/amd-announces-production-ramp-of-next-generation-amd-epyc-processor-venice-on-tsmc-2nm-process-technology",
+   "kind": "press",
+   "date": "2026-05",
+   "supports": "Venice is made in Taiwan on 2 nm; Arizona is planned",
+   "opened": true
+  },
+  {
+   "title": "Prepared remarks, third quarter 2026",
+   "publisher": "AMD",
+   "url": "https://newsroom.amd.com/documents/2026/11/84f4476b-f064-4f0f-957c-fe484853e178.pdf",
+   "kind": "report",
+   "date": "2026-11",
+   "supports": "First Helios racks at customers, 540 cloud instance types, Helion rack",
+   "opened": true
+  },
+  {
+   "title": "ROCm/TheRock",
+   "publisher": "AMD on GitHub",
+   "url": "https://github.com/ROCm/TheRock",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Open build system for ROCm and HIP",
+   "opened": true
+  },
+  {
+   "title": "Releases of ROCm/TheRock",
+   "publisher": "AMD on GitHub",
+   "url": "https://github.com/ROCm/TheRock/releases",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "ROCm Core SDK 10.1.0 and other releases",
+   "opened": true
+  },
+  {
+   "title": "TheRock HUD",
+   "publisher": "AMD",
+   "url": "https://therock-hud.amd.com/",
+   "kind": "status",
+   "date": "2026",
+   "supports": "Public dashboard of nightly builds and tests",
+   "opened": true
+  },
+  {
+   "title": "drm/amdgpu AMDgpu driver",
+   "publisher": "The Linux Kernel documentation",
+   "url": "https://docs.kernel.org/gpu/amdgpu/index.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "The Linux kernel contains the AMD graphics driver",
+   "opened": true
+  },
+  {
+   "title": "amd-pstate CPU Performance Scaling Driver",
+   "publisher": "The Linux Kernel documentation",
+   "url": "https://docs.kernel.org/admin-guide/pm/amd-pstate.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Linux driver for the clock speed of AMD processors",
+   "opened": true
+  },
+  {
+   "title": "AMDESE/AMDSEV",
+   "publisher": "AMD on GitHub",
+   "url": "https://github.com/AMDESE/AMDSEV",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Build scripts and history of SEV, SEV-ES and SEV-SNP",
+   "opened": true
+  },
+  {
+   "title": "TOP500 list, November 2026",
+   "publisher": "TOP500",
+   "url": "https://www.top500.org/lists/top500/list/2026/11/",
+   "kind": "report",
+   "date": "2026-11",
+   "supports": "Speed, cores and power of El Capitan and Frontier",
+   "opened": true
+  },
+  {
+   "title": "El Capitan",
+   "publisher": "Lawrence Livermore National Laboratory",
+   "url": "https://hpc.llnl.gov/hardware/compute-platforms/el-capitan",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Nodes, chips and memory of El Capitan",
+   "opened": true
+  },
+  {
+   "title": "Frontier User Guide",
+   "publisher": "Oak Ridge Leadership Computing Facility",
+   "url": "https://docs.olcf.ornl.gov/systems/frontier_user_guide.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Nodes of Frontier and their Infinity Fabric links",
+   "opened": true
+  },
+  {
+   "title": "AMD-AGI/Instella",
+   "publisher": "AMD on GitHub",
+   "url": "https://github.com/AMD-AGI/Instella",
+   "kind": "repository",
+   "date": "2025",
+   "supports": "Open 3B language models, trained on MI300X GPUs",
+   "opened": true
+  },
+  {
+   "title": "AMD cloud evaluation programs",
+   "publisher": "AMD",
+   "url": "https://www.amd.com/en/developer/resources/cloud-access.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Developer cloud, evaluation program and academic cluster",
+   "opened": true
+  },
+  {
+   "title": "AMD Vivado",
+   "publisher": "AMD",
+   "url": "https://www.amd.com/en/products/software/adaptive-socs-and-fpgas/vivado.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Design software for FPGAs and adaptive chips",
+   "opened": true
+  },
+  {
+   "title": "SC26: AMD Expands the Frontier of Scientific Computing",
+   "publisher": "AMD Newsroom",
+   "url": "https://newsroom.amd.com/news/sc26-amd-expands-frontier-scientific-computing/",
+   "kind": "press",
+   "date": "2026-11",
+   "supports": "AMD chips run 202 systems of the TOP500 list",
+   "opened": true
+  },
+  {
+   "title": "AMD and Anthropic Announce Strategic Partnership",
+   "publisher": "AMD Newsroom",
+   "url": "https://newsroom.amd.com/news/amd-anthropic-strategic-partnership/",
+   "kind": "press",
+   "date": "2026-07",
+   "supports": "Anthropic plans up to 2 GW of MI450 series GPUs",
+   "opened": true
+  },
+  {
+   "title": "AMD, Meta Announce Expanded Strategic Partnership",
+   "publisher": "AMD Newsroom",
+   "url": "https://newsroom.amd.com/news/amd-and-meta-announce-expanded-strategic-partnersh/",
+   "kind": "press",
+   "date": "2026-02",
+   "supports": "Meta plans 6 GW of AMD GPUs",
+   "opened": true
+  },
+  {
+   "title": "Microsoft to ramp AMD Helios on Azure",
+   "publisher": "AMD Newsroom",
+   "url": "https://newsroom.amd.com/news/microsoft-azure-ai-infrastructure/",
+   "kind": "press",
+   "date": "2026-07",
+   "supports": "Azure uses Helios, Venice processors and Pensando DPUs",
+   "opened": true
+  },
+  {
+   "title": "Oracle and AMD Expand Partnership",
+   "publisher": "AMD Newsroom",
+   "url": "https://newsroom.amd.com/news/oracle-and-amd-expand-partnership-to-help-customers-ach/",
+   "kind": "press",
+   "date": "2025-10",
+   "supports": "Oracle starts with 50,000 MI450 series GPUs",
+   "opened": true
+  },
+  {
+   "title": "Samsung, AMD Expand Strategic Collaboration",
+   "publisher": "AMD Newsroom",
+   "url": "https://newsroom.amd.com/news/samsung-and-amd-expand-strategic-collaboratio/",
+   "kind": "press",
+   "date": "2026-03",
+   "supports": "Memorandum on HBM4 memory for the MI455X",
+   "opened": true
+  },
+  {
+   "title": "Micron HBM Designed into Leading AMD AI Platform",
+   "publisher": "Micron",
+   "url": "https://s25.q4cdn.com/621799436/files/doc_news/2025/06/Micron-HBM-Designed-into-Leading-AMD-AI-Platform.pdf",
+   "kind": "press",
+   "date": "2025-06",
+   "supports": "Micron HBM3E memory in the MI350 series",
+   "opened": true
+  },
+  {
+   "title": "Hardware overview, Using El Capitan Systems",
+   "publisher": "Lawrence Livermore National Laboratory",
+   "url": "https://hpc.llnl.gov/documentation/user-guides/using-el-capitan-systems/hardware-overview",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Infinity Fabric joins the dies and the four MI300A chips of a node",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "AMD does not publish the number, the power or the places of its own data centers.",
+  "AMD does not publish how many Instinct GPUs or Helios racks it ships.",
+  "The revenue of Instinct GPUs is not separate from the revenue of EPYC processors.",
+  "AMD does not publish how many wafers it buys or how it divides the money between the chip makers.",
+  "The electricity of the chip makers for AMD chips is not in the electricity figure of AMD.",
+  "The floor area of the Santa Clara head office is not public; only the total for all sites is.",
+  "The prices in the GPU contracts with OpenAI, Meta, Anthropic and Oracle are not public.",
+  "AMD does not publish the place or the number of GPUs of its university cluster on the pages read here."
+ ]
+}

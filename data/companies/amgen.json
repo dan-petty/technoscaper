@@ -1,0 +1,1191 @@
+{
+ "id": "amgen",
+ "name": "Amgen",
+ "ticker": "AMGN",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "Amgen headquarters campus",
+  "city": "Thousand Oaks, California",
+  "lat": 34.1906,
+  "lon": -118.9199,
+  "ref": 0
+ },
+ "summary": "Amgen makes medicines, most of them proteins that living cells produce; it stands on plants on three continents and on a large library of human genetic data in Iceland.",
+ "quirk": {
+  "text": "In the Singapore plant, two forklifts without drivers carry loads of medicine that can weigh more than three metric tons. Their names are R2 and D2.",
+  "ref": 4
+ },
+ "figures": {
+  "revenue": {
+   "value": 36751000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "capex": {
+   "value": 1858000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "property-net": {
+   "value": 7913000000,
+   "unit": "USD",
+   "period": "At 2025-12-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "research-development": {
+   "value": 7272000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "employees": {
+   "value": 31500,
+   "unit": "people",
+   "period": "At 2025-12-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": "The filing says approximately 31,500."
+  },
+  "electricity-total": {
+   "value": 377944,
+   "unit": "MWh/year",
+   "period": "2024, calendar year",
+   "basis": "reported",
+   "ref": 2,
+   "note": "Bought electricity only. Amgen also makes electricity in its own plants."
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": null
+ },
+ "components": [
+  {
+   "id": "bought-electricity",
+   "name": "Bought electricity",
+   "layer": "energy",
+   "what": "Electricity from the grid for plants, laboratories and offices.",
+   "how": "Most of it counts as renewable, because Amgen buys certificates and green power. The United States uses the largest part, then Puerto Rico and Ireland.",
+   "icon": "transformer",
+   "size": {
+    "value": 377944,
+    "unit": "MWh/year",
+    "measure": "Bought electricity",
+    "asOf": "2024",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 343697,
+     "unit": "MWh/year",
+     "measure": "Part that counts as renewable",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 233782,
+     "unit": "MWh/year",
+     "measure": "Bought electricity in the United States",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 70044,
+     "unit": "MWh/year",
+     "measure": "Bought electricity in Puerto Rico",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 30802,
+     "unit": "MWh/year",
+     "measure": "Bought electricity in Ireland",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "site-fuel",
+   "name": "Fuel for steam and heat",
+   "layer": "energy",
+   "what": "Natural gas, diesel and other fuel for boilers, generators and vehicles. Boilers make steam and heat for the plants.",
+   "how": "In Puerto Rico, Amgen is changing two boilers from diesel to liquefied natural gas. The boilers can still burn diesel as a backup.",
+   "icon": "tank",
+   "size": {
+    "value": 634456,
+    "unit": "MWh/year",
+    "measure": "Energy in the fuel that Amgen burned, with the cars of the sales team and the company aircraft",
+    "asOf": "2024",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Juncos, Puerto Rico",
+     "lat": 18.23,
+     "lon": -65.92,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "own-power",
+   "name": "Own power",
+   "layer": "energy",
+   "what": "Amgen makes a part of its electricity at its own sites, from fuel and from solar panels.",
+   "how": "Most of it comes from Puerto Rico, where the public grid is not stable. The plant there has a combined heat and power plant and backup generators. Solar panels are at sites such as Singapore, Breda and Ohio.",
+   "icon": "generator",
+   "size": {
+    "value": 50936,
+    "unit": "MWh/year",
+    "measure": "Electricity made at own sites",
+    "asOf": "2024",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 47853,
+     "unit": "MWh/year",
+     "measure": "Part made in Puerto Rico and used there",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 1232,
+     "unit": "MWh/year",
+     "measure": "Part from renewable sources",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [
+    {
+     "name": "Juncos, Puerto Rico",
+     "lat": 18.23,
+     "lon": -65.92,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "site-fuel",
+     "why": "Generators burn fuel"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "us-distribution",
+   "name": "U.S. distribution center",
+   "layer": "network",
+   "what": "The main warehouse for medicines in the United States. Three wholesalers buy most of the medicines.",
+   "how": "The three wholesalers are McKesson, Cencora and Cardinal Health. Amgen keeps stock at several points, so that one accident does not stop the supply.",
+   "icon": "truck",
+   "size": null,
+   "more": [
+    {
+     "value": 77,
+     "unit": "percent",
+     "measure": "Share of the three wholesalers in worldwide gross revenue",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [
+    {
+     "name": "Louisville, Kentucky",
+     "lat": 38.25,
+     "lon": -85.76,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "juncos",
+     "why": "Most medicines are made there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    11
+   ]
+  },
+  {
+   "id": "eu-distribution",
+   "name": "Breda distribution center",
+   "layer": "network",
+   "what": "The main warehouse for Europe and many other countries. Workers and robots also label and pack medicines here.",
+   "how": "A robot named HANK puts the leaflets into the boxes. A team at Amgen built it.",
+   "icon": "pallet",
+   "size": null,
+   "more": [
+    {
+     "value": 5976,
+     "unit": "MWh/year",
+     "measure": "Bought electricity in the Netherlands, all sites",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [
+    {
+     "name": "Breda, Netherlands",
+     "lat": 51.59,
+     "lon": 4.78,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "factory-robots",
+     "why": "Robots pack boxes"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "thousand-oaks",
+   "name": "Thousand Oaks campus",
+   "layer": "sites",
+   "what": "Head office, laboratories and the plant that makes most medicines for clinical trials.",
+   "how": "In 2025, Amgen started to build a science and innovation center here.",
+   "icon": "flask",
+   "size": null,
+   "more": [
+    {
+     "value": 600000000,
+     "unit": "USD",
+     "measure": "Planned investment in the science and innovation center",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [
+    {
+     "name": "Thousand Oaks, California",
+     "lat": 34.1906,
+     "lon": -118.9199,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "bought-electricity",
+     "why": "Uses grid power"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "juncos",
+   "name": "Juncos plant",
+   "layer": "sites",
+   "what": "The largest plant of the company. It makes medicines for more than 60 countries.",
+   "how": "The site opened in 1992. Robots work next to people and handle glass vials.",
+   "icon": "factory",
+   "size": {
+    "value": 70044,
+    "unit": "MWh/year",
+    "measure": "Bought electricity in Puerto Rico, all sites",
+    "asOf": "2024",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Juncos, Puerto Rico",
+     "lat": 18.23,
+     "lon": -65.92,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "own-power",
+     "why": "Generators cover grid failures"
+    },
+    {
+     "to": "bought-electricity",
+     "why": "Uses grid power"
+    },
+    {
+     "to": "site-fuel",
+     "why": "Boilers burn this fuel"
+    },
+    {
+     "to": "factory-robots",
+     "why": "Robots handle vials"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    9,
+    4
+   ]
+  },
+  {
+   "id": "rhode-island",
+   "name": "Rhode Island plant",
+   "layer": "sites",
+   "what": "A plant that grows cells to make proteins for medicines.",
+   "how": "A plan of 2018 describes a newer building with small machines that can move, and some parts that are used only once. The design needs less space, water and energy.",
+   "icon": "factory",
+   "size": {
+    "value": 500000,
+    "unit": "square feet",
+    "measure": "Space that Amgen added to the campus (more than)",
+    "asOf": "2018-07",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 120000,
+     "unit": "square feet",
+     "measure": "Planned size of the newer building (about)",
+     "asOf": "2018-07",
+     "basis": "reported",
+     "ref": 7
+    }
+   ],
+   "places": [
+    {
+     "name": "West Greenwich, Rhode Island",
+     "lat": 41.62,
+     "lon": -71.67,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    7
+   ]
+  },
+  {
+   "id": "ohio-plant",
+   "name": "Ohio packaging plant",
+   "layer": "sites",
+   "what": "Assembles and packs vials and syringes. It opened in 2024.",
+   "how": "Vehicles without drivers move the goods. The plant had its approval 26 months after the start of the work.",
+   "icon": "factory",
+   "size": {
+    "value": 300000,
+    "unit": "square feet",
+    "measure": "Size of the plant (nearly)",
+    "asOf": "2024-02",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 400,
+     "unit": "people",
+     "measure": "Planned jobs",
+     "asOf": "2024-02",
+     "basis": "reported",
+     "ref": 5
+    }
+   ],
+   "places": [
+    {
+     "name": "New Albany, Ohio",
+     "lat": 40.08,
+     "lon": -82.81,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "line-data",
+     "why": "Runs the packaging lines"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5,
+    23
+   ]
+  },
+  {
+   "id": "north-carolina",
+   "name": "North Carolina plant",
+   "layer": "sites",
+   "what": "A new plant for proteins. It opened in January 2025, and a second building is under construction.",
+   "how": "Amgen calls the design FleXBatch. It joins traditional equipment with newer, smaller machines that can move.",
+   "icon": "factory",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "Holly Springs, North Carolina",
+     "lat": 35.65,
+     "lon": -78.83,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    8
+   ]
+  },
+  {
+   "id": "singapore-plant",
+   "name": "Singapore plant",
+   "layer": "sites",
+   "what": "A plant with small, flexible equipment. It was finished in less than two years.",
+   "how": "The design of 2014 has containers for the cells that are used only once, and it cleans the protein without a stop. Instruments check the quality during the work.",
+   "icon": "factory",
+   "size": {
+    "value": 15056,
+    "unit": "MWh/year",
+    "measure": "Bought electricity in Singapore, all sites",
+    "asOf": "2024",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Singapore",
+     "lat": 1.36,
+     "lon": 103.82,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "factory-robots",
+     "why": "Robot forklifts move the loads"
+    },
+    {
+     "to": "bought-electricity",
+     "why": "Uses grid power"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    10
+   ]
+  },
+  {
+   "id": "freyja",
+   "name": "Freyja",
+   "layer": "hardware",
+   "what": "A supercomputer for genetic data and AI models. It stands at deCODE genetics, a company of Amgen in Iceland.",
+   "how": "It is an NVIDIA DGX SuperPOD with 31 DGX H100 computers. The name comes from a Norse goddess.",
+   "icon": "server",
+   "size": {
+    "value": 248,
+    "unit": "count",
+    "measure": "NVIDIA H100 GPUs, as planned in 2024",
+    "asOf": "2024-01",
+    "basis": "reported",
+    "ref": 12
+   },
+   "more": [
+    {
+     "value": 31,
+     "unit": "count",
+     "measure": "DGX H100 computers, as planned in 2024",
+     "asOf": "2024-01",
+     "basis": "reported",
+     "ref": 12
+    }
+   ],
+   "places": [
+    {
+     "name": "Reykjavik, Iceland",
+     "lat": 64.15,
+     "lon": -21.94,
+     "kind": "cluster"
+    }
+   ],
+   "links": [
+    {
+     "to": "genome-library",
+     "why": "Trains on this data"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12,
+    13
+   ]
+  },
+  {
+   "id": "factory-robots",
+   "name": "Factory robots",
+   "layer": "hardware",
+   "what": "Robots move, test, clean and pack in the plants. R2 and D2 are forklifts without drivers in Singapore.",
+   "how": "R2 and D2 find their way with sensors and cameras. In 2025, engineers in Ohio trained MAVERIC, a conveyor, and Goose, a robot arm, for tasks such as vision tests. Two robots clean the halls in Singapore.",
+   "icon": "robot",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    4
+   ]
+  },
+  {
+   "id": "lakehouse",
+   "name": "Data lakehouse",
+   "layer": "platform",
+   "what": "One store for company data, with rules on who can read what. Teams use it for reports and models.",
+   "how": "It runs Databricks on AWS, as described in 2023. Amgen then started to move the rules from AWS Glue and many access roles to Unity Catalog. At that time, 90% of the use cases ran on Databricks, and Amgen named more than 10,000 active users.",
+   "icon": "database",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": {
+    "url": "https://status.databricks.com/",
+    "format": "page",
+    "covers": "Databricks, the supplier; not the systems of Amgen",
+    "cors": true
+   },
+   "refs": [
+    17
+   ]
+  },
+  {
+   "id": "line-data",
+   "name": "Packaging line data",
+   "layer": "platform",
+   "what": "Collects data from the machines of the Ohio plant each day and looks for signs of a fault.",
+   "how": "The plan of 2023 names Amazon SageMaker, sensors and cameras. The models try to predict a failure, so that workers can repair the machine first.",
+   "icon": "cloud",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": {
+    "url": "https://status.aws.amazon.com/rss/all.rss",
+    "format": "rss",
+    "covers": "Events of AWS, the supplier; not the systems of Amgen",
+    "cors": true
+   },
+   "refs": [
+    6
+   ]
+  },
+  {
+   "id": "graphtyper",
+   "name": "GraphTyper",
+   "layer": "platform",
+   "what": "Open-source software that finds differences between many human genomes.",
+   "how": "It does not compare the short pieces of DNA with one straight reference. It compares them with a graph that also holds known differences.",
+   "icon": "code",
+   "size": {
+    "value": 1037556156,
+    "unit": "count",
+    "measure": "Single-letter differences that it found in the genomes of 490,640 people, before the quality filter",
+    "asOf": "2025-08",
+    "basis": "reported",
+    "ref": 15
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    15,
+    16
+   ]
+  },
+  {
+   "id": "antibody-mice",
+   "name": "XenoMouse",
+   "layer": "platform",
+   "what": "Mice with human antibody genes. They make human antibodies that can become medicines.",
+   "how": "Repatha, Prolia and Vectibix came from these mice. In a paper of 2022, scientists pick single immune cells from the mice and read the antibody of each cell.",
+   "icon": "flask",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    18
+   ]
+  },
+  {
+   "id": "genome-library",
+   "name": "Human data library",
+   "layer": "data",
+   "what": "Data on the genes and the health of people, without their names. Scientists look for genes that cause or prevent disease.",
+   "how": "deCODE genetics has collected it since 1996. The company also helped to read the genomes of 490,640 people of the UK Biobank.",
+   "icon": "database",
+   "size": {
+    "value": 200,
+    "unit": "PB",
+    "measure": "Human data at deCODE genetics (more than)",
+    "asOf": "2024-01",
+    "basis": "reported",
+    "ref": 12
+   },
+   "more": [
+    {
+     "value": 3000000,
+     "unit": "people",
+     "measure": "People in the data (nearly)",
+     "asOf": "2024-01",
+     "basis": "reported",
+     "ref": 12
+    }
+   ],
+   "places": [
+    {
+     "name": "Reykjavik, Iceland",
+     "lat": 64.15,
+     "lon": -21.94,
+     "kind": "cluster"
+    }
+   ],
+   "links": [
+    {
+     "to": "freyja",
+     "why": "Analysis runs here"
+    },
+    {
+     "to": "graphtyper",
+     "why": "Finds variants in genomes"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "protein-model",
+   "name": "AMPLIFY protein model",
+   "layer": "data",
+   "what": "An open language model that learned from protein sequences. It helps to predict how a protein will behave.",
+   "how": "Amgen made it with the Mila institute in Montreal. The team used cleaner data in place of a larger model. The code, the data and the weights are public.",
+   "icon": "model",
+   "size": {
+    "value": 350000000,
+    "unit": "count",
+    "measure": "Parameters of the larger model",
+    "asOf": "2024",
+    "basis": "reported",
+    "ref": 19
+   },
+   "more": [
+    {
+     "value": 120000000,
+     "unit": "count",
+     "measure": "Parameters of the smaller model",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 19
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    19,
+    20
+   ]
+  },
+  {
+   "id": "design-loop",
+   "name": "Protein design loop",
+   "layer": "data",
+   "what": "Software proposes a protein, robots make and test it, and the result trains the next model.",
+   "how": "One model predicts how thick a liquid medicine will be, which matters for an injection. Amgen also trained protein models with NVIDIA BioNeMo in rented DGX Cloud computers.",
+   "icon": "flask",
+   "size": null,
+   "more": [
+    {
+     "value": 80,
+     "unit": "percent",
+     "measure": "Accuracy of the model for thickness, in own tests (about)",
+     "asOf": "2025-12",
+     "basis": "reported",
+     "ref": 21
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    21,
+    22
+   ]
+  },
+  {
+   "id": "prolia",
+   "name": "Prolia",
+   "layer": "product",
+   "what": "An antibody medicine against bone loss. It is the product with the highest sales.",
+   "how": null,
+   "icon": "flask",
+   "size": {
+    "value": 4414000000,
+    "unit": "USD/year",
+    "measure": "Sales of Prolia",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "antibody-mice",
+     "why": "Came from XenoMouse"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    18
+   ]
+  },
+  {
+   "id": "repatha",
+   "name": "Repatha",
+   "layer": "product",
+   "what": "An antibody medicine that lowers cholesterol in the blood.",
+   "how": "Sales rose 36% in 2025.",
+   "icon": "flask",
+   "size": {
+    "value": 3016000000,
+    "unit": "USD/year",
+    "measure": "Sales of Repatha",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "antibody-mice",
+     "why": "Came from XenoMouse"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    18
+   ]
+  },
+  {
+   "id": "blincyto",
+   "name": "Blincyto",
+   "layer": "product",
+   "what": "A medicine against a cancer of the blood. It was the first BiTE medicine of Amgen.",
+   "how": "BiTE is short for bispecific T-cell engager. Such a molecule leads the T cells of the body to the cancer cells, and the T cells destroy them.",
+   "icon": "flask",
+   "size": {
+    "value": 1559000000,
+    "unit": "USD/year",
+    "measure": "Sales of Blincyto",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 627000000,
+     "unit": "USD/year",
+     "measure": "Sales of Imdelltra, a later BiTE medicine",
+     "asOf": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "tezspire",
+   "name": "Tezspire",
+   "layer": "product",
+   "what": "A medicine against severe asthma. Amgen and AstraZeneca developed it together.",
+   "how": "The two companies share costs and profits. Amgen makes the medicine.",
+   "icon": "flask",
+   "size": {
+    "value": 1478000000,
+    "unit": "USD/year",
+    "measure": "Sales of Tezspire that Amgen records, United States",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "nvidia",
+   "kind": "buys",
+   "what": "DGX SuperPOD for Freyja, and DGX Cloud",
+   "asOf": "2024",
+   "ref": 12
+  },
+  {
+   "to": "amazon",
+   "kind": "runs-on",
+   "what": "Data platform of the Ohio plant on AWS",
+   "asOf": "2023",
+   "ref": 6
+  },
+  {
+   "to": "microsoft",
+   "kind": "buys",
+   "what": "Copilot for 20,000 employees",
+   "asOf": "2024",
+   "ref": 14
+  },
+  {
+   "to": "Databricks",
+   "kind": "runs-on",
+   "what": "Company data lakehouse",
+   "asOf": "2023",
+   "ref": 17
+  },
+  {
+   "to": "Mila",
+   "kind": "builds-with",
+   "what": "AMPLIFY, an open protein model",
+   "asOf": "2024",
+   "ref": 20
+  },
+  {
+   "to": "AstraZeneca",
+   "kind": "builds-with",
+   "what": "Tezspire, with shared costs and profits",
+   "asOf": "2025",
+   "ref": 1
+  },
+  {
+   "to": "UCB",
+   "kind": "builds-with",
+   "what": "Evenity, a medicine for bones",
+   "asOf": "2025",
+   "ref": 1
+  },
+  {
+   "to": "McKesson",
+   "kind": "supplies",
+   "what": "Medicines for wholesale, over 10% of revenue",
+   "asOf": "2025",
+   "ref": 1
+  },
+  {
+   "to": "Cencora",
+   "kind": "supplies",
+   "what": "Medicines for wholesale, over 10% of revenue",
+   "asOf": "2025",
+   "ref": 1
+  },
+  {
+   "to": "Cardinal Health",
+   "kind": "supplies",
+   "what": "Medicines for wholesale, over 10% of revenue",
+   "asOf": "2025",
+   "ref": 1
+  }
+ ],
+ "gaps": [
+  "Amgen does not publish the total floor space of its sites or the size of most plants.",
+  "The volume of the bioreactors and the number of batches are not public.",
+  "The electricity use of single plants is not public; the report gives countries only.",
+  "The electricity use of Freyja and of the data centers is not public.",
+  "Sources from 2024 give the GPU count of Freyja as a plan; no later source confirms the number.",
+  "No source of 2026 on the data platforms was found; the texts on Databricks and AWS are from 2023.",
+  "The approval of the North Carolina plant by the FDA was still open in the annual report.",
+  "The number of robots in the plants is not public.",
+  "Details of the cold chain, such as shipping boxes and temperatures, are not in the recent documents of Amgen.",
+  "We found no public status page for Amgen systems."
+ ],
+ "refs": [
+  {
+   "title": "Amgen Inc. (Thousand Oaks Headquarters) (way 381149638)",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/381149638",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the headquarters campus",
+   "opened": true
+  },
+  {
+   "title": "2025 Annual Report, letter and Form 10-K",
+   "publisher": "Amgen Inc.",
+   "url": "https://www.amgen.com/-/media/Themes/CorporateAffairs/amgen-com/amgen-com/downloads/investors/2025-annual-report-letter-and-10k.pdf",
+   "kind": "filing",
+   "date": "2026-02",
+   "supports": "Revenue, products, sites, distribution centers, wholesalers and partners",
+   "opened": true
+  },
+  {
+   "title": "CDP Corporate Questionnaire 2025",
+   "publisher": "Amgen Inc.",
+   "url": "https://www.amgen.com/responsibility/reporting-and-metrics/-/media/Themes/CorporateAffairs/amgen-com/amgen-com/downloads/responsibility/amgen-cdp-2025.pdf",
+   "kind": "report",
+   "date": "2025",
+   "supports": "Electricity, fuel, own generation and use by country, for 2024",
+   "opened": true
+  },
+  {
+   "title": "2025 Environmental data summary",
+   "publisher": "Amgen Inc.",
+   "url": "https://www.amgen.com/responsibility/-/media/Themes/CorporateAffairs/amgen-com/amgen-com/downloads/responsibility-report/2025_summary_of_data.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Natural gas, diesel and renewable energy on site in 2025; solar sites",
+   "opened": true
+  },
+  {
+   "title": "Robots of Amgen",
+   "publisher": "Amgen Inc.",
+   "url": "https://www.amgen.com/stories/2025/05/robots-of-amgen",
+   "kind": "blog",
+   "date": "2025-05",
+   "supports": "R2, D2, MAVERIC, Goose, HANK and the robots in Juncos",
+   "opened": true
+  },
+  {
+   "title": "Amgen Goes \"OH-IO\" with Opening of Newest Manufacturing Facility",
+   "publisher": "Amgen Inc.",
+   "url": "https://www.amgen.com/stories/2024/02/amgen-goes-oh-io-with-opening-of-newest-manufacturing-facility",
+   "kind": "press",
+   "date": "2024-02",
+   "supports": "Ohio plant: nearly 300,000 square feet, 26 months to approval",
+   "opened": true
+  },
+  {
+   "title": "AWS joins forces with Amgen on generative AI solutions",
+   "publisher": "Amazon Web Services",
+   "url": "https://press.aboutamazon.com/2023/11/aws-joins-forces-with-amgen-on-generative-ai-solutions-to-accelerate-advanced-therapies",
+   "kind": "press",
+   "date": "2023-11",
+   "supports": "Data platform of the Ohio plant on AWS, machine vision, failure prediction",
+   "opened": true
+  },
+  {
+   "title": "Amgen breaks ground on next-generation biomanufacturing plant in Rhode Island",
+   "publisher": "Amgen Inc.",
+   "url": "https://www.amgen.com/newsroom/press-releases/2018/07/amgen-breaks-ground-on-next-generation-biomanufacturing-plant-in-rhode-island",
+   "kind": "press",
+   "date": "2018-07",
+   "supports": "Rhode Island campus space and the new plant with portable equipment",
+   "opened": true
+  },
+  {
+   "title": "Amgen breaks ground on new drug substance facility in North Carolina",
+   "publisher": "Amgen Inc.",
+   "url": "https://www.amgen.com/stories/2022/03/amgen-breaks-ground-on-new-drug-substance-manufacturing-facility-in-north-carolina",
+   "kind": "press",
+   "date": "2022-03",
+   "supports": "FleXBatch: a mix of traditional and new technology",
+   "opened": true
+  },
+  {
+   "title": "Amgen announces additional $300 million U.S. manufacturing investment",
+   "publisher": "Amgen Inc.",
+   "url": "https://www.amgen.com/newsroom/press-releases/2026/05/amgen-announces-additional-300-million-us-manufacturing-investment-totaling-nearly-2-billion-over-the-last-year",
+   "kind": "press",
+   "date": "2026-05",
+   "supports": "Juncos site since 1992; medicines for more than 60 countries",
+   "opened": true
+  },
+  {
+   "title": "Amgen opens next-generation biomanufacturing facility in Singapore",
+   "publisher": "Amgen Singapore",
+   "url": "https://www.amgen.com.sg/media/press-releases/2014/11/amgen-opens-next-generation-biomanufacturing-facility-in-singapore",
+   "kind": "press",
+   "date": "2014-11",
+   "supports": "Single-use bioreactors, continuous purification, built in under two years",
+   "opened": true
+  },
+  {
+   "title": "Reliability",
+   "publisher": "Amgen Inc.",
+   "url": "https://www.amgen.com/science/manufacturing/reliability",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Stocks in several places and back-up plants",
+   "opened": true
+  },
+  {
+   "title": "Amgen to Build Generative AI Models for Drug Discovery",
+   "publisher": "NVIDIA",
+   "url": "https://blogs.nvidia.com/blog/genomics-ai-amgen-superpod/",
+   "kind": "blog",
+   "date": "2024-01",
+   "supports": "Freyja: 31 nodes, 248 GPUs; 200 petabytes; nearly 3 million people",
+   "opened": true
+  },
+  {
+   "title": "Unlocking Disease: Amgen's Omics Approach Advances Targeted Treatments",
+   "publisher": "Amgen Inc.",
+   "url": "https://wwwext.amgen.com/stories/2025/04/unlocking-disease---amgens-omics-approach-advances-targeted-treatments",
+   "kind": "blog",
+   "date": "2025-04",
+   "supports": "Freyja is in Iceland and is in use",
+   "opened": true
+  },
+  {
+   "title": "From the Office to the Lab, Amgen Uses AI Tools to Unlock Innovation",
+   "publisher": "Amgen Inc.",
+   "url": "https://www.amgen.com/stories/2024/05/from-the-office-to-the-lab-amgen-uses-ai-tools-to-unlock-innovation",
+   "kind": "blog",
+   "date": "2024-05",
+   "supports": "Library of 200 petabytes; Microsoft Copilot for 20,000 employees",
+   "opened": true
+  },
+  {
+   "title": "Whole-genome sequencing of 490,640 UK Biobank participants",
+   "publisher": "Nature",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12443626/",
+   "kind": "paper",
+   "date": "2025-08",
+   "supports": "Genomes of 490,640 people; authors from Amgen deCODE genetics",
+   "opened": true
+  },
+  {
+   "title": "DecodeGenetics/graphtyper",
+   "publisher": "deCODE genetics",
+   "url": "https://github.com/DecodeGenetics/graphtyper",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Source code of GraphTyper and how it works",
+   "opened": true
+  },
+  {
+   "title": "How Unity Catalog helped Amgen enable data governance at enterprise scale",
+   "publisher": "Databricks",
+   "url": "https://www.databricks.com/blog/how-databricks-unity-catalog-helped-amgen-enable-data-governance-enterprise-scale",
+   "kind": "blog",
+   "date": "2023-07",
+   "supports": "Lakehouse at Amgen, move from AWS Glue to Unity Catalog, users",
+   "opened": true
+  },
+  {
+   "title": "CellCelector as a platform in isolating primary B cells for antibody discovery",
+   "publisher": "PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8764991/",
+   "kind": "paper",
+   "date": "2022",
+   "supports": "XenoMouse, the approved antibodies from it, and cell picking",
+   "opened": true
+  },
+  {
+   "title": "chandar-lab/AMPLIFY",
+   "publisher": "Chandar Research Lab, Mila",
+   "url": "https://github.com/chandar-lab/AMPLIFY",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Open code, data and weights; 120 and 350 million parameters",
+   "opened": true
+  },
+  {
+   "title": "Is bigger always better? Democratizing AI protein discovery",
+   "publisher": "Mila",
+   "url": "https://mila.quebec/en/insight/is-bigger-always-better-democratizing-ai-protein-discovery",
+   "kind": "blog",
+   "date": "2024-09",
+   "supports": "AMPLIFY made with Amgen; 43 times fewer parameters than ESM2",
+   "opened": true
+  },
+  {
+   "title": "Bio meets tech: how Amgen is designing the medicines of tomorrow",
+   "publisher": "Amgen Inc.",
+   "url": "https://www.amgen.com/stories/2025/12/bio-meets-tech-how-amgen-is-designing-the-medicines-of-tomorrow",
+   "kind": "blog",
+   "date": "2025-12",
+   "supports": "Design, make, test, learn loop; model for viscosity",
+   "opened": true
+  },
+  {
+   "title": "Amgen: customer story on biologics discovery",
+   "publisher": "NVIDIA",
+   "url": "https://www.nvidia.com/en-us/case-studies/amgen-biologics-discovery-and-development/",
+   "kind": "blog",
+   "date": "2026-01",
+   "supports": "Protein models trained with BioNeMo on DGX Cloud",
+   "opened": true
+  },
+  {
+   "title": "Ohio: jobs and careers",
+   "publisher": "Amgen Inc.",
+   "url": "https://careers.amgen.com/en/Ohio",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Ohio plant packs vials and syringes and uses automated guided vehicles",
+   "opened": true
+  }
+ ]
+}

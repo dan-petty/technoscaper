@@ -1,0 +1,1399 @@
+{
+ "id": "anthropic",
+ "name": "Anthropic",
+ "ticker": "ANT",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "Anthropic main office",
+  "city": "San Francisco, California",
+  "lat": 37.7885,
+  "lon": -122.3967,
+  "ref": 0,
+  "note": "500 Howard Street. The legal filings use a mail address."
+ },
+ "summary": "Anthropic makes the Claude AI models and sells them by use and by subscription; they run on chips from Amazon, Google, NVIDIA and AMD, mostly in data centers of other companies.",
+ "quirk": {
+  "text": "Researchers found the pattern for the Golden Gate Bridge inside a Claude model. When they made it stronger, the model said that it was the bridge.",
+  "ref": 28
+ },
+ "figures": {
+  "revenue": {
+   "value": 4585000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 3,
+   "note": "The nine months to 2026-09-30 brought 33,242 million USD."
+  },
+  "capex": {
+   "value": 131000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 3,
+   "note": "Most compute is rented, so it is not in this line. The nine months to 2026-09-30 show 925 million USD."
+  },
+  "property-net": {
+   "value": 146000000,
+   "unit": "USD",
+   "period": "2025-12-31, end of FY2025",
+   "basis": "reported",
+   "ref": 3,
+   "note": "The balance was 3,061 million USD on 2026-09-30."
+  },
+  "research-development": null,
+  "employees": {
+   "value": 5300,
+   "unit": "people",
+   "period": "2026-09-30",
+   "basis": "reported",
+   "ref": 1,
+   "note": "Approximate figure. It was about 940 on 2024-12-31."
+  },
+  "electricity-total": null,
+  "electricity-datacentres": null,
+  "floor-area-total": null
+ },
+ "components": [
+  {
+   "id": "deal-power",
+   "name": "Power of the compute deals",
+   "layer": "energy",
+   "what": "The large compute deals are counted in gigawatts of electric power, not in servers.",
+   "how": "The deal of April 2026 with Amazon covers up to 5 GW. A deal with Google and Broadcom covers 5 GW more, and this part starts in 2027.",
+   "icon": "transformer",
+   "size": {
+    "value": 5,
+    "unit": "GW",
+    "measure": "Capacity in the Amazon deal of April 2026 (up to)",
+    "asOf": "2026-04",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [
+    {
+     "value": 5,
+     "unit": "GW",
+     "measure": "Capacity in the deal with Google and Broadcom, from 2027",
+     "asOf": "2026-05",
+     "basis": "reported",
+     "ref": 9
+    },
+    {
+     "value": 1,
+     "unit": "GW",
+     "measure": "Trainium2 and Trainium3 capacity that Amazon planned for the end of 2026 (nearly)",
+     "asOf": "2026-04",
+     "basis": "reported",
+     "ref": 6
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    6,
+    9,
+    8
+   ]
+  },
+  {
+   "id": "own-site-power",
+   "name": "Power for leased sites",
+   "layer": "energy",
+   "what": "Electricity for the data centers that Anthropic leases for itself. The company does not publish how much it uses.",
+   "how": "Some sites connect to the grid. Some planned sites make power on site from natural gas, and Anthropic pays for the fuel. Anthropic promises to pay for grid upgrades and to cut its use at peak times.",
+   "icon": "generator",
+   "size": null,
+   "more": [
+    {
+     "value": 100,
+     "unit": "%",
+     "measure": "Share of grid upgrade costs that Anthropic promises to pay",
+     "asOf": "2026-02",
+     "basis": "reported",
+     "ref": 12
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    12
+   ]
+  },
+  {
+   "id": "api-network",
+   "name": "API address ranges",
+   "layer": "network",
+   "what": "Fixed blocks of internet addresses for traffic to and from the Claude API. Customers use them in firewall rules.",
+   "how": "Incoming traffic uses 160.79.104.0/23 and 153.61.224.0/22, plus one IPv6 block. A setting in each request can keep the model run in the United States.",
+   "icon": "globe",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "claude-api",
+     "why": "entry to the API"
+    }
+   ],
+   "status": null,
+   "refs": [
+    14,
+    15
+   ]
+  },
+  {
+   "id": "cloud-channels",
+   "name": "Claude in other clouds",
+   "layer": "network",
+   "what": "Customers can also reach Claude through the clouds of Amazon, Google and Microsoft.",
+   "how": "The routes include Amazon Bedrock, Google Cloud and Microsoft Foundry. Not every feature is available on each route.",
+   "icon": "cloud",
+   "size": {
+    "value": 100000,
+    "unit": "customers",
+    "measure": "Customers that run Claude on Amazon Bedrock (more than)",
+    "asOf": "2026-04",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "claude-models",
+     "why": "offers the same models"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6,
+    1
+   ]
+  },
+  {
+   "id": "howard-500",
+   "name": "500 Howard Street office",
+   "layer": "sites",
+   "what": "The main office today. Anthropic first took it in a sublease from Salesforce in 2023.",
+   "how": "The sublease had an end date in August 2028. Press reports of April 2026 say that Anthropic then signed a direct, longer lease.",
+   "icon": "building",
+   "size": {
+    "value": 230208,
+    "unit": "sq ft",
+    "measure": "Rentable floor area in the sublease",
+    "asOf": "2023-09",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "San Francisco, California",
+     "lat": 37.7885,
+     "lon": -122.3967,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    4,
+    0,
+    32,
+    33
+   ]
+  },
+  {
+   "id": "howard-300",
+   "name": "300 Howard Street office",
+   "layer": "sites",
+   "what": "A larger office building close to the main office. Anthropic signed the lease in January 2026.",
+   "how": "Anthropic takes the building in six phases. The press reports that the main office will move here in steps from 2027.",
+   "icon": "building",
+   "size": {
+    "value": 483844,
+    "unit": "sq ft",
+    "measure": "Rentable floor area in the lease, with a small building next door",
+    "asOf": "2026-01",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "San Francisco, California",
+     "lat": 37.7899,
+     "lon": -122.3945,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    4,
+    33
+   ]
+  },
+  {
+   "id": "own-datacenters",
+   "name": "Anthropic's own data centers",
+   "layer": "sites",
+   "what": "Data centers that Anthropic leases and fills with its own choice of machines. The first one started work in 2026.",
+   "how": "Partners find the land, the power and the building, and firms such as Fluidstack develop and run the site. Anthropic signs for the building early and picks the chips later.",
+   "icon": "datahall",
+   "size": {
+    "value": 451200000000,
+    "unit": "USD",
+    "measure": "Future rent for all signed leases that have not started, not only data centers (about)",
+    "asOf": "2026-09-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Texas (state)",
+     "lat": 31,
+     "lon": -99.9,
+     "kind": "cluster"
+    },
+    {
+     "name": "New York (state)",
+     "lat": 42.9,
+     "lon": -75.5,
+     "kind": "cluster"
+    }
+   ],
+   "links": [
+    {
+     "to": "own-site-power",
+     "why": "power for these sites"
+    },
+    {
+     "to": "leased-tpu",
+     "why": "machines inside"
+    },
+    {
+     "to": "amd-helios",
+     "why": "planned machines"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "project-rainier",
+   "name": "Project Rainier",
+   "layer": "sites",
+   "what": "A group of Amazon data centers in the United States that trains and runs Claude.",
+   "how": "Four servers with 16 Trainium2 chips each form one UltraServer, with direct links between the 64 chips. Many UltraServers then form one cluster across several data centers.",
+   "icon": "datahall",
+   "size": {
+    "value": 500000,
+    "unit": "chips",
+    "measure": "Trainium2 chips in the cluster (nearly)",
+    "asOf": "2025-10",
+    "basis": "reported",
+    "ref": 13
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "trainium",
+     "why": "uses Trainium2 chips"
+    },
+    {
+     "to": "deal-power",
+     "why": "part of the Amazon capacity"
+    }
+   ],
+   "status": null,
+   "refs": [
+    13
+   ]
+  },
+  {
+   "id": "colossus-1",
+   "name": "Colossus 1",
+   "layer": "sites",
+   "what": "A SpaceX data center in Memphis. Anthropic rents all of its compute.",
+   "how": "Either side can end the contract with 90 days of notice after a first fixed period.",
+   "icon": "datahall",
+   "size": {
+    "value": 220000,
+    "unit": "chips",
+    "measure": "NVIDIA GPUs that Anthropic can use (more than)",
+    "asOf": "2026-05",
+    "basis": "reported",
+    "ref": 9
+   },
+   "more": [
+    {
+     "value": 300,
+     "unit": "MW",
+     "measure": "Power of the capacity (more than)",
+     "asOf": "2026-05",
+     "basis": "reported",
+     "ref": 9
+    }
+   ],
+   "places": [
+    {
+     "name": "Memphis, Tennessee",
+     "lat": 35.15,
+     "lon": -90.05,
+     "kind": "cluster"
+    }
+   ],
+   "links": [
+    {
+     "to": "nvidia-gpu",
+     "why": "uses NVIDIA GPUs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    9,
+    10,
+    1
+   ]
+  },
+  {
+   "id": "trainium",
+   "name": "Amazon Trainium chips",
+   "layer": "hardware",
+   "what": "AI chips that Amazon designs. Anthropic calls Amazon its main training and cloud partner.",
+   "how": "Anthropic can influence the design of later Trainium chips. If it spends less than it promised, it pays the difference.",
+   "icon": "chip",
+   "size": {
+    "value": 110000000000,
+    "unit": "USD",
+    "measure": "Promised spending with Amazon, May 2026 to April 2036 (at least)",
+    "asOf": "2026-09-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 1000000,
+     "unit": "chips",
+     "measure": "Trainium2 chips in use for Claude (more than)",
+     "asOf": "2026-04",
+     "basis": "reported",
+     "ref": 6
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "google-tpu",
+   "name": "Google TPU chips",
+   "layer": "hardware",
+   "what": "AI chips from Google that Anthropic uses in Google Cloud.",
+   "how": "The contract has a minimum that Anthropic must pay, used or not. Anthropic also agreed to take more TPU compute for 2028 to 2031, without a fixed amount.",
+   "icon": "chip",
+   "size": {
+    "value": 121300000000,
+    "unit": "USD",
+    "measure": "Promised spending with Google, April 2026 to July 2033 (at least, about)",
+    "asOf": "2026-11",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 1000000,
+     "unit": "chips",
+     "measure": "TPU chips in the plan of October 2025 (up to)",
+     "asOf": "2025-10",
+     "basis": "reported",
+     "ref": 7
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "leased-tpu",
+   "name": "Leased TPU machines",
+   "layer": "hardware",
+   "what": "TPU machines that Anthropic leases for its own data centers for five years, from Broadcom and its finance partners.",
+   "how": "Rent usually starts when a machine is ready for service. The accounts treat these contracts as finance leases, so the machines appear on the balance sheet.",
+   "icon": "rack",
+   "size": {
+    "value": 161200000000,
+    "unit": "USD",
+    "measure": "Rent over the life of the leases, without interest (about)",
+    "asOf": "2026-11",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "google-tpu",
+     "why": "same chip family"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    8
+   ]
+  },
+  {
+   "id": "nvidia-gpu",
+   "name": "NVIDIA GPUs",
+   "layer": "hardware",
+   "what": "NVIDIA chips that Anthropic rents from SpaceX, Microsoft, Nscale, Lambda and others.",
+   "how": "The machines include Grace Blackwell and Vera Rubin systems. The two companies also work together on the design of later chips.",
+   "icon": "chip",
+   "size": {
+    "value": 120500000000,
+    "unit": "USD",
+    "measure": "Spending in the SpaceX compute contracts, into 2029 (up to)",
+    "asOf": "2026-11",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 47200000000,
+     "unit": "USD",
+     "measure": "Promised spending with Microsoft, November 2026 to June 2033 (at least)",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 44600000000,
+     "unit": "USD",
+     "measure": "Spending in the Nscale contracts, into 2033 (up to, about)",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 41300000000,
+     "unit": "USD",
+     "measure": "Spending in the Lambda contracts, into 2034 (about); a large part can still end early",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    11
+   ]
+  },
+  {
+   "id": "amd-helios",
+   "name": "AMD Helios racks",
+   "layer": "hardware",
+   "what": "Complete racks with AMD Instinct MI450 chips. The first part of the order is due in 2027.",
+   "how": "AMD designs the rack, and approved makers build it. The contract sets an amount of capacity, not an amount of money.",
+   "icon": "rack",
+   "size": {
+    "value": 20000000000,
+    "unit": "USD",
+    "measure": "Expected spending if Anthropic takes the full first order (more than)",
+    "asOf": "2026-11",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "orchestration",
+   "name": "Shared compute pool",
+   "layer": "platform",
+   "what": "All compute that Anthropic rents, run as one pool. Software places the work on Trainium, TPU and NVIDIA chips, and AMD chips should join in 2027.",
+   "how": "Research, training and customer traffic share the pool, and compute goes where the next unit helps most. In August 2025 a routing error sent some short requests to servers for long ones, and the answers got worse.",
+   "icon": "container",
+   "size": {
+    "value": 7326000000,
+    "unit": "USD/year",
+    "measure": "Compute and infrastructure expense",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 18808000000,
+     "unit": "USD",
+     "measure": "Compute and infrastructure expense, nine months of 2026",
+     "asOf": "Nine months to 2026-09-30",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "trainium",
+     "why": "places work here"
+    },
+    {
+     "to": "google-tpu",
+     "why": "places work here"
+    },
+    {
+     "to": "nvidia-gpu",
+     "why": "places work here"
+    },
+    {
+     "to": "amd-helios",
+     "why": "will place work here"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    16
+   ]
+  },
+  {
+   "id": "claude-api",
+   "name": "Claude API",
+   "layer": "platform",
+   "what": "The web interface that programs use to send text, images and files to a Claude model.",
+   "how": "The Messages API gives direct access to a model. Batch jobs run later for a lower price, and a fast mode answers sooner.",
+   "icon": "code",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "orchestration",
+     "why": "runs on the shared pool"
+    },
+    {
+     "to": "claude-models",
+     "why": "calls a model"
+    },
+    {
+     "to": "prompt-cache",
+     "why": "reuses long prompts"
+    }
+   ],
+   "status": {
+    "url": "https://status.claude.com/api/v2/summary.json",
+    "format": "json",
+    "covers": "Claude API, console, Claude apps, Claude Code and cloud routes",
+    "cors": true
+   },
+   "refs": [
+    18,
+    1
+   ]
+  },
+  {
+   "id": "prompt-cache",
+   "name": "Prompt cache",
+   "layer": "platform",
+   "what": "A store for the start of a long prompt that comes back again and again.",
+   "how": "The API looks for a prompt start that it has already processed and continues from there. An entry lives for 5 minutes or for 1 hour.",
+   "icon": "drive",
+   "size": {
+    "value": 97,
+    "unit": "%",
+    "measure": "Lower cost for long reused prompts (up to, about)",
+    "asOf": "2026-11",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 60,
+     "unit": "%",
+     "measure": "Lower delay for long reused prompts (about)",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    17,
+    1
+   ]
+  },
+  {
+   "id": "mcp",
+   "name": "Model Context Protocol",
+   "layer": "platform",
+   "what": "An open standard that connects AI programs to tools and data. Anthropic gave it to the Linux Foundation in December 2025.",
+   "how": "A program sends JSON-RPC messages to a server, and the server offers tools, data and prompts. In the version of July 2026, each request stands alone.",
+   "icon": "plug",
+   "size": {
+    "value": 10000,
+    "unit": "servers",
+    "measure": "Active public MCP servers (more than)",
+    "asOf": "2025-12",
+    "basis": "reported",
+    "ref": 21
+   },
+   "more": [
+    {
+     "value": 10000,
+     "unit": "stars",
+     "measure": "GitHub stars of the specification (about)",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 20
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    19,
+    20,
+    21
+   ]
+  },
+  {
+   "id": "managed-agents",
+   "name": "Claude Managed Agents",
+   "layer": "platform",
+   "what": "A hosted service, in beta, for long tasks. Anthropic runs the agent loop, the sandbox and the memory.",
+   "how": "The customer sets the task, the tools and the limits. The service keeps the state of each session.",
+   "icon": "robot",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "claude-api",
+     "why": "part of the platform"
+    },
+    {
+     "to": "mcp",
+     "why": "connects to tools"
+    }
+   ],
+   "status": null,
+   "refs": [
+    23,
+    1
+   ]
+  },
+  {
+   "id": "sandbox-runtime",
+   "name": "Sandbox runtime",
+   "layer": "platform",
+   "what": "An open source tool that limits what the commands of an agent can touch.",
+   "how": "It uses bubblewrap on Linux and Seatbelt on macOS to protect files. All network traffic goes through a proxy that only lets approved domains pass.",
+   "icon": "shield",
+   "size": {
+    "value": 84,
+    "unit": "%",
+    "measure": "Fewer permission prompts in internal use",
+    "asOf": "2025-10",
+    "basis": "reported",
+    "ref": 24
+   },
+   "more": [
+    {
+     "value": 8000,
+     "unit": "stars",
+     "measure": "GitHub stars (about)",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 25
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    24,
+    25
+   ]
+  },
+  {
+   "id": "hardware-standard",
+   "name": "Model Hardware Standard",
+   "layer": "platform",
+   "what": "A specification that lets AI agents work with real devices such as sensors, cameras and robots. It is a research preview.",
+   "how": "An agent uses one interface for many devices, and each device keeps its own safety limits. It can run on the small chip in a temperature sensor.",
+   "icon": "gear",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    22
+   ]
+  },
+  {
+   "id": "claude-models",
+   "name": "Claude models",
+   "layer": "data",
+   "what": "The AI models that Anthropic trains: Fable, Mythos, Opus, Sonnet and Haiku. They differ in ability, speed and price.",
+   "how": "Anthropic does not publish the number of parameters. The current Fable, Opus, Sonnet and Haiku models all read up to one million tokens at a time.",
+   "icon": "model",
+   "size": {
+    "value": 1000000,
+    "unit": "tokens",
+    "measure": "Context window of the current models",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 18
+   },
+   "more": [
+    {
+     "value": 128000,
+     "unit": "tokens",
+     "measure": "Longest answer of the current models",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 18
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "orchestration",
+     "why": "trained and served on the pool"
+    },
+    {
+     "to": "constitution",
+     "why": "text that shapes its behavior"
+    },
+    {
+     "to": "project-rainier",
+     "why": "trained and served there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    18,
+    1
+   ]
+  },
+  {
+   "id": "features",
+   "name": "Features inside the model",
+   "layer": "data",
+   "what": "Patterns inside a model that stand for one idea, such as a bridge or a bug in code. Researchers found millions of them in Claude 3 Sonnet.",
+   "how": "They can make one pattern stronger or weaker and watch how the answers change. A later study showed that Claude picks a rhyme before it writes the line.",
+   "icon": "search",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "claude-models",
+     "why": "found inside a model"
+    }
+   ],
+   "status": null,
+   "refs": [
+    28,
+    29
+   ]
+  },
+  {
+   "id": "constitution",
+   "name": "Claude's constitution",
+   "layer": "data",
+   "what": "A public text that describes how Claude should think and act. Version 2 came out in December 2026.",
+   "how": "The text sets the goal of the training, and parts of the training use it directly. Anyone can use the text for free under a CC0 license.",
+   "icon": "lock",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    30
+   ]
+  },
+  {
+   "id": "economic-index",
+   "name": "Economic Index data",
+   "layer": "data",
+   "what": "An open data set that shows which work tasks people do with Claude, by place and by month.",
+   "how": "The table has one part for the Claude app, one for Claude Code and one for the API.",
+   "icon": "chart",
+   "size": {
+    "value": 16800000,
+    "unit": "rows",
+    "measure": "Rows in version 1.0 of the data set",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 31
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "subscriptions",
+     "why": "counts use of the apps"
+    },
+    {
+     "to": "claude-code",
+     "why": "counts use of Claude Code"
+    }
+   ],
+   "status": null,
+   "refs": [
+    31
+   ]
+  },
+  {
+   "id": "usage-sales",
+   "name": "Pay per use",
+   "layer": "product",
+   "what": "Sales to customers that pay for the tokens they use, on the API and in products. This is most of the revenue.",
+   "how": null,
+   "icon": "cloud",
+   "size": {
+    "value": 3796000000,
+    "unit": "USD/year",
+    "measure": "Revenue from usage",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 26306000000,
+     "unit": "USD",
+     "measure": "Revenue from usage, nine months of 2026",
+     "asOf": "Nine months to 2026-09-30",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 11900,
+     "unit": "customers",
+     "measure": "Customers with 100,000 USD or more in 12 months (more than)",
+     "asOf": "2026-09-30",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "claude-api",
+     "why": "usage of the API"
+    },
+    {
+     "to": "cloud-channels",
+     "why": "usage in other clouds"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "id": "subscriptions",
+   "name": "Claude subscriptions",
+   "layer": "product",
+   "what": "Monthly plans for people and teams. They give access to the Claude app, to Claude Cowork for office tasks and to Claude Code.",
+   "how": "Cowork uses the same agent design as Claude Code. A person describes a task, and Claude splits it into steps.",
+   "icon": "chat",
+   "size": {
+    "value": 789000000,
+    "unit": "USD/year",
+    "measure": "Revenue from subscriptions",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 6936000000,
+     "unit": "USD",
+     "measure": "Revenue from subscriptions, nine months of 2026",
+     "asOf": "Nine months to 2026-09-30",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "claude-models",
+     "why": "answers come from a model"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "id": "claude-code",
+   "name": "Claude Code",
+   "layer": "product",
+   "what": "A coding agent for the terminal, the desktop, the web and code editors.",
+   "how": "It works in a loop: it collects context, acts with a tool and checks the result.",
+   "icon": "code",
+   "size": {
+    "value": 160300,
+    "unit": "stars",
+    "measure": "GitHub stars (about)",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 27
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "claude-models",
+     "why": "plans with a model"
+    },
+    {
+     "to": "sandbox-runtime",
+     "why": "can limit its commands"
+    },
+    {
+     "to": "mcp",
+     "why": "connects to tools"
+    }
+   ],
+   "status": null,
+   "refs": [
+    26,
+    27,
+    1
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "amazon",
+   "kind": "buys",
+   "what": "cloud compute and Trainium chips",
+   "asOf": "2026",
+   "ref": 1
+  },
+  {
+   "to": "alphabet",
+   "kind": "buys",
+   "what": "cloud compute and TPU chips",
+   "asOf": "2026",
+   "ref": 1
+  },
+  {
+   "to": "broadcom",
+   "kind": "buys",
+   "what": "leases TPU machines for own data centers",
+   "asOf": "2026",
+   "ref": 1
+  },
+  {
+   "to": "spacex",
+   "kind": "runs-on",
+   "what": "rents all of Colossus 1 in Memphis",
+   "asOf": "2026",
+   "ref": 9
+  },
+  {
+   "to": "microsoft",
+   "kind": "runs-on",
+   "what": "Azure compute; Claude in Microsoft Foundry",
+   "asOf": "2026",
+   "ref": 1
+  },
+  {
+   "to": "nvidia",
+   "kind": "builds-with",
+   "what": "joint work on chips and models",
+   "asOf": "2026",
+   "ref": 1
+  },
+  {
+   "to": "amd",
+   "kind": "buys",
+   "what": "Helios racks with MI450 chips, from 2027",
+   "asOf": "2026",
+   "ref": 1
+  },
+  {
+   "to": "Fluidstack",
+   "kind": "buys",
+   "what": "develops and runs data centers",
+   "asOf": "2026",
+   "ref": 1
+  },
+  {
+   "to": "Arm",
+   "kind": "builds-with",
+   "what": "Model Hardware Standard",
+   "asOf": "2026",
+   "ref": 22
+  },
+  {
+   "to": "Lambda",
+   "kind": "runs-on",
+   "what": "rented NVIDIA GPUs",
+   "asOf": "2026",
+   "ref": 1
+  }
+ ],
+ "gaps": [
+  "Anthropic publishes no figure for electricity, water or emissions.",
+  "The accounts have no research and development line.",
+  "The filings do not name the building of the main office. 500 Howard Street comes from the office sublease in the exhibits and from press reports.",
+  "The city and the size of the first own data center are not published; the map shows only the states Texas and New York.",
+  "The number of parameters of the Claude models is not published.",
+  "Chip counts exist for single dates and deals only; there is no count of all chips in use.",
+  "The compute contracts differ in length and in how firm they are, so their amounts do not compare exactly.",
+  "Total office floor area is not published; only the two San Francisco leases show an area.",
+  "The direct lease at 500 Howard Street and the date of the headquarters move come from the press; no filing that we opened confirms them."
+ ],
+ "refs": [
+  {
+   "title": "Way: Foundry Square IV (113505811)",
+   "publisher": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/113505811",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position and address of the office building at 500 Howard Street",
+   "opened": true
+  },
+  {
+   "title": "Prospectus for the public offer in the European Economic Area",
+   "publisher": "Anthropic",
+   "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0002130357/eb11f186-c68e-4faa-8cab-a39bfe61632a.pdf",
+   "kind": "filing",
+   "date": "2026-11",
+   "supports": "Compute contracts, chips, data centers, products, expenses, employees",
+   "opened": true
+  },
+  {
+   "title": "Securities registration statement for Japan, English translation",
+   "publisher": "Anthropic",
+   "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0002130357/aa7a3a34-3a19-41e4-b924-59f0842af0c9.pdf",
+   "kind": "filing",
+   "date": "2026-11",
+   "supports": "Revenue split between usage and subscriptions",
+   "opened": true
+  },
+  {
+   "title": "Final prospectus (Form 424B4), financial tables",
+   "publisher": "Anthropic",
+   "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0002130357/e2258125-f356-4c8e-9794-94f6d90ea0d2.xls",
+   "kind": "filing",
+   "date": "2026-11",
+   "supports": "Revenue, cash paid for property, property on the balance sheet",
+   "opened": true
+  },
+  {
+   "title": "Registration statement (Form S-1) with exhibits",
+   "publisher": "Anthropic",
+   "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0002130357/a41b58c4-cc85-4752-9521-e3398456ce2c.pdf",
+   "kind": "filing",
+   "date": "2026-10",
+   "supports": "Floor area in the two San Francisco office leases",
+   "opened": true
+  },
+  {
+   "title": "Anthropic invests $50 billion in American AI infrastructure",
+   "publisher": "Anthropic",
+   "url": "https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure",
+   "kind": "blog",
+   "date": "2025-11",
+   "supports": "Own data centers with Fluidstack in Texas and New York",
+   "opened": true
+  },
+  {
+   "title": "Anthropic and Amazon expand collaboration for up to 5 gigawatts of new compute",
+   "publisher": "Anthropic",
+   "url": "https://www.anthropic.com/news/anthropic-amazon-compute",
+   "kind": "blog",
+   "date": "2026-04",
+   "supports": "Up to 5 GW; over one million Trainium2 chips; Bedrock customers",
+   "opened": true
+  },
+  {
+   "title": "Expanding our use of Google Cloud TPUs and Services",
+   "publisher": "Anthropic",
+   "url": "https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services",
+   "kind": "blog",
+   "date": "2025-10",
+   "supports": "Plan for up to one million TPUs",
+   "opened": true
+  },
+  {
+   "title": "Anthropic expands partnership with Google and Broadcom",
+   "publisher": "Anthropic",
+   "url": "https://www.anthropic.com/news/google-broadcom-partnership-compute",
+   "kind": "blog",
+   "date": "2026-04",
+   "supports": "New TPU capacity from 2027",
+   "opened": true
+  },
+  {
+   "title": "Higher usage limits for Claude and a compute deal with SpaceX",
+   "publisher": "Anthropic",
+   "url": "https://www.anthropic.com/news/higher-limits-spacex",
+   "kind": "blog",
+   "date": "2026-05",
+   "supports": "Colossus 1: more than 300 MW and 220,000 GPUs; other deals",
+   "opened": true
+  },
+  {
+   "title": "Colossus",
+   "publisher": "SpaceX",
+   "url": "https://spacexsi.com/colossus",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Colossus is in Memphis",
+   "opened": true
+  },
+  {
+   "title": "Microsoft, NVIDIA and Anthropic announce strategic partnerships",
+   "publisher": "Anthropic",
+   "url": "https://www.anthropic.com/news/microsoft-nvidia-anthropic-announce-strategic-partnerships",
+   "kind": "blog",
+   "date": "2025-11",
+   "supports": "NVIDIA engineering work and Azure capacity",
+   "opened": true
+  },
+  {
+   "title": "Covering electricity price increases from our data centers",
+   "publisher": "Anthropic",
+   "url": "https://www.anthropic.com/news/covering-electricity-price-increases",
+   "kind": "blog",
+   "date": "2026-02",
+   "supports": "Promise to pay 100% of grid upgrades and cut peak use",
+   "opened": true
+  },
+  {
+   "title": "AWS activates Project Rainier",
+   "publisher": "Amazon",
+   "url": "https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster",
+   "kind": "blog",
+   "date": "2025-10",
+   "supports": "Nearly half a million Trainium2 chips across several US data centers",
+   "opened": true
+  },
+  {
+   "title": "IP addresses",
+   "publisher": "Anthropic",
+   "url": "https://platform.claude.com/docs/en/api/ip-addresses",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Published address ranges of the Claude API",
+   "opened": true
+  },
+  {
+   "title": "Data residency",
+   "publisher": "Anthropic",
+   "url": "https://platform.claude.com/docs/en/manage-claude/data-residency",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Choice of place for inference and storage",
+   "opened": true
+  },
+  {
+   "title": "A postmortem of three recent issues",
+   "publisher": "Anthropic",
+   "url": "https://www.anthropic.com/research/a-postmortem-of-three-recent-issues",
+   "kind": "blog",
+   "date": "2025-09",
+   "supports": "Serving on three chip types; routing error of August 2025",
+   "opened": true
+  },
+  {
+   "title": "Prompt caching",
+   "publisher": "Anthropic",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Prefix matching and cache lifetimes of 5 minutes and 1 hour",
+   "opened": true
+  },
+  {
+   "title": "Models overview",
+   "publisher": "Anthropic",
+   "url": "https://platform.claude.com/docs/en/models/overview",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Model names, context window and maximum output",
+   "opened": true
+  },
+  {
+   "title": "Specification 2026-07-28",
+   "publisher": "Model Context Protocol",
+   "url": "https://modelcontextprotocol.io/specification/2026-07-28",
+   "kind": "docs",
+   "date": "2026-07",
+   "supports": "JSON-RPC messages; hosts, clients, servers; stateless requests",
+   "opened": true
+  },
+  {
+   "title": "modelcontextprotocol/modelcontextprotocol",
+   "publisher": "GitHub",
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Source of the specification; number of stars",
+   "opened": true
+  },
+  {
+   "title": "Donating the Model Context Protocol and establishing the Agentic AI Foundation",
+   "publisher": "Anthropic",
+   "url": "https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation",
+   "kind": "blog",
+   "date": "2025-12",
+   "supports": "More than 10,000 public servers; gift to the Linux Foundation",
+   "opened": true
+  },
+  {
+   "title": "Advancing the Model Hardware Standard with Arm",
+   "publisher": "Anthropic",
+   "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+   "kind": "blog",
+   "date": "2026-12",
+   "supports": "What the standard does and who works on it",
+   "opened": true
+  },
+  {
+   "title": "Claude Managed Agents overview",
+   "publisher": "Anthropic",
+   "url": "https://platform.claude.com/docs/en/managed-agents/overview",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Hosted agent loop, sandbox and session state",
+   "opened": true
+  },
+  {
+   "title": "Making Claude Code more secure and autonomous with sandboxing",
+   "publisher": "Anthropic",
+   "url": "https://www.anthropic.com/research/claude-code-sandboxing",
+   "kind": "blog",
+   "date": "2025-10",
+   "supports": "84% fewer permission prompts; bubblewrap, Seatbelt and a network proxy",
+   "opened": true
+  },
+  {
+   "title": "anthropics/sandbox-runtime",
+   "publisher": "GitHub",
+   "url": "https://github.com/anthropics/sandbox-runtime",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Open source code of the sandbox; number of stars",
+   "opened": true
+  },
+  {
+   "title": "How Claude Code works",
+   "publisher": "Anthropic",
+   "url": "https://code.claude.com/docs/en/how-claude-code-works",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Agent loop and built-in tools of Claude Code",
+   "opened": true
+  },
+  {
+   "title": "anthropics/claude-code",
+   "publisher": "GitHub",
+   "url": "https://github.com/anthropics/claude-code",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Public repository; number of stars",
+   "opened": true
+  },
+  {
+   "title": "Mapping the mind of a large language model",
+   "publisher": "Anthropic",
+   "url": "https://www.anthropic.com/research/mapping-mind-language-model",
+   "kind": "paper",
+   "date": "2024-05",
+   "supports": "Millions of features; the Golden Gate Bridge test",
+   "opened": true
+  },
+  {
+   "title": "Tracing the thoughts of a large language model",
+   "publisher": "Anthropic",
+   "url": "https://www.anthropic.com/research/tracing-thoughts-language-model",
+   "kind": "paper",
+   "date": "2025-03",
+   "supports": "The model plans rhymes before it writes the line",
+   "opened": true
+  },
+  {
+   "title": "Updating Claude's constitution",
+   "publisher": "Anthropic",
+   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+   "kind": "blog",
+   "date": "2026-12",
+   "supports": "Version 2, its two uses and its CC0 license",
+   "opened": true
+  },
+  {
+   "title": "Anthropic/EconomicIndex",
+   "publisher": "Hugging Face",
+   "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "16.8 million rows in version 1.0",
+   "opened": true
+  },
+  {
+   "title": "Anthropic Cements 240K SF Lease On Howard Street",
+   "publisher": "Bisnow",
+   "url": "https://www.bisnow.com/news/san-francisco/office/anthropic-cements-240k-sf-lease-howard-street-133989",
+   "kind": "press",
+   "date": "2026-04",
+   "supports": "Direct long-term lease at 500 Howard Street after the sublease",
+   "opened": true
+  },
+  {
+   "title": "SF Leaders Consider Restricting AI Labs In Industrial Districts After Anthropic Signs New Lease",
+   "publisher": "SFist",
+   "url": "https://sfist.com/2026/12/04/sf-leaders-push-to-restrict-ai-labs-in-industrial-districts-after-anthropic-signs-new-lease/",
+   "kind": "press",
+   "date": "2026-12",
+   "supports": "Offices at 500 and 505 Howard; headquarters move to 300 Howard planned",
+   "opened": true
+  }
+ ]
+}

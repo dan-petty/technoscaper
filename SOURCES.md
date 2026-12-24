@@ -40,6 +40,7 @@ All data sets were changed for this project: cut to the area, resampled, simplif
 | Places | [GEBCO Compilation Group (2026) GEBCO 2026 Grid (doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa). Not for navigation.](https://www.gebco.net/data-products/gridded-bathymetry-data) | public domain |
 | Places | [Hessisches Ministerium für Umwelt, Klimaschutz, Landwirtschaft und Verbraucherschutz - ATKIS-DGM 1, through Mapterhorn](https://www.metaver.de/trefferanzeige?docuuid=dbf48a95-b44d-48b3-a5b4-981e4c1bd8e6) | [Datenlizenz Deutschland - Zero - Version 2.0](https://www.govdata.de/dl-de/zero-2-0) |
 | Places | [Hessische Verwaltung für Bodenmanagement und Geoinformation: digital orthophotos](https://gds.hessen.de) | free use without conditions, § 24 HVGG (dl-de/zero-2-0) |
+| Places | [© OpenStreetMap contributors, read through qlever.dev on 24 December 2026](https://www.openstreetmap.org/copyright) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
 | Places | [Department of Land Administration, MOI 2024, 20-meter grid digital terrain model Taiwan, through Mapterhorn. The Open Data is made available to the public under the Open Government Data License, User can make use of it when complying to the condition and obligation of its terms. Open Government Data License: https://data.gov.tw/license](https://data.gov.tw/en/datasets/169807) | [Open Government Data License, version 1.0](https://data.gov.tw/license) |
 | Places | [Direção-Geral do Território - Digital Elevation Models of mainland Portugal, through Mapterhorn](https://cdd.dgterritorio.gov.pt/dgt-fe/catalogos/colecoes?filter=LiDAR+-+Modelos+Digitais+do+Relevo&language=en) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Places | [Norwegian Polar Institute - Terrengmodell Svalbard (S0 Terrengmodell), through Mapterhorn](https://data.npolar.no/dataset/dce53a47-c726-4845-85c3-a65b46fe2fea) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
@@ -65,7 +66,7 @@ These records quote single facts, each with a link to its source. No text or tab
 
 - Technology sites: 236 more sources, in `data/hubs.json`.
 - Technologies: 645 references, in `data/tech/`.
-- Companies: 591 references, in `data/companies/`.
+- Companies: 1525 references, in `data/companies/`.
 - Reference diagrams: 265 references, in `data/diagrams/`.
 - Icons of the diagrams: 3D models made for this project. The Kubernetes parts stand on a seven-sided plate, as in the [Kubernetes icon set](https://github.com/kubernetes/community/tree/main/icons) (Apache-2.0 or CC BY 4.0). No drawing of that set is copied.
 - Dimensions of the models: in `data/parts.json`.

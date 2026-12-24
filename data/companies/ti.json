@@ -1,0 +1,1186 @@
+{
+ "id": "ti",
+ "name": "Texas Instruments",
+ "ticker": "TXN",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "Texas Instruments headquarters",
+  "city": "Dallas, Texas",
+  "lat": 32.9116,
+  "lon": -96.7521,
+  "ref": 26,
+  "note": "TI Boulevard."
+ },
+ "summary": "Texas Instruments makes analog and embedded chips, mostly in its own factories in Texas, Utah and Asia.",
+ "quirk": {
+  "text": "A TI chip with 8.9 million moving mirrors can print circuit boards. It draws the lines with ultraviolet light, so the machine needs no glass mask.",
+  "ref": 13
+ },
+ "figures": {
+  "revenue": {
+   "value": 17682000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "capex": {
+   "value": 4550000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "property-net": {
+   "value": 12320000000,
+   "unit": "USD",
+   "period": "2025-12-31, end of FY2025",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "research-development": {
+   "value": 2083000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "employees": {
+   "value": 33000,
+   "unit": "people",
+   "period": "2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": "The report says about 33,000."
+  },
+  "electricity-total": {
+   "value": 3569256,
+   "unit": "MWh/year",
+   "period": "2025",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": {
+   "value": 30600000,
+   "unit": "square feet",
+   "period": "2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": "The report prints about 17.8 million in the United States and 12.8 million outside. This is their sum."
+  }
+ },
+ "components": [
+  {
+   "id": "electricity",
+   "name": "Electricity use",
+   "layer": "energy",
+   "what": "All electricity that TI bought in one year, for its factories and offices.",
+   "how": "A chip factory must keep its air at a steady temperature and humidity all day and night. The machines that make cold water for this can use about 13% of the electricity of a factory.",
+   "icon": "transformer",
+   "size": {
+    "value": 3569256,
+    "unit": "MWh/year",
+    "measure": "Electricity that TI used, all sites",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 629587,
+     "unit": "MWh/year",
+     "measure": "Energy from natural gas, in addition to electricity",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "renewable-power",
+     "why": "covers half of the use"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "renewable-power",
+   "name": "Renewable electricity",
+   "layer": "energy",
+   "what": "The part of the electricity that TI covers with renewable power. It was 51.7% in 2025.",
+   "how": "TI buys it with long-term contracts, programs of local power companies and certificates. At the end of 2025, this covered all electricity of the factories for 300mm wafers. The goal is 100% in the United States by 2027 and in the world by 2030.",
+   "icon": "solar",
+   "size": {
+    "value": 1845316,
+    "unit": "MWh/year",
+    "measure": "Renewable electricity that TI bought",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 1215717,
+     "unit": "MWh/year",
+     "measure": "Part from wind power",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 169550,
+     "unit": "MWh/year",
+     "measure": "Part from solar power",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "direct-sales",
+   "name": "Direct sales channel",
+   "layer": "network",
+   "what": "Sales from TI to the customer, without a dealer between them. The website TI.com is a part of this channel.",
+   "how": "TI has its own distribution centers. It also keeps stock for some customers, who pay when they take the parts. One worldwide distributor and a few regional ones do the rest.",
+   "icon": "cart",
+   "size": {
+    "value": 80,
+    "unit": "percent",
+    "measure": "Share of revenue that is direct; the report says more than 80%",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 100000,
+     "unit": "customers",
+     "measure": "Customers of TI; the report says more than 100,000",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "test-factories",
+     "why": "ships finished chips"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "store-api",
+   "name": "TI store API",
+   "layer": "network",
+   "what": "A web interface for software of customers. It gives stock and prices, takes orders and follows shipments.",
+   "how": "Each customer has call limits. One request can ask for one part; another request loads the full catalog, but only once every four hours.",
+   "icon": "cloud",
+   "size": {
+    "value": 100000,
+    "unit": "calls/day",
+    "measure": "Limit for one customer, stock and price by part number",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 17
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "direct-sales",
+     "why": "sends orders"
+    },
+    {
+     "to": "product-catalog",
+     "why": "reads stock and prices"
+    }
+   ],
+   "status": null,
+   "refs": [
+    17,
+    18
+   ]
+  },
+  {
+   "id": "sherman",
+   "name": "Sherman wafer factories",
+   "layer": "sites",
+   "what": "The newest factory site, in Texas. TI plans up to four connected factories. The first one started production in December 2025.",
+   "how": "The plan can cost 40 billion dollars. The factories make chips on 300mm wafers, also in a silicon-germanium process for SpaceX Starlink.",
+   "icon": "factory",
+   "size": {
+    "value": 1300000,
+    "unit": "square feet",
+    "measure": "Clean room space of the full plan with four factories",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Sherman, Texas, USA",
+     "lat": 33.6272,
+     "lon": -96.6222,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "makes clean, cold air"
+    },
+    {
+     "to": "process-300mm",
+     "why": "runs the process"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "richardson",
+   "name": "Richardson wafer factories",
+   "layer": "sites",
+   "what": "Two connected factories in Texas for analog chips. The first one was the first analog factory in the world for 300mm wafers.",
+   "how": "The site started in 2009, and the second factory followed in 2022. Together they can make more than 100 million chips each day.",
+   "icon": "factory",
+   "size": {
+    "value": 650000,
+    "unit": "square feet",
+    "measure": "Clean room space of both factories",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Richardson, Texas, USA",
+     "lat": 32.9482,
+     "lon": -96.7297,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "makes clean, cold air"
+    },
+    {
+     "to": "process-300mm",
+     "why": "runs the process"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6
+   ]
+  },
+  {
+   "id": "lehi",
+   "name": "Lehi wafer factories",
+   "layer": "sites",
+   "what": "A factory in Utah that TI bought in 2021, and a second one that is under construction beside it.",
+   "how": "Wafers move through the building on 15 miles of automatic track. The site makes analog and embedded chips.",
+   "icon": "factory",
+   "size": {
+    "value": 620000,
+    "unit": "square feet",
+    "measure": "Clean room space; the page says more than 620,000",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Lehi, Utah, USA",
+     "lat": 40.3881,
+     "lon": -111.8486,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "makes clean, cold air"
+    },
+    {
+     "to": "process-300mm",
+     "why": "runs the process"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7
+   ]
+  },
+  {
+   "id": "aizu",
+   "name": "Aizu GaN factory",
+   "layer": "sites",
+   "what": "A factory in Japan for power chips made of gallium nitride (GaN). Production started in October 2024.",
+   "how": "Aizu and Dallas together can make four times more GaN chips than TI made before. Aizu uses 200mm wafers; a test with 300mm wafers was successful.",
+   "icon": "wafer",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "Aizuwakamatsu, Japan",
+     "lat": 37.4947,
+     "lon": 139.9297,
+     "kind": "factory"
+    },
+    {
+     "name": "Dallas, Texas, USA",
+     "lat": 32.7763,
+     "lon": -96.7969,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "powers the machines"
+    }
+   ],
+   "status": null,
+   "refs": [
+    9
+   ]
+  },
+  {
+   "id": "test-factories",
+   "name": "Assembly and test factories",
+   "layer": "sites",
+   "what": "Factories that cut wafers into chips, put the chips into packages and test them. The largest new one is in Melaka, Malaysia.",
+   "how": "The new Melaka building has six levels and connects to the older factory. TI wants to do 90% of this work in its own factories by 2030.",
+   "icon": "robot",
+   "size": {
+    "value": 1400000,
+    "unit": "square feet",
+    "measure": "Factory space of both Melaka buildings; more than this",
+    "asOf": "2025-11",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Melaka, Malaysia",
+     "lat": 2.1943,
+     "lon": 102.2487,
+     "kind": "factory"
+    },
+    {
+     "name": "Baguio, Philippines",
+     "lat": 16.412,
+     "lon": 120.5934,
+     "kind": "factory"
+    },
+    {
+     "name": "Clark, Philippines",
+     "lat": 15.1811,
+     "lon": 120.5274,
+     "kind": "factory"
+    },
+    {
+     "name": "Kuala Lumpur, Malaysia",
+     "lat": 3.1517,
+     "lon": 101.6942,
+     "kind": "factory"
+    },
+    {
+     "name": "Chengdu, China",
+     "lat": 30.6599,
+     "lon": 104.0633,
+     "kind": "factory"
+    },
+    {
+     "name": "Aguascalientes, Mexico",
+     "lat": 21.8805,
+     "lon": -102.2967,
+     "kind": "factory"
+    },
+    {
+     "name": "New Taipei City, Taiwan",
+     "lat": 25.012,
+     "lon": 121.4657,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "richardson",
+     "why": "gets finished wafers"
+    },
+    {
+     "to": "sherman",
+     "why": "gets finished wafers"
+    },
+    {
+     "to": "lehi",
+     "why": "gets finished wafers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    8,
+    3,
+    2
+   ]
+  },
+  {
+   "id": "mirror-chip",
+   "name": "DLP mirror chip",
+   "layer": "hardware",
+   "what": "A chip with millions of tiny mirrors. Each mirror tilts by 12 degrees and sends light to the target or away from it.",
+   "how": "The DLP991UUV works with ultraviolet light. A machine can use it in place of a glass mask to draw the lines of a circuit board.",
+   "icon": "chip",
+   "size": {
+    "value": 8900000,
+    "unit": "mirrors",
+    "measure": "Mirrors on one DLP991UUV chip; the page says more than this",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 12
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    12,
+    13
+   ]
+  },
+  {
+   "id": "tiny-mcu",
+   "name": "MSPM0C1104 microcontroller",
+   "layer": "hardware",
+   "what": "A complete small computer on a chip of 1.38 square millimeters. It is the smallest package that TI offers for this type of core. It leaves more room on a small circuit board.",
+   "how": "It has an Arm Cortex-M0+ core at 24 MHz, 16 KB of flash memory and 1 KB of working memory.",
+   "icon": "chip",
+   "size": {
+    "value": 1.3776,
+    "unit": "square millimeters",
+    "measure": "Area of the smallest package",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 14
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    14
+   ]
+  },
+  {
+   "id": "c2000",
+   "name": "C2000 motor controller",
+   "layer": "hardware",
+   "what": "A chip that controls motors and power supplies in real time. The newer types also have a unit for neural networks.",
+   "how": "The F28P550SJ runs at 150 MHz. Its neural network unit can find a fault in a motor from the sensor signals, on the chip itself.",
+   "icon": "gear",
+   "size": {
+    "value": 1.1,
+    "unit": "MB",
+    "measure": "Flash memory of the F28P550SJ",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 15
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "tiny-model-zoo",
+     "why": "runs small AI models"
+    },
+    {
+     "to": "ccstudio",
+     "why": "programmed with it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    15,
+    25
+   ]
+  },
+  {
+   "id": "gan-power",
+   "name": "GaN power chips",
+   "layer": "hardware",
+   "what": "Power switches made of gallium nitride. They switch faster than silicon, so a power supply can be smaller.",
+   "how": "In a TI design for AI servers, a GaN converter brings 800 volts down to 6 volts with a peak efficiency of 97.6%.",
+   "icon": "plug",
+   "size": {
+    "value": 97.6,
+    "unit": "percent",
+    "measure": "Peak efficiency of the 800 V to 6 V converter",
+    "asOf": "2026-03",
+    "basis": "reported",
+    "ref": 11
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "aizu",
+     "why": "made there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    9,
+    11
+   ]
+  },
+  {
+   "id": "process-300mm",
+   "name": "Own chip processes",
+   "layer": "platform",
+   "what": "TI develops its own ways to make chips. The new capacity is for line widths from 45 to 130 nanometers, much larger than those of the newest processors.",
+   "how": "A 300mm wafer holds more chips than a 200mm wafer. TI says that an unpackaged chip then costs about 40% less.",
+   "icon": "wafer",
+   "size": {
+    "value": 40,
+    "unit": "percent",
+    "measure": "Lower cost of an unpackaged chip on a 300mm wafer",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    3,
+    0
+   ]
+  },
+  {
+   "id": "ccstudio",
+   "name": "CCStudio tools",
+   "layer": "platform",
+   "what": "The programming environment for TI microcontrollers, radio chips and radar chips. It also works in Visual Studio Code.",
+   "how": "MCP servers give AI agents facts about the chips. An agent can write the code, load it on the chip, debug it, and move code from another chip to a TI chip.",
+   "icon": "code",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "mcu-sdk",
+     "why": "loads the software kits"
+    }
+   ],
+   "status": null,
+   "refs": [
+    19
+   ]
+  },
+  {
+   "id": "mcu-sdk",
+   "name": "MCU+ SDK",
+   "layer": "platform",
+   "what": "Drivers and examples for the Sitara microcontrollers of TI. The source code is public on GitHub, but TI sets its own license terms.",
+   "how": "The kit runs with the FreeRTOS real-time system or with no operating system. It includes network software for industrial machines.",
+   "icon": "code",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    21,
+    27
+   ]
+  },
+  {
+   "id": "tidl",
+   "name": "TIDL AI runtime",
+   "layer": "platform",
+   "what": "Software that runs neural networks on TI processors for cameras and robots.",
+   "how": "A compiler divides the network between the Arm cores, a signal processor (C7x) and a matrix unit (MMA). The tools are on GitHub.",
+   "icon": "function",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "edge-model-zoo",
+     "why": "compiles these models"
+    }
+   ],
+   "status": null,
+   "refs": [
+    22
+   ]
+  },
+  {
+   "id": "webench",
+   "name": "WEBENCH designer",
+   "layer": "platform",
+   "what": "A web tool that designs a power supply or a filter from a few input values.",
+   "how": "The tool selects the parts, calculates the values and simulates the circuit.",
+   "icon": "gear",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "product-catalog",
+     "why": "selects parts"
+    }
+   ],
+   "status": null,
+   "refs": [
+    20
+   ]
+  },
+  {
+   "id": "product-catalog",
+   "name": "Product catalog",
+   "layer": "data",
+   "what": "The data of all TI products: stock, prices, technical values, quality data and reliability data.",
+   "how": null,
+   "icon": "database",
+   "size": {
+    "value": 80000,
+    "unit": "products",
+    "measure": "Products of TI; the annual report says more than 80,000",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    0,
+    18
+   ]
+  },
+  {
+   "id": "edge-model-zoo",
+   "name": "Edge AI ModelZoo",
+   "layer": "data",
+   "what": "A collection of trained vision models for TI processors. They classify images and find objects.",
+   "how": "TI took models from PyTorch, TensorFlow and MXNet and converted them for small processors.",
+   "icon": "model",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    24,
+    23
+   ]
+  },
+  {
+   "id": "tiny-model-zoo",
+   "name": "Tiny ML ModelZoo",
+   "layer": "data",
+   "what": "Small AI models and examples for microcontrollers, for example to find unusual vibration in a machine.",
+   "how": "One command trains the model, makes its numbers smaller and compiles it for the chip.",
+   "icon": "model",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    25
+   ]
+  },
+  {
+   "id": "chiller-ai",
+   "name": "AI for factory cooling",
+   "layer": "data",
+   "what": "An AI system that controls the cooling machines of some factories. The test started in the middle of 2025.",
+   "how": "It reads live data on weather, machines and production. First results show almost 3% less energy; TI expects up to 12% when the model knows all seasons.",
+   "icon": "chart",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "lowers the use"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "analog",
+   "name": "Analog chips",
+   "layer": "product",
+   "what": "Chips that manage power and that turn sound, temperature or pressure into digital signals. They bring 79% of the revenue.",
+   "how": null,
+   "icon": "chip",
+   "size": {
+    "value": 14006000000,
+    "unit": "USD/year",
+    "measure": "Revenue of the Analog segment",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "richardson",
+     "why": "made there"
+    },
+    {
+     "to": "sherman",
+     "why": "made there"
+    },
+    {
+     "to": "direct-sales",
+     "why": "sold through it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "embedded",
+   "name": "Embedded processors",
+   "layer": "product",
+   "what": "Microcontrollers, processors, radio chips and radar chips that control one device, such as a motor or a car sensor.",
+   "how": null,
+   "icon": "chip",
+   "size": {
+    "value": 2697000000,
+    "unit": "USD/year",
+    "measure": "Revenue of the Embedded Processing segment",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "lehi",
+     "why": "made there"
+    },
+    {
+     "to": "tiny-mcu",
+     "why": "is one of them"
+    },
+    {
+     "to": "c2000",
+     "why": "is one of them"
+    },
+    {
+     "to": "ccstudio",
+     "why": "programmed with it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "other-products",
+   "name": "DLP and calculators",
+   "layer": "product",
+   "what": "The rest of the business: mirror chips for projectors, calculators for schools and some custom chips.",
+   "how": "The TI-84 Evo calculator has 3.5 MB of memory for the user and calculates with 14 digits, but shows 10 of them.",
+   "icon": "phone",
+   "size": {
+    "value": 979000000,
+    "unit": "USD/year",
+    "measure": "Revenue of the Other segment",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "mirror-chip",
+     "why": "sells this chip"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    16
+   ]
+  },
+  {
+   "id": "ai-server-power",
+   "name": "800-volt server power",
+   "layer": "product",
+   "what": "A set of power designs for AI data centers. It brings 800 volts to a processor that needs less than 1 volt.",
+   "how": "TI showed it with NVIDIA in March 2026, and it supports a reference design of NVIDIA. It needs only two steps: 800 to 6 volts, then 6 volts to less than 1 volt.",
+   "icon": "plug",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "gan-power",
+     "why": "first conversion step"
+    },
+    {
+     "to": "analog",
+     "why": "uses power chips"
+    }
+   ],
+   "status": null,
+   "refs": [
+    11
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "apple",
+   "kind": "supplies",
+   "what": "American-made chips for Apple products",
+   "asOf": "2025",
+   "ref": 10
+  },
+  {
+   "to": "spacex",
+   "kind": "supplies",
+   "what": "Silicon-germanium chips for Starlink, made in Sherman",
+   "asOf": "2025",
+   "ref": 10
+  },
+  {
+   "to": "nvidia",
+   "kind": "builds-with",
+   "what": "800-volt power designs for AI data centers",
+   "asOf": "2026",
+   "ref": 11
+  },
+  {
+   "to": "Ford",
+   "kind": "supplies",
+   "what": "Chips for cars",
+   "asOf": "2025",
+   "ref": 10
+  },
+  {
+   "to": "Medtronic",
+   "kind": "supplies",
+   "what": "Chips for medical devices",
+   "asOf": "2025",
+   "ref": 10
+  }
+ ],
+ "refs": [
+  {
+   "title": "2025 Annual Report on Form 10-K",
+   "publisher": "Texas Instruments",
+   "url": "https://investor.ti.com/static-files/7a676084-0b6d-479d-80bb-b193f27135f4",
+   "kind": "filing",
+   "date": "2026-02",
+   "supports": "Revenue, segments, employees, floor space, factories, sales channels, planned Silicon Labs purchase",
+   "opened": true
+  },
+  {
+   "title": "Company facts, CIK 0000097476",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000097476.json",
+   "kind": "filing",
+   "date": "2026-02",
+   "supports": "Exact figures of the 2025 annual report",
+   "opened": true
+  },
+  {
+   "title": "2025 Corporate Citizenship Report",
+   "publisher": "Texas Instruments",
+   "url": "https://www.ti.com/lit/ml/szzo174b/szzo174b.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Electricity, renewable electricity, products, customers and the chiller AI project",
+   "opened": true
+  },
+  {
+   "title": "Worldwide manufacturing",
+   "publisher": "Texas Instruments",
+   "url": "https://www.ti.com/en-us/about-ti/worldwide-manufacturing",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Factory network, process nodes and goals for 2030",
+   "opened": true
+  },
+  {
+   "title": "Sherman, Texas: 300mm wafer fabs",
+   "publisher": "Texas Instruments",
+   "url": "https://www.ti.com/en-us/about-ti/worldwide-manufacturing/sherman",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Plan of four fabs, clean room space and investment",
+   "opened": true
+  },
+  {
+   "title": "TI begins production at its newest 300mm facility in Sherman",
+   "publisher": "Texas Instruments",
+   "url": "https://www.ti.com/en-us/about-ti/newsroom/news-releases/2025/texas-instruments-begins-production-at-its-newest-300mm-semiconductor-manufacturing-facility-in-sherman-texas",
+   "kind": "press",
+   "date": "2025-12",
+   "supports": "Start of production in the first Sherman fab",
+   "opened": true
+  },
+  {
+   "title": "Richardson, Texas: 300mm wafer fabs",
+   "publisher": "Texas Instruments",
+   "url": "https://www.ti.com/en-us/about-ti/worldwide-manufacturing/richardson",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Two fabs, clean room space and daily output",
+   "opened": true
+  },
+  {
+   "title": "Lehi, Utah: 300mm wafer fabs",
+   "publisher": "Texas Instruments",
+   "url": "https://www.ti.com/en-us/about-ti/worldwide-manufacturing/lehi",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Two fabs, clean room space and automated track",
+   "opened": true
+  },
+  {
+   "title": "TI opens its second assembly and test factory in Melaka",
+   "publisher": "Texas Instruments",
+   "url": "https://www.ti.com/en-us/about-ti/newsroom/news-releases/2025/texas-instruments-opens-its-second-assembly-and-test-factory-in-melaka-malaysia",
+   "kind": "press",
+   "date": "2025-11",
+   "supports": "Factory space, floors and yearly output in Melaka",
+   "opened": true
+  },
+  {
+   "title": "TI expands internal manufacturing for gallium nitride chips",
+   "publisher": "Texas Instruments",
+   "url": "https://www.ti.com/en-us/about-ti/newsroom/news-releases/2024/2024-10-24-texas-instruments-expands-internal-manufacturing-for-gallium-nitride-gan-semiconductors-quadrupling-capacity",
+   "kind": "press",
+   "date": "2024-10",
+   "supports": "GaN production in Aizu and Dallas on 200mm wafers",
+   "opened": true
+  },
+  {
+   "title": "TI plans to invest more than $60 billion",
+   "publisher": "Texas Instruments",
+   "url": "https://www.ti.com/en-us/about-ti/newsroom/news-releases/2025/texas-instruments-plans-to-invest-more-than--60-billion-to-manufacture-billions-of-foundational-semiconductors-in-the-us",
+   "kind": "press",
+   "date": "2025-06",
+   "supports": "Apple, Ford, Medtronic, NVIDIA and SpaceX as customers and partners",
+   "opened": true
+  },
+  {
+   "title": "TI unveils complete 800 VDC power architecture with NVIDIA",
+   "publisher": "Texas Instruments",
+   "url": "https://www.ti.com/en-us/about-ti/newsroom/news-releases/2026/2026-03-16-ti-unveils-complete-800-vdc-power-architecture-for-future-generation-ai-data-centers-with-nvidia",
+   "kind": "press",
+   "date": "2026-03",
+   "supports": "Two power stages from 800 V to the processor",
+   "opened": true
+  },
+  {
+   "title": "DLP991UUV product page",
+   "publisher": "Texas Instruments",
+   "url": "https://www.ti.com/product/DLP991UUV",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Number of mirrors, tilt and light range",
+   "opened": true
+  },
+  {
+   "title": "How DLP Technology Enables Panel-Level Advanced Packaging (SDAA125)",
+   "publisher": "Texas Instruments",
+   "url": "https://www.ti.com/lit/ab/sdaa125/sdaa125.pdf",
+   "kind": "docs",
+   "date": "2025-09",
+   "supports": "Mirror chip as a programmable photomask for circuit boards",
+   "opened": true
+  },
+  {
+   "title": "MSPM0C1104 product page",
+   "publisher": "Texas Instruments",
+   "url": "https://www.ti.com/product/MSPM0C1104",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Size, clock and memory of the small microcontroller",
+   "opened": true
+  },
+  {
+   "title": "TMS320F28P550SJ product page",
+   "publisher": "Texas Instruments",
+   "url": "https://www.ti.com/product/TMS320F28P550SJ",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Real-time microcontroller with a neural network unit",
+   "opened": true
+  },
+  {
+   "title": "TI-84 Evo graphing calculator",
+   "publisher": "Texas Instruments",
+   "url": "https://education.ti.com/en/products/calculators/graphing-calculators/ti-84-evo.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Memory and display of the calculator",
+   "opened": true
+  },
+  {
+   "title": "TI store API: response codes and rate limits",
+   "publisher": "Texas Instruments",
+   "url": "https://www.ti.com/en-us/developer-api/store-api/reference/response-codes-rate-limits",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Daily call limits of the store API",
+   "opened": true
+  },
+  {
+   "title": "TI developer API",
+   "publisher": "Texas Instruments",
+   "url": "https://www.ti.com/en-us/developer-api",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Orders, shipments, stock and prices by API",
+   "opened": true
+  },
+  {
+   "title": "TI adds agentic AI to its CCStudio ecosystem",
+   "publisher": "Texas Instruments",
+   "url": "https://www.ti.com/en-us/about-ti/newsroom/news-releases/2026/2026-11-10-ti-redefines-embedded-development-with-agentic-ai-in-its-ccstudio-ecosystem-empowering-engineers-to-accelerate-innovation",
+   "kind": "press",
+   "date": "2026-11",
+   "supports": "CCStudio, MCP servers and code migration",
+   "opened": true
+  },
+  {
+   "title": "WEBENCH Circuit Designer",
+   "publisher": "Texas Instruments",
+   "url": "https://www.ti.com/tool/WEBENCH-CIRCUIT-DESIGNER",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Web tool that designs power and filter circuits",
+   "opened": true
+  },
+  {
+   "title": "MCU+ SDK repository",
+   "publisher": "Texas Instruments",
+   "url": "https://github.com/TexasInstruments/mcupsdk-core",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Software kit for Sitara microcontrollers",
+   "opened": true
+  },
+  {
+   "title": "Edge AI TIDL tools repository",
+   "publisher": "Texas Instruments",
+   "url": "https://github.com/TexasInstruments/edgeai-tidl-tools",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Compiler and runtime for neural networks on TI chips",
+   "opened": true
+  },
+  {
+   "title": "Edge AI Tensorlab repository",
+   "publisher": "Texas Instruments",
+   "url": "https://github.com/TexasInstruments/edgeai-tensorlab",
+   "kind": "repository",
+   "date": "2026-03",
+   "supports": "Training tools and model zoo for TI processors",
+   "opened": true
+  },
+  {
+   "title": "Edge AI ModelZoo README",
+   "publisher": "Texas Instruments",
+   "url": "https://raw.githubusercontent.com/TexasInstruments/edgeai-tensorlab/main/edgeai-modelzoo/README.md",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Vision models converted for TI processors",
+   "opened": true
+  },
+  {
+   "title": "Tiny ML ModelZoo repository",
+   "publisher": "Texas Instruments",
+   "url": "https://github.com/TexasInstruments/tinyml-modelzoo",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Models and examples for microcontrollers",
+   "opened": true
+  },
+  {
+   "title": "Way 127628617, Texas Instruments campus",
+   "publisher": "OpenStreetMap",
+   "url": "https://api.openstreetmap.org/api/0.6/way/127628617/full.json",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Headquarters campus and address; the point is on its main building group",
+   "opened": true
+  },
+  {
+   "title": "MCU+ SDK license file",
+   "publisher": "Texas Instruments",
+   "url": "https://raw.githubusercontent.com/TexasInstruments/mcupsdk-core/next/license.txt",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "License of TI for the parts that are not open source",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "TI does not publish the number of wafers that each factory makes per month.",
+  "TI does not publish electricity use for each factory, or for its computer rooms.",
+  "The number and the cities of the distribution centers are not public.",
+  "The floor area of the Aizu factory and of the Dallas campus is not on the pages of TI.",
+  "The page for Sherman gives the clean room space only for the full plan, not for the part that runs now.",
+  "Revenue from single customers, such as Apple or SpaceX, is not public.",
+  "TI does not say which building of the Dallas campus holds the head office. The position is on the main group of connected buildings.",
+  "The number of models in the two model collections is not stated by TI.",
+  "TI agreed in February 2026 to buy Silicon Labs for about 7.5 billion dollars. No page that we could open says that the purchase is complete."
+ ]
+}

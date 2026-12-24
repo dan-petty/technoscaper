@@ -7,6 +7,8 @@
 
   uv run tools/data/place.py hongkong svalbard      build places that places.json lists
   uv run tools/data/place.py --at 48.85 2.35 paris  build any other place
+  uv run tools/data/place.py hq-apple hq-intel      build the head offices of data/companies
+  uv run tools/data/place.py --campus hq-apple      mark the buildings of the company again, without a new map
   uv run tools/data/place.py --index                write data/places/index.json
 
 Output: data/places/<id>.json (outlines, city, technology), <id>-height.png (Terrarium code: height in
@@ -524,7 +526,58 @@ def index(conf):
     (OUT / 'index.json').write_text(json.dumps(rows, ensure_ascii=False, indent=1)); print(f'index: {len(rows)} places')
 
 
+# How each company is written in the names, operators and owners of OpenStreetMap, near its own head office only.
+OWNERS = {'accenture': 'accenture', 'adi': 'analog devices', 'alphabet': 'google|alphabet', 'amazon': 'amazon', 'amd': r'\bamd\b|advanced micro', 'amgen': 'amgen', 'amphenol': 'amphenol', 'anthropic': 'anthropic', 'apple': r'\bapple\b', 'applied': 'applied materials', 'arista': 'arista', 'broadcom': 'broadcom|vmware', 'cisco': r'\bcisco\b', 'costco': 'costco', 'crowdstrike': 'crowdstrike', 'ibm': r'\bibm\b', 'intel': r'\bintel\b', 'kla': r'\bkla\b', 'lam': 'lam research', 'linde': r'\blinde\b', 'marvell': 'marvell', 'meta': r'\bmeta\b|facebook', 'micron': 'micron tech', 'microsoft': 'microsoft', 'netflix': 'netflix', 'nvidia': 'nvidia', 'oracle': 'oracle', 'palantir': 'palantir', 'paloalto': 'palo alto networks', 'qualcomm': 'qualcomm', 'seagate': 'seagate', 'spacex': 'spacex|starbase', 'tesla': 'tesla|gigafactory', 'ti': 'texas instruments', 'walmart': 'walmart', 'wdc': 'western digital'}
+NOT_OFFICE = re.compile('gasoline|fuel|market|pharmacy|supercenter|proposed|city hall', re.I)  # shops, plans that do not stand yet, and the town of Starbase
+OWNED = 'google|alphabet|amazon|advanced micro|amgen|amphenol|anthropic|^apple|applied materials|arista|broadcom|vmware|cisco|costco|crowdstrike|intel|^kla|lam research|linde|marvell|^meta|facebook|micron|microsoft|netflix|nvidia|oracle|palantir|palo alto networks|qualcomm|seagate|spacex|starbase|tesla|texas instruments|walmart|western digital|analog devices|accenture|^ibm'
+
+
+def owned():
+    """Buildings and grounds of the world that OpenStreetMap gives to one of these companies: {url: [outline, tags]}."""
+    out = {}
+    for key, extra in (('name', 'building'), ('name', 'landuse'), ('operator', 'building'), ('operator', 'landuse'), ('owner', 'building')):
+        q = f'''PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:> PREFIX geo: <http://www.opengis.net/ont/geosparql#> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX osm: <https://www.openstreetmap.org/>
+SELECT ?s ?v ?b ?w WHERE {{ ?s osmkey:{key} ?v . ?s osmkey:{extra} ?b . FILTER(REGEX(?v, "{OWNED}", "i")) . ?s geo:hasGeometry/geo:asWKT ?w . }}'''
+        for l in get('https://qlever.dev/api/osm-planet', data={'query': q}, headers={'Accept': 'text/tab-separated-values'}).decode('utf-8').split('\n')[1:]:
+            c = l.split('\t')
+            if len(c) == 4 and 'POLYGON' in c[3][:14]: out.setdefault(c[0].strip('<>'), [c[3].strip('"').split('"^^')[0], {}])[1].update({key: c[1].strip('"'), extra: c[2].strip('"')})
+    return out
+
+
+def campus(pid, world):
+    """Mark what belongs to the company on the map of its head office: o = 1 at its buildings, and a list of names and grounds. A house is private, so it stays out."""
+    path = OUT / f'{pid}.json'; site = json.loads(path.read_text()); f = Frame(site['center']['lat'], site['center']['lon'], site['size'][0]); who = re.compile(OWNERS[pid.removeprefix('hq-')], re.I); near = box(*f.pad(0)); halls, grounds = [], []
+    for url, (w, t) in world.items():
+        words = [t.get(k, '') for k in ('name', 'operator', 'owner')]
+        if not any(who.search(x) for x in words) or NOT_OFFICE.search(' '.join(words)) or t.get('building') in ('house', 'proposed', 'roof', *(['retail'] if pid in ('hq-costco', 'hq-walmart') else [])): continue
+        g = wkt.loads(w)
+        if not g.intersects(near): continue
+        for q in polys(f.local(g).buffer(0).intersection(f.square)): (grounds if 'landuse' in t else halls).append((q, clean(t.get('name', '')), url))
+    mine = unary_union([q for q, *_ in halls + grounds]); home = []
+    for b in site['buildings']:
+        b.pop('o', None); b.pop('i', None); q = Polygon(np.array(b['p']).reshape(-1, 2) * [1, -1]).buffer(0)
+        if q.is_empty: continue
+        if mine.contains(q.representative_point()) or q.intersection(mine).area > .5 * q.area: b['o'] = 1
+        yards = [r for g, *_ in halls if len(g.interiors) and Polygon(g.exterior).intersection(q).area > .7 * max(q.area, Polygon(g.exterior).area) for r in g.interiors if Polygon(r).area > 150]
+        if yards: b['i'] = [flat(Polygon(r).simplify(1).exterior.coords) for r in yards]  # a building around a yard
+        home.append((q.distance(Point(0, 0)), b))
+    d, b = min(home, key=lambda x: x[0])
+    if d < 60: b['o'] = 1  # the building at the address of the head office
+    seen = set(); names = sorted(({'name': n, 'x': round(p.x), 'z': round(-p.y), 'area': round(q.area), 'source': u} for q, n, u in halls if n and q.area > 200 for p in [q.representative_point()]), key=lambda x: -x['area'])
+    names = [x for x in names if not (x['name'] in seen or seen.add(x['name']))]
+    site['campus'] = {'buildings': sum('o' in b for b in site['buildings']), 'mapped': len(halls) + len(grounds) > 0, 'names': names[:40], 'grounds': [{'name': n, 'p': flat(q.simplify(2).exterior.coords), 'source': u} for q, n, u in grounds]}
+    layer = 'sites of the company'; site['attribution'] = credits.place([a for a in site['attribution'] if a.get('layer') != layer] + [{'layer': layer, 'text': '© OpenStreetMap contributors, read through qlever.dev on 24 December 2026', 'licence': 'ODbL 1.0', 'url': 'https://www.openstreetmap.org/copyright'}])
+    path.write_text(json.dumps(site, ensure_ascii=False, separators=(',', ':'))); print(f"{pid}: {site['campus']['buildings']} buildings, {len(names)} names, {len(grounds)} grounds, home at {d:.0f} m")
+
+
+def office(pid):
+    """The head office of a company: hq-<id> of data/companies/<id>.json."""
+    hq = json.loads((OUT.parent / 'companies' / f"{pid.removeprefix('hq-')}.json").read_text())['hq']; return {'lat': hq['lat'], 'lon': hq['lon'], 'name': f"{hq['name']}, {hq['city']}", 'size': 3000}
+
+
 if __name__ == '__main__':
-    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('ids', nargs='*'); a.add_argument('--at', nargs=2, type=float, metavar=('LAT', 'LON')); a.add_argument('--size', type=int, default=6000); a.add_argument('--index', action='store_true'); a.add_argument('--preview', help='folder for check sheets'); o = a.parse_args(); conf = json.loads(CONFIG.read_text())
-    for pid in o.ids: build(pid, {'lat': o.at[0], 'lon': o.at[1], 'name': pid, 'size': o.size} if o.at else conf[pid], o.preview)
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('ids', nargs='*'); a.add_argument('--at', nargs=2, type=float, metavar=('LAT', 'LON')); a.add_argument('--size', type=int, default=6000); a.add_argument('--index', action='store_true'); a.add_argument('--campus', action='store_true', help='only mark the sites of the company on head office maps that exist'); a.add_argument('--preview', help='folder for check sheets'); o = a.parse_args(); conf = json.loads(CONFIG.read_text())
+    for pid in o.ids:
+        if not o.campus: build(pid, {'lat': o.at[0], 'lon': o.at[1], 'name': pid, 'size': o.size} if o.at else conf.get(pid) or office(pid), o.preview)
+    if any(p.startswith('hq-') for p in o.ids): world = owned(); [campus(p, world) for p in o.ids if p.startswith('hq-')]
     if o.index: index(conf)

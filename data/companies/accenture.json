@@ -1,0 +1,1258 @@
+{
+ "id": "accenture",
+ "name": "Accenture",
+ "ticker": "ACN",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "Accenture head office",
+  "city": "Dublin, Ireland",
+  "lat": 53.3434,
+  "lon": -6.2393,
+  "ref": 0,
+  "note": "1 Grand Canal Square."
+ },
+ "summary": "Accenture plans, builds and runs technology for other organizations; it stands on about 814,000 people, leased offices and the clouds of its partners.",
+ "quirk": {
+  "text": "The consulting firm Accenture has owned Speedtest and Downdetector since June 2026. Engineers use both to find out if the network or a service is down.",
+  "ref": 8
+ },
+ "figures": {
+  "revenue": {
+   "value": 74183445000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-08-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "capex": {
+   "value": 742748000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-08-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": "Cash paid for property and equipment."
+  },
+  "property-net": {
+   "value": 1721652000,
+   "unit": "USD",
+   "period": "At 2026-08-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "research-development": {
+   "value": 1011258000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-08-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "employees": {
+   "value": 814000,
+   "unit": "people",
+   "period": "At 2026-08-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": "The report gives a rounded number."
+  },
+  "electricity-total": {
+   "value": 342349,
+   "unit": "MWh/year",
+   "period": "FY2026, ended 2026-08-31",
+   "basis": "reported",
+   "ref": 3,
+   "note": "Offices only. All of it counts as renewable. Other office energy of 20,032 MWh is not in this figure."
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": null
+ },
+ "components": [
+  {
+   "id": "office-electricity",
+   "name": "Office electricity",
+   "layer": "energy",
+   "what": "Electricity for the offices and delivery centers. The report counts all of it as renewable.",
+   "how": "Accenture buys renewable power contracts for the same amount that it uses. Each square meter of office needs 134 kWh in a year.",
+   "icon": "solar",
+   "size": {
+    "value": 342349,
+    "unit": "MWh/year",
+    "measure": "Electricity in offices, all from renewable sources",
+    "asOf": "FY2026, ended 2026-08-31",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 340685,
+     "unit": "MWh/year",
+     "measure": "The same measure, one year before",
+     "asOf": "FY2025, ended 2025-08-31",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 20032,
+     "unit": "MWh/year",
+     "measure": "Other energy in offices, not electricity",
+     "asOf": "FY2026, ended 2026-08-31",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "leased-cars",
+   "name": "Leased cars",
+   "layer": "energy",
+   "what": "Cars that Accenture leases for its people. They are the largest direct source of CO2 of the company.",
+   "how": "Flights are far larger, but they count as indirect emissions: 236,344 tonnes for all business travel.",
+   "icon": "car",
+   "size": {
+    "value": 15461,
+    "unit": "t CO2e/year",
+    "measure": "Emissions of leased cars",
+    "asOf": "FY2026, ended 2026-08-31",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 236344,
+     "unit": "t CO2e/year",
+     "measure": "Emissions of all business travel",
+     "asOf": "FY2026, ended 2026-08-31",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "backbone",
+   "name": "Backbone AS8315",
+   "layer": "network",
+   "what": "A public network with the name Accenture Backbone. It joins internet exchanges in the Netherlands and Belgium.",
+   "how": "PeeringDB gives Sentia Netherlands as the former name. It lists buildings in Amsterdam and near Brussels. The links to the exchanges run at 10 or 20 Gb/s.",
+   "icon": "router",
+   "size": {
+    "value": 5,
+    "unit": "exchange connections",
+    "measure": "Connections to internet exchanges in the PeeringDB record",
+    "asOf": "2026-03",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [
+    {
+     "value": 20,
+     "unit": "Gb/s",
+     "measure": "Largest connection, at AMS-IX",
+     "asOf": "2026-03",
+     "basis": "reported",
+     "ref": 6
+    }
+   ],
+   "places": [
+    {
+     "name": "Amsterdam",
+     "lat": 52.3676,
+     "lon": 4.9041,
+     "kind": "edge"
+    },
+    {
+     "name": "Brussels",
+     "lat": 50.8503,
+     "lon": 4.3517,
+     "kind": "edge"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    6
+   ]
+  },
+  {
+   "id": "internet-first",
+   "name": "Internet-first network",
+   "layer": "network",
+   "what": "In its cloud plan of 2021, Accenture wants staff traffic to use the normal internet and the private network to stay small.",
+   "how": "The plan also asks for zero trust: being inside the network is not proof that a device is safe. The page does not describe the network that runs today.",
+   "icon": "globe",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "multi-cloud",
+     "why": "is a part of this plan"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5
+   ]
+  },
+  {
+   "id": "speedtest-measurements",
+   "name": "Speedtest measurements",
+   "layer": "network",
+   "what": "People start Speedtest to measure their connection. Ookla, a part of Accenture, collects the results.",
+   "how": "Teams also measure mobile networks from cars and on foot. The data shows operators where a network is slow.",
+   "icon": "mast",
+   "size": {
+    "value": 250000000,
+    "unit": "tests/month",
+    "measure": "Tests that consumers start; printed as \"more than\"",
+    "asOf": "2026-03",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [
+    {
+     "value": 1000,
+     "unit": "attributes",
+     "measure": "Data points in each test; printed as \"more than\"",
+     "asOf": "2026-03",
+     "basis": "reported",
+     "ref": 8
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    8
+   ]
+  },
+  {
+   "id": "offices",
+   "name": "Offices",
+   "layer": "sites",
+   "what": "Offices in more than 200 cities. Accenture owns almost no buildings and leases the space.",
+   "how": "The map shows the main offices that the annual report names.",
+   "icon": "building",
+   "size": {
+    "value": 200,
+    "unit": "cities",
+    "measure": "Cities with offices and operations; printed as \"more than\"",
+    "asOf": "2026-08-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 52,
+     "unit": "countries",
+     "measure": "Countries with offices and operations",
+     "asOf": "2026-08-31",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [
+    {
+     "name": "Dublin (head office)",
+     "lat": 53.3498,
+     "lon": -6.2603,
+     "kind": "office"
+    },
+    {
+     "name": "New York",
+     "lat": 40.7128,
+     "lon": -74.006,
+     "kind": "office"
+    },
+    {
+     "name": "Chicago",
+     "lat": 41.8781,
+     "lon": -87.6298,
+     "kind": "office"
+    },
+    {
+     "name": "Boston",
+     "lat": 42.3601,
+     "lon": -71.0589,
+     "kind": "office"
+    },
+    {
+     "name": "San Francisco",
+     "lat": 37.7749,
+     "lon": -122.4194,
+     "kind": "office"
+    },
+    {
+     "name": "São Paulo",
+     "lat": -23.5505,
+     "lon": -46.6333,
+     "kind": "office"
+    },
+    {
+     "name": "London",
+     "lat": 51.5074,
+     "lon": -0.1278,
+     "kind": "office"
+    },
+    {
+     "name": "Paris",
+     "lat": 48.8566,
+     "lon": 2.3522,
+     "kind": "office"
+    },
+    {
+     "name": "Madrid",
+     "lat": 40.4168,
+     "lon": -3.7038,
+     "kind": "office"
+    },
+    {
+     "name": "Milan",
+     "lat": 45.4642,
+     "lon": 9.19,
+     "kind": "office"
+    },
+    {
+     "name": "Rome",
+     "lat": 41.9028,
+     "lon": 12.4964,
+     "kind": "office"
+    },
+    {
+     "name": "Frankfurt",
+     "lat": 50.1109,
+     "lon": 8.6821,
+     "kind": "office"
+    },
+    {
+     "name": "Bangalore",
+     "lat": 12.9716,
+     "lon": 77.5946,
+     "kind": "office"
+    },
+    {
+     "name": "Mumbai",
+     "lat": 19.076,
+     "lon": 72.8777,
+     "kind": "office"
+    },
+    {
+     "name": "Manila",
+     "lat": 14.5995,
+     "lon": 120.9842,
+     "kind": "office"
+    },
+    {
+     "name": "Singapore",
+     "lat": 1.3521,
+     "lon": 103.8198,
+     "kind": "office"
+    },
+    {
+     "name": "Beijing",
+     "lat": 39.9042,
+     "lon": 116.4074,
+     "kind": "office"
+    },
+    {
+     "name": "Shanghai",
+     "lat": 31.2304,
+     "lon": 121.4737,
+     "kind": "office"
+    },
+    {
+     "name": "Tokyo",
+     "lat": 35.6762,
+     "lon": 139.6503,
+     "kind": "office"
+    },
+    {
+     "name": "Sydney",
+     "lat": -33.8688,
+     "lon": 151.2093,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "office-electricity",
+     "why": "powers the offices"
+    },
+    {
+     "to": "leased-cars",
+     "why": "are for the staff"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "delivery-asia",
+   "name": "Delivery centers in Asia",
+   "layer": "sites",
+   "what": "Large centers where teams build and run systems for clients in other countries.",
+   "how": "India has the most people of Accenture, and the Philippines the second most. The count of cities is from a map file of January 2024.",
+   "icon": "building",
+   "size": {
+    "value": 24,
+    "unit": "cities",
+    "measure": "Cities with a delivery center in eight Asian countries",
+    "asOf": "2024-01",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "India (center of the country)",
+     "lat": 22.0,
+     "lon": 79.0,
+     "kind": "office"
+    },
+    {
+     "name": "Philippines (center of the country)",
+     "lat": 12.9,
+     "lon": 121.8,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "office-electricity",
+     "why": "powers the centers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4,
+    1
+   ]
+  },
+  {
+   "id": "delivery-americas",
+   "name": "Centers in North America",
+   "layer": "sites",
+   "what": "Delivery centers in the United States and Canada, near the clients.",
+   "how": "Other regions count countries and not cities: 18 in Europe, 4 in Latin America and 3 in Africa.",
+   "icon": "building",
+   "size": {
+    "value": 16,
+    "unit": "cities",
+    "measure": "Cities with a delivery center in the US and Canada",
+    "asOf": "2024-01",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 18,
+     "unit": "countries",
+     "measure": "European countries with a delivery center",
+     "asOf": "2024-01",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    4
+   ]
+  },
+  {
+   "id": "data-center-design",
+   "name": "Data center designers",
+   "layer": "sites",
+   "what": "DLB Associates designs and tests data centers for cloud companies. Accenture has owned 65 percent of it since January 2026.",
+   "how": "The engineers choose sites, design power and cooling, and test a building before it opens.",
+   "icon": "datahall",
+   "size": {
+    "value": 620,
+    "unit": "people",
+    "measure": "Employees of DLB when Accenture made the deal; printed as \"approximately\"",
+    "asOf": "2025-12",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Neptune, New Jersey",
+     "lat": 40.2001,
+     "lon": -74.0332,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    7
+   ]
+  },
+  {
+   "id": "own-computers",
+   "name": "Own computers and software",
+   "layer": "hardware",
+   "what": "The computers, related equipment and software that Accenture owns, at the price that it paid.",
+   "how": "Accenture writes off this equipment in 3 to 7 years. It reuses or recycles all old computers, servers and backup batteries.",
+   "icon": "laptop",
+   "size": {
+    "value": 2401753000,
+    "unit": "USD",
+    "measure": "Computers, related equipment and software, at cost",
+    "asOf": "2026-08-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 1926204000,
+     "unit": "USD",
+     "measure": "Improvements to leased offices, at cost",
+     "asOf": "2026-08-31",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "onsite-ai-servers",
+   "name": "AI servers for customers",
+   "layer": "hardware",
+   "what": "Dell servers with NVIDIA GPUs that run the AI software of Accenture in the building of the customer.",
+   "how": "This is for customers that may not send their data to a public cloud. The number of systems is not public.",
+   "icon": "server",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    12
+   ]
+  },
+  {
+   "id": "security-processors",
+   "name": "Network security chips",
+   "layer": "hardware",
+   "what": "In its AI Factory design, Accenture uses NVIDIA BlueField processors to put security work on a separate chip.",
+   "how": "The design joins these chips with two NVIDIA programs, DOCA and Sentry.",
+   "icon": "chip",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    13
+   ]
+  },
+  {
+   "id": "multi-cloud",
+   "name": "Own IT in three clouds",
+   "layer": "platform",
+   "what": "Accenture runs its own business applications on Microsoft Azure, Amazon Web Services and Google Cloud.",
+   "how": "The program started in 2015. In its first three years, the share of applications in the cloud went from 9 to 90 percent. The page with these facts dates from 2021.",
+   "icon": "cloud",
+   "size": {
+    "value": 90,
+    "unit": "percent",
+    "measure": "Business applications in the cloud after the first three years of the program",
+    "asOf": "2018",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 2857000000,
+     "unit": "USD",
+     "measure": "Fixed commitments for cloud, software, IT services and other items",
+     "asOf": "2026-08-31",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    5,
+    1
+   ]
+  },
+  {
+   "id": "own-erp",
+   "name": "SAP system on Azure",
+   "layer": "platform",
+   "what": "The SAP system for the money, the reports and the transactions of Accenture. It runs on Microsoft Azure.",
+   "how": "Accenture moved it with RISE, the cloud offer of SAP. Clients can learn from this move.",
+   "icon": "database",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "multi-cloud",
+     "why": "hosts the finance system"
+    }
+   ],
+   "status": null,
+   "refs": [
+    16
+   ]
+  },
+  {
+   "id": "agent-sandbox",
+   "name": "Sandbox for AI agents",
+   "layer": "platform",
+   "what": "A closed place where an AI agent runs. The agent can use only the tools and data that a policy allows.",
+   "how": "It uses NVIDIA OpenShell on Kubernetes clusters that Accenture manages. Agent packages have a signature, and the first rule is to refuse all access.",
+   "icon": "container",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "security-processors",
+     "why": "help guard the agents"
+    }
+   ],
+   "status": null,
+   "refs": [
+    13
+   ]
+  },
+  {
+   "id": "agent-huddle",
+   "name": "Trusted Agent Huddle",
+   "layer": "platform",
+   "what": "A way for AI agents of different software makers to work on one task together.",
+   "how": "As described at the launch in April 2025, agents talk with open protocols: Agent2Agent and Model Context Protocol. An algorithm of Accenture checks how well each agent works.",
+   "icon": "function",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    14
+   ]
+  },
+  {
+   "id": "open-source",
+   "name": "Open source code",
+   "layer": "platform",
+   "what": "Public code of Accenture. AmpliGraph, a library that learns from knowledge graphs, has the most stars.",
+   "how": "MCP-Bench tests how well AI agents use tools. Reactive Interaction Gateway keeps web pages in contact with many small services.",
+   "icon": "code",
+   "size": {
+    "value": 226,
+    "unit": "repositories",
+    "measure": "Public repositories of the GitHub organization",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 17
+   },
+   "more": [
+    {
+     "value": 2247,
+     "unit": "stars",
+     "measure": "GitHub stars of AmpliGraph",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 18
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    17,
+    18
+   ]
+  },
+  {
+   "id": "ai-refinery",
+   "name": "AI Refinery",
+   "layer": "data",
+   "what": "A platform to build AI agents for one industry, for example telecom or insurance.",
+   "how": "It stands on NVIDIA AI Enterprise. Business users can put agents together without code.",
+   "icon": "model",
+   "size": {
+    "value": 50,
+    "unit": "agent solutions",
+    "measure": "Industry solutions in development; printed as \"over 50\"",
+    "asOf": "2025-03",
+    "basis": "reported",
+    "ref": 11
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "onsite-ai-servers",
+     "why": "run it on site"
+    },
+    {
+     "to": "agent-huddle",
+     "why": "joins outside agents"
+    }
+   ],
+   "status": null,
+   "refs": [
+    11
+   ]
+  },
+  {
+   "id": "copilot",
+   "name": "Copilot for all staff",
+   "layer": "data",
+   "what": "Accenture gives Microsoft 365 Copilot to almost all of its people. Microsoft calls it its largest company rollout.",
+   "how": "In one group of about 200,000 licenses, 89 percent used it in a month.",
+   "icon": "chat",
+   "size": {
+    "value": 743000,
+    "unit": "people",
+    "measure": "People in the rollout plan; printed as \"around\"",
+    "asOf": "2026-04",
+    "basis": "reported",
+    "ref": 15
+   },
+   "more": [
+    {
+     "value": 24,
+     "unit": "PB",
+     "measure": "Accenture data in SharePoint and OneDrive, which Copilot can read",
+     "asOf": "2026-04",
+     "basis": "reported",
+     "ref": 15
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    15
+   ]
+  },
+  {
+   "id": "network-data",
+   "name": "Network quality data",
+   "layer": "data",
+   "what": "The data set of Ookla: test results, outage reports and Wi-Fi measurements.",
+   "how": "Operators use it to plan networks. Banks can use it against fraud, and shops can study traffic.",
+   "icon": "chart",
+   "size": null,
+   "more": [
+    {
+     "value": 430,
+     "unit": "people",
+     "measure": "Employees of Ookla when Accenture made the deal, not the size of the data; printed as \"approximately\"",
+     "asOf": "2026-03",
+     "basis": "reported",
+     "ref": 8
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "speedtest-measurements",
+     "why": "the tests fill it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    8
+   ]
+  },
+  {
+   "id": "consulting",
+   "name": "Consulting",
+   "layer": "product",
+   "what": "Projects that plan and build new systems for a client.",
+   "how": "The report also splits all revenue by industry. Products companies are the largest group.",
+   "icon": "chat",
+   "size": {
+    "value": 36883316000,
+    "unit": "USD/year",
+    "measure": "Revenue from consulting work",
+    "asOf": "FY2026, ended 2026-08-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 22450767000,
+     "unit": "USD/year",
+     "measure": "All revenue from products companies",
+     "asOf": "FY2026, ended 2026-08-31",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 15170696000,
+     "unit": "USD/year",
+     "measure": "All revenue from health and public service",
+     "asOf": "FY2026, ended 2026-08-31",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 13959208000,
+     "unit": "USD/year",
+     "measure": "All revenue from financial services",
+     "asOf": "FY2026, ended 2026-08-31",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 12673550000,
+     "unit": "USD/year",
+     "measure": "All revenue from communications, media and technology",
+     "asOf": "FY2026, ended 2026-08-31",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 9929224000,
+     "unit": "USD/year",
+     "measure": "All revenue from resources companies",
+     "asOf": "FY2026, ended 2026-08-31",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "offices",
+     "why": "house the client teams"
+    },
+    {
+     "to": "data-center-design",
+     "why": "works on client projects"
+    },
+    {
+     "to": "own-erp",
+     "why": "is a model for clients"
+    },
+    {
+     "to": "ai-refinery",
+     "why": "supplies client projects"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "managed-services",
+   "name": "Managed services",
+   "layer": "product",
+   "what": "Accenture runs systems and business processes for a client.",
+   "how": "It uses its own tools for this work, with names such as GenWizard and SynOps. No technical document for these tools was found.",
+   "icon": "headset",
+   "size": {
+    "value": 37300129000,
+    "unit": "USD/year",
+    "measure": "Revenue from managed services",
+    "asOf": "FY2026, ended 2026-08-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "ot-security",
+     "why": "includes security operations"
+    },
+    {
+     "to": "delivery-asia",
+     "why": "do much of the delivery work"
+    },
+    {
+     "to": "delivery-americas",
+     "why": "work near the clients"
+    },
+    {
+     "to": "copilot",
+     "why": "helps the teams"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "ot-security",
+   "name": "Security and Dragos",
+   "layer": "product",
+   "what": "Security services and, since September 2026, a majority of Dragos, which protects the control systems of factories and power grids.",
+   "how": "Dragos now also holds runZero, which finds devices on a network, and NetRise, which examines device software.",
+   "icon": "shield",
+   "size": {
+    "value": 10000000000,
+    "unit": "USD/year",
+    "measure": "Cybersecurity revenue, rounded; it is also a part of the other revenue figures",
+    "asOf": "FY2025, ended 2025-08-31",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    10,
+    20
+   ]
+  },
+  {
+   "id": "speedtest-downdetector",
+   "name": "Speedtest and Downdetector",
+   "layer": "product",
+   "what": "Two public tools of Ookla. One measures an internet connection, and the other shows reports of outages.",
+   "how": "Ookla also makes Ekahau, a set of tools for the design of Wi-Fi networks, and RootMetrics for mobile networks.",
+   "icon": "watch",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "speedtest-measurements",
+     "why": "starts the tests"
+    },
+    {
+     "to": "network-data",
+     "why": "supplies the apps"
+    }
+   ],
+   "status": {
+    "url": "https://status.ookla.com/api/v2/summary.json",
+    "format": "json",
+    "covers": "Services of Ookla, such as Speedtest",
+    "cors": true
+   },
+   "refs": [
+    8,
+    9
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "microsoft",
+   "kind": "buys",
+   "what": "Copilot for about 743,000 people",
+   "asOf": "2026",
+   "ref": 15
+  },
+  {
+   "to": "microsoft",
+   "kind": "runs-on",
+   "what": "Azure hosts the SAP finance system",
+   "asOf": "2024",
+   "ref": 16
+  },
+  {
+   "to": "amazon",
+   "kind": "runs-on",
+   "what": "AWS hosts part of the own IT",
+   "asOf": "2021",
+   "ref": 5
+  },
+  {
+   "to": "alphabet",
+   "kind": "runs-on",
+   "what": "Google Cloud hosts part of the own IT",
+   "asOf": "2021",
+   "ref": 5
+  },
+  {
+   "to": "nvidia",
+   "kind": "builds-with",
+   "what": "AI Refinery stands on NVIDIA software",
+   "asOf": "2025",
+   "ref": 11
+  },
+  {
+   "to": "palantir",
+   "kind": "builds-with",
+   "what": "Joint group with over 2,000 trained people",
+   "asOf": "2025",
+   "ref": 19
+  },
+  {
+   "to": "crowdstrike",
+   "kind": "builds-with",
+   "what": "Security service on the Falcon platform",
+   "asOf": "2025",
+   "ref": 20
+  },
+  {
+   "to": "anthropic",
+   "kind": "builds-with",
+   "what": "About 30,000 people to train on Claude",
+   "asOf": "2025",
+   "ref": 21
+  },
+  {
+   "to": "OpenAI",
+   "kind": "buys",
+   "what": "ChatGPT Enterprise for tens of thousands",
+   "asOf": "2025",
+   "ref": 22
+  },
+  {
+   "to": "Dell",
+   "kind": "builds-with",
+   "what": "AI servers in the building of customers",
+   "asOf": "2025",
+   "ref": 12
+  }
+ ],
+ "refs": [
+  {
+   "title": "1 Grand Canal Square, way 102694959",
+   "publisher": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/102694959",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the head office building",
+   "opened": true
+  },
+  {
+   "title": "Annual report 2026, form 10-K",
+   "publisher": "Accenture",
+   "url": "https://www.accenture.com/content/dam/accenture/final/accenture-com/document-fy27/q1/Accenture-2026-10K.pdf",
+   "kind": "filing",
+   "date": "2026-10",
+   "supports": "Head office, revenue, staff, offices, property, partners, commitments and platforms",
+   "opened": true
+  },
+  {
+   "title": "Company facts from 10-K and 10-Q filings, Accenture plc",
+   "publisher": "US SEC",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001467373.json",
+   "kind": "filing",
+   "date": "2026-12",
+   "supports": "Revenue, capital spending, property and research cost",
+   "opened": true
+  },
+  {
+   "title": "Value Report 2026",
+   "publisher": "Accenture",
+   "url": "https://www.accenture.com/content/dam/accenture/final/accenture-com/document-fy27/q1/Accenture-Value-Report-2026.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Office electricity, other energy, leased cars and reuse of old computers",
+   "opened": true
+  },
+  {
+   "title": "Delivery centers map data",
+   "publisher": "Accenture",
+   "url": "https://www.accenture.com/content/dam/accenture/final/a-com-migration/custom/us-en/delivery-centers/data.html",
+   "kind": "docs",
+   "date": "2024-01",
+   "supports": "Number of delivery center cities and countries in each region",
+   "opened": true
+  },
+  {
+   "title": "Living cloud: how Accenture runs its own IT",
+   "publisher": "Accenture",
+   "url": "https://www.accenture.com/en/case-studies/about/living-cloud",
+   "kind": "docs",
+   "date": "2021-01",
+   "supports": "Share of applications in the cloud, the three clouds and the network plan",
+   "opened": true
+  },
+  {
+   "title": "AS8315, Accenture Backbone",
+   "publisher": "PeeringDB",
+   "url": "https://www.peeringdb.com/api/net/792?depth=2",
+   "kind": "docs",
+   "date": "2026-11",
+   "supports": "Exchange connections and buildings of the network",
+   "opened": true
+  },
+  {
+   "title": "Accenture to acquire a majority of DLB",
+   "publisher": "Accenture",
+   "url": "https://newsroom.accenture.com/news/2025/accenture-to-acquire-majority-stake-in-dlb-to-expand-capital-projects-capabilities-for-end-to-end-data-center-development",
+   "kind": "press",
+   "date": "2025-12",
+   "supports": "Data center design firm, 65 percent stake, about 620 people",
+   "opened": true
+  },
+  {
+   "title": "Accenture to acquire Ookla",
+   "publisher": "Accenture",
+   "url": "https://newsroom.accenture.com/news/2026/accenture-to-acquire-ookla-to-strengthen-network-intelligence-and-experience-with-data-and-ai-for-enterprises",
+   "kind": "press",
+   "date": "2026-06",
+   "supports": "Speedtest, Downdetector, Ekahau; test counts; closed 2026-06-17",
+   "opened": true
+  },
+  {
+   "title": "Ookla status feed",
+   "publisher": "Ookla",
+   "url": "https://status.ookla.com/api/v2/summary.json",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "Machine-readable status of Ookla services",
+   "opened": true
+  },
+  {
+   "title": "Accenture to strengthen critical infrastructure defense",
+   "publisher": "Accenture",
+   "url": "https://newsroom.accenture.com/news/2026/accenture-to-strengthen-critical-infrastructure-defense-with-end-to-end-cybersecurity-platform-in-age-of-ai-driven-cyber-threats-and-geopolitical-risk",
+   "kind": "press",
+   "date": "2026-09",
+   "supports": "Majority of Dragos, runZero, NetRise and the size of the security business",
+   "opened": true
+  },
+  {
+   "title": "Accenture expands AI Refinery",
+   "publisher": "Accenture",
+   "url": "https://newsroom.accenture.com/news/2025/accenture-expands-ai-refinery-and-launches-new-industry-agent-solutions-to-accelerate-agentic-ai-adoption",
+   "kind": "press",
+   "date": "2025-03",
+   "supports": "NVIDIA AI Enterprise base, agent builder and count of solutions",
+   "opened": true
+  },
+  {
+   "title": "Accenture, Dell and NVIDIA bring AI Refinery on-premises",
+   "publisher": "Accenture",
+   "url": "https://newsroom.accenture.com/news/2025/accenture-collaborates-with-dell-technologies-and-nvidia-to-accelerate-enterprise-ai-transformation-with-ai-refinery",
+   "kind": "press",
+   "date": "2025-05",
+   "supports": "AI Refinery on Dell servers at the site of the customer",
+   "opened": true
+  },
+  {
+   "title": "AI Foundation and AI Factory",
+   "publisher": "Accenture",
+   "url": "https://newsroom.accenture.com/blogs/2026/accenture-expands-enterprise-agentic-ai-capabilities-with-ai-foundation-and-ai-factory",
+   "kind": "blog",
+   "date": "2026-10",
+   "supports": "OpenShell sandboxes, Kubernetes, BlueField, DOCA and Nemotron",
+   "opened": true
+  },
+  {
+   "title": "Accenture introduces Trusted Agent Huddle",
+   "publisher": "Accenture",
+   "url": "https://newsroom.accenture.com/news/2025/accenture-introduces-trusted-agent-huddle-to-allow-seamless-first-of-its-kind-multi-system-ai-agent-collaboration-across-the-enterprise",
+   "kind": "press",
+   "date": "2025-04",
+   "supports": "Agent2Agent and Model Context Protocol between agents of many vendors",
+   "opened": true
+  },
+  {
+   "title": "Accenture rolls out Copilot",
+   "publisher": "Microsoft",
+   "url": "https://news.microsoft.com/source/features/digital-transformation/accenture-is-rolling-out-copilot-to-a-workforce-the-size-of-denver/",
+   "kind": "press",
+   "date": "2026-04",
+   "supports": "Copilot for about 743,000 people and use in one group",
+   "opened": true
+  },
+  {
+   "title": "Accenture moves its SAP system to Azure",
+   "publisher": "Microsoft",
+   "url": "https://www.microsoft.com/en/customers/story/1786976982328092426-accenture-azure-professional-services-en-united-states",
+   "kind": "press",
+   "date": "2024-07",
+   "supports": "RISE with SAP on Azure for the own systems of Accenture",
+   "opened": true
+  },
+  {
+   "title": "Accenture organization on GitHub",
+   "publisher": "GitHub",
+   "url": "https://api.github.com/orgs/Accenture",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Count of public repositories",
+   "opened": true
+  },
+  {
+   "title": "Accenture repositories by stars",
+   "publisher": "GitHub",
+   "url": "https://api.github.com/search/repositories?q=org:accenture&sort=stars&per_page=25",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Stars and descriptions of AmpliGraph, MCP-Bench and others",
+   "opened": true
+  },
+  {
+   "title": "Accenture and Palantir expand their partnership",
+   "publisher": "Accenture",
+   "url": "https://newsroom.accenture.com/news/2025/accenture-and-palantir-expand-global-strategic-partnership-to-drive-ai-reinvention",
+   "kind": "press",
+   "date": "2025-12",
+   "supports": "Business group with more than 2,000 trained people",
+   "opened": true
+  },
+  {
+   "title": "Accenture and CrowdStrike team up on security operations",
+   "publisher": "Accenture",
+   "url": "https://newsroom.accenture.com/news/2025/accenture-and-crowdstrike-team-to-transform-security-operations-mitigating-cyber-threats-and-reducing-costs-with-ai-native-solutions",
+   "kind": "press",
+   "date": "2025",
+   "supports": "Security service of Accenture on the Falcon platform",
+   "opened": true
+  },
+  {
+   "title": "Accenture and Anthropic start a multi-year partnership",
+   "publisher": "Accenture",
+   "url": "https://newsroom.accenture.com/news/2025/accenture-and-anthropic-launch-multi-year-partnership-to-drive-enterprise-ai-innovation-and-value-across-industries",
+   "kind": "press",
+   "date": "2025-12",
+   "supports": "Training for about 30,000 people and Claude Code for developers",
+   "opened": true
+  },
+  {
+   "title": "OpenAI and Accenture",
+   "publisher": "Accenture",
+   "url": "https://newsroom.accenture.com/news/2025/openai-and-accenture-accelerate-enterprise-reinvention-with-advanced-ai",
+   "kind": "press",
+   "date": "2025-12",
+   "supports": "ChatGPT Enterprise for tens of thousands of people",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "The number of employees in each country is not public; the report only gives the order: India, then the Philippines.",
+  "The floor area of the offices is not public.",
+  "The electricity for the own cloud use and for hosted systems is not in the report.",
+  "The current number of delivery centers is not clear: the newest file that we found is from January 2024.",
+  "The current share of applications in the cloud is not public. The page of 2021 says that all business systems are in the cloud, and gives 90 percent for the first three years.",
+  "We found no technical documents for GenWizard, SynOps and reinvention.AI.",
+  "The numbers of AI servers and GPUs are not public."
+ ]
+}

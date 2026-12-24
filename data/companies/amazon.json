@@ -11,6 +11,20 @@
   "ref": 0
  },
  "summary": "Amazon runs a large shop with its own delivery network and AWS, a cloud with 40 Regions, its own chips and its own fiber network.",
+ "quirk": {
+  "text": "More than a million hard disks can answer one customer's burst of S3 requests. In 2023, tens of thousands of customers had data on millions of drives.",
+  "ref": 74
+ },
+ "figures": {
+  "revenue": {
+   "value": 716924000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  }
+ },
  "components": [
   {
    "id": "aws-power",
@@ -2600,6 +2614,78 @@
    ]
   }
  ],
+ "partners": [
+  {
+   "to": "nvidia",
+   "kind": "buys",
+   "what": "GPUs that customers rent on AWS",
+   "asOf": "2026",
+   "ref": 1
+  },
+  {
+   "to": "spacex",
+   "kind": "buys",
+   "what": "Falcon 9 launches for Leo satellites",
+   "asOf": "2026",
+   "ref": 50
+  },
+  {
+   "to": "Blue Origin",
+   "kind": "buys",
+   "what": "120 New Glenn launches for Leo satellites",
+   "asOf": "2026",
+   "ref": 111
+  },
+  {
+   "to": "Rivian",
+   "kind": "buys",
+   "what": "More than 38,100 electric delivery vans",
+   "asOf": "2025",
+   "ref": 2
+  },
+  {
+   "to": "anthropic",
+   "kind": "supplies",
+   "what": "AWS cloud and Trainium chips for Claude",
+   "asOf": "2026",
+   "ref": 94
+  },
+  {
+   "to": "OpenAI",
+   "kind": "supplies",
+   "what": "Commitment for about 2 gigawatts of Trainium capacity",
+   "asOf": "2026",
+   "ref": 112
+  },
+  {
+   "to": "meta",
+   "kind": "supplies",
+   "what": "Tens of millions of Graviton processor cores",
+   "asOf": "2026",
+   "ref": 113
+  },
+  {
+   "to": "netflix",
+   "kind": "supplies",
+   "what": "AWS cloud for most of its computing",
+   "asOf": "2025",
+   "ref": 114
+  },
+  {
+   "to": "apple",
+   "kind": "supplies",
+   "what": "Future satellite service through Amazon Leo",
+   "asOf": "2026",
+   "ref": 115
+  },
+  {
+   "to": "oracle",
+   "kind": "builds-with",
+   "what": "Oracle databases inside 22 AWS Regions",
+   "asOf": "2026",
+   "ref": 116
+  }
+ ],
  "refs": [
   {
    "title": "Day 1 (building)",
@@ -2616,7 +2702,7 @@
    "url": "https://s2.q4cdn.com/299287126/files/doc_financials/2026/ar/Amazon-2025-Annual-Report.pdf",
    "kind": "filing",
    "date": "2026-04",
-   "supports": "Floor space, net sales by type, power capacity, headquarters",
+   "supports": "Floor space, net sales by type, power capacity, headquarters, NVIDIA partnership",
    "opened": true
   },
   {
@@ -3273,7 +3359,7 @@
    "url": "https://www.allthingsdistributed.com/2023/07/building-and-operating-a-pretty-big-storage-system.html",
    "kind": "blog",
    "date": "2023-07",
-   "supports": "Fleet layout, hard drives, erasure coding",
+   "supports": "Fleet layout, hard drives, erasure coding, bursts over a million disks",
    "opened": true
   },
   {
@@ -3598,6 +3684,60 @@
    "kind": "docs",
    "date": "2026",
    "supports": "Aurora is part of Amazon RDS",
+   "opened": true
+  },
+  {
+   "title": "Amazon and Blue Origin sign 120-launch contract",
+   "publisher": "Amazon",
+   "url": "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-blue-origin-launch-deal",
+   "kind": "press",
+   "date": "2026-12",
+   "supports": "120 New Glenn launches for more than 5,000 Leo satellites",
+   "opened": true
+  },
+  {
+   "title": "Amazon, OpenAI announce strategic partnership",
+   "publisher": "Amazon",
+   "url": "https://www.aboutamazon.com/news/aws/amazon-open-ai-strategic-partnership-investment",
+   "kind": "press",
+   "date": "2026-02",
+   "supports": "OpenAI will use about 2 gigawatts of Trainium capacity",
+   "opened": true
+  },
+  {
+   "title": "Meta partners with AWS on Graviton chips to power agentic AI",
+   "publisher": "Meta",
+   "url": "https://about.fb.com/news/2026/04/meta-partners-with-aws-on-graviton-chips-to-power-agentic-ai/",
+   "kind": "press",
+   "date": "2026-04",
+   "supports": "Tens of millions of Graviton cores for Meta",
+   "opened": true
+  },
+  {
+   "title": "Netflix Form 10-K for fiscal year 2025",
+   "publisher": "Netflix / SEC",
+   "url": "https://s22.q4cdn.com/959853165/files/doc_financials/2025/ar/99482238-46b2-4d0d-b292-40e6781bdf03.pdf",
+   "kind": "filing",
+   "date": "2026-01",
+   "supports": "Netflix runs the vast majority of its computing on AWS",
+   "opened": true
+  },
+  {
+   "title": "Amazon to acquire Globalstar and expand Amazon Leo satellite network",
+   "publisher": "Amazon and Globalstar",
+   "url": "https://press.aboutamazon.com/2026/4/amazon-to-acquire-globalstar-and-expand-amazon-leo-satellite-network",
+   "kind": "press",
+   "date": "2026-04",
+   "supports": "Satellite services of Globalstar and Amazon Leo for Apple devices",
+   "opened": true
+  },
+  {
+   "title": "Oracle and AWS deepen strategic collaboration",
+   "publisher": "Oracle",
+   "url": "https://www.oracle.com/news/announcement/oracle-and-aws-deepen-strategic-collaboration-as-enterprise-adoption-of-oracle-ai-database-at-aws-accelerates-2026-08-13/",
+   "kind": "press",
+   "date": "2026-08",
+   "supports": "Oracle AI Database@AWS is available in 22 AWS Regions",
    "opened": true
   }
  ],

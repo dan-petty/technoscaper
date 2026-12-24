@@ -1,0 +1,1608 @@
+{
+ "id": "wdc",
+ "name": "Western Digital",
+ "ticker": "WDC",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "Western Digital headquarters",
+  "city": "San Jose, California",
+  "lat": 37.2457,
+  "lon": -121.7942,
+  "ref": 0,
+  "note": "Great Oaks campus."
+ },
+ "summary": "Western Digital makes hard drives and storage boxes, and stands on its own plants for recording heads, disks and drive assembly.",
+ "quirk": {
+  "text": "To test new head designs, Western Digital used a cloud cluster that grew to one million vCPUs. The run had 2.5 million tasks, took eight hours and cost 137,307 USD.",
+  "ref": 1
+ },
+ "figures": {
+  "revenue": {
+   "value": 12919000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-07-03",
+   "basis": "reported",
+   "ref": 2,
+   "note": "A year of 53 weeks, without Sandisk."
+  },
+  "capex": {
+   "value": 418000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-07-03",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "property-net": {
+   "value": 2476000000,
+   "unit": "USD",
+   "period": "2026-07-03",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "research-development": {
+   "value": 1161000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-07-03",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "employees": {
+   "value": 40000,
+   "unit": "people",
+   "period": "2026-07-03",
+   "basis": "reported",
+   "ref": 3,
+   "note": "About 40,000 people in 24 countries, about 88 % of them in Asia Pacific."
+  },
+  "electricity-total": {
+   "value": 1449700,
+   "unit": "MWh/year",
+   "period": "FY2025, ended 2025-06-27",
+   "basis": "reported",
+   "ref": 4,
+   "note": "The report prints 1,449.7 GWh. The climate disclosure prints 1,449,680,851 kWh."
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": null
+ },
+ "components": [
+  {
+   "id": "electricity",
+   "name": "Electricity use",
+   "layer": "energy",
+   "what": "Electricity for the main plants and laboratories that make and develop hard drives.",
+   "how": "The figure covers the hard drive company only. The flash business left with Sandisk in February 2025.",
+   "icon": "transformer",
+   "size": {
+    "value": 1449700,
+    "unit": "MWh/year",
+    "measure": "Electricity use",
+    "asOf": "FY2025, ended 2025-06-27",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 149.4,
+     "unit": "GWh/year",
+     "measure": "Fuel, mostly gas and oil",
+     "asOf": "FY2025, ended 2025-06-27",
+     "basis": "reported",
+     "ref": 4
+    },
+    {
+     "value": 1599.1,
+     "unit": "GWh/year",
+     "measure": "Total energy use",
+     "asOf": "FY2025, ended 2025-06-27",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "renewable-contracts",
+     "why": "covers two thirds of it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "renewable-contracts",
+   "name": "Renewable power contracts",
+   "layer": "energy",
+   "what": "Contracts and certificates that cover about two thirds of the electricity with renewable sources.",
+   "how": "A 10-year contract from 2023 covers power from a new solar plant in Kedah, Malaysia, with a planned start in 2026. Hydro power from the utility EGAT goes to two plants in Thailand. In fiscal year 2025, five of the ten plants used only renewable electricity.",
+   "icon": "solar",
+   "size": {
+    "value": 962048,
+    "unit": "MWh/year",
+    "measure": "Renewable electricity",
+    "asOf": "FY2025, ended 2025-06-27",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Kedah, Malaysia",
+     "lat": 5.81,
+     "lon": 100.67,
+     "kind": "region"
+    },
+    {
+     "name": "Kuching, Sarawak, Malaysia",
+     "lat": 1.56,
+     "lon": 110.35,
+     "kind": "factory"
+    },
+    {
+     "name": "Prachinburi, Thailand",
+     "lat": 14.05,
+     "lon": 101.37,
+     "kind": "factory"
+    },
+    {
+     "name": "Bang Pa-In, Thailand",
+     "lat": 14.23,
+     "lon": 100.59,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    4,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "sales-partners",
+   "name": "Sales partners",
+   "layer": "network",
+   "what": "Distributors, resellers and shops that sell drives in more than 140 countries. Very large cloud companies are customers too.",
+   "how": "The ten largest customers bring in 73 % of the revenue. Three of them bring in 16 %, 15 % and 13 %.",
+   "icon": "pallet",
+   "size": {
+    "value": 65000,
+    "unit": "partners",
+    "measure": "Active partners: customers, distributors, resellers and shops (about)",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 140,
+     "unit": "countries",
+     "measure": "Countries with active partners (more than)",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 4
+    },
+    {
+     "value": 73,
+     "unit": "% of revenue",
+     "measure": "Share of the ten largest customers",
+     "asOf": "FY2026, ended 2026-07-03",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    4,
+    3
+   ]
+  },
+  {
+   "id": "freight",
+   "name": "Freight",
+   "layer": "network",
+   "what": "Transport of parts and finished drives between suppliers, plants and customers.",
+   "how": "Western Digital moves freight from planes to ships where it can, because a ship causes less carbon dioxide.",
+   "icon": "truck",
+   "size": {
+    "value": 200828,
+    "unit": "t CO2e/year",
+    "measure": "Emissions of upstream transport (Scope 3, category 4)",
+    "asOf": "FY2025, ended 2025-06-27",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 3240,
+     "unit": "t CO2e/year",
+     "measure": "Emissions of downstream transport (Scope 3, category 9)",
+     "asOf": "FY2025, ended 2025-06-27",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "factory-models",
+     "why": "price forecasts, Bang Pa-In, 2023"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4,
+    10
+   ]
+  },
+  {
+   "id": "nvme-fabric",
+   "name": "RapidFlex network chips",
+   "layer": "network",
+   "what": "Chips and cards that put fast flash drives on a normal Ethernet network. Many servers can then share them.",
+   "how": "The chip turns the NVMe protocol of a drive into NVMe over Fabrics. It has two ports for networks of up to 100 gigabits each second.",
+   "icon": "router",
+   "size": {
+    "value": 100,
+    "unit": "Gbit/s",
+    "measure": "Speed of one network port (up to)",
+    "asOf": "2025-10",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "san-jose-plant",
+   "name": "San Jose campus",
+   "layer": "sites",
+   "what": "The headquarters with offices, laboratories and a plant. It is the largest Western Digital site.",
+   "how": "The plant makes devices on wafers. It moved from six-inch to eight-inch wafers. The report says that this saved 33 % of the electricity in fiscal year 2025.",
+   "icon": "building",
+   "size": {
+    "value": 1957000,
+    "unit": "square feet",
+    "measure": "Floor area in San Jose",
+    "asOf": "2026-07-03",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 295000,
+     "unit": "square feet",
+     "measure": "Floor area in Fremont, manufacturing and research",
+     "asOf": "2026-07-03",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 258000,
+     "unit": "square feet",
+     "measure": "Floor area in Irvine, research and offices",
+     "asOf": "2026-07-03",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [
+    {
+     "name": "San Jose, California",
+     "lat": 37.34,
+     "lon": -121.89,
+     "kind": "factory"
+    },
+    {
+     "name": "Fremont, California",
+     "lat": 37.55,
+     "lon": -121.99,
+     "kind": "factory"
+    },
+    {
+     "name": "Irvine, California",
+     "lat": 33.68,
+     "lon": -117.83,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "larger wafers save power"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "bang-pa-in-plant",
+   "name": "Bang Pa-In plant",
+   "layer": "sites",
+   "what": "A large plant in Thailand that makes hard drives and also does research.",
+   "how": "A World Economic Forum report from 2023 says that it made low-cost drives for consumers. Machine learning made the drive tests shorter and helped with repairs.",
+   "icon": "factory",
+   "size": {
+    "value": 1595000,
+    "unit": "square feet",
+    "measure": "Floor area in Bang Pa-In",
+    "asOf": "2026-07-03",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Bang Pa-In, Thailand",
+     "lat": 14.23,
+     "lon": 100.59,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "factory-models",
+     "why": "uses machine learning"
+    },
+    {
+     "to": "renewable-contracts",
+     "why": "hydro power from EGAT"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    10,
+    4
+   ]
+  },
+  {
+   "id": "prachinburi-plant",
+   "name": "Prachinburi plant",
+   "layer": "sites",
+   "what": "A large plant in Thailand. It is one of the plants that assemble and test hard drives.",
+   "how": "Cooling machines are among its largest users of electricity. Sensors and software control them.",
+   "icon": "factory",
+   "size": {
+    "value": 1568000,
+    "unit": "square feet",
+    "measure": "Floor area in Prachinburi",
+    "asOf": "2026-07-03",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Prachinburi, Thailand",
+     "lat": 14.05,
+     "lon": 101.37,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "factory-models",
+     "why": "controls the cooling"
+    },
+    {
+     "to": "renewable-contracts",
+     "why": "hydro power from EGAT"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "penang-plant",
+   "name": "Penang and Johor plants",
+   "layer": "sites",
+   "what": "Two plants in Malaysia. The press names both as media plants, so they make the magnetic disks.",
+   "how": "The new solar plant in Kedah is planned to send power to both.",
+   "icon": "factory",
+   "size": {
+    "value": 1192000,
+    "unit": "square feet",
+    "measure": "Floor area in Penang",
+    "asOf": "2026-07-03",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 277000,
+     "unit": "square feet",
+     "measure": "Floor area in Johor Bahru",
+     "asOf": "2026-07-03",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [
+    {
+     "name": "Penang, Malaysia",
+     "lat": 5.41,
+     "lon": 100.33,
+     "kind": "factory"
+    },
+    {
+     "name": "Johor Bahru, Malaysia",
+     "lat": 1.49,
+     "lon": 103.74,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "kuching-plant",
+     "why": "gets blank disks"
+    },
+    {
+     "to": "renewable-contracts",
+     "why": "solar power from Kedah, planned"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    6,
+    4
+   ]
+  },
+  {
+   "id": "kuching-plant",
+   "name": "Kuching blank disk plant",
+   "layer": "sites",
+   "what": "A plant in Sarawak, Malaysia, that makes substrates. A substrate is the blank disk before it gets its magnetic layers.",
+   "how": "It also has a facility for glass substrates, which HAMR drives need. Certificates cover all of its electricity.",
+   "icon": "factory",
+   "size": {
+    "value": 638000,
+    "unit": "square feet",
+    "measure": "Floor area in Kuching",
+    "asOf": "2026-07-03",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Kuching, Sarawak, Malaysia",
+     "lat": 1.56,
+     "lon": 110.35,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "renewable-contracts",
+     "why": "certificates from Sarawak Energy"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    7,
+    11
+   ]
+  },
+  {
+   "id": "fujisawa-lab",
+   "name": "Fujisawa laboratory",
+   "layer": "sites",
+   "what": "A research and development site in Japan.",
+   "how": null,
+   "icon": "flask",
+   "size": {
+    "value": 638000,
+    "unit": "square feet",
+    "measure": "Floor area in Fujisawa",
+    "asOf": "2026-07-03",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 209000,
+     "unit": "square feet",
+     "measure": "Floor area in Bangalore, India, research and offices",
+     "asOf": "2026-07-03",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 145000,
+     "unit": "square feet",
+     "measure": "Floor area in Kuala Lumpur, research and offices",
+     "asOf": "2026-07-03",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [
+    {
+     "name": "Fujisawa, Kanagawa, Japan",
+     "lat": 35.34,
+     "lon": 139.49,
+     "kind": "office"
+    },
+    {
+     "name": "Bangalore, India",
+     "lat": 12.97,
+     "lon": 77.59,
+     "kind": "office"
+    },
+    {
+     "name": "Kuala Lumpur, Malaysia",
+     "lat": 3.14,
+     "lon": 101.69,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "parts-plants",
+   "name": "Laguna and Shenzhen plants",
+   "layer": "sites",
+   "what": "Two more plants in the Philippines and in China. The annual report gives no product for each of them.",
+   "how": "The Laguna plant uses machine learning to correct small differences between wafers.",
+   "icon": "factory",
+   "size": {
+    "value": 632000,
+    "unit": "square feet",
+    "measure": "Floor area in Laguna",
+    "asOf": "2026-07-03",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 614000,
+     "unit": "square feet",
+     "measure": "Floor area in Shenzhen",
+     "asOf": "2026-07-03",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [
+    {
+     "name": "Laguna, Philippines",
+     "lat": 14.17,
+     "lon": 121.33,
+     "kind": "factory"
+    },
+    {
+     "name": "Shenzhen, China",
+     "lat": 22.54,
+     "lon": 114.06,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "factory-models",
+     "why": "uses machine learning"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    10
+   ]
+  },
+  {
+   "id": "hc600",
+   "name": "Ultrastar HC690",
+   "layer": "hardware",
+   "what": "A hard drive for data centers with 11 disks in a normal 3.5-inch case. The case holds helium.",
+   "how": "It combines three technologies: energy-assisted writing, tracks that overlap, and a small flash chip for drive data.",
+   "icon": "drive",
+   "size": {
+    "value": 32,
+    "unit": "TB",
+    "measure": "Capacity of one drive",
+    "asOf": "2024-10",
+    "basis": "reported",
+    "ref": 12
+   },
+   "more": [
+    {
+     "value": 5.5,
+     "unit": "W",
+     "measure": "Power in idle",
+     "asOf": "2024-10",
+     "basis": "reported",
+     "ref": 12
+    },
+    {
+     "value": 269,
+     "unit": "MB/s",
+     "measure": "Top steady speed",
+     "asOf": "2024-10",
+     "basis": "reported",
+     "ref": 12
+    },
+    {
+     "value": 0.67,
+     "unit": "kg",
+     "measure": "Weight (about)",
+     "asOf": "2024-10",
+     "basis": "reported",
+     "ref": 12
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "ultrasmr",
+     "why": "overlaps the tracks"
+    },
+    {
+     "to": "optinand",
+     "why": "keeps drive data in flash"
+    },
+    {
+     "to": "epmr",
+     "why": "helps the write head"
+    },
+    {
+     "to": "prachinburi-plant",
+     "why": "one of the assembly plants"
+    },
+    {
+     "to": "penang-plant",
+     "why": "disks from the media plants"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12
+   ]
+  },
+  {
+   "id": "drive-40tb",
+   "name": "40TB drive",
+   "layer": "hardware",
+   "what": "The newest large drive. Western Digital said in October 2026 that volume production was off to a strong start.",
+   "how": "It uses the same recording method as the 32TB drives. The company expected this generation to reach close to 30 % of its data center drive shipments in the last quarter of 2026.",
+   "icon": "drive",
+   "size": {
+    "value": 40,
+    "unit": "TB",
+    "measure": "Capacity of one drive (up to)",
+    "asOf": "2026-10",
+    "basis": "reported",
+    "ref": 29
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "ultrasmr",
+     "why": "overlaps the tracks"
+    },
+    {
+     "to": "epmr",
+     "why": "helps the write head"
+    }
+   ],
+   "status": null,
+   "refs": [
+    13,
+    29
+   ]
+  },
+  {
+   "id": "hamr-drives",
+   "name": "HAMR drives",
+   "layer": "hardware",
+   "what": "Coming drives that heat the disk with a laser for a moment while they write. Two very large cloud customers test them.",
+   "how": "The laser and a light antenna are new parts on all 22 heads, and all 11 disks are glass. Volume shipments are planned for the first half of 2027.",
+   "icon": "laser",
+   "size": null,
+   "more": [
+    {
+     "value": 100,
+     "unit": "TB",
+     "measure": "Planned capacity of one drive by 2029",
+     "asOf": "2026-02",
+     "basis": "reported",
+     "ref": 13
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "kuching-plant",
+     "why": "needs glass disks"
+    },
+    {
+     "to": "epmr",
+     "why": "shares the common drive design"
+    }
+   ],
+   "status": null,
+   "refs": [
+    11,
+    13,
+    29
+   ]
+  },
+  {
+   "id": "data102",
+   "name": "Ultrastar Data102",
+   "layer": "hardware",
+   "what": "A box for 102 hard drives. It fills four rack units.",
+   "how": "A smaller model, Data60, holds 60 drives.",
+   "icon": "rack",
+   "size": {
+    "value": 3.06,
+    "unit": "PB",
+    "measure": "Capacity of one full box (up to)",
+    "asOf": "2025-10",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [
+    {
+     "value": 102,
+     "unit": "drives",
+     "measure": "Drives in one box (up to)",
+     "asOf": "2025-10",
+     "basis": "reported",
+     "ref": 8
+    },
+    {
+     "value": 1.8,
+     "unit": "PB",
+     "measure": "Capacity of one full Data60 box (up to)",
+     "asOf": "2025-10",
+     "basis": "reported",
+     "ref": 8
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "hc600",
+     "why": "holds up to 102 drives"
+    }
+   ],
+   "status": null,
+   "refs": [
+    8
+   ]
+  },
+  {
+   "id": "data24",
+   "name": "OpenFlex Data24",
+   "layer": "hardware",
+   "what": "A box with 24 flash drives that many servers share over the network.",
+   "how": "With NVIDIA GPUDirect, data goes from the box straight into the memory of a GPU. The main processor does not copy it.",
+   "icon": "rack",
+   "size": {
+    "value": 1474.56,
+    "unit": "TB",
+    "measure": "Capacity of one full box (up to)",
+    "asOf": "2025-03",
+    "basis": "reported",
+    "ref": 9
+   },
+   "more": [
+    {
+     "value": 24,
+     "unit": "drives",
+     "measure": "Flash drives in one box",
+     "asOf": "2025-03",
+     "basis": "reported",
+     "ref": 9
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "nvme-fabric",
+     "why": "connects with these chips"
+    }
+   ],
+   "status": null,
+   "refs": [
+    9,
+    14
+   ]
+  },
+  {
+   "id": "epmr",
+   "name": "ePMR and HAMR",
+   "layer": "platform",
+   "what": "Two ways to write smaller bits. Western Digital develops both on one common drive design.",
+   "how": "ePMR sends an electrical current through the main pole of the write head. HAMR adds heat from a laser. The plan is 60TB with ePMR and 100TB with HAMR.",
+   "icon": "flask",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    15,
+    13
+   ]
+  },
+  {
+   "id": "ultrasmr",
+   "name": "UltraSMR",
+   "layer": "platform",
+   "what": "Tracks that overlap like roof tiles, plus strong error correction. A disk then holds more data.",
+   "how": "The drive refuses each write that is not at the next free place of a zone. The server software must write in order. Windows and macOS do not support this.",
+   "icon": "chart",
+   "size": {
+    "value": 18,
+    "unit": "%",
+    "measure": "More capacity than a normal drive of the same generation",
+    "asOf": "2026-07",
+    "basis": "reported",
+    "ref": 16
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "zoned-linux",
+     "why": "needs this software"
+    },
+    {
+     "to": "optinand",
+     "why": "flash holds data during writes"
+    }
+   ],
+   "status": null,
+   "refs": [
+    16,
+    17,
+    18
+   ]
+  },
+  {
+   "id": "optinand",
+   "name": "OptiNAND",
+   "layer": "platform",
+   "what": "A flash chip inside the hard drive. It stores data about the drive, so the disks have more room for customer data.",
+   "how": "The factory measures how each spindle wobbles, and the chip keeps this map. When the power fails, the drive saves its write cache to the flash.",
+   "icon": "chip",
+   "size": {
+    "value": 128,
+    "unit": "MiB",
+    "measure": "Flash for the write cache when power fails",
+    "asOf": "2022",
+    "basis": "reported",
+    "ref": 15
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    15
+   ]
+  },
+  {
+   "id": "zoned-linux",
+   "name": "Zoned storage for Linux",
+   "layer": "platform",
+   "what": "Open-source software that lets Linux and databases use drives with overlapping tracks.",
+   "how": "zonefs shows each zone of a drive as a file. ZenFS puts the RocksDB database on such drives. The libraries libzbc and libzbd manage the zones.",
+   "icon": "code",
+   "size": {
+    "value": 281,
+    "unit": "stars",
+    "measure": "Stars of ZenFS on GitHub, not a measure of use",
+    "asOf": "2026-12-24",
+    "basis": "reported",
+    "ref": 19
+   },
+   "more": [
+    {
+     "value": 78,
+     "unit": "stars",
+     "measure": "Stars of libzbd on GitHub, not a measure of use",
+     "asOf": "2026-12-24",
+     "basis": "reported",
+     "ref": 20
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    17,
+    21,
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "id": "veer-cores",
+   "name": "VeeR processor cores",
+   "layer": "platform",
+   "what": "Open designs of small RISC-V processors that Western Digital made under the name SweRV. The CHIPS Alliance now hosts them.",
+   "how": "EH1 is a 32-bit core that starts up to two instructions in each clock cycle. Everyone can use the design free of charge.",
+   "icon": "chip",
+   "size": {
+    "value": 987,
+    "unit": "stars",
+    "measure": "Stars of VeeR EH1 on GitHub, not a measure of use",
+    "asOf": "2026-12-24",
+    "basis": "reported",
+    "ref": 22
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    22,
+    23,
+    24
+   ]
+  },
+  {
+   "id": "head-simulation",
+   "name": "Head design simulation",
+   "layer": "data",
+   "what": "Computer models that test new write heads before a plant makes them.",
+   "how": "Each task tries one set of design values. The team used Docker, Grid Engine, Redis and Amazon S3. The tasks saved their state every 15 minutes, because AWS can take cheap servers back.",
+   "icon": "cloud",
+   "size": {
+    "value": 2500000,
+    "unit": "tasks",
+    "measure": "Tasks in one run of eight hours (a little more than)",
+    "asOf": "2019-01",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 1000000,
+     "unit": "vCPU",
+     "measure": "Size of the rented cluster (about)",
+     "asOf": "2019-01",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 137307,
+     "unit": "USD",
+     "measure": "Cost of the run",
+     "asOf": "2019-01",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [
+    {
+     "name": "Northern Virginia, AWS region",
+     "lat": 39.03,
+     "lon": -77.47,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "epmr",
+     "why": "tests new write heads"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "test-labs",
+   "name": "Customer test labs",
+   "layer": "data",
+   "what": "Laboratories that run new drives in the same servers that the customers use.",
+   "how": "The laboratory in Rochester has a small data center. Tests cover software, electricity, mechanics, climate and reliability.",
+   "icon": "server",
+   "size": {
+    "value": 2000,
+    "unit": "systems",
+    "measure": "Customer systems in all labs (more than)",
+    "asOf": "2025-10",
+    "basis": "reported",
+    "ref": 25
+   },
+   "more": [
+    {
+     "value": 25600,
+     "unit": "square feet",
+     "measure": "Floor area of the lab in Rochester",
+     "asOf": "2025-10",
+     "basis": "reported",
+     "ref": 25
+    }
+   ],
+   "places": [
+    {
+     "name": "Rochester, Minnesota",
+     "lat": 44.02,
+     "lon": -92.46,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "hc600",
+     "why": "tests drives in real servers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    25
+   ]
+  },
+  {
+   "id": "factory-models",
+   "name": "Factory models",
+   "layer": "data",
+   "what": "Machine learning models that help the plants with tests, repairs and energy.",
+   "how": "One model forecasts the energy use of the plants in Thailand. A report from 2023 says that models in Bang Pa-In adapt the test to the condition of each drive.",
+   "icon": "model",
+   "size": {
+    "value": 22,
+    "unit": "%",
+    "measure": "Shorter test cycle in Bang Pa-In",
+    "asOf": "2023-01",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Bang Pa-In, Thailand",
+     "lat": 14.23,
+     "lon": 100.59,
+     "kind": "factory"
+    },
+    {
+     "name": "Prachinburi, Thailand",
+     "lat": 14.05,
+     "lon": 101.37,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "forecasts the use"
+    }
+   ],
+   "status": null,
+   "refs": [
+    10,
+    4
+   ]
+  },
+  {
+   "id": "cloud",
+   "name": "Cloud drives",
+   "layer": "product",
+   "what": "Large drives and storage boxes for cloud companies and other data centers. They bring in 89 % of the revenue.",
+   "how": "Dropbox writes that it was one of the first users of the 32TB drive.",
+   "icon": "datahall",
+   "size": {
+    "value": 11490000000,
+    "unit": "USD/year",
+    "measure": "Revenue of the Cloud end market",
+    "asOf": "FY2026, ended 2026-07-03",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 8341000000,
+     "unit": "USD/year",
+     "measure": "Revenue of the Cloud end market, one year before",
+     "asOf": "FY2025, ended 2025-06-27",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "hc600",
+     "why": "main product"
+    },
+    {
+     "to": "data102",
+     "why": "storage box"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    26
+   ]
+  },
+  {
+   "id": "client",
+   "name": "Client drives",
+   "layer": "product",
+   "what": "Hard drives for computer makers and resellers.",
+   "how": null,
+   "icon": "drive",
+   "size": {
+    "value": 726000000,
+    "unit": "USD/year",
+    "measure": "Revenue of the Client end market",
+    "asOf": "FY2026, ended 2026-07-03",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "sales-partners",
+     "why": "sells through them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "consumer",
+   "name": "Home drives and My Cloud",
+   "layer": "product",
+   "what": "External hard drives for homes, and My Cloud, a home storage box that people reach over the internet.",
+   "how": null,
+   "icon": "drive",
+   "size": {
+    "value": 703000000,
+    "unit": "USD/year",
+    "measure": "Revenue of the Consumer end market",
+    "asOf": "FY2026, ended 2026-07-03",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "sales-partners",
+     "why": "sells through shops"
+    },
+    {
+     "to": "bang-pa-in-plant",
+     "why": "made consumer drives in 2023"
+    }
+   ],
+   "status": {
+    "url": "https://status.mycloud.com/",
+    "format": "page",
+    "covers": "My Cloud Home and My Cloud OS5 services",
+    "cors": false
+   },
+   "refs": [
+    3,
+    27,
+    10
+   ]
+  },
+  {
+   "id": "second-life",
+   "name": "Reuse and rare earths",
+   "layer": "product",
+   "what": "Western Digital repairs used drives and sells them again. A pilot with Microsoft recovers rare earth metals from old drives.",
+   "how": "Old drives from Microsoft data centers go through a shredder. A process without acid then takes the rare earths out of the steel.",
+   "icon": "gear",
+   "size": {
+    "value": 205000,
+    "unit": "drives/year",
+    "measure": "Hard drives remanufactured for sale (more than)",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 90,
+     "unit": "%",
+     "measure": "Rare earths recovered in the pilot (more than)",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "cloud",
+     "why": "takes back used drives"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "amazon",
+   "kind": "runs-on",
+   "what": "Head simulations on AWS servers",
+   "asOf": "2019-01",
+   "ref": 1
+  },
+  {
+   "to": "microsoft",
+   "kind": "builds-with",
+   "what": "Rare earth recovery from used drives",
+   "asOf": "FY2025",
+   "ref": 4
+  },
+  {
+   "to": "marvell",
+   "kind": "buys",
+   "what": "Controller chips for hard drives",
+   "asOf": "2021-12",
+   "ref": 28
+  },
+  {
+   "to": "Dropbox",
+   "kind": "supplies",
+   "what": "Ultrastar HC690 drives of 32TB",
+   "asOf": "2025-07",
+   "ref": 26
+  },
+  {
+   "to": "TNB Renewables",
+   "kind": "buys",
+   "what": "Solar power from a plant in Kedah",
+   "asOf": "2023-12",
+   "ref": 6
+  },
+  {
+   "to": "EGAT",
+   "kind": "buys",
+   "what": "Hydro power for two plants in Thailand",
+   "asOf": "FY2025",
+   "ref": 4
+  },
+  {
+   "to": "Sarawak Energy",
+   "kind": "buys",
+   "what": "Renewable energy certificates for the Sarawak plant",
+   "asOf": "2026-07",
+   "ref": 7
+  },
+  {
+   "to": "PedalPoint Recycling",
+   "kind": "builds-with",
+   "what": "Sorts shredded drives for metal recovery",
+   "asOf": "FY2025",
+   "ref": 4
+  }
+ ],
+ "refs": [
+  {
+   "title": "Western Digital Great Oaks campus (way 38519844)",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/38519844",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the headquarters campus in San Jose",
+   "opened": true
+  },
+  {
+   "title": "Western Digital HDD Simulation at Cloud Scale: 2.5 Million HPC Tasks, 40K EC2 Spot Instances",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/blogs/aws/western-digital-hdd-simulation-at-cloud-scale-2-5-million-hpc-tasks-40k-ec2-spot-instances/",
+   "kind": "blog",
+   "date": "2019-01",
+   "supports": "Size, time, cost and tools of the head simulation",
+   "opened": true
+  },
+  {
+   "title": "Company facts of Western Digital (XBRL data of its annual reports)",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000106040.json",
+   "kind": "filing",
+   "date": "2026-08",
+   "supports": "Revenue, capital spending, property and research cost for fiscal year 2026",
+   "opened": true
+  },
+  {
+   "title": "Annual report on Form 10-K, fiscal year 2026 (copy)",
+   "publisher": "Western Digital, copy at StockLight",
+   "url": "https://stocklight.com/stocks/us/nasdaq-wdc/western-digital-corporation/annual-reports/nasdaq-wdc-2026-10K-261282163.pdf",
+   "kind": "filing",
+   "date": "2026-08",
+   "supports": "Sites and their floor area, employees, end markets, own heads and disks",
+   "opened": true
+  },
+  {
+   "title": "FY2025 Sustainability Report",
+   "publisher": "WD",
+   "url": "https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/collateral/cert/western-digital-FY2025-sustainability-report.pdf",
+   "kind": "report",
+   "date": "2025",
+   "supports": "Electricity, renewable contracts, partners, factory AI, remanufactured drives and rare earths",
+   "opened": true
+  },
+  {
+   "title": "FY2025 climate-related risk disclosure",
+   "publisher": "WD",
+   "url": "https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/collateral/company/western-digital-fy2025-climate-related-risk-disclosure.pdf",
+   "kind": "report",
+   "date": "2025",
+   "supports": "Electricity and total energy in kilowatt-hours for fiscal year 2025",
+   "opened": true
+  },
+  {
+   "title": "Western Digital partners with Tenaga Nasional to integrate renewable energy",
+   "publisher": "Digital News Asia",
+   "url": "https://www.digitalnewsasia.com/sustainability-matters/western-digital-partners-tenaga-nasional-integrate-renewable-energy-within",
+   "kind": "press",
+   "date": "2023-12",
+   "supports": "Solar contract in Kedah for the media plants in Penang and Johor",
+   "opened": true
+  },
+  {
+   "title": "WD Malaysia Recognized for Advancing Sustainable AI Infrastructure",
+   "publisher": "WD",
+   "url": "https://www.westerndigital.com/en-kw/company/newsroom/press-releases/2026/2026-07-17-wd-malaysia-recognized-for-advancing-sustainable-ai-infrastructure",
+   "kind": "press",
+   "date": "2026-07",
+   "supports": "Disk substrates and energy certificates at the Sarawak site",
+   "opened": true
+  },
+  {
+   "title": "Data center storage solutions brochure",
+   "publisher": "WD",
+   "url": "https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/collateral/brochure/brochure-western-digital-data-center-family.pdf",
+   "kind": "docs",
+   "date": "2025-10",
+   "supports": "Drives and capacity of Data102, and the RapidFlex products",
+   "opened": true
+  },
+  {
+   "title": "Product brief: OpenFlex Data24 4000 Series",
+   "publisher": "Western Digital",
+   "url": "https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/platforms/openflex/product-brief-data24-4000-nvme-of-storage-platform.pdf",
+   "kind": "docs",
+   "date": "2025-03",
+   "supports": "Drives, capacity and network chips of the Data24 box",
+   "opened": true
+  },
+  {
+   "title": "Global Lighthouse Network: Shaping the Next Chapter of the Fourth Industrial Revolution",
+   "publisher": "World Economic Forum",
+   "url": "https://www3.weforum.org/docs/WEF_Global_Lighthouse_Network_2023.pdf",
+   "kind": "report",
+   "date": "2023-01",
+   "supports": "Machine learning in the Bang Pa-In and Laguna plants",
+   "opened": true
+  },
+  {
+   "title": "Blog post on HAMR and the future of hard drive capacity",
+   "publisher": "Western Digital",
+   "url": "https://blog.westerndigital.com/hamr-technology-future-hdd-storage-capacity/",
+   "kind": "blog",
+   "date": "2026-02",
+   "supports": "Disks, heads, laser and glass media in the HAMR design",
+   "opened": true
+  },
+  {
+   "title": "Ultrastar DC HC690 data sheet",
+   "publisher": "Western Digital",
+   "url": "https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/data-center-drives/ultrastar-dc-hc600-series/data-sheet-ultrastar-dc-hc690.pdf",
+   "kind": "docs",
+   "date": "2024-10",
+   "supports": "Capacity, disks, speed, idle power, helium and recording technology",
+   "opened": true
+  },
+  {
+   "title": "Western Digital Accelerates Storage Innovation for AI Era",
+   "publisher": "Western Digital",
+   "url": "https://www.westerndigital.com/company/newsroom/press-releases/2026/2026-02-03-western-digital-accelerates-storage-innovation-for-ai-era",
+   "kind": "press",
+   "date": "2026-02",
+   "supports": "40TB drive, HAMR plan, High Bandwidth Drive and Dual Pivot",
+   "opened": true
+  },
+  {
+   "title": "Technical brief: NVIDIA GPUDirect Storage with OpenFlex Data24",
+   "publisher": "Western Digital",
+   "url": "https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/collateral/tech-brief/tech-brief-nvidia-gpu-direct-openflex-data24-4000.pdf",
+   "kind": "paper",
+   "date": "2026-03",
+   "supports": "Direct data path from the Data24 box to NVIDIA GPUs",
+   "opened": true
+  },
+  {
+   "title": "Technical brief: Reimagining HDDs with OptiNAND Technology",
+   "publisher": "Western Digital",
+   "url": "https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/collateral/tech-brief/tech-brief-reimagining-hdds-with-optinand-technology.pdf",
+   "kind": "paper",
+   "date": "2022",
+   "supports": "Flash in the drive, ArmorCache, factory data, and what ePMR means",
+   "opened": true
+  },
+  {
+   "title": "Tech brief: UltraSMR Technology",
+   "publisher": "WD",
+   "url": "https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/collateral/tech-brief/tech-brief-ultrasmr-technology.pdf",
+   "kind": "paper",
+   "date": "2026-07",
+   "supports": "Capacity gain and error correction of UltraSMR",
+   "opened": true
+  },
+  {
+   "title": "White paper: Implementing UltraSMR",
+   "publisher": "WD",
+   "url": "https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/collateral/white-paper/white-paper-implementing-smr.pdf",
+   "kind": "paper",
+   "date": "2026-07",
+   "supports": "Write pointer, rejected writes, Linux support, no Windows or macOS support",
+   "opened": true
+  },
+  {
+   "title": "SMR overview",
+   "publisher": "Zoned Storage project, Western Digital",
+   "url": "https://zonedstorage.io/docs/introduction/smr",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "How shingled drives divide a disk into zones",
+   "opened": true
+  },
+  {
+   "title": "Western Digital organization page",
+   "publisher": "Western Digital on GitHub",
+   "url": "https://github.com/westerndigitalcorporation",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "ZenFS for RocksDB, libzbc and other public repositories",
+   "opened": true
+  },
+  {
+   "title": "libzbd",
+   "publisher": "Western Digital on GitHub",
+   "url": "https://github.com/westerndigitalcorporation/libzbd",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Library and tools for zoned drives, number of stars",
+   "opened": true
+  },
+  {
+   "title": "ZoneFS: zone filesystem for zoned block devices",
+   "publisher": "The Linux Kernel documentation",
+   "url": "https://docs.kernel.org/filesystems/zonefs.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Each zone of a drive appears as a file",
+   "opened": true
+  },
+  {
+   "title": "VeeR EH1 RISC-V core",
+   "publisher": "CHIPS Alliance on GitHub",
+   "url": "https://github.com/chipsalliance/Cores-VeeR-EH1",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Current home of the open processor core, number of stars",
+   "opened": true
+  },
+  {
+   "title": "VeeR EH1 programmer reference manual",
+   "publisher": "CHIPS Alliance",
+   "url": "https://raw.githubusercontent.com/chipsalliance/Cores-VeeR-EH1/main/docs/RISC-V_VeeR_EH1_PRM.pdf",
+   "kind": "docs",
+   "date": "2022",
+   "supports": "A 32-bit core with a dual-issue pipeline of nine stages",
+   "opened": true
+  },
+  {
+   "title": "SweRV RISC-V Core 1.1 from Western Digital (archived)",
+   "publisher": "Western Digital on GitHub",
+   "url": "https://github.com/westerndigitalcorporation/swerv_eh1",
+   "kind": "repository",
+   "date": "2020-12",
+   "supports": "Origin of the core, and its move to the CHIPS Alliance",
+   "opened": true
+  },
+  {
+   "title": "Western Digital Opens Expanded System Integration Test Lab",
+   "publisher": "Western Digital",
+   "url": "https://www.westerndigital.com/company/newsroom/press-releases/2025/2025-10-13-western-digital-opens-expanded-system-integration-test-lab",
+   "kind": "press",
+   "date": "2025-10",
+   "supports": "Floor area in Rochester and number of customer systems",
+   "opened": true
+  },
+  {
+   "title": "Seventh-generation server hardware at Dropbox",
+   "publisher": "Dropbox",
+   "url": "https://dropbox.tech/infrastructure/seventh-generation-server-hardware",
+   "kind": "blog",
+   "date": "2025-07",
+   "supports": "Dropbox uses the Ultrastar HC690, and almost only SMR drives",
+   "opened": true
+  },
+  {
+   "title": "My Cloud Home and My Cloud OS5 Service Status",
+   "publisher": "Western Digital",
+   "url": "https://status.mycloud.com/",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "State of the My Cloud services",
+   "opened": true
+  },
+  {
+   "title": "Marvell to Ship 5 Billionth HDD Controller",
+   "publisher": "Marvell",
+   "url": "https://www.marvell.com/company/newsroom/marvell-ship-5-billionth-hdd-controller.html",
+   "kind": "press",
+   "date": "2021-12",
+   "supports": "Western Digital names Marvell as part of its supply",
+   "opened": true
+  },
+  {
+   "title": "WDC Q1 fiscal 2027 earnings call transcript",
+   "publisher": "The Motley Fool",
+   "url": "https://www.fool.com/earnings/call-transcripts/2026/10/22/wdc-wdc-q1-2027-earnings-call-transcript/",
+   "kind": "press",
+   "date": "2026-10",
+   "supports": "Volume production of the 40TB drives and dates of the HAMR drives",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "The total floor area is not published. The annual report lists only the main sites.",
+  "The exabytes shipped in fiscal year 2026 are not in the annual report. It gives only the growth of 25 %.",
+  "The names of the three customers with 16 %, 15 % and 13 % of the revenue are not public.",
+  "The report does not say which very large cloud customers test the 40TB and HAMR drives.",
+  "Electricity and emission figures are for fiscal year 2025. No report for fiscal year 2026 was found.",
+  "Electricity use of each site is not public.",
+  "Western Digital does not say who makes its controller chips today. The statement about Marvell is from 2021.",
+  "The size of the solar plant in Kedah was not found in the report.",
+  "The product of each plant is not in the annual report. The role of Penang and Johor comes from the press.",
+  "There is no public status page for data center products.",
+  "Western Digital reports no own network. The network layer shows sales partners, freight and network chips.",
+  "The annual report does not say which plant builds which drive, or where the HAMR drives are developed.",
+  "No source was found that says whether the solar plant in Kedah is in operation.",
+  "Western Digital tested its Data24 box with NVIDIA GPUs, but no joint product is documented.",
+  "In the call of October 2026, the prepared text names up to 40TB for the newest drives, but managers also say 44TB in their answers. The file uses 40TB."
+ ]
+}

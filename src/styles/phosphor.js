@@ -59,7 +59,7 @@ export default {
     vec3 side = normalize(cross(vec3(0,1,0), g.n) + 1e-5); float S = octave(4.5).x, v = g.w.y / S, u = dot(g.w, side) / S, row = floor(v), run = hash(vec2(floor(u / 7. + hash(vec2(row, 3.)) * 9.), row)), gap = hash(vec2(floor(u * 1.1), row + 40.));
     return step(.5, fract(v)) * step(.6, run) * step(.16, gap);
   }
-  vec3 hueOf(int k){ int a = k & 15; return k >> 4 == SIGNAL || a == 1 ? uAmber : a == 2 ? vec3(.86, .9, .55) : a == 3 ? vec3(.92, .52, .32) : uGreen; }
+  vec3 hueOf(int k){ int a = k & 15; return k >> 4 == SIGNAL || a == 1 || a == 4 ? uAmber : a == 2 ? vec3(.86, .9, .55) : a == 3 ? vec3(.92, .52, .32) : uGreen; }
 
   vec3 paint(G g, E unused, vec2 px){
     vec2 q = px / uRes * 2. - 1.; float tube = 1. - .32 * smoothstep(.7, 2., dot(q, q)), day = 0., wash = 0., mark = 0.; // wash: smooth fill. mark: raster on top

@@ -10,8 +10,8 @@ Technoscaper is a 3D world of technology that you can explore in a browser. It s
 | Ages | Seven ages of technology, each in the drawing technique of its time |
 | Technologies | 167 technologies. Click one to see what came before it, what it uses and what uses it |
 | Signals | Twelve ways to carry a signal. The pulses move at their real relative speed |
-| Section | 20 real places as 3D maps, with their data centers, cables and masts |
-| Company | The technology of seven large companies, from public records. The area of a block is its published size |
+| Section | 20 real places and 36 head offices as 3D maps, with their data centers, cables and masts. The map of a head office highlights the buildings of the company |
+| Company | The technology of 36 companies, from public records: the 25 largest of the Nasdaq-100 and the 25 largest of the technology sector of the S&P 500. The area of a block is its published size. An overview compares all companies and shows who works with whom |
 | Assembly | 23 machines that you can take apart, with a list of their parts. Click a part to read what it does |
 | Diagram | Your Mermaid flowchart as a 3D drawing, and 31 reference diagrams for Kubernetes and the cloud, with their sources. Each box has a small model of its device or the usual symbol for it. A list explains each box |
 
@@ -71,6 +71,7 @@ node --test "src/**/*.test.mjs" "tools/**/*.test.mjs"
 ## What the data can and cannot tell you
 
 - Company sizes come from public filings and reports. If we found no public size, the block has a dashed outline and no size. If a source calls its number an estimate, or the number comes from the press, the text says so.
+- The list of companies follows one rule, from the weights in two index funds on December 22, 2026. The rule also lets in companies that do not sell technology, such as Walmart and Linde. `node tools/companies.mjs` joins their figures and partners in one table.
 - Areas compare only inside one unit, such as square meters or megawatts.
 - Cable routes on the globe are schematic. Do not use them for navigation or survey.
 - Icons on the maps are larger than life. Their positions are real.

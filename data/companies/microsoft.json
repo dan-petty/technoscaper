@@ -11,6 +11,20 @@
   "ref": 0
  },
  "summary": "Microsoft runs a public cloud in more than 80 regions, and sells work software, Windows, games, LinkedIn and AI assistants on top of it.",
+ "quirk": {
+  "text": "In a big AI cluster, the speed of light is a limit. Microsoft gave its Fairwater data centers two floors, which makes the cables between the GPUs shorter.",
+  "ref": 11
+ },
+ "figures": {
+  "revenue": {
+   "value": 331839000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-06-30",
+   "basis": "reported",
+   "ref": 102,
+   "note": null
+  }
+ },
  "components": [
   {
    "id": "electricity",
@@ -2706,6 +2720,78 @@
    ]
   }
  ],
+ "partners": [
+  {
+   "to": "nvidia",
+   "kind": "buys",
+   "what": "GPU racks for Azure, now Vera Rubin",
+   "asOf": "2026",
+   "ref": 32
+  },
+  {
+   "to": "amd",
+   "kind": "buys",
+   "what": "Helios GPU racks and EPYC processors",
+   "asOf": "2026",
+   "ref": 103
+  },
+  {
+   "to": "TSMC",
+   "kind": "buys",
+   "what": "Maia 200 AI chips, made in 3 nm",
+   "asOf": "2026",
+   "ref": 29
+  },
+  {
+   "to": "arista",
+   "kind": "buys",
+   "what": "Network products, 20% of Arista revenue",
+   "asOf": "2024",
+   "ref": 104
+  },
+  {
+   "to": "Constellation Energy",
+   "kind": "buys",
+   "what": "20 years of nuclear power, after Crane restarts",
+   "asOf": "2024",
+   "ref": 3
+  },
+  {
+   "to": "OpenAI",
+   "kind": "supplies",
+   "what": "GB300 GPU clusters on Azure for OpenAI models",
+   "asOf": "2025",
+   "ref": 37
+  },
+  {
+   "to": "anthropic",
+   "kind": "supplies",
+   "what": "Azure computing, a commitment of $30 billion",
+   "asOf": "2025",
+   "ref": 105
+  },
+  {
+   "to": "accenture",
+   "kind": "supplies",
+   "what": "Copilot for about 743,000 employees",
+   "asOf": "2026",
+   "ref": 106
+  },
+  {
+   "to": "oracle",
+   "kind": "builds-with",
+   "what": "Oracle databases inside Azure data centers",
+   "asOf": "2026",
+   "ref": 107
+  },
+  {
+   "to": "qualcomm",
+   "kind": "builds-with",
+   "what": "Windows PCs with Snapdragon X2 chips",
+   "asOf": "2026",
+   "ref": 32
+  }
+ ],
  "refs": [
   {
    "title": "Form 10-K for the fiscal year ended June 30, 2026",
@@ -2812,7 +2898,7 @@
    "url": "https://blogs.microsoft.com/blog/2025/11/12/infinite-scale-the-architecture-behind-the-azure-ai-superfactory/",
    "kind": "blog",
    "date": "2025-11",
-   "supports": "Rack power, 72 GPUs per rack, Ethernet back end, SONiC",
+   "supports": "Two floors shorten cables; rack power, 72 GPUs per rack, Ethernet back end, SONiC",
    "opened": true
   },
   {
@@ -3001,7 +3087,7 @@
    "url": "https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1",
    "kind": "report",
    "date": "2026-10",
-   "supports": "LinkedIn members, Foundry customers, Maia 200 use",
+   "supports": "LinkedIn members, Foundry customers, Maia 200 use, NVIDIA Vera Rubin, Snapdragon X2 PCs",
    "opened": true
   },
   {
@@ -3623,6 +3709,60 @@
    "kind": "docs",
    "date": "2026-12",
    "supports": "Azure Active Directory became Microsoft Entra ID",
+   "opened": true
+  },
+  {
+   "title": "Form 10-K for fiscal year 2026 (Word file)",
+   "publisher": "Microsoft / SEC",
+   "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/MSFT_FY26Q4_10K.docx",
+   "kind": "filing",
+   "date": "2026-07",
+   "supports": "Total revenue of fiscal year 2026",
+   "opened": true
+  },
+  {
+   "title": "Microsoft to deploy next-gen AMD Instinct and AMD EPYC processors",
+   "publisher": "AMD",
+   "url": "https://ir.amd.com/news-events/press-releases/detail/1291/microsoft-to-deploy-next-gen-amd-instinct-and-amd-epyc-processors-as-the-companies-expand-their-long-term-strategic-partnership",
+   "kind": "press",
+   "date": "2026-07",
+   "supports": "AMD Helios racks and EPYC processors for Azure",
+   "opened": true
+  },
+  {
+   "title": "Arista 2024 Annual Report with Form 10-K",
+   "publisher": "Arista Networks / SEC",
+   "url": "https://s21.q4cdn.com/861911615/files/doc_financials/2024/ar/Arista-2025-Proxy-Statement-2024-Annual-Report.pdf",
+   "kind": "filing",
+   "date": "2025",
+   "supports": "Microsoft is 20% and Meta 15% of 2024 revenue",
+   "opened": true
+  },
+  {
+   "title": "Microsoft, NVIDIA and Anthropic announce strategic partnerships",
+   "publisher": "Microsoft",
+   "url": "https://blogs.microsoft.com/blog/2025/11/18/microsoft-nvidia-and-anthropic-announce-strategic-partnerships/",
+   "kind": "press",
+   "date": "2025-11",
+   "supports": "Anthropic commits to buy 30 billion USD of Azure computing",
+   "opened": true
+  },
+  {
+   "title": "Accenture is rolling out Copilot to a workforce the size of Denver",
+   "publisher": "Microsoft",
+   "url": "https://news.microsoft.com/source/features/digital-transformation/accenture-is-rolling-out-copilot-to-a-workforce-the-size-of-denver/",
+   "kind": "press",
+   "date": "2026-04",
+   "supports": "Copilot for about 743,000 people at Accenture",
+   "opened": true
+  },
+  {
+   "title": "Overview of Oracle AI Database@Azure",
+   "publisher": "Microsoft",
+   "url": "https://learn.microsoft.com/en-us/azure/oracle/oracle-db/database-overview",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Oracle database service runs inside Microsoft data centers",
    "opened": true
   }
  ],

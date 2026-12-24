@@ -1,0 +1,1840 @@
+{
+ "id": "ibm",
+ "name": "IBM",
+ "ticker": "IBM",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "IBM headquarters",
+  "city": "Armonk, New York",
+  "lat": 41.1081,
+  "lon": -73.7203,
+  "ref": 37
+ },
+ "summary": "IBM sells software, consulting, mainframes and servers, and it builds quantum computers; the business stands on Red Hat software and on machines that banks and airlines use.",
+ "quirk": {
+  "text": "The parts of an IBM quantum chip must lose almost no energy. A 60 hertz tone with the same low loss would ring for 3 days.",
+  "ref": 10
+ },
+ "figures": {
+  "revenue": {
+   "value": 67535000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "capex": {
+   "value": 1091000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": "Payments for property, plant and equipment. Another 647 million USD went into software."
+  },
+  "property-net": {
+   "value": 5899000000,
+   "unit": "USD",
+   "period": "2025-12-31, end of FY2025",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "research-development": {
+   "value": 8316000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "employees": {
+   "value": 264300,
+   "unit": "people",
+   "period": "2025-12-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": "IBM and wholly owned companies. Another 8,700 work in companies that IBM owns in part."
+  },
+  "electricity-total": {
+   "value": 1794000,
+   "unit": "MWh/year",
+   "period": "2025",
+   "basis": "reported",
+   "ref": 4,
+   "note": null
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": {
+   "value": 39000000,
+   "unit": "square feet",
+   "period": "2025-12-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": "Approximate. Owned and leased space, with offices, factories and cloud centers."
+  }
+ },
+ "components": [
+  {
+   "id": "electricity",
+   "name": "Electricity",
+   "layer": "energy",
+   "what": "Electricity that IBM sites use: data centers, offices, labs and factories.",
+   "how": "The use fell each year since 2021. New computers in the data centers save the most. A power factor (PUE) of 1.39 means that cooling and other needs add 39% to the power of the computers.",
+   "icon": "transformer",
+   "size": {
+    "value": 1794000,
+    "unit": "MWh/year",
+    "measure": "Energy from electricity",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 1860000,
+     "unit": "MWh/year",
+     "measure": "Energy from electricity, one year before",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 4
+    },
+    {
+     "value": 1.39,
+     "unit": "PUE",
+     "measure": "Average power factor of the data centers, estimate of IBM",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "renewable-electricity",
+     "why": "part of this total"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "renewable-electricity",
+   "name": "Renewable electricity",
+   "layer": "energy",
+   "what": "The part of the electricity that comes from wind, water, sun, biomass or heat from the ground.",
+   "how": "IBM only counts power that is made in the same grid area as the site. It does not count certificates from other areas.",
+   "icon": "solar",
+   "size": {
+    "value": 1515000,
+    "unit": "MWh/year",
+    "measure": "Renewable electricity",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 84.5,
+     "unit": "%",
+     "measure": "Share of all electricity",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    4
+   ]
+  },
+  {
+   "id": "fuel",
+   "name": "Fuel and heating",
+   "layer": "energy",
+   "what": "Fuel that IBM burns at its sites, plus heat, cooling and steam that it buys.",
+   "how": null,
+   "icon": "generator",
+   "size": {
+    "value": 252000,
+    "unit": "MWh/year",
+    "measure": "Energy from fuels",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 12000,
+     "unit": "MWh/year",
+     "measure": "Energy from bought heat, cooling and steam",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    4
+   ]
+  },
+  {
+   "id": "zone-network",
+   "name": "Network in a cloud region",
+   "layer": "network",
+   "what": "The network that joins the data centers of one IBM Cloud region.",
+   "how": "The zones of a full region stand at least one mile apart, with direct links between them. The delay inside a zone is less than 2 milliseconds.",
+   "icon": "router",
+   "size": {
+    "value": 1000,
+    "unit": "Gbps",
+    "measure": "Bandwidth inside a zone (more than)",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    6
+   ]
+  },
+  {
+   "id": "direct-link",
+   "name": "Direct Link",
+   "layer": "network",
+   "what": "A private line from the network of a customer to the IBM Cloud network.",
+   "how": "The line can be a fiber for one customer or a shared line of a network partner. It works on layer 3, so it carries routed IP traffic.",
+   "icon": "cable",
+   "size": {
+    "value": 10,
+    "unit": "Gbps",
+    "measure": "Speed of one line (up to)",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "cloud-regions",
+     "why": "reaches all cloud locations"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7
+   ]
+  },
+  {
+   "id": "armonk-hq",
+   "name": "Armonk headquarters",
+   "layer": "sites",
+   "what": "The head office, north of New York City. IBM owns the site.",
+   "how": null,
+   "icon": "building",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "Armonk, New York",
+     "lat": 41.1081,
+     "lon": -73.7203,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    2,
+    0,
+    37
+   ]
+  },
+  {
+   "id": "floor-space",
+   "name": "All floor space",
+   "layer": "sites",
+   "what": "All offices, labs, factories and cloud centers of IBM in the world.",
+   "how": "IBM rents most of it. It owns about 11 of the 39 million square feet.",
+   "icon": "building",
+   "size": {
+    "value": 39000000,
+    "unit": "sq ft",
+    "measure": "Owned and leased floor area in the world (about)",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 17000000,
+     "unit": "sq ft",
+     "measure": "Floor area in the United States (about)",
+     "asOf": "2025-12-31",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 22000000,
+     "unit": "sq ft",
+     "measure": "Floor area in other countries (about)",
+     "asOf": "2025-12-31",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "uses this electricity"
+    },
+    {
+     "to": "armonk-hq",
+     "why": "includes this site"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "cloud-regions",
+   "name": "IBM Cloud regions",
+   "layer": "sites",
+   "what": "Regions with three or more data centers in separate zones. Four more regions have three zones on one campus.",
+   "how": "A zone has its own power, cooling and network, so one failure stays in one zone. IBM also puts regions into groups, and a service moves to another region of its group when its own region fails.",
+   "icon": "datahall",
+   "size": {
+    "value": 9,
+    "unit": "regions",
+    "measure": "Regions with separate data centers, in the documentation",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [
+    {
+     "value": 4,
+     "unit": "regions",
+     "measure": "Regions with all zones on one campus",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 6
+    }
+   ],
+   "places": [
+    {
+     "name": "Dallas",
+     "lat": 32.78,
+     "lon": -96.8,
+     "kind": "region"
+    },
+    {
+     "name": "Sao Paulo",
+     "lat": -23.55,
+     "lon": -46.63,
+     "kind": "region"
+    },
+    {
+     "name": "Toronto",
+     "lat": 43.65,
+     "lon": -79.38,
+     "kind": "region"
+    },
+    {
+     "name": "Washington, D.C.",
+     "lat": 38.91,
+     "lon": -77.04,
+     "kind": "region"
+    },
+    {
+     "name": "Frankfurt",
+     "lat": 50.11,
+     "lon": 8.68,
+     "kind": "region"
+    },
+    {
+     "name": "London",
+     "lat": 51.51,
+     "lon": -0.13,
+     "kind": "region"
+    },
+    {
+     "name": "Madrid",
+     "lat": 40.42,
+     "lon": -3.7,
+     "kind": "region"
+    },
+    {
+     "name": "Sydney",
+     "lat": -33.87,
+     "lon": 151.21,
+     "kind": "region"
+    },
+    {
+     "name": "Tokyo",
+     "lat": 35.68,
+     "lon": 139.69,
+     "kind": "region"
+    },
+    {
+     "name": "Chennai (one campus)",
+     "lat": 13.08,
+     "lon": 80.27,
+     "kind": "region"
+    },
+    {
+     "name": "Montreal (one campus)",
+     "lat": 45.5,
+     "lon": -73.57,
+     "kind": "region"
+    },
+    {
+     "name": "Mumbai (one campus)",
+     "lat": 19.08,
+     "lon": 72.88,
+     "kind": "region"
+    },
+    {
+     "name": "Osaka (one campus)",
+     "lat": 34.69,
+     "lon": 135.5,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "uses this electricity"
+    },
+    {
+     "to": "zone-network",
+     "why": "joins the data centers"
+    }
+   ],
+   "status": {
+    "url": "https://cloud.ibm.com/status/api/notifications/feed.rss",
+    "format": "rss",
+    "covers": "IBM Cloud notices: incidents, maintenance, security",
+    "cors": false
+   },
+   "refs": [
+    6,
+    38
+   ]
+  },
+  {
+   "id": "research-labs",
+   "name": "IBM Research labs",
+   "layer": "sites",
+   "what": "Labs for chips, AI and quantum computers. The main one is in Yorktown Heights, in a building from 1961 that Eero Saarinen designed.",
+   "how": "The lab in Zurich opened in 1956 and was the first one in Europe.",
+   "icon": "flask",
+   "size": {
+    "value": 1500,
+    "unit": "people",
+    "measure": "Staff in Yorktown Heights (more than)",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Yorktown Heights, New York",
+     "lat": 41.27,
+     "lon": -73.78,
+     "kind": "office"
+    },
+    {
+     "name": "Zurich",
+     "lat": 47.38,
+     "lon": 8.54,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "quantum-facility",
+   "name": "IBM Quantum Facility",
+   "layer": "sites",
+   "what": "A factory for quantum chips and cooling units. Work on it started in June 2026.",
+   "how": "The first tools go in during the first half of 2028. IBM plans 500,000 qubits a year, from this factory and its chip foundry Anderon together.",
+   "icon": "factory",
+   "size": {
+    "value": 300000,
+    "unit": "sq ft",
+    "measure": "Planned floor area",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [
+    {
+     "value": 120,
+     "unit": "units/year",
+     "measure": "Planned output of cooling units, facility and Anderon together",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 10
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    10
+   ]
+  },
+  {
+   "id": "onsite-quantum",
+   "name": "Quantum computers on site",
+   "layer": "sites",
+   "what": "IBM quantum computers that stand at universities, hospitals and research centers.",
+   "how": "Other customers use IBM quantum computers through the cloud.",
+   "icon": "flask",
+   "size": {
+    "value": 10,
+    "unit": "systems",
+    "measure": "Systems on the list, two of them still planned",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [
+    {
+     "value": 95,
+     "unit": "systems",
+     "measure": "Quantum systems for outside users since 2016, all sites",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 10
+    }
+   ],
+   "places": [
+    {
+     "name": "Kobe",
+     "lat": 34.69,
+     "lon": 135.2,
+     "kind": "cluster"
+    },
+    {
+     "name": "Cleveland, Ohio",
+     "lat": 41.5,
+     "lon": -81.69,
+     "kind": "cluster"
+    },
+    {
+     "name": "Bromont, Quebec",
+     "lat": 45.32,
+     "lon": -72.65,
+     "kind": "cluster"
+    },
+    {
+     "name": "Troy, New York",
+     "lat": 42.73,
+     "lon": -73.69,
+     "kind": "cluster"
+    },
+    {
+     "name": "San Sebastian, Spain",
+     "lat": 43.32,
+     "lon": -1.98,
+     "kind": "cluster"
+    },
+    {
+     "name": "Seoul",
+     "lat": 37.57,
+     "lon": 126.98,
+     "kind": "cluster"
+    },
+    {
+     "name": "Kawasaki, Japan",
+     "lat": 35.53,
+     "lon": 139.7,
+     "kind": "cluster"
+    },
+    {
+     "name": "Chicago",
+     "lat": 41.88,
+     "lon": -87.63,
+     "kind": "cluster"
+    },
+    {
+     "name": "Andhra Pradesh, India (planned)",
+     "lat": 16.51,
+     "lon": 80.65,
+     "kind": "cluster"
+    },
+    {
+     "name": "Lugano, Switzerland (planned)",
+     "lat": 46,
+     "lon": 8.95,
+     "kind": "cluster"
+    }
+   ],
+   "links": [
+    {
+     "to": "nighthawk",
+     "why": "newest sites use this chip"
+    }
+   ],
+   "status": null,
+   "refs": [
+    10
+   ]
+  },
+  {
+   "id": "z17",
+   "name": "IBM z17 mainframe",
+   "layer": "hardware",
+   "what": "A mainframe for payments, bank accounts and bookings. It runs many small transactions and checks them with AI at the same time.",
+   "how": "The largest model fills four frames and has four processor drawers. A smaller model fits in the rack of a customer. The map shows the IBM site in Poughkeepsie, where a z17 stands.",
+   "icon": "server",
+   "size": {
+    "value": 208,
+    "unit": "cores",
+    "measure": "Processor cores for customers in the largest model (up to)",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 15
+   },
+   "more": [
+    {
+     "value": 64,
+     "unit": "TB",
+     "measure": "Memory of the largest model (up to)",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 15
+    }
+   ],
+   "places": [
+    {
+     "name": "Poughkeepsie, New York",
+     "lat": 41.7,
+     "lon": -73.93,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "telum",
+     "why": "runs on this chip"
+    },
+    {
+     "to": "spyre",
+     "why": "can add AI cards"
+    }
+   ],
+   "status": null,
+   "refs": [
+    15,
+    16,
+    17
+   ]
+  },
+  {
+   "id": "telum",
+   "name": "Telum II processor",
+   "layer": "hardware",
+   "what": "The chip inside the z17. Samsung makes it with a 5 nanometer process.",
+   "how": "It has eight fast cores, an AI unit and a unit for input and output on one chip. A core can use the AI unit of each other chip in the same drawer.",
+   "icon": "chip",
+   "size": {
+    "value": 8,
+    "unit": "cores",
+    "measure": "Fast cores on one chip",
+    "asOf": "2024-08",
+    "basis": "reported",
+    "ref": 18
+   },
+   "more": [
+    {
+     "value": 24,
+     "unit": "TOPS",
+     "measure": "Speed of the AI unit on one chip, as announced",
+     "asOf": "2024-08",
+     "basis": "reported",
+     "ref": 18
+    },
+    {
+     "value": 5.5,
+     "unit": "GHz",
+     "measure": "Clock frequency",
+     "asOf": "2024-08",
+     "basis": "reported",
+     "ref": 18
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    18,
+    19
+   ]
+  },
+  {
+   "id": "power11",
+   "name": "Power11 servers",
+   "layer": "hardware",
+   "what": "Servers for large business programs and databases.",
+   "how": "IBM promises no planned stops for system maintenance. The chip has small AI units, and the server can also take Spyre cards.",
+   "icon": "server",
+   "size": {
+    "value": 256,
+    "unit": "cores",
+    "measure": "Power11 cores in the largest server (up to)",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 20
+   },
+   "more": [
+    {
+     "value": 64,
+     "unit": "TB",
+     "measure": "Memory of the largest server (up to)",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 20
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "spyre",
+     "why": "can add AI cards"
+    }
+   ],
+   "status": null,
+   "refs": [
+    20,
+    21
+   ]
+  },
+  {
+   "id": "spyre",
+   "name": "Spyre AI card",
+   "layer": "hardware",
+   "what": "A card with an AI chip for mainframes and Power servers. It uses about as much power as a bright old light bulb.",
+   "how": "The chip has a design like the AI unit in the Telum chip. A customer can put several cards in one machine.",
+   "icon": "chip",
+   "size": {
+    "value": 32,
+    "unit": "cores",
+    "measure": "AI cores on one card",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 19
+   },
+   "more": [
+    {
+     "value": 75,
+     "unit": "W",
+     "measure": "Power of one card",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 19
+    },
+    {
+     "value": 128,
+     "unit": "GB",
+     "measure": "Memory of one card",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 19
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    19,
+    18
+   ]
+  },
+  {
+   "id": "nighthawk",
+   "name": "Nighthawk quantum chip",
+   "layer": "hardware",
+   "what": "The newest IBM quantum processor. The second version came out in 2026.",
+   "how": "Each qubit connects to four others. A fast reset clears a qubit in 400 nanoseconds, so the chip can run about 100,000 circuits in a second.",
+   "icon": "wafer",
+   "size": {
+    "value": 120,
+    "unit": "qubits",
+    "measure": "Qubits that a program can use",
+    "asOf": "2026-09",
+    "basis": "reported",
+    "ref": 12
+   },
+   "more": [
+    {
+     "value": 458,
+     "unit": "qubits",
+     "measure": "All physical qubits on the chip",
+     "asOf": "2026-09",
+     "basis": "reported",
+     "ref": 12
+    },
+    {
+     "value": 7500,
+     "unit": "gates",
+     "measure": "Two-qubit gates in one circuit (more than)",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 11
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "qiskit",
+     "why": "programs come from Qiskit"
+    },
+    {
+     "to": "research-labs",
+     "why": "designs quantum chips"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12,
+    11
+   ]
+  },
+  {
+   "id": "starling",
+   "name": "Starling quantum computer",
+   "layer": "hardware",
+   "what": "A quantum computer that corrects its own errors. IBM plans it for 2029 in Poughkeepsie.",
+   "how": "Six cooled modules work as one machine. The plan needs about 100 miles of cables.",
+   "icon": "flask",
+   "size": {
+    "value": 200,
+    "unit": "qubits",
+    "measure": "Planned logical qubits",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [
+    {
+     "value": 0.75,
+     "unit": "MW",
+     "measure": "Planned power",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 10
+    },
+    {
+     "value": 3500,
+     "unit": "sq ft",
+     "measure": "Planned floor area",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 10
+    },
+    {
+     "value": 100,
+     "unit": "miles",
+     "measure": "Planned length of cables",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 10
+    }
+   ],
+   "places": [
+    {
+     "name": "Poughkeepsie, New York",
+     "lat": 41.7,
+     "lon": -73.93,
+     "kind": "cluster"
+    }
+   ],
+   "links": [
+    {
+     "to": "gross-code",
+     "why": "corrects errors with it"
+    },
+    {
+     "to": "quantum-facility",
+     "why": "will make parts for it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    10,
+    13
+   ]
+  },
+  {
+   "id": "openshift",
+   "name": "Red Hat OpenShift",
+   "layer": "platform",
+   "what": "A platform that runs containers on Kubernetes. It works in the clouds of other companies and in own data centers.",
+   "how": "The core is open source, and Red Hat sells support and updates.",
+   "icon": "container",
+   "size": {
+    "value": 1900000000,
+    "unit": "USD/year",
+    "measure": "Annual recurring revenue at the end of 2025",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 8700,
+     "unit": "stars",
+     "measure": "GitHub stars of openshift/origin, the test suite (about)",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 23
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": {
+    "url": "https://status.redhat.com/api/v2/summary.json",
+    "format": "json",
+    "covers": "Red Hat services, with OpenShift and Quay",
+    "cors": true
+   },
+   "refs": [
+    1,
+    22,
+    23
+   ]
+  },
+  {
+   "id": "terraform",
+   "name": "Terraform and Vault",
+   "layer": "platform",
+   "what": "Terraform builds cloud systems from text files, and Vault keeps passwords and keys. IBM bought their maker, HashiCorp, in 2025.",
+   "how": "An engineer writes the wanted state in a file. Terraform compares it with the real state and makes the changes.",
+   "icon": "gear",
+   "size": {
+    "value": 50600,
+    "unit": "stars",
+    "measure": "GitHub stars of Terraform (about)",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 24
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": {
+    "url": "https://status.hashicorp.com/api/v2/summary.json",
+    "format": "json",
+    "covers": "HashiCorp cloud services",
+    "cors": true
+   },
+   "refs": [
+    24,
+    25,
+    1
+   ]
+  },
+  {
+   "id": "zos",
+   "name": "z/OS",
+   "layer": "platform",
+   "what": "The operating system of the IBM mainframe. It runs large jobs and transactions day and night.",
+   "how": null,
+   "icon": "server",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "z17",
+     "why": "runs on the mainframe"
+    }
+   ],
+   "status": null,
+   "refs": [
+    28
+   ]
+  },
+  {
+   "id": "llm-d",
+   "name": "llm-d",
+   "layer": "platform",
+   "what": "Open source software that serves AI models on Kubernetes. Red Hat, Google Cloud, IBM Research, CoreWeave and NVIDIA started it.",
+   "how": "It sends a request to the server that already holds the start of the prompt in memory. It can also split the reading and the writing of text between servers.",
+   "icon": "queue",
+   "size": {
+    "value": 5500,
+    "unit": "stars",
+    "measure": "GitHub stars (about)",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 27
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "openshift",
+     "why": "can run on this platform"
+    }
+   ],
+   "status": null,
+   "refs": [
+    27
+   ]
+  },
+  {
+   "id": "qiskit",
+   "name": "Qiskit",
+   "layer": "platform",
+   "what": "An open source kit to write programs for quantum computers.",
+   "how": "It turns a circuit into the steps that a certain chip can run.",
+   "icon": "code",
+   "size": {
+    "value": 8100,
+    "unit": "stars",
+    "measure": "GitHub stars (about)",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 26
+   },
+   "more": [
+    {
+     "value": 30000000,
+     "unit": "downloads",
+     "measure": "Downloads since the start",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 10
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    26,
+    10
+   ]
+  },
+  {
+   "id": "gross-code",
+   "name": "Gross code",
+   "layer": "platform",
+   "what": "A method to find and fix errors in a quantum computer. The name comes from a gross, which is 144.",
+   "how": "It stores 12 logical qubits in 144 data qubits and uses 144 more to check them. The older surface code needs about ten times as many qubits for the same work.",
+   "icon": "shield",
+   "size": {
+    "value": 288,
+    "unit": "qubits",
+    "measure": "Physical qubits in one block",
+    "asOf": "2025-06",
+    "basis": "reported",
+    "ref": 13
+   },
+   "more": [
+    {
+     "value": 12,
+     "unit": "qubits",
+     "measure": "Logical qubits in one block",
+     "asOf": "2025-06",
+     "basis": "reported",
+     "ref": 13
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    13,
+    14
+   ]
+  },
+  {
+   "id": "granite",
+   "name": "Granite models",
+   "layer": "data",
+   "what": "Open AI language models from IBM, in three sizes, under the Apache 2.0 license.",
+   "how": "IBM trained version 4.1 from scratch on about 15 trillion tokens. The training ran on thousands of NVIDIA GPUs at CoreWeave, not in an IBM data center.",
+   "icon": "model",
+   "size": {
+    "value": 30,
+    "unit": "billion parameters",
+    "measure": "Parameters of the largest Granite 4.2 model",
+    "asOf": "2026-08",
+    "basis": "reported",
+    "ref": 30
+   },
+   "more": [
+    {
+     "value": 8,
+     "unit": "billion parameters",
+     "measure": "Parameters of the middle Granite 4.1 model",
+     "asOf": "2026-04",
+     "basis": "reported",
+     "ref": 29
+    },
+    {
+     "value": 3,
+     "unit": "billion parameters",
+     "measure": "Parameters of the small Granite 4.1 model",
+     "asOf": "2026-04",
+     "basis": "reported",
+     "ref": 29
+    },
+    {
+     "value": 15,
+     "unit": "trillion tokens",
+     "measure": "Training text of Granite 4.1 (about)",
+     "asOf": "2026-04",
+     "basis": "reported",
+     "ref": 29
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "research-labs",
+     "why": "trains these models"
+    }
+   ],
+   "status": null,
+   "refs": [
+    29,
+    30
+   ]
+  },
+  {
+   "id": "blue-vela",
+   "name": "Vela and Blue Vela",
+   "layer": "data",
+   "what": "Two GPU clusters that IBM Research built to train models. A paper of 2024 describes them: Vela is a part of IBM Cloud, and Blue Vela stands alone.",
+   "how": "In the paper, Vela has NVIDIA A100 GPUs, virtual machines and Ethernet with RDMA. Blue Vela has NVIDIA H100 GPUs and InfiniBand.",
+   "icon": "rack",
+   "size": {
+    "value": 128,
+    "unit": "nodes",
+    "measure": "Servers in one building block of Blue Vela, 8 GPUs each",
+    "asOf": "2025-01",
+    "basis": "reported",
+    "ref": 31
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "openshift",
+     "why": "Vela ran OpenShift (2024)"
+    },
+    {
+     "to": "cloud-regions",
+     "why": "Vela is inside IBM Cloud"
+    }
+   ],
+   "status": null,
+   "refs": [
+    31
+   ]
+  },
+  {
+   "id": "confluent",
+   "name": "Confluent data streams",
+   "layer": "data",
+   "what": "A service that moves events between programs in real time. It builds on Apache Kafka, and the makers of Kafka started the company.",
+   "how": "Programs write events to a log, and other programs read them when they want. Apache Flink changes the data on the way.",
+   "icon": "queue",
+   "size": {
+    "value": 11000000000,
+    "unit": "USD",
+    "measure": "Value of the company in the purchase agreement",
+    "asOf": "2025-12",
+    "basis": "reported",
+    "ref": 33
+   },
+   "more": [
+    {
+     "value": 150,
+     "unit": "count",
+     "measure": "Ready connectors to other systems",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 32
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": {
+    "url": "https://status.confluent.cloud/api/v2/summary.json",
+    "format": "json",
+    "covers": "Confluent Cloud",
+    "cors": true
+   },
+   "refs": [
+    32,
+    33,
+    3
+   ]
+  },
+  {
+   "id": "red-hat-sales",
+   "name": "Hybrid Cloud (Red Hat)",
+   "layer": "product",
+   "what": "Subscriptions for Red Hat software: Enterprise Linux, OpenShift, Ansible and Red Hat AI.",
+   "how": null,
+   "icon": "cloud",
+   "size": {
+    "value": 7327000000,
+    "unit": "USD/year",
+    "measure": "Revenue from Hybrid Cloud",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "openshift",
+     "why": "sells this platform"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "automation-sales",
+   "name": "Automation software",
+   "layer": "product",
+   "what": "Software that builds, connects, watches and pays for IT systems. HashiCorp is a part of it.",
+   "how": null,
+   "icon": "gear",
+   "size": {
+    "value": 7733000000,
+    "unit": "USD/year",
+    "measure": "Revenue from Automation",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "terraform",
+     "why": "includes Terraform and Vault"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "data-sales",
+   "name": "Data software",
+   "layer": "product",
+   "what": "Databases, data tools and AI assistants. Confluent joined this business in 2026.",
+   "how": null,
+   "icon": "database",
+   "size": {
+    "value": 6299000000,
+    "unit": "USD/year",
+    "measure": "Revenue from Data, before Confluent joined",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "confluent",
+     "why": "includes data streams"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "transaction-software",
+   "name": "Transaction software",
+   "layer": "product",
+   "what": "Mainframe software for banks, airlines and shops, such as CICS.",
+   "how": null,
+   "icon": "cart",
+   "size": {
+    "value": 8603000000,
+    "unit": "USD/year",
+    "measure": "Revenue from Transaction Processing",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "zos",
+     "why": "runs on z/OS"
+    },
+    {
+     "to": "z17",
+     "why": "runs on the mainframe"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "consulting",
+   "name": "IBM Consulting",
+   "layer": "product",
+   "what": "People who plan, build and run systems for customers. They also work with software from AWS, Microsoft, Oracle, SAP and others.",
+   "how": null,
+   "icon": "headset",
+   "size": {
+    "value": 21055000000,
+    "unit": "USD/year",
+    "measure": "Revenue from Consulting",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "machine-sales",
+   "name": "Mainframes and servers",
+   "layer": "product",
+   "what": "Sales of IBM Z, Power servers, storage and cloud capacity.",
+   "how": "Mainframe sales come in waves. They grew by about half in 2025, because the z17 was new.",
+   "icon": "server",
+   "size": {
+    "value": 10618000000,
+    "unit": "USD/year",
+    "measure": "Revenue from Hybrid Infrastructure",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "z17",
+     "why": "sells mainframes"
+    },
+    {
+     "to": "power11",
+     "why": "sells Power servers"
+    },
+    {
+     "to": "cloud-regions",
+     "why": "rents cloud capacity"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "machine-support",
+   "name": "Machine support",
+   "layer": "product",
+   "what": "Repair and care for machines and software at the sites of customers.",
+   "how": null,
+   "icon": "gear",
+   "size": {
+    "value": 5100000000,
+    "unit": "USD/year",
+    "measure": "Revenue from Infrastructure Support",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "machine-sales",
+     "why": "supports these machines"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "Samsung Electronics",
+   "kind": "buys",
+   "what": "process that makes the Telum II chip",
+   "asOf": "2024",
+   "ref": 18
+  },
+  {
+   "to": "anthropic",
+   "kind": "builds-with",
+   "what": "Claude in IBM software products",
+   "asOf": "2025",
+   "ref": 34
+  },
+  {
+   "to": "CoreWeave",
+   "kind": "runs-on",
+   "what": "GPU cluster that trained Granite 4.1",
+   "asOf": "2026",
+   "ref": 29
+  },
+  {
+   "to": "nvidia",
+   "kind": "builds-with",
+   "what": "llm-d, software that serves AI models",
+   "asOf": "2026",
+   "ref": 27
+  },
+  {
+   "to": "alphabet",
+   "kind": "builds-with",
+   "what": "llm-d, software that serves AI models",
+   "asOf": "2026",
+   "ref": 27
+  },
+  {
+   "to": "amd",
+   "kind": "builds-with",
+   "what": "quantum computers together with AMD chips",
+   "asOf": "2025",
+   "ref": 35
+  },
+  {
+   "to": "cisco",
+   "kind": "builds-with",
+   "what": "planned network that links quantum computers",
+   "asOf": "2025",
+   "ref": 36
+  },
+  {
+   "to": "amazon",
+   "kind": "runs-on",
+   "what": "Red Hat OpenShift as a service on AWS",
+   "asOf": "2026",
+   "ref": 22
+  },
+  {
+   "to": "microsoft",
+   "kind": "runs-on",
+   "what": "Red Hat OpenShift as a service on Azure",
+   "asOf": "2026",
+   "ref": 22
+  },
+  {
+   "to": "paloalto",
+   "kind": "builds-with",
+   "what": "consulting with Palo Alto Networks products",
+   "asOf": "2026",
+   "ref": 1
+  }
+ ],
+ "gaps": [
+  "IBM does not split its electricity between data centers and other sites.",
+  "The floor area of the cloud data centers is not published; it is inside the total of 39 million square feet.",
+  "The location of the IBM Quantum Facility is not in the presentation, so it has no place on the map.",
+  "IBM publishes growth rates for the mainframe, but not its revenue in dollars.",
+  "The revenue figures end in 2025, so they do not include Confluent.",
+  "The number of GPUs in Vela and Blue Vela is not in the paper; it gives only the size of one building block.",
+  "IBM Cloud has an RSS feed of notices, but no open data that gives the present state of each service. A browser on another site cannot read the feed.",
+  "The figures for Starling and for the quantum factory are plans."
+ ],
+ "refs": [
+  {
+   "title": "Way: 195805330",
+   "publisher": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/195805330",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Outline of the main building of the IBM headquarters in Armonk",
+   "opened": true
+  },
+  {
+   "title": "2025 Annual Report",
+   "publisher": "IBM",
+   "url": "https://www.ibm.com/downloads/documents/us-en/15db52348fc203a4",
+   "kind": "filing",
+   "date": "2026-02",
+   "supports": "Revenue by business, capex, property, research cost, workforce, partners",
+   "opened": true
+  },
+  {
+   "title": "Annual report on Form 10-K for 2025 (copy on the Fortune website)",
+   "publisher": "IBM",
+   "url": "https://fortune.com/company-assets/1656/quartr/annual-report-10-k-3bb7f-2026-02-24-09-20-08.pdf",
+   "kind": "filing",
+   "date": "2026-02",
+   "supports": "Owned headquarters in Armonk; floor area in the world",
+   "opened": true
+  },
+  {
+   "title": "Prepared remarks, third quarter of 2026",
+   "publisher": "IBM",
+   "url": "https://www.ibm.com/downloads/documents/us-en/17f55bddaac4eb80",
+   "kind": "filing",
+   "date": "2026-10",
+   "supports": "Confluent is part of the Data business in 2026",
+   "opened": true
+  },
+  {
+   "title": "ESG data and policies",
+   "publisher": "IBM",
+   "url": "https://www.ibm.com/responsibility/data-and-policies",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Energy, electricity, renewable electricity and PUE by year",
+   "opened": true
+  },
+  {
+   "title": "Energy and emissions",
+   "publisher": "IBM",
+   "url": "https://www.ibm.com/responsibility/environment/energy-emissions",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Energy saving projects and data center efficiency in 2025",
+   "opened": true
+  },
+  {
+   "title": "Region and data center locations",
+   "publisher": "IBM Cloud",
+   "url": "https://cloud.ibm.com/docs/overview?topic=overview-locations",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "List of regions, zones, delay and bandwidth limits",
+   "opened": true
+  },
+  {
+   "title": "About IBM Cloud Direct Link",
+   "publisher": "IBM Cloud",
+   "url": "https://cloud.ibm.com/docs/dl?topic=dl-dl-about",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Private line to the IBM Cloud network, up to 10 Gbps",
+   "opened": true
+  },
+  {
+   "title": "Yorktown Heights",
+   "publisher": "IBM Research",
+   "url": "https://research.ibm.com/labs/yorktown-heights",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "More than 1,500 staff at the main research center",
+   "opened": true
+  },
+  {
+   "title": "Zurich",
+   "publisher": "IBM Research",
+   "url": "https://research.ibm.com/labs/zurich",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Lab in Zurich since 1956 and its research areas",
+   "opened": true
+  },
+  {
+   "title": "IBM Quantum Day 2026 presentation",
+   "publisher": "IBM",
+   "url": "https://www.ibm.com/downloads/documents/us-en/18d3dc9ebb6666cc",
+   "kind": "report",
+   "date": "2026-12",
+   "supports": "Quantum systems, on-site list, Starling and quantum factory figures",
+   "opened": true
+  },
+  {
+   "title": "IBM Quantum hardware",
+   "publisher": "IBM",
+   "url": "https://www.ibm.com/quantum/hardware",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Qubits, speed and quality of Heron and Nighthawk",
+   "opened": true
+  },
+  {
+   "title": "Processor types",
+   "publisher": "IBM Quantum",
+   "url": "https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/processor-types",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Nighthawk r2: 120 programmable and 458 physical qubits",
+   "opened": true
+  },
+  {
+   "title": "How IBM will build the world's first large-scale, fault-tolerant quantum computer",
+   "publisher": "IBM",
+   "url": "https://www.ibm.com/quantum/blog/large-scale-ftqc",
+   "kind": "blog",
+   "date": "2025-06",
+   "supports": "Starling in Poughkeepsie by 2029; the gross code",
+   "opened": true
+  },
+  {
+   "title": "High-threshold and low-overhead fault-tolerant quantum memory",
+   "publisher": "Nature",
+   "url": "https://www.nature.com/articles/s41586-024-07107-7",
+   "kind": "paper",
+   "date": "2024-03",
+   "supports": "Error correction code with 12 logical qubits in 288 physical qubits",
+   "opened": true
+  },
+  {
+   "title": "IBM z17",
+   "publisher": "IBM",
+   "url": "https://www.ibm.com/products/z17",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Engines, memory and frequency of the three z17 models",
+   "opened": true
+  },
+  {
+   "title": "IBM z17: The First Mainframe Fully Engineered for the AI Age",
+   "publisher": "IBM",
+   "url": "https://newsroom.ibm.com/z17",
+   "kind": "blog",
+   "date": "2025-04",
+   "supports": "AI on the processor chip; on sale from June 2025",
+   "opened": true
+  },
+  {
+   "title": "Why the next AI revolution may be inside the mainframe",
+   "publisher": "IBM",
+   "url": "https://www.ibm.com/think/news/why-next-AI-revolution-may-be-inside-mainframe",
+   "kind": "blog",
+   "date": "2025",
+   "supports": "A z17 at the IBM site in Poughkeepsie",
+   "opened": true
+  },
+  {
+   "title": "New Telum II Processor and IBM Spyre Accelerator",
+   "publisher": "IBM",
+   "url": "https://www.ibm.com/new/announcements/telum-ii",
+   "kind": "blog",
+   "date": "2024-08",
+   "supports": "Samsung 5 nm chip, eight cores, cache, AI unit",
+   "opened": true
+  },
+  {
+   "title": "Telum on IBM Z",
+   "publisher": "IBM",
+   "url": "https://www.ibm.com/products/z/telum",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Cache, I/O unit and Spyre card of the z17",
+   "opened": true
+  },
+  {
+   "title": "IBM Power E1180",
+   "publisher": "IBM",
+   "url": "https://www.ibm.com/products/power-e1180",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Up to 256 Power11 cores and 64 TB of memory",
+   "opened": true
+  },
+  {
+   "title": "IBM Power11 Raises the Bar for Enterprise IT",
+   "publisher": "IBM",
+   "url": "https://newsroom.ibm.com/2025-07-08-ibm-power11-raises-the-bar-for-enterprise-it",
+   "kind": "blog",
+   "date": "2025-07",
+   "supports": "Power11 design aims and Spyre support",
+   "opened": true
+  },
+  {
+   "title": "Red Hat OpenShift",
+   "publisher": "Red Hat",
+   "url": "https://www.redhat.com/en/technologies/cloud-computing/openshift",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "OpenShift editions, also as a service on AWS and Azure",
+   "opened": true
+  },
+  {
+   "title": "openshift/origin",
+   "publisher": "GitHub",
+   "url": "https://github.com/openshift/origin",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Test suite of OpenShift; number of stars",
+   "opened": true
+  },
+  {
+   "title": "hashicorp/terraform",
+   "publisher": "GitHub",
+   "url": "https://github.com/hashicorp/terraform",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Configuration files describe infrastructure; number of stars",
+   "opened": true
+  },
+  {
+   "title": "hashicorp/vault",
+   "publisher": "GitHub",
+   "url": "https://github.com/hashicorp/vault",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Tool for secrets and encryption",
+   "opened": true
+  },
+  {
+   "title": "Qiskit/qiskit",
+   "publisher": "GitHub",
+   "url": "https://github.com/Qiskit/qiskit",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Open source kit for quantum circuits; number of stars",
+   "opened": true
+  },
+  {
+   "title": "llm-d/llm-d",
+   "publisher": "GitHub",
+   "url": "https://github.com/llm-d/llm-d",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Inference on Kubernetes; founders and number of stars",
+   "opened": true
+  },
+  {
+   "title": "IBM z/OS",
+   "publisher": "IBM",
+   "url": "https://www.ibm.com/products/zos",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Operating system for IBM Z mainframes",
+   "opened": true
+  },
+  {
+   "title": "Granite 4.1 LLMs: How They’re Built",
+   "publisher": "IBM Granite on Hugging Face",
+   "url": "https://huggingface.co/blog/ibm-granite/granite-4-1",
+   "kind": "blog",
+   "date": "2026-04",
+   "supports": "Model sizes, 15 trillion training tokens, CoreWeave cluster",
+   "opened": true
+  },
+  {
+   "title": "ibm-granite/granite-4.2-30b",
+   "publisher": "Hugging Face",
+   "url": "https://huggingface.co/ibm-granite/granite-4.2-30b",
+   "kind": "repository",
+   "date": "2026-08",
+   "supports": "Parameters, context length and license of Granite 4.2",
+   "opened": true
+  },
+  {
+   "title": "The infrastructure powering IBM's Gen AI model development",
+   "publisher": "arXiv",
+   "url": "https://arxiv.org/abs/2407.05467",
+   "kind": "paper",
+   "date": "2025-01",
+   "supports": "Design of the Vela and Blue Vela GPU clusters",
+   "opened": true
+  },
+  {
+   "title": "IBM Confluent",
+   "publisher": "IBM",
+   "url": "https://www.ibm.com/products/confluent",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Kafka and Flink service, connectors and uptime promise",
+   "opened": true
+  },
+  {
+   "title": "IBM to Acquire Confluent",
+   "publisher": "IBM",
+   "url": "https://newsroom.ibm.com/2025-12-08-ibm-to-acquire-confluent-to-create-smart-data-platform-for-enterprise-generative-ai",
+   "kind": "blog",
+   "date": "2025-12",
+   "supports": "Price of 11 billion USD for Confluent",
+   "opened": true
+  },
+  {
+   "title": "IBM and Anthropic Partner to Advance Enterprise Software Development",
+   "publisher": "IBM",
+   "url": "https://newsroom.ibm.com/2025-10-07-2025-ibm-and-anthropic-partner-to-advance-enterprise-software-development-with-proven-security-and-governance",
+   "kind": "blog",
+   "date": "2025-10",
+   "supports": "Claude in IBM software products",
+   "opened": true
+  },
+  {
+   "title": "IBM and AMD Join Forces to Build the Future of Computing",
+   "publisher": "IBM",
+   "url": "https://newsroom.ibm.com/2025-08-26-ibm-and-amd-join-forces-to-build-the-future-of-computing",
+   "kind": "blog",
+   "date": "2025-08",
+   "supports": "Joint work on quantum computers with AMD chips",
+   "opened": true
+  },
+  {
+   "title": "IBM and Cisco Announce Plans to Build a Network of Quantum Computers",
+   "publisher": "IBM",
+   "url": "https://newsroom.ibm.com/2025-11-20-ibm-and-cisco-announce-plans-to-build-a-network-of-large-scale,-fault-tolerant-quantum-computers",
+   "kind": "blog",
+   "date": "2025-11",
+   "supports": "Plan to link quantum computers in a network",
+   "opened": true
+  },
+  {
+   "title": "IBM (Q37156)",
+   "publisher": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q37156",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Coordinates of the IBM headquarters in Armonk",
+   "opened": true
+  },
+  {
+   "title": "IBM Cloud Notifications",
+   "publisher": "IBM",
+   "url": "https://cloud.ibm.com/status/api/notifications/feed.rss",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "RSS feed with incidents, maintenance and security notices",
+   "opened": true
+  }
+ ]
+}

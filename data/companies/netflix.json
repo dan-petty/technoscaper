@@ -1,0 +1,1518 @@
+{
+ "id": "netflix",
+ "name": "Netflix",
+ "ticker": "NFLX",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "Netflix headquarters",
+  "city": "Los Gatos, California",
+  "lat": 37.2569,
+  "lon": -121.9639,
+  "ref": 34,
+  "note": "Building E of the campus."
+ },
+ "summary": "Netflix sells a streaming service for series, films, live events and games, and it stands on two systems: AWS for all computing and its own video servers inside the networks of internet providers.",
+ "quirk": {
+  "text": "One FreeBSD server at Netflix sent almost 800 Gb/s of encrypted video in 2022. A 400 Gb/s test server without two kernel functions stopped at about 40 Gb/s.",
+  "ref": 10
+ },
+ "figures": {
+  "revenue": {
+   "value": 45183036000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": null
+  },
+  "capex": {
+   "value": 688220000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": "Purchases of property and equipment. Content spending is separate and much larger."
+  },
+  "property-net": {
+   "value": 2004350000,
+   "unit": "USD",
+   "period": "2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": null
+  },
+  "research-development": {
+   "value": 3391390000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": "The income statement calls this line \"Technology and development\"."
+  },
+  "employees": {
+   "value": 16000,
+   "unit": "people",
+   "period": "2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": "The report says approximately 16,000 full-time employees."
+  },
+  "electricity-total": {
+   "value": 168425,
+   "unit": "MWh/year",
+   "period": "2025",
+   "basis": "reported",
+   "ref": 1,
+   "note": "Purchased grid electricity. The electricity that AWS uses for Netflix is not in this figure."
+  },
+  "electricity-datacentres": {
+   "value": 68731,
+   "unit": "MWh/year",
+   "period": "2025",
+   "basis": "reported",
+   "ref": 1,
+   "note": "Only the Open Connect servers in rented data centers. Netflix says this is about one tenth of the data center electricity of Open Connect and AWS together."
+  },
+  "floor-area-total": null
+ },
+ "components": [
+  {
+   "id": "grid-power",
+   "name": "Bought electricity",
+   "layer": "energy",
+   "what": "Grid electricity for offices, studios and the video servers in rented data centers.",
+   "how": "Netflix buys certificates for power without carbon emissions. They cover its use that still comes from fossil fuel, and part of the electricity of its suppliers.",
+   "icon": "transformer",
+   "size": {
+    "value": 168425,
+    "unit": "MWh/year",
+    "measure": "Purchased grid electricity",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 158039,
+     "unit": "MWh/year",
+     "measure": "Purchased grid electricity, one year before",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 258639,
+     "unit": "MWh/year",
+     "measure": "Electricity matched with retired certificates, with part of the supply chain",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "solar-project",
+     "why": "certificates, from the end of 2026"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "server-power",
+   "name": "Open Connect electricity",
+   "layer": "energy",
+   "what": "Electricity of the video servers that Netflix itself runs in rented data centers.",
+   "how": "Servers inside the networks of internet providers are not in this figure.",
+   "icon": "plug",
+   "size": {
+    "value": 68731,
+    "unit": "MWh/year",
+    "measure": "Electricity of Netflix-operated servers in colocation data centers",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 55817,
+     "unit": "MWh/year",
+     "measure": "The same use, one year before",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "grid-power",
+     "why": "bought from the grid"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "solar-project",
+   "name": "Solar project, N. Carolina",
+   "layer": "energy",
+   "what": "A solar plant in Columbus County that Netflix makes possible with a long contract for its certificates.",
+   "how": "Netflix is the only buyer. The plant stands on land that is too poor for farms, with start planned for the end of 2026.",
+   "icon": "solar",
+   "size": {
+    "value": 60000,
+    "unit": "MWh/year",
+    "measure": "Expected output, more than",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 35,
+     "unit": "MW",
+     "measure": "Planned power of the plant",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [
+    {
+     "name": "Columbus County, North Carolina",
+     "lat": 34.26,
+     "lon": -78.64,
+     "kind": "region"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "open-connect-sites",
+   "name": "Open Connect sites",
+   "layer": "network",
+   "what": "Places in the networks of internet providers and at internet exchanges where Netflix video servers stand.",
+   "how": "New films move to the servers at night, before people ask for them. This keeps the traffic near the viewer.",
+   "icon": "globe",
+   "size": {
+    "value": 6000,
+    "unit": "count",
+    "measure": "Locations of internet providers with free Netflix servers, more than",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 175,
+     "unit": "countries",
+     "measure": "Countries with these servers, more than",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 60,
+     "unit": "count",
+     "measure": "Data centers where Netflix runs its own servers, more than",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "open-connect-appliance",
+     "why": "the servers that stand there"
+    },
+    {
+     "to": "peering",
+     "why": "joins them to providers"
+    },
+    {
+     "to": "encoding",
+     "why": "fills them each night"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "peering",
+   "name": "Netflix network, AS2906",
+   "layer": "network",
+   "what": "The network with which Netflix hands video to other networks, free of charge.",
+   "how": "The policy is open: Netflix connects with any network that is at the same exchange.",
+   "icon": "router",
+   "size": {
+    "value": 108,
+    "unit": "count",
+    "measure": "Internet exchanges with a Netflix port",
+    "asOf": "2026-11",
+    "basis": "reported",
+    "ref": 9
+   },
+   "more": [
+    {
+     "value": 84,
+     "unit": "count",
+     "measure": "Data center facilities in the public record",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 9
+    }
+   ],
+   "places": [
+    {
+     "name": "Ashburn, Virginia",
+     "lat": 39.04,
+     "lon": -77.49,
+     "kind": "edge"
+    },
+    {
+     "name": "Los Angeles, California",
+     "lat": 34.05,
+     "lon": -118.25,
+     "kind": "edge"
+    },
+    {
+     "name": "Seattle, Washington",
+     "lat": 47.6,
+     "lon": -122.33,
+     "kind": "edge"
+    },
+    {
+     "name": "London, United Kingdom",
+     "lat": 51.51,
+     "lon": -0.13,
+     "kind": "edge"
+    },
+    {
+     "name": "Amsterdam, Netherlands",
+     "lat": 52.37,
+     "lon": 4.89,
+     "kind": "edge"
+    },
+    {
+     "name": "Madrid, Spain",
+     "lat": 40.42,
+     "lon": -3.7,
+     "kind": "edge"
+    },
+    {
+     "name": "Johannesburg, South Africa",
+     "lat": -26.2,
+     "lon": 28.05,
+     "kind": "edge"
+    },
+    {
+     "name": "Hong Kong",
+     "lat": 22.3,
+     "lon": 114.2,
+     "kind": "edge"
+    },
+    {
+     "name": "Tokyo, Japan",
+     "lat": 35.69,
+     "lon": 139.69,
+     "kind": "edge"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    4,
+    9
+   ]
+  },
+  {
+   "id": "traffic-steering",
+   "name": "Traffic steering",
+   "layer": "network",
+   "what": "A service in AWS that sends each player to the best video servers for its network.",
+   "how": "The servers report their health, their files and the BGP routes that they learned. The service then gives the player the addresses of the servers to use.",
+   "icon": "cloud",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "aws-regions",
+     "why": "runs there"
+    },
+    {
+     "to": "open-connect-appliance",
+     "why": "reports its health and routes"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6
+   ]
+  },
+  {
+   "id": "aws-regions",
+   "name": "AWS cloud regions",
+   "layer": "sites",
+   "what": "Netflix runs almost all its computing on Amazon Web Services, from login to encoding. Only the video delivery is its own.",
+   "how": "A database failure in 2008 started the move. It took seven years, because Netflix rebuilt its software for the cloud.",
+   "icon": "cloud",
+   "size": {
+    "value": 99,
+    "unit": "%",
+    "measure": "Share of carbon-free electricity for the Netflix computing at AWS",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    0,
+    1,
+    11
+   ]
+  },
+  {
+   "id": "studios",
+   "name": "Studios in the United States",
+   "layer": "sites",
+   "what": "Sound stages and workshops for films and series, with a large site in Albuquerque. A site in New Jersey is still under construction.",
+   "how": "Albuquerque has solar panels, batteries, geothermal heating and 50 fast chargers.",
+   "icon": "camera",
+   "size": {
+    "value": 3100000,
+    "unit": "sq ft",
+    "measure": "Studio floor area in the United States",
+    "asOf": "2024",
+    "basis": "reported",
+    "ref": 29
+   },
+   "more": [
+    {
+     "value": 60,
+     "unit": "count",
+     "measure": "Sound stages in the United States",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 29
+    },
+    {
+     "value": 500000,
+     "unit": "sq ft",
+     "measure": "Planned area of 12 sound stages at Fort Monmouth, nearly",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 31
+    }
+   ],
+   "places": [
+    {
+     "name": "Albuquerque, New Mexico",
+     "lat": 35.08,
+     "lon": -106.65,
+     "kind": "factory"
+    },
+    {
+     "name": "Eatontown, New Jersey",
+     "lat": 40.29,
+     "lon": -74.05,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "grid-power",
+     "why": "powers the stages"
+    }
+   ],
+   "status": null,
+   "refs": [
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "id": "offices",
+   "name": "Offices",
+   "layer": "sites",
+   "what": "Netflix rents its head office in Los Gatos and a large site in Los Angeles. It owns or rents its other offices.",
+   "how": null,
+   "icon": "building",
+   "size": {
+    "value": 2200000,
+    "unit": "sq ft",
+    "measure": "Office floor area in the United States",
+    "asOf": "2024",
+    "basis": "reported",
+    "ref": 29
+   },
+   "more": [
+    {
+     "value": 1900000,
+     "unit": "sq ft",
+     "measure": "Office floor area in California",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 29
+    }
+   ],
+   "places": [
+    {
+     "name": "Los Gatos, California",
+     "lat": 37.24,
+     "lon": -121.96,
+     "kind": "office"
+    },
+    {
+     "name": "Los Angeles, California",
+     "lat": 34.05,
+     "lon": -118.25,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "grid-power",
+     "why": "powers the offices"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    29
+   ]
+  },
+  {
+   "id": "open-connect-appliance",
+   "name": "Open Connect Appliance",
+   "layer": "hardware",
+   "what": "The video server that Netflix designs and gives to internet providers. It is two rack units high.",
+   "how": "It uses common PC parts: an AMD processor, Micron memory, and flash drives from Kioxia or Micron. When a drive fails, the server turns it off and goes on.",
+   "icon": "server",
+   "size": {
+    "value": 18000,
+    "unit": "count",
+    "measure": "Servers in service",
+    "asOf": "2022",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [
+    {
+     "value": 400,
+     "unit": "W",
+     "measure": "Peak power draw of the storage model, about",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 5
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "freebsd",
+     "why": "operating system of the server"
+    },
+    {
+     "to": "network-cards",
+     "why": "send the encrypted video"
+    },
+    {
+     "to": "server-power",
+     "why": "electricity in rented data centers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "network-cards",
+   "name": "Network cards with TLS",
+   "layer": "hardware",
+   "what": "Network cards that can encrypt the video while they send it. The processor then never has to touch the data.",
+   "how": "Netflix uses Mellanox (NVIDIA) and Broadcom parts. The test server of 2022 had two ConnectX-6 Dx cards.",
+   "icon": "chip",
+   "size": {
+    "value": 100,
+    "unit": "Gb/s",
+    "measure": "Speed of each port on the test cards",
+    "asOf": "2022",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    5,
+    10
+   ]
+  },
+  {
+   "id": "freebsd",
+   "name": "FreeBSD video servers",
+   "layer": "platform",
+   "what": "Each video server runs FreeBSD, the NGINX web server and the BIRD routing program.",
+   "how": "Netflix follows the development branch of FreeBSD. Its talk of 2022 names two key functions: asynchronous sendfile, and TLS inside the kernel, which started at Netflix.",
+   "icon": "gear",
+   "size": {
+    "value": 800,
+    "unit": "Gb/s",
+    "measure": "Encrypted video from one server, almost",
+    "asOf": "2022",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [
+    {
+     "value": 40,
+     "unit": "Gb/s",
+     "measure": "Maximum of the 400 Gb/s server without these two functions, about",
+     "asOf": "2022",
+     "basis": "reported",
+     "ref": 10
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "network-cards",
+     "why": "can take over the encryption"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5,
+    10
+   ]
+  },
+  {
+   "id": "titus",
+   "name": "Titus",
+   "layer": "platform",
+   "what": "The container platform that Netflix built on top of AWS virtual machines. It runs services and batch jobs together.",
+   "how": "In 2018 Netflix said that Titus starts hundreds of thousands of containers each day. The public repository is archived, so the open version gets no more changes.",
+   "icon": "container",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "aws-regions",
+     "why": "rents its virtual machines"
+    },
+    {
+     "to": "atlas",
+     "why": "collects metrics from containers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12,
+    13,
+    14
+   ]
+  },
+  {
+   "id": "spinnaker",
+   "name": "Spinnaker",
+   "layer": "platform",
+   "what": "A delivery platform, created at Netflix and now open source, that moves new software to production.",
+   "how": "A pipeline builds an image and tests it. Then it replaces the servers with a blue/green or canary step.",
+   "icon": "truck",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "titus",
+     "why": "deploys new versions there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    15
+   ]
+  },
+  {
+   "id": "chaos-monkey",
+   "name": "Chaos Monkey",
+   "layer": "platform",
+   "what": "A tool that ends virtual machines and containers in production at random. Teams then build services that survive the loss.",
+   "how": "Netflix later made this a method: write down the normal state, cause a real fault, and compare.",
+   "icon": "robot",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "spinnaker",
+     "why": "tells it what runs where"
+    }
+   ],
+   "status": null,
+   "refs": [
+    16,
+    17
+   ]
+  },
+  {
+   "id": "zuul",
+   "name": "Zuul",
+   "layer": "platform",
+   "what": "The gateway through which requests from devices enter the Netflix services in AWS.",
+   "how": "It routes requests, watches them and can shed load. Filters change the behavior without a new release.",
+   "icon": "shield",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    18,
+    36
+   ]
+  },
+  {
+   "id": "graphql",
+   "name": "GraphQL API",
+   "layer": "platform",
+   "what": "The gateway that joins the data of many services into one graph.",
+   "how": "Netflix published its framework for this, DGS, which builds on Spring Boot.",
+   "icon": "function",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    12,
+    26
+   ]
+  },
+  {
+   "id": "model-serving",
+   "name": "Model serving platform",
+   "layer": "platform",
+   "what": "One central service that runs the machine learning models for recommendations, search and other uses.",
+   "how": "Each container pairs a Java front end with an engine: NVIDIA Triton for large networks or vLLM for language models.",
+   "icon": "model",
+   "size": {
+    "value": 1000000,
+    "unit": "requests/s",
+    "measure": "Requests to the model platform, about",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 12
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    12
+   ]
+  },
+  {
+   "id": "metaflow",
+   "name": "Metaflow",
+   "layer": "platform",
+   "what": "An open source library with which data scientists turn a Python script into a job on large computers.",
+   "how": null,
+   "icon": "flask",
+   "size": {
+    "value": 3000,
+    "unit": "count",
+    "measure": "AI and ML projects at Netflix, more than",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 22
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    22
+   ]
+  },
+  {
+   "id": "evcache",
+   "name": "EVCache",
+   "layer": "data",
+   "what": "A memory cache on top of memcached that keeps copies in more than one AWS zone.",
+   "how": "A client reads from its own zone and writes to all zones. When data is missing in one zone, the client can ask another zone.",
+   "icon": "database",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "aws-regions",
+     "why": "rents its virtual machines"
+    }
+   ],
+   "status": null,
+   "refs": [
+    19,
+    35
+   ]
+  },
+  {
+   "id": "atlas",
+   "name": "Atlas",
+   "layer": "data",
+   "what": "The database for operational metrics. It keeps recent time series in memory so that charts and alerts are fast.",
+   "how": "The older system reached 2 million series in 2011 and could not grow. Atlas lets engineers split a metric by any tag.",
+   "icon": "chart",
+   "size": {
+    "value": 2000000,
+    "unit": "time series",
+    "measure": "Metrics in the older system that Atlas replaced",
+    "asOf": "2011",
+    "basis": "reported",
+    "ref": 20
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    13,
+    20
+   ]
+  },
+  {
+   "id": "maestro",
+   "name": "Maestro",
+   "layer": "data",
+   "what": "The scheduler for data and machine learning workflows. It starts hundreds of thousands of workflows and millions of jobs each day.",
+   "how": "Netflix published the code. An AI service reads the logs of failed data workloads and explains the failure.",
+   "icon": "queue",
+   "size": {
+    "value": 100000,
+    "unit": "workloads/day",
+    "measure": "Failed data workloads on peak days, in Maestro and other systems, about",
+    "asOf": "2026-10",
+    "basis": "reported",
+    "ref": 12
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    12,
+    21
+   ]
+  },
+  {
+   "id": "ads-graph",
+   "name": "Ads Entity Graph",
+   "layer": "data",
+   "what": "A graph of all objects in the ad business, such as campaigns and their creative files, kept in Amazon Neptune.",
+   "how": "Flink reads each change and adds the details. The same record goes to Neptune and to Iceberg tables, and a job compares the two.",
+   "icon": "database",
+   "size": {
+    "value": 65000000,
+    "unit": "vertices",
+    "measure": "Vertices in the graph, about",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 12
+   },
+   "more": [
+    {
+     "value": 100000000,
+     "unit": "edges",
+     "measure": "Edges in the graph, about",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 12
+    },
+    {
+     "value": 8000,
+     "unit": "changes/s",
+     "measure": "Highest rate of changes, about",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 12
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "graphql",
+     "why": "fills in the details"
+    },
+    {
+     "to": "aws-regions",
+     "why": "runs on Amazon Neptune"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12
+   ]
+  },
+  {
+   "id": "encoding",
+   "name": "Video encoding",
+   "layer": "data",
+   "what": "The process that turns each title into many files, one for each screen size and network speed.",
+   "how": "In 2025 AV1 was the second most used format. In tests it reduced visible drops in quality by 38 percent.",
+   "icon": "video",
+   "size": {
+    "value": 38,
+    "unit": "%",
+    "measure": "Fewer noticeable drops in quality with AV1, in tests",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 25
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "vmaf",
+     "why": "scores the quality"
+    },
+    {
+     "to": "aws-regions",
+     "why": "runs there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    24,
+    25
+   ]
+  },
+  {
+   "id": "vmaf",
+   "name": "VMAF quality score",
+   "layer": "data",
+   "what": "A formula, with open code, that predicts how good a video looks to a person. Many companies use it to compare codecs.",
+   "how": "It learned from ratings that people gave. In 2026 Netflix added new models, also for HDR video.",
+   "icon": "flask",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    12,
+    23,
+    37
+   ]
+  },
+  {
+   "id": "streaming",
+   "name": "Streaming service",
+   "layer": "product",
+   "what": "Series, films, live events and games on TVs, phones and computers, for a monthly price.",
+   "how": null,
+   "icon": "browser",
+   "size": {
+    "value": 45183036000,
+    "unit": "USD/year",
+    "measure": "Total revenue",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 325000000,
+     "unit": "memberships",
+     "measure": "Paid memberships, more than",
+     "asOf": "2025-12-31",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "open-connect-sites",
+     "why": "deliver the video"
+    },
+    {
+     "to": "traffic-steering",
+     "why": "picks the video servers"
+    },
+    {
+     "to": "zuul",
+     "why": "front door for the apps"
+    },
+    {
+     "to": "recommendations",
+     "why": "orders the home screen"
+    }
+   ],
+   "status": {
+    "url": "https://help.netflix.com/en/is-netflix-down",
+    "format": "page",
+    "covers": "Streaming service in the country of the reader",
+    "cors": false
+   },
+   "refs": [
+    0,
+    2,
+    32
+   ]
+  },
+  {
+   "id": "ads",
+   "name": "Advertising plan",
+   "layer": "product",
+   "what": "A cheaper plan with ads. Netflix sells the ads with its own ad system, the Netflix Ads Suite.",
+   "how": null,
+   "icon": "store",
+   "size": {
+    "value": 1500000000,
+    "unit": "USD/year",
+    "measure": "Advertising revenue, more than",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 250000000,
+     "unit": "monthly viewers",
+     "measure": "Monthly active viewers of the plan",
+     "asOf": "2026-05",
+     "basis": "reported",
+     "ref": 28
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "streaming",
+     "why": "shows the ads"
+    },
+    {
+     "to": "ads-graph",
+     "why": "answers questions about campaigns"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    28
+   ]
+  },
+  {
+   "id": "live",
+   "name": "Live events",
+   "layer": "product",
+   "what": "Sports and shows that millions of people watch at the same moment.",
+   "how": null,
+   "icon": "headset",
+   "size": {
+    "value": 65000000,
+    "unit": "streams",
+    "measure": "Highest number of streams at one time, in the fight of Paul against Tyson",
+    "asOf": "2024-11",
+    "basis": "reported",
+    "ref": 27
+   },
+   "more": [
+    {
+     "value": 70,
+     "unit": "count",
+     "measure": "Live events in one quarter, more than",
+     "asOf": "2026-01 to 2026-03",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "streaming",
+     "why": "is part of it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    27
+   ]
+  },
+  {
+   "id": "recommendations",
+   "name": "Recommendations",
+   "layer": "product",
+   "what": "The rows of titles on the home screen. Models choose the titles and their order for each member.",
+   "how": "Netflix is testing a way to turn each title into short codes, so that a language model can recommend it.",
+   "icon": "search",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "model-serving",
+     "why": "computes the ranking"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12
+   ]
+  },
+  {
+   "id": "fast-com",
+   "name": "Fast.com",
+   "layer": "product",
+   "what": "A free speed test. It measures download, upload and delay between your device and Netflix servers.",
+   "how": null,
+   "icon": "globe",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    33
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "amazon",
+   "kind": "runs-on",
+   "what": "AWS runs most of the computing",
+   "asOf": "2026",
+   "ref": 0
+  },
+  {
+   "to": "amd",
+   "kind": "buys",
+   "what": "Processors for the video servers",
+   "asOf": "2026",
+   "ref": 5
+  },
+  {
+   "to": "micron",
+   "kind": "buys",
+   "what": "Memory and flash drives for video servers",
+   "asOf": "2026",
+   "ref": 5
+  },
+  {
+   "to": "nvidia",
+   "kind": "buys",
+   "what": "Mellanox network cards for video servers",
+   "asOf": "2026",
+   "ref": 5
+  },
+  {
+   "to": "broadcom",
+   "kind": "buys",
+   "what": "Network controllers for video servers",
+   "asOf": "2026",
+   "ref": 5
+  },
+  {
+   "to": "Kioxia",
+   "kind": "buys",
+   "what": "Flash drives for the video servers",
+   "asOf": "2026",
+   "ref": 5
+  },
+  {
+   "to": "Tyan",
+   "kind": "buys",
+   "what": "Motherboards for the video servers",
+   "asOf": "2026",
+   "ref": 5
+  },
+  {
+   "to": "Ever.green",
+   "kind": "buys",
+   "what": "Solar energy certificates from North Carolina",
+   "asOf": "2026",
+   "ref": 1
+  }
+ ],
+ "refs": [
+  {
+   "title": "Annual Report on Form 10-K for 2025",
+   "publisher": "Netflix, Inc.",
+   "url": "https://s22.q4cdn.com/959853165/files/doc_financials/2025/ar/99482238-46b2-4d0d-b292-40e6781bdf03.pdf",
+   "kind": "filing",
+   "date": "2026-01",
+   "supports": "Fiscal 2025 figures, employees, offices and use of AWS",
+   "opened": true
+  },
+  {
+   "title": "2025 Environmental, Social and Governance Report",
+   "publisher": "Netflix, Inc.",
+   "url": "https://s22.q4cdn.com/959853165/files/doc_downloads/2026/6/2025-Netflix-Environmental-Social-Governance-Report.pdf",
+   "kind": "report",
+   "date": "2026-06",
+   "supports": "Electricity, certificates, solar project and Open Connect locations",
+   "opened": true
+  },
+  {
+   "title": "Shareholder letter, fourth quarter of 2025",
+   "publisher": "Netflix, Inc.",
+   "url": "https://s22.q4cdn.com/959853165/files/doc_financials/2025/q4/FINAL-Q4-25-Shareholder-Letter.pdf",
+   "kind": "report",
+   "date": "2026-01",
+   "supports": "Paid memberships and advertising revenue of 2025",
+   "opened": true
+  },
+  {
+   "title": "Shareholder letter, first quarter of 2026",
+   "publisher": "Netflix, Inc.",
+   "url": "https://s22.q4cdn.com/959853165/files/doc_financials/2026/q1/FINAL-Q1-26-Shareholder-Letter.pdf",
+   "kind": "report",
+   "date": "2026-04",
+   "supports": "Number of live events and World Baseball Classic",
+   "opened": true
+  },
+  {
+   "title": "Open Connect overview",
+   "publisher": "Netflix Open Connect",
+   "url": "https://openconnect.netflix.com/en/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "ISPs, data centers, peering and nightly fills",
+   "opened": true
+  },
+  {
+   "title": "Open Connect Appliances",
+   "publisher": "Netflix Open Connect",
+   "url": "https://openconnect.netflix.com/en/appliances/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Hardware parts, vendors, power draw and software of the servers",
+   "opened": true
+  },
+  {
+   "title": "Open Connect Overview (PDF)",
+   "publisher": "Netflix Open Connect",
+   "url": "https://openconnect.netflix.com/Open-Connect-Overview.pdf",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Control plane in AWS, routing with BGP, and fill windows",
+   "opened": true
+  },
+  {
+   "title": "A cooperative approach to content delivery",
+   "publisher": "Netflix Open Connect",
+   "url": "https://openconnect.netflix.com/Open-Connect-Briefing-Paper.pdf",
+   "kind": "paper",
+   "date": "2021",
+   "supports": "Over US$1 billion for 14,000 servers in 142 countries",
+   "opened": true
+  },
+  {
+   "title": "Open Connect: Celebrating a Decade of Smooth and Efficient Streaming",
+   "publisher": "About Netflix",
+   "url": "https://about.netflix.com/en/news/open-connect-celebrating-a-decade-of-smooth-and-efficient-streaming",
+   "kind": "blog",
+   "date": "2022-12",
+   "supports": "18,000 servers in 6,000 locations in 175 countries",
+   "opened": true
+  },
+  {
+   "title": "PeeringDB record for AS2906",
+   "publisher": "PeeringDB",
+   "url": "https://www.peeringdb.com/api/net?asn=2906&depth=2",
+   "kind": "docs",
+   "date": "2026-11",
+   "supports": "Internet exchanges, port capacity and facilities",
+   "opened": true
+  },
+  {
+   "title": "The \"other\" FreeBSD optimizations used by Netflix to serve video at 800Gb/s",
+   "publisher": "Netflix, at EuroBSDCon 2022",
+   "url": "https://people.freebsd.org/~gallatin/talks/euro2022.pdf",
+   "kind": "paper",
+   "date": "2022",
+   "supports": "800Gb/s of encrypted video from one FreeBSD server",
+   "opened": true
+  },
+  {
+   "title": "Completing the Netflix Cloud Migration",
+   "publisher": "About Netflix",
+   "url": "https://about.netflix.com/en/news/completing-the-netflix-cloud-migration",
+   "kind": "blog",
+   "date": "2016-02",
+   "supports": "Move from own data centers to AWS in seven years",
+   "opened": true
+  },
+  {
+   "title": "Netflix TechBlog feed",
+   "publisher": "Netflix Technology Blog",
+   "url": "https://netflixtechblog.com/feed",
+   "kind": "blog",
+   "date": "2026-12",
+   "supports": "Model serving, ads graph, agent sandboxes and VMAF articles",
+   "opened": true
+  },
+  {
+   "title": "Titus documentation",
+   "publisher": "Netflix",
+   "url": "https://netflix.github.io/titus/",
+   "kind": "docs",
+   "date": "2018",
+   "supports": "Container platform on EC2 and its daily container count",
+   "opened": true
+  },
+  {
+   "title": "Netflix/titus",
+   "publisher": "GitHub",
+   "url": "https://github.com/Netflix/titus",
+   "kind": "repository",
+   "date": "2022",
+   "supports": "Shows that the public repository is archived",
+   "opened": true
+  },
+  {
+   "title": "Spinnaker",
+   "publisher": "Spinnaker project",
+   "url": "https://spinnaker.io/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Delivery platform created at Netflix, with pipelines and strategies",
+   "opened": true
+  },
+  {
+   "title": "Netflix/chaosmonkey",
+   "publisher": "GitHub",
+   "url": "https://github.com/Netflix/chaosmonkey",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Random termination of instances, and link with Spinnaker",
+   "opened": true
+  },
+  {
+   "title": "Chaos Engineering",
+   "publisher": "arXiv (IEEE Software)",
+   "url": "https://arxiv.org/abs/1702.05843",
+   "kind": "paper",
+   "date": "2017",
+   "supports": "Method of experiments on production systems at Netflix",
+   "opened": true
+  },
+  {
+   "title": "Netflix/zuul",
+   "publisher": "GitHub",
+   "url": "https://github.com/Netflix/zuul",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Gateway for routing, monitoring, resiliency and security",
+   "opened": true
+  },
+  {
+   "title": "Netflix/EVCache",
+   "publisher": "GitHub",
+   "url": "https://github.com/Netflix/EVCache",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Cache on memcached for AWS EC2, copied across zones",
+   "opened": true
+  },
+  {
+   "title": "Atlas overview",
+   "publisher": "Netflix",
+   "url": "https://netflix.github.io/atlas-docs/overview/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "In-memory time series and growth from the older system",
+   "opened": true
+  },
+  {
+   "title": "Netflix/maestro",
+   "publisher": "GitHub",
+   "url": "https://github.com/Netflix/maestro",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Hundreds of thousands of workflows and millions of jobs daily",
+   "opened": true
+  },
+  {
+   "title": "Netflix/metaflow",
+   "publisher": "GitHub",
+   "url": "https://github.com/Netflix/metaflow",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Over 3000 AI and ML projects at Netflix",
+   "opened": true
+  },
+  {
+   "title": "Netflix/vmaf",
+   "publisher": "GitHub",
+   "url": "https://github.com/Netflix/vmaf",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Open video quality measure with C library and Python tools",
+   "opened": true
+  },
+  {
+   "title": "Video encoding and quality",
+   "publisher": "Netflix Research",
+   "url": "https://research.netflix.com/research-area/video-encoding-and-quality",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Per-title encoding, dynamic optimization and codec research",
+   "opened": true
+  },
+  {
+   "title": "AV1 at Netflix: Redefining Video Encoding for a New Era of Streaming",
+   "publisher": "Alliance for Open Media",
+   "url": "https://aomedia.org/av1-adoption-showcase/netflix-story/",
+   "kind": "docs",
+   "date": "2025",
+   "supports": "AV1 as second most streamed format, and its test results",
+   "opened": true
+  },
+  {
+   "title": "Netflix/dgs-framework",
+   "publisher": "GitHub",
+   "url": "https://github.com/Netflix/dgs-framework",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "GraphQL server framework for Spring Boot",
+   "opened": true
+  },
+  {
+   "title": "Jake Paul vs. Mike Tyson: over 108 million live global viewers",
+   "publisher": "About Netflix",
+   "url": "https://about.netflix.com/en/news/jake-paul-vs-mike-tyson-over-108-million-live-global-viewers",
+   "kind": "press",
+   "date": "2024-11",
+   "supports": "Peak of 65 million concurrent streams",
+   "opened": true
+  },
+  {
+   "title": "Netflix Upfront 2026: Get Closer",
+   "publisher": "About Netflix",
+   "url": "https://about.netflix.com/en/news/netflix-upfront-2026-get-closer",
+   "kind": "press",
+   "date": "2026-05",
+   "supports": "250 million monthly active viewers of the ad plan",
+   "opened": true
+  },
+  {
+   "title": "Made in America: How Netflix Contributes to the US Economy",
+   "publisher": "About Netflix",
+   "url": "https://about.netflix.com/en/news/made-in-america-how-netflix-contributes-to-the-us-economy",
+   "kind": "press",
+   "date": "2025-04",
+   "supports": "Floor area of US studios and offices",
+   "opened": true
+  },
+  {
+   "title": "Expanding Our West Coast Production Hub in Albuquerque",
+   "publisher": "About Netflix",
+   "url": "https://about.netflix.com/en/news/expanding-our-west-coast-production-hub-in-albuquerque",
+   "kind": "press",
+   "date": "2024-06",
+   "supports": "Stages, solar power, batteries and geothermal heat",
+   "opened": true
+  },
+  {
+   "title": "Construction milestone at Netflix Studios Fort Monmouth",
+   "publisher": "About Netflix",
+   "url": "https://about.netflix.com/en/news/celebrating-a-major-construction-milestone-at-netflix-studios-fort-monmouth",
+   "kind": "press",
+   "date": "2026-06",
+   "supports": "Planned stages, floor area and dates in New Jersey",
+   "opened": true
+  },
+  {
+   "title": "Is Netflix down?",
+   "publisher": "Netflix Help Center",
+   "url": "https://help.netflix.com/en/is-netflix-down",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "Official status page of the streaming service",
+   "opened": true
+  },
+  {
+   "title": "Fast.com",
+   "publisher": "Netflix",
+   "url": "https://fast.com/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Speed test that uses Netflix servers",
+   "opened": true
+  },
+  {
+   "title": "Netflix, Building E (way 488814459)",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/488814459",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Coordinates of the head office building",
+   "opened": true
+  },
+  {
+   "title": "EVCache wiki",
+   "publisher": "GitHub",
+   "url": "https://github.com/Netflix/EVCache/wiki",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Reads in one zone, writes to all zones, and fallback",
+   "opened": true
+  },
+  {
+   "title": "Zuul wiki",
+   "publisher": "GitHub",
+   "url": "https://github.com/Netflix/zuul/wiki",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Front door for requests, load shedding and filters",
+   "opened": true
+  },
+  {
+   "title": "VMAF frequently asked questions",
+   "publisher": "GitHub",
+   "url": "https://raw.githubusercontent.com/Netflix/vmaf/master/resource/doc/faq.md",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "VMAF was trained with ratings from people",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "The electricity that AWS uses for Netflix is not public.",
+  "The number of Open Connect servers is not published for 2026. The last figure found is from December 2022.",
+  "The total floor area is not public. Netflix gives only figures for the United States.",
+  "The AWS regions that Netflix uses today have no official list.",
+  "The numbers of Titus containers and Maestro jobs are given only in words, such as \"hundreds of thousands\", so they have no size here.",
+  "The list price and the yearly count of the video servers are not public.",
+  "The Atlas documentation gives no metric count for today."
+ ]
+}

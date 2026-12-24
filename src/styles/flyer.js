@@ -19,7 +19,7 @@ export default {
   float turned(vec3 n){ return dot(n, normalize(-.5 * uRight + vec3(0., .8, 0.) + .25 * normalize(vec3(uView.x, 0., uView.z) + 1e-5))); }
   int side(vec3 n){ float v = turned(n); return v > .68 ? 0 : v > .18 ? 1 : 2; }
   vec3 ramp(int i){ return i <= 0 ? uWhite : i == 1 ? uGrey : i == 2 ? uBlue : uInk; }
-  G peek(vec2 px){ ivec2 p = clamp(ivec2(px), ivec2(0), ivec2(uRes) - 1); vec4 a = texelFetch(t0, p, 0); G g; g.id = idAt(p); g.bg = g.id < .5; g.tone = a.r; g.ndl = a.g * 2. - 1.; g.sun = a.b; int k = int(a.a * 255. + .5); g.kind = k >> 4; g.accent = k & 15; g.n = nAt(p); g.z = zAt(p); return g; }
+  G peek(vec2 px){ ivec2 p = clamp(ivec2(px), ivec2(0), ivec2(uRes) - 1); vec4 a = texelFetch(t0, p, 0); G g; g.id = idAt(p); g.bg = g.id < .5; g.tone = a.r; g.ndl = a.g * 2. - 1.; g.sun = a.b; int k = int(a.a * 255. + .5); g.kind = k >> 4; g.accent = k & 15; g.mark = g.accent == 4; if (g.mark) g.accent = 1; g.n = nAt(p); g.z = zAt(p); return g; }
   // The flat colour of a surface, before any pattern.
   vec3 field(G g){
     if (g.bg) return uPaper;
@@ -31,6 +31,7 @@ export default {
     if (g.kind == GLASS) return s == 2 || g.tone < .5 ? uBlue : uGrey;
     if (g.kind == SIGNAL) return s == 2 || g.accent == 1 ? uInk : uWhite; // accent 1: an arrowhead, dark on a light plate
     if (shade) s = 2; // one flat shadow for each material
+    if (g.mark) return s == 1 ? uBlue : uInk; // orange would vanish on the orange land
     if (g.accent == 1) return s == 2 ? uInk : uHotC;
     if (g.accent == 2) return s == 2 ? uInk : uBlue;
     if (g.accent == 3) return s == 2 ? uInk : uWhite;

@@ -11,6 +11,20 @@
   "ref": 0
  },
  "summary": "Meta runs social, messaging and AI products on its own data centers, networks, chips and software.",
+ "quirk": {
+  "text": "Part of Prometheus, the AI cluster that Meta plans to grow to one gigawatt, stands in weatherproof tents. The tents and the data center buildings work as one cluster.",
+  "ref": 13
+ },
+ "figures": {
+  "revenue": {
+   "value": 200966000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 79,
+   "note": null
+  }
+ },
  "components": [
   {
    "id": "electricity",
@@ -1927,6 +1941,78 @@
    ]
   }
  ],
+ "partners": [
+  {
+   "to": "nvidia",
+   "kind": "buys",
+   "what": "Millions of Blackwell and Rubin GPUs",
+   "asOf": "2026",
+   "ref": 80
+  },
+  {
+   "to": "amd",
+   "kind": "buys",
+   "what": "Instinct GPUs, up to 6 gigawatts",
+   "asOf": "2026",
+   "ref": 81
+  },
+  {
+   "to": "amazon",
+   "kind": "buys",
+   "what": "Tens of millions of Graviton processor cores",
+   "asOf": "2026",
+   "ref": 82
+  },
+  {
+   "to": "arista",
+   "kind": "buys",
+   "what": "Network products, 15% of Arista revenue",
+   "asOf": "2024",
+   "ref": 83
+  },
+  {
+   "to": "Corning",
+   "kind": "buys",
+   "what": "Fiber cables for the data centers",
+   "asOf": "2026",
+   "ref": 84
+  },
+  {
+   "to": "CoreWeave",
+   "kind": "runs-on",
+   "what": "AI cloud capacity until the end of 2032",
+   "asOf": "2026",
+   "ref": 85
+  },
+  {
+   "to": "broadcom",
+   "kind": "builds-with",
+   "what": "MTIA, the AI chips of Meta",
+   "asOf": "2026",
+   "ref": 86
+  },
+  {
+   "to": "Arm",
+   "kind": "builds-with",
+   "what": "The Arm AGI CPU for data centers",
+   "asOf": "2026",
+   "ref": 87
+  },
+  {
+   "to": "EssilorLuxottica",
+   "kind": "builds-with",
+   "what": "Smart glasses, for example Meta Glasses",
+   "asOf": "2026",
+   "ref": 88
+  },
+  {
+   "to": "alphabet",
+   "kind": "builds-with",
+   "what": "TorchTPU, which runs PyTorch on Google TPUs",
+   "asOf": "2026",
+   "ref": 89
+  }
+ ],
  "refs": [
   {
    "title": "Meta Platforms Form 10-K for fiscal year 2025",
@@ -2051,7 +2137,7 @@
    "url": "https://engineering.fb.com/2025/09/29/data-infrastructure/metas-infrastructure-evolution-and-the-advent-of-ai/",
    "kind": "blog",
    "date": "2025-09",
-   "supports": "Overview of the stack, edge sites, MTIA, OCP and AI clusters",
+   "supports": "Overview of the stack, edge sites, MTIA, OCP, AI clusters, Prometheus in tents",
    "opened": true
   },
   {
@@ -2637,6 +2723,105 @@
    "kind": "press",
    "date": "2026-12",
    "supports": "Muse Video 2 and Muse Image 2",
+   "opened": true
+  },
+  {
+   "title": "Meta Platforms Form 10-K for fiscal year 2025 (PDF copy)",
+   "publisher": "Meta / SEC",
+   "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001326801/b919eb05-86d9-4412-a8ff-308be1afb070.pdf",
+   "kind": "filing",
+   "date": "2026-01",
+   "supports": "Total revenue of fiscal year 2025",
+   "opened": true
+  },
+  {
+   "title": "Meta builds AI infrastructure with NVIDIA",
+   "publisher": "NVIDIA",
+   "url": "https://nvidianews.nvidia.com/news/meta-builds-ai-infrastructure-with-nvidia",
+   "kind": "press",
+   "date": "2026-02",
+   "supports": "Millions of Blackwell and Rubin GPUs, CPUs and Spectrum-X for Meta",
+   "opened": true
+  },
+  {
+   "title": "Meta and AMD partner for longterm AI infrastructure agreement",
+   "publisher": "Meta",
+   "url": "https://about.fb.com/news/2026/02/meta-amd-partner-longterm-ai-infrastructure-agreement/",
+   "kind": "press",
+   "date": "2026-02",
+   "supports": "Up to 6 gigawatts of AMD Instinct GPUs",
+   "opened": true
+  },
+  {
+   "title": "Meta partners with AWS on Graviton chips to power agentic AI",
+   "publisher": "Meta",
+   "url": "https://about.fb.com/news/2026/04/meta-partners-with-aws-on-graviton-chips-to-power-agentic-ai/",
+   "kind": "press",
+   "date": "2026-04",
+   "supports": "Tens of millions of Graviton cores for Meta",
+   "opened": true
+  },
+  {
+   "title": "Arista 2024 Annual Report with Form 10-K",
+   "publisher": "Arista Networks / SEC",
+   "url": "https://s21.q4cdn.com/861911615/files/doc_financials/2024/ar/Arista-2025-Proxy-Statement-2024-Annual-Report.pdf",
+   "kind": "filing",
+   "date": "2025",
+   "supports": "Microsoft is 20% and Meta 15% of 2024 revenue",
+   "opened": true
+  },
+  {
+   "title": "Meta announces up to $6 billion agreement with Corning",
+   "publisher": "Meta",
+   "url": "https://about.fb.com/news/2026/01/meta-6-billion-agreement-corning-support-us-manufacturing/",
+   "kind": "press",
+   "date": "2026-01",
+   "supports": "Fiber optic cables for the data centers of Meta",
+   "opened": true
+  },
+  {
+   "title": "CoreWeave and Meta announce $21 billion expanded AI infrastructure agreement",
+   "publisher": "CoreWeave",
+   "url": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-and-Meta-Announce-21-Billion-Expanded-AI-Infrastructure-Agreement/default.aspx",
+   "kind": "press",
+   "date": "2026-04",
+   "supports": "AI cloud capacity for Meta through December 2032",
+   "opened": true
+  },
+  {
+   "title": "Meta partners with Broadcom to co-develop custom AI silicon",
+   "publisher": "Meta",
+   "url": "https://about.fb.com/news/2026/04/meta-partners-with-broadcom-to-co-develop-custom-ai-silicon/",
+   "kind": "press",
+   "date": "2026-04",
+   "supports": "Joint work on several generations of MTIA chips",
+   "opened": true
+  },
+  {
+   "title": "Meta partners with Arm to develop new class of data center silicon",
+   "publisher": "Meta",
+   "url": "https://about.fb.com/news/2026/03/meta-partners-with-arm-to-develop-new-class-of-data-center-silicon/",
+   "kind": "press",
+   "date": "2026-03",
+   "supports": "Joint development of the Arm AGI CPU",
+   "opened": true
+  },
+  {
+   "title": "We're partnering with EssilorLuxottica to launch Meta Glasses",
+   "publisher": "Meta",
+   "url": "https://about.fb.com/news/2026/06/meta-essilorluxottica-partner-launch-meta-glasses/",
+   "kind": "press",
+   "date": "2026-06",
+   "supports": "Meta Glasses, made with EssilorLuxottica",
+   "opened": true
+  },
+  {
+   "title": "Alphabet Q3 2026 earnings call transcript",
+   "publisher": "Alphabet",
+   "url": "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx",
+   "kind": "report",
+   "date": "2026-10",
+   "supports": "TPU work with Apple, Oracle and Meta (TorchTPU)",
    "opened": true
   }
  ],

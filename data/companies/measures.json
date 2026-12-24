@@ -2,11 +2,272 @@
  "asOf": "2026-12-23",
  "measures": [
   {
+   "id": "revenue",
+   "name": "Revenue",
+   "unit": "USD/year",
+   "what": "Money from sales in the last complete fiscal year, from the income statement.",
+   "caveat": "The fiscal years end on different dates in 2025 and 2026.",
+   "values": {
+    "apple": {
+     "value": 478834000000,
+     "period": "FY2026, ended 2026-09-26",
+     "basis": "reported",
+     "ref": 0,
+     "note": null
+    },
+    "microsoft": {
+     "value": 331839000000,
+     "period": "FY2026, ended 2026-06-30",
+     "basis": "reported",
+     "ref": 1,
+     "note": null
+    },
+    "alphabet": {
+     "value": 402836000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 26,
+     "note": null
+    },
+    "nvidia": {
+     "value": 215938000000,
+     "period": "FY2026, ended 2026-01-25",
+     "basis": "reported",
+     "ref": 27,
+     "note": null
+    },
+    "amazon": {
+     "value": 716924000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 3,
+     "note": null
+    },
+    "broadcom": {
+     "value": 106531000000,
+     "period": "FY2026, ended 2026-11-01",
+     "basis": "reported",
+     "ref": 28,
+     "note": null
+    },
+    "meta": {
+     "value": 200966000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 5,
+     "note": null
+    },
+    "micron": {
+     "value": 133188000000,
+     "period": "FY2026, ended 2026-09-03",
+     "basis": "reported",
+     "ref": 32,
+     "note": "A fiscal year of 53 weeks."
+    },
+    "tesla": {
+     "value": 94827000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 6,
+     "note": null
+    },
+    "spacex": {
+     "value": 18674000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 33,
+     "note": "Includes xAI and X for the full year, because the accounts were recast after the merger of February 2026."
+    },
+    "amd": {
+     "value": 34639000000,
+     "period": "FY2025, ended 2025-12-27",
+     "basis": "reported",
+     "ref": 35,
+     "note": null
+    },
+    "walmart": {
+     "value": 713163000000,
+     "period": "FY2026, ended 2026-01-31",
+     "basis": "reported",
+     "ref": 37,
+     "note": null
+    },
+    "anthropic": {
+     "value": 4585000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 38,
+     "note": "The nine months to 2026-09-30 brought 33,242 million USD."
+    },
+    "cisco": {
+     "value": 63325000000,
+     "period": "FY2026, ended 2026-07-25",
+     "basis": "reported",
+     "ref": 40,
+     "note": null
+    },
+    "palantir": {
+     "value": 4475446000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 44,
+     "note": null
+    },
+    "costco": {
+     "value": 303154000000,
+     "period": "FY2026, ended 2026-08-30",
+     "basis": "reported",
+     "ref": 46,
+     "note": null
+    },
+    "paloalto": {
+     "value": 11480000000,
+     "period": "FY2026, ended 2026-07-31",
+     "basis": "reported",
+     "ref": 47,
+     "note": null
+    },
+    "intel": {
+     "value": 52853000000,
+     "period": "FY2025, ended 2025-12-27",
+     "basis": "reported",
+     "ref": 50,
+     "note": null
+    },
+    "ti": {
+     "value": 17682000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 52,
+     "note": null
+    },
+    "crowdstrike": {
+     "value": 4812005000,
+     "period": "FY2026, ended 2026-01-31",
+     "basis": "reported",
+     "ref": 55,
+     "note": null
+    },
+    "netflix": {
+     "value": 45183036000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 57,
+     "note": null
+    },
+    "amgen": {
+     "value": 36751000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 59,
+     "note": null
+    },
+    "applied": {
+     "value": 34446000000,
+     "period": "FY2026, ended 2026-10-25",
+     "basis": "reported",
+     "ref": 61,
+     "note": null
+    },
+    "linde": {
+     "value": 33986000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 63,
+     "note": null
+    },
+    "lam": {
+     "value": 23232690000,
+     "period": "FY2026, ended 2026-06-28",
+     "basis": "reported",
+     "ref": 65,
+     "note": null
+    },
+    "kla": {
+     "value": 13579476000,
+     "period": "FY2026, ended 2026-06-30",
+     "basis": "reported",
+     "ref": 67,
+     "note": null
+    },
+    "qualcomm": {
+     "value": 43120000000,
+     "period": "FY2026, ended 2026-09-27",
+     "basis": "reported",
+     "ref": 71,
+     "note": null
+    },
+    "adi": {
+     "value": 15179047000,
+     "period": "FY2026, ended 2026-10-31",
+     "basis": "reported",
+     "ref": 74,
+     "note": null
+    },
+    "marvell": {
+     "value": 8194600000,
+     "period": "FY2026, ended 2026-01-31",
+     "basis": "reported",
+     "ref": 77,
+     "note": null
+    },
+    "seagate": {
+     "value": 12195000000,
+     "period": "FY2026, ended 2026-07-03",
+     "basis": "reported",
+     "ref": 80,
+     "note": "A year of 53 weeks."
+    },
+    "wdc": {
+     "value": 12919000000,
+     "period": "FY2026, ended 2026-07-03",
+     "basis": "reported",
+     "ref": 82,
+     "note": "A year of 53 weeks, without Sandisk."
+    },
+    "ibm": {
+     "value": 67535000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 85,
+     "note": null
+    },
+    "arista": {
+     "value": 9005700000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 88,
+     "note": null
+    },
+    "oracle": {
+     "value": 67357000000,
+     "period": "FY2026, ended 2026-05-31",
+     "basis": "reported",
+     "ref": 90,
+     "note": null
+    },
+    "amphenol": {
+     "value": 23094700000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 92,
+     "note": null
+    },
+    "accenture": {
+     "value": 74183445000,
+     "period": "FY2026, ended 2026-08-31",
+     "basis": "reported",
+     "ref": 95,
+     "note": null
+    }
+   }
+  },
+  {
    "id": "capex",
    "name": "Purchases of property",
    "unit": "USD/year",
    "what": "Cash paid for property and equipment in the last complete fiscal year. The figure is the line in the cash-flow statement.",
-   "caveat": "The fiscal years end on different dates, from December 2025 to September 2026. Assets under finance leases are not in this line. NVIDIA adds intangible assets to the line. Tesla subtracts sales of equipment. The filings print millions of dollars; this file writes the full number.",
+   "caveat": "The fiscal years end on different dates. Assets under finance leases are not in this line. NVIDIA adds intangible assets to the line. Tesla subtracts sales of equipment.",
    "values": {
     "apple": {
      "value": 9041000000,
@@ -56,6 +317,209 @@
      "basis": "reported",
      "ref": 6,
      "note": "The line is net of sales and leaves out finance leases."
+    },
+    "broadcom": {
+     "value": 1958000000,
+     "period": "FY2026, ended 2026-11-01",
+     "basis": "reported",
+     "ref": 28,
+     "note": "Cash paid for property, plant and equipment."
+    },
+    "micron": {
+     "value": 30712000000,
+     "period": "FY2026, ended 2026-09-03",
+     "basis": "reported",
+     "ref": 32,
+     "note": "Expenditures for property, plant and equipment, before government money."
+    },
+    "spacex": {
+     "value": 20737000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 33,
+     "note": "Cash paid for property, plant and equipment. Includes xAI (recast accounts)."
+    },
+    "amd": {
+     "value": 974000000,
+     "period": "FY2025, ended 2025-12-27",
+     "basis": "reported",
+     "ref": 35,
+     "note": "Purchases of property and equipment. AMD owns no wafer plants, so this figure is small."
+    },
+    "walmart": {
+     "value": 26642000000,
+     "period": "FY2026, ended 2026-01-31",
+     "basis": "reported",
+     "ref": 37,
+     "note": null
+    },
+    "anthropic": {
+     "value": 131000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 38,
+     "note": "Most compute is rented, so it is not in this line. The nine months to 2026-09-30 show 925 million USD."
+    },
+    "cisco": {
+     "value": 1410000000,
+     "period": "FY2026, ended 2026-07-25",
+     "basis": "reported",
+     "ref": 41,
+     "note": "Cash paid for property and equipment."
+    },
+    "palantir": {
+     "value": 33882000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 44,
+     "note": "Cash paid for property and equipment. The cloud that Palantir rents is not in this figure."
+    },
+    "costco": {
+     "value": 6435000000,
+     "period": "FY2026, ended 2026-08-30",
+     "basis": "reported",
+     "ref": 46,
+     "note": null
+    },
+    "paloalto": {
+     "value": 440000000,
+     "period": "FY2026, ended 2026-07-31",
+     "basis": "reported",
+     "ref": 48,
+     "note": "Cash paid for property, equipment and other productive assets."
+    },
+    "intel": {
+     "value": 14646000000,
+     "period": "FY2025, ended 2025-12-27",
+     "basis": "reported",
+     "ref": 50,
+     "note": "Additions to property, plant and equipment, before 1,577 million dollars of government money for buildings and machines."
+    },
+    "ti": {
+     "value": 4550000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 52,
+     "note": null
+    },
+    "crowdstrike": {
+     "value": 302108000,
+     "period": "FY2026, ended 2026-01-31",
+     "basis": "reported",
+     "ref": 55,
+     "note": "Cash paid for property and equipment."
+    },
+    "netflix": {
+     "value": 688220000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 57,
+     "note": "Purchases of property and equipment. Content spending is separate and much larger."
+    },
+    "amgen": {
+     "value": 1858000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 59,
+     "note": null
+    },
+    "applied": {
+     "value": 2672000000,
+     "period": "FY2026, ended 2026-10-25",
+     "basis": "reported",
+     "ref": 61,
+     "note": null
+    },
+    "linde": {
+     "value": 5261000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 63,
+     "note": null
+    },
+    "lam": {
+     "value": 966405000,
+     "period": "FY2026, ended 2026-06-28",
+     "basis": "reported",
+     "ref": 65,
+     "note": "Includes the purchase of intangible assets."
+    },
+    "kla": {
+     "value": 375945000,
+     "period": "FY2026, ended 2026-06-30",
+     "basis": "reported",
+     "ref": 68,
+     "note": null
+    },
+    "qualcomm": {
+     "value": 2494000000,
+     "period": "FY2026, ended 2026-09-27",
+     "basis": "reported",
+     "ref": 71,
+     "note": "Cash paid for property and equipment."
+    },
+    "adi": {
+     "value": 732910000,
+     "period": "FY2026, ended 2026-10-31",
+     "basis": "reported",
+     "ref": 74,
+     "note": null
+    },
+    "marvell": {
+     "value": 354100000,
+     "period": "FY2026, ended 2026-01-31",
+     "basis": "reported",
+     "ref": 77,
+     "note": "Cash paid for property and equipment."
+    },
+    "seagate": {
+     "value": 569000000,
+     "period": "FY2026, ended 2026-07-03",
+     "basis": "reported",
+     "ref": 80,
+     "note": null
+    },
+    "wdc": {
+     "value": 418000000,
+     "period": "FY2026, ended 2026-07-03",
+     "basis": "reported",
+     "ref": 82,
+     "note": null
+    },
+    "ibm": {
+     "value": 1091000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 85,
+     "note": "Payments for property, plant and equipment. Another 647 million USD went into software."
+    },
+    "arista": {
+     "value": 119500000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 88,
+     "note": "Cash paid for property, equipment and intangible assets."
+    },
+    "oracle": {
+     "value": 55663000000,
+     "period": "FY2026, ended 2026-05-31",
+     "basis": "reported",
+     "ref": 90,
+     "note": "Most of it is chips, memory and network equipment. Oracle does not purchase data center land or buildings."
+    },
+    "amphenol": {
+     "value": 996600000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 92,
+     "note": null
+    },
+    "accenture": {
+     "value": 742748000,
+     "period": "FY2026, ended 2026-08-31",
+     "basis": "reported",
+     "ref": 95,
+     "note": "Cash paid for property and equipment."
     }
    }
   },
@@ -64,7 +528,7 @@
    "name": "Property, net (annual)",
    "unit": "USD",
    "what": "Property and equipment on the balance sheet at the end of the last complete fiscal year, after depreciation.",
-   "caveat": "The dates differ by almost nine months, and these balances grow fast. Do not compare Microsoft or Apple with the others on this measure; use property-net-autumn-2026. Finance leases are included for all seven. Operating leases are not. Warehouses, shops, offices and factories count too.",
+   "caveat": "The balance sheets have different dates, from December 2025 to October 2026, and some of these balances grow fast. Finance leases are included for the seven largest cloud and device companies. Operating leases are not. Warehouses, shops, offices and factories count too.",
    "values": {
     "apple": {
      "value": 52084000000,
@@ -114,6 +578,209 @@
      "basis": "reported",
      "ref": 6,
      "note": "Energy generation and storage systems are a separate line of 4,604 million USD."
+    },
+    "broadcom": {
+     "value": 3908000000,
+     "period": "At 2026-11-01",
+     "basis": "reported",
+     "ref": 28,
+     "note": null
+    },
+    "micron": {
+     "value": 63310000000,
+     "period": "At 2026-09-03",
+     "basis": "reported",
+     "ref": 32,
+     "note": null
+    },
+    "spacex": {
+     "value": 42602000000,
+     "period": "2025-12-31",
+     "basis": "reported",
+     "ref": 34,
+     "note": null
+    },
+    "amd": {
+     "value": 2312000000,
+     "period": "At 2025-12-27",
+     "basis": "reported",
+     "ref": 35,
+     "note": null
+    },
+    "walmart": {
+     "value": 136083000000,
+     "period": "At 2026-01-31",
+     "basis": "reported",
+     "ref": 37,
+     "note": "Property that Walmart owns; right-of-use assets of leases are not in this line."
+    },
+    "anthropic": {
+     "value": 146000000,
+     "period": "2025-12-31, end of FY2025",
+     "basis": "reported",
+     "ref": 38,
+     "note": "The balance was 3,061 million USD on 2026-09-30."
+    },
+    "cisco": {
+     "value": 2760000000,
+     "period": "FY2026, ended 2026-07-25",
+     "basis": "reported",
+     "ref": 41,
+     "note": null
+    },
+    "palantir": {
+     "value": 51960000,
+     "period": "At 2025-12-31",
+     "basis": "reported",
+     "ref": 45,
+     "note": null
+    },
+    "costco": {
+     "value": 35633000000,
+     "period": "At 2026-08-30",
+     "basis": "reported",
+     "ref": 46,
+     "note": null
+    },
+    "paloalto": {
+     "value": 523000000,
+     "period": "FY2026, ended 2026-07-31",
+     "basis": "reported",
+     "ref": 48,
+     "note": null
+    },
+    "intel": {
+     "value": 105414000000,
+     "period": "At 2025-12-27",
+     "basis": "reported",
+     "ref": 50,
+     "note": null
+    },
+    "ti": {
+     "value": 12320000000,
+     "period": "2025-12-31, end of FY2025",
+     "basis": "reported",
+     "ref": 52,
+     "note": null
+    },
+    "crowdstrike": {
+     "value": 976331000,
+     "period": "At 2026-01-31",
+     "basis": "reported",
+     "ref": 55,
+     "note": null
+    },
+    "netflix": {
+     "value": 2004350000,
+     "period": "2025-12-31",
+     "basis": "reported",
+     "ref": 57,
+     "note": null
+    },
+    "amgen": {
+     "value": 7913000000,
+     "period": "At 2025-12-31",
+     "basis": "reported",
+     "ref": 59,
+     "note": null
+    },
+    "applied": {
+     "value": 5854000000,
+     "period": "2026-10-25, end of FY2026",
+     "basis": "reported",
+     "ref": 61,
+     "note": null
+    },
+    "linde": {
+     "value": 28260000000,
+     "period": "2025-12-31",
+     "basis": "reported",
+     "ref": 63,
+     "note": null
+    },
+    "lam": {
+     "value": 2936003000,
+     "period": "2026-06-28, end of FY2026",
+     "basis": "reported",
+     "ref": 65,
+     "note": null
+    },
+    "kla": {
+     "value": 1380550000,
+     "period": "2026-06-30, end of FY2026",
+     "basis": "reported",
+     "ref": 67,
+     "note": null
+    },
+    "qualcomm": {
+     "value": 6104000000,
+     "period": "At 2026-09-27",
+     "basis": "reported",
+     "ref": 71,
+     "note": null
+    },
+    "adi": {
+     "value": 3537488000,
+     "period": "2026-10-31, end of FY2026",
+     "basis": "reported",
+     "ref": 74,
+     "note": null
+    },
+    "marvell": {
+     "value": 935000000,
+     "period": "At 2026-01-31",
+     "basis": "reported",
+     "ref": 77,
+     "note": "It rose to 1,264.3 million USD at 2026-10-31."
+    },
+    "seagate": {
+     "value": 2034000000,
+     "period": "2026-07-03",
+     "basis": "reported",
+     "ref": 80,
+     "note": null
+    },
+    "wdc": {
+     "value": 2476000000,
+     "period": "2026-07-03",
+     "basis": "reported",
+     "ref": 82,
+     "note": null
+    },
+    "ibm": {
+     "value": 5899000000,
+     "period": "2025-12-31, end of FY2025",
+     "basis": "reported",
+     "ref": 85,
+     "note": null
+    },
+    "arista": {
+     "value": 203100000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 88,
+     "note": null
+    },
+    "oracle": {
+     "value": 99957000000,
+     "period": "2026-05-31, end of FY2026",
+     "basis": "reported",
+     "ref": 90,
+     "note": "The balance was 152,787 million USD on 2026-11-30."
+    },
+    "amphenol": {
+     "value": 2305600000,
+     "period": "2025-12-31, end of FY2025",
+     "basis": "reported",
+     "ref": 92,
+     "note": null
+    },
+    "accenture": {
+     "value": 1721652000,
+     "period": "At 2026-08-31",
+     "basis": "reported",
+     "ref": 96,
+     "note": null
     }
    }
   },
@@ -172,7 +839,36 @@
      "basis": "reported",
      "ref": 12,
      "note": null
-    }
+    },
+    "broadcom": null,
+    "micron": null,
+    "spacex": null,
+    "amd": null,
+    "walmart": null,
+    "anthropic": null,
+    "cisco": null,
+    "palantir": null,
+    "costco": null,
+    "paloalto": null,
+    "intel": null,
+    "ti": null,
+    "crowdstrike": null,
+    "netflix": null,
+    "amgen": null,
+    "applied": null,
+    "linde": null,
+    "lam": null,
+    "kla": null,
+    "qualcomm": null,
+    "adi": null,
+    "marvell": null,
+    "seagate": null,
+    "wdc": null,
+    "ibm": null,
+    "arista": null,
+    "oracle": null,
+    "amphenol": null,
+    "accenture": null
    }
   },
   {
@@ -230,7 +926,36 @@
      "basis": null,
      "ref": 6,
      "note": "The nearest lines are \"AI infrastructure\", 6,816 million USD, and \"Computer equipment, hardware and software\", 3,206 million USD. The first line includes the data centers that Tesla owns."
-    }
+    },
+    "broadcom": null,
+    "micron": null,
+    "spacex": null,
+    "amd": null,
+    "walmart": null,
+    "anthropic": null,
+    "cisco": null,
+    "palantir": null,
+    "costco": null,
+    "paloalto": null,
+    "intel": null,
+    "ti": null,
+    "crowdstrike": null,
+    "netflix": null,
+    "amgen": null,
+    "applied": null,
+    "linde": null,
+    "lam": null,
+    "kla": null,
+    "qualcomm": null,
+    "adi": null,
+    "marvell": null,
+    "seagate": null,
+    "wdc": null,
+    "ibm": null,
+    "arista": null,
+    "oracle": null,
+    "amphenol": null,
+    "accenture": null
    }
   },
   {
@@ -238,7 +963,7 @@
    "name": "Electricity, whole company",
    "unit": "MWh/year",
    "what": "Electricity that the company used in its own operations in one year, from the newest sustainability report.",
-   "caveat": "The years end between June 2025 and January 2026. The reports treat rented data centers in different ways. Suppliers and customers are not included, so the makers of chips and phones are missing. One TWh is one million MWh.",
+   "caveat": "The years end between 2024 and 2026. The reports treat rented data centers in different ways. Suppliers and customers are not included, so a company that lets others make its chips looks small. One TWh is one million MWh.",
    "values": {
     "apple": {
      "value": 3737000,
@@ -288,6 +1013,149 @@
      "basis": null,
      "ref": 19,
      "note": "The impact report was not available to automated readers in December 2026. A data site copies 3,973,226,620 kWh from it, but that is all energy, not electricity alone."
+    },
+    "broadcom": {
+     "value": 507830.959,
+     "period": "Fiscal year 2025",
+     "basis": "reported",
+     "ref": 29,
+     "note": "Printed as 507,830,959 kWh. It includes the rented space in data centers of other companies. The report for 2026 is not out."
+    },
+    "micron": null,
+    "spacex": null,
+    "amd": {
+     "value": 262000,
+     "period": "Calendar 2025",
+     "basis": "reported",
+     "ref": 36,
+     "note": "Printed as 262 GWh. Chilled water is not included."
+    },
+    "walmart": null,
+    "anthropic": null,
+    "cisco": {
+     "value": 1404000,
+     "period": "FY2025, ended 2025-07-26",
+     "basis": "reported",
+     "ref": 42,
+     "note": "Printed as 1,404 GWh. The report for fiscal 2026 is not out yet."
+    },
+    "palantir": null,
+    "costco": null,
+    "paloalto": {
+     "value": 71177,
+     "period": "FY2025, ended 2025-07-31",
+     "basis": "reported",
+     "ref": 49,
+     "note": "Printed as 256,237 GJ, total electricity consumption. The index of the same report calls it an estimate from floor area and says that it is for rented data centers, so the scope is not fully clear."
+    },
+    "intel": {
+     "value": 10159824,
+     "period": "Calendar 2025",
+     "basis": "reported",
+     "ref": 51,
+     "note": "Printed as 10,159,823,820 kWh."
+    },
+    "ti": {
+     "value": 3569256,
+     "period": "2025",
+     "basis": "reported",
+     "ref": 53,
+     "note": null
+    },
+    "crowdstrike": null,
+    "netflix": {
+     "value": 168425,
+     "period": "2025",
+     "basis": "reported",
+     "ref": 58,
+     "note": "Purchased grid electricity. The electricity that AWS uses for Netflix is not in this figure."
+    },
+    "amgen": {
+     "value": 377944,
+     "period": "2024, calendar year",
+     "basis": "reported",
+     "ref": 60,
+     "note": "Bought electricity only. Amgen also makes electricity in its own plants."
+    },
+    "applied": null,
+    "linde": {
+     "value": 42674000,
+     "period": "2025",
+     "basis": "reported",
+     "ref": 64,
+     "note": "Electricity that Linde buys. Sites where the customer pays the power bill are not in the figure."
+    },
+    "lam": null,
+    "kla": {
+     "value": 277292,
+     "period": "2025",
+     "basis": "reported",
+     "ref": 69,
+     "note": "Electricity that KLA bought. Its own solar panels gave another 54.01 MWh."
+    },
+    "qualcomm": {
+     "value": 702802.29,
+     "period": "FY2024, ended 2024-09-29",
+     "basis": "reported",
+     "ref": 72,
+     "note": "Purchased electricity only. Qualcomm made 60,743.89 MWh more itself, most of it with gas. The report for FY2025 prints three parts and no total."
+    },
+    "adi": {
+     "value": 663000,
+     "period": "FY2025, ended 2025-11-01",
+     "basis": "reported",
+     "ref": 75,
+     "note": "The report prints 663 GWh. It includes the plant in Penang, which ADI sold in May 2026."
+    },
+    "marvell": {
+     "value": 76567,
+     "period": "FY2026, ended 2026-01-31",
+     "basis": "reported",
+     "ref": 78,
+     "note": null
+    },
+    "seagate": {
+     "value": 1612032,
+     "period": "Calendar year 2025",
+     "basis": "reported",
+     "ref": 81,
+     "note": "Purchased electricity only. On-site solar and chilled water come on top."
+    },
+    "wdc": {
+     "value": 1449700,
+     "period": "FY2025, ended 2025-06-27",
+     "basis": "reported",
+     "ref": 83,
+     "note": "The report prints 1,449.7 GWh. The climate disclosure prints 1,449,680,851 kWh."
+    },
+    "ibm": {
+     "value": 1794000,
+     "period": "2025",
+     "basis": "reported",
+     "ref": 86,
+     "note": null
+    },
+    "arista": null,
+    "oracle": {
+     "value": 8707819,
+     "period": "FY2026",
+     "basis": "reported",
+     "ref": 91,
+     "note": "The report gives this figure as renewable electricity and says that it covers 100% of the use."
+    },
+    "amphenol": {
+     "value": 1117542,
+     "period": "2025",
+     "basis": "reported",
+     "ref": 93,
+     "note": "Electricity that Amphenol bought for 321 sites. The sites also made 6,290 MWh themselves."
+    },
+    "accenture": {
+     "value": 342349,
+     "period": "FY2026, ended 2026-08-31",
+     "basis": "reported",
+     "ref": 97,
+     "note": "Offices only. All of it counts as renewable. Other office energy of 20,032 MWh is not in this figure."
     }
    }
   },
@@ -346,7 +1214,42 @@
      "basis": null,
      "ref": null,
      "note": "The impact report was not available to automated readers in December 2026."
-    }
+    },
+    "broadcom": null,
+    "micron": null,
+    "spacex": null,
+    "amd": null,
+    "walmart": null,
+    "anthropic": null,
+    "cisco": null,
+    "palantir": null,
+    "costco": null,
+    "paloalto": null,
+    "intel": null,
+    "ti": null,
+    "crowdstrike": null,
+    "netflix": {
+     "value": 68731,
+     "period": "2025",
+     "basis": "reported",
+     "ref": 58,
+     "note": "Only the Open Connect servers in rented data centers. Netflix says this is about one tenth of the data center electricity of Open Connect and AWS together."
+    },
+    "amgen": null,
+    "applied": null,
+    "linde": null,
+    "lam": null,
+    "kla": null,
+    "qualcomm": null,
+    "adi": null,
+    "marvell": null,
+    "seagate": null,
+    "wdc": null,
+    "ibm": null,
+    "arista": null,
+    "oracle": null,
+    "amphenol": null,
+    "accenture": null
    }
   },
   {
@@ -354,7 +1257,7 @@
    "name": "Research and development",
    "unit": "USD/year",
    "what": "Research and development cost in the last complete fiscal year, from the income statement.",
-   "caveat": "The fiscal years end on different dates. The companies do not put the same costs here. Microsoft, for example, includes infrastructure for AI training. Amazon has no such line.",
+   "caveat": "The fiscal years end on different dates. The companies do not put the same costs here. Microsoft, for example, includes infrastructure for AI training. Amazon, Walmart, Costco and Anthropic have no such figure here.",
    "values": {
     "apple": {
      "value": 45765000000,
@@ -403,6 +1306,191 @@
      "period": "FY2025, ended 2025-12-31",
      "basis": "reported",
      "ref": 6,
+     "note": null
+    },
+    "broadcom": {
+     "value": 11826000000,
+     "period": "FY2026, ended 2026-11-01",
+     "basis": "reported",
+     "ref": 28,
+     "note": null
+    },
+    "micron": {
+     "value": 5650000000,
+     "period": "FY2026, ended 2026-09-03",
+     "basis": "reported",
+     "ref": 32,
+     "note": null
+    },
+    "spacex": {
+     "value": 8643000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 33,
+     "note": null
+    },
+    "amd": {
+     "value": 8091000000,
+     "period": "FY2025, ended 2025-12-27",
+     "basis": "reported",
+     "ref": 35,
+     "note": null
+    },
+    "walmart": null,
+    "anthropic": null,
+    "cisco": {
+     "value": 9563000000,
+     "period": "FY2026, ended 2026-07-25",
+     "basis": "reported",
+     "ref": 41,
+     "note": null
+    },
+    "palantir": {
+     "value": 557677000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 44,
+     "note": null
+    },
+    "costco": null,
+    "paloalto": {
+     "value": 2552000000,
+     "period": "FY2026, ended 2026-07-31",
+     "basis": "reported",
+     "ref": 48,
+     "note": null
+    },
+    "intel": {
+     "value": 13774000000,
+     "period": "FY2025, ended 2025-12-27",
+     "basis": "reported",
+     "ref": 50,
+     "note": null
+    },
+    "ti": {
+     "value": 2083000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 52,
+     "note": null
+    },
+    "crowdstrike": {
+     "value": 1384770000,
+     "period": "FY2026, ended 2026-01-31",
+     "basis": "reported",
+     "ref": 55,
+     "note": null
+    },
+    "netflix": {
+     "value": 3391390000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 57,
+     "note": "The income statement calls this line \"Technology and development\"."
+    },
+    "amgen": {
+     "value": 7272000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 59,
+     "note": null
+    },
+    "applied": {
+     "value": 4184000000,
+     "period": "FY2026, ended 2026-10-25",
+     "basis": "reported",
+     "ref": 61,
+     "note": null
+    },
+    "linde": {
+     "value": 147000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 63,
+     "note": null
+    },
+    "lam": {
+     "value": 2375873000,
+     "period": "FY2026, ended 2026-06-28",
+     "basis": "reported",
+     "ref": 65,
+     "note": null
+    },
+    "kla": {
+     "value": 1532118000,
+     "period": "FY2026, ended 2026-06-30",
+     "basis": "reported",
+     "ref": 68,
+     "note": null
+    },
+    "qualcomm": {
+     "value": 10207000000,
+     "period": "FY2026, ended 2026-09-27",
+     "basis": "reported",
+     "ref": 71,
+     "note": null
+    },
+    "adi": {
+     "value": 2084560000,
+     "period": "FY2026, ended 2026-10-31",
+     "basis": "reported",
+     "ref": 74,
+     "note": null
+    },
+    "marvell": {
+     "value": 2075200000,
+     "period": "FY2026, ended 2026-01-31",
+     "basis": "reported",
+     "ref": 77,
+     "note": null
+    },
+    "seagate": {
+     "value": 755000000,
+     "period": "FY2026, ended 2026-07-03",
+     "basis": "reported",
+     "ref": 80,
+     "note": "The report calls this line product development."
+    },
+    "wdc": {
+     "value": 1161000000,
+     "period": "FY2026, ended 2026-07-03",
+     "basis": "reported",
+     "ref": 82,
+     "note": null
+    },
+    "ibm": {
+     "value": 8316000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 85,
+     "note": null
+    },
+    "arista": {
+     "value": 1237300000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 88,
+     "note": null
+    },
+    "oracle": {
+     "value": 10272000000,
+     "period": "FY2026, ended 2026-05-31",
+     "basis": "reported",
+     "ref": 90,
+     "note": null
+    },
+    "amphenol": {
+     "value": 647000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 94,
+     "note": "The report prints 647.0 million for the development of new products and processes."
+    },
+    "accenture": {
+     "value": 1011258000,
+     "period": "FY2026, ended 2026-08-31",
+     "basis": "reported",
+     "ref": 95,
      "note": null
     }
    }
@@ -462,7 +1550,114 @@
      "basis": null,
      "ref": 6,
      "note": "Item 2 lists eight main factories but gives no floor area."
-    }
+    },
+    "broadcom": {
+     "value": 6465985,
+     "period": "At 2025-11-02",
+     "basis": "reported",
+     "ref": 30,
+     "note": "Only sites above 100,000 square feet: 3,848,594 owned and 2,617,391 leased. The filing for FY2026 no longer prints this table."
+    },
+    "micron": null,
+    "spacex": null,
+    "amd": {
+     "value": 6800000,
+     "period": "At 2025-12-27",
+     "basis": "reported",
+     "ref": 35,
+     "note": "The filing says approximately 6.8 million: 5.4 million leased and 1.4 million owned."
+    },
+    "walmart": {
+     "value": 1056829000,
+     "period": "At 2026-01-31",
+     "basis": "reported",
+     "ref": 37,
+     "note": "Gross retail space of 10,955 stores and clubs. Distribution facilities and offices are not included."
+    },
+    "anthropic": null,
+    "cisco": {
+     "value": 16000000,
+     "period": "2026, undated page",
+     "basis": "reported",
+     "ref": 43,
+     "note": "Approximate. Global real estate, owned and leased."
+    },
+    "palantir": null,
+    "costco": {
+     "value": 138700000,
+     "period": "At 2026-08-30",
+     "basis": "reported",
+     "ref": 46,
+     "note": "Operating floor space of the 939 warehouses. The 33.6 million square feet of distribution and logistics facilities are not included."
+    },
+    "paloalto": null,
+    "intel": {
+     "value": 65000000,
+     "period": "At 2025-12-27",
+     "basis": "reported",
+     "ref": 50,
+     "note": "Major facilities, printed in millions: 60 owned and 5 leased."
+    },
+    "ti": {
+     "value": 30600000,
+     "period": "2025-12-31",
+     "basis": "reported",
+     "ref": 54,
+     "note": "The report prints about 17.8 million in the United States and 12.8 million outside. This is their sum."
+    },
+    "crowdstrike": null,
+    "netflix": null,
+    "amgen": null,
+    "applied": {
+     "value": 17700000,
+     "period": "2026-10-25",
+     "basis": "reported",
+     "ref": 62,
+     "note": "About 11.2 million square feet owned plus about 6.5 million leased."
+    },
+    "linde": null,
+    "lam": null,
+    "kla": {
+     "value": 7128618,
+     "period": "2025-06-30",
+     "basis": "reported",
+     "ref": 70,
+     "note": "Owned and leased space. The report for FY2026 does not print the floor area."
+    },
+    "qualcomm": {
+     "value": 15700000,
+     "period": "FY2024, ended 2024-09-29",
+     "basis": "reported",
+     "ref": 72,
+     "note": "The document prints \"approximately 15.7 million\": offices, laboratories and data center space."
+    },
+    "adi": null,
+    "marvell": null,
+    "seagate": {
+     "value": 9800000,
+     "period": "2026-07-03",
+     "basis": "reported",
+     "ref": 80,
+     "note": "About 9.8 million square feet, owned or leased."
+    },
+    "wdc": null,
+    "ibm": {
+     "value": 39000000,
+     "period": "2025-12-31",
+     "basis": "reported",
+     "ref": 87,
+     "note": "Approximate. Owned and leased space, with offices, factories and cloud centers."
+    },
+    "arista": null,
+    "oracle": null,
+    "amphenol": {
+     "value": 35000000,
+     "period": "2025-12-31",
+     "basis": "reported",
+     "ref": 94,
+     "note": "Factories only; the report says approximately 35 million."
+    },
+    "accenture": null
    }
   },
   {
@@ -520,7 +1715,36 @@
      "basis": null,
      "ref": 6,
      "note": "Item 2 gives no floor area."
-    }
+    },
+    "broadcom": null,
+    "micron": null,
+    "spacex": null,
+    "amd": null,
+    "walmart": null,
+    "anthropic": null,
+    "cisco": null,
+    "palantir": null,
+    "costco": null,
+    "paloalto": null,
+    "intel": null,
+    "ti": null,
+    "crowdstrike": null,
+    "netflix": null,
+    "amgen": null,
+    "applied": null,
+    "linde": null,
+    "lam": null,
+    "kla": null,
+    "qualcomm": null,
+    "adi": null,
+    "marvell": null,
+    "seagate": null,
+    "wdc": null,
+    "ibm": null,
+    "arista": null,
+    "oracle": null,
+    "amphenol": null,
+    "accenture": null
    }
   },
   {
@@ -578,7 +1802,36 @@
      "basis": null,
      "ref": 6,
      "note": "Item 2 gives no floor area."
-    }
+    },
+    "broadcom": null,
+    "micron": null,
+    "spacex": null,
+    "amd": null,
+    "walmart": null,
+    "anthropic": null,
+    "cisco": null,
+    "palantir": null,
+    "costco": null,
+    "paloalto": null,
+    "intel": null,
+    "ti": null,
+    "crowdstrike": null,
+    "netflix": null,
+    "amgen": null,
+    "applied": null,
+    "linde": null,
+    "lam": null,
+    "kla": null,
+    "qualcomm": null,
+    "adi": null,
+    "marvell": null,
+    "seagate": null,
+    "wdc": null,
+    "ibm": null,
+    "arista": null,
+    "oracle": null,
+    "amphenol": null,
+    "accenture": null
    }
   },
   {
@@ -636,7 +1889,36 @@
      "basis": null,
      "ref": null,
      "note": "This measure covers only the three large public clouds."
-    }
+    },
+    "broadcom": null,
+    "micron": null,
+    "spacex": null,
+    "amd": null,
+    "walmart": null,
+    "anthropic": null,
+    "cisco": null,
+    "palantir": null,
+    "costco": null,
+    "paloalto": null,
+    "intel": null,
+    "ti": null,
+    "crowdstrike": null,
+    "netflix": null,
+    "amgen": null,
+    "applied": null,
+    "linde": null,
+    "lam": null,
+    "kla": null,
+    "qualcomm": null,
+    "adi": null,
+    "marvell": null,
+    "seagate": null,
+    "wdc": null,
+    "ibm": null,
+    "arista": null,
+    "oracle": null,
+    "amphenol": null,
+    "accenture": null
    }
   },
   {
@@ -694,7 +1976,36 @@
      "basis": null,
      "ref": null,
      "note": "This measure covers only the three large public clouds."
-    }
+    },
+    "broadcom": null,
+    "micron": null,
+    "spacex": null,
+    "amd": null,
+    "walmart": null,
+    "anthropic": null,
+    "cisco": null,
+    "palantir": null,
+    "costco": null,
+    "paloalto": null,
+    "intel": null,
+    "ti": null,
+    "crowdstrike": null,
+    "netflix": null,
+    "amgen": null,
+    "applied": null,
+    "linde": null,
+    "lam": null,
+    "kla": null,
+    "qualcomm": null,
+    "adi": null,
+    "marvell": null,
+    "seagate": null,
+    "wdc": null,
+    "ibm": null,
+    "arista": null,
+    "oracle": null,
+    "amphenol": null,
+    "accenture": null
    }
   },
   {
@@ -752,7 +2063,36 @@
      "basis": null,
      "ref": null,
      "note": "This measure covers only the three large public clouds."
-    }
+    },
+    "broadcom": null,
+    "micron": null,
+    "spacex": null,
+    "amd": null,
+    "walmart": null,
+    "anthropic": null,
+    "cisco": null,
+    "palantir": null,
+    "costco": null,
+    "paloalto": null,
+    "intel": null,
+    "ti": null,
+    "crowdstrike": null,
+    "netflix": null,
+    "amgen": null,
+    "applied": null,
+    "linde": null,
+    "lam": null,
+    "kla": null,
+    "qualcomm": null,
+    "adi": null,
+    "marvell": null,
+    "seagate": null,
+    "wdc": null,
+    "ibm": null,
+    "arista": null,
+    "oracle": null,
+    "amphenol": null,
+    "accenture": null
    }
   },
   {
@@ -810,13 +2150,216 @@
      "basis": "reported",
      "ref": 6,
      "note": null
+    },
+    "broadcom": {
+     "value": 31000,
+     "period": "At 2026-11-01",
+     "basis": "reported",
+     "ref": 31,
+     "note": "The filing prints \"approximately 31,000\"."
+    },
+    "micron": {
+     "value": 61000,
+     "period": "At 2026-09-03",
+     "basis": "reported",
+     "ref": 32,
+     "note": "The filing says \"approximately 61,000\"."
+    },
+    "spacex": {
+     "value": 22000,
+     "period": "2026-03-31",
+     "basis": "reported",
+     "ref": 33,
+     "note": "The prospectus says \"over 22,000\"."
+    },
+    "amd": {
+     "value": 31000,
+     "period": "At 2025-12-27",
+     "basis": "reported",
+     "ref": 35,
+     "note": "The filing says \"approximately 31,000\"."
+    },
+    "walmart": {
+     "value": 2100000,
+     "period": "At 2026-01-31",
+     "basis": "reported",
+     "ref": 37,
+     "note": "The filing says approximately 2.1 million."
+    },
+    "anthropic": {
+     "value": 5300,
+     "period": "2026-09-30",
+     "basis": "reported",
+     "ref": 39,
+     "note": "Approximate figure. It was about 940 on 2024-12-31."
+    },
+    "cisco": {
+     "value": 82400,
+     "period": "2026-07-25",
+     "basis": "reported",
+     "ref": 40,
+     "note": "Approximate."
+    },
+    "palantir": {
+     "value": 4429,
+     "period": "At 2025-12-31",
+     "basis": "reported",
+     "ref": 45,
+     "note": "Full-time employees."
+    },
+    "costco": {
+     "value": 355000,
+     "period": "At 2026-08-30",
+     "basis": "reported",
+     "ref": 46,
+     "note": null
+    },
+    "paloalto": {
+     "value": 21921,
+     "period": "2026-07-31",
+     "basis": "reported",
+     "ref": 47,
+     "note": null
+    },
+    "intel": {
+     "value": 85100,
+     "period": "At 2025-12-27",
+     "basis": "reported",
+     "ref": 50,
+     "note": "With the companies that Intel controls, such as Mobileye."
+    },
+    "ti": {
+     "value": 33000,
+     "period": "2025-12-31",
+     "basis": "reported",
+     "ref": 54,
+     "note": "The report says about 33,000."
+    },
+    "crowdstrike": {
+     "value": 10698,
+     "period": "At 2026-01-31",
+     "basis": "reported",
+     "ref": 56,
+     "note": "Full-time employees."
+    },
+    "netflix": {
+     "value": 16000,
+     "period": "2025-12-31",
+     "basis": "reported",
+     "ref": 57,
+     "note": "The report says approximately 16,000 full-time employees."
+    },
+    "amgen": {
+     "value": 31500,
+     "period": "At 2025-12-31",
+     "basis": "reported",
+     "ref": 59,
+     "note": "The filing says approximately 31,500."
+    },
+    "applied": {
+     "value": 41500,
+     "period": "2026-10-25",
+     "basis": "reported",
+     "ref": 62,
+     "note": "About 41,500 regular full-time employees in 25 countries."
+    },
+    "linde": {
+     "value": 65177,
+     "period": "2025-12-31",
+     "basis": "reported",
+     "ref": 63,
+     "note": null
+    },
+    "lam": {
+     "value": 23300,
+     "period": "2026-08-04",
+     "basis": "reported",
+     "ref": 66,
+     "note": "About 23,300 regular full-time employees. The slides of the company say about 22,400 on 2026-06-28."
+    },
+    "kla": {
+     "value": 17000,
+     "period": "2026-06-30",
+     "basis": "reported",
+     "ref": 67,
+     "note": "About 17,000 regular full-time employees. About 200 part-time and temporary workers are extra."
+    },
+    "qualcomm": {
+     "value": 57000,
+     "period": "At 2026-09-27",
+     "basis": "reported",
+     "ref": 73,
+     "note": "The filing prints \"approximately 57,000\" and includes part-time and temporary workers."
+    },
+    "adi": {
+     "value": 24800,
+     "period": "2026-10-31",
+     "basis": "reported",
+     "ref": 76,
+     "note": "The report says approximately 24,800; about 14,500 are engineers."
+    },
+    "marvell": {
+     "value": 7480,
+     "period": "At 2026-01-31",
+     "basis": "reported",
+     "ref": 79,
+     "note": null
+    },
+    "seagate": {
+     "value": 30000,
+     "period": "2026-07-03",
+     "basis": "reported",
+     "ref": 80,
+     "note": "About 30,000 full-time employees, about 25,000 of them in Asia."
+    },
+    "wdc": {
+     "value": 40000,
+     "period": "2026-07-03",
+     "basis": "reported",
+     "ref": 84,
+     "note": "About 40,000 people in 24 countries, about 88 % of them in Asia Pacific."
+    },
+    "ibm": {
+     "value": 264300,
+     "period": "2025-12-31",
+     "basis": "reported",
+     "ref": 85,
+     "note": "IBM and wholly owned companies. Another 8,700 work in companies that IBM owns in part."
+    },
+    "arista": {
+     "value": 5115,
+     "period": "2025-12-31",
+     "basis": "reported",
+     "ref": 89,
+     "note": "Approximate, full-time employees."
+    },
+    "oracle": {
+     "value": 141000,
+     "period": "2026-05-31",
+     "basis": "reported",
+     "ref": 90,
+     "note": "Approximate count of full-time employees."
+    },
+    "amphenol": {
+     "value": 170000,
+     "period": "2025-12-31",
+     "basis": "reported",
+     "ref": 94,
+     "note": "The report says approximately 170,000. The CommScope business is not included."
+    },
+    "accenture": {
+     "value": 814000,
+     "period": "At 2026-08-31",
+     "basis": "reported",
+     "ref": 96,
+     "note": "The report gives a rounded number."
     }
    }
   }
  ],
  "recommended": {
-  "ground": "property-net-autumn-2026",
-  "why": "All seven companies report this line under the same accounting rules, and the dates are within 30 days of each other. It shows what stands on the ground, not what was bought in one year. The annual-report version (property-net) has the same definition, but its dates differ by almost nine months: it puts Microsoft above Alphabet, and the same-date figures put Alphabet above Microsoft. If the drawing must use annual reports only, use property-net. Limits: data centers under operating leases and suppliers are missing, and Amazon warehouses and Tesla factories are included. Amazon has about 26 times the amount of NVIDIA, so make the area of the ground proportional, not the side."
+  "ground": "revenue",
+  "why": "All companies of the index report this line, and it does not depend on what kind of work a company does. The smallest and the largest differ by a factor of about 160, so the area of the ground shows it, not the side."
  },
  "refs": [
   {
@@ -1052,6 +2595,510 @@
    "date": "2026-12",
    "supports": "Number of regions, zones and network edge locations",
    "opened": true
+  },
+  {
+   "title": "Alphabet Form 10-K for fiscal year 2025",
+   "publisher": "Alphabet",
+   "url": "https://s206.q4cdn.com/479360582/files/doc_financials/2025/q4/GOOG-10-K-2025.pdf",
+   "kind": "filing",
+   "date": "2026-02"
+  },
+  {
+   "title": "NVIDIA Form 10-K for fiscal year 2026",
+   "publisher": "NVIDIA / SEC",
+   "url": "https://investor.nvidia.com/files/doc_financials/2026/q4/10K-NVDA.pdf",
+   "kind": "filing",
+   "date": "2026-02"
+  },
+  {
+   "title": "Company facts from 10-K and 10-Q filings, Broadcom Inc.",
+   "publisher": "US SEC",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001730168.json",
+   "kind": "filing",
+   "date": "2026-12"
+  },
+  {
+   "title": "2025 Corporate Responsibility Report",
+   "publisher": "Broadcom",
+   "url": "https://docs.broadcom.com/doc/corporate-responsibility-report",
+   "kind": "report",
+   "date": "2026"
+  },
+  {
+   "title": "Form 10-K, fiscal year 2025 (copy)",
+   "publisher": "Broadcom, copy in the lobby register of the German parliament",
+   "url": "https://www.lobbyregister.bundestag.de/media/b1/46/726802/form-10k.pdf",
+   "kind": "filing",
+   "date": "2025-12"
+  },
+  {
+   "title": "Form 10-K, fiscal year 2026 (copy)",
+   "publisher": "Broadcom, copy on StockTitan",
+   "url": "https://www.stocktitan.net/sec-filings/AVGO/10-k-broadcom-inc-files-annual-report-b5d8a51b57b5.html",
+   "kind": "filing",
+   "date": "2026-12"
+  },
+  {
+   "title": "Form 10-K for fiscal year 2026",
+   "publisher": "Micron",
+   "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/ar/2026-Q4-10-K-As-Filed.pdf",
+   "kind": "filing",
+   "date": "2026-10"
+  },
+  {
+   "title": "Preliminary prospectus (Form S-1/A)",
+   "publisher": "Space Exploration Technologies Corp.",
+   "url": "https://www.fidelity.com/bin-public/600_Fidelity_Institutional/fidelityinstitutional/Application/AP154833/documents/clients/SPCXLV/SPCXLVred.pdf",
+   "kind": "filing",
+   "date": "2026-06"
+  },
+  {
+   "title": "SEC company facts for CIK 1181412",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001181412.json",
+   "kind": "filing",
+   "date": "2026"
+  },
+  {
+   "title": "Form 10-K for fiscal year 2025",
+   "publisher": "AMD",
+   "url": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-26-000018/0000002488-26-000018.pdf",
+   "kind": "filing",
+   "date": "2026-02"
+  },
+  {
+   "title": "Corporate responsibility data tables",
+   "publisher": "AMD",
+   "url": "https://www.amd.com/en/corporate/corporate-responsibility/cr-data-tables.html",
+   "kind": "report",
+   "date": "2026"
+  },
+  {
+   "title": "Annual Report on Form 10-K for the fiscal year 2026",
+   "publisher": "Walmart Inc.",
+   "url": "https://stock.walmart.com/sec-filings/all-sec-filings/content/0000104169-26-000055/0000104169-26-000055.pdf",
+   "kind": "filing",
+   "date": "2026-03"
+  },
+  {
+   "title": "Final prospectus (Form 424B4), financial tables",
+   "publisher": "Anthropic",
+   "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0002130357/e2258125-f356-4c8e-9794-94f6d90ea0d2.xls",
+   "kind": "filing",
+   "date": "2026-11"
+  },
+  {
+   "title": "Prospectus for the public offer in the European Economic Area",
+   "publisher": "Anthropic",
+   "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0002130357/eb11f186-c68e-4faa-8cab-a39bfe61632a.pdf",
+   "kind": "filing",
+   "date": "2026-11"
+  },
+  {
+   "title": "Cisco Form 10-K for fiscal year 2026",
+   "publisher": "Cisco / SEC",
+   "url": "https://s21.q4cdn.com/812015656/files/doc_financials/2026/q4/028fbac9-c5ba-409b-83ce-dfee9c17fdbc.pdf",
+   "kind": "filing",
+   "date": "2026-09"
+  },
+  {
+   "title": "Cisco company facts, XBRL data of the annual report",
+   "publisher": "SEC",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000858877.json",
+   "kind": "filing",
+   "date": "2026-09"
+  },
+  {
+   "title": "Purpose Reporting Hub: data and assurance",
+   "publisher": "Cisco",
+   "url": "https://www.cisco.com/c/m/en_us/about/purpose/reporting-hub/governance/data-and-assurance.html",
+   "kind": "report",
+   "date": "2025"
+  },
+  {
+   "title": "Purpose Reporting Hub: clean energy",
+   "publisher": "Cisco",
+   "url": "https://www.cisco.com/c/m/en_us/about/purpose/reporting-hub/energy-and-sustainability/clean-energy.html",
+   "kind": "report",
+   "date": "2026"
+  },
+  {
+   "title": "Company facts from 10-K and 10-Q filings, Palantir Technologies",
+   "publisher": "US SEC",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001321655.json",
+   "kind": "filing",
+   "date": "2026-11"
+  },
+  {
+   "title": "Annual report 2025, form 10-K",
+   "publisher": "Palantir",
+   "url": "https://investors.palantir.com/files/2025%20FY%20PLTR%2010-K.pdf",
+   "kind": "filing",
+   "date": "2026-02"
+  },
+  {
+   "title": "2026 Annual Report, with Form 10-K",
+   "publisher": "Costco Wholesale Corporation",
+   "url": "https://s201.q4cdn.com/287523651/files/doc_financials/2026/ar/COST-2026-Annual-Report-Final.pdf",
+   "kind": "filing",
+   "date": "2026-12"
+  },
+  {
+   "title": "Palo Alto Networks Form 10-K for fiscal year 2026",
+   "publisher": "Palo Alto Networks / Tel Aviv Stock Exchange",
+   "url": "https://mayafiles.tase.co.il/rpdf/1770001-1771000/P1770274-00.pdf",
+   "kind": "filing",
+   "date": "2026-09"
+  },
+  {
+   "title": "Palo Alto Networks company facts, XBRL data of the annual report",
+   "publisher": "SEC",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
+   "kind": "filing",
+   "date": "2026-09"
+  },
+  {
+   "title": "Corporate responsibility report, fiscal 2025",
+   "publisher": "Palo Alto Networks",
+   "url": "https://www.paloaltonetworks.com/content/dam/pan/en_US/assets/pdf/corporate/panw-fy25-cr-report.pdf",
+   "kind": "report",
+   "date": "2025"
+  },
+  {
+   "title": "Form 10-K for fiscal year 2025",
+   "publisher": "Intel",
+   "url": "https://www.intc.com/filings-reports/annual-reports/content/0000050863-26-000011/0000050863-26-000011.pdf",
+   "kind": "filing",
+   "date": "2026-01"
+  },
+  {
+   "title": "Independent assurance statement for 2025",
+   "publisher": "Apex Companies for Intel",
+   "url": "https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2026-06/assurance-statement-2025.pdf",
+   "kind": "report",
+   "date": "2026-06"
+  },
+  {
+   "title": "Company facts, CIK 0000097476",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000097476.json",
+   "kind": "filing",
+   "date": "2026-02"
+  },
+  {
+   "title": "2025 Corporate Citizenship Report",
+   "publisher": "Texas Instruments",
+   "url": "https://www.ti.com/lit/ml/szzo174b/szzo174b.pdf",
+   "kind": "report",
+   "date": "2026"
+  },
+  {
+   "title": "2025 Annual Report on Form 10-K",
+   "publisher": "Texas Instruments",
+   "url": "https://investor.ti.com/static-files/7a676084-0b6d-479d-80bb-b193f27135f4",
+   "kind": "filing",
+   "date": "2026-02"
+  },
+  {
+   "title": "Company facts from 10-K and 10-Q filings, CrowdStrike Holdings",
+   "publisher": "US SEC",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
+   "kind": "filing",
+   "date": "2026-11"
+  },
+  {
+   "title": "Annual report for fiscal year 2026, form 10-K (copy)",
+   "publisher": "CrowdStrike, copy on CompaniesMarketCap",
+   "url": "https://companiesmarketcap.com/cad/crowdstrike/sec-reports-10k/0001535527-26-000010/",
+   "kind": "filing",
+   "date": "2026-03"
+  },
+  {
+   "title": "Annual Report on Form 10-K for 2025",
+   "publisher": "Netflix, Inc.",
+   "url": "https://s22.q4cdn.com/959853165/files/doc_financials/2025/ar/99482238-46b2-4d0d-b292-40e6781bdf03.pdf",
+   "kind": "filing",
+   "date": "2026-01"
+  },
+  {
+   "title": "2025 Environmental, Social and Governance Report",
+   "publisher": "Netflix, Inc.",
+   "url": "https://s22.q4cdn.com/959853165/files/doc_downloads/2026/6/2025-Netflix-Environmental-Social-Governance-Report.pdf",
+   "kind": "report",
+   "date": "2026-06"
+  },
+  {
+   "title": "2025 Annual Report, letter and Form 10-K",
+   "publisher": "Amgen Inc.",
+   "url": "https://www.amgen.com/-/media/Themes/CorporateAffairs/amgen-com/amgen-com/downloads/investors/2025-annual-report-letter-and-10k.pdf",
+   "kind": "filing",
+   "date": "2026-02"
+  },
+  {
+   "title": "CDP Corporate Questionnaire 2025",
+   "publisher": "Amgen Inc.",
+   "url": "https://www.amgen.com/responsibility/reporting-and-metrics/-/media/Themes/CorporateAffairs/amgen-com/amgen-com/downloads/responsibility/amgen-cdp-2025.pdf",
+   "kind": "report",
+   "date": "2025"
+  },
+  {
+   "title": "Company facts from 10-K and 10-Q filings, CIK 0000006951",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json",
+   "kind": "filing",
+   "date": "2026-12"
+  },
+  {
+   "title": "Form 10-K, fiscal year 2026 (copy)",
+   "publisher": "Applied Materials, copy at StockTitan",
+   "url": "https://www.stocktitan.net/sec-filings/AMAT/10-k-applied-materials-inc-de-files-annual-report-984c656f098d.html",
+   "kind": "filing",
+   "date": "2026-12"
+  },
+  {
+   "title": "2025 Annual Report to Shareholders with Form 10-K",
+   "publisher": "Linde plc",
+   "url": "https://assets.linde.com/-/media/global/corporate/corporate/documents/investors/full-year-financial-reports/2025-annual-report-to-shareholders.pdf",
+   "kind": "filing",
+   "date": "2026-02"
+  },
+  {
+   "title": "2025 Sustainable Development Report",
+   "publisher": "Linde plc",
+   "url": "https://assets.linde.com/-/media/global/corporate/corporate/documents/sustainable-development/2025-sustainable-development-report.pdf",
+   "kind": "report",
+   "date": "2026-06"
+  },
+  {
+   "title": "Company facts from 10-K and 10-Q filings, CIK 0000707549",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000707549.json",
+   "kind": "filing",
+   "date": "2026-08"
+  },
+  {
+   "title": "Form 10-K, fiscal year 2026 (copy)",
+   "publisher": "Lam Research, copy at StockTitan",
+   "url": "https://www.stocktitan.net/sec-filings/LRCX/10-k-lam-research-corp-files-annual-report-540ab6d528eb.html",
+   "kind": "filing",
+   "date": "2026-08"
+  },
+  {
+   "title": "Form 10-K, fiscal year 2026",
+   "publisher": "KLA",
+   "url": "https://ir.kla.com/sec-filings/annual-reports/content/0000319201-26-000027/0000319201-26-000027.pdf",
+   "kind": "filing",
+   "date": "2026-08"
+  },
+  {
+   "title": "Company facts from 10-K and 10-Q filings, CIK 0000319201",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000319201.json",
+   "kind": "filing",
+   "date": "2026-10"
+  },
+  {
+   "title": "CDP 2026 climate answers",
+   "publisher": "KLA",
+   "url": "https://www.kla.com/wp-content/uploads/KLA-2026-CDP-Report.pdf",
+   "kind": "report",
+   "date": "2026"
+  },
+  {
+   "title": "Form 10-K, fiscal year 2025",
+   "publisher": "KLA",
+   "url": "https://ir.kla.com/sec-filings/annual-reports/content/0000319201-25-000024/0000319201-25-000024.pdf",
+   "kind": "filing",
+   "date": "2025-08"
+  },
+  {
+   "title": "Company facts from 10-K and 10-Q filings, QUALCOMM Incorporated",
+   "publisher": "US SEC",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000804328.json",
+   "kind": "filing",
+   "date": "2026-11"
+  },
+  {
+   "title": "2025 CDP survey response",
+   "publisher": "Qualcomm",
+   "url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/qualcomm-2025-cdp-survey-response.pdf",
+   "kind": "report",
+   "date": "2025"
+  },
+  {
+   "title": "Form 10-K, fiscal year 2026",
+   "publisher": "Qualcomm",
+   "url": "https://s204.q4cdn.com/645488518/files/content_files/QCOM-09-27-26-10-K_Final-v2-IR.pdf",
+   "kind": "filing",
+   "date": "2026-11"
+  },
+  {
+   "title": "Company facts, CIK 0000006281",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000006281.json",
+   "kind": "filing",
+   "date": "2026-11"
+  },
+  {
+   "title": "2025 ESG Report",
+   "publisher": "Analog Devices",
+   "url": "https://www.analog.com/media/en/company-csr/2025-esg-report.pdf",
+   "kind": "report",
+   "date": "2026-07"
+  },
+  {
+   "title": "2026 Annual Report on Form 10-K",
+   "publisher": "Analog Devices",
+   "url": "https://investor.analog.com/static-files/8be4db8c-5ca1-4fe1-9f72-2a498228f414",
+   "kind": "filing",
+   "date": "2026-11"
+  },
+  {
+   "title": "Company facts from 10-K and 10-Q filings, Marvell Technology, Inc.",
+   "publisher": "US SEC",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001835632.json",
+   "kind": "filing",
+   "date": "2026-12"
+  },
+  {
+   "title": "FY26 Sustainability Report",
+   "publisher": "Marvell",
+   "url": "https://www.marvell.com/content/dam/marvell/en/company/assets/marvell-sustainability-report-fy26.pdf",
+   "kind": "report",
+   "date": "2026"
+  },
+  {
+   "title": "Form 10-K, fiscal year 2026",
+   "publisher": "Marvell",
+   "url": "https://investor.marvell.com/sec-filings/all-sec-filings/content/0001835632-26-000011/0001835632-26-000011.pdf",
+   "kind": "filing",
+   "date": "2026-03"
+  },
+  {
+   "title": "Annual report on Form 10-K, fiscal year 2026",
+   "publisher": "Seagate",
+   "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001137789/8fae36bc-7371-4f57-ba79-7b8d90eb6d2d.pdf",
+   "kind": "filing",
+   "date": "2026-08"
+  },
+  {
+   "title": "Independent assurance statement, calendar year 2025",
+   "publisher": "Apex Companies, for Seagate",
+   "url": "https://www.seagate.com/content/dam/seagate/assets/esg/resources/files/seagate-cy2025-assurance-statement_08212026.pdf",
+   "kind": "report",
+   "date": "2026-08"
+  },
+  {
+   "title": "Company facts of Western Digital (XBRL data of its annual reports)",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000106040.json",
+   "kind": "filing",
+   "date": "2026-08"
+  },
+  {
+   "title": "FY2025 Sustainability Report",
+   "publisher": "WD",
+   "url": "https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/collateral/cert/western-digital-FY2025-sustainability-report.pdf",
+   "kind": "report",
+   "date": "2025"
+  },
+  {
+   "title": "Annual report on Form 10-K, fiscal year 2026 (copy)",
+   "publisher": "Western Digital, copy at StockLight",
+   "url": "https://stocklight.com/stocks/us/nasdaq-wdc/western-digital-corporation/annual-reports/nasdaq-wdc-2026-10K-261282163.pdf",
+   "kind": "filing",
+   "date": "2026-08"
+  },
+  {
+   "title": "2025 Annual Report",
+   "publisher": "IBM",
+   "url": "https://www.ibm.com/downloads/documents/us-en/15db52348fc203a4",
+   "kind": "filing",
+   "date": "2026-02"
+  },
+  {
+   "title": "ESG data and policies",
+   "publisher": "IBM",
+   "url": "https://www.ibm.com/responsibility/data-and-policies",
+   "kind": "report",
+   "date": "2026"
+  },
+  {
+   "title": "Annual report on Form 10-K for 2025 (copy on the Fortune website)",
+   "publisher": "IBM",
+   "url": "https://fortune.com/company-assets/1656/quartr/annual-report-10-k-3bb7f-2026-02-24-09-20-08.pdf",
+   "kind": "filing",
+   "date": "2026-02"
+  },
+  {
+   "title": "Arista company facts, XBRL data of the annual report",
+   "publisher": "SEC",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001596532.json",
+   "kind": "filing",
+   "date": "2026-02"
+  },
+  {
+   "title": "Arista 2025 annual report and 2026 proxy statement",
+   "publisher": "Arista Networks",
+   "url": "https://s21.q4cdn.com/861911615/files/doc_financials/2025/ar/Arista-2026-Proxy-Statement-2025-Annual-Report-Bookmarked.pdf",
+   "kind": "filing",
+   "date": "2026-04"
+  },
+  {
+   "title": "Annual report on Form 10-K for fiscal 2026",
+   "publisher": "Oracle",
+   "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001341439/0723dfa7-be5f-4227-9da6-eff3cce376a8.pdf",
+   "kind": "filing",
+   "date": "2026-06"
+  },
+  {
+   "title": "Environmental and Social Impact FY26 Datasheet",
+   "publisher": "Oracle",
+   "url": "https://www.oracle.com/a/ocom/docs/social-impact-datasheet.pdf",
+   "kind": "report",
+   "date": "2026-10"
+  },
+  {
+   "title": "Company facts, CIK 0000820313",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000820313.json",
+   "kind": "filing",
+   "date": "2026-02"
+  },
+  {
+   "title": "2025 Sustainability Report",
+   "publisher": "Amphenol",
+   "url": "https://amphenol.com/docs/sustainability-report",
+   "kind": "report",
+   "date": "2026"
+  },
+  {
+   "title": "2025 Annual Report with Form 10-K",
+   "publisher": "Amphenol",
+   "url": "https://s21.q4cdn.com/564806605/files/doc_financials/2025/ar/3950aaf3-4fb4-4eb3-9f36-fa1294b5197e.pdf",
+   "kind": "filing",
+   "date": "2026-02"
+  },
+  {
+   "title": "Company facts from 10-K and 10-Q filings, Accenture plc",
+   "publisher": "US SEC",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001467373.json",
+   "kind": "filing",
+   "date": "2026-12"
+  },
+  {
+   "title": "Annual report 2026, form 10-K",
+   "publisher": "Accenture",
+   "url": "https://www.accenture.com/content/dam/accenture/final/accenture-com/document-fy27/q1/Accenture-2026-10K.pdf",
+   "kind": "filing",
+   "date": "2026-10"
+  },
+  {
+   "title": "Value Report 2026",
+   "publisher": "Accenture",
+   "url": "https://www.accenture.com/content/dam/accenture/final/accenture-com/document-fy27/q1/Accenture-Value-Report-2026.pdf",
+   "kind": "report",
+   "date": "2026"
   }
  ]
 }

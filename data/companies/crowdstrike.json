@@ -1,0 +1,1332 @@
+{
+ "id": "crowdstrike",
+ "name": "CrowdStrike",
+ "ticker": "CRWD",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "CrowdStrike head office",
+  "city": "Austin, Texas",
+  "lat": 30.2706,
+  "lon": -97.7397,
+  "ref": 0,
+  "note": "Rented floors in the Capitol Tower."
+ },
+ "summary": "CrowdStrike makes the Falcon security sensor and the cloud that reads its events; it stands on leased data center space and rented public cloud.",
+ "quirk": {
+  "text": "The compaction method that Apache Cassandra recommends for time-series data began at CrowdStrike, which gave the code to the project in 2016.",
+  "ref": 9
+ },
+ "figures": {
+  "revenue": {
+   "value": 4812005000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-01-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "capex": {
+   "value": 302108000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-01-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": "Cash paid for property and equipment."
+  },
+  "property-net": {
+   "value": 976331000,
+   "unit": "USD",
+   "period": "At 2026-01-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "research-development": {
+   "value": 1384770000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-01-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "employees": {
+   "value": 10698,
+   "unit": "people",
+   "period": "At 2026-01-31",
+   "basis": "reported",
+   "ref": 36,
+   "note": "Full-time employees."
+  },
+  "electricity-total": null,
+  "electricity-datacentres": null,
+  "floor-area-total": null
+ },
+ "components": [
+  {
+   "id": "energy-use",
+   "name": "Energy of leased sites",
+   "layer": "energy",
+   "what": "Energy that CrowdStrike uses in its leased offices and leased data centers. Computing is the largest part.",
+   "how": "The figure covers fuel, heat and electricity together. It does not cover the public cloud that CrowdStrike rents.",
+   "icon": "transformer",
+   "size": {
+    "value": 113305,
+    "unit": "MWh/year",
+    "measure": "Energy for Scope 1 and Scope 2 activities at leased offices and leased data centers",
+    "asOf": "FY2026, ended 2026-01-31",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 92078,
+     "unit": "MWh/year",
+     "measure": "The same energy, one year before",
+     "asOf": "FY2025, ended 2025-01-31",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 31103,
+     "unit": "t CO2e/year",
+     "measure": "Scope 2 emissions, location-based",
+     "asOf": "FY2026, ended 2026-01-31",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "rack-power-meters",
+     "why": "supply the readings"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "renewable-power",
+   "name": "Renewable power share",
+   "layer": "energy",
+   "what": "Part of the electricity at the leased data centers that comes from renewable sources.",
+   "how": "The landlords make this power on site, buy certificates or use other contracts. The share depends on the data that the landlords can supply.",
+   "icon": "solar",
+   "size": {
+    "value": 43.5,
+    "unit": "percent",
+    "measure": "Renewable share of the electricity at leased data centers",
+    "asOf": "FY2026, ended 2026-01-31",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "rack-power-meters",
+   "name": "Rack power meters",
+   "layer": "energy",
+   "what": "Meters in the power strips of the racks show how much electricity each leased site uses.",
+   "how": "Agents collect the readings all the time. Scripts take the data four times a day and add it up by rack, site and period.",
+   "icon": "plug",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "server-racks",
+     "why": "measure each rack"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "sensor-traffic",
+   "name": "Sensor event traffic",
+   "layer": "network",
+   "what": "The events that sensors on customer machines send to the cloud each day.",
+   "how": "Events come from endpoints, identity systems, cloud workloads, web software and networks. CrowdStrike programs pass messages as Protocol Buffers.",
+   "icon": "mast",
+   "size": {
+    "value": 4000000000000,
+    "unit": "events/day",
+    "measure": "Events in the platform each day; the release says \"nearly four trillion\"",
+    "asOf": "2026-09",
+    "basis": "reported",
+    "ref": 14
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "cloud-regions",
+     "why": "arrives at one region"
+    }
+   ],
+   "status": null,
+   "refs": [
+    14,
+    33
+   ]
+  },
+  {
+   "id": "cloud-regions",
+   "name": "Falcon cloud regions",
+   "layer": "network",
+   "what": "Separate Falcon clouds, each with its own API address: three for the US, one for Europe and two for the US government.",
+   "how": "A customer account lives in one region. The client library can find the correct region by itself, but not for the government regions. In November 2026 CrowdStrike also opened a cloud inside Saudi Arabia; the table of regions does not list it.",
+   "icon": "cloud",
+   "size": {
+    "value": 6,
+    "unit": "regions",
+    "measure": "API regions with their own base address in the developer documentation",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Saudi Arabia (center of the country)",
+     "lat": 24.0,
+     "lon": 45.0,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "public-cloud",
+     "why": "run on rented capacity"
+    },
+    {
+     "to": "leased-datacentres",
+     "why": "run on leased space"
+    },
+    {
+     "to": "server-racks",
+     "why": "run a part of Falcon"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "content-distribution",
+   "name": "Content delivery rings",
+   "layer": "network",
+   "what": "The system that sends new detection content to the sensors in steps. CrowdStrike built it after the outage of July 2024.",
+   "how": "New content goes out ring by ring, and live health signals guide each step. A customer can also stay on one content version. A central operations center watches the service.",
+   "icon": "repeater",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "channel-files",
+     "why": "delivers them in steps"
+    }
+   ],
+   "status": null,
+   "refs": [
+    23,
+    22,
+    3
+   ]
+  },
+  {
+   "id": "leased-datacentres",
+   "name": "Leased data center space",
+   "layer": "sites",
+   "what": "CrowdStrike owns no data center. It puts its own racks in space that it leases from others.",
+   "how": "The annual report says that the sites are in the United States and in Europe. It does not give the number of sites, the cities or the landlords.",
+   "icon": "datahall",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "energy-use",
+     "why": "powers the racks"
+    },
+    {
+     "to": "renewable-power",
+     "why": "part of their power"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    36
+   ]
+  },
+  {
+   "id": "public-cloud",
+   "name": "Rented public cloud",
+   "layer": "sites",
+   "what": "CrowdStrike also runs parts of Falcon in the cloud of others: mostly Amazon Web Services, and also Google Cloud.",
+   "how": "The size of the cloud contracts is not public. The commitments below also cover other things, such as advertising, equipment and consulting.",
+   "icon": "cloud",
+   "size": null,
+   "more": [
+    {
+     "value": 7099731000,
+     "unit": "USD",
+     "measure": "All fixed purchase commitments, for cloud and other things together",
+     "asOf": "2026-10-31",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 2770404000,
+     "unit": "USD",
+     "measure": "The same measure, nine months before",
+     "asOf": "2026-01-31",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    36,
+    3,
+    2,
+    8
+   ]
+  },
+  {
+   "id": "offices",
+   "name": "Offices",
+   "layer": "sites",
+   "what": "Offices that CrowdStrike leases directly. The map shows the head office and the cities with a certified green building.",
+   "how": "48 percent of the buildings have a LEED, BREEAM or ENERGY STAR certificate.",
+   "icon": "building",
+   "size": {
+    "value": 26,
+    "unit": "sites",
+    "measure": "Offices that the company leases directly",
+    "asOf": "FY2026, ended 2026-01-31",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 47618,
+     "unit": "square feet",
+     "measure": "Area of the leased head office in Austin; printed as \"approximately\"",
+     "asOf": "2026-01-31",
+     "basis": "reported",
+     "ref": 36
+    }
+   ],
+   "places": [
+    {
+     "name": "Austin, Texas",
+     "lat": 30.2672,
+     "lon": -97.7431,
+     "kind": "office"
+    },
+    {
+     "name": "Sunnyvale, California",
+     "lat": 37.3688,
+     "lon": -122.0363,
+     "kind": "office"
+    },
+    {
+     "name": "Arlington, Virginia",
+     "lat": 38.8816,
+     "lon": -77.091,
+     "kind": "office"
+    },
+    {
+     "name": "Minneapolis, Minnesota",
+     "lat": 44.9778,
+     "lon": -93.265,
+     "kind": "office"
+    },
+    {
+     "name": "London",
+     "lat": 51.5074,
+     "lon": -0.1278,
+     "kind": "office"
+    },
+    {
+     "name": "Reading, England",
+     "lat": 51.4543,
+     "lon": -0.9781,
+     "kind": "office"
+    },
+    {
+     "name": "Barcelona",
+     "lat": 41.3874,
+     "lon": 2.1686,
+     "kind": "office"
+    },
+    {
+     "name": "Bucharest",
+     "lat": 44.4268,
+     "lon": 26.1025,
+     "kind": "office"
+    },
+    {
+     "name": "Ramat Gan, Israel",
+     "lat": 32.0684,
+     "lon": 34.8248,
+     "kind": "office"
+    },
+    {
+     "name": "Pune, India",
+     "lat": 18.5204,
+     "lon": 73.8567,
+     "kind": "office"
+    },
+    {
+     "name": "Singapore",
+     "lat": 1.3521,
+     "lon": 103.8198,
+     "kind": "office"
+    },
+    {
+     "name": "Tokyo",
+     "lat": 35.6762,
+     "lon": 139.6503,
+     "kind": "office"
+    },
+    {
+     "name": "Sydney",
+     "lat": -33.8688,
+     "lon": 151.2093,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "energy-use",
+     "why": "powers the offices"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    1,
+    36
+   ]
+  },
+  {
+   "id": "own-equipment",
+   "name": "Own servers and equipment",
+   "layer": "hardware",
+   "what": "The servers and other computers that CrowdStrike owns, at the price that it paid.",
+   "how": "In one year, the figure grew from 756 million to 1,059 million USD. Machines that CrowdStrike has bought but does not use yet are not in it.",
+   "icon": "server",
+   "size": {
+    "value": 1058690000,
+    "unit": "USD",
+    "measure": "Data center and other computer equipment at cost, before depreciation",
+    "asOf": "2026-01-31",
+    "basis": "reported",
+    "ref": 36
+   },
+   "more": [
+    {
+     "value": 161900000,
+     "unit": "USD",
+     "measure": "Data center equipment that is bought but not yet in service",
+     "asOf": "2026-01-31",
+     "basis": "reported",
+     "ref": 36
+    },
+    {
+     "value": 1747003000,
+     "unit": "USD",
+     "measure": "All property and equipment at cost, before depreciation",
+     "asOf": "2026-01-31",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 1243559000,
+     "unit": "USD",
+     "measure": "All property and equipment after depreciation",
+     "asOf": "2026-10-31",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "public-cloud",
+     "why": "adds to own machines"
+    }
+   ],
+   "status": null,
+   "refs": [
+    36,
+    2
+   ]
+  },
+  {
+   "id": "server-racks",
+   "name": "Air-cooled server racks",
+   "layer": "hardware",
+   "what": "Racks with CrowdStrike servers in leased space. Air cools all of them.",
+   "how": "At the end of their life, partners shred the hard drives on site. The other parts are used again or recycled.",
+   "icon": "rack",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "leased-datacentres",
+     "why": "holds the racks"
+    },
+    {
+     "to": "own-equipment",
+     "why": "fills the racks"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    36
+   ]
+  },
+  {
+   "id": "rented-gpus",
+   "name": "Rented GPUs at CoreWeave",
+   "layer": "hardware",
+   "what": "GPU capacity in the cloud of CoreWeave for the SafeMind security models.",
+   "how": "CrowdStrike uses it for training and for the running models. The number of GPUs is not public.",
+   "icon": "chip",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    26
+   ]
+  },
+  {
+   "id": "falcon-sensor",
+   "name": "Falcon sensor",
+   "layer": "platform",
+   "what": "One program on each customer machine. It watches the system and stops attacks on Windows, macOS and Linux.",
+   "how": "On Windows, a small driver starts early and works in the kernel, while other parts run in user mode. On Kubernetes, a DaemonSet puts one sensor on each node.",
+   "icon": "shield",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "sensor-traffic",
+     "why": "sends events"
+    },
+    {
+     "to": "channel-files",
+     "why": "reads the content"
+    },
+    {
+     "to": "content-distribution",
+     "why": "updates the sensor"
+    }
+   ],
+   "status": null,
+   "refs": [
+    24,
+    25,
+    34
+   ]
+  },
+  {
+   "id": "channel-files",
+   "name": "Channel files",
+   "layer": "platform",
+   "what": "Small content files that tell the sensor what to look for, without a new sensor version.",
+   "how": "A rule engine in the sensor reads them. On 19 July 2024, a new file used input 21 when the sensor code supplied only 20, and Windows machines crashed.",
+   "icon": "code",
+   "size": {
+    "value": 21,
+    "unit": "input fields",
+    "measure": "Fields that the faulty template type defined; the sensor code supplied 20",
+    "asOf": "2024-07",
+    "basis": "reported",
+    "ref": 22
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    22
+   ]
+  },
+  {
+   "id": "logscale",
+   "name": "LogScale log engine",
+   "layer": "platform",
+   "what": "The log store behind Falcon search. It takes in data first and searches by reading compressed segments, without a full index.",
+   "how": "Logs go through Kafka to digest nodes, which build small segments with hash filters. Finished segments go to bucket storage. After a node fails, Kafka replays the data.",
+   "icon": "search",
+   "size": {
+    "value": 1,
+    "unit": "PB/day",
+    "measure": "Data that the product can take in each day; the page says \"over 1 PB\"",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 19
+   },
+   "more": [
+    {
+     "value": 15,
+     "unit": "times",
+     "measure": "Average compression that the product page prints",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 19
+    },
+    {
+     "value": 63,
+     "unit": "nodes",
+     "measure": "Test cluster for one petabyte a day: 45 LogScale nodes and 18 Kafka nodes, with generated data",
+     "asOf": "2022-05",
+     "basis": "reported",
+     "ref": 21
+    },
+    {
+     "value": 30000000,
+     "unit": "events/second",
+     "measure": "Rate in the same test",
+     "asOf": "2022-05",
+     "basis": "reported",
+     "ref": 20
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": {
+    "url": "https://status.humio.com/api/v2/summary.json",
+    "format": "json",
+    "covers": "LogScale clouds: log intake, search, login and API",
+    "cors": true
+   },
+   "refs": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    37
+   ]
+  },
+  {
+   "id": "cassandra-store",
+   "name": "Cassandra and RocksDB",
+   "layer": "platform",
+   "what": "Databases that write new data in order and join the files later. In 2022, CrowdStrike called this type a core part of the Threat Graph.",
+   "how": "The blog names Cassandra and RocksDB as examples. CrowdStrike wrote the time window method for Apache Cassandra: it keeps each period in its own files, so expired data can go as whole files.",
+   "icon": "database",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    9,
+    11,
+    10
+   ]
+  },
+  {
+   "id": "open-source",
+   "name": "Open source code",
+   "layer": "platform",
+   "what": "Public code of CrowdStrike: libraries for its API, Helm charts for Kubernetes and a fast Protocol Buffers library for Go.",
+   "how": "Good first documents are FalconPy for the API and falcon-helm for the sensor on Kubernetes.",
+   "icon": "code",
+   "size": {
+    "value": 277,
+    "unit": "repositories",
+    "measure": "Public repositories of the GitHub organization",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 31
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "cloud-regions",
+     "why": "calls the API"
+    },
+    {
+     "to": "falcon-sensor",
+     "why": "installs it on Kubernetes"
+    }
+   ],
+   "status": null,
+   "refs": [
+    31,
+    32,
+    34,
+    33
+   ]
+  },
+  {
+   "id": "threat-graph",
+   "name": "Threat Graph",
+   "layer": "data",
+   "what": "A graph of the security events on customer machines and the links between them.",
+   "how": "In the design of 2020, vertices and edges share one table, so one query reads a vertex and all its edges. The product page still prints the figures of 2020: 15 PB and 2 trillion vertices.",
+   "icon": "database",
+   "size": {
+    "value": 40,
+    "unit": "PB",
+    "measure": "Data in the graph; the blog says \"over 40 petabytes\"",
+    "asOf": "2022-11",
+    "basis": "reported",
+    "ref": 9
+   },
+   "more": [
+    {
+     "value": 70000000,
+     "unit": "requests/second",
+     "measure": "Requests that the graph serves",
+     "asOf": "2022-11",
+     "basis": "reported",
+     "ref": 9
+    },
+    {
+     "value": 2000000000000,
+     "unit": "vertices",
+     "measure": "Vertices in the graph; printed as \"approximately\"",
+     "asOf": "2020-06",
+     "basis": "reported",
+     "ref": 13
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "sensor-traffic",
+     "why": "feeds the graph"
+    },
+    {
+     "to": "cassandra-store",
+     "why": "stores the graph"
+    }
+   ],
+   "status": null,
+   "refs": [
+    9,
+    13,
+    12
+   ]
+  },
+  {
+   "id": "enterprise-graph",
+   "name": "Enterprise Graph",
+   "layer": "data",
+   "what": "One layer over several stores of security data, so that people and AI agents see one picture of a company.",
+   "how": "The annual report of 2026 says that it joins the graphs of threats, attackers and assets. A blog of January 2026 also describes a plan: a shared data model, and a query engine that sends each question to the correct store.",
+   "icon": "globe",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "logscale",
+     "why": "queries the logs"
+    },
+    {
+     "to": "threat-graph",
+     "why": "is one of its graphs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    36,
+    15,
+    14
+   ]
+  },
+  {
+   "id": "safemind",
+   "name": "SafeMind models",
+   "layer": "data",
+   "what": "Two security models from September 2026: Red Tempest attacks and Blue Solano defends.",
+   "how": "CrowdStrike builds them with NVIDIA Nemotron models; Blue Solano starts from Nemotron 3 Super. The training data is Falcon events, analyst notes and 15 years of incident work. The two models test each other in a loop.",
+   "icon": "model",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "falcon-sensor",
+     "why": "learns from its events"
+    },
+    {
+     "to": "rented-gpus",
+     "why": "train and run the models"
+    },
+    {
+     "to": "falcon-complete",
+     "why": "supplies training notes"
+    }
+   ],
+   "status": null,
+   "refs": [
+    26,
+    27
+   ]
+  },
+  {
+   "id": "falcon-subscriptions",
+   "name": "Falcon subscriptions",
+   "layer": "product",
+   "what": "Customers subscribe to Falcon modules that share one sensor. Most of the revenue comes from these subscriptions.",
+   "how": "Many customers buy through AWS Marketplace, where they can use money that they already promised to AWS.",
+   "icon": "shield",
+   "size": {
+    "value": 4564683000,
+    "unit": "USD/year",
+    "measure": "Subscription revenue",
+    "asOf": "FY2026, ended 2026-01-31",
+    "basis": "reported",
+    "ref": 36
+   },
+   "more": [
+    {
+     "value": 88000,
+     "unit": "organizations",
+     "measure": "Customers, including those of managed security providers; printed as \"more than\"",
+     "asOf": "2026-07",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 5000000000,
+     "unit": "USD in total",
+     "measure": "All sales through AWS Marketplace up to that date; printed as \"more than\"",
+     "asOf": "2026-12-01",
+     "basis": "reported",
+     "ref": 8
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "falcon-sensor",
+     "why": "sells modules for it"
+    },
+    {
+     "to": "threat-graph",
+     "why": "finds the attacks"
+    }
+   ],
+   "status": null,
+   "refs": [
+    36,
+    3,
+    8
+   ]
+  },
+  {
+   "id": "next-gen-siem",
+   "name": "Next-Gen SIEM",
+   "layer": "product",
+   "what": "A product that keeps the security logs of a company in one place and searches them.",
+   "how": "It uses the LogScale engine. It can also work with endpoint tools of other companies, such as Microsoft Defender.",
+   "icon": "chart",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "enterprise-graph",
+     "why": "shares the data layer"
+    },
+    {
+     "to": "logscale",
+     "why": "is the search engine"
+    }
+   ],
+   "status": null,
+   "refs": [
+    19,
+    14
+   ]
+  },
+  {
+   "id": "charlotte-ai",
+   "name": "Charlotte AI",
+   "layer": "product",
+   "what": "AI agents that sort alerts, examine attacks and suggest a response.",
+   "how": "AgentWorks lets analysts build agents without code. Some of these agents call NVIDIA Nemotron models in Amazon Bedrock. Analysts choose which steps need approval.",
+   "icon": "chat",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "enterprise-graph",
+     "why": "gives context to agents"
+    }
+   ],
+   "status": null,
+   "refs": [
+    29,
+    28
+   ]
+  },
+  {
+   "id": "falcon-complete",
+   "name": "Falcon Complete",
+   "layer": "product",
+   "what": "CrowdStrike analysts watch and clean the machines of a customer, day and night.",
+   "how": "Their decisions on alerts also become training data for the AI agents.",
+   "icon": "headset",
+   "size": {
+    "value": 2700000,
+    "unit": "detections/month",
+    "measure": "Detections fixed each month, by analysts or by automatic steps",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 30
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "falcon-sensor",
+     "why": "works through the sensor"
+    },
+    {
+     "to": "charlotte-ai",
+     "why": "helps the analysts"
+    }
+   ],
+   "status": null,
+   "refs": [
+    30,
+    14
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "amazon",
+   "kind": "runs-on",
+   "what": "AWS is the main outside host of Falcon",
+   "asOf": "2026",
+   "ref": 36
+  },
+  {
+   "to": "amazon",
+   "kind": "supplies",
+   "what": "Amazon protects its own business with Falcon",
+   "asOf": "2026",
+   "ref": 8
+  },
+  {
+   "to": "alphabet",
+   "kind": "runs-on",
+   "what": "Falcon runs in part on Google Cloud",
+   "asOf": "2026",
+   "ref": 3
+  },
+  {
+   "to": "nvidia",
+   "kind": "builds-with",
+   "what": "SafeMind uses NVIDIA Nemotron models",
+   "asOf": "2026",
+   "ref": 26
+  },
+  {
+   "to": "CoreWeave",
+   "kind": "runs-on",
+   "what": "GPU cloud trains and runs SafeMind",
+   "asOf": "2026",
+   "ref": 26
+  },
+  {
+   "to": "accenture",
+   "kind": "builds-with",
+   "what": "Joint security operations service on Falcon",
+   "asOf": "2025",
+   "ref": 35
+  }
+ ],
+ "refs": [
+  {
+   "title": "Capitol Tower, way 328644615",
+   "publisher": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/328644615",
+   "kind": "docs",
+   "date": "2016",
+   "supports": "Position and address of the head office building",
+   "opened": true
+  },
+  {
+   "title": "Company record, CrowdStrike Holdings",
+   "publisher": "US SEC",
+   "url": "https://data.sec.gov/submissions/CIK0001535527.json",
+   "kind": "filing",
+   "date": "2026-12",
+   "supports": "Ticker, fiscal year end and address of the head office",
+   "opened": true
+  },
+  {
+   "title": "Company facts from 10-K and 10-Q filings, CrowdStrike Holdings",
+   "publisher": "US SEC",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
+   "kind": "filing",
+   "date": "2026-11",
+   "supports": "Revenue, capital spending, property, research cost and purchase obligations",
+   "opened": true
+  },
+  {
+   "title": "FY26 Sustainability Report",
+   "publisher": "CrowdStrike",
+   "url": "https://assets.crowdstrike.com/is/content/crowdstrikeinc/crowdstrike-fy26-sustainability-reportpdf",
+   "kind": "report",
+   "date": "2026-07",
+   "supports": "Energy, renewable share, leased data centers, offices, staff and customer count",
+   "opened": true
+  },
+  {
+   "title": "Environmental commitment",
+   "publisher": "CrowdStrike",
+   "url": "https://www.crowdstrike.com/en-us/about-us/sustainability/environmental-commitment/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Renewable share at data centers and climate targets",
+   "opened": true
+  },
+  {
+   "title": "FalconPy configuration: cloud regions",
+   "publisher": "CrowdStrike",
+   "url": "https://developer.crowdstrike.com/sdks/python/configuration/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Names and base addresses of the API clouds",
+   "opened": true
+  },
+  {
+   "title": "CrowdStrike launches sovereign cloud in Saudi Arabia",
+   "publisher": "CrowdStrike",
+   "url": "https://www.crowdstrike.com/en-us/press-releases/crowdstrike-sovereign-cloud-saudi-arabia/",
+   "kind": "press",
+   "date": "2026-11",
+   "supports": "Launch of the Saudi cloud and what stays in the country",
+   "opened": true
+  },
+  {
+   "title": "New regional clouds for data sovereignty",
+   "publisher": "CrowdStrike",
+   "url": "https://www.crowdstrike.com/en-us/press-releases/crowdstrike-announces-new-regional-clouds-to-expand-secure-data-sovereignty/",
+   "kind": "press",
+   "date": "2026-01",
+   "supports": "Plan for clouds in Saudi Arabia, India and the UAE",
+   "opened": true
+  },
+  {
+   "title": "CrowdStrike passes 5 billion dollars in AWS Marketplace sales",
+   "publisher": "CrowdStrike",
+   "url": "https://www.crowdstrike.com/en-us/press-releases/crowdstrike-surpasses-5-billion-aws-marketplace-sales/",
+   "kind": "press",
+   "date": "2026-12",
+   "supports": "Marketplace sales; Amazon uses Falcon; CrowdStrike builds on AWS",
+   "opened": true
+  },
+  {
+   "title": "How log-structured merge trees help process trillions of events",
+   "publisher": "CrowdStrike",
+   "url": "https://www.crowdstrike.com/en-us/blog/how-log-structured-merge-trees-enable-crowdstrike-to-process-trillions-of-events-per-day/",
+   "kind": "blog",
+   "date": "2022-11",
+   "supports": "Threat Graph size, request rate, Cassandra, RocksDB and the compaction strategy",
+   "opened": true
+  },
+  {
+   "title": "CASSANDRA-9666: Provide an alternative to DTCS",
+   "publisher": "Apache Software Foundation",
+   "url": "https://issues.apache.org/jira/browse/CASSANDRA-9666",
+   "kind": "repository",
+   "date": "2016-06",
+   "supports": "Proposal, patch and merge date of the time window compaction strategy",
+   "opened": true
+  },
+  {
+   "title": "Time Window Compaction Strategy",
+   "publisher": "Apache Cassandra",
+   "url": "https://cassandra.apache.org/doc/latest/cassandra/managing/operating/compaction/twcs.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "How the strategy works and for which data it is recommended",
+   "opened": true
+  },
+  {
+   "title": "Threat Graph product page",
+   "publisher": "CrowdStrike",
+   "url": "https://www.crowdstrike.com/en-us/platform/threat-graph/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Printed size and vertex count of the graph",
+   "opened": true
+  },
+  {
+   "title": "Three best practices for a high-performance graph database",
+   "publisher": "CrowdStrike",
+   "url": "https://www.crowdstrike.com/en-us/blog/3-best-practices-for-building-high-performance-graph-database/",
+   "kind": "blog",
+   "date": "2020-06",
+   "supports": "One table for vertices and edges",
+   "opened": true
+  },
+  {
+   "title": "CrowdStrike unveils the next evolution of the agentic SOC",
+   "publisher": "CrowdStrike",
+   "url": "https://www.crowdstrike.com/en-us/press-releases/crowdstrike-unveils-next-evolution-of-the-agentic-soc/",
+   "kind": "press",
+   "date": "2026-09",
+   "supports": "Events per day and the shared context layer",
+   "opened": true
+  },
+  {
+   "title": "Architecture of agentic defense inside the Falcon platform",
+   "publisher": "CrowdStrike",
+   "url": "https://www.crowdstrike.com/en-us/blog/architecture-of-agentic-defense-inside-the-falcon-platform/",
+   "kind": "blog",
+   "date": "2026-01",
+   "supports": "Parts of the Enterprise Graph and the query engine",
+   "opened": true
+  },
+  {
+   "title": "LogScale architecture: ingest",
+   "publisher": "CrowdStrike LogScale documentation",
+   "url": "https://library.humio.com/logscale-architecture/training-arch-op-ingest.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Path from the API to Kafka, digest and bucket storage",
+   "opened": true
+  },
+  {
+   "title": "LogScale architecture: digest",
+   "publisher": "CrowdStrike LogScale documentation",
+   "url": "https://library.humio.com/logscale-architecture/training-arch-op-ingest-digest.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Mini segments, hash filters and replay from Kafka",
+   "opened": true
+  },
+  {
+   "title": "LogScale architecture: search",
+   "publisher": "CrowdStrike LogScale documentation",
+   "url": "https://library.humio.com/logscale-architecture/training-arch-op-search.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "How a search selects segments",
+   "opened": true
+  },
+  {
+   "title": "Falcon LogScale product page",
+   "publisher": "CrowdStrike",
+   "url": "https://www.crowdstrike.com/en-us/platform/next-gen-siem/falcon-logscale/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Data per day and average compression",
+   "opened": true
+  },
+  {
+   "title": "Benchmark of one petabyte a day",
+   "publisher": "CrowdStrike",
+   "url": "https://www.crowdstrike.com/en-us/blog/humio-sets-the-standard-for-data-ingestion-with-scalability-benchmark-streaming-over-one-petabyte-of-data-per-day/",
+   "kind": "blog",
+   "date": "2022-05",
+   "supports": "45 nodes with 96 cores, 30 million events a second",
+   "opened": true
+  },
+  {
+   "title": "One engineer, one day, one petabyte of log data",
+   "publisher": "CrowdStrike",
+   "url": "https://www.crowdstrike.com/en-us/blog/one-engineer-one-day-one-petabyte-of-log-data/",
+   "kind": "blog",
+   "date": "2022-05",
+   "supports": "18 Kafka nodes, 63 nodes in total, generated test data",
+   "opened": true
+  },
+  {
+   "title": "Channel File 291 incident: root cause analysis",
+   "publisher": "CrowdStrike",
+   "url": "https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf",
+   "kind": "paper",
+   "date": "2024-08",
+   "supports": "Cause of the July 2024 Windows crashes and the fixes",
+   "opened": true
+  },
+  {
+   "title": "Reflecting on building resilience by design",
+   "publisher": "CrowdStrike",
+   "url": "https://www.crowdstrike.com/en-us/blog/reflecting-on-building-resilience-by-design/",
+   "kind": "blog",
+   "date": "2025-07",
+   "supports": "Ring-based content delivery, version pinning and sensor self-recovery",
+   "opened": true
+  },
+  {
+   "title": "Tech analysis: kernel access and security architecture",
+   "publisher": "CrowdStrike",
+   "url": "https://www.crowdstrike.com/en-us/blog/tech-analysis-kernel-access-security-architecture/",
+   "kind": "blog",
+   "date": "2024-08",
+   "supports": "Kernel driver, user mode parts and early launch",
+   "opened": true
+  },
+  {
+   "title": "Endpoint security product page",
+   "publisher": "CrowdStrike",
+   "url": "https://www.crowdstrike.com/en-us/platform/endpoint-security/",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "One sensor for Windows, macOS and Linux",
+   "opened": true
+  },
+  {
+   "title": "CrowdStrike launches SafeMind models with NVIDIA",
+   "publisher": "CrowdStrike",
+   "url": "https://www.crowdstrike.com/en-us/press-releases/crowdstrike-launches-frontier-models-for-cybersecurity-with-nvidia/",
+   "kind": "press",
+   "date": "2026-09",
+   "supports": "Two models, training data, and training on CoreWeave",
+   "opened": true
+  },
+  {
+   "title": "NVIDIA and CrowdStrike at Fal.Con 2026",
+   "publisher": "NVIDIA",
+   "url": "https://blogs.nvidia.com/blog/nvidia-crowdstrike-fal-con-2026/",
+   "kind": "blog",
+   "date": "2026-09",
+   "supports": "Which Nemotron models the SafeMind models use",
+   "opened": true
+  },
+  {
+   "title": "CrowdStrike uses NVIDIA Nemotron in Amazon Bedrock",
+   "publisher": "CrowdStrike",
+   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-uses-nvidia-nemotron-aws-power-agentic-security/",
+   "kind": "blog",
+   "date": "2025-12",
+   "supports": "Nemotron through Bedrock in AgentWorks and Fusion SOAR",
+   "opened": true
+  },
+  {
+   "title": "Charlotte AI product page",
+   "publisher": "CrowdStrike",
+   "url": "https://www.crowdstrike.com/en-us/platform/charlotte-ai/",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Agents, no-code builder and analyst approval",
+   "opened": true
+  },
+  {
+   "title": "Falcon Complete product page",
+   "publisher": "CrowdStrike",
+   "url": "https://www.crowdstrike.com/en-us/services/falcon-complete-mdr/",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Managed service and detections handled each month",
+   "opened": true
+  },
+  {
+   "title": "CrowdStrike organization on GitHub",
+   "publisher": "GitHub",
+   "url": "https://api.github.com/orgs/CrowdStrike",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Count of public repositories",
+   "opened": true
+  },
+  {
+   "title": "FalconPy, the Falcon SDK for Python",
+   "publisher": "GitHub",
+   "url": "https://github.com/CrowdStrike/falconpy",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Python SDK for the Falcon API",
+   "opened": true
+  },
+  {
+   "title": "csproto, a Protocol Buffers library for Go",
+   "publisher": "GitHub",
+   "url": "https://github.com/CrowdStrike/csproto",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Why CrowdStrike uses Protocol Buffers between services",
+   "opened": true
+  },
+  {
+   "title": "falcon-helm, Helm charts for Falcon on Kubernetes",
+   "publisher": "GitHub",
+   "url": "https://github.com/CrowdStrike/falcon-helm",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Sensor as a DaemonSet and the merge planned for January 2027",
+   "opened": true
+  },
+  {
+   "title": "Accenture and CrowdStrike team up on security operations",
+   "publisher": "Accenture",
+   "url": "https://newsroom.accenture.com/news/2025/accenture-and-crowdstrike-team-to-transform-security-operations-mitigating-cyber-threats-and-reducing-costs-with-ai-native-solutions",
+   "kind": "press",
+   "date": "2025",
+   "supports": "Joint security operations service on the Falcon platform",
+   "opened": true
+  },
+  {
+   "title": "Annual report for fiscal year 2026, form 10-K (copy)",
+   "publisher": "CrowdStrike, copy on CompaniesMarketCap",
+   "url": "https://companiesmarketcap.com/cad/crowdstrike/sec-reports-10k/0001535527-26-000010/",
+   "kind": "filing",
+   "date": "2026-03",
+   "supports": "Staff, subscription revenue, server equipment, data center regions, commitments, head office area",
+   "opened": true
+  },
+  {
+   "title": "LogScale cloud status feed (Humio Status)",
+   "publisher": "CrowdStrike",
+   "url": "https://status.humio.com/api/v2/summary.json",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "State of log intake, search and login in each LogScale cloud",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "The electricity use is not public: the report gives energy, which includes fuel and heat.",
+  "The number, cities and landlords of the leased data centers are not public.",
+  "The size of the contracts with Amazon and Google is not public. The fixed commitments of the whole company rose from 2.8 to 7.1 billion USD in nine months; we did not find out for what.",
+  "The number of servers, and the number of GPUs at CoreWeave, are not public.",
+  "The floor area of all offices together is not public; the annual report gives only the head office.",
+  "The current size of the Threat Graph is not public: the newest figure, 40 PB, is from 2022.",
+  "Only the LogScale clouds have a public status page. We found none for the rest of Falcon."
+ ]
+}

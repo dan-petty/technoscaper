@@ -1,0 +1,1457 @@
+{
+ "id": "paloalto",
+ "name": "Palo Alto Networks",
+ "ticker": "PANW",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "Palo Alto Networks headquarters",
+  "city": "Santa Clara, California",
+  "lat": 37.3834,
+  "lon": -121.9827,
+  "ref": 0
+ },
+ "summary": "Palo Alto Networks sells firewalls and security services; the services run in public clouds and rented data centers, and the large firewalls use custom chips.",
+ "quirk": {
+  "text": "WildFire runs suspect files on a hypervisor that Palo Alto Networks wrote itself. It avoids open-source projects, because attackers can read their code too.",
+  "ref": 12
+ },
+ "figures": {
+  "revenue": {
+   "value": 11480000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-07-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "capex": {
+   "value": 440000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-07-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": "Cash paid for property, equipment and other productive assets."
+  },
+  "property-net": {
+   "value": 523000000,
+   "unit": "USD",
+   "period": "FY2026, ended 2026-07-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "research-development": {
+   "value": 2552000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-07-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "employees": {
+   "value": 21921,
+   "unit": "people",
+   "period": "2026-07-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "electricity-total": {
+   "value": 71177,
+   "unit": "MWh/year",
+   "period": "FY2025, ended 2025-07-31",
+   "basis": "reported",
+   "ref": 3,
+   "note": "Printed as 256,237 GJ, total electricity consumption. The index of the same report calls it an estimate from floor area and says that it is for rented data centers, so the scope is not fully clear."
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": null
+ },
+ "components": [
+  {
+   "id": "electricity",
+   "name": "Electricity use",
+   "layer": "energy",
+   "what": "The total electricity use that the company reports. Its services also run in public clouds, and the report shows no electricity for those.",
+   "how": "The report calls the number an estimate from floor area. The company wants 100% renewable power for the sites that it manages by 2030.",
+   "icon": "transformer",
+   "size": {
+    "value": 71177,
+    "unit": "MWh/year",
+    "measure": "Total electricity use (printed as 256,237 GJ)",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 55197,
+     "unit": "MWh/year",
+     "measure": "Total electricity use, one year before (printed as 198,709 GJ)",
+     "asOf": "FY2024",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 52957,
+     "unit": "MWh/year",
+     "measure": "Electricity bought, two years before",
+     "asOf": "FY2023",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "wind-contract",
+   "name": "Clean power for the campus",
+   "layer": "energy",
+   "what": "Clean power for the headquarters from the city utility, Silicon Valley Power.",
+   "how": "The utility matches the use with wind and solar power from California, at each hour of the day. The contract started in January 2023.",
+   "icon": "plug",
+   "size": {
+    "value": 17757,
+    "unit": "MWh/year",
+    "measure": "Clean electricity under this contract (listed as wind power)",
+    "asOf": "FY2023",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Santa Clara, California",
+     "lat": 37.35,
+     "lon": -121.96,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "renewable part of the use"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4,
+    3
+   ]
+  },
+  {
+   "id": "site-fuel",
+   "name": "Natural gas",
+   "layer": "energy",
+   "what": "Natural gas that the company burns to heat its buildings and to cook in its cafes.",
+   "how": null,
+   "icon": "generator",
+   "size": {
+    "value": 5174,
+    "unit": "MWh/year",
+    "measure": "Natural gas, counted as energy",
+    "asOf": "FY2023",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    4
+   ]
+  },
+  {
+   "id": "prisma-access-edge",
+   "name": "Prisma Access locations",
+   "layer": "network",
+   "what": "Places where the cloud service checks the traffic of remote users and branch offices. A user connects to a place nearby.",
+   "how": "Each location belongs to a compute location, which does the work. For example, the location Kenya belongs to a compute location in Milan. The service runs on the network of Google Cloud.",
+   "icon": "lock",
+   "size": {
+    "value": 100,
+    "unit": "count",
+    "measure": "Locations that a customer can select (more than)",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Tokyo, Japan",
+     "lat": 35.68,
+     "lon": 139.69,
+     "kind": "edge"
+    },
+    {
+     "name": "Mumbai, India",
+     "lat": 19.08,
+     "lon": 72.88,
+     "kind": "edge"
+    },
+    {
+     "name": "Jakarta, Indonesia",
+     "lat": -6.21,
+     "lon": 106.85,
+     "kind": "edge"
+    },
+    {
+     "name": "Singapore",
+     "lat": 1.29,
+     "lon": 103.85,
+     "kind": "edge"
+    },
+    {
+     "name": "Melbourne, Australia",
+     "lat": -37.81,
+     "lon": 144.96,
+     "kind": "edge"
+    },
+    {
+     "name": "Sydney, Australia",
+     "lat": -33.87,
+     "lon": 151.21,
+     "kind": "edge"
+    },
+    {
+     "name": "Perth, Australia",
+     "lat": -31.95,
+     "lon": 115.86,
+     "kind": "edge"
+    },
+    {
+     "name": "Manama, Bahrain",
+     "lat": 26.23,
+     "lon": 50.58,
+     "kind": "edge"
+    },
+    {
+     "name": "St. Ghislain, Belgium",
+     "lat": 50.45,
+     "lon": 3.82,
+     "kind": "edge"
+    },
+    {
+     "name": "Vinhedo, Brazil",
+     "lat": -23.03,
+     "lon": -46.98,
+     "kind": "edge"
+    },
+    {
+     "name": "Toronto, Canada",
+     "lat": 43.65,
+     "lon": -79.38,
+     "kind": "edge"
+    },
+    {
+     "name": "Calgary, Canada",
+     "lat": 51.05,
+     "lon": -114.07,
+     "kind": "edge"
+    },
+    {
+     "name": "Chia, Colombia",
+     "lat": 4.86,
+     "lon": -74.05,
+     "kind": "edge"
+    },
+    {
+     "name": "Frankfurt, Germany",
+     "lat": 50.11,
+     "lon": 8.68,
+     "kind": "edge"
+    },
+    {
+     "name": "Warsaw, Poland",
+     "lat": 52.23,
+     "lon": 21.01,
+     "kind": "edge"
+    },
+    {
+     "name": "Hamina, Finland",
+     "lat": 60.57,
+     "lon": 27.2,
+     "kind": "edge"
+    },
+    {
+     "name": "Stockholm, Sweden",
+     "lat": 59.33,
+     "lon": 18.07,
+     "kind": "edge"
+    },
+    {
+     "name": "London, UK",
+     "lat": 51.51,
+     "lon": -0.13,
+     "kind": "edge"
+    },
+    {
+     "name": "Paris, France",
+     "lat": 48.86,
+     "lon": 2.35,
+     "kind": "edge"
+    },
+    {
+     "name": "Milan, Italy",
+     "lat": 45.46,
+     "lon": 9.19,
+     "kind": "edge"
+    },
+    {
+     "name": "Madrid, Spain",
+     "lat": 40.42,
+     "lon": -3.7,
+     "kind": "edge"
+    },
+    {
+     "name": "Eemshaven, Netherlands",
+     "lat": 53.44,
+     "lon": 6.83,
+     "kind": "edge"
+    },
+    {
+     "name": "Marseille, France",
+     "lat": 43.3,
+     "lon": 5.37,
+     "kind": "edge"
+    },
+    {
+     "name": "Hong Kong",
+     "lat": 22.32,
+     "lon": 114.17,
+     "kind": "edge"
+    },
+    {
+     "name": "New Delhi, India",
+     "lat": 28.61,
+     "lon": 77.21,
+     "kind": "edge"
+    },
+    {
+     "name": "Hyderabad, India",
+     "lat": 17.39,
+     "lon": 78.49,
+     "kind": "edge"
+    },
+    {
+     "name": "Dublin, Ireland",
+     "lat": 53.35,
+     "lon": -6.26,
+     "kind": "edge"
+    },
+    {
+     "name": "Jerusalem, Israel",
+     "lat": 31.77,
+     "lon": 35.21,
+     "kind": "edge"
+    },
+    {
+     "name": "Osaka, Japan",
+     "lat": 34.69,
+     "lon": 135.5,
+     "kind": "edge"
+    },
+    {
+     "name": "Mexico City, Mexico",
+     "lat": 19.43,
+     "lon": -99.13,
+     "kind": "edge"
+    },
+    {
+     "name": "Monterrey, Mexico",
+     "lat": 25.69,
+     "lon": -100.32,
+     "kind": "edge"
+    },
+    {
+     "name": "Doha, Qatar",
+     "lat": 25.29,
+     "lon": 51.53,
+     "kind": "edge"
+    },
+    {
+     "name": "Riyadh, Saudi Arabia",
+     "lat": 24.71,
+     "lon": 46.68,
+     "kind": "edge"
+    },
+    {
+     "name": "Dubai, UAE",
+     "lat": 25.2,
+     "lon": 55.27,
+     "kind": "edge"
+    },
+    {
+     "name": "Tel Aviv, Israel",
+     "lat": 32.09,
+     "lon": 34.78,
+     "kind": "edge"
+    },
+    {
+     "name": "Casablanca, Morocco",
+     "lat": 33.57,
+     "lon": -7.59,
+     "kind": "edge"
+    },
+    {
+     "name": "Auckland, New Zealand",
+     "lat": -36.85,
+     "lon": 174.76,
+     "kind": "edge"
+    },
+    {
+     "name": "Lagos, Nigeria",
+     "lat": 6.52,
+     "lon": 3.38,
+     "kind": "edge"
+    },
+    {
+     "name": "Jeddah, Saudi Arabia",
+     "lat": 21.49,
+     "lon": 39.19,
+     "kind": "edge"
+    },
+    {
+     "name": "Johannesburg, South Africa",
+     "lat": -26.2,
+     "lon": 28.05,
+     "kind": "edge"
+    },
+    {
+     "name": "Cape Town, South Africa",
+     "lat": -33.92,
+     "lon": 18.42,
+     "kind": "edge"
+    },
+    {
+     "name": "Sao Paulo, Brazil",
+     "lat": -23.55,
+     "lon": -46.63,
+     "kind": "edge"
+    },
+    {
+     "name": "Santiago, Chile",
+     "lat": -33.45,
+     "lon": -70.67,
+     "kind": "edge"
+    },
+    {
+     "name": "Lima, Peru",
+     "lat": -12.05,
+     "lon": -77.04,
+     "kind": "edge"
+    },
+    {
+     "name": "Seoul, South Korea",
+     "lat": 37.57,
+     "lon": 126.98,
+     "kind": "edge"
+    },
+    {
+     "name": "Zurich, Switzerland",
+     "lat": 47.38,
+     "lon": 8.54,
+     "kind": "edge"
+    },
+    {
+     "name": "ChangHua, Taiwan",
+     "lat": 24.08,
+     "lon": 120.54,
+     "kind": "edge"
+    },
+    {
+     "name": "Newport, UK",
+     "lat": 51.58,
+     "lon": -3.0,
+     "kind": "edge"
+    },
+    {
+     "name": "Denver, Colorado",
+     "lat": 39.74,
+     "lon": -104.99,
+     "kind": "edge"
+    },
+    {
+     "name": "Chicago, Illinois",
+     "lat": 41.88,
+     "lon": -87.63,
+     "kind": "edge"
+    },
+    {
+     "name": "Salt Lake City, Utah",
+     "lat": 40.76,
+     "lon": -111.89,
+     "kind": "edge"
+    },
+    {
+     "name": "Ashburn, Virginia",
+     "lat": 39.04,
+     "lon": -77.49,
+     "kind": "edge"
+    },
+    {
+     "name": "The Dalles, Oregon",
+     "lat": 45.6,
+     "lon": -121.18,
+     "kind": "edge"
+    },
+    {
+     "name": "Dallas, Texas",
+     "lat": 32.78,
+     "lon": -96.8,
+     "kind": "edge"
+    },
+    {
+     "name": "Moncks Corner, South Carolina",
+     "lat": 33.2,
+     "lon": -80.01,
+     "kind": "edge"
+    },
+    {
+     "name": "Miami, Florida",
+     "lat": 25.76,
+     "lon": -80.19,
+     "kind": "edge"
+    },
+    {
+     "name": "Los Angeles, California",
+     "lat": 34.05,
+     "lon": -118.24,
+     "kind": "edge"
+    },
+    {
+     "name": "San Francisco, California",
+     "lat": 37.77,
+     "lon": -122.42,
+     "kind": "edge"
+    }
+   ],
+   "links": [
+    {
+     "to": "pan-os",
+     "why": "same firewall functions"
+    },
+    {
+     "to": "cloud-contracts",
+     "why": "runs in rented clouds"
+    },
+    {
+     "to": "strata-logging",
+     "why": "keeps its logs there"
+    }
+   ],
+   "status": {
+    "url": "https://sase.status.paloaltonetworks.com",
+    "format": "page",
+    "covers": "State of the Prisma Access service",
+    "cors": false
+   },
+   "refs": [
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "cloud-ngfw",
+   "name": "Cloud firewall regions",
+   "layer": "network",
+   "what": "A firewall that the company runs for customers inside AWS and Azure. It checks the traffic of cloud applications.",
+   "how": "The customer does not install or update a machine. The status page lists each region of each cloud.",
+   "icon": "cloud",
+   "size": {
+    "value": 63,
+    "unit": "count",
+    "measure": "Regions on the status page (counted: 25 AWS, 38 Azure)",
+    "asOf": "2026-12-24",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "pan-os",
+     "why": "same firewall functions"
+    }
+   ],
+   "status": {
+    "url": "https://status.paloaltonetworks.com/api/v2/summary.json",
+    "format": "json",
+    "covers": "State of each cloud firewall region",
+    "cors": true
+   },
+   "refs": [
+    8,
+    1
+   ]
+  },
+  {
+   "id": "head-office",
+   "name": "Headquarters campus",
+   "layer": "sites",
+   "what": "The main offices are in Santa Clara, not in Palo Alto. The leases run until July 2040.",
+   "how": "The company also owns 24.9 acres of land next to the campus and plans to build there later. Other teams work in rented offices, for example in Israel and India.",
+   "icon": "building",
+   "size": {
+    "value": 941000,
+    "unit": "square feet",
+    "measure": "Rented floor area of the headquarters (about)",
+    "asOf": "2026-07-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 24.9,
+     "unit": "acres",
+     "measure": "Own land next to the campus",
+     "asOf": "2026-07-31",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [
+    {
+     "name": "Santa Clara, California",
+     "lat": 37.35,
+     "lon": -121.96,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "wind-contract",
+     "why": "clean power for the campus"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    0,
+    4
+   ]
+  },
+  {
+   "id": "colocation",
+   "name": "Rented data centers",
+   "layer": "sites",
+   "what": "Data centers of other companies in the United States, Europe and Asia. Part of the cloud security services runs there.",
+   "how": "The annual report names no city and no operator. The company also uses the data centers of public cloud providers.",
+   "icon": "datahall",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "counted in the electricity figure"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "cloud-contracts",
+   "name": "Rented cloud capacity",
+   "layer": "sites",
+   "what": "Contracts for computers in public clouds. They are the largest promise of the company to its suppliers.",
+   "how": "The payments grow each year, from 143 million USD in fiscal 2027 to 1,725 million USD in fiscal 2031. The company moves important internal systems to Google Cloud.",
+   "icon": "cloud",
+   "size": {
+    "value": 7686000000,
+    "unit": "USD",
+    "measure": "Promised purchases of cloud services",
+    "asOf": "2026-07-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 1725000000,
+     "unit": "USD",
+     "measure": "Part of the promise that is due in fiscal 2031",
+     "asOf": "2026-07-31",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "flex-assembly",
+   "name": "Firewall assembly",
+   "layer": "sites",
+   "what": "The contract manufacturer Flex assembles the firewalls. All of this work happens in the United States.",
+   "how": "Other design manufacturers take part too. Some parts come from only one supplier.",
+   "icon": "factory",
+   "size": {
+    "value": 370000000,
+    "unit": "USD",
+    "measure": "Promised purchases for manufacturing, all due in fiscal 2027",
+    "asOf": "2026-07-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "pa-7500",
+   "name": "PA-7500 firewall",
+   "layer": "hardware",
+   "what": "The largest firewall of the company, for internet providers and large data centers. Cards plug into a chassis.",
+   "how": "Network cards have two FE-400 chips each. The security cards have several 20-core processors that look inside the traffic.",
+   "icon": "rack",
+   "size": {
+    "value": 1.5,
+    "unit": "Tbps",
+    "measure": "Traffic with application detection (up to)",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 9
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "fe-400",
+     "why": "moves the packets"
+    },
+    {
+     "to": "pan-os",
+     "why": "operating system"
+    }
+   ],
+   "status": null,
+   "refs": [
+    9,
+    10
+   ]
+  },
+  {
+   "id": "pa-5500",
+   "name": "PA-5500 firewalls",
+   "layer": "hardware",
+   "what": "Firewalls of two or three rack units for the edge of a data center. They can also check traffic with encryption that is safe against quantum computers.",
+   "how": "One processor with 64 to 256 cores does two jobs. Some cores manage the box and most cores inspect traffic. An FE-400 chip and an FPGA help with encryption and with known connections.",
+   "icon": "server",
+   "size": {
+    "value": 300,
+    "unit": "Gbps",
+    "measure": "Traffic with full threat checks (up to)",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 9
+   },
+   "more": [
+    {
+     "value": 256,
+     "unit": "count",
+     "measure": "Processor cores in the largest model, PA-5580",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 10
+    },
+    {
+     "value": 160,
+     "unit": "count",
+     "measure": "Cores that inspect traffic in the PA-5580",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 10
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "fe-400",
+     "why": "moves the packets"
+    },
+    {
+     "to": "pan-os",
+     "why": "operating system"
+    }
+   ],
+   "status": null,
+   "refs": [
+    9,
+    10
+   ]
+  },
+  {
+   "id": "fe-400",
+   "name": "FE-400 network chip",
+   "layer": "hardware",
+   "what": "A custom chip for the firewalls of the company. It moves packets, so the processors have time for security checks.",
+   "how": "The chip finds the route, filters by address and translates addresses. In the PA-5500 it also takes over known connections from the processors.",
+   "icon": "chip",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    9,
+    10
+   ]
+  },
+  {
+   "id": "pan-os",
+   "name": "PAN-OS single-pass design",
+   "layer": "platform",
+   "what": "The operating system of all firewalls: hardware, virtual machine, container and cloud. It does each check on a packet only one time.",
+   "how": "One pass does the network work, the policy, the detection of the application and the search for threats. Older designs send a packet through one engine after the other. In the first models, a separate processor or FPGA did each task.",
+   "icon": "code",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    11,
+    1
+   ]
+  },
+  {
+   "id": "strata-logging",
+   "name": "Strata Logging Service",
+   "layer": "platform",
+   "what": "The cloud service that keeps logs, for example the logs of Prisma Access.",
+   "how": "Most regions on the status page are countries. Two are only for the government of the United States.",
+   "icon": "database",
+   "size": {
+    "value": 24,
+    "unit": "count",
+    "measure": "Regions on the status page (counted)",
+    "asOf": "2026-12-24",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": {
+    "url": "https://status.paloaltonetworks.com/api/v2/summary.json",
+    "format": "json",
+    "covers": "State of the logging service by region",
+    "cors": true
+   },
+   "refs": [
+    8,
+    5
+   ]
+  },
+  {
+   "id": "checkov",
+   "name": "Checkov",
+   "layer": "platform",
+   "what": "An open-source tool that checks infrastructure code, such as Terraform files, for unsafe settings before anyone uses it.",
+   "how": "Rules are code in Python or YAML. The license is Apache 2.0.",
+   "icon": "gear",
+   "size": null,
+   "more": [
+    {
+     "value": 9245,
+     "unit": "count",
+     "measure": "GitHub stars",
+     "asOf": "2026-12-24",
+     "basis": "reported",
+     "ref": 15
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    15,
+    16
+   ]
+  },
+  {
+   "id": "xsiam-telemetry",
+   "name": "XSIAM telemetry",
+   "layer": "data",
+   "what": "Security data that customers send to Cortex XSIAM each day, from computers, networks and clouds.",
+   "how": "Software groups the events into cases, so people look at fewer alerts.",
+   "icon": "queue",
+   "size": {
+    "value": 20,
+    "unit": "PB/day",
+    "measure": "Telemetry per day (just over, from a transcript of the earnings call)",
+    "asOf": "2026-11",
+    "basis": "estimate",
+    "ref": 20
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "cloud-contracts",
+     "why": "runs in rented clouds"
+    }
+   ],
+   "status": null,
+   "refs": [
+    20,
+    1,
+    6
+   ]
+  },
+  {
+   "id": "wildfire",
+   "name": "WildFire file analysis",
+   "layer": "data",
+   "what": "A cloud service that opens unknown files in a safe place and watches what they do. Firewalls get a new signature in seconds.",
+   "how": "It uses static analysis, machine learning and a test run on a hypervisor of its own. If one step fails, it can still follow the next steps of an attack.",
+   "icon": "flask",
+   "size": {
+    "value": 31,
+    "unit": "count",
+    "measure": "WildFire clouds on the status page (counted)",
+    "asOf": "2026-12-24",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [
+    {
+     "value": 80000000,
+     "unit": "files/day",
+     "measure": "Unique files analyzed (more than)",
+     "asOf": "2023-01",
+     "basis": "reported",
+     "ref": 12
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "pan-os",
+     "why": "firewalls send the files"
+    }
+   ],
+   "status": {
+    "url": "https://status.paloaltonetworks.com/api/v2/summary.json",
+    "format": "json",
+    "covers": "State of each WildFire cloud",
+    "cors": true
+   },
+   "refs": [
+    12,
+    13,
+    8
+   ]
+  },
+  {
+   "id": "threat-blocks",
+   "name": "Threats blocked per day",
+   "layer": "data",
+   "what": "The number of attacks that the cloud security services stop each day in the traffic of customers.",
+   "how": "All services share their threat data. The page gives no date for the number.",
+   "icon": "shield",
+   "size": {
+    "value": 30900000000,
+    "unit": "events/day",
+    "measure": "Threats blocked in the traffic",
+    "asOf": "2026, undated page",
+    "basis": "reported",
+    "ref": 14
+   },
+   "more": [
+    {
+     "value": 8950000,
+     "unit": "events/day",
+     "measure": "Blocked threats that nobody saw before",
+     "asOf": "2026, undated page",
+     "basis": "reported",
+     "ref": 14
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "wildfire",
+     "why": "finds new malware"
+    },
+    {
+     "to": "pan-os",
+     "why": "blocks in the traffic"
+    }
+   ],
+   "status": null,
+   "refs": [
+    14
+   ]
+  },
+  {
+   "id": "unit-42",
+   "name": "Unit 42 case data",
+   "layer": "data",
+   "what": "The team that helps after an attack and studies attackers. The name comes from a novel by Douglas Adams.",
+   "how": "The yearly report uses the data of these cases.",
+   "icon": "search",
+   "size": {
+    "value": 750,
+    "unit": "count",
+    "measure": "Incidents that the team worked on (more than)",
+    "asOf": "October 2024 to September 2025",
+    "basis": "reported",
+    "ref": 19
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    19,
+    18
+   ]
+  },
+  {
+   "id": "subscriptions",
+   "name": "Subscriptions",
+   "layer": "product",
+   "what": "Security services that customers pay for each year, for example WildFire, Prisma Access and Cortex. More than half of the revenue.",
+   "how": null,
+   "icon": "lock",
+   "size": {
+    "value": 6239000000,
+    "unit": "USD/year",
+    "measure": "Revenue from subscriptions",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 9730000000,
+     "unit": "USD",
+     "measure": "Yearly recurring revenue of the newer security products",
+     "asOf": "2026-10-31",
+     "basis": "reported",
+     "ref": 21
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "wildfire",
+     "why": "file checks"
+    },
+    {
+     "to": "prisma-access-edge",
+     "why": "remote access service"
+    },
+    {
+     "to": "threat-blocks",
+     "why": "threat services"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    21
+   ]
+  },
+  {
+   "id": "support",
+   "name": "Support",
+   "layer": "product",
+   "what": "Technical help, software updates and replacement hardware.",
+   "how": null,
+   "icon": "gear",
+   "size": {
+    "value": 2961000000,
+    "unit": "USD/year",
+    "measure": "Revenue from support",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "firewall-products",
+   "name": "Firewalls",
+   "layer": "product",
+   "what": "Firewalls as hardware and as software for virtual machines and containers.",
+   "how": null,
+   "icon": "server",
+   "size": {
+    "value": 2280000000,
+    "unit": "USD/year",
+    "measure": "Revenue from products",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "pa-7500",
+     "why": "largest model"
+    },
+    {
+     "to": "pa-5500",
+     "why": "data center model"
+    },
+    {
+     "to": "flex-assembly",
+     "why": "assembles the hardware"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "cortex-xsiam",
+   "name": "Cortex XSIAM",
+   "layer": "product",
+   "what": "The main tool of a security team. It collects events, finds attacks and starts the response.",
+   "how": "It joins many older tools in one. It can take in data through the pipeline of Chronosphere, a monitoring company that Palo Alto Networks bought in January 2026.",
+   "icon": "chart",
+   "size": null,
+   "more": [
+    {
+     "value": 23,
+     "unit": "count",
+     "measure": "Regions on the status page (counted)",
+     "asOf": "2026-12-24",
+     "basis": "reported",
+     "ref": 8
+    },
+    {
+     "value": 3000000000,
+     "unit": "USD",
+     "measure": "Price of Chronosphere (about)",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "xsiam-telemetry",
+     "why": "works on this data"
+    }
+   ],
+   "status": {
+    "url": "https://status.paloaltonetworks.com/api/v2/summary.json",
+    "format": "json",
+    "covers": "State of XSIAM in each region",
+    "cors": true
+   },
+   "refs": [
+    1,
+    8
+   ]
+  },
+  {
+   "id": "idira",
+   "name": "Idira identity security",
+   "layer": "product",
+   "what": "It controls which person, program or AI agent can use which account. It came with the purchase of CyberArk in February 2026.",
+   "how": "It gives rights for one task and takes them back after it. It also changes passwords and keys without a person. The secrets server Conjur has open source code.",
+   "icon": "lock",
+   "size": null,
+   "more": [
+    {
+     "value": 21100000000,
+     "unit": "USD",
+     "measure": "Price of CyberArk",
+     "asOf": "2026-02",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    17
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "Flex",
+   "kind": "buys",
+   "what": "Assembles the firewalls",
+   "asOf": "2026",
+   "ref": 1
+  },
+  {
+   "to": "alphabet",
+   "kind": "runs-on",
+   "what": "Prisma Access and internal systems",
+   "asOf": "2025",
+   "ref": 6
+  },
+  {
+   "to": "amazon",
+   "kind": "runs-on",
+   "what": "Cloud firewall service in AWS regions",
+   "asOf": "2026",
+   "ref": 8
+  },
+  {
+   "to": "microsoft",
+   "kind": "runs-on",
+   "what": "Cloud firewall service in Azure regions",
+   "asOf": "2026",
+   "ref": 8
+  },
+  {
+   "to": "ibm",
+   "kind": "buys",
+   "what": "QRadar security assets, bought in August 2024",
+   "asOf": "2024",
+   "ref": 1
+  }
+ ],
+ "refs": [
+  {
+   "title": "Building at the head office, Santa Clara (way 528769811)",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/528769811",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the head office building",
+   "opened": true
+  },
+  {
+   "title": "Palo Alto Networks Form 10-K for fiscal year 2026",
+   "publisher": "Palo Alto Networks / Tel Aviv Stock Exchange",
+   "url": "https://mayafiles.tase.co.il/rpdf/1770001-1771000/P1770274-00.pdf",
+   "kind": "filing",
+   "date": "2026-09",
+   "supports": "Revenue, employees, floor area, cloud commitments, manufacturing, products, purchases",
+   "opened": true
+  },
+  {
+   "title": "Palo Alto Networks company facts, XBRL data of the annual report",
+   "publisher": "SEC",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
+   "kind": "filing",
+   "date": "2026-09",
+   "supports": "Capital spending, property net, research cost for fiscal 2026",
+   "opened": true
+  },
+  {
+   "title": "Corporate responsibility report, fiscal 2025",
+   "publisher": "Palo Alto Networks",
+   "url": "https://www.paloaltonetworks.com/content/dam/pan/en_US/assets/pdf/corporate/panw-fy25-cr-report.pdf",
+   "kind": "report",
+   "date": "2025",
+   "supports": "Total electricity use for three years, renewable sites",
+   "opened": true
+  },
+  {
+   "title": "CDP climate disclosure 2024, data for fiscal 2023",
+   "publisher": "Palo Alto Networks",
+   "url": "https://www.paloaltonetworks.com/content/dam/pan/en_US/northstar/about-us/corporate-responsibility/2024-cdp-climate-disclosure.pdf",
+   "kind": "report",
+   "date": "2024",
+   "supports": "Fuel, electricity by country, wind contract for the headquarters",
+   "opened": true
+  },
+  {
+   "title": "Prisma Access locations",
+   "publisher": "Palo Alto Networks",
+   "url": "https://docs.paloaltonetworks.com/prisma-access/administration/prisma-access-overview/list-of-prisma-access-locations",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Over 100 locations and the compute location of each",
+   "opened": true
+  },
+  {
+   "title": "Palo Alto Networks and Google Cloud agreement",
+   "publisher": "Palo Alto Networks",
+   "url": "https://www.paloaltonetworks.com/company/press/2025/palo-alto-networks-and-google-cloud-forge-landmark-agreement-to-help-customers-securely-accelerate-cloud-and-ai-initiatives",
+   "kind": "press",
+   "date": "2025-12",
+   "supports": "Prisma Access runs on the network of Google; workloads move",
+   "opened": true
+  },
+  {
+   "title": "Prisma SASE status",
+   "publisher": "Palo Alto Networks",
+   "url": "https://sase.status.paloaltonetworks.com",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "Status page of the Prisma Access service",
+   "opened": true
+  },
+  {
+   "title": "Palo Alto Networks cloud services status, feed",
+   "publisher": "Palo Alto Networks",
+   "url": "https://status.paloaltonetworks.com/api/v2/summary.json",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "Regions and live state of each cloud service",
+   "opened": true
+  },
+  {
+   "title": "Next-generation firewall hardware",
+   "publisher": "Palo Alto Networks",
+   "url": "https://www.paloaltonetworks.com/network-security/next-generation-firewall-hardware",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Speed and chips of the PA-7500 and PA-5500",
+   "opened": true
+  },
+  {
+   "title": "PA-Series hardware architectures",
+   "publisher": "Palo Alto Networks",
+   "url": "https://www.paloaltonetworks.com/resources/pa-series-next-generation-firewalls-hardware-architectures",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Processors, FE-400 chips and cores in each model",
+   "opened": true
+  },
+  {
+   "title": "Single-pass parallel processing architecture",
+   "publisher": "Palo Alto Networks",
+   "url": "https://media.paloaltonetworks.com/documents/Single_Pass_Parallel_Processing_Architecture.pdf",
+   "kind": "paper",
+   "date": "2011",
+   "supports": "Single-pass software and separate processors for each task",
+   "opened": true
+  },
+  {
+   "title": "WildFire data sheet",
+   "publisher": "Palo Alto Networks",
+   "url": "https://www.paloaltonetworks.com/apps/pan/public/downloadResource?pagePath=/content/pan/en_US/resources/datasheets/wildfire",
+   "kind": "docs",
+   "date": "2023-01",
+   "supports": "Own hypervisor, analysis methods, files per day",
+   "opened": true
+  },
+  {
+   "title": "Advanced WildFire",
+   "publisher": "Palo Alto Networks",
+   "url": "https://www.paloaltonetworks.com/network-security/advanced-wildfire",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Static and dynamic analysis with a custom hypervisor",
+   "opened": true
+  },
+  {
+   "title": "Cloud-delivered security services",
+   "publisher": "Palo Alto Networks",
+   "url": "https://www.paloaltonetworks.com/network-security/security-subscriptions",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Threats blocked per day",
+   "opened": true
+  },
+  {
+   "title": "bridgecrewio/checkov, repository data",
+   "publisher": "GitHub",
+   "url": "https://api.github.com/repos/bridgecrewio/checkov",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Purpose, license and stars of Checkov",
+   "opened": true
+  },
+  {
+   "title": "Checkov",
+   "publisher": "Palo Alto Networks / Checkov",
+   "url": "https://www.checkov.io/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Policies written as code in Python and YAML",
+   "opened": true
+  },
+  {
+   "title": "cyberark/conjur, repository data",
+   "publisher": "GitHub",
+   "url": "https://api.github.com/repos/cyberark/conjur",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Open-source secrets server of CyberArk",
+   "opened": true
+  },
+  {
+   "title": "Unit 42 about page",
+   "publisher": "Palo Alto Networks",
+   "url": "https://www.paloaltonetworks.com/unit42/about",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Work of the Unit 42 team",
+   "opened": true
+  },
+  {
+   "title": "Unit 42 incident response report 2026",
+   "publisher": "Palo Alto Networks",
+   "url": "https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report",
+   "kind": "report",
+   "date": "2026",
+   "supports": "More than 750 major incidents in 2025",
+   "opened": true
+  },
+  {
+   "title": "Palo Alto Networks first quarter 2027 earnings call",
+   "publisher": "The Motley Fool",
+   "url": "https://www.fool.com/earnings/call-transcripts/2026/11/19/palo-alto-panw-q1-2027-earnings-call-transcript/",
+   "kind": "press",
+   "date": "2026-11",
+   "supports": "XSIAM telemetry per day, planned inference power",
+   "opened": true
+  },
+  {
+   "title": "Fiscal first quarter 2027 financial results",
+   "publisher": "Palo Alto Networks",
+   "url": "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
+   "kind": "press",
+   "date": "2026-11",
+   "supports": "Yearly recurring revenue of the newer security products",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "The cities, operators and sizes of the rented data centers are not public.",
+  "The split of the cloud contracts between Google, AWS and others is not public.",
+  "Electricity use in public clouds is not in the total of the company.",
+  "Electricity of the rented data centers alone is not public as a separate number.",
+  "Energy data for fiscal 2026, with CyberArk, is not out yet.",
+  "The maker and the process of the FE-400 chip are not public.",
+  "The number of firewalls shipped is not public.",
+  "Revenue of Cortex, Prisma or Idira alone is not in the annual report.",
+  "Total floor area is not public; only the headquarters area is.",
+  "The newest official number of files that WildFire checks per day is from a data sheet of 2023."
+ ]
+}

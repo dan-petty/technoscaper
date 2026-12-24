@@ -1,0 +1,1117 @@
+{
+ "id": "arista",
+ "name": "Arista Networks",
+ "ticker": "ANET",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "Arista headquarters",
+  "city": "Santa Clara, California",
+  "lat": 37.412,
+  "lon": -121.9759,
+  "ref": 0
+ },
+ "summary": "Arista makes Ethernet switches and routers for data centers, AI clusters and offices; one operating system, EOS, runs on chips that it buys, mostly from Broadcom.",
+ "quirk": {
+  "text": "A machine writes the code of SysDB, the database in the middle of EOS, says a 2014 paper. Even the port lights get the link state from it.",
+  "ref": 5
+ },
+ "figures": {
+  "revenue": {
+   "value": 9005700000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "capex": {
+   "value": 119500000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": "Cash paid for property, equipment and intangible assets."
+  },
+  "property-net": {
+   "value": 203100000,
+   "unit": "USD",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "research-development": {
+   "value": 1237300000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "employees": {
+   "value": 5115,
+   "unit": "people",
+   "period": "2025-12-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": "Approximate, full-time employees."
+  },
+  "electricity-total": null,
+  "electricity-datacentres": null,
+  "floor-area-total": null
+ },
+ "components": [
+  {
+   "id": "total-energy",
+   "name": "Energy use",
+   "layer": "energy",
+   "what": "The energy that Arista uses in its operations. It grew by more than a third in one year.",
+   "how": "About 28% of it comes from renewable sources. The number comes from a third party that copies company reports, not from Arista itself.",
+   "icon": "transformer",
+   "size": {
+    "value": 429408,
+    "unit": "GJ/year",
+    "measure": "Total energy use, as copied by a third party",
+    "asOf": "2025",
+    "basis": "estimate",
+    "ref": 9
+   },
+   "more": [
+    {
+     "value": 309114,
+     "unit": "GJ/year",
+     "measure": "Total energy use, one year before",
+     "asOf": "2024",
+     "basis": "estimate",
+     "ref": 9
+    },
+    {
+     "value": 119000,
+     "unit": "GJ/year",
+     "measure": "Energy from renewable sources",
+     "asOf": "2025",
+     "basis": "estimate",
+     "ref": 9
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    9
+   ]
+  },
+  {
+   "id": "new-building-power",
+   "name": "Power for the new building",
+   "layer": "energy",
+   "what": "Electricity that the new building in Santa Clara is expected to use. Most of the need comes from one floor of computers.",
+   "how": "The plan has no gas supply and no backup generators. The limit is 10 MW for the computer floor.",
+   "icon": "plug",
+   "size": {
+    "value": 78740,
+    "unit": "MWh/year",
+    "measure": "Expected electricity use of the new building, in the planning study",
+    "asOf": "2024-05",
+    "basis": "estimate",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 10,
+     "unit": "MW",
+     "measure": "Highest power of the computer floor in the plan",
+     "asOf": "2024-05",
+     "basis": "estimate",
+     "ref": 7
+    }
+   ],
+   "places": [
+    {
+     "name": "Santa Clara, California",
+     "lat": 37.35,
+     "lon": -121.96,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    7
+   ]
+  },
+  {
+   "id": "cloudvision-regions",
+   "name": "CloudVision cloud regions",
+   "layer": "network",
+   "what": "Places where Arista runs CloudVision as a service for its customers.",
+   "how": "Each has its own entry on the status page. Three entries differ only in the last letter, so there can be fewer places than entries. Arista does not name the cloud provider there.",
+   "icon": "cloud",
+   "size": {
+    "value": 13,
+    "unit": "count",
+    "measure": "CloudVision entries with their own name on the status page (counted)",
+    "asOf": "2026-12-24",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": {
+    "url": "https://status.arista.io/api/v2/summary.json",
+    "format": "json",
+    "covers": "State of each CloudVision cloud entry",
+    "cors": true
+   },
+   "refs": [
+    10
+   ]
+  },
+  {
+   "id": "spare-parts-depots",
+   "name": "Spare parts and shipping",
+   "layer": "network",
+   "what": "Depots all over the world hold spare parts for repairs.",
+   "how": "Logistics companies run the depots. New products go from the factory to four shipping sites, in the United States, the Netherlands and Singapore. The final configuration happens there.",
+   "icon": "truck",
+   "size": {
+    "value": 200,
+    "unit": "count",
+    "measure": "Places with spare parts (more than)",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 4,
+     "unit": "count",
+     "measure": "Shipping sites that hold finished products",
+     "asOf": "2025-12-31",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "head-office",
+   "name": "Head office",
+   "layer": "sites",
+   "what": "Offices and laboratories in Santa Clara. Arista rents the building until March 2027.",
+   "how": "Arista also has offices in Ireland, Canada, India and Australia. It rents space in data centers in the United States, Ireland and Australia.",
+   "icon": "building",
+   "size": {
+    "value": 180000,
+    "unit": "square feet",
+    "measure": "Rented floor area of the headquarters (about)",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Santa Clara, California",
+     "lat": 37.35,
+     "lon": -121.96,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "new-building",
+   "name": "New building",
+   "layer": "sites",
+   "what": "A building for offices, laboratories and a data center in Santa Clara. Arista bought the land in 2021 and builds now.",
+   "how": "The planning study shows four floors. One floor holds computer servers with closed-loop cooling. A real estate news site gives a larger floor area in 2026.",
+   "icon": "datahall",
+   "size": {
+    "value": 244918,
+    "unit": "square feet",
+    "measure": "Gross floor area in the planning study",
+    "asOf": "2024-05",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 363000,
+     "unit": "square feet",
+     "measure": "Floor area under construction, from a real estate news site",
+     "asOf": "2026-11",
+     "basis": "estimate",
+     "ref": 8
+    }
+   ],
+   "places": [
+    {
+     "name": "Santa Clara, California",
+     "lat": 37.35,
+     "lon": -121.96,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "new-building-power",
+     "why": "one computer floor"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    8,
+    1
+   ]
+  },
+  {
+   "id": "contract-factories",
+   "name": "Contract factories",
+   "layer": "sites",
+   "what": "Jabil, Sanmina and Foxconn build most of the hardware. The main countries are Malaysia, Vietnam and Mexico.",
+   "how": "The factories buy the parts and assemble the switches. Arista promises purchases in advance, and this sum grew much in 2026.",
+   "icon": "factory",
+   "size": {
+    "value": 6800000000,
+    "unit": "USD",
+    "measure": "Promised purchases that Arista cannot cancel",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 11400000000,
+     "unit": "USD",
+     "measure": "Promised purchases that Arista cannot cancel",
+     "asOf": "2026-09-30",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 152800000,
+     "unit": "USD",
+     "measure": "Deposits at the contract manufacturers",
+     "asOf": "2026-09-30",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "spare-parts-depots",
+     "why": "finished products go there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "merchant-silicon",
+   "name": "Bought switch chips",
+   "layer": "hardware",
+   "what": "Arista does not design switch chips. It buys them, and most come from Broadcom.",
+   "how": "Each chip family fits one kind of switch. Tomahawk chips have a small buffer and a short delay. Jericho chips have a deep buffer for bursts of traffic.",
+   "icon": "chip",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    4,
+    12
+   ]
+  },
+  {
+   "id": "switch-7800r4",
+   "name": "7800R4 AI spine",
+   "layer": "hardware",
+   "what": "The largest switch of Arista. It is the spine of an AI cluster: the switch that connects all the other switches.",
+   "how": "Line cards plug into a chassis. Each packet waits in a queue at the entry until its exit is free. The buffer has a small part on the chip and a deep part in the package.",
+   "icon": "rack",
+   "size": {
+    "value": 576,
+    "unit": "count",
+    "measure": "Ports of 800 Gbps in one system (up to)",
+    "asOf": "2026-08",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 460.8,
+     "unit": "Tbps",
+     "measure": "Capacity of one system (up to)",
+     "asOf": "2026-08",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "merchant-silicon",
+     "why": "Jericho chips"
+    },
+    {
+     "to": "eos",
+     "why": "operating system"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4
+   ]
+  },
+  {
+   "id": "switch-7700r4",
+   "name": "7700R4 distributed switch",
+   "layer": "hardware",
+   "what": "Many separate boxes that act as one very large switch for AI. Arista developed it with input from Meta.",
+   "how": "Leaf boxes connect the servers and spine boxes connect the leaves. The leaf has a Broadcom Jericho3-AI chip with 16 GB of buffer. The spine has Ramon3 chips.",
+   "icon": "server",
+   "size": {
+    "value": 4000,
+    "unit": "count",
+    "measure": "Ports of 800 Gbps in one cluster (about, printed as 4k)",
+    "asOf": "2026-08",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 18,
+     "unit": "count",
+     "measure": "Ports of 800 Gbps for servers in one leaf",
+     "asOf": "2024-10",
+     "basis": "reported",
+     "ref": 12
+    },
+    {
+     "value": 14.4,
+     "unit": "Tbps",
+     "measure": "Capacity of one leaf",
+     "asOf": "2024-10",
+     "basis": "reported",
+     "ref": 12
+    },
+    {
+     "value": 102.4,
+     "unit": "Tbps",
+     "measure": "Capacity of one spine",
+     "asOf": "2024-10",
+     "basis": "reported",
+     "ref": 12
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "merchant-silicon",
+     "why": "Jericho3-AI and Ramon3 chips"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4,
+    12,
+    11
+   ]
+  },
+  {
+   "id": "switch-7060x",
+   "name": "7060X switches",
+   "layer": "hardware",
+   "what": "Flat switches for AI clusters, with a short delay.",
+   "how": "The 7060X6 has 64 ports of 800 Gbps. The newer 7060XE7 has 64 ports of 1.6 Tbps, about 100 Tbps in one system.",
+   "icon": "server",
+   "size": {
+    "value": 64,
+    "unit": "count",
+    "measure": "Ports of 800 Gbps in one 7060X6 (up to)",
+    "asOf": "2026-08",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 100,
+     "unit": "Tbps",
+     "measure": "Capacity of a system of the 7060XE7 family (up to)",
+     "asOf": "2026-08",
+     "basis": "reported",
+     "ref": 4
+    },
+    {
+     "value": 64,
+     "unit": "count",
+     "measure": "Ports of 1.6 Tbps in one 7060XE7 (up to)",
+     "asOf": "2026-08",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "merchant-silicon",
+     "why": "Tomahawk chips"
+    },
+    {
+     "to": "eos",
+     "why": "operating system"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4
+   ]
+  },
+  {
+   "id": "switch-7280r4",
+   "name": "7280R4 deep-buffer router",
+   "layer": "hardware",
+   "what": "A small box that works as a switch and as a router. It connects AI clusters over longer distances.",
+   "how": "It has the same kind of deep buffer as the large 7800R4.",
+   "icon": "router",
+   "size": {
+    "value": 32,
+    "unit": "count",
+    "measure": "Ports of 800 Gbps in one system (up to)",
+    "asOf": "2026-08",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "merchant-silicon",
+     "why": "Jericho chips"
+    },
+    {
+     "to": "eos",
+     "why": "operating system"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4
+   ]
+  },
+  {
+   "id": "xpo-optics",
+   "name": "XPO liquid-cooled optics",
+   "layer": "hardware",
+   "what": "A new form of plug-in optical module with liquid cooling. More than 100 organizations support the common specification.",
+   "how": "One module gives four times the port density of today. Liquid at 45 °C cools it, and Arista expects a longer life of the parts.",
+   "icon": "laser",
+   "size": {
+    "value": 204.8,
+    "unit": "Tbps",
+    "measure": "Capacity in one rack unit of open rack height",
+    "asOf": "2026-08",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 400,
+     "unit": "W",
+     "measure": "Power that one module can use (up to)",
+     "asOf": "2026-08",
+     "basis": "reported",
+     "ref": 4
+    },
+    {
+     "value": 100,
+     "unit": "count",
+     "measure": "Organizations in the agreement (more than)",
+     "asOf": "2026-08",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    4
+   ]
+  },
+  {
+   "id": "eos",
+   "name": "EOS operating system",
+   "layer": "platform",
+   "what": "The operating system on all switches and routers of Arista. The same software image runs on each model.",
+   "how": "EOS runs on Linux. Each function is a separate process that can restart alone. A 2014 paper says that automatic tests run all day on real and emulated switches, without manual tests.",
+   "icon": "code",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "sysdb",
+     "why": "all processes share it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6,
+    5,
+    1
+   ]
+  },
+  {
+   "id": "sysdb",
+   "name": "SysDB state database",
+   "layer": "platform",
+   "what": "The database inside each switch that holds its complete state. The processes of EOS talk to each other only through it.",
+   "how": "A process writes its state, and other processes get a message about the change. A 2014 paper says that a machine writes the code of the database from a description of the data, to lower the risk of mistakes.",
+   "icon": "database",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    5,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "automation",
+   "name": "AVD automation",
+   "layer": "platform",
+   "what": "Open-source tools that plan, check and set up a complete network from text files.",
+   "how": "AVD stands for Architect, Validate, Deploy. It is written in Python and has the Apache 2.0 license.",
+   "icon": "gear",
+   "size": null,
+   "more": [
+    {
+     "value": 427,
+     "unit": "count",
+     "measure": "GitHub stars",
+     "asOf": "2026-12-24",
+     "basis": "reported",
+     "ref": 14
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "eos",
+     "why": "sets up EOS switches"
+    }
+   ],
+   "status": null,
+   "refs": [
+    14
+   ]
+  },
+  {
+   "id": "open-switch-software",
+   "name": "SONiC and FBOSS support",
+   "layer": "platform",
+   "what": "Some large customers run their own operating system on Arista hardware, not EOS. SONiC is open source, and FBOSS comes from Meta.",
+   "how": "Arista publishes the drivers for SONiC. An open interface, SAI, hides the differences between switch chips. The diagnostic layer Netdi stays the same in each case.",
+   "icon": "container",
+   "size": null,
+   "more": [
+    {
+     "value": 631,
+     "unit": "count",
+     "measure": "GitHub stars of the SAI interface",
+     "asOf": "2026-12-24",
+     "basis": "reported",
+     "ref": 16
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "merchant-silicon",
+     "why": "SAI talks to the chip"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4,
+    15,
+    16,
+    12
+   ]
+  },
+  {
+   "id": "netdl",
+   "name": "NetDL data lake",
+   "layer": "data",
+   "what": "One store for the state of the whole network, with packets and flows added. Software and AI models read it.",
+   "how": "The idea grew in steps: SysDB holds the state of one device, NetDB holds the state of many, and NetDL adds other data.",
+   "icon": "database",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "sysdb",
+     "why": "state of each device"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "ava",
+   "name": "AVA assistant",
+   "layer": "data",
+   "what": "An AI assistant that looks for faults in the network and helps the operator to solve them.",
+   "how": "It compares data from wired, wireless, data center and security systems. Other AI agents can connect with the open protocol MCP.",
+   "icon": "model",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "netdl",
+     "why": "reads network data"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4,
+    1
+   ]
+  },
+  {
+   "id": "meta-fabric",
+   "name": "AI fabric at Meta",
+   "layer": "data",
+   "what": "A network of AI clusters at Meta that behaves like one large switch. The 7700R4 of Arista has this design, and Meta uses it.",
+   "how": "The leaf switches have Jericho3-AI chips and the spine switches have Ramon3 chips. All GPUs can send at full speed at the same time. Meta runs its own FBOSS software on the boxes.",
+   "icon": "datahall",
+   "size": {
+    "value": 18000,
+    "unit": "count",
+    "measure": "GPUs with 800 Gbps links in one fabric (printed as 18K)",
+    "asOf": "2025-10",
+    "basis": "reported",
+    "ref": 13
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "switch-7700r4",
+     "why": "same design, used at Meta"
+    },
+    {
+     "to": "open-switch-software",
+     "why": "runs FBOSS"
+    }
+   ],
+   "status": null,
+   "refs": [
+    13,
+    12,
+    11
+   ]
+  },
+  {
+   "id": "switches-and-routers",
+   "name": "Switches and routers",
+   "layer": "product",
+   "what": "Hardware for data centers, AI clusters, offices and long-distance links, with the EOS software on it.",
+   "how": "Two customers bring 42% of the total revenue: one 26% and one 16%. The annual report does not name them.",
+   "icon": "router",
+   "size": {
+    "value": 7576900000,
+    "unit": "USD/year",
+    "measure": "Revenue from products",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 65,
+     "unit": "percent",
+     "measure": "Share of core products in revenue (about)",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 18,
+     "unit": "percent",
+     "measure": "Share of office networks and routing in revenue (about)",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 48,
+     "unit": "percent",
+     "measure": "Share of large cloud and AI companies in revenue (about)",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 150000000,
+     "unit": "count",
+     "measure": "Ports shipped since the start",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "switch-7800r4",
+     "why": "largest model"
+    },
+    {
+     "to": "switch-7700r4",
+     "why": "distributed model"
+    },
+    {
+     "to": "switch-7060x",
+     "why": "AI leaf"
+    },
+    {
+     "to": "switch-7280r4",
+     "why": "router"
+    },
+    {
+     "to": "contract-factories",
+     "why": "build the hardware"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "support-services",
+   "name": "Support and services",
+   "layer": "product",
+   "what": "Support contracts, updates and repairs. The spare parts depots serve this business.",
+   "how": null,
+   "icon": "gear",
+   "size": {
+    "value": 1428800000,
+    "unit": "USD/year",
+    "measure": "Revenue from services",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "spare-parts-depots",
+     "why": "parts for repairs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "cloudvision",
+   "name": "CloudVision",
+   "layer": "product",
+   "what": "A tool that shows, changes and checks the whole network from one place. Arista also runs it as a cloud service.",
+   "how": null,
+   "icon": "chart",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "netdl",
+     "why": "stores network state"
+    },
+    {
+     "to": "cloudvision-regions",
+     "why": "cloud version runs there"
+    }
+   ],
+   "status": {
+    "url": "https://status.arista.io/api/v2/summary.json",
+    "format": "json",
+    "covers": "State of each CloudVision cloud entry",
+    "cors": true
+   },
+   "refs": [
+    4,
+    10
+   ]
+  },
+  {
+   "id": "velocloud",
+   "name": "VeloCloud SD-WAN",
+   "layer": "product",
+   "what": "Software and small boxes that connect branch offices over normal internet links.",
+   "how": "Arista bought it from Broadcom in June 2025. Broadcom is also the main chip supplier of Arista.",
+   "icon": "globe",
+   "size": null,
+   "more": [
+    {
+     "value": 300000000,
+     "unit": "USD",
+     "measure": "Price of the purchase",
+     "asOf": "2025-06",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    3
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "broadcom",
+   "kind": "buys",
+   "what": "Most of the switch chips",
+   "asOf": "2025",
+   "ref": 1
+  },
+  {
+   "to": "Jabil",
+   "kind": "buys",
+   "what": "Builds switches",
+   "asOf": "2025",
+   "ref": 1
+  },
+  {
+   "to": "Sanmina",
+   "kind": "buys",
+   "what": "Builds switches",
+   "asOf": "2025",
+   "ref": 1
+  },
+  {
+   "to": "Foxconn",
+   "kind": "buys",
+   "what": "Builds switches",
+   "asOf": "2025",
+   "ref": 1
+  },
+  {
+   "to": "meta",
+   "kind": "builds-with",
+   "what": "Joint development of switches since 2018",
+   "asOf": "2024",
+   "ref": 11
+  },
+  {
+   "to": "meta",
+   "kind": "supplies",
+   "what": "Switches for AI clusters",
+   "asOf": "2024",
+   "ref": 11
+  }
+ ],
+ "refs": [
+  {
+   "title": "Arista Networks, Santa Clara (way 326488487)",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/326488487",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the head office",
+   "opened": true
+  },
+  {
+   "title": "Arista 2025 annual report and 2026 proxy statement",
+   "publisher": "Arista Networks",
+   "url": "https://s21.q4cdn.com/861911615/files/doc_financials/2025/ar/Arista-2026-Proxy-Statement-2025-Annual-Report-Bookmarked.pdf",
+   "kind": "filing",
+   "date": "2026-04",
+   "supports": "Revenue mix, manufacturers, depots, offices, employees, Broadcom, customers",
+   "opened": true
+  },
+  {
+   "title": "Arista company facts, XBRL data of the annual report",
+   "publisher": "SEC",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001596532.json",
+   "kind": "filing",
+   "date": "2026-02",
+   "supports": "Revenue, capital spending, property net, research cost for 2025",
+   "opened": true
+  },
+  {
+   "title": "Arista Form 10-Q for the third quarter of 2026",
+   "publisher": "Arista Networks / SEC",
+   "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001596532/0ad575ad-0802-4996-b700-b6ef87d0a40c.pdf",
+   "kind": "filing",
+   "date": "2026-11",
+   "supports": "Newer purchase commitments, revenue and manufacturing countries",
+   "opened": true
+  },
+  {
+   "title": "Arista investor presentation, second quarter of 2026",
+   "publisher": "Arista Networks",
+   "url": "https://s21.q4cdn.com/861911615/files/doc_financials/2026/q2/ANET_Investor_Presentation_Q226.pdf",
+   "kind": "report",
+   "date": "2026-08",
+   "supports": "Switch families, port counts, NetDL, AVA, optics, ports shipped",
+   "opened": true
+  },
+  {
+   "title": "Arista 7050X switch architecture",
+   "publisher": "Arista Networks",
+   "url": "https://solutions.arista.com/hubfs/Arista/Datasheets/Arista_7050X_Switch_Architecture_V0.51_2.pdf",
+   "kind": "paper",
+   "date": "2014",
+   "supports": "How SysDB works, machine-written code, automated tests",
+   "opened": true
+  },
+  {
+   "title": "Next-generation EOS for cloud-scale networking",
+   "publisher": "Arista Networks",
+   "url": "https://blogs.arista.com/blog/next-gen-eos-for-cloud-scale-networking",
+   "kind": "blog",
+   "date": "2016",
+   "supports": "One binary image, NetDB for the whole network",
+   "opened": true
+  },
+  {
+   "title": "Environmental study of the new building, City of Santa Clara",
+   "publisher": "State of California, CEQAnet",
+   "url": "https://files.ceqanet.lci.ca.gov/299851-1/attachment/qN8fHU4T1EvG2o2YqnctBwIHOso0u7bvCvNIzdSs6X8aSz2Q9QqCv1dC--5JiS2GiL09jbivuu0pLxJb0",
+   "kind": "report",
+   "date": "2024-05",
+   "supports": "Floor area, 10 MW computer floor, expected electricity",
+   "opened": true
+  },
+  {
+   "title": "Arista 363,000 square feet Santa Clara build",
+   "publisher": "The Registry",
+   "url": "https://news.theregistrysf.com/arista-networks-363000-sqft-santa-clara-build-stands-as-silicon-valleys-only-office-project-under-construction/",
+   "kind": "press",
+   "date": "2026-11",
+   "supports": "The new building is under construction; newer floor area",
+   "opened": true
+  },
+  {
+   "title": "Arista Networks energy management",
+   "publisher": "Tracenable",
+   "url": "https://tracenable.com/company/arista-networks/energy-management",
+   "kind": "press",
+   "date": "2026",
+   "supports": "Copy of the energy totals that Arista reports",
+   "opened": true
+  },
+  {
+   "title": "CVaaS status, feed",
+   "publisher": "Arista Networks",
+   "url": "https://status.arista.io/api/v2/summary.json",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "Regions and live state of CloudVision as a service",
+   "opened": true
+  },
+  {
+   "title": "Meta and Arista build AI at scale",
+   "publisher": "Arista Networks",
+   "url": "https://blogs.arista.com/blog/meta-and-arista-build-ai-at-scale",
+   "kind": "blog",
+   "date": "2024-10",
+   "supports": "Joint work since 2018, 7700R4 at Meta",
+   "opened": true
+  },
+  {
+   "title": "Meta open hardware for AI, OCP 2024",
+   "publisher": "Meta",
+   "url": "https://engineering.fb.com/2024/10/15/data-infrastructure/open-future-networking-hardware-ai-ocp-2024-meta/",
+   "kind": "blog",
+   "date": "2024-10",
+   "supports": "Leaf and spine of the 7700R4, chips and capacity",
+   "opened": true
+  },
+  {
+   "title": "Disaggregated Scheduled Fabric: scaling the AI journey of Meta",
+   "publisher": "Meta",
+   "url": "https://engineering.fb.com/2025/10/20/data-center-engineering/disaggregated-scheduled-fabric-scaling-metas-ai-journey/",
+   "kind": "blog",
+   "date": "2025-10",
+   "supports": "Size and structure of the fabric at Meta",
+   "opened": true
+  },
+  {
+   "title": "aristanetworks/avd, repository data",
+   "publisher": "GitHub",
+   "url": "https://api.github.com/repos/aristanetworks/avd",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Purpose, license and stars of AVD",
+   "opened": true
+  },
+  {
+   "title": "aristanetworks/sonic, repository data",
+   "publisher": "GitHub",
+   "url": "https://api.github.com/repos/aristanetworks/sonic",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Arista drivers for the open system SONiC",
+   "opened": true
+  },
+  {
+   "title": "opencomputeproject/SAI, repository data",
+   "publisher": "GitHub",
+   "url": "https://api.github.com/repos/opencomputeproject/SAI",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Common interface to switch chips",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "Electricity use as one number: the report on arista.com is behind a check that stops automatic readers, and only a third-party copy of total energy was readable.",
+  "The two customers with 26% and 16% of revenue have no name in the annual report.",
+  "The public cloud behind CloudVision as a service is not named on the status page.",
+  "Total floor area, and the size of the rented data centers, are not public.",
+  "The cities of the contract factories are not in the annual report, only the countries.",
+  "The number of switches sold by model is not public; only the total number of ports is public.",
+  "Revenue of CloudVision, VeloCloud or Wi-Fi alone is not public.",
+  "The number of lines of code in EOS is only in old papers that we could not open.",
+  "The planned floor area (2024) and the figure of a news site (2026) of the new building differ, and Arista does not explain this."
+ ]
+}

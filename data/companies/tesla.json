@@ -11,6 +11,20 @@
   "ref": 0
  },
  "summary": "Tesla makes cars, batteries and robots, runs a charging network and trains its driving software on its own clusters in Texas.",
+ "quirk": {
+  "text": "Tesla made its own network protocol for its first Dojo supercomputer. The hardware ran it without a CPU or an operating system. A Linux version is public.",
+  "ref": 15
+ },
+ "figures": {
+  "revenue": {
+   "value": 94827000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  }
+ },
  "components": [
   {
    "id": "electricity",
@@ -1595,6 +1609,57 @@
    ]
   }
  ],
+ "partners": [
+  {
+   "to": "Samsung Electronics",
+   "kind": "buys",
+   "what": "AI chips, to be made in the U.S.",
+   "asOf": "2025",
+   "ref": 1
+  },
+  {
+   "to": "Panasonic",
+   "kind": "buys",
+   "what": "Lithium-ion battery cells",
+   "asOf": "2025",
+   "ref": 1
+  },
+  {
+   "to": "CATL",
+   "kind": "buys",
+   "what": "Lithium-ion battery cells",
+   "asOf": "2025",
+   "ref": 1
+  },
+  {
+   "to": "LG Energy Solution",
+   "kind": "buys",
+   "what": "Battery cells for Megapack 3, from 2027",
+   "asOf": "2026",
+   "ref": 35
+  },
+  {
+   "to": "nvidia",
+   "kind": "buys",
+   "what": "16,000 H200 GPUs for the Cortex cluster",
+   "asOf": "2025",
+   "ref": 36
+  },
+  {
+   "to": "spacex",
+   "kind": "supplies",
+   "what": "Megapack batteries",
+   "asOf": "2026",
+   "ref": 2
+  },
+  {
+   "to": "intel",
+   "kind": "builds-with",
+   "what": "Terafab chip plant project, also with SpaceX",
+   "asOf": "2026",
+   "ref": 37
+  }
+ ],
  "refs": [
   {
    "title": "Gigafactory Texas main building (way 990257143)",
@@ -1737,7 +1802,7 @@
    "url": "https://github.com/teslamotors/ttpoe",
    "kind": "repository",
    "date": "2024-12",
-   "supports": "Source code of the protocol",
+   "supports": "Source code of the protocol; it ran in the Dojo hardware",
    "opened": true
   },
   {
@@ -1909,6 +1974,33 @@
    "kind": "filing",
    "date": "2025-01",
    "supports": "Energy that Superchargers delivered in 2024",
+   "opened": true
+  },
+  {
+   "title": "Deals totaling $56 billion during Indo-Pacific Energy Security Summit",
+   "publisher": "U.S. Department of the Interior",
+   "url": "https://www.doi.gov/trump-administration-announces-deals-totaling-56-billion-during-indo-pacific-energy-security-summit",
+   "kind": "press",
+   "date": "2026-03",
+   "supports": "4.3 billion USD agreement for LG battery cells for Megapack 3",
+   "opened": true
+  },
+  {
+   "title": "Tesla Q2 2025 Update",
+   "publisher": "Tesla",
+   "url": "https://digitalassets.tesla.com/tesla-contents/image/upload/IR/TSLA-Q2-2025-Update.pdf",
+   "kind": "report",
+   "date": "2025-07",
+   "supports": "16,000 H200 GPUs, an NVIDIA product, added to Cortex",
+   "opened": true
+  },
+  {
+   "title": "Intel reports first-quarter 2026 financial results",
+   "publisher": "Intel",
+   "url": "https://www.intc.com/news-events/press-releases/detail/1767/intel-reports-first-quarter-2026-financial-results",
+   "kind": "press",
+   "date": "2026-04",
+   "supports": "Intel joined the Terafab project with SpaceX, xAI and Tesla",
    "opened": true
   }
  ],

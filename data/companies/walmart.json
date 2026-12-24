@@ -1,0 +1,1242 @@
+{
+ "id": "walmart",
+ "name": "Walmart",
+ "ticker": "WMT",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "Walmart Home Office campus",
+  "city": "Bentonville, Arkansas",
+  "lat": 36.3641,
+  "lon": -94.1911,
+  "ref": 0
+ },
+ "summary": "Walmart sells food and general goods in stores and online; it stands on about 11,000 stores, 371 distribution facilities, its own trucks and a hybrid cloud with computers in the stores.",
+ "quirk": {
+  "text": "Walmart's network generates about 10 petabytes of data each day. It has more than 100,000 routers and switches and 450,000 wireless access points.",
+  "ref": 3
+ },
+ "figures": {
+  "revenue": {
+   "value": 713163000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-01-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "capex": {
+   "value": 26642000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-01-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "property-net": {
+   "value": 136083000000,
+   "unit": "USD",
+   "period": "At 2026-01-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": "Property that Walmart owns; right-of-use assets of leases are not in this line."
+  },
+  "research-development": null,
+  "employees": {
+   "value": 2100000,
+   "unit": "people",
+   "period": "At 2026-01-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": "The filing says approximately 2.1 million."
+  },
+  "electricity-total": null,
+  "electricity-datacentres": null,
+  "floor-area-total": {
+   "value": 1056829000,
+   "unit": "square feet",
+   "period": "At 2026-01-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": "Gross retail space of 10,955 stores and clubs. Distribution facilities and offices are not included."
+  }
+ },
+ "components": [
+  {
+   "id": "onsite-solar",
+   "name": "Solar panels on site",
+   "layer": "energy",
+   "what": "Solar panels at Walmart buildings in the United States. They make electricity at the site.",
+   "how": "The report lists 303 facilities with panels. Batteries stand at 42 facilities, and one facility uses wind power.",
+   "icon": "solar",
+   "size": {
+    "value": 125,
+    "unit": "MW",
+    "measure": "Solar capacity on site in the United States",
+    "asOf": "FY2026, at 2026-01-31",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 303,
+     "unit": "count",
+     "measure": "U.S. facilities with solar panels",
+     "asOf": "FY2026, at 2026-01-31",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 8,
+     "unit": "MW",
+     "measure": "Battery capacity on site, at 42 facilities",
+     "asOf": "FY2026, at 2026-01-31",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "clean-power",
+   "name": "Clean power contracts",
+   "layer": "energy",
+   "what": "Contracts and investments that bring new renewable power plants to the grid, and one contract for nuclear power.",
+   "how": "In June 2026, Walmart announced a long contract with Constellation for power from the Dresden nuclear plant in Illinois. An expansion of that plant gives 30 MW of it. The goal is up to 10,000 MW of new projects from 2024 to the end of 2030.",
+   "icon": "transformer",
+   "size": {
+    "value": 5698,
+    "unit": "MW",
+    "measure": "Total capacity of the clean energy portfolio, contracts and investments",
+    "asOf": "FY2026, at 2026-01-31",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 3386,
+     "unit": "MW",
+     "measure": "New capacity that current investments enabled or are expected to enable",
+     "asOf": "FY2026",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 176,
+     "unit": "MW",
+     "measure": "Nuclear supply in the contract of June 2026 (about)",
+     "asOf": "2026-06",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "store-network",
+   "name": "Store and office network",
+   "layer": "network",
+   "what": "The network that joins stores, clubs, warehouses, offices and data centers.",
+   "how": "Engineers test each change in a staging copy of the live network first. In 2024, three quarters of the routers and switches could also send power through the network cable.",
+   "icon": "router",
+   "size": {
+    "value": 100000,
+    "unit": "count",
+    "measure": "Routers and switches (more than)",
+    "asOf": "2025-09",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 450000,
+     "unit": "count",
+     "measure": "Wireless access points",
+     "asOf": "2025-09",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 5000000,
+     "unit": "count",
+     "measure": "Devices of employees on the network (more than)",
+     "asOf": "2025-09",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 10,
+     "unit": "PB/day",
+     "measure": "Data that the network generates each day (about)",
+     "asOf": "2025-09",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 700000,
+     "unit": "count",
+     "measure": "Network ports that also give power (over)",
+     "asOf": "2024-07",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "open-network",
+     "why": "SONiC runs data center switches"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "truck-fleet",
+   "name": "Private truck fleet",
+   "layer": "network",
+   "what": "Trucks and drivers of Walmart carry goods from the distribution centers to the stores and clubs. Outside carriers take a part of the loads.",
+   "how": "One program plans how to load each trailer. A second program gives each route to a driver by hours, location and availability.",
+   "icon": "truck",
+   "size": {
+    "value": 13589,
+    "unit": "count",
+    "measure": "Tractors (trade ranking, not a Walmart figure)",
+    "asOf": "2026-08",
+    "basis": "estimate",
+    "ref": 19
+   },
+   "more": [
+    {
+     "value": 92839,
+     "unit": "count",
+     "measure": "Trailers (trade ranking, not a Walmart figure)",
+     "asOf": "2026-08",
+     "basis": "estimate",
+     "ref": 19
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "distribution-centers",
+     "why": "Loads start here"
+    }
+   ],
+   "status": null,
+   "refs": [
+    19,
+    1,
+    14
+   ]
+  },
+  {
+   "id": "drone-delivery",
+   "name": "Drone delivery",
+   "layer": "network",
+   "what": "Drones carry small orders from stores to homes, in as little as 30 minutes. A load weighs up to six pounds.",
+   "how": "Wing and Zipline build and fly the drones. The Zipline drone stays about 330 feet above the ground and lowers the order in a pod on a tether.",
+   "icon": "robot",
+   "size": {
+    "value": 66,
+    "unit": "count",
+    "measure": "Stores with drone delivery, in four states",
+    "asOf": "2026-05",
+    "basis": "reported",
+    "ref": 21
+   },
+   "more": [
+    {
+     "value": 2000000,
+     "unit": "count",
+     "measure": "Drone deliveries so far (more than)",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 20
+    },
+    {
+     "value": 300,
+     "unit": "count",
+     "measure": "New Zipline sites in the contract of November 2026",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 20
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "supercenters",
+     "why": "Drones start at stores"
+    }
+   ],
+   "status": null,
+   "refs": [
+    21,
+    20,
+    22
+   ]
+  },
+  {
+   "id": "supercenters",
+   "name": "Supercenters",
+   "layer": "sites",
+   "what": "Large stores in the United States that sell food and general goods under one roof. They also fill online orders.",
+   "how": "The average sales area is about 178,000 square feet. Stores fill more than 80% of the online orders in the United States.",
+   "icon": "store",
+   "size": {
+    "value": 633724000,
+    "unit": "square feet",
+    "measure": "Gross floor space of U.S. Supercenters",
+    "asOf": "2026-01-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 3566,
+     "unit": "count",
+     "measure": "Supercenters in the United States",
+     "asOf": "2026-01-31",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "truck-fleet",
+     "why": "Brings goods to the stores"
+    },
+    {
+     "to": "store-network",
+     "why": "Connects tills and devices"
+    },
+    {
+     "to": "edge-nodes",
+     "why": "Store software runs here"
+    },
+    {
+     "to": "shelf-labels",
+     "why": "Show the prices"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    24
+   ]
+  },
+  {
+   "id": "international-stores",
+   "name": "Stores outside the U.S.",
+   "layer": "sites",
+   "what": "Shops and wholesale clubs outside the United States, under many names. The largest markets by sales are Mexico with Central America, China and Canada.",
+   "how": null,
+   "icon": "globe",
+   "size": {
+    "value": 277619000,
+    "unit": "square feet",
+    "measure": "Gross floor space of Walmart International",
+    "asOf": "2025-12-31 (Canada 2026-01-31)",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 5743,
+     "unit": "count",
+     "measure": "Stores and clubs outside the United States",
+     "asOf": "2025-12-31 (Canada 2026-01-31)",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "sams-clubs",
+   "name": "Sam's Club warehouses",
+   "layer": "sites",
+   "what": "Warehouse clubs in the United States and Puerto Rico for members who pay a yearly fee.",
+   "how": "The average sales area is about 134,000 square feet. In 2023, Sam's Club described a forecast service for its clubs that is built on Google Cloud.",
+   "icon": "pallet",
+   "size": {
+    "value": 80502000,
+    "unit": "square feet",
+    "measure": "Gross floor space of Sam's Club U.S.",
+    "asOf": "2026-01-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 601,
+     "unit": "count",
+     "measure": "Clubs",
+     "asOf": "2026-01-31",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "distribution-centers",
+     "why": "Goods come from here"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    27
+   ]
+  },
+  {
+   "id": "distribution-centers",
+   "name": "Distribution centers",
+   "layer": "sites",
+   "what": "Warehouses that sort goods for the stores and send online orders to homes.",
+   "how": "In the centers for online orders that Walmart announced in 2022, a system from Knapp moves goods by shuttle to millions of storage places. It cuts the work from twelve steps to five.",
+   "icon": "pallet",
+   "size": {
+    "value": 371,
+    "unit": "count",
+    "measure": "Distribution facilities, with online order centers and some that third parties run",
+    "asOf": "2026-01-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 192,
+     "unit": "count",
+     "measure": "Facilities in the United States",
+     "asOf": "2026-01-31",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 179,
+     "unit": "count",
+     "measure": "Facilities in other countries",
+     "asOf": "2025-12-31 (Canada 2026-01-31)",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [
+    {
+     "name": "Joliet, Illinois",
+     "lat": 41.53,
+     "lon": -88.08,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "case-robots",
+     "why": "Robots move the cases"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    18
+   ]
+  },
+  {
+   "id": "home-office",
+   "name": "Home Office campus",
+   "layer": "sites",
+   "what": "The head office, with offices, paths and lakes. It opened in January 2025.",
+   "how": "The offices have frames of mass timber. The lakes collect rain water, and the campus uses it for its plants and for cleaning.",
+   "icon": "building",
+   "size": {
+    "value": 350,
+    "unit": "acres",
+    "measure": "Land of the campus (about)",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 23
+   },
+   "more": [
+    {
+     "value": 52000000,
+     "unit": "gallons/year",
+     "measure": "Rain and ground water that the lakes can supply for plants and cleaning (over)",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 23
+    }
+   ],
+   "places": [
+    {
+     "name": "Bentonville, Arkansas",
+     "lat": 36.3641,
+     "lon": -94.1911,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "store-network",
+     "why": "Joins the offices"
+    }
+   ],
+   "status": null,
+   "refs": [
+    23
+   ]
+  },
+  {
+   "id": "case-robots",
+   "name": "Case robots",
+   "layer": "hardware",
+   "what": "Robots store, find and stack cases of goods in the regional distribution centers. They build pallets that are ready for one store.",
+   "how": "Symbotic makes the robots, arms, cameras and software. Walmart sold its own robot unit to Symbotic in January 2025 and pays Symbotic to develop smaller systems for stores. In 2023, Walmart described its own control system that joins machines of different makers.",
+   "icon": "robot",
+   "size": {
+    "value": 42,
+    "unit": "count",
+    "measure": "Regional distribution centers in the contract, which is all of them; the work is not complete",
+    "asOf": "2026-11",
+    "basis": "reported",
+    "ref": 16
+   },
+   "more": [
+    {
+     "value": 400,
+     "unit": "count",
+     "measure": "Small systems for store orders that Walmart agreed to buy, if they meet targets",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 16
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    16,
+    17
+   ]
+  },
+  {
+   "id": "edge-nodes",
+   "name": "Edge computers in stores",
+   "layer": "hardware",
+   "what": "Computers in stores and clubs run software close to the customer.",
+   "how": "They are the outer part of a design with two vendor clouds and one private cloud.",
+   "icon": "server",
+   "size": {
+    "value": 10000,
+    "unit": "count",
+    "measure": "Edge nodes (more than)",
+    "asOf": "2024-07",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "cloud-platform",
+     "why": "Same platform as the cloud"
+    },
+    {
+     "to": "store-network",
+     "why": "Reaches the data centers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "shelf-labels",
+   "name": "Digital shelf labels",
+   "layer": "hardware",
+   "what": "Small screens show the price on the shelf in place of paper tags. A light on the label guides a worker to the product.",
+   "how": "Walmart plans to have the labels in every U.S. store. A store holds more than 120,000 items, so paper changes took days.",
+   "icon": "chip",
+   "size": {
+    "value": 2300,
+    "unit": "count",
+    "measure": "U.S. stores that use the labels",
+    "asOf": "2026-03",
+    "basis": "reported",
+    "ref": 15
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    15
+   ]
+  },
+  {
+   "id": "cloud-platform",
+   "name": "Cloud Native Platform",
+   "layer": "platform",
+   "what": "The Walmart Cloud Native Platform (WCNP) gives developers one way to deploy software to any of the clouds.",
+   "how": "It is based on Kubernetes and hides the differences between the clouds. The \"Triplet\" design puts two public clouds and one private cloud together in the East, the West and the center of the United States.",
+   "icon": "container",
+   "size": {
+    "value": 545000,
+    "unit": "count",
+    "measure": "Pods on the platform (third-party article, 2022)",
+    "asOf": "2022-07",
+    "basis": "estimate",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 93000,
+     "unit": "count",
+     "measure": "Nodes of the platform (more than; third-party article, 2022)",
+     "asOf": "2022-07",
+     "basis": "estimate",
+     "ref": 7
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "edge-nodes",
+     "why": "Runs apps in the stores"
+    },
+    {
+     "to": "store-network",
+     "why": "Reaches the stores"
+    },
+    {
+     "to": "open-network",
+     "why": "Own data centers use SONiC"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    6,
+    5,
+    3
+   ]
+  },
+  {
+   "id": "concord",
+   "name": "Concord",
+   "layer": "platform",
+   "what": "An open-source server that runs workflows. Teams use it to deploy software and to join systems.",
+   "how": "It is a Java program with a PostgreSQL database. Agents run each process in a Docker container, and more agents give more capacity.",
+   "icon": "code",
+   "size": {
+    "value": 250000,
+    "unit": "count",
+    "measure": "Endpoints that it handles each day at Walmart (over)",
+    "asOf": "2019-02, still on the page in 2026",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    8,
+    9,
+    28
+   ]
+  },
+  {
+   "id": "open-network",
+   "name": "Open network software",
+   "layer": "platform",
+   "what": "Open-source software runs and watches the network. SONiC is the system on the switches, and L3AF manages small programs in the Linux kernel.",
+   "how": "SONiC lets Walmart use plain switches of several makers in its data centers. L3AF starts, updates and watches many eBPF programs on one machine.",
+   "icon": "router",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    4,
+    10
+   ]
+  },
+  {
+   "id": "element-ml",
+   "name": "Element",
+   "layer": "data",
+   "what": "A platform on which teams build, test and run machine learning models.",
+   "how": "It uses Kubernetes and works on several clouds, so teams are not tied to one vendor. In 2024, it ran on thousands of processor cores and hundreds of GPUs. The developer agent WIBEY is built on it.",
+   "icon": "model",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "cloud-platform",
+     "why": "Runs on several clouds"
+    }
+   ],
+   "status": null,
+   "refs": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "retail-graph",
+   "name": "Retail graph model",
+   "layer": "data",
+   "what": "A large graph neural network learns how products, customers and supply chain nodes relate. Many applications use the result.",
+   "how": "The graph covers hundreds of millions of products, customers and nodes. Walmart modernized its own data centers and added systems from NVIDIA.",
+   "icon": "model",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    13
+   ]
+  },
+  {
+   "id": "store-twins",
+   "name": "Digital twins of stores",
+   "layer": "data",
+   "what": "A live software copy of a store. It shows a fault before it stops a machine.",
+   "how": "The copy holds the shelves, the equipment and the wiring. In one case it predicted the failure of a refrigerator up to two weeks ahead and wrote the repair order.",
+   "icon": "building",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "supercenters",
+     "why": "Copies the real building"
+    }
+   ],
+   "status": null,
+   "refs": [
+    14
+   ]
+  },
+  {
+   "id": "us-stores",
+   "name": "Walmart U.S. sales",
+   "layer": "product",
+   "what": "Food, household goods, clothes, electronics and medicine, in stores and online. This is the largest segment.",
+   "how": "Online orders are pickup, delivery from the store, or parcels. Sellers can also offer their goods on the Walmart site.",
+   "icon": "cart",
+   "size": {
+    "value": 482975000000,
+    "unit": "USD/year",
+    "measure": "Net sales of Walmart U.S.",
+    "asOf": "FY2026, ended 2026-01-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 99600000000,
+     "unit": "USD/year",
+     "measure": "Online net sales in this segment",
+     "asOf": "FY2026, ended 2026-01-31",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "supercenters",
+     "why": "Sells in these stores"
+    },
+    {
+     "to": "distribution-centers",
+     "why": "Sends online orders"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "international-sales",
+   "name": "International sales",
+   "layer": "product",
+   "what": "Sales of stores, clubs and websites outside the United States. Walmart also holds a majority of Flipkart and PhonePe in India.",
+   "how": null,
+   "icon": "globe",
+   "size": {
+    "value": 130423000000,
+    "unit": "USD/year",
+    "measure": "Net sales of Walmart International",
+    "asOf": "FY2026, ended 2026-01-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 35800000000,
+     "unit": "USD/year",
+     "measure": "Online net sales in this segment",
+     "asOf": "FY2026, ended 2026-01-31",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "international-stores",
+     "why": "Sells in these stores"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "sams-sales",
+   "name": "Sam's Club sales",
+   "layer": "product",
+   "what": "Goods in large packs, fuel and services for members of Sam's Club in the United States.",
+   "how": null,
+   "icon": "cart",
+   "size": {
+    "value": 93015000000,
+    "unit": "USD/year",
+    "measure": "Net sales of Sam's Club U.S.",
+    "asOf": "FY2026, ended 2026-01-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 15000000000,
+     "unit": "USD/year",
+     "measure": "Online net sales in this segment",
+     "asOf": "FY2026, ended 2026-01-31",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "sams-clubs",
+     "why": "Sells in these clubs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "sparky",
+   "name": "Sparky",
+   "layer": "product",
+   "what": "A shopping agent in the Walmart app. It finds products and answers questions by text, voice or picture.",
+   "how": "It is one of four main agents of Walmart: for customers, employees, suppliers and developers. A gateway lets approved agents of other companies shop at Walmart.",
+   "icon": "chat",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "us-stores",
+     "why": "Sells from this range"
+    }
+   ],
+   "status": null,
+   "refs": [
+    24,
+    25
+   ]
+  },
+  {
+   "id": "vizio-tv",
+   "name": "VIZIO televisions",
+   "layer": "product",
+   "what": "Televisions with their own operating system. Walmart bought VIZIO in December 2024 and sells advertising on the screens.",
+   "how": "VIZIO agreed to an order with the Federal Trade Commission and New Jersey. It is valid until 2037 and sets rules for the data that the televisions collect.",
+   "icon": "video",
+   "size": {
+    "value": 19000000,
+    "unit": "count",
+    "measure": "Active SmartCast accounts (over)",
+    "asOf": "2024-12",
+    "basis": "reported",
+    "ref": 26
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "us-stores",
+     "why": "Sold in the stores"
+    }
+   ],
+   "status": null,
+   "refs": [
+    26,
+    1,
+    24
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "Symbotic",
+   "kind": "buys",
+   "what": "Robot systems for distribution centers and stores",
+   "asOf": "2026",
+   "ref": 16
+  },
+  {
+   "to": "nvidia",
+   "kind": "buys",
+   "what": "AI systems for its own data centers",
+   "asOf": "2026",
+   "ref": 13
+  },
+  {
+   "to": "alphabet",
+   "kind": "runs-on",
+   "what": "Forecast service of Sam's Club on Google Cloud",
+   "asOf": "2023",
+   "ref": 27
+  },
+  {
+   "to": "Zipline",
+   "kind": "runs-on",
+   "what": "Drone delivery from stores",
+   "asOf": "2026",
+   "ref": 20
+  },
+  {
+   "to": "Wing",
+   "kind": "runs-on",
+   "what": "Drone delivery from stores",
+   "asOf": "2026",
+   "ref": 22
+  },
+  {
+   "to": "Constellation Energy",
+   "kind": "buys",
+   "what": "Nuclear power from the Dresden plant, Illinois",
+   "asOf": "2026",
+   "ref": 2
+  },
+  {
+   "to": "Knapp",
+   "kind": "buys",
+   "what": "Shuttle storage for online order centers",
+   "asOf": "2022",
+   "ref": 18
+  }
+ ],
+ "gaps": [
+  "Walmart gives the share of renewable electricity, but its ESG report and its CDP answer of 2026 give no total use of electricity in MWh.",
+  "The size, the place and the electricity use of its own data centers are not public.",
+  "Walmart does not name the two public clouds of the Triplet design on the pages that we read; a third-party article of 2022 names Azure and Google Cloud.",
+  "No newer count of WCNP nodes or pods than 2022 is public, and that count comes from a third party.",
+  "The number of GPUs is only given as \"hundreds\" for Element; the size of the newer NVIDIA systems is not public.",
+  "Research and development cost is not a line in the annual report.",
+  "Walmart does not publish the size of its truck fleet in its reports; the figures here come from a trade ranking.",
+  "The Symbotic filing gives the 42 centers in the contract; we found no count of the centers where the robots already do all the work.",
+  "Advertising sales in dollars are not in the annual report; only the growth is.",
+  "We found no public status page for Walmart.com or for the store systems.",
+  "Walmart does not say which of its office buildings is the main one; the map point is the middle of the campus."
+ ],
+ "refs": [
+  {
+   "title": "Walmart Home Office (way 1502891440)",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/1502891440",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the headquarters campus",
+   "opened": true
+  },
+  {
+   "title": "Annual Report on Form 10-K for the fiscal year 2026",
+   "publisher": "Walmart Inc.",
+   "url": "https://stock.walmart.com/sec-filings/all-sec-filings/content/0000104169-26-000055/0000104169-26-000055.pdf",
+   "kind": "filing",
+   "date": "2026-03",
+   "supports": "Revenue, capital spending, stores, floor space, distribution facilities and segments",
+   "opened": true
+  },
+  {
+   "title": "FY2026 Walmart ESG Report",
+   "publisher": "Walmart Inc.",
+   "url": "https://corporate.walmart.com/content/dam/corporate/documents/esgreport/2026/FY2026-Walmart-ESG-Report.pdf",
+   "kind": "report",
+   "date": "2026-07",
+   "supports": "Solar and batteries on site, clean energy portfolio, nuclear contract",
+   "opened": true
+  },
+  {
+   "title": "Inside the network powering Walmart",
+   "publisher": "Walmart Global Tech",
+   "url": "https://tech.walmart.com/content/walmart-global-tech/en_us/blog/post/inside-the-network-powering-walmart.html",
+   "kind": "blog",
+   "date": "2025-09",
+   "supports": "Routers, access points, data per day, staging environments",
+   "opened": true
+  },
+  {
+   "title": "Leveraging open source for operational excellence",
+   "publisher": "Walmart Global Tech",
+   "url": "https://tech.walmart.com/content/walmart-global-tech/en_us/blog/post/leveraging-open-source-for-operational-excellence.html",
+   "kind": "blog",
+   "date": "2024-07",
+   "supports": "SONiC, L3AF, ports with power, edge nodes",
+   "opened": true
+  },
+  {
+   "title": "How cloud-powered AI tools are enabling personalized customer experiences at Walmart",
+   "publisher": "Walmart Global Tech",
+   "url": "https://tech.walmart.com/content/walmart-global-tech/en_us/blog/post/how-cloud-powered-ai-tools-are-enabling-rich-customer-experiences-at-walmart.html",
+   "kind": "blog",
+   "date": "2024-03",
+   "supports": "Triplet model: two vendor clouds, one private cloud, edge clouds",
+   "opened": true
+  },
+  {
+   "title": "Developer-focused AI agents transform Walmart",
+   "publisher": "SiliconANGLE",
+   "url": "https://siliconangle.com/2025/09/30/walmart-leverages-developer-focused-ai-agents-boost-software-innovation-aifactoriesdatacenters/",
+   "kind": "press",
+   "date": "2025-09",
+   "supports": "A Walmart executive describes WCNP and the Triplet model",
+   "opened": true
+  },
+  {
+   "title": "Implications of Walmart's Cloud Native Platform",
+   "publisher": "Software Stack Investing",
+   "url": "https://softwarestackinvesting.com/implications-of-walmarts-cloud-native-platform/",
+   "kind": "press",
+   "date": "2022-07",
+   "supports": "Pods and nodes of WCNP in 2022, from a third party",
+   "opened": true
+  },
+  {
+   "title": "Concord: Benefits",
+   "publisher": "Walmart Inc.",
+   "url": "https://concord.walmartlabs.com/overview/benefits.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Endpoints per day, Java, PostgreSQL, agents in containers",
+   "opened": true
+  },
+  {
+   "title": "walmartlabs/concord",
+   "publisher": "Walmart Inc.",
+   "url": "https://github.com/walmartlabs/concord",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Source code of the Concord workflow server",
+   "opened": true
+  },
+  {
+   "title": "l3af-project/l3afd",
+   "publisher": "L3AF project",
+   "url": "https://github.com/l3af-project/l3afd",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Source code of the L3AF daemon for eBPF programs",
+   "opened": true
+  },
+  {
+   "title": "Walmart's Element: a machine learning platform like no other",
+   "publisher": "Walmart Global Tech",
+   "url": "https://tech.walmart.com/content/walmart-global-tech/en_us/blog/post/walmarts-element-a-machine-learning-platform-like-no-other.html",
+   "kind": "blog",
+   "date": "2024-03",
+   "supports": "Element runs on Kubernetes, with thousands of cores and hundreds of GPUs",
+   "opened": true
+  },
+  {
+   "title": "From models to agents: a new era of intelligent systems at Walmart",
+   "publisher": "Walmart Global Tech",
+   "url": "https://tech.walmart.com/content/walmart-global-tech/en_us/blog/post/wibey-announcement.html",
+   "kind": "blog",
+   "date": "2025-08",
+   "supports": "The developer agent WIBEY is built on Element",
+   "opened": true
+  },
+  {
+   "title": "How Walmart is turning advanced AI infrastructure into everyday value",
+   "publisher": "Walmart Global Tech",
+   "url": "https://tech.walmart.com/content/walmart-global-tech/en_us/blog/post/how-walmart-is-turning-advanced-ai-infrastructure-into-everyday-value.html",
+   "kind": "blog",
+   "date": "2026-03",
+   "supports": "Graph neural network and NVIDIA systems in the data centers",
+   "opened": true
+  },
+  {
+   "title": "Retail, Rewired",
+   "publisher": "Walmart Inc.",
+   "url": "https://corporate.walmart.com/news/2025/07/24/retail-rewired",
+   "kind": "press",
+   "date": "2025-07",
+   "supports": "Digital twins, scan tunnels, pallet builder, load planner, dispatcher system",
+   "opened": true
+  },
+  {
+   "title": "How the shelf got smarter and our jobs got easier",
+   "publisher": "Walmart Inc.",
+   "url": "https://corporate.walmart.com/news/2026/03/02/how-the-shelf-got-smarter-and-our-jobs-got-easier",
+   "kind": "press",
+   "date": "2026-03",
+   "supports": "Digital shelf labels in 2,300 stores; roll-out to every store",
+   "opened": true
+  },
+  {
+   "title": "Annual Report on Form 10-K for the fiscal year 2026",
+   "publisher": "Symbotic Inc.",
+   "url": "https://ir.symbotic.com/static-files/84f81582-e836-4c1c-8e21-b9cfc9f21065",
+   "kind": "filing",
+   "date": "2026-11",
+   "supports": "Robot systems for all 42 regional distribution centers and 400 store systems",
+   "opened": true
+  },
+  {
+   "title": "Automation of FC and DC",
+   "publisher": "Walmart Global Tech",
+   "url": "https://tech.walmart.com/content/walmart-global-tech/en_us/blog/post/automation-of-fc-and-dc.html",
+   "kind": "blog",
+   "date": "2023-01",
+   "supports": "Warehouse control system built by Walmart",
+   "opened": true
+  },
+  {
+   "title": "A new era of fulfillment: Walmart's next generation fulfillment centers",
+   "publisher": "Walmart Inc.",
+   "url": "https://corporate.walmart.com/news/2022/06/03/a-new-era-of-fulfillment-introducing-walmarts-next-generation-fulfillment-centers",
+   "kind": "press",
+   "date": "2022-06",
+   "supports": "Joliet center, Knapp storage system, five steps in place of twelve",
+   "opened": true
+  },
+  {
+   "title": "2026 Top 100 Private Carriers",
+   "publisher": "Transport Topics",
+   "url": "https://www.ttnews.com/private-carriers/rankings/2026",
+   "kind": "press",
+   "date": "2026-08",
+   "supports": "Tractors and trailers of the Walmart fleet, from a trade ranking",
+   "opened": true
+  },
+  {
+   "title": "Walmart expands nation's largest retail drone delivery operation with 300 new Zipline sites",
+   "publisher": "Walmart Inc.",
+   "url": "https://corporate.walmart.com/news/2026/11/walmart-expands-drone-delivery-network-with-zipline",
+   "kind": "press",
+   "date": "2026-11",
+   "supports": "Two million drone deliveries, 300 new sites, tether at 330 feet",
+   "opened": true
+  },
+  {
+   "title": "Walmart celebrates 1 million drone deliveries",
+   "publisher": "Walmart Inc.",
+   "url": "https://corporate.walmart.com/news/2026/05/29/walmart-celebrates-1-million-drone-deliveries-marking-a-major-milestone-in-customer-convenience",
+   "kind": "press",
+   "date": "2026-05",
+   "supports": "Drones fly from 66 stores in four states",
+   "opened": true
+  },
+  {
+   "title": "Delivery innovation",
+   "publisher": "Walmart Inc.",
+   "url": "https://corporate.walmart.com/about/delivery-innovation",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Wing and Zipline fly the drones; loads up to six pounds",
+   "opened": true
+  },
+  {
+   "title": "FAQs: New Home Office",
+   "publisher": "Walmart Inc.",
+   "url": "https://corporate.walmart.com/about/newhomeoffice/faq-new-home-office",
+   "kind": "docs",
+   "date": "2025",
+   "supports": "Campus of 350 acres, mass timber, lakes that hold storm water",
+   "opened": true
+  },
+  {
+   "title": "Q3 fiscal 2027 earnings call, transcript",
+   "publisher": "Walmart Inc.",
+   "url": "https://corporate.walmart.com/content/dam/corporate/documents/newsroom/2026/11/q3-fy27-earnings/q3-fy27-earnings-call-transcript.pdf",
+   "kind": "report",
+   "date": "2026-11",
+   "supports": "Orders filled from stores, Sparky, Agent Gateway, VIZIO sales",
+   "opened": true
+  },
+  {
+   "title": "All in on agents",
+   "publisher": "Walmart Global Tech",
+   "url": "https://tech.walmart.com/content/walmart-global-tech/en_us/blog/post/all-in-on-agents.html",
+   "kind": "blog",
+   "date": "2025-07",
+   "supports": "Four super agents, Sparky is the one for customers",
+   "opened": true
+  },
+  {
+   "title": "Walmart completes acquisition of VIZIO",
+   "publisher": "Walmart Inc.",
+   "url": "https://corporate.walmart.com/news/2024/12/03/walmart-completes-acquisition-of-vizio",
+   "kind": "press",
+   "date": "2024-12",
+   "supports": "Purchase of VIZIO; 19 million active SmartCast accounts",
+   "opened": true
+  },
+  {
+   "title": "Centralized Forecasting Service at Sam's Club",
+   "publisher": "Walmart Global Tech",
+   "url": "https://tech.walmart.com/content/walmart-global-tech/en_us/blog/post/centralized-forecasting-service.html",
+   "kind": "blog",
+   "date": "2023-10",
+   "supports": "The forecast service of Sam's Club runs on Google Cloud",
+   "opened": true
+  },
+  {
+   "title": "History of the page Concord: Benefits",
+   "publisher": "Walmart Inc.",
+   "url": "https://github.com/walmartlabs/concord-website/commits/master/overview/benefits.md",
+   "kind": "repository",
+   "date": "2019-02",
+   "supports": "The figure of 250,000 endpoints is from February 2019",
+   "opened": true
+  }
+ ]
+}

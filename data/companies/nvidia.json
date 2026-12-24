@@ -11,6 +11,20 @@
   "ref": 0
  },
  "summary": "NVIDIA designs chips, networks and software for AI and graphics; partners make the hardware, and NVIDIA rents cloud capacity for its own research.",
+ "quirk": {
+  "text": "The water that cools a Vera Rubin rack goes in at 45 °C, warmer than the human body. At that temperature, outside air can cool the water again.",
+  "ref": 11
+ },
+ "figures": {
+  "revenue": {
+   "value": 215938000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-01-25",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  }
+ },
  "components": [
   {
    "id": "electricity",
@@ -1919,6 +1933,78 @@
    ]
   }
  ],
+ "partners": [
+  {
+   "to": "TSMC",
+   "kind": "buys",
+   "what": "Makes the chips that NVIDIA designs",
+   "asOf": "2026",
+   "ref": 1
+  },
+  {
+   "to": "SK hynix",
+   "kind": "buys",
+   "what": "Memory for the GPUs",
+   "asOf": "2026",
+   "ref": 1
+  },
+  {
+   "to": "micron",
+   "kind": "buys",
+   "what": "Memory for the GPUs",
+   "asOf": "2026",
+   "ref": 1
+  },
+  {
+   "to": "Foxconn",
+   "kind": "buys",
+   "what": "Assembly, tests and packaging of final products",
+   "asOf": "2026",
+   "ref": 1
+  },
+  {
+   "to": "intel",
+   "kind": "builds-with",
+   "what": "Custom x86 processors with NVLink",
+   "asOf": "2025",
+   "ref": 72
+  },
+  {
+   "to": "marvell",
+   "kind": "builds-with",
+   "what": "Custom chips that connect through NVLink Fusion",
+   "asOf": "2026",
+   "ref": 73
+  },
+  {
+   "to": "palantir",
+   "kind": "builds-with",
+   "what": "AI software for supply chains",
+   "asOf": "2026",
+   "ref": 74
+  },
+  {
+   "to": "spacex",
+   "kind": "builds-with",
+   "what": "Kyber Galaxy, an AI system for orbit",
+   "asOf": "2026",
+   "ref": 75
+  },
+  {
+   "to": "oracle",
+   "kind": "supplies",
+   "what": "Vera Rubin racks for Oracle Cloud",
+   "asOf": "2026",
+   "ref": 3
+  },
+  {
+   "to": "OpenAI",
+   "kind": "supplies",
+   "what": "Vera processors for AI work",
+   "asOf": "2026",
+   "ref": 3
+  }
+ ],
  "refs": [
   {
    "title": "NVIDIA Endeavor building (way 543998399)",
@@ -1953,7 +2039,7 @@
    "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
    "kind": "press",
    "date": "2026-11",
-   "supports": "Vera Rubin NVL72 ships; Vera CPU as a separate product",
+   "supports": "Vera Rubin NVL72 ships, also at Oracle; Vera CPU sold separately, also for OpenAI",
    "opened": true
   },
   {
@@ -2025,7 +2111,7 @@
    "url": "https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/",
    "kind": "blog",
    "date": "2026-01",
-   "supports": "Design of the Rubin GPU, Vera CPU, BlueField-4 and NVLink 6",
+   "supports": "Design of the Rubin GPU, Vera CPU, BlueField-4 and NVLink 6; 45 °C water",
    "opened": true
   },
   {
@@ -2566,6 +2652,42 @@
    "kind": "repository",
    "date": "2026-12",
    "supports": "Robot simulator built on Omniverse",
+   "opened": true
+  },
+  {
+   "title": "NVIDIA and Intel to develop AI infrastructure and personal computing products",
+   "publisher": "NVIDIA",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-and-intel-to-develop-ai-infrastructure-and-personal-computing-products",
+   "kind": "press",
+   "date": "2025-09",
+   "supports": "Intel builds custom x86 processors with NVLink for NVIDIA",
+   "opened": true
+  },
+  {
+   "title": "Marvell joins the NVIDIA AI ecosystem through NVLink Fusion",
+   "publisher": "NVIDIA",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-ai-ecosystem-expands-as-marvell-joins-forces-through-nvlink-fusion",
+   "kind": "press",
+   "date": "2026-03",
+   "supports": "Marvell custom chips that connect through NVLink Fusion",
+   "opened": true
+  },
+  {
+   "title": "NVIDIA and Palantir bring sovereign intelligence to critical supply chains",
+   "publisher": "NVIDIA",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-and-palantir-bring-sovereign-intelligence-to-critical-supply-chains",
+   "kind": "press",
+   "date": "2026-09",
+   "supports": "Joint AI software for supply chains, first used by NVIDIA",
+   "opened": true
+  },
+  {
+   "title": "NVIDIA launches Vera Rubin NVL72 space computing platform with SpaceX",
+   "publisher": "NVIDIA",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex",
+   "kind": "press",
+   "date": "2026-12",
+   "supports": "Kyber Galaxy, an AI system for orbit designed with SpaceX",
    "opened": true
   }
  ],
