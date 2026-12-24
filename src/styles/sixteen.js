@@ -25,11 +25,11 @@ export default {
   css: { sign: 'Archivo, system-ui, sans-serif', paper: hex(29), ink: hex(7), soft: '#b9c2ee', signal: hex(16), font, label: font, 'label-size': '15px', 'num-weight': 600, display: '"Jersey 20", "Chakra Petch", sans-serif', 'head-weight': 400 },
   pixel: 1, // css pixels. Small models need them: with larger ones they turn into noise.
   ao: 0, glow: 0, edge: { sil: 3, part: 3, crease: 3 }, light: [-.45, .8, .35],
-  // No line is thinner than one pixel.
+  // No line is thinner than one pixel. The lines that carry something are two pixels wide with a dark pixel on each side, so that they stand out on light and on dark ground.
   roles: {
-    ink: { color: hex(7), width: 1 }, ghost: { color: hex(4), width: 1, hidden: .7 },
-    assembly: { color: hex(7), width: 1, dash: [9, 6], hidden: 0 }, signal: { color: hex(16), width: 1, hidden: .7, pulse: [72, 18, 60], pulseColor: hex(7) },
-    fibre: { color: hex(15), width: 1, hidden: .7, pulse: [90, 18, 90], pulseColor: hex(16) }, radio: { color: hex(31), width: 1, dash: [3, 6], hidden: .7 }, orbit: { color: hex(4), width: 1, dash: [6, 6], hidden: 0 },
+    ink: { color: hex(7), width: 1 }, letter: { color: hex(7), width: 1.35 }, ghost: { color: hex(4), width: 1, hidden: .7 },
+    assembly: { color: hex(7), width: 1, dash: [9, 6], hidden: 0 }, signal: { color: hex(16), width: 4, edge: hex(0), edgeWidth: 1, hidden: .7, pulse: [72, 18, 60], pulseColor: hex(7) },
+    fibre: { color: hex(15), width: 4, edge: hex(0), edgeWidth: 1, hidden: .7, pulse: [90, 18, 90], pulseColor: hex(16) }, radio: { color: hex(31), width: 4, edge: hex(0), edgeWidth: 1, dash: [6, 4], hidden: .7 }, orbit: { color: hex(4), width: 1, dash: [6, 6], hidden: 0 },
   },
   uniforms: {},
   paint: `${palette}

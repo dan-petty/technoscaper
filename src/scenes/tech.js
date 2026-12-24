@@ -41,7 +41,7 @@ export default {
     /** One technology on its plinth. A technology that is still in use stands on a solid block; a retired one on a flat sheet with a dashed edge. */
     const tile = (x, k = 1, enter = true) => { const live = !x.to, h = live ? .16 : .03, g = group(box(PAD, h, PAD, { tone: live ? .85 : .6, cast: live })); let m; try { m = make[x.id]?.(kit); } catch (e) { console.error(`${x.id}: ${e.message}`); } g.add(at(m || box(.7, .5, .7, { tone: .7 }), 0, h, 0)); g.scale.setScalar(k); g.userData = { era: x.generation, tech: x, part: { name: x.name, note: note(x), ...(enter && { enter: { scene: 'tech', arg: x.id } }) } }; return g; };
     /** Names fade out when they are too small to read. */
-    const ink = era => ({ get color() { return inkOf(eng, era); }, get alpha() { return Math.max(0, Math.min(1, (eng.pxW * .17 - 3.5) / 2)); }, hidden: 0, width: 1.15 });
+    const ink = era => ({ get color() { return inkOf(eng, era); }, get alpha() { return Math.max(0, Math.min(1, (eng.pxW * .17 - 3.5) / 2)); }, hidden: 0, get width() { return eng.style?.roles.letter?.width || 1.15; } });
     const edge = (cx, y, cz, k = 1) => { const q = PAD / 2 * k + .03; return [[-q, -q], [q, -q], [q, q], [-q, q], [-q, -q]].map(([a, b]) => [cx + a, y, cz + b]); };
     const one = lib.get(arg); return one ? deep(one) : wide();
 
@@ -52,7 +52,7 @@ export default {
         const here = all.filter(x => x.generation === a.era), by = lanes.map(l => here.filter(x => x.group === l)), rows = Math.max(1, ...by.map(l => Math.ceil(l.length / N))), d = rows * PZ + .4, y = (a.era - 1) * STEP, g = at(new T.Group(), 0, y, z0 - d / 2), words = [], dashes = [];
         g.userData.era = a.era; const floor = at(box(WIDE, .5 + y, d, { tone: .95, cast: false }), 0, -.5 - y, 0); floor.userData.label = { name: a.name, note: `${a.years}. ${here.length} technologies. Drawn as a ${a.look}. Click to come closer.`, age: a.era - 1 }; g.add(floor);
         by.forEach((list, l) => list.forEach((x, i) => { const cx = (l - lanes.length / 2) * LW + .25 + (i % N + .5) * PX + ((rows - 1) / 2 - Math.floor(i / N)) * SKEW, cz = d / 2 - .2 - Math.floor(i / N) * PZ - (PZ - PAD / 2); g.add(at(tile(x), cx, 0, cz)); words.push(...name(x, cx, .01, cz + PAD / 2)); if (x.to) dashes.push(edge(cx, .01, cz)); }));
-        g.add(new Links(words, 'ink', ink(a.era)), new Links(dashes, 'assembly', { get color() { return inkOf(eng, a.era); }, hidden: 0 })); root.add(g); ages.push({ a, g, d, n: here.length }); z0 -= d + .5;
+        g.add(new Links(words, 'letter', ink(a.era)), new Links(dashes, 'assembly', { get color() { return inkOf(eng, a.era); }, hidden: 0 })); root.add(g); ages.push({ a, g, d, n: here.length }); z0 -= d + .5;
       }
       root.position.z = -z0 / 2; let near = -1; const names = []; for (const { g } of ages) for (const t of g.children) if (t.userData.tech) { const { x, z } = t.position, h = z + PAD / 2 + .12, y = g.position.y + .01, k = g.position.z - z0 / 2, w = PX / 2 - .06; names.push({ t, shape: [[-w, h], [w, h], [w, h + .82], [-w, h + .82]].map(([u, v]) => new T.Vector3(x + u, y, k + v)) }); } const spot = i => new T.Vector3(0, ages[i].g.position.y, ages[i].g.position.z - z0 / 2);
       const high = i => Math.max(12, (ages[i].d + W) * .5), focus = i => { near = i; eng.fly({ target: spot(i), zoom: eng.view.height / high(i) }, still ? 0 : 800).then(refresh); };

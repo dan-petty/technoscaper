@@ -1,4 +1,4 @@
-import test from 'node:test'; import assert from 'node:assert/strict'; import { covers, height, trace, straight, beside } from './cables.js';
+import test from 'node:test'; import assert from 'node:assert/strict'; import { covers, height, heights, trace, straight, beside } from './cables.js';
 const T = .2, slab = (x0, z0, x1, z1, top) => ({ x0, z0, x1, z1, top });
 /** Every point of a line that a slab covers. */
 const hidden = (line, slabs) => line.slice(1).flatMap((b, i) => Array.from({ length: 21 }, (_, k) => line[i].map((v, j) => v + (b[j] - v) * k / 20))).filter(([x, y, z]) => slabs.some(a => covers(a, x, z, y, T)));
@@ -17,4 +17,17 @@ test('the heights follow the corner of the viewer', () => { const a = slab(0, 0,
 test('a tag behind a model moves to the free side of its cable', () => {
   const spot = { x: -.7, z: -1.1, w: .6, h: .3 }, node = { x: 0, z: 0 }, path = [[.1, -3], [.1, -.6]], far = { x: -2, z: -2.8, w: .6, h: .3 }; assert.equal(beside(far, [node], 1.16, path, []), far);
   const moved = beside(spot, [node], 1.16, path, []); assert.ok(Math.abs(moved.x - .3) < 1e-9 && moved.z === spot.z); assert.equal(beside(spot, [node], 1.16, path, [{ x: .2, z: -2, w: 1, h: 2 }]), spot);
+});
+test('lines that do not cross in plan do not cross on the screen: they get one height', () => {
+  const low = slab(6, 4, 9, 7, .2), high = slab(6, -4, 9, 2, 1.2), slabs = [low, high], one = (pts, floor, on = null) => ({ start: 2, pieces: [{ pts, floor, on }] }), y = list => heights(list, slabs, T).map(r => r[0].y); // as in "From kubectl apply to a running Pod"
+  const third = [[0, 0], [2.5, 0], [2.5, 1.5], [6, 1.5]], fourth = [[0, .4], [2, .4], [2, 5], [6, 5]];
+  assert.deepEqual(y([one(third, 1.2), one(fourth, .2), one([[0, 20], [6, 20]], 0)]), [1.2, 1.2, 0]); // the far line keeps its own height
+  assert.deepEqual(y([one(third, 1.2), one(fourth, .2, 'x')]), [1.2, .2]); // a line on another surface is not in the same space
+  assert.deepEqual(heights([one(third, .3), one([[1, -3], [1, 3]], 0)], [], T).map(r => r[0].y), [.3, 0]); // a real crossing stays as it is
+});
+test('a cable stays on its surface and climbs just before the slab that would cover it', () => {
+  const high = slab(6, -2, 9, 2, 1), pts = [[0, 0], [6, 0]], [[h]] = heights([{ start: .2, pieces: [{ pts, floor: .2, on: 'ground' }] }], [high], T); assert.equal(h.low, .2); assert.equal(h.y, 1); assert.ok(h.wait > 4.8 && h.wait < 5.2, h.wait);
+  const line = trace([{ line: pts, ...h }], .2, 1); assert.deepEqual(line.map(p => p[1]), [.2, .2, 1, 1]); assert.deepEqual(hidden(line, [high]), []);
+  const [[side]] = heights([{ start: .2, pieces: [{ pts: [[12, 0], [9, 0]], floor: 1, on: null }] }], [high], T); assert.deepEqual([side.y, side.wait], [.2, 0]); // from the open side nothing covers it, so it only climbs to its arrow
+  const up = trace([{ line: [[12, 0], [9, 0]], ...side }], .2, 1); assert.deepEqual(up.at(-1), [9, 1, 0]); assert.ok(up.at(-2)[0] - 9 > .4 && up.at(-2)[1] === 1, 'the line meets the arrow at its height');
 });
