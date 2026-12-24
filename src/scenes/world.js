@@ -1,7 +1,7 @@
 // The whole Earth: real coastlines and relief, submarine cables, technology hubs, headquarters, and satellites.
 // Day, night and satellites follow the real clock. Satellite places come from the orbits of the data file. Cable routes are schematic.
 // "Take apart" moves the orbits from a compressed scale (close to the globe) to their true distance.
-import { load, providers, kinds } from '../live/status.js';
+import { load, providers, kinds, unread } from '../live/status.js';
 import { board } from '../board.js';
 import { library, years } from '../core/tech.js';
 import { hubs, km, LAYERS } from './hubs.js';
@@ -31,7 +31,7 @@ function shell({ T, mesh }, rings, top, bottom, hint) {
 const HQ = [['alphabet', 'Alphabet', 37.422, -122.0841, -13, 5, 'Mountain View'], ['apple', 'Apple', 37.3349, -122.009, -10, -8, 'Cupertino'], ['meta', 'Meta', 37.4848, -122.1484, -16, -2, 'Menlo Park'], ['nvidia', 'NVIDIA', 37.3707, -121.9638, -3, -11, 'Santa Clara'], ['microsoft', 'Microsoft', 47.6397, -122.1283, -9, 8, 'Redmond'], ['amazon', 'Amazon', 47.6153, -122.3384, -1, 9, 'Seattle'], ['tesla', 'Tesla', 30.2223, -97.6171, 1, -8, 'Austin']];
 
 export default {
-  async build({ kit, data, eng, geo, still, refresh, side, open, setArg, arg = '' }) {
+  async build({ calls, kit, data, eng, geo, still, shot, refresh, side, open, setArg, arg = '' }) {
     const { T, KIND, Links, box, cyl, group, at, weld, many, mesh } = kit, d = await data('world'), root = new T.Group();
     const globe = [mesh(new T.SphereGeometry(1, 128, 64), { kind: KIND.water, tone: .7 }), shell(kit, d.land, LAND, .998, { kind: KIND.ground, tone: .9, plain: true })]; root.add(...globe, shell(kit, d.water || [], LAND + .0012, 0, { kind: KIND.water, tone: .7, cast: false }));
 
@@ -45,7 +45,7 @@ export default {
     })(); let fine = !!small || still;
 
     // Cables follow the sea routes of the data file, just above the water. At the coast they go up on the land, and they end at a landing station.
-    const land = landmass(d.land), ports = d.cables.flatMap(c => c.landings).map(([, lon, lat]) => ({ lon, lat })), dry = (lon, lat) => land(lon, lat) || ports.some(p => Math.abs(p.lat - lat) < .1 && km(p, { lon, lat }) < 9), /* the simple coast leaves some landing places in the water */ arc = p => drape(p, dry).map(v => new T.Vector3(...v));
+    const land = landmass(d.land), ports = d.cables.flatMap(c => c.landings).map(([, lon, lat]) => ({ lon, lat })), dry = (lon, lat) => land(lon, lat) || ports.some(p => Math.abs(p.lat - lat) < .1 && km(p, { lon, lat }) < 9), /* the simple coast leaves some landing places in the water */ arcs = new Map(), arc = p => { if (!arcs.has(p)) arcs.set(p, drape(p, dry).map(v => new T.Vector3(...v))); return arcs.get(p); }; // each line is worked out once
     const old = d.cables.filter(c => c.end), now = d.cables.filter(c => !c.end), all = (list, k) => list.flatMap(c => (c[k] || []).map(arc));
     root.add(new Links(now.map(c => arc(c.p)).concat(all(now, 'branches')), 'fibre', { hidden: 0 }), new Links(all(now, 'overland').concat(all(now, 'pending')), 'assembly', { hidden: 0 }), new Links(old.map(c => arc(c.p)).concat(all(old, 'branches')), 'ghost', { hidden: 0 }));
     const ways = d.cables.map(c => ({ c, paths: [c.p, ...(c.branches || [])].map(arc) })), mark = new Links([], 'signal', { hidden: 0, width: 7, edgeWidth: 1.5, get edge() { return eng.style?.css.paper || '#000'; }, get color() { return eng.style?.css.ink || '#fff'; } }); root.add(mark); // mark: the cable that the page beside the globe is about
@@ -64,19 +64,19 @@ export default {
     const epoch = Date.parse(d.epoch), fixed = Date.parse(new URLSearchParams(location.search).get('time') || ''), sunAt = new T.Vector3(); let speed = 1, start = fixed || Date.now(), since = performance.now(), idle = 0; const clock = () => start + (fixed && speed === 1 ? 0 : (performance.now() - since) * speed); // ms since 1970
     // Provider status stands on the home place of each network: a ring when all is well, a tall beacon when something is wrong.
     const home = providers.filter(p => p.lat != null), ringG = kit.washer(.017, .011, .004, {}, 20).geometry, lamp = weld(group(cyl(.004, .004, .07, {}, 8), at(kit.ball(.012, {}, 12), 0, .075, 0))).geometry, calm = new T.InstancedMesh(ringG, null, home.length), alarm = new T.InstancedMesh(lamp, null, home.length), zero = new T.Matrix4().makeScale(0, 0, 0); let records = [];
-    const bad = r => r && !['ok', 'unknown'].includes(r.level), told = i => { const p = home[i], r = records.find(x => x.id === p.id); const says = r ? `${r.text} Read ${when(r)}.` : 'No reading yet.'; return { name: p.name, note: `${kinds[p.kind]}. ${says}`, says, act: () => choose(p) }; }, when = r => new Date(r.at).toLocaleString('en', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' }) + ' UTC';
+    const bad = r => r && !['ok', 'unknown'].includes(r.level), told = i => { const p = home[i], r = records.find(x => x.id === p.id); const says = r ? `${r.text}${unread(r) === 'never' ? '' : ` ${unread(r) ? 'Asked' : 'Read'} ${when(r)}.`}` : 'No reading yet.'; return { name: p.name, note: `${kinds[p.kind]}. ${says}`, says, act: () => choose(p) }; }, when = r => new Date(r.at).toLocaleString('en', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' }) + ' UTC';
     for (const m of [calm, alarm]) { m.frustumCulled = false; root.add(m); } Object.assign(calm.userData, { tone: .9, accent: 3, plain: true, eachId: true, label: told }); Object.assign(alarm.userData, { kind: KIND.signal, tone: .5, plain: true, eachId: true, label: told });
     const lights = list => { records = list; home.forEach((p, i) => { o.position.set(...on(p.lon, p.lat, LAND)); o.quaternion.setFromUnitVectors(up, o.position.clone().normalize()); o.updateMatrix(); const b = bad(list.find(r => r.id === p.id)); calm.setMatrixAt(i, b ? zero : o.matrix); alarm.setMatrixAt(i, b ? o.matrix : zero); }); calm.instanceMatrix.needsUpdate = alarm.instanceMatrix.needsUpdate = true; side.board?.(list); eng.touch(); };
     const stop = new AbortController(), pick = document.createElement('select'), slot = document.createElement('div'); pick.setAttribute('aria-label', 'Sites on the globe'); for (const [id, name] of [LAYERS[0], ...file.kinds.map(k => [k.id, `${k.name} (${file.hubs.filter(h => h.kind === k.id).length})`]), LAYERS[1]]) pick.append(Object.assign(document.createElement('option'), { value: id, textContent: name }));
     pick.onchange = () => { choose(null); sites.set(pick.value); towers(!pick.value); setArg(pick.value); $cap(); const h = sites.best()[0]; if (h) turnTo(h); refresh(); }; const layer = file.kinds.some(k => k.id === arg) || arg === 'all' ? arg : ''; pick.value = layer; sites.set(layer); towers(!layer);
-    const lib = await library(data), turnTo = h => eng.fly({ az: h.lon * RAD, pol: tip(h.lat) }, still ? 0 : 700);
+    const status = Object.assign(board(side, { kinds, when, bad, unread }), { ontoggle() { calls.replan(); eng.touch(); } /* no label behind the open list */ }), lib = await library(data), turnTo = h => eng.fly({ az: h.lon * RAD, pol: tip(h.lat) }, still ? 0 : 700);
     /** Show the page about a site, a cable or a provider, or none. */
     const choose = x => { const doors = { open, lib, cables: now, pick: x => { if (!x.landings) turnTo(x); choose(x); }, close: () => choose(null) }; slot.replaceChildren(...(!x ? [] : [x.landings ? sites.cable(x, doors) : home.includes(x) ? sites.provider(x, kinds[x.kind], told(home.indexOf(x)).says, doors) : sites.panel(x, doors)])); mark.set(x?.landings ? ways.find(w => w.c === x).paths : []); refresh(); eng.touch(); };
     const words = () => { const k = file.kinds.find(k => k.id === sites.layer); return k ? `${k.note} Click a sign for its story and its source.` : null; }, $cap = () => { const c = document.getElementById('cap'); if (c) c.textContent = words() || content.caption; };
     // The clock of the picture: the real time, or faster to see the night move.
     const time = document.createElement('label'), shown = document.createElement('output'), pace = document.createElement('select'); pace.setAttribute('aria-label', 'Speed of time'); for (const [v, n] of [[1, 'Real time'], [60, '1 minute a second'], [600, '10 minutes a second'], [3600, '1 hour a second']]) pace.append(Object.assign(document.createElement('option'), { value: v, textContent: n })); time.append(shown, pace);
     pace.onchange = () => { const v = +pace.value; start = v === 1 ? fixed || Date.now() : clock(); since = performance.now(); speed = v; idle = 1; }; const tell = () => { shown.textContent = when({ at: clock() }); }; tell();
-    side.append(pick, time, slot, board(side, { kinds, when, bad })); lights(await load('data/', { signal: stop.signal, onUpdate: still ? undefined : lights }).catch(() => []));
+    side.append(pick, time, slot, status); lights(await load('data/', { signal: stop.signal, onUpdate: shot ? undefined : lights }).catch(() => []));
 
     // One small model for each satellite group. y points away from the Earth.
     const wing = (w, l, x) => at(box(l, .06, w), x, 0, 0), shape = [
@@ -102,7 +102,7 @@ export default {
     content = {
       root, end: () => stop.abort(), title: 'World', caption: `Click a headquarters to open its stack. Night and satellites are where they are now (${star.count} of ${star.inCatalogue.toLocaleString('en')} Starlink shown, orbits of ${stamp}). Cable routes are schematic.`, credits, start: 0, radius: 8, sun: () => { const { lat, lon } = subsolar(clock()); return sunAt.set(...on(lon, lat)); }, view: { target: [0, 0, 0], height: 3.75, az: -42 * RAD, aspect: 1.2 },
       explode(v) { t = v; content.view.height = mix(3.75, 14.6, v * v); if (eng.content === content) { eng.view.height = content.view.height; eng.fit(); } move(); orbits(); link(); },
-      globe: true, act(o, hit) { const h = o.userData.hubs?.[hit?.index]; return h && (() => choose(h)); }, click() { if (slot.childNodes.length) choose(null); },
+      globe: true, act(o, hit) { const h = o.userData.hubs?.[hit?.index]; return h && (() => choose(h)); }, click() { const is = slot.childNodes.length > 0; if (is) choose(null); return is; },
       /** A sea cable is a line, so the nearest one within a few pixels counts. */
       find(x, y, o) { if (o) return null; let best = null, far = 7; for (const { c, paths } of ways) for (const p of paths) { let a = null; for (const v of p) { const b = near(v) && eng.project(v); if (a && b) { const u = b.x - a.x, w = b.y - a.y, t = Math.max(0, Math.min(1, ((x - a.x) * u + (y - a.y) * w) / (u * u + w * w || 1))), q = Math.hypot(a.x + u * t - x, a.y + w * t - y); if (q < far) { far = q; best = c; } } a = b; } } return best && { name: best.name, note: `Submarine cable, ${best.end ? `${best.year} to ${best.end}` : best.year}. ${best.landings.length} landings.`, act: () => choose(best) }; },
       tick(dt) { sites.follow(); pins(); if (!fine && eng.cam.zoom > 1.9) { fine = true; skin.then(() => relief('')); } idle += dt; if (!dt || (speed === 1 && idle < .25)) return; idle = 0; hours = (clock() - epoch) / 36e5; move(); link(); orbits(); tell(); eng.touch(); },

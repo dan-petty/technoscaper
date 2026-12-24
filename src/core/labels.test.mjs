@@ -28,6 +28,6 @@ test('a line goes around a word of the drawing', () => {
 });
 test('through finds a line across a box', () => { const q = { x: 10, y: 10, w: 10, h: 10 }; assert.ok(through({ x: 0, y: 0 }, { x: 30, y: 30 }, q)); assert.ok(!through({ x: 0, y: 0 }, { x: 30, y: 5 }, q)); assert.ok(through({ x: 0, y: 8 }, { x: 30, y: 8 }, q, 3)); });
 test('twenty labels take far less than a second', () => { // about 60 ms on a quiet computer; the wide limit keeps a busy one from failing
-  const ink = picture([300, 150, 800, 500]), items = Array.from({ length: 20 }, (_, i) => label(330 + i * 97 % 740, 180 + i * 61 % 440)), ms = [1, 2, 3].map(() => { const t = performance.now(); solve({ items, ink, bounds }); return performance.now() - t; });
+  const ink = picture([300, 150, 800, 500]), items = Array.from({ length: 20 }, (_, i) => label(330 + i * 97 % 740, 180 + i * 61 % 440)), ms = [1, 2, 3].map(() => { const t = process.cpuUsage(); solve({ items, ink, bounds }); return process.cpuUsage(t).user / 1000; });
   assert.ok(Math.min(...ms) < 1000, `${ms.map(Math.round)} ms`);
 });

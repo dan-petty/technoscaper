@@ -21,7 +21,7 @@ h1{font-family:var(--display,var(--font));font-size:clamp(24px,3vw,34px);line-he
 #head h1,#cap{background:var(--paper);width:fit-content}#cap{margin:0;color:var(--soft)}
 #key{display:none;margin:8px 0 0;padding:0;list-style:none;gap:4px 14px;font-size:14px}#key b{margin-right:5px}#key .gone{opacity:.45}#key button{all:unset;cursor:pointer;text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:3px}#key button:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
 #trail{pointer-events:auto;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center}#trail[hidden]{display:none}
-#trail button{min-height:32px;padding:0 4px;text-decoration:underline;text-underline-offset:3px}#trail button::after{content:"/";display:inline-block;margin-left:10px;color:var(--soft)}
+#trail button{min-height:32px;padding:0 4px;white-space:normal;text-align:left;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}#trail button::after{content:"/";display:inline-block;margin-left:10px;color:var(--soft)}
 #sources{grid-area:1/1;align-self:end;justify-self:start;z-index:3;max-width:min(560px,92vw);background:var(--paper);border:1px solid var(--soft);margin:var(--edge,10px);font-size:14px}#sources[hidden]{display:none}
 #sources summary{padding:6px 12px;cursor:pointer}#credits{margin:0;padding:0 16px 12px 30px;max-height:40vh;overflow:auto}#credits a{color:inherit}#sources p{margin:0;padding:4px 16px 12px;width:0;min-width:100%;box-sizing:border-box}
 #side{grid-area:1/1;justify-self:end;align-self:start;width:min(42vw,clamp(320px,30vw,400px));padding:18px 20px;z-index:2}

@@ -6,7 +6,7 @@ Technoscaper is a 3D world of technology that you can explore in a browser. It s
 
 | Scene | What it shows |
 | --- | --- |
-| World | The Earth with its present day and night, satellites, sea cables, more than 1,200 technology sites and the status of 33 network providers |
+| World | The Earth with its present day and night, satellites, sea cables, more than 1,200 technology sites and the status of 35 network providers |
 | Ages | Seven ages of technology, each in the drawing technique of its time |
 | Technologies | 167 technologies. Click one to see what came before it, what it uses and what uses it |
 | Signals | Twelve ways to carry a signal. The pulses move at their real relative speed |
@@ -31,9 +31,9 @@ Open <http://localhost:8000>. The page loads three.js, Mermaid, ELK, the Hershey
 | --- | --- |
 | Drag | Move the drawing. On the globe: turn the globe |
 | Drag with the right button | Turn the drawing |
-| Slide two fingers on a trackpad | On the globe: turn it in any direction. In a drawing: sideways turns it, up and down comes closer or goes away |
+| Slide two fingers on a trackpad | On the globe: turn it in any direction. Company and Diagram: move the drawing in any direction. Other scenes: sideways turns the drawing, up and down comes closer or goes away |
 | Pinch, or turn the mouse wheel | Come closer. On the globe, the place under the pointer stays there |
-| `Shift` and the mouse wheel | Turn sideways |
+| `Shift` and the mouse wheel | Turn sideways. Company and Diagram: move the drawing sideways |
 | Click a thing or its label | Go to its place, its machine or its technology. The hint at the pointer says which |
 | Arrow keys, `+` and `-` | Turn in small steps, come closer, go away |
 | `Q` and `E` | Turn a quarter; on the globe half of that |
