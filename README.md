@@ -13,7 +13,7 @@ Technoscaper is a 3D world of technology that you can explore in a browser. It s
 | World | The Earth with its present day and night, satellites, sea cables, more than 1,200 technology sites and the status of 35 network providers. The layer "Backbones over land" shows 59 networks, from the telegraph towers of 1840 to today |
 | Ages | Seven ages of technology, each in the drawing technique of its time |
 | Technologies | 167 technologies. Click one to see what came before it, what it uses and what uses it |
-| Signals | Twelve ways to carry a signal. The pulses move at their real relative speed |
+| Signals | Twelve ways to carry a signal. The pulses move at their real relative speed. Two more pages show 12 network cables, cut open at one scale with the form of their signal, and 13 wireless protocols as blocks in time and frequency |
 | Section | 20 real places and 36 head offices as 3D maps, with their data centers, cables and masts. The map of a head office highlights the buildings of the company |
 | Company | The technology of 36 companies, from public records: the 25 largest of the Nasdaq-100 and the 25 largest of the technology sector of the S&P 500. The area of a block is its published size. An overview compares all companies and shows who works with whom |
 | Assembly | 23 machines that you can take apart, with a list of their parts. Click a part to read what it does |

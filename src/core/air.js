@@ -20,7 +20,7 @@ export const AIR = {
     return { blocks: out, ms: n * stay, hz };
   },
   // One burst in each symbol, at one of eight places. It is short, and it fills the whole channel.
-  uwb(d) { const places = num(d, 'burstPlaces'), n = 9, r = random(11); return { blocks: Array.from({ length: n }, (_, i) => { const t = (i + Math.floor(r() * places) / places) / n; return block(t, t + 1 / places / n * .8, 0, 1.9, .62, i > 4 ? 3 : 0); }), ms: n * num(d, 'symbolLength') / 1e6, hz: num(d, 'bandwidth') * 1e6 }; },
+  uwb(d) { const places = num(d, 'burstPlaces'), free = num(d, 'allowedPlaces') / 2, n = 9, r = random(11); return { blocks: Array.from({ length: n }, (_, i) => { const p = Math.floor(r() * free * 2), t = (i + (p % free + (p < free ? 0 : places / 2)) / places) / n; /* a burst sits in one of the first places of a half */ return block(t, t + 1 / places / n * .8, 0, 1.9, .62, i > 4 ? 3 : 0); }), ms: n * num(d, 'symbolLength') / 1e6, hz: num(d, 'bandwidth') * 1e6 }; },
   // The first rule of Bluetooth LE for the next channel: add a fixed step, start again after 37. Advertising stays on its three channels.
   'bluetooth-le'(d) {
     const data = num(d, 'dataChannels'), slot = num(d, 'shortestHopTime'), n = 24, at = mhz => (mhz - 2441) / 41, mhz = c => (c < 11 ? 2404 + 2 * c : 2428 + 2 * (c - 11)), w = 2 / 41, out = []; let c = 3;

@@ -11,18 +11,19 @@ const el = (t, text, o) => Object.assign(document.createElement(t), text == null
 const eraOf = year => AGES.findLast(a => year >= parseInt(a.years))?.era ?? 1;
 const unit = (v, list) => { const [k, u] = list.find(([k]) => v >= k) || list.at(-1); return `${+(v / k).toPrecision(3)} ${u}`; }, rate = b => unit(b, [[1e12, 'Tbit/s'], [1e9, 'Gbit/s'], [1e6, 'Mbit/s'], [1e3, 'kbit/s'], [1, 'bit/s']]);
 const metres = m => (m < 1 ? `${+(m * 100).toPrecision(2)} cm` : m < 1000 ? `${m} m` : `${(m / 1000).toLocaleString('en-US')} km`);
+/** What a reach is. The numbers come from different kinds of sources, so the page says which kind each one is. */ const REACH = { typical: 'Usual reach', product: 'Reach of a product', design: 'Reach in the design', measured: 'Reach in one test', calculated: 'Calculated reach', height: 'Height of the sender' }, LOOSE = ['measured', 'calculated'];
 const COUNT = { 11: 'Eleven', 12: 'Twelve', 13: 'Thirteen' };
 const PAGE = {
   cables: { title: 'Network cables', ruler: [0, 6], left: 3.6, caption: n => `${n} cables at one scale, cut open. Between their ends runs the form of the signal. The bar shows how far each one reaches.` },
-  wireless: { title: 'Wireless protocols', ruler: [-2, 8], left: 2.2, caption: n => `${n} ways to share the air. Time runs along each lane, frequency goes across it, and higher means stronger. The bar shows the reach.` },
+  wireless: { title: 'Wireless protocols', ruler: [-2, 8], left: 2.2, caption: n => `${n} ways to share the air. Time runs along each lane, frequency goes across it, and higher means stronger. The bar shows one known reach: a dashed bar is a single test or a calculation.` },
 };
 export async function page(app, id, first) {
-  const { kit, eng, calls, side, data, refresh, still, setArg, open } = app, { T, Links, box, at, group } = kit, P = PAGE[id], [lo, hi] = P.ruler, root = new T.Group(), rows = [];
+  const { kit, eng, calls, side, data, refresh, still, setArg, open } = app, { T, Links, box, at, group, many } = kit, P = PAGE[id], [lo, hi] = P.ruler, root = new T.Group(), rows = [];
   const [file, lib, make] = await Promise.all([data(`signals/${id}`), library(data).catch(() => new Map()), id === 'cables' ? cable : import('../parts/air.js').then(m => m.air)]), draw = make(app);
   const x = m => -L + 2 * L * (Math.log10(m) - lo) / (hi - lo); // the ruler: each step is ten times as far as the one before it
   file.items.forEach((d, i) => {
     const g = new T.Group(), { parts, deep, high, tick, piece } = draw(d), bed = box(2 * L + 2.4, .1, deep, { cast: false }), front = deep / 2 - .14; Object.defineProperty(bed.userData, 'tone', { get: () => (eng.style?.letters ? .2 : .85) });
-    const far = Math.min(x(d.reach.m), L + 1), bar = at(box(far + L + .4, .07, .13, { tone: .5, accent: 1 }), (far - L - .4) / 2, 0, front); bar.userData.label = { name: `${d.name}: ${d.reach.text}`, note: 'How far it reaches. Each mark is ten times as far as the one before it.', n: i + 1 };
+    const far = Math.min(x(d.reach.m), L + 1), long = far + L + .4, dashes = Math.max(2, Math.round(long / .55)), bar = LOOSE.includes(d.reach.kind) ? at(many(box(long / dashes * .62, .07, .13), Array.from({ length: dashes }, (_, k) => [-L - .4 + long * (k + .31) / dashes, 0, 0]), { tone: .5, accent: 1 }), 0, 0, front) : at(box(long, .07, .13, { tone: .5, accent: 1 }), (far - L - .4) / 2, 0, front); bar.userData.label = { name: `${d.name}: ${d.reach.text}`, note: `${REACH[d.reach.kind] || 'Longest link'}. Each mark is ten times as far as the one before it.`, n: i + 1 };
     g.add(at(bed, 0, -.1, 0), bar, ...parts, new Links(Array.from({ length: hi - lo + 1 }, (_, k) => [[x(10 ** (lo + k)), .01, front - .16], [x(10 ** (lo + k)), .01, deep / 2]]), 'ink', { width: 1.1, hidden: 0 }));
     g.userData = { era: eraOf(d.since), part: { n: i + 1, name: d.name, note: d.what } }; root.add(g); rows.push({ d, g, deep, high, tick, piece, lit: [bar, ...parts.filter(p => !p.isLinks)] });
   });
@@ -44,7 +45,7 @@ export async function page(app, id, first) {
 const percent = c => `${Math.round(c * 100)}% of light speed`;
 const FACTS = {
   cables: d => [[['Speed', d.speed.text], d.speed.ref], [['Longest link', d.reach.text], d.reach.ref], [['Signal', `${d.code.name}. ${d.code.says}`], d.code.ref], [['Plug', d.plug.name], d.plug.ref], [['Thickness', `${d.build.outerMm} mm`], d.build.ref], d.velocity && [['Signal speed in the cable', percent(d.velocity.c)], d.velocity.ref]],
-  wireless: (d, p) => [[['Speed', d.speed.text], d.speed.ref], [['Reach', d.reach.text], d.reach.ref], [['Band', d.band.text], d.band.ref], [['Channel', d.channel.text], d.channel.ref], [['In the air', d.air.says], d.air.ref], [['Drawn here', `${unit(p.ms / 1e3, [[1, 's'], [1e-3, 'ms'], [1e-6, '\u00b5s']])} of time, ${unit(p.hz, [[1e6, 'MHz'], [1e3, 'kHz']])} of frequency`]], d.power && [['Power', d.power.text], d.power.ref], [['Who may speak', d.turns]]],
+  wireless: (d, p) => [[['Speed', d.speed.text], d.speed.ref], [[REACH[d.reach.kind], d.reach.text], d.reach.ref], [['Band', d.band.text], d.band.ref], [['Channel', d.channel.text], d.channel.ref], [['In the air', d.air.says], d.air.ref], [['Drawn here', `${unit(p.ms / 1e3, [[1, 's'], [1e-3, 'ms'], [1e-6, '\u00b5s']])} of time, ${unit(p.hz, [[1e6, 'MHz'], [1e3, 'kHz']])} of frequency`]], d.power && [['Power', d.power.text], d.power.ref], [['Who may speak', d.turns]]],
 };
 /** A lane with a cable that is cut open at both ends. Between them runs its line code, one line for each pair, lane or color. */
 function cable({ kit }) {
