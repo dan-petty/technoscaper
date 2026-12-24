@@ -1,0 +1,20 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { covers, height, trace, straight, beside } from './cables.js';
+const T = .2, slab = (x0, z0, x1, z1, top) => ({ x0, z0, x1, z1, top });
+/** Every point of a line that a slab covers. */
+const hidden = (line, slabs) => line.slice(1).flatMap((b, i) => Array.from({ length: 21 }, (_, k) => line[i].map((v, j) => v + (b[j] - v) * k / 20))).filter(([x, y, z]) => slabs.some(a => covers(a, x, z, y, T)));
+test('a slab covers what lies behind it, as far as it is higher', () => { const a = slab(0, 0, 4, 4, 1); assert.ok(covers(a, -.5, 1, 0, T)); assert.ok(!covers(a, -1.2, 1, 0, T)); assert.ok(!covers(a, 4.5, 1, 0, T)); assert.ok(!covers(a, -.5, 1, 1, T)); });
+test('a cable that goes into a raised slab climbs where the viewer sees it, and arrives flat', () => {
+  const low = slab(-6, -4, 6, 4, .2), high = slab(0, -2, 4, 3, 1.2), runs = [{ line: [[-1.3, 0], [0, 0]], floor: .2 }, { line: [[0, 0], [1, 0]], floor: 1.2 }]; for (const r of runs) r.y = height(r.line, r.floor, [low, high], T);
+  const line = trace(runs, .2, 1.2); assert.deepEqual(line, [[-1.3, .2, 0], [-1.3, 1.2, 0], [0, 1.2, 0], [1, 1.2, 0]]); assert.deepEqual(hidden(line, [high]).filter(p => p[0] > -1.29), []);
+});
+test('a cable that runs past a slab stays above its edge', () => { const a = slab(0, 0, 8, 4, 1), pts = [[-2, -.4], [9, -.4]]; assert.equal(height(pts, 0, [a], T), 1); assert.equal(height([[-2, -1.5], [9, -1.5]], 0, [a], T), 0); assert.equal(height([[-2, 4.5], [9, 4.5]], 0, [a], T), 0); });
+test('a cable that comes from above comes down in front of its arrow', () => { const line = trace([{ line: [[0, 0], [3, 0]], y: 1 }], 0, 0); assert.deepEqual(line, [[0, 0, 0], [0, 1, 0], [2.5, 1, 0], [2.5, 0, 0], [3, 0, 0]]); assert.deepEqual(trace([{ line: [[0, 0], [.3, 0]], y: 0 }], 0, 0), [[0, 0, 0], [.3, 0, 0]]); });
+test('a cable has no gap: each piece starts where the last one ends', () => { const line = trace([{ line: [[0, 0], [1, 0]], y: .5 }, { line: [[1, 0], [1, 2], [3, 2]], y: 1.5 }, { line: [[3, 2], [5, 2]], y: .2 }], 0, .2); for (const [i, b] of line.slice(1).entries()) assert.equal(b.filter((v, k) => Math.abs(v - line[i][k]) > 1e-9).length, 1); });
+test('steps too small to mean anything go away, real corners stay', () => {
+  assert.deepEqual(straight([[0, 0], [1, 0], [1, .05], [4, .05]]), [[0, .05], [4, .05]]); assert.deepEqual(straight([[0, 0], [3, 0], [3, 2], [3.1, 2], [3.1, 5]]).length, 3); assert.deepEqual(straight([[0, 0], [1, 0], [1, 2], [4, 2]]), [[0, 0], [1, 0], [1, 2], [4, 2]]); assert.deepEqual(straight([[0, 0], [2, 0], [5, 0]]), [[0, 0], [5, 0]]);
+});
+test('the heights follow the corner of the viewer', () => { const a = slab(0, 0, 4, 4, 1); assert.ok(covers(a, 4.5, 4.5, 0, T, [-1, -1])); assert.ok(!covers(a, 4.5, 4.5, 0, T, [1, 1])); assert.equal(height([[4.4, 1], [6, 1]], 0, [a], T, [-1, 1]), 1); });
+test('a tag behind a model moves to the free side of its cable', () => {
+  const spot = { x: -.7, z: -1.1, w: .6, h: .3 }, node = { x: 0, z: 0 }, path = [[.1, -3], [.1, -.6]], far = { x: -2, z: -2.8, w: .6, h: .3 }; assert.equal(beside(far, [node], 1.16, path, []), far);
+  const moved = beside(spot, [node], 1.16, path, []); assert.ok(Math.abs(moved.x - .3) < 1e-9 && moved.z === spot.z); assert.equal(beside(spot, [node], 1.16, path, [{ x: .2, z: -2, w: 1, h: 2 }]), spot);
+});

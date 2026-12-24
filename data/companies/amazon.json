@@ -1,0 +1,3624 @@
+{
+ "id": "amazon",
+ "name": "Amazon",
+ "ticker": "AMZN",
+ "asOf": "2026-12-23",
+ "hq": {
+  "name": "Amazon headquarters, Day 1 tower",
+  "city": "Seattle, Washington, USA",
+  "lat": 47.6159,
+  "lon": -122.3399,
+  "ref": 0
+ },
+ "summary": "Amazon runs a large shop with its own delivery network and AWS, a cloud with 40 Regions, its own chips and its own fiber network.",
+ "components": [
+  {
+   "id": "aws-power",
+   "name": "AWS power capacity",
+   "layer": "energy",
+   "what": "The electrical capacity that feeds the AWS data centers. Amazon does not publish its total electricity use or its total capacity.",
+   "how": "AWS plans to double its total power capacity by the end of 2027. For each unit of power for computing, the data centers used 14% more for cooling and other needs in 2025.",
+   "icon": "transformer",
+   "size": {
+    "value": 3.9,
+    "unit": "GW",
+    "measure": "New AWS power capacity added in the year; the total is not published",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 1.2,
+     "unit": "GW",
+     "measure": "New data center capacity added in the fourth quarter of 2025, published as 'more than 1.2 GW'",
+     "asOf": "2025-Q4",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 1.14,
+     "unit": "PUE",
+     "measure": "Average power usage effectiveness of all Amazon data centers",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 0.12,
+     "unit": "liters/kWh",
+     "measure": "Water withdrawn per kWh of IT load, average of all Amazon data centers",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 9400000000,
+     "unit": "liters/year",
+     "measure": "Water withdrawn by leased, owned and shared data centers",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "susquehanna-nuclear",
+     "why": "nuclear power contract"
+    },
+    {
+     "to": "beaver-valley-nuclear",
+     "why": "nuclear power contract from 2027"
+    },
+    {
+     "to": "carbon-free-portfolio",
+     "why": "matches yearly electricity use"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "carbon-free-portfolio",
+   "name": "Carbon-free energy projects",
+   "layer": "energy",
+   "what": "The wind, solar and nuclear projects that Amazon supports with long-term contracts and investments. Amazon reports that it matches its yearly electricity use with renewable energy. This is a yearly total; it is not the same as clean power in each hour.",
+   "how": "The portfolio has 375 large projects and 337 rooftop solar projects. Part of the capacity is not in operation yet. Amazon also supports Cascade, a plant with four small reactors (320 MW in the first phase) near Richland, Washington.",
+   "icon": "solar",
+   "size": {
+    "value": 42,
+    "unit": "GW",
+    "measure": "Capacity of all announced carbon-free projects once they are fully in operation",
+    "asOf": "2026-01",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 131000,
+     "unit": "GWh/year",
+     "measure": "Yearly carbon-free energy production that the report gives; it does not say if projects not yet in operation are counted",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 712,
+     "unit": "projects",
+     "measure": "Carbon-free energy projects in 30 countries, published as 'more than 712'",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 2.3,
+     "unit": "GW",
+     "measure": "Capacity of 15 solar projects that have batteries",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 42,
+     "unit": "MW",
+     "measure": "Capacity of 337 rooftop solar projects on Amazon buildings",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 320,
+     "unit": "MW",
+     "measure": "First phase of the Cascade reactor plant, planned",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [
+    {
+     "name": "Richland, Washington (Cascade, planned)",
+     "lat": 46.28,
+     "lon": -119.28,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    2,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "susquehanna-nuclear",
+   "name": "Susquehanna nuclear contract",
+   "layer": "energy",
+   "what": "A contract with Talen Energy for power from the Susquehanna nuclear plant in Pennsylvania. It supplies AWS data centers in the region.",
+   "how": "The delivery grows in steps. The full amount is expected not later than 2032, and the contract runs through 2042. The power is for the Amazon data center campus next to the plant, and can also go to other sites in Pennsylvania.",
+   "icon": "generator",
+   "size": {
+    "value": 1920,
+    "unit": "MW",
+    "measure": "Full contract quantity, not the present delivery",
+    "asOf": "2025-06",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [
+    {
+     "value": 1900,
+     "unit": "MW",
+     "measure": "The same contract in Amazon's own report",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [
+    {
+     "name": "Luzerne County, Pennsylvania",
+     "lat": 41.18,
+     "lon": -75.99,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    6,
+    2
+   ]
+  },
+  {
+   "id": "beaver-valley-nuclear",
+   "name": "Beaver Valley nuclear deal",
+   "layer": "energy",
+   "what": "A 20-year contract with Vistra for power from the Beaver Valley nuclear plant in Pennsylvania. The companies announced it on 21 December 2026.",
+   "how": "Delivery starts on 1 January 2027 and reaches the full amount by 1 January 2029. Twelve new small reactors with 960 MW are possible on the same site, but this is only a study.",
+   "icon": "generator",
+   "size": {
+    "value": 1872,
+    "unit": "MW",
+    "measure": "Full contract quantity from 2029; delivery starts in 2027",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 960,
+     "unit": "MW",
+     "measure": "Possible new reactors, no final decision",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 8
+    }
+   ],
+   "places": [
+    {
+     "name": "Beaver County, Pennsylvania",
+     "lat": 40.68,
+     "lon": -80.35,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "global-fiber",
+   "name": "AWS global fiber network",
+   "layer": "network",
+   "what": "The private fiber network that connects the AWS Regions, edge sites and data centers with each other and with other networks.",
+   "how": "AWS builds its own switches and routers and uses one type of switch chip in all parts of the network. It started to use hollow-core fiber, which cuts the delay by about 30%. Other networks connect at internet exchanges and through private links.",
+   "icon": "globe",
+   "size": {
+    "value": 20000000,
+    "unit": "km",
+    "measure": "Land and subsea fiber cable, published as 'nearly 20 million kilometers'",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 9
+   },
+   "more": [
+    {
+     "value": 188,
+     "unit": "count",
+     "measure": "Buildings where other networks can connect to AS16509",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 10
+    },
+    {
+     "value": 167,
+     "unit": "count",
+     "measure": "Internet exchanges where AS16509 is present, from PeeringDB; the AWS peering page still says 98",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 10
+    },
+    {
+     "value": 2000000,
+     "unit": "count",
+     "measure": "Network devices, published as 'about two million'",
+     "asOf": "2026-05",
+     "basis": "estimate",
+     "ref": 11
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "fastnet-cable",
+     "why": "planned Atlantic path, 2028"
+    },
+    {
+     "to": "staonuk-cable",
+     "why": "planned Pacific path, 2029"
+    },
+    {
+     "to": "jupiter-cable",
+     "why": "part-owned Pacific cable"
+    }
+   ],
+   "status": {
+    "url": "https://status.aws.amazon.com/rss/internetconnectivity-us-east-1.rss",
+    "format": "rss",
+    "covers": "Internet connections of AWS in Northern Virginia",
+    "cors": true
+   },
+   "refs": [
+    9,
+    10,
+    12,
+    11
+   ]
+  },
+  {
+   "id": "cloudfront-edge",
+   "name": "CloudFront edge sites",
+   "layer": "network",
+   "what": "The content delivery network of AWS. It keeps copies of web pages and videos near the users, so that they load faster.",
+   "how": "It has three levels: small caches inside the networks of internet providers, edge sites in more than 100 cities, and 15 larger caches in AWS Regions.",
+   "icon": "router",
+   "size": {
+    "value": 750,
+    "unit": "count",
+    "measure": "CloudFront points of presence, published as '750+'",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 13
+   },
+   "more": [
+    {
+     "value": 1140,
+     "unit": "count",
+     "measure": "Extra caches inside the networks of internet providers, published as '1,140+'",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 13
+    },
+    {
+     "value": 15,
+     "unit": "count",
+     "measure": "Regional edge caches",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 13
+    },
+    {
+     "value": 2100000000000,
+     "unit": "requests/week",
+     "measure": "HTTP requests in the world-wide week of Prime Day, published as 'over 2.1 trillion'",
+     "asOf": "2026-06",
+     "basis": "reported",
+     "ref": 14
+    }
+   ],
+   "places": [
+    {
+     "name": "Los Angeles",
+     "lat": 34.05,
+     "lon": -118.24,
+     "kind": "edge"
+    },
+    {
+     "name": "Bogotá",
+     "lat": 4.71,
+     "lon": -74.07,
+     "kind": "edge"
+    },
+    {
+     "name": "Lima",
+     "lat": -12.05,
+     "lon": -77.04,
+     "kind": "edge"
+    },
+    {
+     "name": "Buenos Aires",
+     "lat": -34.6,
+     "lon": -58.38,
+     "kind": "edge"
+    },
+    {
+     "name": "Warsaw",
+     "lat": 52.23,
+     "lon": 21.01,
+     "kind": "edge"
+    },
+    {
+     "name": "Istanbul",
+     "lat": 41.01,
+     "lon": 28.98,
+     "kind": "edge"
+    },
+    {
+     "name": "Cairo",
+     "lat": 30.04,
+     "lon": 31.24,
+     "kind": "edge"
+    },
+    {
+     "name": "Lagos",
+     "lat": 6.52,
+     "lon": 3.38,
+     "kind": "edge"
+    },
+    {
+     "name": "Nairobi",
+     "lat": -1.29,
+     "lon": 36.82,
+     "kind": "edge"
+    },
+    {
+     "name": "New Delhi",
+     "lat": 28.61,
+     "lon": 77.21,
+     "kind": "edge"
+    },
+    {
+     "name": "Hanoi",
+     "lat": 21.03,
+     "lon": 105.85,
+     "kind": "edge"
+    },
+    {
+     "name": "Manila",
+     "lat": 14.6,
+     "lon": 120.98,
+     "kind": "edge"
+    },
+    {
+     "name": "Perth",
+     "lat": -31.95,
+     "lon": 115.86,
+     "kind": "edge"
+    }
+   ],
+   "links": [
+    {
+     "to": "global-fiber",
+     "why": "carries traffic to the Regions"
+    }
+   ],
+   "status": {
+    "url": "https://status.aws.amazon.com/rss/cloudfront.rss",
+    "format": "rss",
+    "covers": "CloudFront, all locations",
+    "cors": true
+   },
+   "refs": [
+    13,
+    14,
+    9
+   ]
+  },
+  {
+   "id": "fastnet-cable",
+   "name": "Fastnet cable (planned)",
+   "layer": "network",
+   "what": "A subsea cable that AWS plans between Maryland in the USA and County Cork in Ireland. It is not in service yet; AWS expects it in 2028.",
+   "how": "It gives AWS a path away from the usual Atlantic cable routes. A switching unit on the sea bed lets AWS add landing points later. Near the shore, extra steel wires protect the cable.",
+   "icon": "cable",
+   "size": {
+    "value": 320,
+    "unit": "Tbps",
+    "measure": "Design capacity, published as 'exceeding 320'",
+    "asOf": "2026-09",
+    "basis": "reported",
+    "ref": 15
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Worcester County, Maryland",
+     "lat": 38.22,
+     "lon": -75.31,
+     "kind": "cable-landing"
+    },
+    {
+     "name": "County Cork, Ireland",
+     "lat": 51.95,
+     "lon": -8.65,
+     "kind": "cable-landing"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    15,
+    16
+   ]
+  },
+  {
+   "id": "staonuk-cable",
+   "name": "Sta'O'Nuk cable (planned)",
+   "layer": "network",
+   "what": "A subsea cable that AWS plans between Washington state in the USA and Japan. It is not in service yet; AWS expects it in 2029.",
+   "how": "It has 20 fiber pairs. It uses a cable station of Toptana, a company of the Quinault Indian Nation. AWS keeps the route away from its other landing points, so that one event cannot cut all paths.",
+   "icon": "cable",
+   "size": {
+    "value": 420,
+    "unit": "Tbps",
+    "measure": "Design capacity across 20 fiber pairs",
+    "asOf": "2026-09",
+    "basis": "reported",
+    "ref": 17
+   },
+   "more": [
+    {
+     "value": 20,
+     "unit": "count",
+     "measure": "Fiber pairs",
+     "asOf": "2026-09",
+     "basis": "reported",
+     "ref": 17
+    }
+   ],
+   "places": [
+    {
+     "name": "Pacific coast of Washington state",
+     "lat": 47.2,
+     "lon": -124.2,
+     "kind": "cable-landing"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    17
+   ]
+  },
+  {
+   "id": "jupiter-cable",
+   "name": "JUPITER cable (share)",
+   "layer": "network",
+   "what": "A subsea cable between the USA, Japan and the Philippines. Amazon owns a part of it together with NTT, Meta, SoftBank, PLDT and others.",
+   "how": "The US licence of July 2020 gives an Amazon company a 10% share of the main trunk. The licence says that Amazon uses it to connect its data centers.",
+   "icon": "cable",
+   "size": {
+    "value": 14557,
+    "unit": "km",
+    "measure": "Total length of the cable, not only the Amazon share",
+    "asOf": "2020-07",
+    "basis": "reported",
+    "ref": 18
+   },
+   "more": [
+    {
+     "value": 60,
+     "unit": "Tbps",
+     "measure": "Total design capacity of the main trunk in the licence",
+     "asOf": "2020-07",
+     "basis": "reported",
+     "ref": 18
+    }
+   ],
+   "places": [
+    {
+     "name": "Hermosa Beach, California",
+     "lat": 33.86,
+     "lon": -118.4,
+     "kind": "cable-landing"
+    },
+    {
+     "name": "Cloverdale, Oregon",
+     "lat": 45.21,
+     "lon": -123.89,
+     "kind": "cable-landing"
+    },
+    {
+     "name": "Maruyama, Japan",
+     "lat": 35.02,
+     "lon": 139.96,
+     "kind": "cable-landing"
+    },
+    {
+     "name": "Shima, Japan",
+     "lat": 34.33,
+     "lon": 136.83,
+     "kind": "cable-landing"
+    },
+    {
+     "name": "Daet, Philippines",
+     "lat": 14.11,
+     "lon": 122.96,
+     "kind": "cable-landing"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    18
+   ]
+  },
+  {
+   "id": "dc-network",
+   "name": "Data center network",
+   "layer": "network",
+   "what": "The network inside the data centers that connects the servers with each other.",
+   "how": "The new design, RNG, is the default for most workloads. It connects switches in a pattern that is almost random, so there is no tree of large routers, and a passive box mixes the cables. The SRD protocol sends the packets over many paths and runs in the Nitro card of the server.",
+   "icon": "router",
+   "size": null,
+   "more": [
+    {
+     "value": 51.2,
+     "unit": "Tbps",
+     "measure": "Capacity of the present AWS switch, 64 ports of 800 Gbps",
+     "asOf": "2026-05",
+     "basis": "estimate",
+     "ref": 11
+    }
+   ],
+   "places": [
+    {
+     "name": "Cupertino, California (network lab)",
+     "lat": 37.32,
+     "lon": -122.03,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "nitro",
+     "why": "SRD runs in the Nitro card"
+    }
+   ],
+   "status": null,
+   "refs": [
+    19,
+    20,
+    21,
+    11
+   ]
+  },
+  {
+   "id": "aws-regions",
+   "name": "AWS Regions",
+   "layer": "sites",
+   "what": "The data centers of the AWS cloud, in 40 groups that AWS calls Regions. The AWS status page says that the Bahrain Region is not available since April 2026, after damage in more than one zone, and that the UAE Region is disrupted since March 2026.",
+   "how": "Each Region has at least three Availability Zones. A zone is one or more data centers with separate power and network, up to about 100 km from the other zones. Many parts run separately in each zone, so that a fault stays in one zone.",
+   "icon": "datahall",
+   "size": {
+    "value": 56839000,
+    "unit": "sq ft",
+    "measure": "Leased plus owned space of the AWS segment, without offices; Amazon divides shared buildings among segments by use; sum of two cells",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 28370000,
+     "unit": "sq ft",
+     "measure": "Leased space of the AWS segment",
+     "asOf": "2025-12-31",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 28469000,
+     "unit": "sq ft",
+     "measure": "Owned space of the AWS segment",
+     "asOf": "2025-12-31",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 40,
+     "unit": "count",
+     "measure": "AWS Regions, with the two damaged ones",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 9
+    },
+    {
+     "value": 127,
+     "unit": "count",
+     "measure": "Availability Zones",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 9
+    },
+    {
+     "value": 46,
+     "unit": "count",
+     "measure": "Local Zones: small sites near large cities",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 9
+    },
+    {
+     "value": 33,
+     "unit": "count",
+     "measure": "Wavelength Zones: sites in the networks of phone companies",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 9
+    }
+   ],
+   "places": [
+    {
+     "name": "US East (N. Virginia)",
+     "lat": 39.04,
+     "lon": -77.49,
+     "kind": "region"
+    },
+    {
+     "name": "US East (Ohio)",
+     "lat": 40.42,
+     "lon": -82.91,
+     "kind": "region"
+    },
+    {
+     "name": "US West (N. California)",
+     "lat": 37.77,
+     "lon": -122.42,
+     "kind": "region"
+    },
+    {
+     "name": "US West (Oregon)",
+     "lat": 45.6,
+     "lon": -119.4,
+     "kind": "region"
+    },
+    {
+     "name": "Canada (Central)",
+     "lat": 45.5,
+     "lon": -73.57,
+     "kind": "region"
+    },
+    {
+     "name": "Canada West (Calgary)",
+     "lat": 51.05,
+     "lon": -114.07,
+     "kind": "region"
+    },
+    {
+     "name": "Mexico (Central)",
+     "lat": 19.43,
+     "lon": -99.13,
+     "kind": "region"
+    },
+    {
+     "name": "South America (São Paulo)",
+     "lat": -23.55,
+     "lon": -46.63,
+     "kind": "region"
+    },
+    {
+     "name": "South America (Chile)",
+     "lat": -33.45,
+     "lon": -70.67,
+     "kind": "region"
+    },
+    {
+     "name": "Europe (Ireland)",
+     "lat": 53.35,
+     "lon": -6.26,
+     "kind": "region"
+    },
+    {
+     "name": "Europe (London)",
+     "lat": 51.51,
+     "lon": -0.13,
+     "kind": "region"
+    },
+    {
+     "name": "Europe (Paris)",
+     "lat": 48.86,
+     "lon": 2.35,
+     "kind": "region"
+    },
+    {
+     "name": "Europe (Frankfurt)",
+     "lat": 50.11,
+     "lon": 8.68,
+     "kind": "region"
+    },
+    {
+     "name": "Europe (Zurich)",
+     "lat": 47.37,
+     "lon": 8.54,
+     "kind": "region"
+    },
+    {
+     "name": "Europe (Milan)",
+     "lat": 45.46,
+     "lon": 9.19,
+     "kind": "region"
+    },
+    {
+     "name": "Europe (Spain)",
+     "lat": 40.42,
+     "lon": -3.7,
+     "kind": "region"
+    },
+    {
+     "name": "Europe (Stockholm)",
+     "lat": 59.33,
+     "lon": 18.07,
+     "kind": "region"
+    },
+    {
+     "name": "European Sovereign Cloud (Brandenburg)",
+     "lat": 52.37,
+     "lon": 13.42,
+     "kind": "region"
+    },
+    {
+     "name": "Israel (Tel Aviv)",
+     "lat": 32.08,
+     "lon": 34.78,
+     "kind": "region"
+    },
+    {
+     "name": "Middle East (Bahrain): not available",
+     "lat": 26.07,
+     "lon": 50.55,
+     "kind": "region"
+    },
+    {
+     "name": "Middle East (UAE): disrupted",
+     "lat": 25.2,
+     "lon": 55.27,
+     "kind": "region"
+    },
+    {
+     "name": "Africa (Cape Town)",
+     "lat": -33.92,
+     "lon": 18.42,
+     "kind": "region"
+    },
+    {
+     "name": "Asia Pacific (Mumbai)",
+     "lat": 19.08,
+     "lon": 72.88,
+     "kind": "region"
+    },
+    {
+     "name": "Asia Pacific (Hyderabad)",
+     "lat": 17.39,
+     "lon": 78.49,
+     "kind": "region"
+    },
+    {
+     "name": "Asia Pacific (Singapore)",
+     "lat": 1.35,
+     "lon": 103.82,
+     "kind": "region"
+    },
+    {
+     "name": "Asia Pacific (Jakarta)",
+     "lat": -6.21,
+     "lon": 106.85,
+     "kind": "region"
+    },
+    {
+     "name": "Asia Pacific (Malaysia)",
+     "lat": 3.14,
+     "lon": 101.69,
+     "kind": "region"
+    },
+    {
+     "name": "Asia Pacific (Thailand)",
+     "lat": 13.76,
+     "lon": 100.5,
+     "kind": "region"
+    },
+    {
+     "name": "Asia Pacific (Hong Kong)",
+     "lat": 22.32,
+     "lon": 114.17,
+     "kind": "region"
+    },
+    {
+     "name": "Asia Pacific (Taipei)",
+     "lat": 25.03,
+     "lon": 121.57,
+     "kind": "region"
+    },
+    {
+     "name": "Asia Pacific (Tokyo)",
+     "lat": 35.68,
+     "lon": 139.69,
+     "kind": "region"
+    },
+    {
+     "name": "Asia Pacific (Osaka)",
+     "lat": 34.69,
+     "lon": 135.5,
+     "kind": "region"
+    },
+    {
+     "name": "Asia Pacific (Seoul)",
+     "lat": 37.57,
+     "lon": 126.98,
+     "kind": "region"
+    },
+    {
+     "name": "Asia Pacific (Sydney)",
+     "lat": -33.87,
+     "lon": 151.21,
+     "kind": "region"
+    },
+    {
+     "name": "Asia Pacific (Melbourne)",
+     "lat": -37.81,
+     "lon": 144.96,
+     "kind": "region"
+    },
+    {
+     "name": "Asia Pacific (New Zealand)",
+     "lat": -36.85,
+     "lon": 174.76,
+     "kind": "region"
+    },
+    {
+     "name": "China (Beijing)",
+     "lat": 39.9,
+     "lon": 116.41,
+     "kind": "region"
+    },
+    {
+     "name": "China (Ningxia)",
+     "lat": 38.47,
+     "lon": 106.27,
+     "kind": "region"
+    },
+    {
+     "name": "AWS GovCloud (US-East)",
+     "lat": 39.96,
+     "lon": -83,
+     "kind": "region"
+    },
+    {
+     "name": "AWS GovCloud (US-West)",
+     "lat": 45.52,
+     "lon": -122.99,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "aws-power",
+     "why": "electricity supply"
+    },
+    {
+     "to": "global-fiber",
+     "why": "links the Regions"
+    },
+    {
+     "to": "dc-network",
+     "why": "links the servers"
+    }
+   ],
+   "status": {
+    "url": "https://health.aws.amazon.com/public/currentevents",
+    "format": "json",
+    "covers": "Open events in all AWS Regions (UTF-16 text)",
+    "cors": false
+   },
+   "refs": [
+    9,
+    1,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "id": "indiana-campus",
+   "name": "Northern Indiana campus",
+   "layer": "sites",
+   "what": "A large data center campus in St. Joseph County, Indiana, and one of the sites of Project Rainier.",
+   "how": "Outside air cools the halls for 97 to 98% of the year. AWS also has a cooling system that brings liquid to the chips in a closed loop; it does not say if this campus uses it.",
+   "icon": "datahall",
+   "size": {
+    "value": 2.2,
+    "unit": "GW",
+    "measure": "Size of the campus as Amazon states it; the part in operation is not published",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 30
+   },
+   "more": [
+    {
+     "value": 13800000000,
+     "unit": "USD",
+     "measure": "Amazon investment in the campus, published as 'more than $13.8 billion'",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 31
+    },
+    {
+     "value": 2.4,
+     "unit": "GW",
+     "measure": "Second Northern Indiana project, planned",
+     "asOf": "2025-11",
+     "basis": "reported",
+     "ref": 32
+    }
+   ],
+   "places": [
+    {
+     "name": "St. Joseph County, Indiana",
+     "lat": 41.62,
+     "lon": -86.29,
+     "kind": "cluster"
+    }
+   ],
+   "links": [
+    {
+     "to": "aws-power",
+     "why": "electricity supply"
+    },
+    {
+     "to": "dc-network",
+     "why": "links the servers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    30,
+    31,
+    32,
+    33,
+    34
+   ]
+  },
+  {
+   "id": "fulfilment-network",
+   "name": "Fulfillment network",
+   "layer": "sites",
+   "what": "The warehouses, sorting centers, delivery stations and shops that store and move the goods.",
+   "how": "Small same-day sites in the USA hold the 90,000 items that sell best. Amazon has built more than 85 of them. Robots work in more than 300 buildings.",
+   "icon": "building",
+   "size": {
+    "value": 694352000,
+    "unit": "sq ft",
+    "measure": "Leased plus owned space of the North America and International segments, with shops and a share of technology buildings, without offices; sum of four cells",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 506590000,
+     "unit": "sq ft",
+     "measure": "North America segment, leased plus owned; sum of two cells",
+     "asOf": "2025-12-31",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 187762000,
+     "unit": "sq ft",
+     "measure": "International segment, leased plus owned; sum of two cells",
+     "asOf": "2025-12-31",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 85,
+     "unit": "count",
+     "measure": "Same-day sites in the USA, published as 'over 85'",
+     "asOf": "2026-04",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 623,
+     "unit": "count",
+     "measure": "Physical shops: 615 in North America and 8 in other countries",
+     "asOf": "2025-12-31",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [
+    {
+     "name": "Shreveport, Louisiana",
+     "lat": 32.53,
+     "lon": -93.75,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "fulfilment-robots",
+     "why": "move goods in the buildings"
+    },
+    {
+     "to": "delivery-vans",
+     "why": "last part of the delivery"
+    },
+    {
+     "to": "dynamodb",
+     "why": "stores data of all centers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    35,
+    36,
+    14
+   ]
+  },
+  {
+   "id": "offices",
+   "name": "Offices and headquarters",
+   "layer": "sites",
+   "what": "The office buildings of Amazon. The headquarters are in the Puget Sound region around Seattle and in Arlington, Virginia.",
+   "how": null,
+   "icon": "building",
+   "size": {
+    "value": 68485000,
+    "unit": "sq ft",
+    "measure": "Office space, leased plus owned; sum of four cells of one table",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 40188000,
+     "unit": "sq ft",
+     "measure": "Offices in North America, leased plus owned; sum of two cells",
+     "asOf": "2025-12-31",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 1576000,
+     "unit": "people",
+     "measure": "All full-time and part-time employees of Amazon, not only office staff; published as 'approximately'",
+     "asOf": "2025-12-31",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [
+    {
+     "name": "Seattle, Washington",
+     "lat": 47.6159,
+     "lon": -122.3399,
+     "kind": "office"
+    },
+    {
+     "name": "Arlington, Virginia",
+     "lat": 38.88,
+     "lon": -77.1,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "nitro",
+   "name": "Nitro cards",
+   "layer": "hardware",
+   "what": "Extra cards in each modern EC2 server. They do the work for network, storage and security, so that the main processor is free for customers.",
+   "how": "Annapurna Labs, a chip company that Amazon bought in 2015, designs the cards. A small hypervisor shares out memory and processors. AWS can update the firmware while customers continue to work; the newest version is Nitro v7.",
+   "icon": "chip",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "Austin, Texas (chip lab)",
+     "lat": 30.27,
+     "lon": -97.74,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    37,
+    38,
+    39,
+    40
+   ]
+  },
+  {
+   "id": "graviton",
+   "name": "Graviton processors",
+   "layer": "hardware",
+   "what": "The general-purpose processors that AWS designs with the Arm instruction set. Customers rent them through EC2.",
+   "how": "Graviton5 has 192 cores. AWS says that 98% of its 1,000 largest EC2 customers use Graviton. During Prime Day 2026 it supplied up to 49% of the EC2 computing for Amazon.com.",
+   "icon": "chip",
+   "size": {
+    "value": 2000000,
+    "unit": "count",
+    "measure": "Graviton processors built up to then, published as 'more than 2 million'; no newer count",
+    "asOf": "2023-11",
+    "basis": "reported",
+    "ref": 41
+   },
+   "more": [
+    {
+     "value": 120000,
+     "unit": "customers",
+     "measure": "Customers that have used Graviton, published as 'over 120,000' on an undated page",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 43
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    43,
+    41,
+    42,
+    1,
+    14,
+    44
+   ]
+  },
+  {
+   "id": "trainium",
+   "name": "Trainium AI chips",
+   "layer": "hardware",
+   "what": "The chips that AWS designs to train and run AI models.",
+   "how": "Trainium3 uses a 3 nm process, and up to 144 of these chips work as one UltraServer. Fast links called NeuronLink join the chips. The next version, Trainium4, is planned for 2027.",
+   "icon": "chip",
+   "size": {
+    "value": 1400000,
+    "unit": "count",
+    "measure": "Trainium2 chips delivered to AWS; newer versions are not counted",
+    "asOf": "2026-02",
+    "basis": "reported",
+    "ref": 45
+   },
+   "more": [
+    {
+     "value": 2100000,
+     "unit": "count",
+     "measure": "All AI chips delivered in 12 months, published as '2.1 million+'; more than half were Trainium",
+     "asOf": "2026-04",
+     "basis": "reported",
+     "ref": 46
+    },
+    {
+     "value": 144,
+     "unit": "count",
+     "measure": "Largest number of Trainium3 chips in one UltraServer",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 47
+    }
+   ],
+   "places": [
+    {
+     "name": "Austin, Texas (chip lab)",
+     "lat": 30.27,
+     "lon": -97.74,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "dc-network",
+     "why": "joins the UltraServers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    45,
+    46,
+    47,
+    48,
+    49,
+    40,
+    38
+   ]
+  },
+  {
+   "id": "leo-satellites",
+   "name": "Amazon Leo satellites",
+   "layer": "hardware",
+   "what": "Satellites in low orbit that give internet access. The project had the name Project Kuiper before.",
+   "how": "Amazon builds them in Kirkland, Washington, and prepares them for launch in Florida. They orbit between 590 and 630 km above the Earth. A launch failure on 15 November 2026 destroyed 40 satellites.",
+   "icon": "satellite",
+   "size": {
+    "value": 450,
+    "unit": "count",
+    "measure": "Satellites deployed since April 2025, published as 'more than 450'; some still climb to their orbit",
+    "asOf": "2026-12-19",
+    "basis": "reported",
+    "ref": 50
+   },
+   "more": [
+    {
+     "value": 5,
+     "unit": "satellites/day",
+     "measure": "Highest planned output of the factory",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 51
+    },
+    {
+     "value": 172000,
+     "unit": "sq ft",
+     "measure": "Floor space of the Kirkland factory",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 51
+    }
+   ],
+   "places": [
+    {
+     "name": "Kirkland, Washington",
+     "lat": 47.68,
+     "lon": -122.21,
+     "kind": "factory"
+    },
+    {
+     "name": "Kennedy Space Center, Florida",
+     "lat": 28.52,
+     "lon": -80.65,
+     "kind": "factory"
+    },
+    {
+     "name": "Redmond, Washington (operations)",
+     "lat": 47.67,
+     "lon": -122.12,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    50,
+    51,
+    52,
+    53
+   ]
+  },
+  {
+   "id": "fulfilment-robots",
+   "name": "Fulfillment robots",
+   "layer": "hardware",
+   "what": "Mobile robots and robot arms that carry shelves, carts and parcels in the warehouses.",
+   "how": "Hercules carries shelves with goods, Pegasus moves single parcels, and Proteus drives freely between people. Amazon has made its own robots since it bought Kiva Systems in 2012.",
+   "icon": "robot",
+   "size": {
+    "value": 1000000,
+    "unit": "count",
+    "measure": "Robots deployed since the start, published as 'more than 1 million'",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 36
+   },
+   "more": [
+    {
+     "value": 300,
+     "unit": "count",
+     "measure": "Buildings with robots, published as 'more than 300'",
+     "asOf": "2025-07",
+     "basis": "reported",
+     "ref": 35
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "deepfleet",
+     "why": "model predicts robot traffic"
+    }
+   ],
+   "status": null,
+   "refs": [
+    36,
+    35
+   ]
+  },
+  {
+   "id": "delivery-vans",
+   "name": "Electric delivery vans",
+   "layer": "hardware",
+   "what": "Battery-electric vans that bring parcels to customers. Rivian made more than 38,100 of them.",
+   "how": "Cameras and a projector in some vans show the driver the correct parcel with a green light. The image analysis runs on a computer in the van.",
+   "icon": "car",
+   "size": {
+    "value": 52700,
+    "unit": "count",
+    "measure": "Electric delivery vans in the world, published as 'more than 52,700'",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 37400,
+     "unit": "count",
+     "measure": "Electric vans in the USA",
+     "asOf": "2025-12-31",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 2400000000,
+     "unit": "packages/year",
+     "measure": "Packages delivered by electric vans",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 50500,
+     "unit": "count",
+     "measure": "Chargers at 380 US delivery stations, published as 'more than 50,500'",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2,
+    54
+   ]
+  },
+  {
+   "id": "alexa-devices",
+   "name": "Alexa and Fire TV devices",
+   "layer": "hardware",
+   "what": "Echo speakers, screens, Fire TV sticks and other devices that work with the Alexa voice assistant.",
+   "how": "The newest Echo devices have Amazon chips, AZ3 and AZ3 Pro, that process speech and images in the device.",
+   "icon": "speaker",
+   "size": {
+    "value": 600000000,
+    "unit": "count",
+    "measure": "Devices with Alexa that people bought, published as 'over 600 million'; not the number in use",
+    "asOf": "2026-01",
+    "basis": "reported",
+    "ref": 55
+   },
+   "more": [
+    {
+     "value": 600000000,
+     "unit": "endpoints",
+     "measure": "Active Alexa endpoints: devices, cars, offices, Fire TV and Prime Video; not only devices",
+     "asOf": "2026-04",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 300000000,
+     "unit": "count",
+     "measure": "Fire TV devices bought, published as 'over 300 million'; TVs of other makers are included",
+     "asOf": "2026-06",
+     "basis": "reported",
+     "ref": 56
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "alexa-plus",
+     "why": "sends requests to the assistant"
+    }
+   ],
+   "status": null,
+   "refs": [
+    55,
+    56,
+    57,
+    1
+   ]
+  },
+  {
+   "id": "ec2",
+   "name": "EC2 virtual servers",
+   "layer": "platform",
+   "what": "The service that rents virtual servers. Many other AWS services run on it.",
+   "how": "Each modern server has Nitro cards for network and storage. A manager holds a lease for each physical server, and its checks depend on DynamoDB. For this reason a DynamoDB fault in October 2025 also stopped new EC2 launches in Northern Virginia.",
+   "icon": "server",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "nitro",
+     "why": "cards for network and storage"
+    },
+    {
+     "to": "graviton",
+     "why": "Arm processors"
+    },
+    {
+     "to": "trainium",
+     "why": "AI servers"
+    },
+    {
+     "to": "aws-regions",
+     "why": "runs in each zone"
+    },
+    {
+     "to": "dynamodb",
+     "why": "server lease checks need it"
+    }
+   ],
+   "status": {
+    "url": "https://status.aws.amazon.com/rss/ec2-us-east-1.rss",
+    "format": "rss",
+    "covers": "EC2 in Northern Virginia",
+    "cors": true
+   },
+   "refs": [
+    58,
+    59,
+    37,
+    60
+   ]
+  },
+  {
+   "id": "firecracker",
+   "name": "Firecracker",
+   "layer": "platform",
+   "what": "Open-source software that starts very small virtual machines. It keeps the code of different customers apart.",
+   "how": "It uses the KVM function of Linux and replaces the large QEMU program with a small one in Rust. It can now also use the Nitro System in place of KVM. The paper of 2020 gives a start time of less than 125 ms and describes it on EC2 bare metal servers.",
+   "icon": "code",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "ec2",
+     "why": "runs on bare metal servers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    61,
+    62,
+    63
+   ]
+  },
+  {
+   "id": "lambda",
+   "name": "Lambda functions",
+   "layer": "platform",
+   "what": "Runs a piece of code when an event occurs. The customer does not manage servers.",
+   "how": "AWS described the design in 2023. Each cell has a Frontend that receives the calls and an Invocation Manager that finds computing capacity. Container images load in small blocks from several caches, because a start usually needs only a small part of the data.",
+   "icon": "function",
+   "size": {
+    "value": 2300000000000,
+    "unit": "invocations/day",
+    "measure": "Function calls per day during Prime Day, published as 'over 2.3 trillion'",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 14
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "firecracker",
+     "why": "isolates each function"
+    },
+    {
+     "to": "s3",
+     "why": "stores code and image blocks"
+    },
+    {
+     "to": "cloudwatch",
+     "why": "receives the metrics"
+    },
+    {
+     "to": "cells",
+     "why": "cell-based design"
+    }
+   ],
+   "status": {
+    "url": "https://status.aws.amazon.com/rss/lambda-us-east-1.rss",
+    "format": "rss",
+    "covers": "Lambda in Northern Virginia",
+    "cors": true
+   },
+   "refs": [
+    64,
+    65,
+    66,
+    61,
+    14,
+    67
+   ]
+  },
+  {
+   "id": "ecs-fargate",
+   "name": "ECS and Fargate",
+   "layer": "platform",
+   "what": "ECS starts and manages containers. Fargate supplies the computing for them, so that the customer has no servers to manage.",
+   "how": "Fargate runs containers in small Firecracker virtual machines. ECS uses a stream in Kinesis; a Kinesis fault in July 2024 therefore had an effect on ECS.",
+   "icon": "container",
+   "size": {
+    "value": 158300000,
+    "unit": "tasks/day",
+    "measure": "Average number of tasks started per day on Fargate during Prime Day",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 14
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "firecracker",
+     "why": "isolates each task"
+    },
+    {
+     "to": "sqs-kinesis",
+     "why": "uses a Kinesis stream"
+    }
+   ],
+   "status": {
+    "url": "https://status.aws.amazon.com/rss/ecs-us-east-1.rss",
+    "format": "rss",
+    "covers": "ECS in Northern Virginia",
+    "cors": true
+   },
+   "refs": [
+    68,
+    14,
+    61,
+    69
+   ]
+  },
+  {
+   "id": "eks",
+   "name": "EKS (Kubernetes)",
+   "layer": "platform",
+   "what": "Runs Kubernetes clusters. AWS operates the control plane, and the customer runs the workloads.",
+   "how": "One cluster can have up to 100,000 nodes if AWS selects the customer for this. For these largest clusters, the etcd database no longer uses Raft for its log. It uses an internal AWS service, the journal, and keeps its data in memory.",
+   "icon": "container",
+   "size": null,
+   "more": [
+    {
+     "value": 100000,
+     "unit": "nodes",
+     "measure": "Largest supported size of one cluster, only for selected customers",
+     "asOf": "2025-07",
+     "basis": "reported",
+     "ref": 70
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "ec2",
+     "why": "servers for the nodes"
+    }
+   ],
+   "status": {
+    "url": "https://status.aws.amazon.com/rss/eks-us-east-1.rss",
+    "format": "rss",
+    "covers": "EKS in Northern Virginia",
+    "cors": true
+   },
+   "refs": [
+    70,
+    71,
+    109
+   ]
+  },
+  {
+   "id": "s3",
+   "name": "S3 object storage",
+   "layer": "platform",
+   "what": "Stores files of any type as objects. It is the base for backups, web content, data analysis and AI data.",
+   "how": "A web front end, an index of names and a large fleet of hard drives are separate parts. S3 splits data into pieces with erasure coding and keeps them in at least three zones; only the One Zone classes use a single zone. The software of the storage nodes is ShardStore, and AWS rewrites the critical code in Rust.",
+   "icon": "database",
+   "size": {
+    "value": 200000000,
+    "unit": "requests/s",
+    "measure": "Requests per second in the world, published as 'more than 200 million'",
+    "asOf": "2026-03",
+    "basis": "reported",
+    "ref": 72
+   },
+   "more": [
+    {
+     "value": 500000000000000,
+     "unit": "objects",
+     "measure": "Objects stored, published as 'more than 500 trillion'",
+     "asOf": "2026-03",
+     "basis": "reported",
+     "ref": 72
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "aws-regions",
+     "why": "data in three or more zones"
+    },
+    {
+     "to": "sqs-kinesis",
+     "why": "delivers the S3 events"
+    }
+   ],
+   "status": {
+    "url": "https://status.aws.amazon.com/rss/s3-us-east-1.rss",
+    "format": "rss",
+    "covers": "S3 in Northern Virginia",
+    "cors": true
+   },
+   "refs": [
+    72,
+    73,
+    74,
+    75,
+    69
+   ]
+  },
+  {
+   "id": "ebs",
+   "name": "EBS block storage",
+   "layer": "platform",
+   "what": "Virtual disks for EC2 servers. The disk is not in the server; it is reached over the network.",
+   "how": "EBS splits a volume into parts on many servers, so that a repair is quick. A Nitro card shows the volume to the server as an NVMe disk. Physalia knows where each part is.",
+   "icon": "database",
+   "size": {
+    "value": 313000000000000,
+    "unit": "operations/day",
+    "measure": "Read and write operations per day, published as 'over 313 trillion'",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 76
+   },
+   "more": [
+    {
+     "value": 52,
+     "unit": "EB/day",
+     "measure": "Data delivered per day",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 76
+    },
+    {
+     "value": 24800000000000,
+     "unit": "operations",
+     "measure": "Prime Day peak; the source gives no time unit",
+     "asOf": "2026-06",
+     "basis": "reported",
+     "ref": 14
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "nitro",
+     "why": "shows the disk to servers"
+    },
+    {
+     "to": "physalia",
+     "why": "knows the place of data"
+    }
+   ],
+   "status": null,
+   "refs": [
+    76,
+    77,
+    78,
+    14
+   ]
+  },
+  {
+   "id": "physalia",
+   "name": "Physalia",
+   "layer": "platform",
+   "what": "A small internal database that holds the configuration of EBS volumes. It keeps the record of which copy of a volume is the correct one.",
+   "how": "It is not one database but millions of small ones. In the paper of 2020, each cell has seven nodes that agree with the Paxos method. AWS places the cells near the volumes that need them, so that a network fault has a small effect.",
+   "icon": "lock",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "cells",
+     "why": "made of many small cells"
+    }
+   ],
+   "status": null,
+   "refs": [
+    78,
+    79,
+    76
+   ]
+  },
+  {
+   "id": "dynamodb",
+   "name": "DynamoDB",
+   "layer": "platform",
+   "what": "A key-value database that keeps the same speed at any size. The Amazon shop, Alexa and all fulfillment centers use it.",
+   "how": "The paper of 2022 describes the design. It splits a table into partitions; the copies of a partition are in different zones and select a leader with Multi-Paxos, and log files go to S3. A fault in its automatic DNS system caused the large outage of October 2025.",
+   "icon": "database",
+   "size": {
+    "value": 192000000,
+    "unit": "requests/s",
+    "measure": "Highest rate during Prime Day",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 14
+   },
+   "more": [
+    {
+     "value": 59000000000000,
+     "unit": "requests",
+     "measure": "Requests in the four days of Prime Day, published as 'over 59 trillion'",
+     "asOf": "2026-06",
+     "basis": "reported",
+     "ref": 14
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "s3",
+     "why": "archives its log files"
+    },
+    {
+     "to": "route53",
+     "why": "DNS names of its servers"
+    }
+   ],
+   "status": {
+    "url": "https://status.aws.amazon.com/rss/dynamodb-us-east-1.rss",
+    "format": "rss",
+    "covers": "DynamoDB in Northern Virginia",
+    "cors": true
+   },
+   "refs": [
+    80,
+    81,
+    59,
+    14,
+    82
+   ]
+  },
+  {
+   "id": "aurora",
+   "name": "Aurora",
+   "layer": "platform",
+   "what": "A relational database service that works with MySQL and PostgreSQL programs.",
+   "how": "In the paper of 2017, the storage layer processes the redo log and makes the data pages itself. This reduces the network traffic. Copies of the data are in three zones, and backups go to S3.",
+   "icon": "database",
+   "size": {
+    "value": 5491,
+    "unit": "TB",
+    "measure": "Data stored by Aurora for Prime Day",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 14
+   },
+   "more": [
+    {
+     "value": 1194,
+     "unit": "TB",
+     "measure": "Data transferred by Aurora for Prime Day",
+     "asOf": "2026-06",
+     "basis": "reported",
+     "ref": 14
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "s3",
+     "why": "stores the backups"
+    }
+   ],
+   "status": {
+    "url": "https://status.aws.amazon.com/rss/rds-us-east-1.rss",
+    "format": "rss",
+    "covers": "RDS in Northern Virginia; Aurora is part of RDS",
+    "cors": true
+   },
+   "refs": [
+    83,
+    84,
+    85,
+    14,
+    110
+   ]
+  },
+  {
+   "id": "sqs-kinesis",
+   "name": "SQS and Kinesis",
+   "layer": "platform",
+   "what": "SQS holds messages between programs until a program reads them. Kinesis carries streams of records, for example logs and events.",
+   "how": "Kinesis runs in cells. Other AWS services depend on it: S3 events, CloudWatch Logs, ECS and Lambda use a Kinesis cell. This became public after the faults of 2020 and 2024.",
+   "icon": "queue",
+   "size": {
+    "value": 988000000,
+    "unit": "records/s",
+    "measure": "Highest rate of Kinesis Data Streams during Prime Day",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 14
+   },
+   "more": [
+    {
+     "value": 213000000,
+     "unit": "messages/s",
+     "measure": "Highest rate of SQS during Prime Day",
+     "asOf": "2026-06",
+     "basis": "reported",
+     "ref": 14
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "cells",
+     "why": "Kinesis runs in cells"
+    }
+   ],
+   "status": {
+    "url": "https://status.aws.amazon.com/rss/kinesis-us-east-1.rss",
+    "format": "rss",
+    "covers": "Kinesis Data Streams in Northern Virginia",
+    "cors": true
+   },
+   "refs": [
+    14,
+    69,
+    67,
+    86,
+    87
+   ]
+  },
+  {
+   "id": "route53",
+   "name": "Route 53 DNS",
+   "layer": "platform",
+   "what": "The DNS service of AWS. It translates names into addresses and checks if servers are healthy.",
+   "how": "An article of 2019 describes 2,048 virtual name servers. Each domain gets its own set of four. An attack on one domain therefore has almost no effect on other domains.",
+   "icon": "map",
+   "size": null,
+   "more": [
+    {
+     "value": 2048,
+     "unit": "count",
+     "measure": "Virtual name servers in the design",
+     "asOf": "2019",
+     "basis": "reported",
+     "ref": 88
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "cells",
+     "why": "shuffle sharding per domain"
+    }
+   ],
+   "status": {
+    "url": "https://status.aws.amazon.com/rss/route53.rss",
+    "format": "rss",
+    "covers": "Route 53, all locations",
+    "cors": true
+   },
+   "refs": [
+    89,
+    88,
+    59
+   ]
+  },
+  {
+   "id": "cloudwatch",
+   "name": "CloudWatch",
+   "layer": "platform",
+   "what": "Collects metrics, logs and alarms from AWS services and from customer programs.",
+   "how": "In 2020, CloudWatch used Kinesis streams to process metrics and logs. When Kinesis failed in November 2020, CloudWatch could not process most metrics, and alarms changed to \"insufficient data\". In 2024, CloudWatch Logs still used Kinesis as a buffer.",
+   "icon": "chart",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "sqs-kinesis",
+     "why": "buffers the incoming logs"
+    }
+   ],
+   "status": {
+    "url": "https://status.aws.amazon.com/rss/cloudwatch-us-east-1.rss",
+    "format": "rss",
+    "covers": "CloudWatch in Northern Virginia",
+    "cors": true
+   },
+   "refs": [
+    90,
+    67,
+    69
+   ]
+  },
+  {
+   "id": "cells",
+   "name": "Cells and shuffle sharding",
+   "layer": "platform",
+   "what": "A design rule in many AWS services: make many small copies of a service, not one large one. A fault then affects only a small group of customers.",
+   "how": "A thin router sends each customer to one cell. Cells share no state. With shuffle sharding, each customer gets a different mix of servers.",
+   "icon": "lock",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    91,
+    88,
+    66
+   ]
+  },
+  {
+   "id": "deploy-pipelines",
+   "name": "Deployment pipelines",
+   "layer": "platform",
+   "what": "Internal tools that test new software and bring it to production without manual steps. Apollo is the older deployment engine.",
+   "how": "An article of 2020 describes a typical pipeline with four phases: source, build, test and production. In production, each step starts with one server, then one zone or cell, then more Regions in waves. An alarm causes an automatic rollback.",
+   "icon": "code",
+   "size": null,
+   "more": [
+    {
+     "value": 50000000,
+     "unit": "deployments/year",
+     "measure": "Apollo deployments in 12 months, to development, test and production servers; old figure, no newer one",
+     "asOf": "2014-11",
+     "basis": "reported",
+     "ref": 92
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "cells",
+     "why": "deploys cell by cell"
+    },
+    {
+     "to": "aws-regions",
+     "why": "deploys in waves of Regions"
+    }
+   ],
+   "status": null,
+   "refs": [
+    93,
+    92
+   ]
+  },
+  {
+   "id": "rainier",
+   "name": "Project Rainier",
+   "layer": "data",
+   "what": "A group of data centers that work as one computer to train AI models. Anthropic uses it for its Claude models.",
+   "how": "One UltraServer has 64 Trainium2 chips with NeuronLink cables. The EFA network joins the UltraServers, also between buildings. The cluster is in several US data centers; one site is in Indiana.",
+   "icon": "rack",
+   "size": {
+    "value": 500000,
+    "unit": "count",
+    "measure": "Trainium2 chips in the cluster, published as '500,000+'; an Amazon text of April 2026 says 'nearly half a million'",
+    "asOf": "2026-02",
+    "basis": "reported",
+    "ref": 45
+   },
+   "more": [
+    {
+     "value": 1000000,
+     "unit": "count",
+     "measure": "Trainium2 chips that Anthropic uses at AWS, published as 'over one million'",
+     "asOf": "2026-04",
+     "basis": "reported",
+     "ref": 94
+    }
+   ],
+   "places": [
+    {
+     "name": "St. Joseph County, Indiana",
+     "lat": 41.62,
+     "lon": -86.29,
+     "kind": "cluster"
+    }
+   ],
+   "links": [
+    {
+     "to": "trainium",
+     "why": "AI chips"
+    },
+    {
+     "to": "indiana-campus",
+     "why": "one of its sites"
+    },
+    {
+     "to": "dc-network",
+     "why": "joins the UltraServers"
+    },
+    {
+     "to": "ec2",
+     "why": "is an EC2 UltraCluster"
+    }
+   ],
+   "status": null,
+   "refs": [
+    34,
+    45,
+    94,
+    48,
+    42
+   ]
+  },
+  {
+   "id": "bedrock",
+   "name": "Bedrock model service",
+   "layer": "data",
+   "what": "Gives programs access to more than 100 AI models from Amazon, Anthropic, OpenAI and other companies.",
+   "how": "Most of the model answers are computed on Trainium chips. A small team replaced the engine that runs the models; the new one is called Mantle.",
+   "icon": "model",
+   "size": {
+    "value": 300000,
+    "unit": "organizations",
+    "measure": "Organizations that run models on Bedrock, published as 'more than 300,000'",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 39
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "trainium",
+     "why": "runs most of the work"
+    },
+    {
+     "to": "nova-ergo",
+     "why": "offers these models"
+    }
+   ],
+   "status": {
+    "url": "https://status.aws.amazon.com/rss/bedrock-us-east-1.rss",
+    "format": "rss",
+    "covers": "Bedrock in Northern Virginia",
+    "cors": true
+   },
+   "refs": [
+    95,
+    39,
+    96,
+    1,
+    42
+   ]
+  },
+  {
+   "id": "nova-ergo",
+   "name": "Nova and Ergo models",
+   "layer": "data",
+   "what": "The AI models that Amazon makes itself. Nova works with text, images, video and speech, and Ergo is for software work and agents.",
+   "how": "Ergo came out in December 2026, and everybody can download its weights. Amazon trained it first on GPUs and then on a mix of chips, also Trainium. On Bedrock it runs on Trainium3.",
+   "icon": "model",
+   "size": {
+    "value": 1100000000000,
+    "unit": "parameters",
+    "measure": "All parameters of Ergo; the Nova models have no published size",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 97
+   },
+   "more": [
+    {
+     "value": 55000000000,
+     "unit": "parameters",
+     "measure": "Parameters of Ergo that work on one token",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 97
+    },
+    {
+     "value": 1000000,
+     "unit": "tokens",
+     "measure": "Longest input of Nova 2, published as 'up to 1 million'",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 98
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "trainium",
+     "why": "Ergo runs on Trainium3"
+    }
+   ],
+   "status": null,
+   "refs": [
+    97,
+    98,
+    99,
+    39
+   ]
+  },
+  {
+   "id": "deepfleet",
+   "name": "DeepFleet robot model",
+   "layer": "data",
+   "what": "A group of AI models that predict how warehouse robots will move. The aim is to prevent traffic jams and, later, to give tasks to robots.",
+   "how": "The paper compares four designs, which learn from the movements of hundreds of thousands of robots. The first use is to predict traffic jams. In 2025, Amazon said that it improves the travel time of the robots by 10%.",
+   "icon": "model",
+   "size": {
+    "value": 840000000,
+    "unit": "parameters",
+    "measure": "Largest of the four published designs, the robot-floor model",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 100
+   },
+   "more": [
+    {
+     "value": 97000000,
+     "unit": "parameters",
+     "measure": "The robot-centric model, the best in most tests",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 100
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    101,
+    100,
+    35
+   ]
+  },
+  {
+   "id": "aws-cloud",
+   "name": "AWS cloud business",
+   "layer": "product",
+   "what": "The cloud business of Amazon. It sells computing, storage, databases and AI services to other organizations.",
+   "how": null,
+   "icon": "cloud",
+   "size": {
+    "value": 128725000000,
+    "unit": "USD/year",
+    "measure": "Net sales of the AWS segment",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 45600000000,
+     "unit": "USD/year",
+     "measure": "Operating income of the AWS segment, rounded",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 46000000000,
+     "unit": "USD/quarter",
+     "measure": "Net sales in the third quarter of 2026, rounded in the source",
+     "asOf": "2026-Q3",
+     "basis": "reported",
+     "ref": 96
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "ec2",
+     "why": "computing service"
+    },
+    {
+     "to": "s3",
+     "why": "storage service"
+    },
+    {
+     "to": "bedrock",
+     "why": "AI service"
+    },
+    {
+     "to": "aws-regions",
+     "why": "data centers"
+    }
+   ],
+   "status": {
+    "url": "https://status.aws.amazon.com/rss/all.rss",
+    "format": "rss",
+    "covers": "Events of all AWS services and Regions",
+    "cors": true
+   },
+   "refs": [
+    1,
+    96,
+    102,
+    29
+   ]
+  },
+  {
+   "id": "online-store",
+   "name": "Amazon online shop",
+   "layer": "product",
+   "what": "The Amazon web shops and apps, for the goods that Amazon sells itself.",
+   "how": "The shop runs on AWS. Amazon publishes the load on its busiest days. A shopping assistant, Alexa for Shopping, uses Amazon Nova, Anthropic Claude and a model of its own.",
+   "icon": "cart",
+   "size": {
+    "value": 269287000000,
+    "unit": "USD/year",
+    "measure": "Net sales of the online stores",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 22561000000,
+     "unit": "USD/year",
+     "measure": "Net sales of the physical shops, mainly Whole Foods Market",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 400000000,
+     "unit": "customers",
+     "measure": "Customers that used Alexa for Shopping in 12 months, published as '400 million+'",
+     "asOf": "2026-10",
+     "basis": "reported",
+     "ref": 96
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "ec2",
+     "why": "servers of the shop"
+    },
+    {
+     "to": "graviton",
+     "why": "up to half of computing"
+    },
+    {
+     "to": "dynamodb",
+     "why": "database of the shop"
+    },
+    {
+     "to": "fulfilment-network",
+     "why": "stores and sends goods"
+    },
+    {
+     "to": "bedrock",
+     "why": "models for Alexa for Shopping"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    14,
+    103,
+    96
+   ]
+  },
+  {
+   "id": "marketplace",
+   "name": "Marketplace for sellers",
+   "layer": "product",
+   "what": "Other companies sell their goods in the Amazon shops. Amazon gets fees, and it can also store and send the goods.",
+   "how": null,
+   "icon": "store",
+   "size": {
+    "value": 172162000000,
+    "unit": "USD/year",
+    "measure": "Net sales from seller services: fees, storage and shipping, not the value of the goods",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "online-store",
+     "why": "offers appear in the shop"
+    },
+    {
+     "to": "fulfilment-network",
+     "why": "stores and sends for sellers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "advertising",
+   "name": "Amazon Ads",
+   "layer": "product",
+   "what": "Sells advertisements to sellers, vendors, publishers and authors: sponsored products in the shops, display advertisements and video advertisements.",
+   "how": null,
+   "icon": "chart",
+   "size": {
+    "value": 68635000000,
+    "unit": "USD/year",
+    "measure": "Net sales of advertising services",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "online-store",
+     "why": "shows ads in the shop"
+    },
+    {
+     "to": "prime-video",
+     "why": "shows ads in videos"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    96,
+    104
+   ]
+  },
+  {
+   "id": "prime-membership",
+   "name": "Prime and subscriptions",
+   "layer": "product",
+   "what": "A paid membership with faster delivery, video and other benefits. The figure also contains music, audiobook and e-book subscriptions.",
+   "how": null,
+   "icon": "cart",
+   "size": {
+    "value": 49619000000,
+    "unit": "USD/year",
+    "measure": "Net sales of subscription services, with Prime fees",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "prime-video",
+     "why": "included in Prime"
+    },
+    {
+     "to": "fulfilment-network",
+     "why": "fast delivery"
+    },
+    {
+     "to": "alexa-plus",
+     "why": "free for members"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    105
+   ]
+  },
+  {
+   "id": "prime-video",
+   "name": "Prime Video",
+   "layer": "product",
+   "what": "Streams films, series and live sport.",
+   "how": "An AWS case study of the football season of 2017 names CloudFront for delivery, EC2 for computing, DynamoDB for data and Kinesis for quality measurements. Newer functions, for example recaps, use Bedrock.",
+   "icon": "video",
+   "size": {
+    "value": 315000000,
+    "unit": "viewers",
+    "measure": "Viewers per month who see ads; Amazon data for September 2024 to August 2025, from press",
+    "asOf": "2025-11",
+    "basis": "estimate",
+    "ref": 104
+   },
+   "more": [
+    {
+     "value": 17700000,
+     "unit": "viewers",
+     "measure": "Average US audience of Thursday Night Football, first six games of the season",
+     "asOf": "2026-10",
+     "basis": "reported",
+     "ref": 96
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "cloudfront-edge",
+     "why": "delivers the video"
+    },
+    {
+     "to": "ec2",
+     "why": "computing"
+    },
+    {
+     "to": "dynamodb",
+     "why": "data for live events"
+    },
+    {
+     "to": "sqs-kinesis",
+     "why": "quality measurements"
+    },
+    {
+     "to": "bedrock",
+     "why": "recaps and scene search"
+    }
+   ],
+   "status": null,
+   "refs": [
+    104,
+    106,
+    107,
+    96
+   ]
+  },
+  {
+   "id": "alexa-plus",
+   "name": "Alexa+ assistant",
+   "layer": "product",
+   "what": "A voice and text assistant that answers questions, controls devices at home and orders goods. Prime members in the USA get it without extra cost.",
+   "how": "It selects a model for each task, for example Nova or Claude, through Bedrock. Lambda runs the program logic, and DynamoDB stores the data.",
+   "icon": "speaker",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "bedrock",
+     "why": "language models"
+    },
+    {
+     "to": "nova-ergo",
+     "why": "uses Nova models"
+    },
+    {
+     "to": "lambda",
+     "why": "program logic"
+    },
+    {
+     "to": "dynamodb",
+     "why": "data storage"
+    }
+   ],
+   "status": null,
+   "refs": [
+    57,
+    105,
+    55,
+    96
+   ]
+  },
+  {
+   "id": "leo-service",
+   "name": "Amazon Leo internet",
+   "layer": "product",
+   "what": "Internet access through satellites, for people, companies, governments and aircraft. On 19 December 2026 the general service had not started; Amazon said in October that the first service begins in 2026.",
+   "how": "Ground stations connect the satellites with the internet and with AWS. There are three antennas for customers; the largest receives up to 1 Gbps. Some companies have tested the service since November 2025.",
+   "icon": "satellite",
+   "size": null,
+   "more": [
+    {
+     "value": 1,
+     "unit": "Gbps",
+     "measure": "Highest download speed of the largest antenna, Leo Ultra",
+     "asOf": "2025-11",
+     "basis": "reported",
+     "ref": 108
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "leo-satellites",
+     "why": "carry the signals"
+    },
+    {
+     "to": "aws-regions",
+     "why": "direct link to AWS"
+    }
+   ],
+   "status": null,
+   "refs": [
+    53,
+    108,
+    96,
+    50,
+    1
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "title": "Day 1 (building)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Day_1_(building)",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the Day 1 tower in Seattle",
+   "opened": true
+  },
+  {
+   "title": "Amazon 2025 Annual Report, with Form 10-K for 2025",
+   "publisher": "Amazon",
+   "url": "https://s2.q4cdn.com/299287126/files/doc_financials/2026/ar/Amazon-2025-Annual-Report.pdf",
+   "kind": "filing",
+   "date": "2026-04",
+   "supports": "Floor space, net sales by type, power capacity, headquarters",
+   "opened": true
+  },
+  {
+   "title": "2025 Amazon Sustainability Report",
+   "publisher": "Amazon",
+   "url": "https://sustainability.aboutamazon.com/2025-amazon-sustainability-report.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Carbon-free energy, PUE, water, electric vans",
+   "opened": true
+  },
+  {
+   "title": "AWS Cloud: PUE and WUE for each Region",
+   "publisher": "Amazon",
+   "url": "https://sustainability.aboutamazon.com/products-services/aws-cloud",
+   "kind": "report",
+   "date": "2026",
+   "supports": "PUE and WUE for the world and for each Region",
+   "opened": true
+  },
+  {
+   "title": "Cascade Advanced Energy Facility",
+   "publisher": "Energy Northwest",
+   "url": "https://www.energy-northwest.com/energy-projects/cascade-advanced-energy-facility/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "First phase of four reactors, 320 MW, near Richland",
+   "opened": true
+  },
+  {
+   "title": "Amazon on the Cascade small modular reactor plant",
+   "publisher": "Amazon",
+   "url": "https://www.aboutamazon.com/news/sustainability/amazon-smr-nuclear-energy",
+   "kind": "blog",
+   "date": "2025-10",
+   "supports": "Plan from 320 MW up to 960 MW",
+   "opened": true
+  },
+  {
+   "title": "Talen Energy Expands Nuclear Energy Relationship with Amazon",
+   "publisher": "Talen Energy",
+   "url": "https://ir.talenenergy.com/node/8671/pdf",
+   "kind": "press",
+   "date": "2025-06",
+   "supports": "1,920 MW contract through 2042, full volume by 2032",
+   "opened": true
+  },
+  {
+   "title": "Vistra Form 8-K, December 2026",
+   "publisher": "Vistra",
+   "url": "https://investor.vistracorp.com/sec-filings/all-sec-filings/content/0001140361-26-048913/ef20088225_8k.htm",
+   "kind": "filing",
+   "date": "2026-12",
+   "supports": "1,872 MW for 20 years, start and ramp dates",
+   "opened": true
+  },
+  {
+   "title": "Vistra, Amazon, and X-energy Partner to Advance 1-Gigawatt Advanced Nuclear Project",
+   "publisher": "Vistra",
+   "url": "https://investor.vistracorp.com/sec-filings/all-sec-filings/content/0001140361-26-048913/ef20088225_ex99-1.htm",
+   "kind": "press",
+   "date": "2026-12",
+   "supports": "Possible 12-reactor, 960 MW plant at Beaver Valley",
+   "opened": true
+  },
+  {
+   "title": "AWS Global Infrastructure",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/about-aws/global-infrastructure/",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "40 Regions, 127 zones, 750+ POPs, fiber length, map points of the Regions",
+   "opened": true
+  },
+  {
+   "title": "AS16509 network record",
+   "publisher": "PeeringDB",
+   "url": "https://www.peeringdb.com/api/net?asn=16509",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "167 internet exchanges and 188 facilities",
+   "opened": true
+  },
+  {
+   "title": "AWS networking lab tour: Making networking disappear",
+   "publisher": "The Register",
+   "url": "https://www.theregister.com/on-prem/2026/05/04/aws-networking-lab-tour-making-networking-disappear/5228826",
+   "kind": "press",
+   "date": "2026-05",
+   "supports": "Own switches, NetOS, about two million devices",
+   "opened": true
+  },
+  {
+   "title": "AWS Peering and Interconnection",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/peering/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Public and private peering options",
+   "opened": true
+  },
+  {
+   "title": "Amazon CloudFront key features",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/cloudfront/features/",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "750+ POPs, 1,140+ embedded POPs, 15 regional caches",
+   "opened": true
+  },
+  {
+   "title": "All the numbers: Amazon Prime Day 2026 powered by AWS",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/blogs/aws/all-the-numbers-amazon-prime-day-2026-powered-by-aws/",
+   "kind": "blog",
+   "date": "2026-10",
+   "supports": "Prime Day load on DynamoDB, Lambda, Fargate, SQS, Kinesis",
+   "opened": true
+  },
+  {
+   "title": "AWS announces Fastnet, a transatlantic cable",
+   "publisher": "Amazon",
+   "url": "https://www.aboutamazon.com/news/aws/transatlantic-subsea-cable-us-ireland-fastnet-aws",
+   "kind": "blog",
+   "date": "2026-09",
+   "supports": "320+ Tbps, Maryland to County Cork, in service 2028",
+   "opened": true
+  },
+  {
+   "title": "Modern Connectivity Infrastructure on Maryland's Eastern Shore",
+   "publisher": "Amazon",
+   "url": "https://press.aboutamazon.com/aws-international/2026/9/modern-connectivity-infrastructure-built-responsibly-on-marylands-eastern-shore",
+   "kind": "press",
+   "date": "2026-09",
+   "supports": "Small power-feed building near the Maryland landing",
+   "opened": true
+  },
+  {
+   "title": "Sta'O'Nuk: a new transpacific subsea cable",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/blogs/infrastructure-sustainability/staonuk-how-a-new-transpacific-subsea-cable-will-reshape-cloud-connectivity-between-north-america-and-japan/",
+   "kind": "blog",
+   "date": "2026-09",
+   "supports": "420 Tbps, 20 fiber pairs, in service 2029",
+   "opened": true
+  },
+  {
+   "title": "Cable Landing License for JUPITER, DA 20-707",
+   "publisher": "US Federal Communications Commission",
+   "url": "https://docs.fcc.gov/public/attachments/DA-20-707A1.pdf",
+   "kind": "filing",
+   "date": "2020-07",
+   "supports": "Length, capacity, landing points and 10% Amazon share",
+   "opened": true
+  },
+  {
+   "title": "RNG: Flat Datacenter Networks at Scale",
+   "publisher": "arXiv",
+   "url": "https://arxiv.org/abs/2604.15261",
+   "kind": "paper",
+   "date": "2026-04",
+   "supports": "Random-graph network is the default for most workloads",
+   "opened": true
+  },
+  {
+   "title": "A cloud-optimized transport protocol for elastic and scalable HPC",
+   "publisher": "Amazon Science",
+   "url": "https://www.amazon.science/publications/a-cloud-optimized-transport-protocol-for-elastic-and-scalable-hpc",
+   "kind": "paper",
+   "date": "2020",
+   "supports": "SRD protocol runs in the Nitro network card",
+   "opened": true
+  },
+  {
+   "title": "Elastic Fabric Adapter",
+   "publisher": "Amazon Web Services",
+   "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Network device for AI and HPC on EC2",
+   "opened": true
+  },
+  {
+   "title": "AWS Regions",
+   "publisher": "Amazon Web Services",
+   "url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Region codes, names and zone counts",
+   "opened": true
+  },
+  {
+   "title": "AWS Fault Isolation Boundaries: Availability Zones",
+   "publisher": "Amazon Web Services",
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Zones are separate, up to about 100 km apart",
+   "opened": true
+  },
+  {
+   "title": "AWS Health Dashboard: current events (JSON)",
+   "publisher": "Amazon Web Services",
+   "url": "https://health.aws.amazon.com/public/currentevents",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "Open events for the Bahrain and UAE Regions",
+   "opened": true
+  },
+  {
+   "title": "AWS launches South America (Chile) Region",
+   "publisher": "Amazon",
+   "url": "https://www.aboutamazon.com/news/aws/aws-south-america-chile-region-launch",
+   "kind": "press",
+   "date": "2026-12",
+   "supports": "Chile Region generally available on 9 December 2026",
+   "opened": true
+  },
+  {
+   "title": "Opening the AWS European Sovereign Cloud",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/blogs/aws/opening-the-aws-european-sovereign-cloud/",
+   "kind": "blog",
+   "date": "2026-01",
+   "supports": "Separate cloud with first Region in Brandenburg",
+   "opened": true
+  },
+  {
+   "title": "Regional Product Services in China",
+   "publisher": "Amazon Web Services China",
+   "url": "https://www.amazonaws.cn/en/about-aws/regional-product-services/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Beijing and Ningxia Regions have local operators",
+   "opened": true
+  },
+  {
+   "title": "AWS Sustainability Fact Sheet: Oregon",
+   "publisher": "Amazon",
+   "url": "https://sustainability.aboutamazon.com/aws-sustainability-fact-sheets/aws-fact-sheet-oregon.pdf",
+   "kind": "report",
+   "date": "2025",
+   "supports": "AWS data centers in Umatilla and Morrow counties",
+   "opened": true
+  },
+  {
+   "title": "AWS Post-Event Summaries",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/premiumsupport/technology/pes/",
+   "kind": "status",
+   "date": "2026",
+   "supports": "List of public reports on large outages",
+   "opened": true
+  },
+  {
+   "title": "Inside Amazon's approach to data center sustainability",
+   "publisher": "Amazon",
+   "url": "https://sustainability.aboutamazon.com/stories/inside-amazons-approach-to-data-center-sustainability",
+   "kind": "blog",
+   "date": "2026-06",
+   "supports": "Northern Indiana campus of 2.2 GW, outside-air cooling",
+   "opened": true
+  },
+  {
+   "title": "Amazon data centers: news from our communities",
+   "publisher": "Amazon",
+   "url": "https://www.aboutamazon.com/news/aws/amazon-data-centers-locations-news",
+   "kind": "blog",
+   "date": "2026-12",
+   "supports": "More than $13.8 billion in St. Joseph County, Indiana",
+   "opened": true
+  },
+  {
+   "title": "Amazon plans to invest $15 billion in Northern Indiana",
+   "publisher": "Amazon",
+   "url": "https://www.aboutamazon.com/news/company-news/amazon-15-billion-indiana-data-centers",
+   "kind": "press",
+   "date": "2025-11",
+   "supports": "Second Indiana project of 2.4 GW",
+   "opened": true
+  },
+  {
+   "title": "How AWS built its own liquid cooling system",
+   "publisher": "Amazon",
+   "url": "https://www.aboutamazon.com/news/aws/aws-liquid-cooling-data-centers",
+   "kind": "blog",
+   "date": "2025-06",
+   "supports": "Closed-loop, direct-to-chip liquid cooling",
+   "opened": true
+  },
+  {
+   "title": "AWS activates Project Rainier",
+   "publisher": "Amazon",
+   "url": "https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster",
+   "kind": "blog",
+   "date": "2025-10",
+   "supports": "UltraServers, NeuronLink, EFA, several US data centers",
+   "opened": true
+  },
+  {
+   "title": "Amazon deploys its 1 millionth robot and launches a foundation model",
+   "publisher": "Amazon",
+   "url": "https://www.aboutamazon.com/news/operations/amazon-million-robots-ai-foundation-model",
+   "kind": "blog",
+   "date": "2025-07",
+   "supports": "One million robots, 300+ facilities, 10% travel gain",
+   "opened": true
+  },
+  {
+   "title": "Amazon's robots in its fulfillment centers",
+   "publisher": "Amazon",
+   "url": "https://www.aboutamazon.com/news/operations/amazon-robotics-robots-fulfillment-center",
+   "kind": "blog",
+   "date": "2026-06",
+   "supports": "More than 1 million robots; Shreveport site",
+   "opened": true
+  },
+  {
+   "title": "The components of the Nitro System",
+   "publisher": "Amazon Web Services",
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/the-components-of-the-nitro-system.html",
+   "kind": "docs",
+   "date": "2024",
+   "supports": "Nitro cards, security chip and hypervisor",
+   "opened": true
+  },
+  {
+   "title": "Inside the lab where AWS makes custom chips",
+   "publisher": "Amazon",
+   "url": "https://www.aboutamazon.com/news/aws/take-a-look-inside-the-lab-where-aws-makes-custom-chips",
+   "kind": "blog",
+   "date": "2025-05",
+   "supports": "Annapurna Labs in Austin designs the chips",
+   "opened": true
+  },
+  {
+   "title": "AWS re:Invent 2026: news and updates",
+   "publisher": "Amazon",
+   "url": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
+   "kind": "blog",
+   "date": "2026-12",
+   "supports": "Nitro v7, Trainium3SR, 300,000 Bedrock organizations",
+   "opened": true
+  },
+  {
+   "title": "AWS builds for more ambitious agents",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/",
+   "kind": "blog",
+   "date": "2026-12",
+   "supports": "Nitro v7, Trainium4 timing, NVIDIA GPU plans",
+   "opened": true
+  },
+  {
+   "title": "AWS Unveils Next Generation AWS-Designed Chips",
+   "publisher": "Amazon",
+   "url": "https://press.aboutamazon.com/2023/11/aws-unveils-next-generation-aws-designed-chips",
+   "kind": "press",
+   "date": "2023-11",
+   "supports": "More than 2 million Graviton processors built",
+   "opened": true
+  },
+  {
+   "title": "Amazon and Anthropic expand strategic collaboration",
+   "publisher": "Amazon",
+   "url": "https://www.aboutamazon.com/news/company-news/amazon-invests-additional-5-billion-anthropic-ai",
+   "kind": "press",
+   "date": "2026-04",
+   "supports": "100,000+ customers each for Graviton and Trainium; Bedrock",
+   "opened": true
+  },
+  {
+   "title": "AWS Graviton",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/ec2/graviton/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Graviton5 has 192 cores",
+   "opened": true
+  },
+  {
+   "title": "AWS Graviton Technical Guide",
+   "publisher": "AWS on GitHub",
+   "url": "https://github.com/aws/aws-graviton-getting-started",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Guide to move software to Graviton",
+   "opened": true
+  },
+  {
+   "title": "Amazon.com Announces Fourth Quarter Results (2025)",
+   "publisher": "Amazon",
+   "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/default.aspx",
+   "kind": "filing",
+   "date": "2026-02",
+   "supports": "1.4 million Trainium2 landed; 500,000+ in Project Rainier",
+   "opened": true
+  },
+  {
+   "title": "Amazon.com Announces First Quarter Results (2026)",
+   "publisher": "Amazon",
+   "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-First-Quarter-Results/default.aspx",
+   "kind": "filing",
+   "date": "2026-04",
+   "supports": "2.1 million+ AI chips landed in 12 months",
+   "opened": true
+  },
+  {
+   "title": "Amazon EC2 Trn3 UltraServers",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/ec2/instance-types/trn3/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "144 chips in one UltraServer, 3 nm",
+   "opened": true
+  },
+  {
+   "title": "EC2 Trn2 Instances and Trn2 UltraServers",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/blogs/aws/amazon-ec2-trn2-instances-and-trn2-ultraservers-for-aiml-training-and-inference-is-now-available/",
+   "kind": "blog",
+   "date": "2024-12",
+   "supports": "Trainium2 cores, memory and 64-chip UltraServer",
+   "opened": true
+  },
+  {
+   "title": "AWS Neuron SDK",
+   "publisher": "AWS on GitHub",
+   "url": "https://github.com/aws-neuron/aws-neuron-sdk",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Software tools for Trainium and Inferentia",
+   "opened": true
+  },
+  {
+   "title": "Amazon Leo mission updates",
+   "publisher": "Amazon",
+   "url": "https://www.aboutamazon.com/news/innovation-at-amazon/project-kuiper-satellite-rocket-launch-progress-updates",
+   "kind": "blog",
+   "date": "2026-12",
+   "supports": "450+ satellites, launch log, 630 km orbit",
+   "opened": true
+  },
+  {
+   "title": "Amazon Leo factory in Kirkland",
+   "publisher": "Amazon",
+   "url": "https://www.aboutamazon.com/news/innovation-at-amazon/project-kuiper-career-training-new-jobs",
+   "kind": "blog",
+   "date": "2024",
+   "supports": "172,000 square feet, up to five satellites per day",
+   "opened": true
+  },
+  {
+   "title": "Inside Amazon Leo's Florida hub",
+   "publisher": "Amazon",
+   "url": "https://www.aboutamazon.com/news/innovation-at-amazon/project-kuiper-florida-satellite-facility",
+   "kind": "blog",
+   "date": "2025-07",
+   "supports": "Payload processing at Kennedy Space Center",
+   "opened": true
+  },
+  {
+   "title": "Everything you need to know about Amazon Leo",
+   "publisher": "Amazon",
+   "url": "https://www.aboutamazon.com/news/innovation-at-amazon/what-is-amazon-project-kuiper",
+   "kind": "blog",
+   "date": "2025-11",
+   "supports": "Three main parts and three customer antennas",
+   "opened": true
+  },
+  {
+   "title": "One Amazon Lane: road delivery",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/solutions/amazon/one-amazon-lane/road-delivery/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Computer vision and road sensing in delivery vans",
+   "opened": true
+  },
+  {
+   "title": "Introducing Alexa.com",
+   "publisher": "Amazon",
+   "url": "https://www.aboutamazon.com/news/devices/alexa-plus-web-ai-assistant",
+   "kind": "blog",
+   "date": "2026-01",
+   "supports": "Over 600 million Alexa-enabled devices purchased",
+   "opened": true
+  },
+  {
+   "title": "New Fire TV features in 2026",
+   "publisher": "Amazon",
+   "url": "https://www.aboutamazon.com/news/devices/new-fire-tv-upgrades-features-2026",
+   "kind": "blog",
+   "date": "2026-06",
+   "supports": "Over 300 million Fire TV devices purchased",
+   "opened": true
+  },
+  {
+   "title": "One Amazon Lane: Alexa",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/solutions/amazon/one-amazon-lane/alexa/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Alexa+ uses Bedrock, Nova, Lambda and DynamoDB",
+   "opened": true
+  },
+  {
+   "title": "Amazon EC2",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/ec2/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Service description",
+   "opened": true
+  },
+  {
+   "title": "Summary of the Amazon DynamoDB Service Disruption, October 2025",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/message/101925/",
+   "kind": "status",
+   "date": "2025-10",
+   "supports": "DNS fault in DynamoDB, EC2 launches depend on DynamoDB",
+   "opened": true
+  },
+  {
+   "title": "Amazon EC2 (N. Virginia) status feed",
+   "publisher": "Amazon Web Services",
+   "url": "https://status.aws.amazon.com/rss/ec2-us-east-1.rss",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "Event feed for EC2 in Northern Virginia",
+   "opened": true
+  },
+  {
+   "title": "Firecracker: Lightweight Virtualization for Serverless Applications",
+   "publisher": "USENIX NSDI 2020",
+   "url": "https://www.usenix.org/conference/nsdi20/presentation/agache",
+   "kind": "paper",
+   "date": "2020-02",
+   "supports": "Lambda and Fargate run on Firecracker",
+   "opened": true
+  },
+  {
+   "title": "Firecracker paper, full text",
+   "publisher": "USENIX NSDI 2020",
+   "url": "https://www.usenix.org/system/files/nsdi20-paper-agache.pdf",
+   "kind": "paper",
+   "date": "2020-02",
+   "supports": "KVM base, 125 ms start, EC2 bare metal",
+   "opened": true
+  },
+  {
+   "title": "firecracker-microvm/firecracker",
+   "publisher": "GitHub",
+   "url": "https://github.com/firecracker-microvm/firecracker",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Source code and design of Firecracker",
+   "opened": true
+  },
+  {
+   "title": "On-demand Container Loading in AWS Lambda",
+   "publisher": "USENIX ATC 2023",
+   "url": "https://www.usenix.org/conference/atc23/presentation/brooker",
+   "kind": "paper",
+   "date": "2023-07",
+   "supports": "Block loading, caching, over a million customers",
+   "opened": true
+  },
+  {
+   "title": "On-demand Container Loading, full text",
+   "publisher": "USENIX ATC 2023",
+   "url": "https://www.usenix.org/system/files/atc23-brooker.pdf",
+   "kind": "paper",
+   "date": "2023-07",
+   "supports": "Lambda reads code and image chunks from S3",
+   "opened": true
+  },
+  {
+   "title": "Summary of the AWS Lambda Service Event, June 2023",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/message/061323/",
+   "kind": "status",
+   "date": "2023-06",
+   "supports": "Lambda cells, Frontend and Invocation Manager",
+   "opened": true
+  },
+  {
+   "title": "Summary of the Amazon Kinesis Event, November 2020",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/message/11201/",
+   "kind": "status",
+   "date": "2020-11",
+   "supports": "CloudWatch uses Kinesis; Lambda sends metrics to CloudWatch",
+   "opened": true
+  },
+  {
+   "title": "AWS Fargate for Amazon ECS",
+   "publisher": "Amazon Web Services",
+   "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Fargate runs containers without servers to manage",
+   "opened": true
+  },
+  {
+   "title": "Summary of the Amazon Kinesis Data Streams Service Event, July 2024",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/message/073024/",
+   "kind": "status",
+   "date": "2024-07",
+   "supports": "Kinesis cells; S3 events, ECS and logs use Kinesis",
+   "opened": true
+  },
+  {
+   "title": "Under the hood: Amazon EKS ultra scale clusters",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/blogs/containers/under-the-hood-amazon-eks-ultra-scale-clusters/",
+   "kind": "blog",
+   "date": "2025-07",
+   "supports": "100,000 nodes; etcd uses the internal journal",
+   "opened": true
+  },
+  {
+   "title": "Amazon EKS architecture",
+   "publisher": "Amazon Web Services",
+   "url": "https://docs.aws.amazon.com/eks/latest/userguide/eks-architecture.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Control plane and compute of an EKS cluster",
+   "opened": true
+  },
+  {
+   "title": "Twenty years of Amazon S3 and building what's next",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/blogs/aws/twenty-years-of-amazon-s3-and-building-whats-next/",
+   "kind": "blog",
+   "date": "2026-03",
+   "supports": "500 trillion objects, 200 million requests per second, Rust",
+   "opened": true
+  },
+  {
+   "title": "Using lightweight formal methods to validate a key-value storage node in Amazon S3",
+   "publisher": "Amazon Science",
+   "url": "https://www.amazon.science/publications/using-lightweight-formal-methods-to-validate-a-key-value-storage-node-in-amazon-s3",
+   "kind": "paper",
+   "date": "2021",
+   "supports": "ShardStore storage node and its checks",
+   "opened": true
+  },
+  {
+   "title": "Building and operating a pretty big storage system called S3",
+   "publisher": "All Things Distributed",
+   "url": "https://www.allthingsdistributed.com/2023/07/building-and-operating-a-pretty-big-storage-system.html",
+   "kind": "blog",
+   "date": "2023-07",
+   "supports": "Fleet layout, hard drives, erasure coding",
+   "opened": true
+  },
+  {
+   "title": "Data protection in Amazon S3",
+   "publisher": "Amazon Web Services",
+   "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Copies on devices in at least three zones",
+   "opened": true
+  },
+  {
+   "title": "Continuous reinvention: Volumes that fit",
+   "publisher": "All Things Distributed",
+   "url": "https://www.allthingsdistributed.com/2026/12/continuous-reinvention-volumes-that-fit.html",
+   "kind": "blog",
+   "date": "2026-12",
+   "supports": "313 trillion operations and 52 EB per day",
+   "opened": true
+  },
+  {
+   "title": "Continuous reinvention: A brief history of block storage at AWS",
+   "publisher": "All Things Distributed",
+   "url": "https://www.allthingsdistributed.com/2024/08/continuous-reinvention-a-brief-history-of-block-storage-at-aws.html",
+   "kind": "blog",
+   "date": "2024-08",
+   "supports": "History of EBS from hard drives to Nitro",
+   "opened": true
+  },
+  {
+   "title": "Millions of Tiny Databases",
+   "publisher": "USENIX NSDI 2020",
+   "url": "https://www.usenix.org/conference/nsdi20/presentation/brooker",
+   "kind": "paper",
+   "date": "2020-02",
+   "supports": "Physalia holds the configuration of EBS",
+   "opened": true
+  },
+  {
+   "title": "Millions of Tiny Databases, full text",
+   "publisher": "USENIX NSDI 2020",
+   "url": "https://www.usenix.org/system/files/nsdi20-paper-brooker.pdf",
+   "kind": "paper",
+   "date": "2020-02",
+   "supports": "Cells of seven nodes that use Paxos",
+   "opened": true
+  },
+  {
+   "title": "Amazon DynamoDB: A Scalable, Predictably Performant NoSQL Database Service",
+   "publisher": "USENIX ATC 2022",
+   "url": "https://www.usenix.org/conference/atc22/presentation/elhemali",
+   "kind": "paper",
+   "date": "2022-07",
+   "supports": "Design and operation of DynamoDB",
+   "opened": true
+  },
+  {
+   "title": "Amazon DynamoDB paper, full text",
+   "publisher": "USENIX ATC 2022",
+   "url": "https://www.usenix.org/system/files/atc22-elhemali.pdf",
+   "kind": "paper",
+   "date": "2022-07",
+   "supports": "Multi-Paxos groups, log replicas, archive to S3",
+   "opened": true
+  },
+  {
+   "title": "Dynamo: Amazon's Highly Available Key-value Store",
+   "publisher": "ACM SOSP 2007",
+   "url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf",
+   "kind": "paper",
+   "date": "2007-10",
+   "supports": "The older internal store that came first",
+   "opened": true
+  },
+  {
+   "title": "Amazon Aurora: Design Considerations for High Throughput Cloud-Native Relational Databases",
+   "publisher": "Amazon Science",
+   "url": "https://www.amazon.science/publications/amazon-aurora-design-considerations-for-high-throughput-cloud-native-relational-databases",
+   "kind": "paper",
+   "date": "2017",
+   "supports": "Redo processing moves into the storage service",
+   "opened": true
+  },
+  {
+   "title": "Amazon Aurora storage",
+   "publisher": "Amazon Web Services",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Copies of the data in three zones",
+   "opened": true
+  },
+  {
+   "title": "Backing up an Aurora DB cluster",
+   "publisher": "Amazon Web Services",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Backups.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Aurora backups are stored in S3",
+   "opened": true
+  },
+  {
+   "title": "Amazon SQS",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/sqs/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Service description",
+   "opened": true
+  },
+  {
+   "title": "Amazon Kinesis Data Streams",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/kinesis/data-streams/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Service description",
+   "opened": true
+  },
+  {
+   "title": "Workload isolation using shuffle-sharding",
+   "publisher": "Amazon Builders' Library",
+   "url": "https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding",
+   "kind": "blog",
+   "date": "2019",
+   "supports": "Route 53: 2,048 virtual servers, four for each domain",
+   "opened": true
+  },
+  {
+   "title": "What is Amazon Route 53?",
+   "publisher": "Amazon Web Services",
+   "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Domain names, DNS routing and health checks",
+   "opened": true
+  },
+  {
+   "title": "Amazon CloudWatch",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/cloudwatch/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Service description",
+   "opened": true
+  },
+  {
+   "title": "What is a cell-based architecture?",
+   "publisher": "AWS Well-Architected",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html",
+   "kind": "docs",
+   "date": "2023",
+   "supports": "Cells, cell router and partition key",
+   "opened": true
+  },
+  {
+   "title": "The Story of Apollo: Amazon's Deployment Engine",
+   "publisher": "All Things Distributed",
+   "url": "https://www.allthingsdistributed.com/2014/11/apollo-amazon-deployment-engine.html",
+   "kind": "blog",
+   "date": "2014-11",
+   "supports": "50 million deployments in 12 months",
+   "opened": true
+  },
+  {
+   "title": "Automating safe, hands-off deployments",
+   "publisher": "Amazon Builders' Library",
+   "url": "https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments",
+   "kind": "blog",
+   "date": "2020",
+   "supports": "Pipeline phases, waves and one-box stage",
+   "opened": true
+  },
+  {
+   "title": "Anthropic and Amazon expand collaboration for up to 5 gigawatts",
+   "publisher": "Anthropic",
+   "url": "https://www.anthropic.com/news/anthropic-amazon-compute",
+   "kind": "press",
+   "date": "2026-04",
+   "supports": "Over one million Trainium2 chips serve Claude",
+   "opened": true
+  },
+  {
+   "title": "What is Amazon Bedrock?",
+   "publisher": "Amazon Web Services",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Service description",
+   "opened": true
+  },
+  {
+   "title": "Amazon.com Announces Third Quarter Results (2026)",
+   "publisher": "Amazon",
+   "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx",
+   "kind": "filing",
+   "date": "2026-10",
+   "supports": "AWS sales, Alexa for Shopping, football viewers, Leo plan",
+   "opened": true
+  },
+  {
+   "title": "Introducing Amazon Ergo",
+   "publisher": "Amazon",
+   "url": "https://www.aboutamazon.com/amazon-ergo",
+   "kind": "blog",
+   "date": "2026-12",
+   "supports": "Open-weights model: 1.1 trillion parameters, training, Trainium3",
+   "opened": true
+  },
+  {
+   "title": "What is Amazon Nova 2?",
+   "publisher": "Amazon Web Services",
+   "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Model family for text, image, video and speech",
+   "opened": true
+  },
+  {
+   "title": "The Amazon Nova family of models: Technical report and model card",
+   "publisher": "Amazon Science",
+   "url": "https://www.amazon.science/publications/the-amazon-nova-family-of-models-technical-report-and-model-card",
+   "kind": "paper",
+   "date": "2024",
+   "supports": "Technical report of the first Nova models",
+   "opened": true
+  },
+  {
+   "title": "Amazon builds first foundation model for multirobot coordination",
+   "publisher": "Amazon Science",
+   "url": "https://www.amazon.science/blog/amazon-builds-first-foundation-model-for-multirobot-coordination",
+   "kind": "blog",
+   "date": "2025",
+   "supports": "Training data and model sizes",
+   "opened": true
+  },
+  {
+   "title": "DeepFleet: Multi-Agent Foundation Models for Mobile Robots",
+   "publisher": "arXiv",
+   "url": "https://arxiv.org/abs/2508.08574",
+   "kind": "paper",
+   "date": "2025-08",
+   "supports": "Four model designs trained on robot movement data",
+   "opened": true
+  },
+  {
+   "title": "AWS Service Status feed, all services",
+   "publisher": "Amazon Web Services",
+   "url": "https://status.aws.amazon.com/rss/all.rss",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "Public event feed for all AWS services",
+   "opened": true
+  },
+  {
+   "title": "One Amazon Lane: shopping tools",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/solutions/amazon/one-amazon-lane/shopping-tools/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Alexa for Shopping uses Bedrock, Nova and own model",
+   "opened": true
+  },
+  {
+   "title": "Prime Video Ad Tier Reaches Over 315 Million Monthly Viewers Globally",
+   "publisher": "TheWrap",
+   "url": "https://www.thewrap.com/prime-video-ad-tier-315-million-monthly-viewers/",
+   "kind": "press",
+   "date": "2025-11",
+   "supports": "315 million monthly viewers with ads",
+   "opened": true
+  },
+  {
+   "title": "Introducing Alexa+",
+   "publisher": "Amazon",
+   "url": "https://www.aboutamazon.com/news/devices/new-alexa-generative-artificial-intelligence",
+   "kind": "blog",
+   "date": "2025-02",
+   "supports": "Alexa+ uses language models on Bedrock",
+   "opened": true
+  },
+  {
+   "title": "Amazon Prime Video case study",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/solutions/case-studies/amazon-prime-video/",
+   "kind": "docs",
+   "date": "2018",
+   "supports": "CloudFront, EC2, DynamoDB and Kinesis for live football",
+   "opened": true
+  },
+  {
+   "title": "One Amazon Lane: streaming",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/solutions/amazon/one-amazon-lane/streaming/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Prime Video features built with Bedrock",
+   "opened": true
+  },
+  {
+   "title": "Amazon Leo Ultra and enterprise preview",
+   "publisher": "Amazon",
+   "url": "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-satellite-internet-ultra-pro",
+   "kind": "blog",
+   "date": "2025-11",
+   "supports": "Antenna speeds, own chip, direct link to AWS",
+   "opened": true
+  },
+  {
+   "title": "Amazon EKS Best Practices: Scalability",
+   "publisher": "Amazon Web Services",
+   "url": "https://docs.aws.amazon.com/eks/latest/best-practices/scalability.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "100,000 nodes only after AWS selects the customer",
+   "opened": true
+  },
+  {
+   "title": "What is Amazon Aurora?",
+   "publisher": "Amazon Web Services",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Aurora is part of Amazon RDS",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "Total electricity use of Amazon or of AWS in TWh: Amazon publishes only the growth and the renewable match.",
+  "Total power capacity of the AWS data centers, and the part of the Indiana campus that is in operation.",
+  "Number of servers, data center buildings, Nitro cards and Graviton chips in use (the last Graviton count is from 2023).",
+  "Number of Trainium3 chips delivered.",
+  "Length and capacity of the backbone by itself; the 20 million km contain all land and subsea cable of AWS.",
+  "Length of the Fastnet and Sta'O'Nuk cables, and the landing point in Japan. AWS publishes no full list of its cable shares.",
+  "Exact places of data centers. The Region points are the city points of the public AWS map, not the places of the data centers. For Oregon, the point is in the two counties that the AWS fact sheet names.",
+  "Date when the Bahrain and UAE Regions will be complete again. The two are still in the AWS count of 40.",
+  "Floor space of warehouses alone. The 10-K puts fulfillment, data centers and other space in one line; this file uses the table by segment.",
+  "Total number of EC2, EKS and CloudWatch users or requests; Prime Day figures show peak days, not a normal day.",
+  "Internal designs of SQS, CloudWatch and the journal service: there is no paper on them.",
+  "Current number of software deployments; the last public figure is from 2014.",
+  "Size of the Nova models in parameters.",
+  "Number of Prime members, Alexa+ users and active Echo devices. The 600 million active Alexa endpoints also contain cars, offices and Prime Video.",
+  "Start date, prices and countries of the Amazon Leo service.",
+  "The 315 million Prime Video figure comes from press, because the original page on advertising.amazon.com was not available.",
+  "Exact size of Project Rainier: Amazon published both \"500,000+\" and \"nearly half a million\" Trainium2 chips in 2026.",
+  "Present delivery from the Susquehanna nuclear plant; the cited source gives only the full contract quantity."
+ ]
+}

@@ -1,0 +1,98 @@
+// Numbered callouts: leader lines and text on top of the canvas. labels.js finds the places, this file draws them and moves them.
+import { Vector3 } from 'three';
+import { solve, faults } from './labels.js';
+import { wrap } from '../graph/letters.js';
+const NS = 'http://www.w3.org/2000/svg', el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p?.append(e); return e; };
+export class Callouts {
+  constructor(host, engine) { this.host = host; this.eng = engine; this.svg = el('svg', { class: 'callouts', 'aria-hidden': 'true' }, host); this.items = []; this.level = 'full'; this.busy = false; }
+  /** calm: objects with an even surface that a label may stand on. words: () => [[Vector3 x 4]], the corners of names in the drawing: no line may cross them.
+   *  items: [{ n, text, sub, at: () => Vector3, also: () => [Vector3], node, inline, row, ring, dir }]. also: other points that name the same thing, such as points along a cable. inline: sub on the line of the text. row: see labels.js. over: for a line that lies on an object: only its points where that object is in view count, rim: with so many pixels around them. ring: an open ring around a very small object instead of a dot on it. node: the object that the label names; the line then ends on a part of it that is in view.
+   *  dir: the side of the text in radians, clockwise from the right; without it the text goes away from the middle. */
+  set(items, signs = [], calm = [], words) {
+    this.calm = calm; this.words = words;
+    this.svg.replaceChildren(); this.svg.style.display = ''; const ground = el('g', { class: 'signs' }, this.svg); this.signs = signs.map(s => sign(s, ground)); const under = el('g', {}, this.svg); // all halos lie below all lines
+    this.items = items.map(it => { const halo = el('polyline', { class: 'halo' }, under), g = el('g', { class: 'call' }, this.svg), rim = it.ring ? el('circle', { class: 'case', r: 8 }, g) : null, line = el('polyline', { class: 'lead' }, g), end = el('circle', { class: it.ring ? 'end ring' : 'end', r: it.ring ? 8 : 3 }, g), t = el('text', {}, g), n = el('tspan', { class: 'num' }, t); n.textContent = it.n ?? ''; let sub; if (it.text) { const s = el('tspan', { class: 'txt', dx: it.n != null ? 7 : 0 }, t); s.textContent = it.text; } if (it.sub) { sub = it.inline ? el('tspan', { class: 'sub txt', dx: 9 }, t) : el('text', { class: 'sub' }, g); sub.textContent = it.sub; if (it.inline) sub = null; } return { ...it, note: it.note ?? it.sub, g, halo, casing: rim, line, end, t, sub, off: null }; });
+    this.plan = true;
+  }
+  /** The label at a point of the stage: its words, or with dot the end of its line. A name on the ground counts when it has a door of its own (enter). */
+  hit(x, y, dot) {
+    if (this.level === 'off') return null; const short = this.svg.classList.contains('short'), m = short ? 8 : 4, live = this.items.filter(i => i.off && i.g.style.display !== 'none');
+    if (dot) return live.find(i => Math.hypot(x - i.end.getAttribute('cx'), y - i.end.getAttribute('cy')) < 9) || null;
+    const on = e => { const b = e.getBBox(); return x > b.x - m && x < b.x + b.width + m && y > b.y - m && y < b.y + b.height + m; };
+    return live.find(i => on(i.t) || (!short && i.sub && on(i.sub))) || this.signs.find(s => s.enter && s.t.style.display !== 'none' && inside(this.eng, corners(s), x, y)) || null;
+  }
+  /** Show that the pointer is on a label that leads somewhere. */
+  mark(item) { if (item === this.marked) return; this.marked?.g?.classList.remove('hot'); this.marked = item; item?.g?.classList.add('hot'); }
+  /** Find label places again on the next draw (after a zoom, a style change or an explode step). */
+  replan() { this.plan = true; }
+  draw(area, still) {
+    const E = this.eng, W = this.host.clientWidth, H = this.host.clientHeight, now = performance.now(); this.svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const on = this.level !== 'off', full = this.level === 'full' && W > 620; this.svg.classList.toggle('short', !full); this.svg.style.display = on ? '' : 'none'; if (!on) return;
+    for (const s of this.signs || []) lay(s, E);
+    const P = []; for (const i of this.items) { const v = i.at(), p = v && (full || i.n != null) ? E.project(i.lead && !this.plan ? v.clone().add(i.lead) : v) : null; if (p && p.x > 0 && p.y > 0 && p.x < W && p.y < H) P.push({ i, p, v }); else i.g.style.display = i.halo.style.display = 'none'; }
+    if (this.plan) { this.plan = false; this.since = now; this.place(P, area, W, H, full); } // the picture of this frame is on the canvas
+    let moved = 0;
+    for (const { i, p } of P) {
+      const f = i.off; i.g.style.display = i.halo.style.display = f ? '' : 'none'; if (!f) continue; const c = i.now, near = Math.hypot(f.dx - c.dx, f.dy - c.dy) < .5, s = f.right ? 1 : -1;
+      if (still || near) { c.dx = f.dx; c.dy = f.dy; } else { c.dx += (f.dx - c.dx) * .2; c.dy += (f.dy - c.dy) * .2; } moved = Math.max(moved, Math.hypot(p.x - f.x, p.y - f.y));
+      const x = p.x + c.dx, y = p.y + c.dy, sx = x + s * f.shelf; let way = `${p.x},${p.y} ${x},${y} ${sx},${y}`;
+      if (i.ring) { const k = 8 / Math.max(8, Math.hypot(c.dx, c.dy)); way = way.replace(/^\S+/, `${p.x + c.dx * k},${p.y + c.dy * k}`); } i.line.setAttribute('points', way); i.halo.setAttribute('points', way); for (const e of [i.end, i.casing]) { e?.setAttribute('cx', p.x); e?.setAttribute('cy', p.y); }
+      for (const [t, dy] of [[i.t, 5], [i.sub, 21]]) if (t) { t.setAttribute('text-anchor', f.right ? 'start' : 'end'); t.setAttribute('x', sx + 4 * s); t.setAttribute('y', y + dy); }
+    }
+    if (moved > 12 && !this.busy && now - this.since > 1200) this.plan = true; // the parts move by themselves, such as satellites
+  }
+  /** The cells that hold words of the drawing: signs and other names on its surfaces. */
+  written(cell) {
+    const E = this.eng, cols = Math.ceil(E.w / cell), rows = Math.ceil(E.h / cell), m = new Uint8Array(cols * rows), quads = [...this.signs.filter(s => s.t.style.display !== 'none').map(corners), ...(this.words?.() || [])];
+    for (const q of quads) { const [a, b, c, d] = q.map(v => E.project(v)), n = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 3) || 1, l = Math.ceil(Math.hypot(d.x - a.x, d.y - a.y) / 3) || 1; for (let i = 0; i <= n; i++) for (let j = 0; j <= l; j++) { const u = i / n, v = j / l, x = Math.floor(((a.x + (b.x - a.x) * u) * (1 - v) + (d.x + (c.x - d.x) * u) * v) / cell), y = Math.floor(((a.y + (b.y - a.y) * u) * (1 - v) + (d.y + (c.y - d.y) * u) * v) / cell); if (x >= 0 && y >= 0 && x < cols && y < rows) m[y * cols + x] = 1; } } return m;
+  }
+  /** The same map with the thin dotted guide lines: a label may not stand on one, but its line may cross it. */
+  dotted(cell, word) {
+    const E = this.eng, cols = Math.ceil(E.w / cell), rows = Math.ceil(E.h / cell), m = word.slice(), a = new Vector3(), b = new Vector3();
+    E.root.traverseVisible(o => { if (!o.isLinks || o.role !== 'guide') return; const A = o.geometry.getAttribute('aA'), B = o.geometry.getAttribute('aB'); for (let i = 0; i < o.geometry.instanceCount; i++) { const p = E.project(a.fromBufferAttribute(A, i).applyMatrix4(o.matrixWorld)), q = E.project(b.fromBufferAttribute(B, i).applyMatrix4(o.matrixWorld)), n = Math.min(400, Math.ceil(Math.hypot(q.x - p.x, q.y - p.y) / 4) || 1); for (let k = 0; k <= n; k++) { const x = Math.floor((p.x + (q.x - p.x) * k / n) / cell), y = Math.floor((p.y + (q.y - p.y) * k / n) / cell); if (x >= 0 && y >= 0 && x < cols && y < rows) m[y * cols + x] = 1; } } }); return m;
+  }
+  /** Solve the places of all labels on the present picture. */
+  place(P, area, W, H, full) {
+    const E = this.eng, calm = new Uint8Array(65537), shelf = full ? 10 : 4, bounds = { l: 14, t: 12, r: W - (area.r || 14), b: H - (area.b || 14) }; for (const o of this.calm) for (const [a, z] of E.idsOf(o)) calm.fill(1, a + 1, z + 1); const word = this.written(5), ink = this.ink = E.inkMap(5, calm, this.dotted(5, word)); ink.word = word; let list = []; const named = P.filter(o => o.i.node), found = named.length ? seen(ink, named.map(o => ({ ids: E.idsOf(o.i.node), p: o.p }))) : [], spots = new Map(named.map((o, k) => [o, found[k]]));
+    for (const o of P) {
+      const { i, p, v } = o, b = i.t.getBBox(), sb = full && i.sub ? i.sub.getBBox().width : 0; i.lead = null; let targets = [{ x: p.x, y: p.y }];
+      if (i.node) { targets = spots.get(o); if (!targets.length) { i.off = null; continue; } } else if (i.also) for (const a of i.also()) { const q = E.project(a); if (q.x > 0 && q.y > 0 && q.x < W && q.y < H) targets.push({ x: q.x, y: q.y, z: q.z }); }
+      if (i.over) { const own = E.idsOf(i.over), mine = (x, y) => { const k = ink.id[Math.floor(y / ink.cell) * ink.cols + Math.floor(x / ink.cell)] - 1; return own.some(([a, z]) => k >= a && k < z); }; targets = targets.filter(q => [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1]].every(([x, y]) => mine(q.x + x * (i.rim || 0), q.y + y * (i.rim || 0)))); if (!targets.length) { i.off = null; continue; } } // a part that is out of view gets no label
+      list.push({ o, v, z: p.z, row: i.row, targets, w: Math.max(b.width, sb), h: sb ? 36 : full ? 20 : 14, dir: i.dir, way: i.way?.().map(a => E.project(a)), last: i.off });
+    }
+    ink.named = new Uint8Array(65537); for (const { i } of P) if (i.node) for (const [a, z] of E.idsOf(i.node)) ink.named.fill(1, a + 1, z + 1);
+    let set = solve({ items: list, ink, bounds, avoid: area.avoid, shelf, least: full ? 0 : 24 });
+    for (let k = 0; k < 8 && list.length > 1; k++) { let bad = -1; set.forEach((c, j) => { if (c.cost > 1200 && (bad < 0 || c.cost >= set[bad].cost)) bad = j; }); if (bad < 0) break; list[bad].o.i.off = null; list = list.filter((_, j) => j !== bad); set = solve({ items: list, ink, bounds, avoid: area.avoid, shelf, least: full ? 0 : 24 }); } // no room: one label less is better than two on top of each other
+    set.forEach((c, j) => { const { o: { i }, v, z } = list[j], dx = c.e.x - c.t.x, dy = c.e.y - c.t.y, jump = !i.off || i.off.right !== c.right; if (i.node || i.also) i.lead = E.unproject(c.t.x, c.t.y, c.t.z ?? z).sub(v); i.off = { dx, dy, right: c.right, shelf, x: c.t.x, y: c.t.y }; const m = ink.at(c.box.x + c.box.w / 2, c.box.y + c.box.h / 2); const on = m >= 0 && !!calm[ink.id[m]]; i.g.classList.toggle('on', on); if (on) i.g.style.setProperty('--on', clearest(ink.color(c.box), [E.style.css.ink, E.style.css.paper, E.style.letters])); if (jump) i.now = { dx, dy }; });
+    for (const { i } of P) if (i.off && i.lead) { const q = E.project(i.at().clone().add(i.lead)); P.find(o => o.i === i).p = q; }
+    this.faults = { ...faults(set, ink), hidden: P.length - set.length }; this.placed?.(this.items.map(i => !!i.off && P.some(o => o.i === i)));
+  }
+}
+/** The corners of a name on the ground. */
+const corners = s => { const o = s.at(), W = s.wide * s.k / 2, H = s.high * s.k, P = (u, v) => o.clone().addScaledVector(s.right, u).addScaledVector(s.down, v); return [P(-W, 0), P(W, 0), P(W, H), P(-W, H)]; };
+/** Is a point of the stage inside a flat shape of the world? The corners go around it. */
+export const inside = (E, shape, x, y) => { const p = shape.map(v => E.project(v)), side = p.map((a, i) => { const b = p[(i + 1) % p.length]; return (b.x - a.x) * (y - a.y) - (b.y - a.y) * (x - a.x) > 0; }); return side.every(s => s === side[0]); };
+/** The text color that stands out most on a surface of this color (0..255). */
+function clearest(rgb, colors) {
+  const lum = c => c.map(v => ((v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)).reduce((s, v, k) => s + v * [.2126, .7152, .0722][k], 0), of = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16)), a = lum(rgb), ratio = h => { const b = lum(of(h)); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); };
+  return colors.filter(Boolean).reduce((a, b) => (ratio(b) > ratio(a) ? b : a));
+}
+/** A name that lies on the ground of the drawing, in the type of the page: sharp in every style. { text, at: () => Vector3 of the middle of its upper edge, right, down: directions in the world, w, h: the space it may fill, big: largest letter height }. */
+function sign(s, g) {
+  const t = el('text', { 'text-anchor': 'middle' }, g); let best;
+  for (const max of [30, 20, 15, 12, 9]) { const lines = wrap(s.text, max).split('\n'); t.replaceChildren(); lines.forEach((l, i) => { el('tspan', { x: 0, y: 14 + i * 18 }, t).textContent = l; }); const k = Math.min(s.big / 16, s.w / Math.max(1, t.getBBox().width), s.h / (lines.length * 18)); if (!best || k > best.k * 1.06) best = { k, lines }; }
+  t.replaceChildren(); best.lines.forEach((l, i) => { el('tspan', { x: 0, y: 14 + i * 18 }, t).textContent = l; }); return { ...s, t, k: best.k, high: best.lines.length * 18, wide: t.getBBox().width };
+}
+/** Put a sign on its plane: the view has no perspective, so one matrix is exact. It turns over when the view comes from behind. */
+function lay({ t, at, right, down, k, high }, E) {
+  const o = at(), p = E.project(o), a = E.project(o.clone().add(right)), b = E.project(o.clone().add(down)), f = a.x < p.x ? -1 : 1, m = [a.x - p.x, a.y - p.y, b.x - p.x, b.y - p.y].map(v => v * k * f), size = Math.sqrt(Math.abs(m[0] * m[3] - m[1] * m[2])) * 16;
+  t.style.display = size < 6.5 ? 'none' : ''; const q = f < 0 ? high * k : 0; t.setAttribute('transform', `matrix(${m.map(v => v.toFixed(4)).join(' ')} ${p.x + (b.x - p.x) * q} ${p.y + (b.y - p.y) * q})`);
+}
+/** Good points of each object for a line to end on: inside its visible part, near its middle and near each side. list: [{ ids, p }]. One pass over the picture serves all objects. */
+function seen(ink, list) {
+  const { cols, rows, cell, id } = ink, who = new Int16Array(65537).fill(-1), all = list.map(() => []); list.forEach(({ ids }, k) => { for (const [a, z] of ids) who.fill(k, a + 1, z + 1); }); // the picture holds id + 1
+  const own = Int16Array.from(id, v => who[v]);
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) { const i = y * cols + x, k = own[i]; if (k < 0) continue; let d = 1; while (d < 5 && x + d < cols && x >= d && y + d < rows && y >= d && own[i + d] === k && own[i - d] === k && own[i + d * cols] === k && own[i - d * cols] === k) d++; all[k].push({ x: (x + .5) * cell, y: (y + .5) * cell, d }); }
+  return all.map((cells, k) => { const { p } = list[k]; if (cells.length < 2 && !(cells.length && Math.hypot(cells[0].x - p.x, cells[0].y - p.y) < 10)) return []; const deep = Math.min(3, cells.reduce((m, c) => Math.max(m, c.d), 0)), good = cells.filter(c => c.d >= deep), out = [], calm = c => ink.v[Math.floor(c.y / cell) * cols + Math.floor(c.x / cell)] * 70, best = f => { const c = good.reduce((a, b) => (f(b) + calm(b) < f(a) + calm(a) ? b : a)); /* on an even spot, not on an outline */ if (out.every(o => Math.hypot(o.x - c.x, o.y - c.y) > 16)) out.push({ x: c.x, y: c.y }); };
+    best(c => Math.hypot(c.x - p.x, c.y - p.y) - c.d * 6); best(c => c.x); best(c => -c.x); best(c => c.y); best(c => -c.y); return out; });
+}

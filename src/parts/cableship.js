@@ -1,0 +1,94 @@
+// Cable-laying ship, after the leaflet of the ASN cable ship Ile d'Yeu: 147 m long, 27 m wide, 9 m draught, three main
+// tanks amidships, sheaves at the stern, helideck over the bow, 35 t plough. The bow is at -x and the keel at y = 0.
+// The near side of the hull is cut away between two bulkheads down to the tank floor, so that the tanks show.
+export const meta = {
+  id: 'cableship', name: 'Cable ship', tier: 'Surface',
+  caption: 'Cable-laying ship: carries thousands of kilometers of sea cable and lays it over the stern',
+  source: ['https://www.asn.com/wp-content/uploads/2023/12/Leaflet-Ile-dYeu.pdf', 'https://www.subcom.com/documents/RelianceClass-VesselSpecs-Letter-2025-web.pdf'],
+  view: { height: 146, radius: 170, target: [-30, 0, -28.5] },
+};
+const B = 13.5, DECK = 14, TOP = 19, WL = 9, CA = -31, CB = 33, STERN = 71, FLOOR = 1.9, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
+const stem = y => -63 - 10.5 * clamp((y - 6) / 13) ** 1.3, keel = x => 7.6 * clamp((x - 36) / 35) ** 1.7;
+/** Half breadth of the hull at length x and height y. */
+function half(x, y) {
+  const k = keel(x), bow = clamp((x - stem(y)) / mix(44, 26, clamp(y / TOP))), nose = 1 - (1 - bow) ** 2.3, aft = 1 - .17 * clamp((x - 36) / 14) ** 1.5, r = mix(3.4, 6, clamp((x - 36) / 30)), h = y - k;
+  return h <= 0 ? 0 : B * nose * aft * (h < r ? .62 + .38 * Math.sqrt(1 - (1 - h / r) ** 2) : 1) * (h < .05 ? .97 : 1);
+}
+
+export default k => {
+  const { T, KIND, mesh, group, turn, at, box, cyl, ball, extrude, revolve, bar, many, weld, tube, washer, assembly } = k, CUT = { kind: KIND.cut, tone: 0 };
+  const range = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n), grid = (rows, hint) => { const pos = [], idx = [], n = rows[0].length; rows.forEach((r, i) => r.forEach((p, j) => { pos.push(...p); if (i && j) { const q = i * n + j; idx.push(q - n - 1, q - 1, q - n, q - n, q - 1, q); } })); const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return mesh(g, hint); };
+  /** Side of the hull (s: -1 far, 1 near) between two lengths and two heights. */
+  const side = (s, x0, x1, y0, y1, n = 30, m = 9) => grid(range(0, 1, n).map(u => range(0, 1, m).map(v => { const yb = clamp(y0, 0, y1), x = mix(x0, x1, u), xa = yy => Math.max(x, stem(yy)), lo = Math.max(yb, keel(Math.max(x, stem(yb)))), y = mix(lo, y1, v); return [xa(y), y, s * half(xa(y) + 1e-3, y)]; })));
+  const bottom = (x0, x1, z1 = 1) => grid(range(x0, x1, 24).map(x => range(-1, z1, 8).map(z => { const X = Math.max(x, stem(0)), y = keel(X); return [X, y, z * half(X, y + .06)]; })));
+  /** Deck plate at height y between two lengths, from the far side to the near side or to the center line. */
+  const deck = (x0, x1, y, th, near = true, hint = { tone: .8 }) => { const xs = range(x0, x1, 40).map(x => Math.max(x, stem(y) + .05)), far = xs.map(x => [x, half(x, y)]), nr = near ? [...xs].reverse().map(x => [x, -half(x, y)]) : [[xs.at(-1), 0], [xs[0], 0]]; return at(turn(extrude([...far, ...nr], th, hint), -Math.PI / 2), 0, y - th / 2, 0); };
+  const face = (p, x) => at(mesh(new T.ShapeGeometry(new T.Shape(p.map(q => new T.Vector2(...q)))).rotateY(-Math.PI / 2)), x), front = p => mesh(new T.ShapeGeometry(new T.Shape(p.map(q => new T.Vector2(...q)))));
+  /** Near half of the hull section at length x: the bulkhead, and the cut shell, floor and deck round it. */
+  const ys = range(.02, DECK, 16), shell = x => ys.map(y => [half(x, y), y]), bulkhead = x => face([[0, 0], ...shell(x), [0, DECK]], x), rim = (x, dir) => face([[0, .02], ...shell(x), [0, DECK], [0, DECK - 1], ...[...ys].reverse().map(y => { const v = clamp(y, FLOOR, DECK - 1); return [half(x, v) - 1.3, v]; }), [0, FLOOR]], x + dir * .06);
+
+  // Hull up to the main deck. Red below the waterline, dark above it.
+  const under = weld(group(bottom(-73, STERN), side(1, CA, CB, 0, FLOOR, 30, 5), side(-1, -73, STERN, 0, WL, 60), side(1, -73, CA, 0, WL), side(1, CB, STERN, 0, WL), at(mesh(new T.SphereGeometry(1, 24, 16).scale(8, 2.9, 2.4)), -62, 3.6, 0)), { tone: .5, accent: 1 });
+  const wale = weld(group(side(-1, -74, STERN, WL, DECK, 60, 4), side(1, -74, CA, WL, DECK, 30, 4), side(1, CB, STERN, WL, DECK, 30, 4)), { tone: .2 });
+  const transom = at(mesh(new T.ShapeGeometry(new T.Shape([...range(keel(STERN) + .02, DECK, 8).map(y => new T.Vector2(half(STERN, y), y)), ...range(DECK, keel(STERN) + .02, 8).map(y => new T.Vector2(-half(STERN, y), y))])).rotateY(Math.PI / 2), { tone: .25 }), STERN);
+  const rib = (x, w, z0, z1) => at(box(w, DECK - 1 - FLOOR, z1 - z0), x, FLOOR, (z0 + z1) / 2), inner = weld(group(deck(CA, CB, FLOOR, .1), ...[-10.2, 10.2].map(x => rib(x, .5, -B + .3, 0)), ...range(CA + 3, CB - 3, 14).map(x => rib(x, .3, -B + .2, -B + 1.2)), bulkhead(CA), bulkhead(CB), rib(CA - .2, .4, -B + .6, 0), rib(CB + .2, .4, -B + .6, 0)), { tone: .8 });
+  const cuts = weld(group(rim(CA, 1), rim(CB, -1), at(group(front([[CA, DECK - 1], [CB, DECK - 1], [CB, DECK], [CA, DECK]]), ...[-10.2, 10.2].map(x => front([[x - .3, FLOOR], [x + .3, FLOOR], [x + .3, DECK - 1], [x - .3, DECK - 1]]))), 0, 0, .06), at(turn(front([[CA, -B + 1.3], [CB, -B + 1.3], [CB, -B + .5], [CA, -B + .5]]), -Math.PI / 2), 0, FLOOR + .07, 0)), CUT);
+  const rails = (x0, x1, y, n) => [-1, 1].flatMap(s => range(x0, x1, n).map(x => [x, y, s * (half(x, y) - .35)]));
+  const hull = group(under, wale, transom, inner, cuts, weld(group(deck(-74, CA, DECK, .6), deck(CA, CB, DECK, .6, false), deck(CB, STERN, DECK, .6)), { tone: .85 }),
+    weld(group(rails(47, 69, DECK, 11).map(p => at(box(.16, 1.1, .16), ...p)), [-1, 1].flatMap(s => [.55, 1.05].map(h => at(box(24, .14, .14), 58, DECK + h, s * 10.95)))), { tone: .5 }), weld(group([-1, 1].map(s => at(turn(washer(1.5, 1.15, .3, {}, 32), s * Math.PI / 2), -52, 3.4, s * (half(-52, 3.4) + .05)))), { tone: .9 }));
+
+  // Upper hull: the hangar over the cable machinery, with the foredeck.
+  const upper = group(many(ball(1.25, {}, 20), [[36, TOP + 1.3, 8], [32.5, TOP + 1.3, 8], [29, TOP + 1.3, 8]], { tone: .7, accent: 1 }), weld(group(at(box(7, 3, 5), 38, TOP, -7), at(box(7.6, .3, 5.6), 38, TOP + 3, -7), at(box(6, 2.4, 2.5), 8, TOP, 9.5), at(box(6, 2.4, 2.5), 1, TOP, 9.5)), { tone: .9 }), weld(group(side(-1, -74, 45, DECK, TOP, 60, 4), side(1, -74, 45, DECK, TOP, 60, 4)), { tone: .2 }), deck(-74, 45, TOP, .5), at(box(.5, TOP - DECK, 2 * half(45, 16) - .2, { tone: .85 }), 44.8, DECK, 0), at(box(.3, 4, 13, { tone: .06 }), 45.1, DECK + .1, 0), many(box(.32, .18, 13), [1, 2, 3].map(i => [45.12, DECK + i, 0]), { tone: .5 }),
+    many(box(5, .7, 5), [[20.4, TOP, 0], [0, TOP, 0]], { tone: .65 }), weld(group(rails(-60, 44, TOP, 34).map(p => at(box(.14, 1.1, .14), ...p)), [.55, 1.05].flatMap(h => [-1, 1].map(s => tube(range(-60, 44, 20).map(x => [x, TOP + h, s * (half(x, TOP) - .35)]), .07, {}, 40, 4)))), { tone: .5 }),
+    weld(group([-1, 1].map(s => group(at(cyl(.9, .9, 1.4, {}, 20), -66, TOP, s * 1.8), at(box(1.6, 1.1, .5), -64.2, TOP, s * 1.8)))), { tone: .4 }), many(cyl(.55, .55, .16, {}, 20).geometry.clone().rotateX(Math.PI / 2), range(-24, 40, 10).map(x => [x, 16.6, B + .02]), { tone: .9 }));
+
+  // Superstructure: four tiers, wheelhouse with wings, funnels, boats and mast.
+  const tier = (x0, x1, y, w, h = 3) => at(box(x1 - x0, h - .25, w), (x0 + x1) / 2, y, 0), lip = (x0, x1, y, w) => at(box(x1 - x0 + 1.2, .25, w + 1.2), (x0 + x1) / 2, y, 0), T0 = [[-58, -17, 19, 24.5], [-57, -20, 22, 24.5], [-56, -25, 25, 21], [-56, -29, 28, 21]], win = [];
+  for (const [x0, x1, y, w] of T0) { for (let x = x0 + 2; x < x1 - 1; x += 2.4) win.push([x, y + 1.1, w / 2 + .02, 0]); for (let z = -w / 2 + 2; z < w / 2 - 1; z += 2.4) win.push([x1 + .02, y + 1.1, z, Math.PI / 2]); }
+  const house = group(weld(group(T0.map(t => tier(...t)), tier(-55, -37, 31, 20, 3.4)), { tone: .97 }), weld(group(T0.map(([a, b, y, w]) => lip(a, b, y + 2.75, w)), at(box(9, .3, 28), -49, 31, 0), at(box(19.5, .35, 21.5), -46, 34.2, 0), ...[-1, 1].map(s => group(at(box(9, 1.2, .25), -49, 31.2, s * 13.9), at(box(.25, 1.2, 4), -44.6, 31.2, s * 12)))), { tone: .8 }), many(box(1.1, .95, .12), win, { tone: .05 }), at(box(18.3, 1.3, 20.3, { tone: .08 }), -46, 32.5, 0), many(box(.22, 1.3, .22), [...range(-54.9, -37.1, 9).map(x => [x, 32.5, 10.12]), ...range(-9.9, 9.9, 10).map(z => [-36.88, 32.5, z])], { tone: .95 }),
+    many(weld(group(box(5.5, 11, 3.2), at(box(5.7, 1.6, 3.4), 0, 8.4, 0), ...[-1.5, 0, 1.5].map(x => at(cyl(.45, .45, 1.6, {}, 14), x, 11, 0)))), [[-21.2, 22, 8.6], [-21.2, 22, -8.6]], { tone: .4 }),
+    many(weld(group(new T.Mesh(new T.CapsuleGeometry(1.35, 5.2, 6, 16).rotateZ(Math.PI / 2)), at(box(2.2, 1, 1.7), 1.2, .9, 0))), [[-33, 27.2, 12.6], [-33, 27.2, -12.6]], { tone: .6, accent: 1 }), weld(group([-1, 1].flatMap(s => [-35.6, -30.4].map(x => tube([[x, 25, s * 11.2], [x, 29.6, s * 11.4], [x, 30, s * 12.6]], .2, {}, 10, 6)))), { tone: .5 }),
+    weld(group(bar([-45, 34.5, 0], [-43.4, 45, 0], .45, {}, 10), bar([-41, 34.5, 1.8], [-43.6, 42.6, 0], .22), bar([-41, 34.5, -1.8], [-43.6, 42.6, 0], .22), at(box(.5, .3, 7), -43.7, 41, 0), at(box(.5, .3, 5), -43.5, 43.4, 0), at(box(.45, .5, 4.4), -43.7, 41.8, 0), at(cyl(.08, .08, 3, {}, 6), -43.4, 45, 0)), { tone: .45 }), weld(group(at(ball(1.9, {}, 24), -39.5, 37.4, 5.4), at(cyl(.7, .7, 1.6, {}, 12), -39.5, 34.4, 5.4), at(ball(1.2, {}, 20), -41, 36.4, -6), at(cyl(.5, .5, 1.2, {}, 12), -41, 34.4, -6)), { tone: 1 }));
+  // Helideck: an octagon on struts over the bow.
+  const oct = r => range(0, 7, 7).map(i => [r * Math.cos((i + .5) * Math.PI / 4), r * Math.sin((i + .5) * Math.PI / 4)]), HY = 34.6, plate = (r, h, y, hint, holes) => at(turn(extrude(oct(r), h, hint, holes), -Math.PI / 2), 0, y + h / 2, 0), hx = -63.5, corner = [[-7.5, 5], [-7.5, -5], [5, 7], [5, -7]];
+  const heli = at(group(plate(11.5, .5, 0, { tone: .55 }), plate(12.9, .12, .1, { tone: .85 }, [oct(11.6)]), weld(group(at(washer(5.6, 5.1, .06, {}, 48), 0, .5, 0), ...[-1.5, 1.5].map(z => at(box(4.4, .06, .7), 0, .5, z)), at(box(.7, .06, 3), 0, .5, 0)), { tone: 1 }),
+    weld(group(...[-6, -2, 2, 6].map(z => at(box(21, .7, .4), 0, -.7, z)), ...[-7, 0, 7].map(x => at(box(.4, .7, 19), x, -.7, 0)), ...corner.map(([x, z]) => bar([x, -.6, z], [clamp(x * .4, -3, 5), TOP - HY + .1, z * .45], .32, {}, 8)), ...[-1, 1].map(s => bar([-7.5, -.7, 5 * s], [2.2, -8, 3.2 * s], .22)), bar([-7.5, -.7, 5], [-7.5, -.7, -5], .25), bar([-3, -9, 2.2], [2, -9, -3.1], .2), bar([-3, -9, -2.2], [2, -9, 3.1], .2)), { tone: .45 })), hx, HY, 0);
+
+  // Main tanks: 17 m wide, 10 m high, with the cable coiled round a cone.
+  const coil = [[2.9, .3]]; for (let i = 0; i < 12; i++) { const y = .3 + i * .62; coil.push([7.9, y + .06], [8.08, y + .31], [7.9, y + .56]); } coil.push([2.2, 7.74]);
+  const tank = weld(group(washer(8.6, 8.35, 10.2, {}, 64)));
+  const open = Math.PI * .8, start = Math.PI / 4 - open / 2, wallCut = revolve([[8.35, 0], [8.6, 0], [8.6, 10.2], [8.35, 10.2]], { open, start }, {}, 72), coilCut = revolve(coil, { open: Math.PI * .36, start: Math.PI / 4 - Math.PI * .18, crease: .97 }, {}, 72), spots = [-20.4, 0, 20.4].map(x => [x, 2, 0]);
+  const tanks = group(many(wallCut.children[0], spots, { tone: .8 }), many(wallCut.children[1], spots, CUT), many(cyl(8.6, 8.6, .25, {}, 64), spots, { tone: .7 }), many(coilCut.children[0], spots, { tone: .35 }), many(coilCut.children[1], spots, CUT), many(weld(group(revolve([[0, 0], [2.8, 0], [1.5, 9.2], [0, 9.2]], { crease: .9 }, {}, 40), at(cyl(1.7, 1.7, .25, {}, 40), 0, 9.2, 0))), spots.map(([x, y, z]) => [x, y + .25, z]), { tone: .95 }), many(box(.18, 10.2, .4), spots.flatMap(([x, y]) => [-2.6, -2, -1.4, 2.6, 3.2].map(a => [x + 8.75 * Math.sin(a + .785), y, 8.75 * Math.cos(a + .785), a + .785 + Math.PI / 2])), { tone: .6 }));
+
+  // Cable machinery on the main deck: 18 pairs of wheels, then a drum of 4 m.
+  const LZ = -5, wheels = [], wheel = cyl(.52, .52, .5, {}, 18).geometry.clone().translate(0, -.25, 0).rotateX(Math.PI / 2); for (let i = 0; i < 18; i++) for (const y of [1, 2.12]) wheels.push([4 + i * 1.16, DECK + y, LZ]);
+  const lce = group(many(wheel, wheels, { tone: .12 }), weld(group(at(box(21.6, .5, 2.2), 13.8, DECK, LZ), at(box(21.2, 2.5, .25), 13.8, DECK + .4, LZ - .75), at(box(21.2, .35, 1.3), 13.8, DECK + 2.9, LZ - .3), ...range(3.6, 24.2, 6).map(x => at(box(.3, 3, .5), x, DECK + .4, LZ - .9))), { tone: .8 }), many(cyl(.3, .3, .7, {}, 12).geometry.clone().rotateX(Math.PI / 2), wheels.map(([x, y]) => [x, y, LZ - 1.2]), { tone: .5 }), at(turn(cyl(.06, .06, 34, { tone: 1 }, 8), 0, 0, -Math.PI / 2), 1, DECK + 1.56, LZ));
+  const flat = o => turn(o, Math.PI / 2), drum = at(group(flat(at(revolve([[1.2, 0], [2.3, 0], [2.3, .12], [2, .12], [2, 1.22], [2.3, 1.22], [2.3, 1.34], [1.2, 1.34]], {}, { tone: .9 }, 56), 0, -.67, 0)), many(box(.22, 1.6, .1), range(0, 5, 5).map(i => [0, 0, .5, 0]), { tone: .5 }), flat(at(cyl(.5, .5, 2.6, { tone: .4 }, 24), 0, -1.3, 0)), weld(group(...[-1.1, 1.1].map(z => group(at(box(4.4, .5, .4), 0, -2.6, z), bar([-1.8, -2.2, z], [0, 0, z], .2), bar([1.8, -2.2, z], [0, 0, z], .2)))), { tone: .6 }), at(box(1.4, 1.4, 1.6, { tone: .3 }), 0, -.7, -2)), 38.6, DECK + 2.6, LZ);
+  // Stern: four sheaves of 3.5 m on brackets, A-frame and plough.
+  const sheave = flat(at(revolve([[.5, 0], [1.75, 0], [1.75, .15], [1.45, .45], [1.45, .75], [1.75, 1.05], [1.75, 1.2], [.5, 1.2]], { crease: .9 }, {}, 48), 0, -.6, 0)), zs = [-7.8, -2.6, 2.6, 7.8].map(z => [STERN + 1.3, DECK + .5, z]);
+  const sheaves = group(many(weld(group(sheave)), zs, { tone: .95 }), many(weld(group(...[0, 1, 2, 3, 4, 5].map(i => turn(at(box(.24, 1.1, .5), 0, .45, 0), 0, 0, i * Math.PI / 3)), flat(at(cyl(.5, .5, 1.9, {}, 20), 0, -.95, 0)))), zs, { tone: .3 }), many(weld(group([-1, 1].map(s => extrude([[-4.5, -.5], [-1, -1.9], [.4, -.6], [.4, .5], [-.4, .7], [-4.5, .1]], .22).translateZ(s * .85)))), zs, { tone: .65 }));
+  const A = [[-8.6, 1], [8.6, 1]], frame = at(group(weld(group(...A.map(([z]) => group(bar([0, .4, z], [8.4, 14.6, z], .75, {}, 4), at(box(3, 1.4, 2), -.2, 0, z))), at(box(1.7, 1.7, 19), 8.6, 14, 0), ...[-1, 1].map(s => bar([7, 11.4, s * 8.6], [8.5, 14.4, s * 5], .3))), { tone: .85 }), weld(group(...A.map(([z]) => bar([-7, .6, z], [3.6, 6.6, z], .32, {}, 10)), ...A.map(([z]) => bar([-7, .6, z], [-1.6, 3.6, z], .5, {}, 12))), { tone: .5 }), many(weld(group(flat(at(washer(.95, .35, .5, {}, 28), 0, -.25, 0)), at(box(.35, 1.4, .8), 0, .2, 0))), [[8.6, 12.6, -2.6], [8.6, 12.6, 2.6]], { tone: .3 })), 57, DECK, 0);
+  const share = extrude([[-3.4, .9], [-.4, 1], [.6, 3.6], [-2.4, 3.6], [-3.2, 2]], .7), plough = at(group(weld(group(...[-1, 1].map(s => group(at(box(9.4, .5, .5), .3, 3.2, s * 1.5), bar([4.4, 3.4, s * 1.5], [4.6, .5, s * 2.7], .22), at(box(3.4, .3, 1.1), 4.2, .1, s * 2.7), at(box(.3, .5, 1.1), 5.9, .15, s * 2.7), bar([-4, 3.4, s * 1.5], [-4.2, 1.2, s * 2.6], .22))), ...[-4, -1.4, 1.4, 4].map(x => at(box(.45, .45, 3.4), x, 3.2, 0)), at(box(2.6, 1.7, 2), -3, 3.7, 0), bar([-.4, 3.6, 1.5], [-2.2, 6.4, .9], .18), bar([-.4, 3.6, -1.5], [-2.2, 6.4, -.9], .18), bar([-2.2, 6.4, -1], [-2.2, 6.4, 1], .2)), { tone: .75, accent: 3 }), weld(group(share), { tone: .3 }), many(flat(at(cyl(1.1, 1.1, .5, {}, 28), 0, -.25, 0)).children[0].geometry.clone().rotateX(Math.PI / 2), [[-4.2, 1.1, -2.6], [-4.2, 1.1, 2.6]], { tone: .15 }), revolveBell()), 60.5, DECK + .1, 0);
+  function revolveBell() { return at(turn(revolve([[.35, 0], [.55, 0], [1.1, 1.3], [.95, 1.3]], { crease: .9 }, { tone: .95 }, 28), 0, 0, -Math.PI / 2), 4.8, 3.9, 0); }
+  // Azimuth thrusters with 3.4 m propellers, and the cranes of the upper deck.
+  const blade = extrude([[-.12, .3], [.12, .3], [.5, 1], [.42, 1.6], [.05, 1.7], [-.35, 1.45], [-.42, .9]], .1), prop = weld(group(...[0, 1, 2, 3].map(i => turn(turn(blade.clone(), 0, .55, 0), 0, 0, i * Math.PI / 2)), flat(cyl(.4, .1, 1, {}, 16)))), spin = weld(group(turn(prop, 0, Math.PI / 2, 0))), tz = [-6, 6];
+  const thrust = group(many(weld(group(at(cyl(.7, 1.1, 3.6, {}, 24), 0, 3.6, 0), at(cyl(1.5, 1.5, .6, {}, 28), 0, 7, 0), turn(at(revolve([[0, -2.4], [.5, -2.2], [.95, -1], [.95, 1.2], [.6, 2.2], [0, 2.3]], { crease: .6 }, {}, 28), 0, 0, 0), 0, 0, Math.PI / 2).translateY(2.6), at(box(3.2, 1.2, .25), -.2, .6, 0))), tz.map(z => [61, -.6, z]), { tone: .6 }), many(spin, tz.map(z => [63.4, 2, z]), { tone: .95 }), many(turn(washer(2, 1.78, 1.1, {}, 48), 0, 0, -Math.PI / 2).children[0].geometry.clone().rotateZ(-Math.PI / 2), tz.map(z => [62.9, 2, z]), { tone: .8 }));
+  const crane = weld(group(cyl(.9, .8, 5, {}, 20), at(box(2.4, 1.5, 2), 0, 5, 0), at(box(1.3, 1.6, 1), .4, 5, 1.4), bar([0, 6, 0], [4.4, 16.4, 0], .42, {}, 4), bar([4.4, 16.4, 0], [9.2, 11.8, 0], .3, {}, 4), bar([1.2, 5.6, 0], [2.6, 11, 0], .22, {}, 8), bar([9.2, 11.8, 0], [9.2, 9.2, 0], .06), at(box(.4, .6, .4), 9.2, 8.6, 0))), cranes = many(crane, [[15, TOP, 8.4, .5], [6, TOP, -8.8, .3], [-9, TOP, 8.4, .7]], { tone: .9, accent: 3 });
+
+  const part = (name, note, node, from, explode, on) => ({ name, note, node: at(group(node), ...from.map(v => -v)), at: from, explode, on });
+  const aside = [0, 0, 40], lift = [[0, 6, 0], [0, 6, -30]], down = [0, -16, 0];
+  return assembly({ id: 'cableship', name: 'Cable ship', dims: [147, 48, 27], parts: [
+    { name: 'Hull', note: 'Carries the tanks low and in the middle, where the ship moves least.', node: hull },
+    part('Cable tanks', 'The cable is coiled round a cone. The three main tanks hold up to 9,600 tonnes.', tanks, [0, 3, 0], aside),
+    part('Upper hull', 'A long hangar that keeps the cable machinery out of the weather.', upper, [0, 14, 0], lift),
+    part('Deck cranes', 'Lift buoys, repeaters and stores.', cranes, [0, 14, 0], null, 'Upper hull'),
+    part('Superstructure', 'Cabins for the crew, with the bridge on top.', house, [-38, 19, 0], [0, 26, 0], 'Upper hull'),
+    part('Helideck', 'A landing place for helicopters over the bow.', heli, [hx + 2, HY - 1, 0], [0, 27, 0]),
+    { name: 'Linear cable engine', note: '18 pairs of wheels grip the cable and pay it out at a controlled speed.', node: lce },
+    { name: 'Drum engine', note: 'A drum 4 m wide that pulls cable back from the seabed for repairs.', node: drum },
+    part('A-frame', 'Swings out over the stern to lower the plough into the water.', frame, [58, 14, 0], [[30, 0, 0], [30, 24, 0]]),
+    part('Stern sheaves', 'Large wheels that lead the cable into the sea without a sharp bend.', sheaves, [STERN, 14.5, 0], [16, 0, 0]),
+    part('Sea plough', 'Towed behind the ship, it cuts a trench up to about 2 m deep and lays the cable in it.', plough, [60, 17, 0], [[46, 0, 0], [46, -13, 0]]),
+    part('Thrusters', 'Turn in every direction, so that the ship can hold its position.', thrust, [61, 6, tz[1]], down),
+  ] });
+};

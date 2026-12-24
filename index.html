@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Technoscaper</title>
+<meta name="claude:search" content="Interactive 3D world of technology in isometric view. A globe with real day and night, sea cables, satellites, over a thousand technology sites and provider status; real places with relief; seven company technology stacks in proportion; 167 technologies in seven ages with sources; machines that come apart; and Mermaid text drawn as a 3D diagram. Each scene can be drawn in eight illustration styles, from steel engraving to 16-bit pixels.">
+<meta name="description" content="A 3D world of technology that you can explore: real places, real networks and real machines, from the satellites to the seabed.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23f4a62a' d='M16 3 29 10 16 17 3 10z'/%3E%3Cpath fill='%23b5651d' d='M3 12l12 6.500v11L3 22z'/%3E%3Cpath fill='%23793f12' d='M29 12 17 18.500v11L29 22z'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Source+Code+Pro:wght@400;600&family=Jersey+20&family=Chakra+Petch:wght@400;500;600&family=Michroma&family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="src/app.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head>
+<body>
+<main id="stage"><canvas id="view" aria-label="Isometric 3D drawing. Drag to move, or to turn the globe. Scroll or pinch to come closer. Right-drag or slide two fingers sideways to turn. Click a thing or its label to go to its page."></canvas><div id="tip" hidden></div></main>
+<header id="head"><h1>Technoscaper</h1><nav id="trail" aria-label="Way back" hidden></nav><p id="cap"></p><ol id="key"></ol></header>
+<details id="sources" hidden><summary>Sources</summary><ul id="credits"></ul><p>Technoscaper is an independent project. The companies and organizations that it shows have no part in it and do not endorse it. Their names and trademarks belong to them.</p></details>
+<aside id="side" hidden></aside>
+<section id="grid" hidden aria-label="All styles"></section>
+<footer id="block">
+  <div class="cell" id="scenes" role="group" aria-label="Scene"></div>
+  <div class="cell" id="styles" role="group" aria-label="Style"></div>
+  <div class="cell" id="tools">
+    <label for="explode">Take apart<input id="explode" type="range" min="0" max="100" value="70"></label>
+    <span class="row"><button id="left" aria-label="Turn left">&#8634;</button><button id="right" aria-label="Turn right">&#8635;</button><button id="home">Reset view</button><button id="labels" aria-pressed="true">Labels</button><button id="all" aria-pressed="false">Compare styles</button></span>
+  </div>
+</footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

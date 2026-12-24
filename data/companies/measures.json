@@ -1,0 +1,1057 @@
+{
+ "asOf": "2026-12-23",
+ "measures": [
+  {
+   "id": "capex",
+   "name": "Purchases of property",
+   "unit": "USD/year",
+   "what": "Cash paid for property and equipment in the last complete fiscal year. The figure is the line in the cash-flow statement.",
+   "caveat": "The fiscal years end on different dates, from December 2025 to September 2026. Assets under finance leases are not in this line. NVIDIA adds intangible assets to the line. Tesla subtracts sales of equipment. The filings print millions of dollars; this file writes the full number.",
+   "values": {
+    "apple": {
+     "value": 9041000000,
+     "period": "FY2026, ended 2026-09-26",
+     "basis": "reported",
+     "ref": 0,
+     "note": null
+    },
+    "microsoft": {
+     "value": 115948000000,
+     "period": "FY2026, ended 2026-06-30",
+     "basis": "reported",
+     "ref": 1,
+     "note": null
+    },
+    "alphabet": {
+     "value": 91447000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 2,
+     "note": null
+    },
+    "amazon": {
+     "value": 131819000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 3,
+     "note": "This is the amount before 3,499 million USD from sales and incentives. Most of it is technology infrastructure and warehouses."
+    },
+    "nvidia": {
+     "value": 6042000000,
+     "period": "FY2026, ended 2026-01-25",
+     "basis": "reported",
+     "ref": 4,
+     "note": "The line also includes intangible assets."
+    },
+    "meta": {
+     "value": 69691000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 5,
+     "note": "Payments on finance leases are a separate line of 2,524 million USD."
+    },
+    "tesla": {
+     "value": 8527000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 6,
+     "note": "The line is net of sales and leaves out finance leases."
+    }
+   }
+  },
+  {
+   "id": "property-net",
+   "name": "Property, net (annual)",
+   "unit": "USD",
+   "what": "Property and equipment on the balance sheet at the end of the last complete fiscal year, after depreciation.",
+   "caveat": "The dates differ by almost nine months, and these balances grow fast. Do not compare Microsoft or Apple with the others on this measure; use property-net-autumn-2026. Finance leases are included for all seven. Operating leases are not. Warehouses, shops, offices and factories count too.",
+   "values": {
+    "apple": {
+     "value": 52084000000,
+     "period": "2026-09-26, end of FY2026",
+     "basis": "reported",
+     "ref": 0,
+     "note": null
+    },
+    "microsoft": {
+     "value": 313076000000,
+     "period": "2026-06-30, end of FY2026",
+     "basis": "reported",
+     "ref": 1,
+     "note": null
+    },
+    "alphabet": {
+     "value": 246597000000,
+     "period": "2025-12-31, end of FY2025",
+     "basis": "reported",
+     "ref": 2,
+     "note": null
+    },
+    "amazon": {
+     "value": 357025000000,
+     "period": "2025-12-31, end of FY2025",
+     "basis": "reported",
+     "ref": 3,
+     "note": "The filing splits this by segment. The AWS segment holds 190,055 million USD."
+    },
+    "nvidia": {
+     "value": 10383000000,
+     "period": "2026-01-25, end of FY2026",
+     "basis": "reported",
+     "ref": 4,
+     "note": null
+    },
+    "meta": {
+     "value": 176400000000,
+     "period": "2025-12-31, end of FY2025",
+     "basis": "reported",
+     "ref": 5,
+     "note": null
+    },
+    "tesla": {
+     "value": 40643000000,
+     "period": "2025-12-31, end of FY2025",
+     "basis": "reported",
+     "ref": 6,
+     "note": "Energy generation and storage systems are a separate line of 4,604 million USD."
+    }
+   }
+  },
+  {
+   "id": "property-net-autumn-2026",
+   "name": "Property, net (autumn 2026)",
+   "unit": "USD",
+   "what": "Property and equipment on the balance sheet at the quarter end nearest to 30 September 2026, after depreciation.",
+   "caveat": "All seven dates are within 30 days of each other. The quarterly balance sheets are not audited; the Apple figure is audited. Finance leases are included, and they cover some rented data centers. Operating leases are not included, so other rented data centers are missing. Warehouses, shops, offices and factories count too.",
+   "values": {
+    "apple": {
+     "value": 52084000000,
+     "period": "2026-09-26, end of FY2026",
+     "basis": "reported",
+     "ref": 0,
+     "note": null
+    },
+    "microsoft": {
+     "value": 346844000000,
+     "period": "2026-09-30, end of Q1 FY2027",
+     "basis": "reported",
+     "ref": 7,
+     "note": null
+    },
+    "alphabet": {
+     "value": 372827000000,
+     "period": "2026-09-30, end of Q3 FY2026",
+     "basis": "reported",
+     "ref": 8,
+     "note": null
+    },
+    "amazon": {
+     "value": 508862000000,
+     "period": "2026-09-30, end of Q3 FY2026",
+     "basis": "reported",
+     "ref": 9,
+     "note": null
+    },
+    "nvidia": {
+     "value": 19227000000,
+     "period": "2026-10-25, end of Q3 FY2027",
+     "basis": "reported",
+     "ref": 10,
+     "note": "NVIDIA has no chip factories of its own. The supply chain is not in this figure."
+    },
+    "meta": {
+     "value": 253222000000,
+     "period": "2026-09-30, end of Q3 FY2026",
+     "basis": "reported",
+     "ref": 11,
+     "note": null
+    },
+    "tesla": {
+     "value": 50591000000,
+     "period": "2026-09-30, end of Q3 FY2026",
+     "basis": "reported",
+     "ref": 12,
+     "note": null
+    }
+   }
+  },
+  {
+   "id": "servers-network-gross",
+   "name": "Servers and network, gross",
+   "unit": "USD",
+   "what": "The part of property and equipment that the notes to the accounts call servers and network, at cost, before depreciation.",
+   "caveat": "Only three filings print this line in dollars. Microsoft adds software to it. Amazon keeps fully depreciated assets in it. Equipment that is not yet in service is in another line at Amazon and Meta. The dates differ by six months.",
+   "values": {
+    "apple": {
+     "value": null,
+     "period": "2026-09-26, end of FY2026",
+     "basis": null,
+     "ref": 0,
+     "note": "The nearest line is \"Machinery, equipment and internal-use software\", 84,379 million USD. It is not split."
+    },
+    "microsoft": {
+     "value": 215874000000,
+     "period": "2026-06-30, end of FY2026",
+     "basis": "reported",
+     "ref": 1,
+     "note": "The line is \"Servers, network equipment, and software\"."
+    },
+    "alphabet": {
+     "value": null,
+     "period": "2025-12-31, end of FY2025",
+     "basis": null,
+     "ref": 2,
+     "note": "The filing gives 203,679 million USD for technical infrastructure. It says that about 60 % of this is servers and network equipment. It prints no dollar figure for servers."
+    },
+    "amazon": {
+     "value": 172492000000,
+     "period": "2025-12-31, end of FY2025",
+     "basis": "reported",
+     "ref": 3,
+     "note": "The line is \"Servers and networking equipment\"."
+    },
+    "nvidia": {
+     "value": null,
+     "period": "2026-01-25, end of FY2026",
+     "basis": null,
+     "ref": 4,
+     "note": "The nearest line is \"Equipment, compute hardware, and software\", 12,619 million USD. It is not split."
+    },
+    "meta": {
+     "value": 98040000000,
+     "period": "2025-12-31, end of FY2025",
+     "basis": "reported",
+     "ref": 5,
+     "note": "The line is \"Servers and network assets\". Finance leases and construction in progress are separate lines."
+    },
+    "tesla": {
+     "value": null,
+     "period": "2025-12-31, end of FY2025",
+     "basis": null,
+     "ref": 6,
+     "note": "The nearest lines are \"AI infrastructure\", 6,816 million USD, and \"Computer equipment, hardware and software\", 3,206 million USD. The first line includes the data centers that Tesla owns."
+    }
+   }
+  },
+  {
+   "id": "electricity-total",
+   "name": "Electricity, whole company",
+   "unit": "MWh/year",
+   "what": "Electricity that the company used in its own operations in one year, from the newest sustainability report.",
+   "caveat": "The years end between June 2025 and January 2026. The reports treat rented data centers in different ways. Suppliers and customers are not included, so the makers of chips and phones are missing. One TWh is one million MWh.",
+   "values": {
+    "apple": {
+     "value": 3737000,
+     "period": "FY2025, ended 2025-09-27",
+     "basis": "reported",
+     "ref": 13,
+     "note": "The assurance letter in the same report prints 6,900 million kWh. The data table and the list of sites agree with each other, so this file uses the table."
+    },
+    "microsoft": {
+     "value": 37026353,
+     "period": "FY2025, ended 2025-06-30",
+     "basis": "reported",
+     "ref": 14,
+     "note": "The report covers owned and rented data centers and offices that Microsoft controls."
+    },
+    "alphabet": {
+     "value": 43586600,
+     "period": "2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 15,
+     "note": null
+    },
+    "amazon": {
+     "value": null,
+     "period": "2025, ended 2025-12-31",
+     "basis": null,
+     "ref": 16,
+     "note": "Amazon does not publish the amount. The 131,000 GWh in the report is yearly output of carbon-free energy, not use."
+    },
+    "nvidia": {
+     "value": 1005464,
+     "period": "FY2026, ended 2026-01-25",
+     "basis": "reported",
+     "ref": 17,
+     "note": "This is the sum of two lines in one table: 1,004,842 MWh bought and 622 MWh made on site. The report puts leased data centers in the supply chain. It does not say if their electricity is in this sum."
+    },
+    "meta": {
+     "value": 24849122,
+     "period": "2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 18,
+     "note": null
+    },
+    "tesla": {
+     "value": null,
+     "period": "2025, ended 2025-12-31",
+     "basis": null,
+     "ref": 19,
+     "note": "The impact report was not available to automated readers in December 2026. A data site copies 3,973,226,620 kWh from it, but that is all energy, not electricity alone."
+    }
+   }
+  },
+  {
+   "id": "electricity-datacentres",
+   "name": "Electricity, data centers",
+   "unit": "MWh/year",
+   "what": "Electricity that the data centers of the company used in one year, where the report prints a total for them.",
+   "caveat": "The Alphabet and Meta figures are for the same calendar year. Meta includes rented data centers and small sites such as warehouses. Read the notes: an empty value does not always mean that nothing is published.",
+   "values": {
+    "apple": {
+     "value": 2585000,
+     "period": "FY2025, ended 2025-09-27",
+     "basis": "reported",
+     "ref": 13,
+     "note": "Printed as 2,585 million kWh, rented space included. The same report prints its total in MWh."
+    },
+    "microsoft": {
+     "value": null,
+     "period": "FY2025, ended 2025-06-30",
+     "basis": null,
+     "ref": 14,
+     "note": "Table 15 lists the electricity of owned data centers place by place. It leaves out rented data centers and the smallest places, and it prints no total."
+    },
+    "alphabet": {
+     "value": 42415800,
+     "period": "2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 15,
+     "note": "In its emission rules, the report counts servers in rented data centers as its own, but not the cooling there. The electricity table does not repeat this rule."
+    },
+    "amazon": {
+     "value": null,
+     "period": "2025, ended 2025-12-31",
+     "basis": null,
+     "ref": 16,
+     "note": "Amazon does not publish the amount."
+    },
+    "nvidia": {
+     "value": null,
+     "period": "FY2026, ended 2026-01-25",
+     "basis": null,
+     "ref": 17,
+     "note": "The report does not split data centers from offices and labs."
+    },
+    "meta": {
+     "value": 24523035,
+     "period": "2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 18,
+     "note": "Rented data centers are included, with 4,961,290 MWh."
+    },
+    "tesla": {
+     "value": null,
+     "period": null,
+     "basis": null,
+     "ref": null,
+     "note": "The impact report was not available to automated readers in December 2026."
+    }
+   }
+  },
+  {
+   "id": "research-development",
+   "name": "Research and development",
+   "unit": "USD/year",
+   "what": "Research and development cost in the last complete fiscal year, from the income statement.",
+   "caveat": "The fiscal years end on different dates. The companies do not put the same costs here. Microsoft, for example, includes infrastructure for AI training. Amazon has no such line.",
+   "values": {
+    "apple": {
+     "value": 45765000000,
+     "period": "FY2026, ended 2026-09-26",
+     "basis": "reported",
+     "ref": 0,
+     "note": null
+    },
+    "microsoft": {
+     "value": 35562000000,
+     "period": "FY2026, ended 2026-06-30",
+     "basis": "reported",
+     "ref": 1,
+     "note": null
+    },
+    "alphabet": {
+     "value": 61087000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 2,
+     "note": null
+    },
+    "amazon": {
+     "value": null,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": null,
+     "ref": 3,
+     "note": "The nearest line is \"Technology and infrastructure\", 108,521 million USD. It mixes development staff with the running cost of servers and data centers."
+    },
+    "nvidia": {
+     "value": 18497000000,
+     "period": "FY2026, ended 2026-01-25",
+     "basis": "reported",
+     "ref": 4,
+     "note": null
+    },
+    "meta": {
+     "value": 57372000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 5,
+     "note": null
+    },
+    "tesla": {
+     "value": 6411000000,
+     "period": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 6,
+     "note": null
+    }
+   }
+  },
+  {
+   "id": "floor-area-total",
+   "name": "Floor area, whole company",
+   "unit": "square feet",
+   "what": "All owned and leased floor area that Item 2 \"Properties\" of the annual report gives for the whole company.",
+   "caveat": "Only two of the seven filings give a total. Amazon is mostly warehouses, and Microsoft is mostly offices and data centers. The two dates differ by six months.",
+   "values": {
+    "apple": {
+     "value": null,
+     "period": "2026-09-26, end of FY2026",
+     "basis": null,
+     "ref": 0,
+     "note": "Item 2 gives no floor area."
+    },
+    "microsoft": {
+     "value": 112000000,
+     "period": "2026-06-30, end of FY2026",
+     "basis": "reported",
+     "ref": 1,
+     "note": "58 million owned and 54 million leased. The filing rounds to millions and does not split data centers."
+    },
+    "alphabet": {
+     "value": null,
+     "period": "2025-12-31, end of FY2025",
+     "basis": null,
+     "ref": 2,
+     "note": "Item 2 gives no floor area."
+    },
+    "amazon": {
+     "value": 819676000,
+     "period": "2025-12-31, end of FY2025",
+     "basis": "reported",
+     "ref": 3,
+     "note": "This is the sum of two totals in one table: 741,545,000 leased and 78,131,000 owned. Space that Amazon sublets is left out."
+    },
+    "nvidia": {
+     "value": null,
+     "period": "2026-01-25, end of FY2026",
+     "basis": null,
+     "ref": 4,
+     "note": "Item 2 gives floor area only for the headquarters."
+    },
+    "meta": {
+     "value": null,
+     "period": "2025-12-31, end of FY2025",
+     "basis": null,
+     "ref": 5,
+     "note": "Item 2 gives floor area only for the headquarters. It adds that Meta owns 30 data center locations."
+    },
+    "tesla": {
+     "value": null,
+     "period": "2025-12-31, end of FY2025",
+     "basis": null,
+     "ref": 6,
+     "note": "Item 2 lists eight main factories but gives no floor area."
+    }
+   }
+  },
+  {
+   "id": "floor-area-datacentres",
+   "name": "Floor area, data centers",
+   "unit": "square feet",
+   "what": "Owned and leased floor area that Item 2 \"Properties\" gives to data centers or to the cloud segment.",
+   "caveat": "No filing prints data centers alone. The Amazon figure is the AWS segment, which is only close to data centers.",
+   "values": {
+    "apple": {
+     "value": null,
+     "period": "2026-09-26, end of FY2026",
+     "basis": null,
+     "ref": 0,
+     "note": "Item 2 gives no floor area."
+    },
+    "microsoft": {
+     "value": null,
+     "period": "2026-06-30, end of FY2026",
+     "basis": null,
+     "ref": 1,
+     "note": "Item 2 does not split data centers from offices."
+    },
+    "alphabet": {
+     "value": null,
+     "period": "2025-12-31, end of FY2025",
+     "basis": null,
+     "ref": 2,
+     "note": "Item 2 gives no floor area."
+    },
+    "amazon": {
+     "value": 56839000,
+     "period": "2025-12-31, end of FY2025",
+     "basis": "reported",
+     "ref": 3,
+     "note": "AWS segment, not data centers alone. Sum of two figures in one table: 28,370,000 leased and 28,469,000 owned. Corporate facilities are left out."
+    },
+    "nvidia": {
+     "value": null,
+     "period": "2026-01-25, end of FY2026",
+     "basis": null,
+     "ref": 4,
+     "note": "Item 2 names data centers but gives no floor area for them."
+    },
+    "meta": {
+     "value": null,
+     "period": "2025-12-31, end of FY2025",
+     "basis": null,
+     "ref": 5,
+     "note": "Item 2 gives no floor area for data centers."
+    },
+    "tesla": {
+     "value": null,
+     "period": "2025-12-31, end of FY2025",
+     "basis": null,
+     "ref": 6,
+     "note": "Item 2 gives no floor area."
+    }
+   }
+  },
+  {
+   "id": "floor-area-headquarters",
+   "name": "Floor area, headquarters",
+   "unit": "square feet",
+   "what": "Owned and leased floor area that Item 2 \"Properties\" gives to the headquarters and the area around it.",
+   "caveat": "The areas are drawn differently: a county for Microsoft, the headquarters alone for NVIDIA, a campus and its surroundings for Meta. All figures are rounded.",
+   "values": {
+    "apple": {
+     "value": null,
+     "period": "2026-09-26, end of FY2026",
+     "basis": null,
+     "ref": 0,
+     "note": "Item 2 gives no floor area."
+    },
+    "microsoft": {
+     "value": 14000000,
+     "period": "2026-06-30, end of FY2026",
+     "basis": "reported",
+     "ref": 1,
+     "note": "All space in King County, Washington: about 12 million owned and 2 million leased."
+    },
+    "alphabet": {
+     "value": null,
+     "period": "2025-12-31, end of FY2025",
+     "basis": null,
+     "ref": 2,
+     "note": "Item 2 gives no floor area."
+    },
+    "amazon": {
+     "value": null,
+     "period": "2025-12-31, end of FY2025",
+     "basis": null,
+     "ref": 3,
+     "note": "Item 2 gives office space for North America only as a whole."
+    },
+    "nvidia": {
+     "value": 3000000,
+     "period": "2026-01-25, end of FY2026",
+     "basis": "reported",
+     "ref": 4,
+     "note": "Office and building space in Santa Clara, California."
+    },
+    "meta": {
+     "value": 10000000,
+     "period": "2025-12-31, end of FY2025",
+     "basis": "reported",
+     "ref": 5,
+     "note": "Menlo Park, California, and the area around it. About 2 million of this is empty."
+    },
+    "tesla": {
+     "value": null,
+     "period": "2025-12-31, end of FY2025",
+     "basis": null,
+     "ref": 6,
+     "note": "Item 2 gives no floor area."
+    }
+   }
+  },
+  {
+   "id": "cloud-regions",
+   "name": "Cloud regions",
+   "unit": "count",
+   "what": "Regions that the cloud provider states on its own infrastructure page.",
+   "caveat": "A region is not the same thing in each cloud. Azure prints only a lower limit and does not say if planned regions count. AWS and Google count regions in service.",
+   "values": {
+    "apple": {
+     "value": null,
+     "period": null,
+     "basis": null,
+     "ref": null,
+     "note": "This measure covers only the three large public clouds."
+    },
+    "microsoft": {
+     "value": 80,
+     "period": "Page read 2026-12-23",
+     "basis": "reported",
+     "ref": 22,
+     "note": "The page says \"80+\". The public region list has 60 names, and two of them carry a mark for \"coming soon\" or preview."
+    },
+    "alphabet": {
+     "value": 43,
+     "period": "Page updated 2026-12-17",
+     "basis": "reported",
+     "ref": 25,
+     "note": null
+    },
+    "amazon": {
+     "value": 40,
+     "period": "Page read 2026-12-23",
+     "basis": "reported",
+     "ref": 20,
+     "note": "AWS has announced one more region, in Saudi Arabia. It is not in this count."
+    },
+    "nvidia": {
+     "value": null,
+     "period": null,
+     "basis": null,
+     "ref": null,
+     "note": "This measure covers only the three large public clouds."
+    },
+    "meta": {
+     "value": null,
+     "period": null,
+     "basis": null,
+     "ref": null,
+     "note": "This measure covers only the three large public clouds."
+    },
+    "tesla": {
+     "value": null,
+     "period": null,
+     "basis": null,
+     "ref": null,
+     "note": "This measure covers only the three large public clouds."
+    }
+   }
+  },
+  {
+   "id": "cloud-zones",
+   "name": "Cloud availability zones",
+   "unit": "count",
+   "what": "Availability zones, or zones at Google, that the cloud provider states on its own page.",
+   "caveat": "The providers use the word zone in their own way. Google says that three of its regions still have zones that share a data center. Azure prints zones for each region but no total.",
+   "values": {
+    "apple": {
+     "value": null,
+     "period": null,
+     "basis": null,
+     "ref": null,
+     "note": "This measure covers only the three large public clouds."
+    },
+    "microsoft": {
+     "value": null,
+     "period": "Page updated 2026-10-13",
+     "basis": null,
+     "ref": 23,
+     "note": "Microsoft prints no total. A count of its region list gives 130 zones in 43 regions. Two of these regions carry a mark for \"coming soon\" or preview. In one more region, North Central US, some zones are in preview."
+    },
+    "alphabet": {
+     "value": 130,
+     "period": "Page updated 2026-12-17",
+     "basis": "reported",
+     "ref": 25,
+     "note": null
+    },
+    "amazon": {
+     "value": 127,
+     "period": "Page read 2026-12-23",
+     "basis": "reported",
+     "ref": 20,
+     "note": "AWS has announced four more zones. They are not in this count."
+    },
+    "nvidia": {
+     "value": null,
+     "period": null,
+     "basis": null,
+     "ref": null,
+     "note": "This measure covers only the three large public clouds."
+    },
+    "meta": {
+     "value": null,
+     "period": null,
+     "basis": null,
+     "ref": null,
+     "note": "This measure covers only the three large public clouds."
+    },
+    "tesla": {
+     "value": null,
+     "period": null,
+     "basis": null,
+     "ref": null,
+     "note": "This measure covers only the three large public clouds."
+    }
+   }
+  },
+  {
+   "id": "cloud-edge-sites",
+   "name": "Cloud edge sites",
+   "unit": "count",
+   "what": "Edge sites of the content delivery network or global network that the provider states on its own page.",
+   "caveat": "The three providers count different things, so this is a weak comparison. AWS counts points of presence, and one city can have many. Azure counts Front Door locations. Google counts network edge locations.",
+   "values": {
+    "apple": {
+     "value": null,
+     "period": null,
+     "basis": null,
+     "ref": null,
+     "note": "This measure covers only the three large public clouds."
+    },
+    "microsoft": {
+     "value": 192,
+     "period": "Page updated 2025-09-25",
+     "basis": "reported",
+     "ref": 24,
+     "note": "Azure Front Door only, in 109 cities. The page is more than a year old."
+    },
+    "alphabet": {
+     "value": 200,
+     "period": "Page updated 2026-12-17",
+     "basis": "reported",
+     "ref": 25,
+     "note": "The page says \"200+\"."
+    },
+    "amazon": {
+     "value": 750,
+     "period": "Page read 2026-12-23",
+     "basis": "reported",
+     "ref": 21,
+     "note": "The page says \"750+\" for CloudFront. It gives a further 1,140+ small sites inside the networks of internet providers."
+    },
+    "nvidia": {
+     "value": null,
+     "period": null,
+     "basis": null,
+     "ref": null,
+     "note": "This measure covers only the three large public clouds."
+    },
+    "meta": {
+     "value": null,
+     "period": null,
+     "basis": null,
+     "ref": null,
+     "note": "This measure covers only the three large public clouds."
+    },
+    "tesla": {
+     "value": null,
+     "period": null,
+     "basis": null,
+     "ref": null,
+     "note": "This measure covers only the three large public clouds."
+    }
+   }
+  },
+  {
+   "id": "employees",
+   "name": "Employees",
+   "unit": "people",
+   "what": "Employees that the annual report gives at the end of the fiscal year.",
+   "caveat": "Apple counts full-time equivalents, Microsoft counts full-time staff, and Amazon counts full-time and part-time staff. Alphabet and Amazon describe contractors as a separate group. The dates differ by almost nine months.",
+   "values": {
+    "apple": {
+     "value": 167000,
+     "period": "2026-09-26, end of FY2026",
+     "basis": "reported",
+     "ref": 0,
+     "note": "About; full-time equivalents."
+    },
+    "microsoft": {
+     "value": 223000,
+     "period": "2026-06-30, end of FY2026",
+     "basis": "reported",
+     "ref": 1,
+     "note": "About; full-time staff."
+    },
+    "alphabet": {
+     "value": 190820,
+     "period": "2025-12-31, end of FY2025",
+     "basis": "reported",
+     "ref": 2,
+     "note": null
+    },
+    "amazon": {
+     "value": 1576000,
+     "period": "2025-12-31, end of FY2025",
+     "basis": "reported",
+     "ref": 3,
+     "note": "About; full-time and part-time staff."
+    },
+    "nvidia": {
+     "value": 42000,
+     "period": "2026-01-25, end of FY2026",
+     "basis": "reported",
+     "ref": 4,
+     "note": "About."
+    },
+    "meta": {
+     "value": 78865,
+     "period": "2025-12-31, end of FY2025",
+     "basis": "reported",
+     "ref": 5,
+     "note": null
+    },
+    "tesla": {
+     "value": 134785,
+     "period": "2025-12-31, end of FY2025",
+     "basis": "reported",
+     "ref": 6,
+     "note": null
+    }
+   }
+  }
+ ],
+ "recommended": {
+  "ground": "property-net-autumn-2026",
+  "why": "All seven companies report this line under the same accounting rules, and the dates are within 30 days of each other. It shows what stands on the ground, not what was bought in one year. The annual-report version (property-net) has the same definition, but its dates differ by almost nine months: it puts Microsoft above Alphabet, and the same-date figures put Alphabet above Microsoft. If the drawing must use annual reports only, use property-net. Limits: data centers under operating leases and suppliers are missing, and Amazon warehouses and Tesla factories are included. Amazon has about 26 times the amount of NVIDIA, so make the area of the ground proportional, not the side."
+ },
+ "refs": [
+  {
+   "title": "Apple Form 10-K, fiscal year 2026",
+   "publisher": "Apple",
+   "url": "https://s2.q4cdn.com/470004039/files/doc_earnings/2026/q4/filing/10K-Q4-2026-as-filed.pdf",
+   "kind": "filing",
+   "date": "2026-11",
+   "supports": "Purchases, property, research cost and employees of fiscal year 2026",
+   "opened": true
+  },
+  {
+   "title": "Microsoft Form 10-K, fiscal year 2026 (Word file)",
+   "publisher": "Microsoft",
+   "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/MSFT_FY26Q4_10K.docx",
+   "kind": "filing",
+   "date": "2026-07",
+   "supports": "Purchases, property, servers, research cost, floor area and employees of fiscal year 2026",
+   "opened": true
+  },
+  {
+   "title": "Alphabet 2025 Annual Report with Form 10-K",
+   "publisher": "Alphabet",
+   "url": "https://s206.q4cdn.com/479360582/files/doc_financials/2025/Alphabet-GOOG-_AR_2025_WO2_TRD_WR.pdf",
+   "kind": "filing",
+   "date": "2026-02",
+   "supports": "Purchases, property, research cost and employees of 2025",
+   "opened": true
+  },
+  {
+   "title": "Amazon 2025 Annual Report with Form 10-K",
+   "publisher": "Amazon",
+   "url": "https://s2.q4cdn.com/299287126/files/doc_financials/2026/ar/Amazon-2025-Annual-Report.pdf",
+   "kind": "filing",
+   "date": "2026-02",
+   "supports": "Purchases, property, servers, floor area and employees of 2025",
+   "opened": true
+  },
+  {
+   "title": "NVIDIA Form 10-K, fiscal year 2026",
+   "publisher": "NVIDIA",
+   "url": "https://s201.q4cdn.com/141608511/files/doc_financials/2026/q4/10K-NVDA.pdf",
+   "kind": "filing",
+   "date": "2026-02",
+   "supports": "Purchases, property, research cost, floor area and employees of fiscal year 2026",
+   "opened": true
+  },
+  {
+   "title": "Meta Platforms Form 10-K, 2025",
+   "publisher": "Meta",
+   "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001326801/b919eb05-86d9-4412-a8ff-308be1afb070.pdf",
+   "kind": "filing",
+   "date": "2026-01",
+   "supports": "Purchases, property, servers, research cost, floor area and employees of 2025",
+   "opened": true
+  },
+  {
+   "title": "Tesla Form 10-K, 2025",
+   "publisher": "Tesla",
+   "url": "https://ir.tesla.com/_flysystem/s3/sec/000162828026003952/tsla-20251231-gen.pdf",
+   "kind": "filing",
+   "date": "2026-01",
+   "supports": "Purchases, property, research cost, factories and employees of 2025",
+   "opened": true
+  },
+  {
+   "title": "Microsoft results, first quarter of fiscal year 2027",
+   "publisher": "Microsoft",
+   "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast",
+   "kind": "filing",
+   "date": "2026-10",
+   "supports": "Property and equipment, net, on 30 September 2026",
+   "opened": true
+  },
+  {
+   "title": "Alphabet Form 10-Q, third quarter 2026",
+   "publisher": "Alphabet",
+   "url": "https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/GOOG-10-Q-Q3-2026.pdf",
+   "kind": "filing",
+   "date": "2026-10",
+   "supports": "Property and equipment, net, on 30 September 2026",
+   "opened": true
+  },
+  {
+   "title": "Amazon.com Announces Third Quarter Results",
+   "publisher": "Amazon",
+   "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx",
+   "kind": "filing",
+   "date": "2026-10",
+   "supports": "Property and equipment, net, on 30 September 2026",
+   "opened": true
+  },
+  {
+   "title": "NVIDIA Form 10-Q, third quarter of fiscal year 2027",
+   "publisher": "NVIDIA",
+   "url": "https://s201.q4cdn.com/141608511/files/content_files/5ee35d28-005e-4c9f-81b8-f84d23cec374.pdf",
+   "kind": "filing",
+   "date": "2026-12",
+   "supports": "Property and equipment, net, on 25 October 2026",
+   "opened": true
+  },
+  {
+   "title": "Meta Reports Third Quarter 2026 Results",
+   "publisher": "Meta",
+   "url": "https://s21.q4cdn.com/399680738/files/doc_news/Meta-Reports-Third-Quarter-2026-Results-2026.pdf",
+   "kind": "filing",
+   "date": "2026-10",
+   "supports": "Property and equipment, net, on 30 September 2026",
+   "opened": true
+  },
+  {
+   "title": "Tesla Form 10-Q, third quarter 2026",
+   "publisher": "Tesla",
+   "url": "https://ir.tesla.com/_flysystem/s3/sec/000162828026066775/tsla-20260930-gen.pdf",
+   "kind": "filing",
+   "date": "2026-10",
+   "supports": "Property, plant and equipment, net, on 30 September 2026",
+   "opened": true
+  },
+  {
+   "title": "Apple Environmental Progress Report 2026",
+   "publisher": "Apple",
+   "url": "https://www.apple.com/environment/pdf/Apple_Environmental_Progress_Report_2026.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Electricity use of own facilities and data centers, fiscal year 2025",
+   "opened": true
+  },
+  {
+   "title": "Microsoft 2026 Environmental Data Fact Sheet",
+   "publisher": "Microsoft",
+   "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
+   "kind": "report",
+   "date": "2026-07",
+   "supports": "Electricity use of the company, fiscal year 2025",
+   "opened": true
+  },
+  {
+   "title": "Google 2026 Environmental Report",
+   "publisher": "Google",
+   "url": "https://sustainability.google/files/google-2026-environmental-report.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Electricity use of the company and of its data centers in 2025",
+   "opened": true
+  },
+  {
+   "title": "2025 Amazon Sustainability Report",
+   "publisher": "Amazon",
+   "url": "https://sustainability.aboutamazon.com/2025-amazon-sustainability-report.pdf",
+   "kind": "report",
+   "date": "2026-07",
+   "supports": "The report gives no amount of electricity used",
+   "opened": true
+  },
+  {
+   "title": "NVIDIA Sustainability Report, fiscal year 2026",
+   "publisher": "NVIDIA",
+   "url": "https://images.nvidia.com/aem-dam/Solutions/documents/NVIDIA-Sustainability-Report-Fiscal-Year-2026.pdf",
+   "kind": "report",
+   "date": "2026-06",
+   "supports": "Electricity bought and made on site, fiscal year 2026",
+   "opened": true
+  },
+  {
+   "title": "Meta 2026 Sustainability Report",
+   "publisher": "Meta",
+   "url": "https://sustainability.atmeta.com/wp-content/uploads/2026/08/Meta-2026-Sustainability-Report.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Electricity use of the company and of its data centers in 2025",
+   "opened": true
+  },
+  {
+   "title": "Tesla company data page",
+   "publisher": "MoneyCare",
+   "url": "https://www.moneycare.io/en/platform/company/US88160R1014",
+   "kind": "press",
+   "date": "2026",
+   "supports": "Copied total of all energy used by Tesla in 2025",
+   "opened": true
+  },
+  {
+   "title": "AWS Global Infrastructure",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/about-aws/global-infrastructure/",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Number of regions and availability zones",
+   "opened": true
+  },
+  {
+   "title": "Amazon CloudFront features",
+   "publisher": "Amazon Web Services",
+   "url": "https://aws.amazon.com/cloudfront/features/",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Number of CloudFront points of presence",
+   "opened": true
+  },
+  {
+   "title": "Azure global infrastructure",
+   "publisher": "Microsoft",
+   "url": "https://azure.microsoft.com/en-us/explore/global-infrastructure",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Number of Azure regions and data centers",
+   "opened": true
+  },
+  {
+   "title": "List of Azure regions",
+   "publisher": "Microsoft",
+   "url": "https://learn.microsoft.com/en-us/azure/reliability/regions-list",
+   "kind": "docs",
+   "date": "2026-10",
+   "supports": "Availability zones for each public Azure region",
+   "opened": true
+  },
+  {
+   "title": "Azure Front Door edge locations by metro",
+   "publisher": "Microsoft",
+   "url": "https://learn.microsoft.com/en-us/azure/frontdoor/edge-locations-by-region",
+   "kind": "docs",
+   "date": "2025-09",
+   "supports": "Number of Azure Front Door edge locations",
+   "opened": true
+  },
+  {
+   "title": "Google Cloud locations",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/about/locations",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Number of regions, zones and network edge locations",
+   "opened": true
+  }
+ ]
+}

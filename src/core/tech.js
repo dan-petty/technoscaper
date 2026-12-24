@@ -1,0 +1,29 @@
+// The library of technologies: data/tech/*.json as one graph. A relation that one side states is known to both sides.
+const GROUPS = [['wireless', 'Wireless'], ['wired', 'Wired'], ['computing', 'Machines'], ['software', 'Protocols and software']];
+const OTHER = { earlier: 'later', later: 'earlier', madeOf: 'usedBy', usedBy: 'madeOf', instead: 'instead' };
+export { GROUPS };
+/** "1898 to 1940" or "since 1969". */
+export const years = x => (x.to ? `${x.from} to ${x.to}` : `since ${x.from}`);
+let lib;
+/** Returns a Map: id -> { id, name, generation, from, to, what, how, specs, quirks, places, medium, group, rel: { earlier: [items], ... }, refs: [{ title, publisher, url }] } */
+export function library(data) {
+  return (lib ??= (async () => {
+    const all = new Map(), files = await Promise.all([...GROUPS.map(g => g[0]), 'basics'].map(g => data(`tech/${g}`).then(d => [g, d], e => (console.warn(e.message), [g, { items: [], refs: [] }]))));
+    for (const [g, d] of files) for (const x of d.items) all.set(x.id, { ...x, group: x.group || g, quirks: x.quirks.map(q => ({ ...q, ref: d.refs[q.ref] })), refs: x.refs.map(i => d.refs[i]).filter(Boolean), rel: Object.fromEntries(Object.keys(OTHER).map(k => [k, new Set()])) });
+    const links = [...all.values()].flatMap(x => Object.entries(x.links).flatMap(([k, list]) => list.map(i => [x, k, all.get(i)]))).filter(l => l[2] && l[2] !== l[0]);
+    for (const [x, k, y] of links) x.rel[k].add(y); for (const [x, k, y] of links) y.rel[OTHER[k]].add(x); // what the item says itself comes first
+    for (const x of all.values()) for (const k in x.rel) { x.rel[k] = [...x.rel[k]]; if (k === 'earlier' || k === 'later') x.rel[k].sort((a, b) => a.from - b.from); }
+    return all;
+  })());
+}
+
+// Words that name a technology in other texts of this project, such as the parts of a company.
+const WORDS = {
+  kubernetes: /\bKubernetes\b/, containers: /\bcontainers\b/i, 'virtual-machine': /hypervisor|virtual machine/i, serverless: /serverless|\bLambda\b/i, git: /\bGit(Hub)?\b/, unix: /\b(Linux|Unix)\b/,
+  'relational-database': /MySQL|PostgreSQL|relational/i, 'distributed-database': /Spanner|DynamoDB|Cosmos DB|Cassandra|distributed database/i, 'event-log': /\bKafka\b/, consensus: /\b(Paxos|Raft|ZooKeeper|etcd)\b/, 'infrastructure-as-code': /Terraform|OpenTofu|infrastructure as code/i, 'service-mesh': /service mesh/i, opentelemetry: /OpenTelemetry/i, 'chaos-engineering': /chaos engineering/i,
+  'large-language-model': /language model|\b(Gemini|Llama|GPT|Copilot|Claude)\b/i, 'ai-agents': /\bAI agents?\b/, 'gpu-server': /\bGPUs?\b/, 'tensor-processor': /\bTPUs?\b|Trainium|Inferentia/, 'ai-rack': /NVL72/, 'nvme-ssd': /\bNVMe\b|\bSSDs?\b|flash storage/, 'helium-disk': /hard (disk|drive)s?/i, 'lto-tape': /tape (library|cartridge|storage)/i, 'open-compute-server': /Open Compute/, smartphone: /smartphone|\biPhone\b/,
+  'submarine-fiber-cable': /(undersea|submarine|subsea)[\w ]{0,20} cables?/i, 'hollow-core-fiber': /hollow[- ]core/i, 'wavelength-division-multiplexing': /\bWDM\b|wavelengths/i, 'coherent-optics': /coherent optic/i, infiniband: /InfiniBand/, 'fiber-ethernet': /\bEthernet\b/, 'cellular-5g': /\b5G\b/, 'starlink-leo': /Starlink|Kuiper|low (Earth )?orbit/i, 'direct-to-phone': /satellite[\w ,]{0,40}\bphones?\b/i,
+  'quic-http3': /\bQUIC\b|HTTP\/3/, bgp: /\bBGP\b/, dns: /\bDNS\b/, cdn: /\bCDNs?\b|content delivery|edge cache/i, 'battery-ups': /\bUPS\b/, 'hyperscale-hall': /hyperscale/i, 'immersion-cooling': /immersion/i,
+};
+/** Ids of the technologies that a text names. */
+export const mentions = text => Object.keys(WORDS).filter(id => WORDS[id].test(text));

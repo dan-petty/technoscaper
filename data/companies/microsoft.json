@@ -1,0 +1,3652 @@
+{
+ "id": "microsoft",
+ "name": "Microsoft",
+ "ticker": "MSFT",
+ "asOf": "2026-12-23",
+ "hq": {
+  "name": "Microsoft Redmond campus",
+  "city": "Redmond, Washington",
+  "lat": 47.6419,
+  "lon": -122.1272,
+  "ref": 0
+ },
+ "summary": "Microsoft runs a public cloud in more than 80 regions, and sells work software, Windows, games, LinkedIn and AI assistants on top of it.",
+ "components": [
+  {
+   "id": "electricity",
+   "name": "Electricity use",
+   "layer": "energy",
+   "what": "All the electricity that Microsoft used in one fiscal year, for datacenters, offices and other sites.",
+   "how": "Microsoft uses measured data where it has it, and estimates the rest from the capacity of a site. North America used more than half of the total.",
+   "icon": "transformer",
+   "size": {
+    "value": 37026353,
+    "unit": "MWh/year",
+    "measure": "electricity used by the whole company",
+    "asOf": "FY2025 (July 2024 to June 2025)",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 20901408,
+     "unit": "MWh/year",
+     "measure": "electricity used in North America",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 9975755,
+     "unit": "MWh/year",
+     "measure": "electricity used in Europe, Middle East and Africa",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 5487634,
+     "unit": "MWh/year",
+     "measure": "electricity used in Asia",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 29829540,
+     "unit": "MWh/year",
+     "measure": "electricity used by the whole company, one year earlier",
+     "asOf": "FY2024",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 422103,
+     "unit": "MWh/year",
+     "measure": "fuel burned (gas, diesel, propane, petrol), as energy",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "renewables",
+     "why": "most use has matching contracts"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "renewables",
+   "name": "Renewable power contracts",
+   "layer": "energy",
+   "what": "Long contracts for wind, solar and other renewable power. Microsoft sets the bought power against the power that it uses.",
+   "how": "Microsoft has signed contracts with more than 95 utilities and developers. The new plants deliver their power to public grids.",
+   "icon": "solar",
+   "size": {
+    "value": 34534392,
+    "unit": "MWh/year",
+    "measure": "renewable electricity matched with own use",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 40,
+     "unit": "GW",
+     "measure": "new renewable capacity under contract since 2020, in 26 countries",
+     "asOf": "2026-02",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 19,
+     "unit": "GW",
+     "measure": "part of the contracted capacity that is online",
+     "asOf": "2026-02",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 10.5,
+     "unit": "GW",
+     "measure": "framework agreement with Brookfield",
+     "asOf": "2026-02",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "crane-nuclear",
+   "name": "Crane nuclear plant contract",
+   "layer": "energy",
+   "what": "A 20-year contract for the output of a reactor in Pennsylvania, the former Three Mile Island Unit 1. The plant does not run yet.",
+   "how": "Constellation owns and restarts the plant. The US regulator finished its environmental review in September 2026. The target for the restart is 2027.",
+   "icon": "generator",
+   "size": {
+    "value": 835,
+    "unit": "MW",
+    "measure": "planned output of the reactor, not yet in operation",
+    "asOf": "2024-09",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Londonderry Township, Pennsylvania",
+     "lat": 40.2,
+     "lon": -76.6831,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "will match datacenter use"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "wan",
+   "name": "Global backbone (WAN)",
+   "layer": "network",
+   "what": "The private network that joins Microsoft datacenters to each other and to the internet. Traffic between Azure regions stays on it.",
+   "how": "Microsoft ran two backbones, one for internet traffic and one between datacenters. OneWAN merged them under one software-defined traffic controller. Traffic stays on the backbone as long as possible before it leaves.",
+   "icon": "router",
+   "size": {
+    "value": 500000,
+    "unit": "miles",
+    "measure": "length of the backbone (published as more than 500,000)",
+    "asOf": "2026-08",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 190,
+     "unit": "count",
+     "measure": "places where the network meets other networks (more than 190)",
+     "asOf": "2026-08",
+     "basis": "reported",
+     "ref": 5
+    },
+    {
+     "value": 4000,
+     "unit": "count",
+     "measure": "internet networks that exchange traffic with Microsoft (more than 4,000)",
+     "asOf": "2026-08",
+     "basis": "reported",
+     "ref": 5
+    },
+    {
+     "value": 4,
+     "unit": "Pbps",
+     "measure": "capacity of the wide area network (more than 4)",
+     "asOf": "2025-12",
+     "basis": "reported",
+     "ref": 7
+    },
+    {
+     "value": 18,
+     "unit": "Pbps",
+     "measure": "overall network capacity",
+     "asOf": "2025-12",
+     "basis": "reported",
+     "ref": 7
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "marea",
+     "why": "crosses the Atlantic on it"
+    },
+    {
+     "to": "amitie",
+     "why": "Microsoft is a co-owner"
+    },
+    {
+     "to": "hollow-core-fiber",
+     "why": "carries live customer traffic"
+    }
+   ],
+   "status": {
+    "url": "https://azure.status.microsoft/en-us/status/feed/",
+    "format": "rss",
+    "covers": "Azure service problems; the status page has a row for network infrastructure",
+    "cors": false
+   },
+   "refs": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "ai-wan",
+   "name": "AI WAN",
+   "layer": "network",
+   "what": "A separate fiber network that joins the Fairwater datacenters and other AI sites, so that they can work on one job.",
+   "how": "Part of the fiber is new. Microsoft bought other parts years ago and gave them a new use.",
+   "icon": "cable",
+   "size": {
+    "value": 120000,
+    "unit": "miles",
+    "measure": "fiber in the dedicated AI network",
+    "asOf": "2025-11",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "fairwater",
+     "why": "joins the two sites"
+    }
+   ],
+   "status": null,
+   "refs": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "hollow-core-fiber",
+   "name": "Hollow-core fiber",
+   "layer": "network",
+   "what": "Fiber that guides light through air instead of glass. Signals arrive about one third sooner.",
+   "how": "Microsoft designs and makes this fiber. With it, two datacenters can have a 180 km fiber route instead of 120 km for the same delay.",
+   "icon": "cable",
+   "size": {
+    "value": 9300,
+    "unit": "miles",
+    "measure": "hollow-core fiber deployed (published as 15,000 km, about 9,300 miles)",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 12
+   },
+   "more": [
+    {
+     "value": 15000,
+     "unit": "km",
+     "measure": "hollow-core fiber deployed",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 12
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    12
+   ]
+  },
+  {
+   "id": "marea",
+   "name": "MAREA cable",
+   "layer": "network",
+   "what": "A submarine cable across the Atlantic, from Virginia Beach to Bilbao. Microsoft built it together with Facebook and Telxius.",
+   "how": "The cable has an open design. It works with network equipment from many makers, so upgrades are easier and cheaper.",
+   "icon": "cable",
+   "size": {
+    "value": 4000,
+    "unit": "miles",
+    "measure": "length of the cable (published as more than 4,000)",
+    "asOf": "2017-09",
+    "basis": "reported",
+    "ref": 13
+   },
+   "more": [
+    {
+     "value": 6600,
+     "unit": "km",
+     "measure": "length of the cable",
+     "asOf": "2017-09",
+     "basis": "reported",
+     "ref": 13
+    },
+    {
+     "value": 160,
+     "unit": "Tbps",
+     "measure": "capacity of the cable at completion",
+     "asOf": "2017-09",
+     "basis": "reported",
+     "ref": 13
+    }
+   ],
+   "places": [
+    {
+     "name": "Virginia Beach, Virginia",
+     "lat": 36.85,
+     "lon": -75.9778,
+     "kind": "cable-landing"
+    },
+    {
+     "name": "Bilbao, Spain",
+     "lat": 43.263,
+     "lon": -2.935,
+     "kind": "cable-landing"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    13,
+    5
+   ]
+  },
+  {
+   "id": "amitie",
+   "name": "Amitié cable",
+   "layer": "network",
+   "what": "A submarine cable from Massachusetts to England and France. The owners are Aqua Comms, Meta, Microsoft and Vodafone.",
+   "how": "It has 16 fiber pairs. A branching unit in the ocean lets the owners switch single wavelengths.",
+   "icon": "cable",
+   "size": {
+    "value": 4215,
+    "unit": "miles",
+    "measure": "length of the cable system",
+    "asOf": "2023-07",
+    "basis": "reported",
+    "ref": 14
+   },
+   "more": [
+    {
+     "value": 6783,
+     "unit": "km",
+     "measure": "length of the cable system",
+     "asOf": "2023-07",
+     "basis": "reported",
+     "ref": 14
+    },
+    {
+     "value": 400,
+     "unit": "Tbps",
+     "measure": "capacity of the cable system",
+     "asOf": "2023-07",
+     "basis": "reported",
+     "ref": 14
+    }
+   ],
+   "places": [
+    {
+     "name": "Lynn, Massachusetts",
+     "lat": 42.4667,
+     "lon": -70.95,
+     "kind": "cable-landing"
+    },
+    {
+     "name": "Widemouth Bay, England",
+     "lat": 50.79,
+     "lon": -4.555,
+     "kind": "cable-landing"
+    },
+    {
+     "name": "Le Porge, France",
+     "lat": 44.8736,
+     "lon": -1.0908,
+     "kind": "cable-landing"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    14
+   ]
+  },
+  {
+   "id": "front-door",
+   "name": "Azure Front Door",
+   "layer": "network",
+   "what": "The edge network that receives web requests near the user. It keeps copies of content, filters attacks and sends requests on to the application.",
+   "how": "Each edge server loads customer settings into several worker processes. After two outages in October 2025, a separate test process tries each new setting first, and tenants are split into small cells.",
+   "icon": "globe",
+   "size": {
+    "value": 210,
+    "unit": "count",
+    "measure": "edge sites (published as more than 210)",
+    "asOf": "2026-03",
+    "basis": "reported",
+    "ref": 18
+   },
+   "more": [
+    {
+     "value": 192,
+     "unit": "count",
+     "measure": "edge locations in the public list, in 109 metro cities",
+     "asOf": "2025-09",
+     "basis": "reported",
+     "ref": 16
+    }
+   ],
+   "places": [
+    {
+     "name": "London",
+     "lat": 51.5074,
+     "lon": -0.1278,
+     "kind": "edge"
+    },
+    {
+     "name": "Frankfurt",
+     "lat": 50.1109,
+     "lon": 8.6821,
+     "kind": "edge"
+    },
+    {
+     "name": "Dubai",
+     "lat": 25.2048,
+     "lon": 55.2708,
+     "kind": "edge"
+    },
+    {
+     "name": "Lagos",
+     "lat": 6.5244,
+     "lon": 3.3792,
+     "kind": "edge"
+    },
+    {
+     "name": "Nairobi",
+     "lat": -1.2921,
+     "lon": 36.8219,
+     "kind": "edge"
+    },
+    {
+     "name": "Mumbai",
+     "lat": 19.076,
+     "lon": 72.8777,
+     "kind": "edge"
+    },
+    {
+     "name": "Singapore",
+     "lat": 1.3521,
+     "lon": 103.8198,
+     "kind": "edge"
+    },
+    {
+     "name": "Hong Kong",
+     "lat": 22.3193,
+     "lon": 114.1694,
+     "kind": "edge"
+    },
+    {
+     "name": "Tokyo",
+     "lat": 35.6762,
+     "lon": 139.6503,
+     "kind": "edge"
+    },
+    {
+     "name": "Sydney",
+     "lat": -33.8688,
+     "lon": 151.2093,
+     "kind": "edge"
+    },
+    {
+     "name": "São Paulo",
+     "lat": -23.5505,
+     "lon": -46.6333,
+     "kind": "edge"
+    },
+    {
+     "name": "Miami, Florida",
+     "lat": 25.7617,
+     "lon": -80.1918,
+     "kind": "edge"
+    },
+    {
+     "name": "Dallas, Texas",
+     "lat": 32.7767,
+     "lon": -96.797,
+     "kind": "edge"
+    },
+    {
+     "name": "Los Angeles, California",
+     "lat": 34.0522,
+     "lon": -118.2437,
+     "kind": "edge"
+    },
+    {
+     "name": "Seattle, Washington",
+     "lat": 47.6062,
+     "lon": -122.3321,
+     "kind": "edge"
+    }
+   ],
+   "links": [
+    {
+     "to": "wan",
+     "why": "private path to Azure regions"
+    }
+   ],
+   "status": {
+    "url": "https://azure.status.microsoft/en-us/status/feed/",
+    "format": "rss",
+    "covers": "Azure incidents, including Front Door",
+    "cors": false
+   },
+   "refs": [
+    15,
+    16,
+    17,
+    18,
+    19
+   ]
+  },
+  {
+   "id": "azure-regions",
+   "name": "Azure regions and zones",
+   "layer": "sites",
+   "what": "Groups of datacenters where customers can run Azure services. Many regions have three or more availability zones.",
+   "how": "Each zone has its own power, cooling and network, and zones are usually less than 100 km apart. A change goes to canary regions first. Microsoft then aims to update one zone of a region at a time.",
+   "icon": "cloud",
+   "size": {
+    "value": 80,
+    "unit": "count",
+    "measure": "Azure regions (published as more than 80)",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 20
+   },
+   "more": [
+    {
+     "value": 500,
+     "unit": "count",
+     "measure": "datacenters (published as more than 500)",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 20
+    },
+    {
+     "value": 34,
+     "unit": "count",
+     "measure": "countries with an Azure region",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 20
+    },
+    {
+     "value": 88,
+     "unit": "count",
+     "measure": "datacenters added in the fiscal year",
+     "asOf": "FY2026 (July 2025 to June 2026)",
+     "basis": "reported",
+     "ref": 24
+    },
+    {
+     "value": 1,
+     "unit": "GW",
+     "measure": "capacity added in the last quarter of the fiscal year",
+     "asOf": "2026-06",
+     "basis": "reported",
+     "ref": 25
+    }
+   ],
+   "places": [
+    {
+     "name": "Austria East (Vienna)",
+     "lat": 48.2082,
+     "lon": 16.3738,
+     "kind": "region"
+    },
+    {
+     "name": "Belgium Central (Brussels)",
+     "lat": 50.8503,
+     "lon": 4.3517,
+     "kind": "region"
+    },
+    {
+     "name": "Canada Central (Toronto)",
+     "lat": 43.6532,
+     "lon": -79.3832,
+     "kind": "region"
+    },
+    {
+     "name": "Central India (Pune)",
+     "lat": 18.5204,
+     "lon": 73.8567,
+     "kind": "region"
+    },
+    {
+     "name": "Chile Central (Santiago)",
+     "lat": -33.4489,
+     "lon": -70.6693,
+     "kind": "region"
+    },
+    {
+     "name": "Denmark East (Copenhagen)",
+     "lat": 55.6761,
+     "lon": 12.5683,
+     "kind": "region"
+    },
+    {
+     "name": "East Asia (Hong Kong)",
+     "lat": 22.3193,
+     "lon": 114.1694,
+     "kind": "region"
+    },
+    {
+     "name": "France Central (Paris)",
+     "lat": 48.8566,
+     "lon": 2.3522,
+     "kind": "region"
+    },
+    {
+     "name": "Germany West Central (Frankfurt)",
+     "lat": 50.1109,
+     "lon": 8.6821,
+     "kind": "region"
+    },
+    {
+     "name": "India South Central (Hyderabad)",
+     "lat": 17.385,
+     "lon": 78.4867,
+     "kind": "region"
+    },
+    {
+     "name": "Indonesia Central (Jakarta)",
+     "lat": -6.2088,
+     "lon": 106.8456,
+     "kind": "region"
+    },
+    {
+     "name": "Italy North (Milan)",
+     "lat": 45.4642,
+     "lon": 9.19,
+     "kind": "region"
+    },
+    {
+     "name": "Japan West (Osaka)",
+     "lat": 34.6937,
+     "lon": 135.5023,
+     "kind": "region"
+    },
+    {
+     "name": "Korea Central (Seoul)",
+     "lat": 37.5665,
+     "lon": 126.978,
+     "kind": "region"
+    },
+    {
+     "name": "Malaysia West (Kuala Lumpur)",
+     "lat": 3.139,
+     "lon": 101.6869,
+     "kind": "region"
+    },
+    {
+     "name": "New Zealand North (Auckland)",
+     "lat": -36.8485,
+     "lon": 174.7633,
+     "kind": "region"
+    },
+    {
+     "name": "Poland Central (Warsaw)",
+     "lat": 52.2297,
+     "lon": 21.0122,
+     "kind": "region"
+    },
+    {
+     "name": "Qatar Central (Doha)",
+     "lat": 25.2854,
+     "lon": 51.531,
+     "kind": "region"
+    },
+    {
+     "name": "South Africa North (Johannesburg)",
+     "lat": -26.2041,
+     "lon": 28.0473,
+     "kind": "region"
+    },
+    {
+     "name": "South India (Chennai)",
+     "lat": 13.0827,
+     "lon": 80.2707,
+     "kind": "region"
+    },
+    {
+     "name": "Southeast Asia (Singapore)",
+     "lat": 1.3521,
+     "lon": 103.8198,
+     "kind": "region"
+    },
+    {
+     "name": "Spain Central (Madrid)",
+     "lat": 40.4168,
+     "lon": -3.7038,
+     "kind": "region"
+    },
+    {
+     "name": "Sweden Central (Gävle)",
+     "lat": 60.6747,
+     "lon": 17.1417,
+     "kind": "region"
+    },
+    {
+     "name": "Switzerland North (Zurich)",
+     "lat": 47.3769,
+     "lon": 8.5417,
+     "kind": "region"
+    },
+    {
+     "name": "Taiwan North (Taipei)",
+     "lat": 25.033,
+     "lon": 121.5654,
+     "kind": "region"
+    },
+    {
+     "name": "UAE North (Dubai)",
+     "lat": 25.2048,
+     "lon": 55.2708,
+     "kind": "region"
+    },
+    {
+     "name": "UK South (London)",
+     "lat": 51.5074,
+     "lon": -0.1278,
+     "kind": "region"
+    },
+    {
+     "name": "West India (Mumbai)",
+     "lat": 19.076,
+     "lon": 72.8777,
+     "kind": "region"
+    },
+    {
+     "name": "West US 3 (Phoenix)",
+     "lat": 33.4484,
+     "lon": -112.074,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "wan",
+     "why": "joins the regions"
+    },
+    {
+     "to": "electricity",
+     "why": "power for the datacenters"
+    }
+   ],
+   "status": {
+    "url": "https://azure.status.microsoft/en-us/status",
+    "format": "page",
+    "covers": "State of each Azure service in each region",
+    "cors": false
+   },
+   "refs": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ]
+  },
+  {
+   "id": "dc-boydton",
+   "name": "Boydton datacenters",
+   "layer": "sites",
+   "what": "Datacenters that Microsoft owns and operates in the Boydton, Virginia area. This is the largest user of electricity in the Microsoft list of locations.",
+   "how": null,
+   "icon": "datahall",
+   "size": {
+    "value": 3113847,
+    "unit": "MWh/year",
+    "measure": "electricity used by owned datacenters at this location",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Boydton, Virginia",
+     "lat": 36.6681,
+     "lon": -78.3889,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "part of the reported use"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "dc-des-moines",
+   "name": "Des Moines datacenters",
+   "layer": "sites",
+   "what": "Datacenters that Microsoft owns and operates in the Des Moines, Iowa area. This is the second largest user of electricity in the Microsoft list of locations.",
+   "how": null,
+   "icon": "datahall",
+   "size": {
+    "value": 2152335,
+    "unit": "MWh/year",
+    "measure": "electricity used by owned datacenters at this location",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Des Moines, Iowa",
+     "lat": 41.5868,
+     "lon": -93.625,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "part of the reported use"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "dc-san-antonio",
+   "name": "San Antonio datacenters",
+   "layer": "sites",
+   "what": "Datacenters that Microsoft owns and operates in the San Antonio, Texas area. More than three quarters of the water that they take is not drinking water.",
+   "how": null,
+   "icon": "datahall",
+   "size": {
+    "value": 1440710,
+    "unit": "MWh/year",
+    "measure": "electricity used by owned datacenters at this location",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "San Antonio, Texas",
+     "lat": 29.4241,
+     "lon": -98.4936,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "part of the reported use"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "dc-quincy",
+   "name": "Quincy datacenters",
+   "layer": "sites",
+   "what": "Datacenters that Microsoft owns and operates in the Quincy, Washington area. About three quarters of the water that they take is not drinking water.",
+   "how": null,
+   "icon": "datahall",
+   "size": {
+    "value": 1381569,
+    "unit": "MWh/year",
+    "measure": "electricity used by owned datacenters at this location",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Quincy, Washington",
+     "lat": 47.2419,
+     "lon": -119.8522,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "part of the reported use"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "dc-dublin",
+   "name": "Dublin datacenters",
+   "layer": "sites",
+   "what": "Datacenters that Microsoft owns and operates in the Dublin, Ireland area. This is the largest location in Europe by electricity use.",
+   "how": null,
+   "icon": "datahall",
+   "size": {
+    "value": 1308581,
+    "unit": "MWh/year",
+    "measure": "electricity used by owned datacenters at this location",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Dublin, Ireland",
+     "lat": 53.3498,
+     "lon": -6.2603,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "part of the reported use"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "dc-hollands-kroon",
+   "name": "Hollands Kroon datacenters",
+   "layer": "sites",
+   "what": "Datacenters that Microsoft owns and operates in the Hollands Kroon, Netherlands area. It uses almost as much electricity as Dublin.",
+   "how": null,
+   "icon": "datahall",
+   "size": {
+    "value": 1291170,
+    "unit": "MWh/year",
+    "measure": "electricity used by owned datacenters at this location",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Hollands Kroon, Netherlands",
+     "lat": 52.8667,
+     "lon": 4.8167,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "part of the reported use"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "fairwater",
+   "name": "Fairwater AI datacenters",
+   "layer": "sites",
+   "what": "Datacenters that work as one large AI computer. The first two sites are in Wisconsin and in Atlanta.",
+   "how": "Racks use about 140 kW each and have liquid cooling. The building has two floors, so that cables between GPUs stay short. The first Wisconsin facility is in full operation since June 2026, and a second one is due in 2028.",
+   "icon": "datahall",
+   "size": {
+    "value": 1200000,
+    "unit": "square feet",
+    "measure": "floor area of the three buildings in Wisconsin",
+    "asOf": "2025-09",
+    "basis": "reported",
+    "ref": 27
+   },
+   "more": [
+    {
+     "value": 315,
+     "unit": "acres",
+     "measure": "land of the Wisconsin site",
+     "asOf": "2025-09",
+     "basis": "reported",
+     "ref": 27
+    },
+    {
+     "value": 140,
+     "unit": "kW",
+     "measure": "power for each rack (about)",
+     "asOf": "2025-11",
+     "basis": "reported",
+     "ref": 11
+    },
+    {
+     "value": 550,
+     "unit": "count",
+     "measure": "full-time staff at the first Wisconsin facility (nearly)",
+     "asOf": "2026-06",
+     "basis": "reported",
+     "ref": 28
+    }
+   ],
+   "places": [
+    {
+     "name": "Mount Pleasant, Wisconsin",
+     "lat": 42.7258,
+     "lon": -87.8919,
+     "kind": "cluster"
+    },
+    {
+     "name": "Atlanta, Georgia",
+     "lat": 33.749,
+     "lon": -84.388,
+     "kind": "cluster"
+    }
+   ],
+   "links": [
+    {
+     "to": "gpu-racks",
+     "why": "one cluster of these racks"
+    },
+    {
+     "to": "ai-wan",
+     "why": "link to other AI sites"
+    },
+    {
+     "to": "sonic",
+     "why": "switches run this system"
+    }
+   ],
+   "status": null,
+   "refs": [
+    27,
+    28,
+    11,
+    10
+   ]
+  },
+  {
+   "id": "hq-campus",
+   "name": "Redmond headquarters",
+   "layer": "sites",
+   "what": "The head office of Microsoft, with offices and laboratories east of Seattle.",
+   "how": "Microsoft owns about 520 acres of land here. In King County it owns about 12 million square feet of space and rents about 2 million more.",
+   "icon": "building",
+   "size": {
+    "value": 14000000,
+    "unit": "square feet",
+    "measure": "space in King County, Washington, owned and rented (approximately)",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 112000000,
+     "unit": "square feet",
+     "measure": "space of the whole company, all countries, owned and rented",
+     "asOf": "2026-06",
+     "basis": "reported",
+     "ref": 0
+    },
+    {
+     "value": 520,
+     "unit": "acres",
+     "measure": "land owned at the headquarters (approximately)",
+     "asOf": "2026-06",
+     "basis": "reported",
+     "ref": 0
+    }
+   ],
+   "places": [
+    {
+     "name": "Redmond, Washington",
+     "lat": 47.6419,
+     "lon": -122.1272,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "maia",
+   "name": "Maia AI chips",
+   "layer": "hardware",
+   "what": "Microsoft’s own chips that run AI models after training. Maia 200 serves Copilot today, and Maia 300 is due in 2027.",
+   "how": "TSMC makes Maia 200 on a 3 nm process with 216 GB of fast memory. The chips talk over standard Ethernet. A Maia 300 rack will hold 96 chips.",
+   "icon": "chip",
+   "size": null,
+   "more": [
+    {
+     "value": 6144,
+     "unit": "count",
+     "measure": "accelerators in the largest Maia 200 cluster design",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 29
+    },
+    {
+     "value": 750,
+     "unit": "W",
+     "measure": "power limit of one Maia 200 chip",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 29
+    },
+    {
+     "value": 167,
+     "unit": "kW",
+     "measure": "power limit of one Maia 300 rack, planned",
+     "asOf": "2026-10",
+     "basis": "reported",
+     "ref": 30
+    }
+   ],
+   "places": [
+    {
+     "name": "Des Moines, Iowa",
+     "lat": 41.5868,
+     "lon": -93.625,
+     "kind": "region"
+    },
+    {
+     "name": "Phoenix, Arizona",
+     "lat": 33.4484,
+     "lon": -112.074,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "azure-regions",
+     "why": "first in Iowa and Arizona"
+    }
+   ],
+   "status": null,
+   "refs": [
+    29,
+    30,
+    31,
+    32
+   ]
+  },
+  {
+   "id": "cobalt",
+   "name": "Cobalt processors",
+   "layer": "hardware",
+   "what": "Microsoft’s own Arm processors for general cloud work, such as web services and databases.",
+   "how": "Cobalt 200 has 132 Arm Neoverse V3 cores, and TSMC makes it on a 3 nm process. Azure Boost handles network and storage for its virtual machines.",
+   "icon": "chip",
+   "size": {
+    "value": 14,
+    "unit": "count",
+    "measure": "Azure regions with Cobalt 200 virtual machines",
+    "asOf": "2026-11",
+    "basis": "reported",
+    "ref": 33
+   },
+   "more": [
+    {
+     "value": 132,
+     "unit": "count",
+     "measure": "cores in one Cobalt 200 processor",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 33
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "azure-boost",
+     "why": "network and storage work"
+    }
+   ],
+   "status": null,
+   "refs": [
+    33
+   ]
+  },
+  {
+   "id": "azure-boost",
+   "name": "Azure Boost",
+   "layer": "hardware",
+   "what": "Cards and software in the server that take over network and storage work. The main processor stays free for customers.",
+   "how": "Storage work runs on a programmable chip (FPGA), and a Microsoft network adapter moves the traffic. A separate Cerberus chip checks the firmware. New servers also get a security module of Microsoft design that protects keys.",
+   "icon": "server",
+   "size": {
+    "value": 50,
+    "unit": "%",
+    "measure": "share of the Azure fleet that has Azure Boost (approximately)",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 35
+   },
+   "more": [
+    {
+     "value": 400,
+     "unit": "Gbps",
+     "measure": "network speed of the largest virtual machines",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 35
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "azure-host",
+     "why": "takes work from the host"
+    }
+   ],
+   "status": null,
+   "refs": [
+    34,
+    35,
+    36
+   ]
+  },
+  {
+   "id": "gpu-racks",
+   "name": "NVIDIA GPU racks",
+   "layer": "hardware",
+   "what": "Racks of NVIDIA GPUs that train and run AI models for Microsoft, OpenAI and Azure customers.",
+   "how": "One GB200 or GB300 rack joins 72 GPUs with NVLink. InfiniBand or 800 Gbps Ethernet joins the racks to larger clusters.",
+   "icon": "rack",
+   "size": null,
+   "more": [
+    {
+     "value": 4600,
+     "unit": "count",
+     "measure": "GPUs in the first large GB300 cluster (more than 4,600)",
+     "asOf": "2025-10",
+     "basis": "reported",
+     "ref": 96
+    },
+    {
+     "value": 72,
+     "unit": "count",
+     "measure": "GPUs in one rack",
+     "asOf": "2025-11",
+     "basis": "reported",
+     "ref": 11
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    37,
+    11,
+    27,
+    96
+   ]
+  },
+  {
+   "id": "azure-host",
+   "name": "Azure hosts and allocator",
+   "layer": "platform",
+   "what": "The software that turns servers into virtual machines. The Protean service, described in 2020, picks a server for each new machine.",
+   "how": "Each server runs Hyper-V on a small Windows edition called Cloud Host. In the 2020 paper, one Protean instance looks after a whole zone. The OpenHCL layer, in Rust, runs inside a guest and has public source code.",
+   "icon": "server",
+   "size": {
+    "value": 2000000,
+    "unit": "machines",
+    "measure": "servers in the Azure fleet (published as more than 2 million)",
+    "asOf": "2020-11",
+    "basis": "reported",
+    "ref": 39
+   },
+   "more": [
+    {
+     "value": 5000000,
+     "unit": "count",
+     "measure": "new virtual machines each day (more than 5 million)",
+     "asOf": "2020-11",
+     "basis": "reported",
+     "ref": 39
+    },
+    {
+     "value": 100000,
+     "unit": "machines",
+     "measure": "servers in a large zone",
+     "asOf": "2020-11",
+     "basis": "reported",
+     "ref": 39
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "windows",
+     "why": "host system is small Windows"
+    },
+    {
+     "to": "azure-boost",
+     "why": "network and storage offload"
+    }
+   ],
+   "status": {
+    "url": "https://azure.status.microsoft/en-us/status/feed/",
+    "format": "rss",
+    "covers": "Azure incidents, including Virtual Machines",
+    "cors": false
+   },
+   "refs": [
+    38,
+    39,
+    40,
+    41,
+    42
+   ]
+  },
+  {
+   "id": "service-fabric",
+   "name": "Service Fabric",
+   "layer": "platform",
+   "what": "A platform that runs small services on a group of servers, and restarts or moves them after a failure. Azure SQL Database and Cosmos DB run on it.",
+   "how": "The 2018 paper describes servers in a ring that watch their neighbours to find failures. The platform can keep service data on the same servers, with several copies.",
+   "icon": "container",
+   "size": {
+    "value": 160000,
+    "unit": "machines",
+    "measure": "servers that ran Service Fabric at Microsoft (over 160,000)",
+    "asOf": "2018-04",
+    "basis": "reported",
+    "ref": 43
+   },
+   "more": [
+    {
+     "value": 2500000,
+     "unit": "cores",
+     "measure": "processor cores that ran Service Fabric (over 2.5 million)",
+     "asOf": "2018-04",
+     "basis": "reported",
+     "ref": 43
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": {
+    "url": "https://azure.status.microsoft/en-us/status/feed/",
+    "format": "rss",
+    "covers": "Azure incidents, including Service Fabric",
+    "cors": false
+   },
+   "refs": [
+    43,
+    44,
+    45
+   ]
+  },
+  {
+   "id": "azure-storage",
+   "name": "Azure Storage",
+   "layer": "platform",
+   "what": "Stores files, disks, tables and queues. Many Azure services keep their data here.",
+   "how": "The 2011 paper describes groups of racks, in which a stream layer writes three copies of the data and a partition layer finds the objects. On 13 December 2026 a fault in an agent on the servers made part of the storage unavailable in several regions. The review of this incident is still preliminary.",
+   "icon": "database",
+   "size": null,
+   "more": [
+    {
+     "value": 70,
+     "unit": "%",
+     "measure": "share of Azure traffic that used RDMA (around)",
+     "asOf": "2023-02",
+     "basis": "reported",
+     "ref": 47
+    },
+    {
+     "value": 70,
+     "unit": "PB",
+     "measure": "raw storage in production, first years of the service",
+     "asOf": "2011-10",
+     "basis": "reported",
+     "ref": 46
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "azure-regions",
+     "why": "stamps in the regions"
+    }
+   ],
+   "status": {
+    "url": "https://azure.status.microsoft/en-us/status/feed/",
+    "format": "rss",
+    "covers": "Azure incidents, including Storage",
+    "cors": false
+   },
+   "refs": [
+    46,
+    47,
+    9
+   ]
+  },
+  {
+   "id": "cosmos-db",
+   "name": "Azure Cosmos DB",
+   "layer": "platform",
+   "what": "A database that keeps copies of the data in many regions. Teams, Copilot and GitHub use it.",
+   "how": "Each partition is a group of replicas on servers in different fault domains. Most of the replicas must confirm a write. Service Fabric manages the replicas.",
+   "icon": "database",
+   "size": {
+    "value": 100000,
+    "unit": "machines",
+    "measure": "servers that ran Cosmos DB",
+    "asOf": "2018-04",
+    "basis": "reported",
+    "ref": 43
+   },
+   "more": [
+    {
+     "value": 2000000,
+     "unit": "cores",
+     "measure": "processor cores that ran Cosmos DB (over 2 million)",
+     "asOf": "2018-04",
+     "basis": "reported",
+     "ref": 43
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "service-fabric",
+     "why": "manages the replicas"
+    },
+    {
+     "to": "azure-regions",
+     "why": "runs in all regions"
+    }
+   ],
+   "status": {
+    "url": "https://azure.status.microsoft/en-us/status/feed/",
+    "format": "rss",
+    "covers": "Azure incidents, including Cosmos DB",
+    "cors": false
+   },
+   "refs": [
+    48,
+    49,
+    50,
+    43,
+    92
+   ]
+  },
+  {
+   "id": "azure-sql",
+   "name": "Azure SQL Database",
+   "layer": "platform",
+   "what": "SQL Server as a cloud service. Microsoft runs the servers, updates and backups.",
+   "how": "The Hyperscale edition splits the database into compute, log service, page servers and long-term storage. Storage is apart from the query engine, so it can grow up to 128 TB for one database.",
+   "icon": "database",
+   "size": {
+    "value": 100000,
+    "unit": "machines",
+    "measure": "servers that ran Azure SQL Database (over 100,000)",
+    "asOf": "2018-04",
+    "basis": "reported",
+    "ref": 43
+   },
+   "more": [
+    {
+     "value": 1820000,
+     "unit": "count",
+     "measure": "databases in the service",
+     "asOf": "2018-04",
+     "basis": "reported",
+     "ref": 43
+    },
+    {
+     "value": 3.48,
+     "unit": "PB",
+     "measure": "data in these databases",
+     "asOf": "2018-04",
+     "basis": "reported",
+     "ref": 43
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "service-fabric",
+     "why": "runs the database services"
+    },
+    {
+     "to": "azure-storage",
+     "why": "long-term copy and backups"
+    },
+    {
+     "to": "kusto",
+     "why": "logs for troubleshooting"
+    }
+   ],
+   "status": {
+    "url": "https://azure.status.microsoft/en-us/status/feed/",
+    "format": "rss",
+    "covers": "Azure incidents, including SQL Database",
+    "cors": false
+   },
+   "refs": [
+    51,
+    52,
+    43,
+    53,
+    98
+   ]
+  },
+  {
+   "id": "resource-manager",
+   "name": "Azure Resource Manager",
+   "layer": "platform",
+   "what": "The one entry point for each request to create, change or delete something in Azure. The portal, the command line and the programming libraries all use it.",
+   "how": "It checks who asks and what they may do, then sends the request to the correct service. After a failure it can move requests to another zone or to a backup region. Traffic to a running application does not go through it.",
+   "icon": "cloud",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "entra-id",
+     "why": "identity of each caller"
+    },
+    {
+     "to": "azure-regions",
+     "why": "uses zones and backup regions"
+    }
+   ],
+   "status": {
+    "url": "https://azure.status.microsoft/en-us/status/feed/",
+    "format": "rss",
+    "covers": "Azure incidents, including Azure Resource Manager",
+    "cors": false
+   },
+   "refs": [
+    54,
+    55,
+    100
+   ]
+  },
+  {
+   "id": "entra-id",
+   "name": "Microsoft Entra ID",
+   "layer": "platform",
+   "what": "The sign-in service for Microsoft 365, Azure and many other applications. Its old name is Azure Active Directory.",
+   "how": "The directory is split into partitions, each with one primary replica and many read replicas. The service is divided into independent cells that span regions. A second sign-in system is always active and takes over in an outage.",
+   "icon": "lock",
+   "size": {
+    "value": 1000000000,
+    "unit": "monthly users",
+    "measure": "monthly active users",
+    "asOf": "2025-10",
+    "basis": "reported",
+    "ref": 60
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "azure-regions",
+     "why": "cells span several regions"
+    }
+   ],
+   "status": {
+    "url": "https://azure.status.microsoft/en-us/status/feed/",
+    "format": "rss",
+    "covers": "Azure incidents, including Microsoft Entra ID",
+    "cors": false
+   },
+   "refs": [
+    56,
+    57,
+    58,
+    59,
+    60,
+    100,
+    101
+   ]
+  },
+  {
+   "id": "aks",
+   "name": "Azure Kubernetes Service",
+   "layer": "platform",
+   "what": "Kubernetes clusters that Azure operates. Teams, Bing, Xbox services, Microsoft 365 and GitHub Copilot run on it.",
+   "how": "Azure operates the API server, etcd and the schedulers. The worker nodes are virtual machines with Ubuntu, Azure Linux or Windows.",
+   "icon": "container",
+   "size": null,
+   "more": [
+    {
+     "value": 75000,
+     "unit": "nodes",
+     "measure": "largest OpenAI clusters, from an interview with the product lead",
+     "asOf": "2026-06",
+     "basis": "estimate",
+     "ref": 63
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "azure-host",
+     "why": "nodes are virtual machines"
+    }
+   ],
+   "status": {
+    "url": "https://azure.status.microsoft/en-us/status/feed/",
+    "format": "rss",
+    "covers": "Azure incidents, including Azure Kubernetes Service",
+    "cors": false
+   },
+   "refs": [
+    61,
+    62,
+    63
+   ]
+  },
+  {
+   "id": "sonic",
+   "name": "SONiC switch system",
+   "layer": "platform",
+   "what": "An open-source operating system for network switches. Microsoft started it and uses it in Azure datacenters.",
+   "how": "It runs on switches from many makers, so Microsoft does not depend on one supplier. A newer SmartSwitch version adds processors for virtual networks to the switch.",
+   "icon": "router",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    64,
+    65,
+    11
+   ]
+  },
+  {
+   "id": "kusto",
+   "name": "Kusto (Data Explorer)",
+   "layer": "platform",
+   "what": "A database for logs and metrics with its own query language, KQL. Microsoft built Azure Monitor on it.",
+   "how": "Data is kept in blocks in Azure Blob Storage. The servers hold only a cache of these blocks, so storage and servers can grow separately.",
+   "icon": "chart",
+   "size": {
+    "value": 1000000,
+    "unit": "cores",
+    "measure": "processor cores that ran Azure Data Explorer (over 1 million)",
+    "asOf": "2020-10",
+    "basis": "reported",
+    "ref": 66
+   },
+   "more": [
+    {
+     "value": 35,
+     "unit": "PB/day",
+     "measure": "new data each day (more than 35)",
+     "asOf": "2020-10",
+     "basis": "reported",
+     "ref": 66
+    },
+    {
+     "value": 2,
+     "unit": "EB",
+     "measure": "data ready for queries",
+     "asOf": "2020-10",
+     "basis": "reported",
+     "ref": 66
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "azure-storage",
+     "why": "keeps all data blocks"
+    }
+   ],
+   "status": {
+    "url": "https://azure.status.microsoft/en-us/status/feed/",
+    "format": "rss",
+    "covers": "Azure incidents, including Azure Data Explorer",
+    "cors": false
+   },
+   "refs": [
+    53,
+    66,
+    99
+   ]
+  },
+  {
+   "id": "orleans",
+   "name": "Orleans",
+   "layer": "platform",
+   "what": "A .NET framework for services that hold state for many users at once. Halo, Xbox and PlayFab use it.",
+   "how": "The programmer writes small objects called grains. Orleans starts a grain when a message arrives, places it on a server and removes it later.",
+   "icon": "code",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    67,
+    68,
+    69
+   ]
+  },
+  {
+   "id": "vs-code",
+   "name": "Visual Studio Code",
+   "layer": "platform",
+   "what": "A free code editor for Windows, macOS and Linux.",
+   "how": "It is written in TypeScript and uses Electron. The source code is public on GitHub.",
+   "icon": "code",
+   "size": {
+    "value": 50000000,
+    "unit": "monthly users",
+    "measure": "monthly users of Visual Studio and Visual Studio Code together",
+    "asOf": "2025-05",
+    "basis": "reported",
+    "ref": 71
+   },
+   "more": [
+    {
+     "value": 194600,
+     "unit": "count",
+     "measure": "stars of the source repository on GitHub (published as 194.6k)",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 70
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "github",
+     "why": "hosts the source code"
+    }
+   ],
+   "status": null,
+   "refs": [
+    70,
+    71
+   ]
+  },
+  {
+   "id": "linkedin-compute",
+   "name": "LinkedIn Kubernetes",
+   "layer": "platform",
+   "what": "The compute platform of LinkedIn. It runs most LinkedIn services, batch jobs and AI work in the company’s own data centers.",
+   "how": "LinkedIn operates open-source Kubernetes on physical servers without a cloud provider. Clusters have around 6,000 nodes. Each data center has 20 maintenance zones, and changes roll through one zone at a time.",
+   "icon": "container",
+   "size": {
+    "value": 500000,
+    "unit": "machines",
+    "measure": "physical servers in the platform (more than 500,000)",
+    "asOf": "2026-11",
+    "basis": "reported",
+    "ref": 72
+   },
+   "more": [
+    {
+     "value": 6000,
+     "unit": "nodes",
+     "measure": "preferred size of one cluster (around)",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 72
+    },
+    {
+     "value": 5000000,
+     "unit": "count",
+     "measure": "pods",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 73
+    },
+    {
+     "value": 110000,
+     "unit": "count",
+     "measure": "deployments each week (more than 110,000)",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 73
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    72,
+    73
+   ]
+  },
+  {
+   "id": "northguard",
+   "name": "Kafka and Northguard",
+   "layer": "platform",
+   "what": "The message logs of LinkedIn. Services write events to them, and other services read the events.",
+   "how": "LinkedIn moves its topics from Kafka to its own system, Northguard. Northguard splits each log into short segments and spreads them over the servers. The Xinfra layer lets applications move without a stop.",
+   "icon": "queue",
+   "size": {
+    "value": 10000,
+    "unit": "machines",
+    "measure": "servers that ran Kafka at LinkedIn (more than 10,000)",
+    "asOf": "2025-06",
+    "basis": "reported",
+    "ref": 74
+   },
+   "more": [
+    {
+     "value": 32000000000000,
+     "unit": "records/day",
+     "measure": "records written each day (over 32 trillion)",
+     "asOf": "2025-06",
+     "basis": "reported",
+     "ref": 74
+    },
+    {
+     "value": 17,
+     "unit": "PB/day",
+     "measure": "data volume each day",
+     "asOf": "2025-06",
+     "basis": "reported",
+     "ref": 74
+    },
+    {
+     "value": 400000,
+     "unit": "count",
+     "measure": "topics",
+     "asOf": "2025-06",
+     "basis": "reported",
+     "ref": 74
+    },
+    {
+     "value": 150,
+     "unit": "count",
+     "measure": "clusters",
+     "asOf": "2025-06",
+     "basis": "reported",
+     "ref": 74
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    74
+   ]
+  },
+  {
+   "id": "pinot",
+   "name": "Apache Pinot",
+   "layer": "platform",
+   "what": "A database that answers analytic questions on fresh events in less than a second. LinkedIn uses it for site features and for internal analysis.",
+   "how": "Brokers send each query to many servers and join the answers. Each data segment has copies in several replica groups. Pinot reads events from Kafka streams.",
+   "icon": "chart",
+   "size": {
+    "value": 5500,
+    "unit": "machines",
+    "measure": "servers and brokers in the fleet of one LinkedIn data center (more than 5,500)",
+    "asOf": "2026-03",
+    "basis": "reported",
+    "ref": 75
+   },
+   "more": [
+    {
+     "value": 250000,
+     "unit": "queries/second",
+     "measure": "queries in the fleet of one data center (more than 250,000)",
+     "asOf": "2026-03",
+     "basis": "reported",
+     "ref": 75
+    },
+    {
+     "value": 4500,
+     "unit": "count",
+     "measure": "tables in the fleet of one data center (more than 4,500)",
+     "asOf": "2026-03",
+     "basis": "reported",
+     "ref": 75
+    },
+    {
+     "value": 10,
+     "unit": "PB",
+     "measure": "data without compression in the fleet of one data center (about)",
+     "asOf": "2026-03",
+     "basis": "reported",
+     "ref": 75
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "northguard",
+     "why": "reads event streams"
+    }
+   ],
+   "status": null,
+   "refs": [
+    75,
+    97
+   ]
+  },
+  {
+   "id": "mai-models",
+   "name": "MAI models",
+   "layer": "data",
+   "what": "AI models that Microsoft trains itself. MAI Base 2 is the newest large base model, from October 2026.",
+   "how": "MAI Base 2 is a mixture-of-experts model with 2.8 trillion parameters, of which 80 billion work on each token. The training ran for 38 days in August and September 2026, and 89% of that time made progress.",
+   "icon": "model",
+   "size": {
+    "value": 16000,
+    "unit": "GPUs",
+    "measure": "GB200 GPUs in the MAI Base 2 training run (published as 16k)",
+    "asOf": "2026-09",
+    "basis": "reported",
+    "ref": 76
+   },
+   "more": [
+    {
+     "value": 2800000000000,
+     "unit": "parameters",
+     "measure": "parameters of MAI Base 2",
+     "asOf": "2026-10",
+     "basis": "reported",
+     "ref": 76
+    },
+    {
+     "value": 15000,
+     "unit": "GPUs",
+     "measure": "H100 GPUs for MAI 1 preview (about)",
+     "asOf": "2025-08",
+     "basis": "reported",
+     "ref": 77
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "gpu-racks",
+     "why": "trained on GB200 GPUs"
+    },
+    {
+     "to": "maia",
+     "why": "new models run on it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    76,
+    77,
+    30
+   ]
+  },
+  {
+   "id": "phi-models",
+   "name": "Phi models",
+   "layer": "data",
+   "what": "Small language models that anyone can download. Phi-4 has 14 billion parameters.",
+   "how": "Microsoft Research put much synthetic text into the training data and gave more weight to data quality than to size. The training of Phi-4 took 21 days.",
+   "icon": "model",
+   "size": {
+    "value": 1920,
+    "unit": "GPUs",
+    "measure": "H100 GPUs in the Phi-4 training run",
+    "asOf": "2024-12",
+    "basis": "reported",
+    "ref": 79
+   },
+   "more": [
+    {
+     "value": 14000000000,
+     "unit": "parameters",
+     "measure": "parameters of Phi-4",
+     "asOf": "2024-12",
+     "basis": "reported",
+     "ref": 78
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    78,
+    79
+   ]
+  },
+  {
+   "id": "eagle",
+   "name": "Eagle supercomputer",
+   "layer": "data",
+   "what": "An Azure cluster for AI and science. It was number 3 in the world in November 2023 and is number 7 in November 2026.",
+   "how": "It uses NVIDIA H100 GPUs, Intel Xeon processors and a fast InfiniBand network. Customers can rent the same type of machine.",
+   "icon": "rack",
+   "size": {
+    "value": 14400,
+    "unit": "GPUs",
+    "measure": "H100 GPUs in the system",
+    "asOf": "2023-11",
+    "basis": "reported",
+    "ref": 80
+   },
+   "more": [
+    {
+     "value": 561.2,
+     "unit": "PFlop/s",
+     "measure": "Linpack result",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 81
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    80,
+    81
+   ]
+  },
+  {
+   "id": "foundry-models",
+   "name": "Foundry model catalogue",
+   "layer": "data",
+   "what": "The Azure service where customers choose, run and adapt AI models. It offers models from OpenAI, Anthropic, Mistral, Microsoft and others.",
+   "how": "One service covers models, agents and tools, with tracing and evaluation. Microsoft plans to run Foundry models on Maia 200 chips by the end of 2026.",
+   "icon": "model",
+   "size": {
+    "value": 11000,
+    "unit": "models",
+    "measure": "models in the catalogue (more than 11,000)",
+    "asOf": "2026-10",
+    "basis": "reported",
+    "ref": 24
+   },
+   "more": [
+    {
+     "value": 120000,
+     "unit": "customers",
+     "measure": "customers of Foundry (over 120,000)",
+     "asOf": "2026-10",
+     "basis": "reported",
+     "ref": 32
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "mai-models",
+     "why": "offers Microsoft models"
+    },
+    {
+     "to": "maia",
+     "why": "planned by end of 2026"
+    }
+   ],
+   "status": {
+    "url": "https://azure.status.microsoft/en-us/status/feed/",
+    "format": "rss",
+    "covers": "Azure incidents, including Foundry and Azure OpenAI",
+    "cors": false
+   },
+   "refs": [
+    24,
+    82,
+    32,
+    30
+   ]
+  },
+  {
+   "id": "bing-index",
+   "name": "Bing vector index",
+   "layer": "data",
+   "what": "The part of Bing that finds pages with a similar meaning, not only the same words.",
+   "how": "It holds one graph of 50 billion vectors in a key-value store that covers all the servers. A small index in memory gives each search its start. The base library, DiskANN, has public source code.",
+   "icon": "search",
+   "size": {
+    "value": 1000,
+    "unit": "machines",
+    "measure": "servers that hold one index (over a thousand)",
+    "asOf": "2025-09",
+    "basis": "reported",
+    "ref": 83
+   },
+   "more": [
+    {
+     "value": 50000000000,
+     "unit": "vectors",
+     "measure": "vectors in one index",
+     "asOf": "2025-09",
+     "basis": "reported",
+     "ref": 83
+    },
+    {
+     "value": 100000,
+     "unit": "queries/second",
+     "measure": "queries on one index (over 100,000)",
+     "asOf": "2025-09",
+     "basis": "reported",
+     "ref": 83
+    },
+    {
+     "value": 26,
+     "unit": "ms",
+     "measure": "median time for a query",
+     "asOf": "2025-09",
+     "basis": "reported",
+     "ref": 83
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    83,
+    84
+   ]
+  },
+  {
+   "id": "work-iq",
+   "name": "Work IQ data",
+   "layer": "data",
+   "what": "The work data that gives Copilot its context: e-mail, documents, chats and meetings of customers.",
+   "how": "Copilot adds facts from this data to a question before the model answers. Users can turn Work IQ on or off.",
+   "icon": "database",
+   "size": {
+    "value": 17,
+    "unit": "EB",
+    "measure": "data that Work IQ spans (more than 17)",
+    "asOf": "2026-10",
+    "basis": "reported",
+    "ref": 24
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "microsoft-365",
+     "why": "source of the data"
+    }
+   ],
+   "status": null,
+   "refs": [
+    24,
+    85,
+    31
+   ]
+  },
+  {
+   "id": "azure-cloud",
+   "name": "Azure and server products",
+   "layer": "product",
+   "what": "Cloud services for companies and developers, together with Windows Server and SQL Server licences.",
+   "how": "Customers rent computing, storage, databases and AI by use. Azure alone passed 100 billion dollars of sales in fiscal year 2026.",
+   "icon": "cloud",
+   "size": {
+    "value": 129425000000,
+    "unit": "USD/year",
+    "measure": "revenue of Server products and cloud services (includes GitHub cloud services)",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 24
+   },
+   "more": [
+    {
+     "value": 100000000000,
+     "unit": "USD/year",
+     "measure": "revenue of Azure (published as more than 100 billion)",
+     "asOf": "FY2026",
+     "basis": "reported",
+     "ref": 24
+    },
+    {
+     "value": 214400000000,
+     "unit": "USD/year",
+     "measure": "revenue of Microsoft Cloud, which crosses product lines",
+     "asOf": "FY2026",
+     "basis": "reported",
+     "ref": 24
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "azure-regions",
+     "why": "runs in these datacenters"
+    },
+    {
+     "to": "resource-manager",
+     "why": "entry for all changes"
+    },
+    {
+     "to": "azure-host",
+     "why": "virtual machines for customers"
+    }
+   ],
+   "status": {
+    "url": "https://azure.status.microsoft/en-us/status/feed/",
+    "format": "rss",
+    "covers": "Active Azure incidents with wide effect; empty when there are none",
+    "cors": false
+   },
+   "refs": [
+    24,
+    26,
+    9
+   ]
+  },
+  {
+   "id": "microsoft-365",
+   "name": "Microsoft 365",
+   "layer": "product",
+   "what": "Office applications, e-mail, file storage and security for companies and homes.",
+   "how": "Mail and other data sit on a set of services called the Substrate, which grew out of Exchange. By June 2022 Microsoft had moved some of these services, such as POP3 and IMAP4, to .NET Core, and the work continued.",
+   "icon": "mail",
+   "size": {
+    "value": 101997000000,
+    "unit": "USD/year",
+    "measure": "revenue of Microsoft 365 Commercial products and cloud services",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 24
+   },
+   "more": [
+    {
+     "value": 9175000000,
+     "unit": "USD/year",
+     "measure": "revenue of Microsoft 365 Consumer products and cloud services",
+     "asOf": "FY2026",
+     "basis": "reported",
+     "ref": 24
+    },
+    {
+     "value": 450000000,
+     "unit": "seats",
+     "measure": "paid commercial seats (over 450 million)",
+     "asOf": "2025-12",
+     "basis": "reported",
+     "ref": 86
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "entra-id",
+     "why": "sign-in for users"
+    },
+    {
+     "to": "aks",
+     "why": "runs part of the services"
+    }
+   ],
+   "status": {
+    "url": "https://status.cloud.microsoft/",
+    "format": "page",
+    "covers": "Microsoft 365 and other Microsoft cloud services",
+    "cors": false
+   },
+   "refs": [
+    24,
+    86,
+    87,
+    62,
+    100
+   ]
+  },
+  {
+   "id": "teams",
+   "name": "Microsoft Teams",
+   "layer": "product",
+   "what": "Chat, calls and online meetings for companies and schools.",
+   "how": "Teams has more than 140 small services. They run at the same time in at least two regions of each geography. A shared message platform keeps chats in Cosmos DB.",
+   "icon": "chat",
+   "size": {
+    "value": 320000000,
+    "unit": "monthly users",
+    "measure": "monthly active users (more than 320 million)",
+    "asOf": "2023-10",
+    "basis": "reported",
+    "ref": 90
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "cosmos-db",
+     "why": "main data store"
+    },
+    {
+     "to": "service-fabric",
+     "why": "runs many services"
+    },
+    {
+     "to": "aks",
+     "why": "runs services"
+    },
+    {
+     "to": "azure-storage",
+     "why": "some services store data there"
+    },
+    {
+     "to": "maia",
+     "why": "runs AI features"
+    },
+    {
+     "to": "cobalt",
+     "why": "processes video"
+    }
+   ],
+   "status": {
+    "url": "https://status.cloud.microsoft/",
+    "format": "page",
+    "covers": "Microsoft 365 services, which include Teams",
+    "cors": false
+   },
+   "refs": [
+    88,
+    89,
+    90,
+    50,
+    62,
+    32,
+    33
+   ]
+  },
+  {
+   "id": "copilot",
+   "name": "Microsoft Copilot",
+   "layer": "product",
+   "what": "AI assistants for work and home. They write, search, code and do longer tasks.",
+   "how": "Users can select different models. The Researcher agent, for example, works with models from OpenAI and Anthropic. For work questions Copilot adds data from Microsoft Graph and Work IQ.",
+   "icon": "chat",
+   "size": {
+    "value": 30000000,
+    "unit": "seats",
+    "measure": "paid seats of Microsoft 365 Copilot (over 30 million)",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 24
+   },
+   "more": [
+    {
+     "value": 150000000,
+     "unit": "monthly users",
+     "measure": "monthly users of all Microsoft Copilots together (over 150 million)",
+     "asOf": "2025-10",
+     "basis": "reported",
+     "ref": 60
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "work-iq",
+     "why": "facts from work data"
+    },
+    {
+     "to": "maia",
+     "why": "runs the models"
+    },
+    {
+     "to": "cosmos-db",
+     "why": "stores messages"
+    }
+   ],
+   "status": {
+    "url": "https://status.cloud.microsoft/",
+    "format": "page",
+    "covers": "Microsoft 365 services, which include Microsoft 365 Copilot",
+    "cors": false
+   },
+   "refs": [
+    24,
+    60,
+    85,
+    30,
+    50,
+    86
+   ]
+  },
+  {
+   "id": "github",
+   "name": "GitHub",
+   "layer": "product",
+   "what": "A site where developers keep source code, with reviews, automatic builds (Actions) and the GitHub Copilot assistant.",
+   "how": "GitHub is moving to Azure. In December 2026, about 90% of the requests to the core application go to nine Kubernetes clusters in the region Central US. 46 of 51 main MySQL databases run in Azure.",
+   "icon": "code",
+   "size": {
+    "value": 225000000,
+    "unit": "users",
+    "measure": "developers on GitHub (more than 225 million); the report does not say how many are active",
+    "asOf": "2026-09",
+    "basis": "reported",
+    "ref": 91
+   },
+   "more": [
+    {
+     "value": 50000000,
+     "unit": "users",
+     "measure": "users of GitHub Copilot",
+     "asOf": "2026-10",
+     "basis": "reported",
+     "ref": 24
+    },
+    {
+     "value": 1030,
+     "unit": "nodes",
+     "measure": "nodes in each of the nine Central US clusters",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 92
+    },
+    {
+     "value": 124000000,
+     "unit": "jobs/day",
+     "measure": "jobs that GitHub Actions ran each day, average of one year",
+     "asOf": "October 2025 to September 2026",
+     "basis": "reported",
+     "ref": 91
+    }
+   ],
+   "places": [
+    {
+     "name": "Iowa (Azure region Central US)",
+     "lat": 41.878,
+     "lon": -93.0977,
+     "kind": "cluster"
+    }
+   ],
+   "links": [
+    {
+     "to": "azure-regions",
+     "why": "moves to Central US"
+    },
+    {
+     "to": "cosmos-db",
+     "why": "used by Actions and webhooks"
+    },
+    {
+     "to": "aks",
+     "why": "runs GitHub Copilot"
+    }
+   ],
+   "status": {
+    "url": "https://www.githubstatus.com/api/v2/components.json",
+    "format": "json",
+    "covers": "State of Git, API, Actions, Pages, Copilot and other parts",
+    "cors": true
+   },
+   "refs": [
+    91,
+    92,
+    93,
+    24,
+    62
+   ]
+  },
+  {
+   "id": "windows",
+   "name": "Windows and devices",
+   "layer": "product",
+   "what": "The Windows system for personal computers, and Surface computers from Microsoft.",
+   "how": "A Microsoft article from 2023 says that all editions share one base, called OneCore. The same base is in Windows Server, in Xbox and in the Azure host system.",
+   "icon": "laptop",
+   "size": {
+    "value": 17084000000,
+    "unit": "USD/year",
+    "measure": "revenue of Windows and Devices",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 24
+   },
+   "more": [
+    {
+     "value": 1600000000,
+     "unit": "devices",
+     "measure": "monthly active Windows devices (more than 1.6 billion)",
+     "asOf": "2026-10",
+     "basis": "reported",
+     "ref": 24
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    24,
+    40,
+    31
+   ]
+  },
+  {
+   "id": "xbox",
+   "name": "Xbox",
+   "layer": "product",
+   "what": "Game consoles, games, the Game Pass subscription and games streamed from the cloud.",
+   "how": "In May 2022, Microsoft engineers wrote that cloud gaming ran on more than 26 Kubernetes clusters in several Azure regions. Linkerd protected the traffic between its services.",
+   "icon": "game",
+   "size": {
+    "value": 21790000000,
+    "unit": "USD/year",
+    "measure": "revenue of Xbox",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 24
+   },
+   "more": [
+    {
+     "value": 1000000000,
+     "unit": "players/year",
+     "measure": "people who play Xbox games in a year (over 1 billion)",
+     "asOf": "2026-10",
+     "basis": "reported",
+     "ref": 24
+    },
+    {
+     "value": 22000,
+     "unit": "count",
+     "measure": "pods of Xbox Cloud Gaming (published as 22k)",
+     "asOf": "2022-05",
+     "basis": "reported",
+     "ref": 94
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "aks",
+     "why": "runs online services"
+    },
+    {
+     "to": "orleans",
+     "why": "used in game services"
+    }
+   ],
+   "status": {
+    "url": "https://support.xbox.com/en-US/xbox-live-status",
+    "format": "page",
+    "covers": "Xbox services: account, store, games, cloud gaming",
+    "cors": false
+   },
+   "refs": [
+    24,
+    94,
+    62,
+    67
+   ]
+  },
+  {
+   "id": "linkedin",
+   "name": "LinkedIn",
+   "layer": "product",
+   "what": "A network for careers, with job search, news, advertising and tools for recruiters.",
+   "how": "LinkedIn has its own datacenters and its own platform team. Its events go through Kafka and Northguard, and Pinot answers the live statistics.",
+   "icon": "globe",
+   "size": {
+    "value": 19817000000,
+    "unit": "USD/year",
+    "measure": "revenue of LinkedIn",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 24
+   },
+   "more": [
+    {
+     "value": 1400000000,
+     "unit": "members",
+     "measure": "members (more than 1.4 billion)",
+     "asOf": "2026-10",
+     "basis": "reported",
+     "ref": 32
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "linkedin-compute",
+     "why": "runs most workloads"
+    },
+    {
+     "to": "northguard",
+     "why": "moves events between services"
+    },
+    {
+     "to": "pinot",
+     "why": "live statistics"
+    }
+   ],
+   "status": {
+    "url": "https://www.linkedin-apistatus.com/api/v2/status.json",
+    "format": "json",
+    "covers": "The LinkedIn API for developers, not the site for members",
+    "cors": true
+   },
+   "refs": [
+    24,
+    32,
+    72,
+    74,
+    75
+   ]
+  },
+  {
+   "id": "bing",
+   "name": "Bing and search ads",
+   "layer": "product",
+   "what": "The Bing search engine, the Edge browser and the advertising that pays for them.",
+   "how": "Bing searches a graph of vectors on more than a thousand servers to find pages by meaning. This design replaced an older one that split the index into separate parts.",
+   "icon": "search",
+   "size": {
+    "value": 15176000000,
+    "unit": "USD/year",
+    "measure": "revenue of Search advertising (Bing, Copilot, News, Edge, partners)",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 24
+   },
+   "more": [
+    {
+     "value": 1000000000,
+     "unit": "monthly users",
+     "measure": "monthly active users of Bing",
+     "asOf": "FY2026",
+     "basis": "reported",
+     "ref": 95
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "bing-index",
+     "why": "finds pages by meaning"
+    },
+    {
+     "to": "aks",
+     "why": "runs services"
+    }
+   ],
+   "status": null,
+   "refs": [
+    24,
+    95,
+    31,
+    83,
+    62
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "title": "Form 10-K for the fiscal year ended June 30, 2026",
+   "publisher": "Microsoft (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+   "kind": "filing",
+   "date": "2026-07",
+   "supports": "Headquarters address, King County space, land and total space",
+   "opened": true
+  },
+  {
+   "title": "2026 Environmental Data Fact Sheet",
+   "publisher": "Microsoft",
+   "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
+   "kind": "report",
+   "date": "2026-07",
+   "supports": "Electricity use in total and for each datacentre location, FY2025",
+   "opened": true
+  },
+  {
+   "title": "A milestone achievement in our journey to carbon negative",
+   "publisher": "Microsoft",
+   "url": "https://blogs.microsoft.com/blog/2026/02/18/a-milestone-achievement-in-our-journey-to-carbon-negative/",
+   "kind": "blog",
+   "date": "2026-02",
+   "supports": "40 GW contracted, 19 GW online, 10.5 GW Brookfield framework",
+   "opened": true
+  },
+  {
+   "title": "Constellation to Launch Crane Clean Energy Center",
+   "publisher": "Constellation Energy",
+   "url": "https://www.constellationenergy.com/news/2024/Constellation-to-Launch-Crane-Clean-Energy-Center-Restoring-Jobs-and-Carbon-Free-Power-to-The-Grid.html",
+   "kind": "press",
+   "date": "2024-09",
+   "supports": "20-year power contract with Microsoft, about 835 megawatts",
+   "opened": true
+  },
+  {
+   "title": "NRC completes environmental review of Crane restart",
+   "publisher": "World Nuclear News",
+   "url": "https://www.world-nuclear-news.org/articles/nrc-completes-environmental-review-of-crane-restart",
+   "kind": "press",
+   "date": "2026-09",
+   "supports": "Environmental review complete, restart target 2027",
+   "opened": true
+  },
+  {
+   "title": "Microsoft global network",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/azure/networking/microsoft-global-network",
+   "kind": "docs",
+   "date": "2026-08",
+   "supports": "500,000 miles, 190 locations, 4,000 peers, MAREA in the network",
+   "opened": true
+  },
+  {
+   "title": "OneWAN is better than two: Unifying a split WAN architecture",
+   "publisher": "USENIX NSDI 2023",
+   "url": "https://www.usenix.org/system/files/nsdi23-krishnaswamy.pdf",
+   "kind": "paper",
+   "date": "2023-04",
+   "supports": "Two backbones became one with software-defined control",
+   "opened": true
+  },
+  {
+   "title": "Azure networking updates on security, reliability, and high availability",
+   "publisher": "Microsoft Azure Blog",
+   "url": "https://azure.microsoft.com/en-us/blog/azure-networking-updates-on-security-reliability-and-high-availability/",
+   "kind": "blog",
+   "date": "2025-12",
+   "supports": "More than 4 Pbps WAN capacity, 18 Pbps in total",
+   "opened": true
+  },
+  {
+   "title": "What is Azure ExpressRoute?",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction",
+   "kind": "docs",
+   "date": "2026-08",
+   "supports": "Private connections to the Microsoft edge with two BGP sessions",
+   "opened": true
+  },
+  {
+   "title": "Azure status history (Post Incident Reviews)",
+   "publisher": "Microsoft Azure",
+   "url": "https://azure.status.microsoft/en-us/status/history/",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "Reviews YG6T-SK8 (storage) and JR7S-M18 (DNS)",
+   "opened": true
+  },
+  {
+   "title": "From Wisconsin to Atlanta: Microsoft connects datacenters to build its first AI superfactory",
+   "publisher": "Microsoft Source",
+   "url": "https://news.microsoft.com/source/features/ai/from-wisconsin-to-atlanta-microsoft-connects-datacenters-to-build-its-first-ai-superfactory/",
+   "kind": "blog",
+   "date": "2025-11",
+   "supports": "120,000 miles of dedicated fiber for the AI network",
+   "opened": true
+  },
+  {
+   "title": "Infinite scale: The architecture behind the Azure AI superfactory",
+   "publisher": "Microsoft",
+   "url": "https://blogs.microsoft.com/blog/2025/11/12/infinite-scale-the-architecture-behind-the-azure-ai-superfactory/",
+   "kind": "blog",
+   "date": "2025-11",
+   "supports": "Rack power, 72 GPUs per rack, Ethernet back end, SONiC",
+   "opened": true
+  },
+  {
+   "title": "Hollow Core Fiber in Azure’s network: Delivering in 2026",
+   "publisher": "Azure Networking Blog",
+   "url": "https://techcommunity.microsoft.com/blog/azurenetworkingblog/hollow-core-fiber-in-azure%E2%80%99s-network-delivering-in-2026-and-scaling-what%E2%80%99s-next/4582365",
+   "kind": "blog",
+   "date": "2026-12",
+   "supports": "15,000 km (about 9,300 miles) deployed, less latency",
+   "opened": true
+  },
+  {
+   "title": "Celebrating the completion of the most advanced subsea cable across the Atlantic",
+   "publisher": "Microsoft",
+   "url": "https://blogs.microsoft.com/blog/2017/09/21/celebrating-completion-advanced-subsea-cable-across-atlantic/",
+   "kind": "blog",
+   "date": "2017-09",
+   "supports": "MAREA length and capacity",
+   "opened": true
+  },
+  {
+   "title": "Aqua Comms, Meta, Microsoft, and Vodafone Announce Completion of Amitié",
+   "publisher": "EXA Infrastructure (Aqua Comms)",
+   "url": "https://www.exainfra.net/press-releases/aqua-comms-meta-microsoft-and-vodafone-announce-completion-of-amitie-the-highest-capacity-transatlantic-subsea-cable-system-ever-deployed",
+   "kind": "press",
+   "date": "2023-07",
+   "supports": "Amitié length, capacity, owners and landing points",
+   "opened": true
+  },
+  {
+   "title": "What is Azure Front Door?",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview",
+   "kind": "docs",
+   "date": "2026-08",
+   "supports": "Edge sites connect to Azure over the private WAN",
+   "opened": true
+  },
+  {
+   "title": "Azure Front Door POP locations by metro",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/azure/frontdoor/edge-locations-by-region",
+   "kind": "docs",
+   "date": "2025-09",
+   "supports": "192 edge locations in 109 metro cities",
+   "opened": true
+  },
+  {
+   "title": "Azure Front Door: Implementing lessons learned following October outages",
+   "publisher": "Azure Networking Blog",
+   "url": "https://techcommunity.microsoft.com/blog/azurenetworkingblog/azure-front-door-implementing-lessons-learned-following-october-outages/4479416",
+   "kind": "blog",
+   "date": "2025-12",
+   "supports": "Causes of the two October 2025 incidents",
+   "opened": true
+  },
+  {
+   "title": "Azure Front Door: Resiliency Series – Part 2: Faster recovery (RTO)",
+   "publisher": "Azure Networking Blog",
+   "url": "https://techcommunity.microsoft.com/blog/azurenetworkingblog/azure-front-door-resiliency-series-%E2%80%93-part-2-faster-recovery-rto/4503091",
+   "kind": "blog",
+   "date": "2026-03",
+   "supports": "210+ edge sites, Food Taster process, 10-minute recovery target",
+   "opened": true
+  },
+  {
+   "title": "Azure Front Door: Resiliency Series – Part 3: Tenant isolation",
+   "publisher": "Azure Networking Blog",
+   "url": "https://techcommunity.microsoft.com/blog/azurenetworkingblog/azure-front-door-resiliency-series-%E2%80%93-part-3-tenant-isolation/4535866",
+   "kind": "blog",
+   "date": "2026-07",
+   "supports": "All repair items complete, tenants isolated in cells",
+   "opened": true
+  },
+  {
+   "title": "Azure global infrastructure",
+   "publisher": "Microsoft Azure",
+   "url": "https://azure.microsoft.com/en-us/explore/global-infrastructure",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "More than 80 regions, 500 datacentres, 34 countries",
+   "opened": true
+  },
+  {
+   "title": "List of Azure regions",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/azure/reliability/regions-list",
+   "kind": "docs",
+   "date": "2026-10",
+   "supports": "Region names, cities and number of availability zones",
+   "opened": true
+  },
+  {
+   "title": "What are Azure availability zones?",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Zones have own power, cooling, network; one zone updated first",
+   "opened": true
+  },
+  {
+   "title": "Advancing safe deployment practices",
+   "publisher": "Microsoft Azure Blog",
+   "url": "https://azure.microsoft.com/en-us/blog/advancing-safe-deployment-practices/",
+   "kind": "blog",
+   "date": "2020-02",
+   "supports": "Changes go through canary regions and health checks",
+   "opened": true
+  },
+  {
+   "title": "Microsoft 2026 Annual Report",
+   "publisher": "Microsoft",
+   "url": "https://www.microsoft.com/investor/reports/ar26/index.html",
+   "kind": "report",
+   "date": "2026-10",
+   "supports": "Revenue by product, users, new datacentres, model catalogue, Work IQ size",
+   "opened": true
+  },
+  {
+   "title": "Fiscal Year 2026 Fourth Quarter Earnings Conference Call",
+   "publisher": "Microsoft",
+   "url": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q4",
+   "kind": "report",
+   "date": "2026-07",
+   "supports": "One more gigawatt of capacity added in the quarter",
+   "opened": true
+  },
+  {
+   "title": "Azure status",
+   "publisher": "Microsoft Azure",
+   "url": "https://azure.status.microsoft/en-us/status",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "State of Azure services in each region",
+   "opened": true
+  },
+  {
+   "title": "Inside the world’s most powerful AI datacenter",
+   "publisher": "Microsoft",
+   "url": "https://blogs.microsoft.com/blog/2025/09/18/inside-the-worlds-most-powerful-ai-datacenter/",
+   "kind": "blog",
+   "date": "2025-09",
+   "supports": "Fairwater Wisconsin: 315 acres, 1.2 million square feet",
+   "opened": true
+  },
+  {
+   "title": "Microsoft completes construction on first datacenter facility in Mount Pleasant, Wisconsin",
+   "publisher": "Microsoft Source",
+   "url": "https://news.microsoft.com/source/2026/06/23/microsoft-completes-construction-on-first-datacenter-facility-in-mount-pleasant-wisconsin/",
+   "kind": "blog",
+   "date": "2026-06",
+   "supports": "First Wisconsin facility in full operation, second due 2028",
+   "opened": true
+  },
+  {
+   "title": "Maia 200: The AI accelerator built for inference",
+   "publisher": "Microsoft",
+   "url": "https://blogs.microsoft.com/blog/2026/01/26/maia-200-the-ai-accelerator-built-for-inference/",
+   "kind": "blog",
+   "date": "2026-01",
+   "supports": "Maia 200 process, memory, power, cluster size, first sites",
+   "opened": true
+  },
+  {
+   "title": "Microsoft to expand Azure Maia system to multi-gigawatt deployments",
+   "publisher": "Microsoft",
+   "url": "https://blogs.microsoft.com/blog/2026/10/12/microsoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments/",
+   "kind": "blog",
+   "date": "2026-10",
+   "supports": "Maia 200 in production; Maia 300 rack figures, due 2027",
+   "opened": true
+  },
+  {
+   "title": "Fiscal Year 2026 Third Quarter Earnings Conference Call",
+   "publisher": "Microsoft",
+   "url": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q3",
+   "kind": "report",
+   "date": "2026-04",
+   "supports": "Windows devices, Bing users, Maia 200 locations",
+   "opened": true
+  },
+  {
+   "title": "Fiscal Year 2027 First Quarter Earnings Conference Call",
+   "publisher": "Microsoft",
+   "url": "https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1",
+   "kind": "report",
+   "date": "2026-10",
+   "supports": "LinkedIn members, Foundry customers, Maia 200 use",
+   "opened": true
+  },
+  {
+   "title": "Azure Cobalt 200 VMs now available",
+   "publisher": "Microsoft Azure Blog",
+   "url": "https://azure.microsoft.com/en-us/blog/azure-cobalt-200-vms-now-available-proven-on-real-workloads-and-built-for-the-agentic-era/",
+   "kind": "blog",
+   "date": "2026-11",
+   "supports": "Cobalt 200 in 14 regions, 132 cores, uses Azure Boost",
+   "opened": true
+  },
+  {
+   "title": "Overview of Azure Boost",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/azure/azure-boost/overview",
+   "kind": "docs",
+   "date": "2025-07",
+   "supports": "Offload to own hardware, FPGA storage path, Cerberus chip",
+   "opened": true
+  },
+  {
+   "title": "What’s New in Azure Boost — Ignite 2026",
+   "publisher": "Azure Compute Blog",
+   "url": "https://techcommunity.microsoft.com/blog/azurecompute/what%E2%80%99s-new-in-azure-boost-%E2%80%94-ignite-2026/4582230",
+   "kind": "blog",
+   "date": "2026-12",
+   "supports": "About 50% of the fleet has Azure Boost; 400 Gbps",
+   "opened": true
+  },
+  {
+   "title": "Open-sourcing the Azure Integrated HSM",
+   "publisher": "Microsoft Azure Blog",
+   "url": "https://azure.microsoft.com/en-us/blog/enforcing-trust-and-transparency-open-sourcing-the-azure-integrated-hsm/",
+   "kind": "blog",
+   "date": "2026-04",
+   "supports": "Security module is in every new Azure server",
+   "opened": true
+  },
+  {
+   "title": "Microsoft Azure delivers the first large scale cluster with NVIDIA GB300 NVL72",
+   "publisher": "Microsoft Azure Blog",
+   "url": "https://azure.microsoft.com/en-us/blog/microsoft-azure-delivers-the-first-large-scale-cluster-with-nvidia-gb300-nvl72-for-openai-workloads/",
+   "kind": "blog",
+   "date": "2025-10",
+   "supports": "First large GB300 cluster, 72 GPUs in a rack, InfiniBand between racks",
+   "opened": true
+  },
+  {
+   "title": "Protean: VM Allocation Service at Scale",
+   "publisher": "USENIX OSDI 2020",
+   "url": "https://www.usenix.org/system/files/osdi20-hadary.pdf",
+   "kind": "paper",
+   "date": "2020-11",
+   "supports": "One allocator per zone places virtual machines on servers",
+   "opened": true
+  },
+  {
+   "title": "Protean: VM Allocation Service at Scale (slides)",
+   "publisher": "USENIX OSDI 2020",
+   "url": "https://www.usenix.org/sites/default/files/conference/protected-files/osdi20_slides_hadary.pdf",
+   "kind": "paper",
+   "date": "2020-11",
+   "supports": "More than 2 million machines and 5 million new VMs daily",
+   "opened": true
+  },
+  {
+   "title": "Azure Host OS – Cloud Host",
+   "publisher": "Windows OS Platform Blog",
+   "url": "https://techcommunity.microsoft.com/blog/windowsosplatform/azure-host-os-%E2%80%93-cloud-host/3709528",
+   "kind": "blog",
+   "date": "2023-01",
+   "supports": "Azure hosts run Hyper-V on a small Windows edition",
+   "opened": true
+  },
+  {
+   "title": "OpenHCL: Evolving Azure’s virtualization model",
+   "publisher": "Windows OS Platform Blog",
+   "url": "https://techcommunity.microsoft.com/blog/windowsosplatform/openhcl-evolving-azure%E2%80%99s-virtualization-model/4248345",
+   "kind": "blog",
+   "date": "2024-09",
+   "supports": "OpenHCL layer in Rust works together with Azure Boost",
+   "opened": true
+  },
+  {
+   "title": "microsoft/openvmm",
+   "publisher": "GitHub",
+   "url": "https://github.com/microsoft/openvmm",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Source code of OpenVMM and OpenHCL",
+   "opened": true
+  },
+  {
+   "title": "Service Fabric: A Distributed Platform for Building Microservices in the Cloud",
+   "publisher": "ACM EuroSys 2018",
+   "url": "https://dprg.cs.uiuc.edu/data/files/2018/ServiceFabricEuroSys2018.pdf",
+   "kind": "paper",
+   "date": "2018-04",
+   "supports": "Machines and cores for Service Fabric, SQL DB and Cosmos DB",
+   "opened": true
+  },
+  {
+   "title": "Overview of Azure Service Fabric",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/azure/service-fabric/service-fabric-overview",
+   "kind": "docs",
+   "date": "2026-03",
+   "supports": "Microsoft services that run on Service Fabric",
+   "opened": true
+  },
+  {
+   "title": "microsoft/service-fabric",
+   "publisher": "GitHub",
+   "url": "https://github.com/microsoft/service-fabric",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Release notes and issues; the page says that runtime source is not here",
+   "opened": true
+  },
+  {
+   "title": "Windows Azure Storage: A Highly Available Cloud Storage Service with Strong Consistency",
+   "publisher": "ACM SOSP 2011",
+   "url": "https://www.sigops.org/s/conferences/sosp/2011/current/2011-Cascais/printable/11-calder.pdf",
+   "kind": "paper",
+   "date": "2011-10",
+   "supports": "Storage stamps, stream layer, partition layer, 70 PB raw storage",
+   "opened": true
+  },
+  {
+   "title": "Empowering Azure Storage with RDMA",
+   "publisher": "USENIX NSDI 2023",
+   "url": "https://www.usenix.org/system/files/nsdi23-bai.pdf",
+   "kind": "paper",
+   "date": "2023-04",
+   "supports": "Around 70% of Azure traffic was RDMA in February 2023",
+   "opened": true
+  },
+  {
+   "title": "Global distribution with Azure Cosmos DB – under the hood",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/global-distribution",
+   "kind": "docs",
+   "date": "2026-04",
+   "supports": "Replica sets, partition sets, in all Azure regions",
+   "opened": true
+  },
+  {
+   "title": "Cosmos DB High Availability for Cloud Resilience",
+   "publisher": "Azure Cosmos DB Blog",
+   "url": "https://devblogs.microsoft.com/cosmosdb/failures-happen-in-cloud-but-how-azure-cosmos-db-keeps-your-applications-online/",
+   "kind": "blog",
+   "date": "2025-10",
+   "supports": "Service Fabric manages the replicas of each partition",
+   "opened": true
+  },
+  {
+   "title": "Powering Real-Time Messaging at Scale with Azure Cosmos DB",
+   "publisher": "Azure Cosmos DB Blog",
+   "url": "https://devblogs.microsoft.com/cosmosdb/powering-real-time-messaging-at-scale-with-azure-cosmos-db/",
+   "kind": "blog",
+   "date": "2025-05",
+   "supports": "Teams and Copilot messages: trillions of transactions each day",
+   "opened": true
+  },
+  {
+   "title": "Socrates: The New SQL Server in the Cloud",
+   "publisher": "ACM SIGMOD 2019",
+   "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2019/05/socrates.pdf",
+   "kind": "paper",
+   "date": "2019-06",
+   "supports": "Hyperscale design with compute, log, page servers, Azure Storage",
+   "opened": true
+  },
+  {
+   "title": "The paper that split the database in four",
+   "publisher": "Azure SQL Dev Corner",
+   "url": "https://devblogs.microsoft.com/azure-sql/the-paper-that-split-the-database-in-four-inside-azure-sql-database-hyperscale-aka-socrates/",
+   "kind": "blog",
+   "date": "2026-10",
+   "supports": "Explains page servers and the storage copy",
+   "opened": true
+  },
+  {
+   "title": "Azure Data Explorer Technology 101",
+   "publisher": "Microsoft Azure Blog",
+   "url": "https://azure.microsoft.com/en-us/blog/azure-data-explorer-technology-101/",
+   "kind": "blog",
+   "date": "2018-09",
+   "supports": "Data in Azure Blob; users are SQL Database, Azure Monitor",
+   "opened": true
+  },
+  {
+   "title": "What is Azure Resource Manager?",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview",
+   "kind": "docs",
+   "date": "2026-11",
+   "supports": "Checks each request, uses zones and backup regions",
+   "opened": true
+  },
+  {
+   "title": "Azure control plane and data plane",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/control-plane-and-data-plane",
+   "kind": "docs",
+   "date": "2026-02",
+   "supports": "Difference between control plane and data plane",
+   "opened": true
+  },
+  {
+   "title": "What is the Microsoft Entra architecture?",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/entra/architecture/architecture",
+   "kind": "docs",
+   "date": "2026-05",
+   "supports": "Partitions, one primary replica, many secondary replicas",
+   "opened": true
+  },
+  {
+   "title": "Leading the way in resilience at scale",
+   "publisher": "Microsoft Entra Blog",
+   "url": "https://techcommunity.microsoft.com/blog/microsoft-entra-blog/leading-the-way-in-resilience-at-scale/4094703",
+   "kind": "blog",
+   "date": "2025-06",
+   "supports": "Cells span regions; backup system is always active",
+   "opened": true
+  },
+  {
+   "title": "Microsoft Entra ID’s backup authentication system",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/entra/architecture/backup-authentication-system",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Backup system in use since 2021",
+   "opened": true
+  },
+  {
+   "title": "Service Level Agreement performance for Microsoft Entra ID",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-sla-performance",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Measured availability for each month",
+   "opened": true
+  },
+  {
+   "title": "Fiscal Year 2026 First Quarter Earnings Conference Call",
+   "publisher": "Microsoft",
+   "url": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1",
+   "kind": "report",
+   "date": "2025-10",
+   "supports": "One billion Entra users, 150 million Copilot family users",
+   "opened": true
+  },
+  {
+   "title": "Core concepts for Azure Kubernetes Service",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/azure/aks/core-aks-concepts",
+   "kind": "docs",
+   "date": "2026-07",
+   "supports": "Azure runs the control plane; nodes are virtual machines",
+   "opened": true
+  },
+  {
+   "title": "AKS at Build: Enhancing security, reliability, and ease of use",
+   "publisher": "Apps on Azure Blog",
+   "url": "https://techcommunity.microsoft.com/blog/appsonazureblog/aks-at-build-enhancing-security-reliability-and-ease-of-use-for-developers-and-p/4146701",
+   "kind": "blog",
+   "date": "2024-05",
+   "supports": "Teams, Bing, Xbox services, Microsoft 365, GitHub Copilot use AKS",
+   "opened": true
+  },
+  {
+   "title": "How Microsoft scales Azure Kubernetes Service for OpenAI",
+   "publisher": "Techzine",
+   "url": "https://www.techzine.com/blogs/devops/142394/how-microsoft-scales-azure-kubernetes-service-for-openai/",
+   "kind": "press",
+   "date": "2026-06",
+   "supports": "OpenAI clusters of 50,000 and 75,000 nodes",
+   "opened": true
+  },
+  {
+   "title": "sonic-net/SONiC",
+   "publisher": "GitHub",
+   "url": "https://github.com/sonic-net/SONiC",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Entry point for the SONiC source code",
+   "opened": true
+  },
+  {
+   "title": "SONiC DASH SmartSwitch at production scale",
+   "publisher": "USENIX NSDI 2026",
+   "url": "https://www.usenix.org/system/files/nsdi26-wu-shaofeng.pdf",
+   "kind": "paper",
+   "date": "2026-05",
+   "supports": "SONiC switches in wide use in Azure by 2021",
+   "opened": true
+  },
+  {
+   "title": "Azure Data Explorer – reimagine telemetry analytics",
+   "publisher": "Azure Data Explorer Blog",
+   "url": "https://techcommunity.microsoft.com/blog/azuredataexplorer/azure-data-explorer---reimagine-telemetry-analytics/1777362",
+   "kind": "blog",
+   "date": "2020-10",
+   "supports": "One million cores, 2 EB, more than 35 PB each day",
+   "opened": true
+  },
+  {
+   "title": "Orleans overview",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/dotnet/orleans/overview",
+   "kind": "docs",
+   "date": "2026-01",
+   "supports": "Azure, Xbox, Skype, Halo and PlayFab use Orleans",
+   "opened": true
+  },
+  {
+   "title": "Orleans – Virtual Actors",
+   "publisher": "Microsoft Research",
+   "url": "https://www.microsoft.com/en-us/research/project/orleans-virtual-actors/",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Halo cloud services on Orleans since 2011; open source 2015",
+   "opened": true
+  },
+  {
+   "title": "dotnet/orleans",
+   "publisher": "GitHub",
+   "url": "https://github.com/dotnet/orleans",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Source code and description of the virtual actor model",
+   "opened": true
+  },
+  {
+   "title": "microsoft/vscode",
+   "publisher": "GitHub",
+   "url": "https://github.com/microsoft/vscode",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Source code; TypeScript and Electron; star count",
+   "opened": true
+  },
+  {
+   "title": "Celebrating 50 Million Developers",
+   "publisher": "Microsoft for Developers",
+   "url": "https://developer.microsoft.com/blog/celebrating-50-million-developers-the-journey-of-visual-studio-and-visual-studio-code/",
+   "kind": "blog",
+   "date": "2025-05",
+   "supports": "50 million monthly users of both editors together",
+   "opened": true
+  },
+  {
+   "title": "How LinkedIn Runs Compute: Self-Managed Kubernetes on 500,000+ Bare-Metal Servers",
+   "publisher": "LinkedIn Engineering",
+   "url": "https://www.linkedin.com/blog/engineering/infrastructure/how-linkedin-runs-compute-self-managed-kubernetes-on-500000-bare-metal-servers",
+   "kind": "blog",
+   "date": "2026-11",
+   "supports": "500,000 servers, own data centers, 6,000 nodes, 20 zones",
+   "opened": true
+  },
+  {
+   "title": "How LinkedIn Runs Compute (session abstract)",
+   "publisher": "QCon San Francisco 2026",
+   "url": "https://qconsf.com/presentation/nov2026/how-linkedin-runs-compute-self-managed-kubernetes-500000-bare-metal-servers",
+   "kind": "docs",
+   "date": "2026-11",
+   "supports": "5 million pods and 110,000 deployments each week",
+   "opened": true
+  },
+  {
+   "title": "Introducing Northguard and Xinfra: scalable log storage at LinkedIn",
+   "publisher": "LinkedIn Engineering",
+   "url": "https://www.linkedin.com/blog/engineering/infrastructure/introducing-northguard-and-xinfra",
+   "kind": "blog",
+   "date": "2025-06",
+   "supports": "Kafka scale and the design of its replacement",
+   "opened": true
+  },
+  {
+   "title": "Enhancing OLAP Resilience at LinkedIn",
+   "publisher": "arXiv",
+   "url": "https://arxiv.org/html/2603.07382",
+   "kind": "paper",
+   "date": "2026-03",
+   "supports": "Pinot hosts, tables, data and queries for one data center fleet",
+   "opened": true
+  },
+  {
+   "title": "Frontier Pre-training at Microsoft AI",
+   "publisher": "Microsoft AI",
+   "url": "https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/",
+   "kind": "blog",
+   "date": "2026-10",
+   "supports": "MAI Base 2: 16k GPUs, 38 days, 2.8 trillion parameters",
+   "opened": true
+  },
+  {
+   "title": "Two in-house models in support of our mission",
+   "publisher": "Microsoft AI",
+   "url": "https://microsoft.ai/news/two-new-in-house-models/",
+   "kind": "blog",
+   "date": "2025-08",
+   "supports": "MAI 1 preview used about 15,000 H100 GPUs",
+   "opened": true
+  },
+  {
+   "title": "Phi-4 Technical Report",
+   "publisher": "arXiv",
+   "url": "https://arxiv.org/abs/2412.08905",
+   "kind": "paper",
+   "date": "2024-12",
+   "supports": "14 billion parameters, much synthetic training data",
+   "opened": true
+  },
+  {
+   "title": "microsoft/phi-4 model card",
+   "publisher": "Hugging Face",
+   "url": "https://huggingface.co/microsoft/phi-4",
+   "kind": "repository",
+   "date": "2024-12",
+   "supports": "1,920 H100 GPUs for 21 days",
+   "opened": true
+  },
+  {
+   "title": "Annual Roundup on AI Infrastructure Breakthroughs for 2023",
+   "publisher": "Azure High Performance Computing Blog",
+   "url": "https://techcommunity.microsoft.com/blog/azurehighperformancecomputingblog/annual-roundup-of-ai-infrastructure-breakthroughs-for-2023/4097737",
+   "kind": "blog",
+   "date": "2024-03",
+   "supports": "Eagle has 14,400 H100 GPUs and InfiniBand",
+   "opened": true
+  },
+  {
+   "title": "Eagle – Microsoft NDv5",
+   "publisher": "TOP500",
+   "url": "https://top500.org/system/180236/",
+   "kind": "report",
+   "date": "2026-11",
+   "supports": "Linpack result and rank 7 in November 2026",
+   "opened": true
+  },
+  {
+   "title": "What is Microsoft Foundry?",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry",
+   "kind": "docs",
+   "date": "2026-09",
+   "supports": "One service for agents, models and tools",
+   "opened": true
+  },
+  {
+   "title": "DistributedANN: Efficient Scaling of a Single DiskANN Graph",
+   "publisher": "arXiv",
+   "url": "https://arxiv.org/abs/2509.06046",
+   "kind": "paper",
+   "date": "2025-09",
+   "supports": "50 billion vectors, over 1,000 machines, in use for Bing",
+   "opened": true
+  },
+  {
+   "title": "microsoft/DiskANN",
+   "publisher": "GitHub",
+   "url": "https://github.com/microsoft/DiskANN",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Source code of the vector index library",
+   "opened": true
+  },
+  {
+   "title": "What is Microsoft Copilot?",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/copilot/plan/copilot-overview",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Copilot uses Microsoft Graph and Work IQ for work data",
+   "opened": true
+  },
+  {
+   "title": "Fiscal Year 2026 Second Quarter Earnings Conference Call",
+   "publisher": "Microsoft",
+   "url": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q2",
+   "kind": "report",
+   "date": "2026-01",
+   "supports": "Over 450 million paid commercial seats; Researcher uses OpenAI and Anthropic models",
+   "opened": true
+  },
+  {
+   "title": "Exchange Online Journey to .NET Core",
+   "publisher": ".NET Blog",
+   "url": "https://devblogs.microsoft.com/dotnet/exchange-online-journey-to-net-core/",
+   "kind": "blog",
+   "date": "2022-06",
+   "supports": "Some Substrate services moved to .NET Core; work in progress",
+   "opened": true
+  },
+  {
+   "title": "Advancing Microsoft Teams on Azure – operating at pandemic scale",
+   "publisher": "Microsoft Azure Blog",
+   "url": "https://azure.microsoft.com/en-us/blog/advancing-microsoft-teams-on-azure-operating-at-pandemic-scale/",
+   "kind": "blog",
+   "date": "2020-06",
+   "supports": "Teams uses Service Fabric, Cosmos DB, Blob Storage, Redis",
+   "opened": true
+  },
+  {
+   "title": "Service resilience in Microsoft Teams",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/compliance/assurance/assurance-service-resilience-microsoft-teams",
+   "kind": "docs",
+   "date": "2025-09",
+   "supports": "Over 140 microservices, active in two or more regions",
+   "opened": true
+  },
+  {
+   "title": "Fiscal Year 2024 First Quarter Earnings Conference Call",
+   "publisher": "Microsoft",
+   "url": "https://www.microsoft.com/en-us/investor/events/fy-2024/earnings-fy-2024-q1",
+   "kind": "report",
+   "date": "2023-10",
+   "supports": "More than 320 million monthly Teams users",
+   "opened": true
+  },
+  {
+   "title": "Octoverse: Commits, pushes reach new highs in 2026",
+   "publisher": "The GitHub Blog",
+   "url": "https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/",
+   "kind": "report",
+   "date": "2026-10",
+   "supports": "225 million developers, 124 million Actions jobs each day",
+   "opened": true
+  },
+  {
+   "title": "GitHub availability report: November 2026",
+   "publisher": "The GitHub Blog",
+   "url": "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/",
+   "kind": "report",
+   "date": "2026-12",
+   "supports": "Move to Azure, cluster size, databases, Cosmos DB incident",
+   "opened": true
+  },
+  {
+   "title": "GitHub Status API",
+   "publisher": "GitHub",
+   "url": "https://www.githubstatus.com/api/v2/components.json",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "Live state of Git, API, Actions and more",
+   "opened": true
+  },
+  {
+   "title": "Service mesh at scale: How Xbox Cloud Gaming secures 22k pods with Linkerd",
+   "publisher": "CNCF (guest post by Microsoft engineers)",
+   "url": "https://www.cncf.io/blog/2022/05/10/service-mesh-at-scale-how-xbox-cloud-gaming-secures-22k-pods-with-linkerd%EF%BF%BC/",
+   "kind": "blog",
+   "date": "2022-05",
+   "supports": "Cloud gaming: more than 26 clusters, 22,000 pods, several Azure regions",
+   "opened": true
+  },
+  {
+   "title": "2026 Proxy Statement (DEF 14A)",
+   "publisher": "Microsoft (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526427849/d61756ddef14a.htm",
+   "kind": "filing",
+   "date": "2026-10",
+   "supports": "Bing reached one billion monthly users in fiscal year 2026",
+   "opened": true
+  },
+  {
+   "title": "Microsoft Azure Unveils World’s First NVIDIA GB300 NVL72 Supercomputing Cluster for OpenAI",
+   "publisher": "NVIDIA",
+   "url": "https://blogs.nvidia.com/blog/microsoft-azure-worlds-first-gb300-nvl72-supercomputing-cluster-openai/",
+   "kind": "blog",
+   "date": "2025-10",
+   "supports": "The figure of more than 4,600 counts GPUs, not racks",
+   "opened": true
+  },
+  {
+   "title": "Real-time Analytics at Massive Scale with Pinot",
+   "publisher": "LinkedIn Engineering",
+   "url": "https://engineering.linkedin.com/analytics/real-time-analytics-massive-scale-pinot",
+   "kind": "blog",
+   "date": "2014-09",
+   "supports": "Pinot at LinkedIn takes in events from Kafka",
+   "opened": true
+  },
+  {
+   "title": "Hyperscale architecture",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/hyperscale-architecture",
+   "kind": "docs",
+   "date": "2026-05",
+   "supports": "Four parts of Hyperscale; storage grows up to 128 TB",
+   "opened": true
+  },
+  {
+   "title": "How Azure Data Explorer works",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/azure/data-explorer/how-it-works",
+   "kind": "docs",
+   "date": "2026-07",
+   "supports": "Data in Blob Storage; servers hold a cache; both scale separately",
+   "opened": true
+  },
+  {
+   "title": "What is Microsoft Entra?",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra",
+   "kind": "docs",
+   "date": "2026-06",
+   "supports": "Microsoft 365 and Azure subscribers already use Microsoft Entra ID",
+   "opened": true
+  },
+  {
+   "title": "New name for Azure Active Directory",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/entra/fundamentals/new-name",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Azure Active Directory became Microsoft Entra ID",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "No public total was found for GPUs, Maia chips or Cobalt processors.",
+  "No newer public count of Azure servers was found. The figure of 2 million machines is from 2020.",
+  "The machine counts for Service Fabric, Cosmos DB and Azure SQL Database are from one paper of 2018. They overlap, so do not add them.",
+  "The electricity list by location covers owned datacenters only. Leased sites, new sites in start-up and very small locations are not in it.",
+  "No Microsoft figure was found for the power or the electricity use of the Fairwater sites.",
+  "No source was found that divides the 500,000 miles of network into land and sea cables, or that gives the Microsoft share of each cable.",
+  "Other submarine cables with Microsoft money, such as New Cross Pacific, are left out because only press reports with their length were found.",
+  "Sources give different counts for Azure Front Door: more than 118, 192 and more than 210 edge sites.",
+  "No recent total was found for the data in Azure Storage. The last figure, 70 PB, is from 2011.",
+  "No public figure was found for the requests to Azure Resource Manager or for the number of SONiC switches.",
+  "Microsoft gives Azure revenue only as more than 100 billion dollars. The exact figure is part of a larger product line.",
+  "The newest official count of Teams users that was found is from October 2023.",
+  "The 75,000-node figure for Azure Kubernetes Service comes from a press interview, not from a Microsoft page.",
+  "No unit sales were found for Xbox consoles or Surface computers.",
+  "LinkedIn does not publish the places or the electricity use of its data centers in the sources listed here.",
+  "The status pages of Azure, Microsoft 365 and Xbox do not let a browser on another site read them. A page needs a relay or a plain link.",
+  "Some web pages and repositories carry no date. For these, the date shows when the page was read.",
+  "The map shows 29 Azure regions for which Microsoft names a city. Some others with a named city, such as Busan and Dammam, are not on it. For the rest Microsoft gives only a state or a country.",
+  "LinkedIn gives its Pinot figures for the fleet of one data center. It has several, and no total was found.",
+  "The GitHub report counts developers but does not say how many are active.",
+  "The public Service Fabric repository holds release notes and issues. It does not hold the source code of the runtime."
+ ]
+}

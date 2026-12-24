@@ -1,0 +1,1838 @@
+{
+ "id": "apple",
+ "name": "Apple",
+ "ticker": "AAPL",
+ "asOf": "2026-12-23",
+ "hq": {
+  "name": "Apple Park",
+  "city": "Cupertino, California",
+  "lat": 37.3349,
+  "lon": -122.009,
+  "ref": 0
+ },
+ "summary": "Apple designs its own chips, devices and software, and runs its services from eight owned data centers, rented space and public clouds.",
+ "components": [
+  {
+   "id": "electricity",
+   "name": "Electricity use",
+   "layer": "energy",
+   "what": "All electricity that Apple used in its data centers, offices and stores in one fiscal year.",
+   "how": "Apple reports 100% renewable electricity. It built or helped to build 1,780 MW of projects, mostly solar. Apple Park also has 14 MW of roof solar panels, 4 MW of fuel cells and batteries.",
+   "icon": "solar",
+   "size": {
+    "value": 3737000,
+    "unit": "MWh/year",
+    "measure": "Total electricity that Apple used, with colocation",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 2585,
+     "unit": "million kWh/year",
+     "measure": "Part used by data centers, with colocation",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 1780,
+     "unit": "MW",
+     "measure": "Capacity of renewable projects that Apple helped to create",
+     "asOf": "2026-03",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "supplier-power",
+   "name": "Supplier clean power",
+   "layer": "energy",
+   "what": "Renewable electricity that suppliers used in the supply chain of Apple. It is about ten times the electricity of Apple itself.",
+   "how": "The Supplier Clean Energy Program helps suppliers to change. Apple requires its direct suppliers to use only renewable electricity for Apple production before 2030.",
+   "icon": "factory",
+   "size": {
+    "value": 38300000,
+    "unit": "MWh/year",
+    "measure": "Renewable electricity used in the supply chain",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 20.7,
+     "unit": "GW",
+     "measure": "Renewable capacity of suppliers in operation",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "edge-cache",
+   "name": "Edge caches and peering",
+   "layer": "network",
+   "what": "Apple equipment inside the networks of internet providers. It delivers Apple content to customers from a near place.",
+   "how": "Apple supplies and manages the machines. A provider needs a peak of at least 25 Gb/s of Apple traffic. The caches fill through the Apple network, AS714.",
+   "icon": "globe",
+   "size": {
+    "value": 83,
+    "unit": "count",
+    "measure": "Internet exchanges where Apple (AS714) is present",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 71,
+     "unit": "count",
+     "measure": "Facilities where Apple offers private connections",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [
+    {
+     "name": "Tokyo, Japan",
+     "lat": 35.68,
+     "lon": 139.69,
+     "kind": "edge"
+    },
+    {
+     "name": "Paris, France",
+     "lat": 48.86,
+     "lon": 2.35,
+     "kind": "edge"
+    },
+    {
+     "name": "Singapore",
+     "lat": 1.35,
+     "lon": 103.82,
+     "kind": "edge"
+    },
+    {
+     "name": "Osaka, Japan",
+     "lat": 34.69,
+     "lon": 135.5,
+     "kind": "edge"
+    },
+    {
+     "name": "Mumbai, India",
+     "lat": 19.08,
+     "lon": 72.88,
+     "kind": "edge"
+    },
+    {
+     "name": "Frankfurt, Germany",
+     "lat": 50.11,
+     "lon": 8.68,
+     "kind": "edge"
+    },
+    {
+     "name": "Amsterdam, Netherlands",
+     "lat": 52.37,
+     "lon": 4.9,
+     "kind": "edge"
+    },
+    {
+     "name": "Stockholm, Sweden",
+     "lat": 59.33,
+     "lon": 18.07,
+     "kind": "edge"
+    },
+    {
+     "name": "Chicago, Illinois",
+     "lat": 41.88,
+     "lon": -87.63,
+     "kind": "edge"
+    },
+    {
+     "name": "Dallas, Texas",
+     "lat": 32.78,
+     "lon": -96.8,
+     "kind": "edge"
+    },
+    {
+     "name": "Los Angeles, California",
+     "lat": 34.05,
+     "lon": -118.24,
+     "kind": "edge"
+    },
+    {
+     "name": "Seattle, Washington",
+     "lat": 47.61,
+     "lon": -122.33,
+     "kind": "edge"
+    },
+    {
+     "name": "Denver, Colorado",
+     "lat": 39.74,
+     "lon": -104.99,
+     "kind": "edge"
+    },
+    {
+     "name": "Sydney, Australia",
+     "lat": -33.87,
+     "lon": 151.21,
+     "kind": "edge"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "private-relay",
+   "name": "iCloud Private Relay",
+   "layer": "network",
+   "what": "A privacy service for web browsing in Safari. No single company sees both the user and the website.",
+   "how": "Traffic passes two relays. Apple runs the first one and knows the network address. A partner, usually a large content delivery network, runs the second one and knows the website.",
+   "icon": "lock",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": {
+    "url": "https://www.apple.com/support/systemstatus/data/system_status_en_US.js",
+    "format": "json",
+    "covers": "Entry \"iCloud Private Relay\"",
+    "cors": false
+   },
+   "refs": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "satellite-link",
+   "name": "Satellite link",
+   "layer": "network",
+   "what": "Messages by satellite when an iPhone has no mobile network. Emergency SOS was the first use, in 2022.",
+   "how": "Globalstar runs the satellites, and Apple prepays for capacity. New replacement satellites started to launch in August 2026. A merger of Globalstar with Amazon is pending.",
+   "icon": "satellite",
+   "size": {
+    "value": 17,
+    "unit": "count",
+    "measure": "Replacement satellites that Globalstar is buying (at least)",
+    "asOf": "2026-09",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "dc-mesa",
+   "name": "Mesa data center",
+   "layer": "sites",
+   "what": "The largest Apple data center by electricity use. Apple calls it the \"global command data center\".",
+   "how": "It came online in 2016 and has served customers since March 2017. Apple and the local utility built a 50 MW solar project for it.",
+   "icon": "datahall",
+   "size": {
+    "value": 563,
+    "unit": "million kWh/year",
+    "measure": "Electricity used at the Mesa, Arizona, data center",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Mesa, Arizona",
+     "lat": 33.42,
+     "lon": -111.83,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "part of the total"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "dc-maiden",
+   "name": "Maiden data center",
+   "layer": "sites",
+   "what": "A data center for iCloud, the App Store, Apple Music, iMessage and other services. In 2025, Apple was building an extension.",
+   "how": "The two newest buildings cool with outside air, water evaporation and heat exchangers.",
+   "icon": "datahall",
+   "size": {
+    "value": 470,
+    "unit": "million kWh/year",
+    "measure": "Electricity used at the Maiden, North Carolina, data center",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Maiden, North Carolina",
+     "lat": 35.58,
+     "lon": -81.21,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "part of the total"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    9
+   ]
+  },
+  {
+   "id": "dc-reno",
+   "name": "Reno data center",
+   "layer": "sites",
+   "what": "A data center that opened in 2012.",
+   "how": "Outside air and water evaporation cool the servers. Apple designed and built a solar project of nearly 20 MW for this site.",
+   "icon": "datahall",
+   "size": {
+    "value": 422,
+    "unit": "million kWh/year",
+    "measure": "Electricity used at the Reno, Nevada, data center",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Reno, Nevada",
+     "lat": 39.53,
+     "lon": -119.81,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "part of the total"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "dc-prineville",
+   "name": "Prineville data center",
+   "layer": "sites",
+   "what": "A data center that opened in 2012. Two small water power plants in local irrigation canals also support it.",
+   "how": "Outside air and water evaporation cool the servers. A 200 MW wind contract and a 56 MW solar contract supply the power.",
+   "icon": "datahall",
+   "size": {
+    "value": 267,
+    "unit": "million kWh/year",
+    "measure": "Electricity used at the Prineville, Oregon, data center",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Prineville, Oregon",
+     "lat": 44.3,
+     "lon": -120.83,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "part of the total"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "dc-china",
+   "name": "China data centers",
+   "layer": "sites",
+   "what": "Two owned data centers, in Ulanqab and Gui'an. Apple reports one electricity figure for both.",
+   "how": "The company GCBD operates iCloud for users in China mainland.",
+   "icon": "datahall",
+   "size": {
+    "value": 218,
+    "unit": "million kWh/year",
+    "measure": "Electricity used at the two data centers in China",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Ulanqab, Inner Mongolia",
+     "lat": 41,
+     "lon": 113.13,
+     "kind": "region"
+    },
+    {
+     "name": "Gui'an, Guizhou",
+     "lat": 26.4,
+     "lon": 106.5,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "part of the total"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    10
+   ]
+  },
+  {
+   "id": "dc-viborg",
+   "name": "Viborg data center",
+   "layer": "sites",
+   "what": "The only owned data center in Europe. It opened in 2020.",
+   "how": "A strong grid connection removes the need for backup diesel generators. Outside air cools the servers for most of the year.",
+   "icon": "datahall",
+   "size": {
+    "value": 71,
+    "unit": "million kWh/year",
+    "measure": "Electricity used at the Viborg, Denmark, data center",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Viborg, Denmark",
+     "lat": 56.45,
+     "lon": 9.4,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "part of the total"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "dc-waukee",
+   "name": "Waukee data center",
+   "layer": "sites",
+   "what": "The newest owned data center. It opened in October 2024.",
+   "how": "A wind energy program of the local utility covers 75% of its use. A contract with a wind project in Illinois covers the rest.",
+   "icon": "datahall",
+   "size": {
+    "value": 30,
+    "unit": "million kWh/year",
+    "measure": "Electricity used at the Waukee, Iowa, data center",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Waukee, Iowa",
+     "lat": 41.61,
+     "lon": -93.89,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "part of the total"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "colocation",
+   "name": "Rented data center space",
+   "layer": "sites",
+   "what": "Space in data centers of other companies. Apple uses it for extra capacity.",
+   "how": "Apple uses only a part of each building and reports its own share of the electricity. It does not name the sites.",
+   "icon": "building",
+   "size": {
+    "value": 423,
+    "unit": "million kWh/year",
+    "measure": "Electricity used at colocation facilities in the United States",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 121,
+     "unit": "million kWh/year",
+     "measure": "Electricity used at colocation facilities in other countries",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "part of the total"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "third-party-cloud",
+   "name": "Third-party cloud",
+   "layer": "sites",
+   "what": "Compute and storage that Apple rents from cloud providers. Apple says that it depends on them, also for AI.",
+   "how": "Apple publishes no share and no list of providers. One named case is Private Cloud Compute on Google Cloud. For iCloud data in the data centers of others, only Apple software on secure servers can use the keys.",
+   "icon": "cloud",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    0,
+    1,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "offices",
+   "name": "Offices and Apple Park",
+   "layer": "sites",
+   "what": "Offices and laboratories in many countries. Apple Park in Cupertino is the headquarters.",
+   "how": "The main building at Apple Park has 2.8 million square feet. A local power grid with solar panels, fuel cells and batteries supplies more than half of its energy.",
+   "icon": "building",
+   "size": {
+    "value": 949,
+    "unit": "million kWh/year",
+    "measure": "Electricity used at corporate facilities",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 410,
+     "unit": "million kWh/year",
+     "measure": "Part used in Santa Clara Valley, California",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 2800000,
+     "unit": "square feet",
+     "measure": "Floor area of the main building at Apple Park",
+     "asOf": "2017",
+     "basis": "reported",
+     "ref": 13
+    }
+   ],
+   "places": [
+    {
+     "name": "Cupertino, California",
+     "lat": 37.3349,
+     "lon": -122.009,
+     "kind": "office"
+    },
+    {
+     "name": "Austin, Texas",
+     "lat": 30.27,
+     "lon": -97.74,
+     "kind": "office"
+    },
+    {
+     "name": "Elk Grove, California",
+     "lat": 38.41,
+     "lon": -121.37,
+     "kind": "office"
+    },
+    {
+     "name": "Cork, Ireland",
+     "lat": 51.9,
+     "lon": -8.47,
+     "kind": "office"
+    },
+    {
+     "name": "Singapore",
+     "lat": 1.35,
+     "lon": 103.82,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "part of the total"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    13
+   ]
+  },
+  {
+   "id": "retail",
+   "name": "Apple Stores",
+   "layer": "sites",
+   "what": "Shops where Apple sells and repairs its products.",
+   "how": "Apple publishes a full list of its stores. About half of them are in the United States.",
+   "icon": "store",
+   "size": {
+    "value": 201,
+    "unit": "million kWh/year",
+    "measure": "Electricity used at retail stores",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 536,
+     "unit": "count",
+     "measure": "Stores in the public list, our own count on 23 December 2026",
+     "asOf": "2026-12",
+     "basis": "estimate",
+     "ref": 14
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "part of the total"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    14
+   ]
+  },
+  {
+   "id": "apple-silicon",
+   "name": "Apple silicon",
+   "layer": "hardware",
+   "what": "Chips that Apple designs for its devices and for its AI servers.",
+   "how": "All products share a common chip design with a separate security processor. M6, from August 2026, is the first 2-nanometer chip of Apple. Other companies make the chips, for example TSMC.",
+   "icon": "chip",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    11,
+    15,
+    16,
+    9
+   ]
+  },
+  {
+   "id": "pcc-servers",
+   "name": "Private Cloud servers",
+   "layer": "hardware",
+   "what": "Servers with Apple chips that run large AI models for Apple Intelligence.",
+   "how": "Each chassis holds several nodes. A node runs one workload directly on the hardware, without a hypervisor. A factory in Houston, Texas, makes the servers.",
+   "icon": "server",
+   "size": null,
+   "more": [
+    {
+     "value": 250000,
+     "unit": "square feet",
+     "measure": "Floor area of the Houston server factory",
+     "asOf": "2025-08",
+     "basis": "reported",
+     "ref": 9
+    }
+   ],
+   "places": [
+    {
+     "name": "Houston, Texas",
+     "lat": 29.76,
+     "lon": -95.37,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "apple-silicon",
+     "why": "servers use Apple chips"
+    }
+   ],
+   "status": null,
+   "refs": [
+    16,
+    9,
+    17
+   ]
+  },
+  {
+   "id": "iphone",
+   "name": "iPhone",
+   "layer": "hardware",
+   "what": "The phone. It brings more than half of the net sales of Apple.",
+   "how": "Partner companies do most of the manufacturing, mainly in China mainland, India and other Asian countries. Apple does not publish unit sales.",
+   "icon": "phone",
+   "size": {
+    "value": 254098000000,
+    "unit": "USD/year",
+    "measure": "Net sales of iPhone",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 18
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "apple-silicon",
+     "why": "runs on Apple chips"
+    },
+    {
+     "to": "satellite-link",
+     "why": "sends messages by satellite"
+    },
+    {
+     "to": "apns",
+     "why": "receives push notifications"
+    }
+   ],
+   "status": null,
+   "refs": [
+    18,
+    0,
+    8,
+    11,
+    19
+   ]
+  },
+  {
+   "id": "mac",
+   "name": "Mac",
+   "layer": "hardware",
+   "what": "Laptop and desktop computers.",
+   "how": "New models use M-series chips. In December 2026, press reports said that the Houston factory ships its first Mac minis.",
+   "icon": "laptop",
+   "size": {
+    "value": 37929000000,
+    "unit": "USD/year",
+    "measure": "Net sales of Mac",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 18
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "apple-silicon",
+     "why": "runs on Apple chips"
+    }
+   ],
+   "status": null,
+   "refs": [
+    18,
+    15,
+    17
+   ]
+  },
+  {
+   "id": "ipad",
+   "name": "iPad",
+   "layer": "hardware",
+   "what": "Tablet computers.",
+   "how": "They use the same family of chips as the iPhone and the Mac.",
+   "icon": "laptop",
+   "size": {
+    "value": 27929000000,
+    "unit": "USD/year",
+    "measure": "Net sales of iPad",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 18
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "apple-silicon",
+     "why": "runs on Apple chips"
+    }
+   ],
+   "status": null,
+   "refs": [
+    18,
+    11
+   ]
+  },
+  {
+   "id": "wearables",
+   "name": "Watch, home, accessories",
+   "layer": "hardware",
+   "what": "Apple Watch, AirPods, Apple TV, HomePod, HomeView, Vision Pro and accessories.",
+   "how": "Apple reports one figure for the group and does not split it by product.",
+   "icon": "watch",
+   "size": {
+    "value": 35577000000,
+    "unit": "USD/year",
+    "measure": "Net sales of wearables, home products and accessories",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 18
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "apple-silicon",
+     "why": "runs on Apple chips"
+    }
+   ],
+   "status": null,
+   "refs": [
+    18,
+    0,
+    11
+   ]
+  },
+  {
+   "id": "foundationdb",
+   "name": "FoundationDB",
+   "layer": "platform",
+   "what": "A key-value database with full transactions. It stores the data of CloudKit, and its source code is public.",
+   "how": "Separate processes handle transactions, logs and storage, so each part can grow alone. The project tests it with a simulator that injects many failures.",
+   "icon": "database",
+   "size": {
+    "value": 292,
+    "unit": "TB",
+    "measure": "Data in one production cluster at Apple",
+    "asOf": "2021",
+    "basis": "reported",
+    "ref": 20
+   },
+   "more": [
+    {
+     "value": 58,
+     "unit": "count",
+     "measure": "Machines in that cluster",
+     "asOf": "2021",
+     "basis": "reported",
+     "ref": 20
+    },
+    {
+     "value": 390400,
+     "unit": "reads/second",
+     "measure": "Average read operations of that cluster",
+     "asOf": "2021",
+     "basis": "reported",
+     "ref": 20
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    20,
+    21,
+    22,
+    23
+   ]
+  },
+  {
+   "id": "cloudkit",
+   "name": "CloudKit",
+   "layer": "platform",
+   "what": "The storage service for iCloud and for apps of other developers. It keeps the data of each user in separate small databases.",
+   "how": "The Record Layer, a library on top of FoundationDB, gives each app and user a logical database. The 2018 paper describes an earlier design with Cassandra and Solr.",
+   "icon": "cloud",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "foundationdb",
+     "why": "Record Layer stores data there"
+    }
+   ],
+   "status": {
+    "url": "https://developer.apple.com/system-status/",
+    "format": "page",
+    "covers": "Entries \"CloudKit Database\" and \"CloudKit Console\"",
+    "cors": false
+   },
+   "refs": [
+    24,
+    25,
+    26,
+    27,
+    28
+   ]
+  },
+  {
+   "id": "private-cloud-compute",
+   "name": "Private Cloud Compute",
+   "layer": "platform",
+   "what": "The cloud system that runs large AI models without access to user data for Apple. The service is for Apple Intelligence.",
+   "how": "A device sends data only to servers with software that is in a public log. Requests pass a relay of Cloudflare or Fastly, so the servers do not know the sender. The Apple servers have no remote login and no shell, and filters limit the logs and metrics.",
+   "icon": "lock",
+   "size": null,
+   "more": [
+    {
+     "value": 8,
+     "unit": "count",
+     "measure": "NVIDIA B200 GPUs in one Google Cloud node",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 12
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "pcc-servers",
+     "why": "runs on Apple servers"
+    },
+    {
+     "to": "third-party-cloud",
+     "why": "also runs on Google Cloud"
+    },
+    {
+     "to": "swift",
+     "why": "metrics use a Swift interface"
+    }
+   ],
+   "status": {
+    "url": "https://www.apple.com/support/systemstatus/data/system_status_en_US.js",
+    "format": "json",
+    "covers": "Entry \"Private Cloud Compute\"",
+    "cors": false
+   },
+   "refs": [
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    12,
+    6
+   ]
+  },
+  {
+   "id": "swift",
+   "name": "Swift",
+   "layer": "platform",
+   "what": "The programming language of Apple for apps, system software and servers. Its source code is public.",
+   "how": "In 2025, Apple described the move of its Password Monitoring service from Java to Swift. The service handles billions of requests per day, and throughput rose by about 40%.",
+   "icon": "code",
+   "size": null,
+   "more": [
+    {
+     "value": 40,
+     "unit": "%",
+     "measure": "Throughput gain of the Password Monitoring service (about)",
+     "asOf": "2025-06",
+     "basis": "reported",
+     "ref": 37
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    35,
+    36,
+    37,
+    38
+   ]
+  },
+  {
+   "id": "webkit",
+   "name": "WebKit",
+   "layer": "platform",
+   "what": "The browser engine of Safari. Mail, the App Store and many other apps also use it.",
+   "how": "It is an open-source project with public code, code review and feature status.",
+   "icon": "browser",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    39,
+    40
+   ]
+  },
+  {
+   "id": "apns",
+   "name": "Push notifications (APNs)",
+   "layer": "platform",
+   "what": "The service that brings notifications from app servers to Apple devices.",
+   "how": "Each app on each device gets a unique token. The app gives the token to its own server, and the server sends the token with each notification.",
+   "icon": "queue",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": {
+    "url": "https://developer.apple.com/system-status/",
+    "format": "page",
+    "covers": "Entries \"APNS\" and \"APNS Sandbox\"",
+    "cors": false
+   },
+   "refs": [
+    19,
+    28
+   ]
+  },
+  {
+   "id": "models-device",
+   "name": "On-device AI models",
+   "layer": "data",
+   "what": "AI models that run on the phone, tablet or computer. Data can stay on the device.",
+   "how": "The large model is in flash storage. For each request, the device uses only the necessary parts, 1 to 4 billion parameters, in memory. The models were trained on TPU chips in the cloud.",
+   "icon": "model",
+   "size": {
+    "value": 20,
+    "unit": "billion parameters",
+    "measure": "Size of AFM 3 Core Advanced",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 41
+   },
+   "more": [
+    {
+     "value": 3,
+     "unit": "billion parameters",
+     "measure": "Size of AFM 3 Core",
+     "asOf": "2026-06",
+     "basis": "reported",
+     "ref": 41
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "apple-silicon",
+     "why": "made for Apple chips"
+    },
+    {
+     "to": "third-party-cloud",
+     "why": "trained on cloud TPUs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    41,
+    42,
+    43
+   ]
+  },
+  {
+   "id": "models-cloud",
+   "name": "Server AI models",
+   "layer": "data",
+   "what": "Larger AI models for harder requests. There are two for language and one for images.",
+   "how": "AFM 3 Cloud and the image model run on Apple silicon. AFM 3 Cloud Pro runs on NVIDIA GPUs in Google Cloud. Apple made the models together with Google and does not publish their sizes.",
+   "icon": "model",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "private-cloud-compute",
+     "why": "runs in this system"
+    },
+    {
+     "to": "third-party-cloud",
+     "why": "Pro model uses Google Cloud"
+    }
+   ],
+   "status": null,
+   "refs": [
+    41,
+    42,
+    12
+   ]
+  },
+  {
+   "id": "icloud",
+   "name": "iCloud",
+   "layer": "product",
+   "what": "Storage and synchronisation for photos, files, backups, mail and settings.",
+   "how": "Data is encrypted. In the standard setting, Apple keeps the keys in its data centers; with Advanced Data Protection, only the devices of the user have most keys.",
+   "icon": "cloud",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "cloudkit",
+     "why": "stores app data in CloudKit"
+    },
+    {
+     "to": "dc-maiden",
+     "why": "served from this site"
+    },
+    {
+     "to": "private-relay",
+     "why": "iCloud+ includes the relay"
+    },
+    {
+     "to": "third-party-cloud",
+     "why": "some storage is rented"
+    }
+   ],
+   "status": {
+    "url": "https://www.apple.com/support/systemstatus/data/system_status_en_US.js",
+    "format": "json",
+    "covers": "Entries that start with \"iCloud\", and \"Photos\"",
+    "cors": false
+   },
+   "refs": [
+    44,
+    9,
+    11,
+    1,
+    10,
+    24,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "app-store",
+   "name": "App Store",
+   "layer": "product",
+   "what": "The shop for apps on Apple devices. It is open in 175 countries and regions.",
+   "how": "Apple reviews apps before it publishes them. Updates are the largest flow: more than 46 billion automatic updates in an average week.",
+   "icon": "cart",
+   "size": {
+    "value": 892670823,
+    "unit": "weekly users",
+    "measure": "Average weekly visitors",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 45
+   },
+   "more": [
+    {
+     "value": 929754061,
+     "unit": "count/week",
+     "measure": "Average weekly app downloads",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 45
+    },
+    {
+     "value": 2053461208,
+     "unit": "count/week",
+     "measure": "Average weekly downloads of apps that users had before",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 45
+    },
+    {
+     "value": 46630867840,
+     "unit": "count/week",
+     "measure": "Average weekly automatic app updates",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 45
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "dc-maiden",
+     "why": "served from this site"
+    },
+    {
+     "to": "edge-cache",
+     "why": "delivers Apple content"
+    }
+   ],
+   "status": {
+    "url": "https://www.apple.com/support/systemstatus/data/system_status_en_US.js",
+    "format": "json",
+    "covers": "Entries \"App Store\" and \"Mac App Store\"",
+    "cors": false
+   },
+   "refs": [
+    45,
+    46,
+    9,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "services",
+   "name": "Paid services",
+   "layer": "product",
+   "what": "All services together: App Store fees, iCloud plans, music, video, payments, advertising and support.",
+   "how": "Apple reports one revenue figure for the group. It does not split it by service.",
+   "icon": "video",
+   "size": {
+    "value": 123301000000,
+    "unit": "USD/year",
+    "measure": "Net sales of services",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 18
+   },
+   "more": [
+    {
+     "value": 2500000000,
+     "unit": "count",
+     "measure": "Active Apple devices of all types (more than)",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 47
+    },
+    {
+     "value": 89,
+     "unit": "count",
+     "measure": "Markets with Apple Pay",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 46
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "dc-maiden",
+     "why": "music and TV run there"
+    }
+   ],
+   "status": {
+    "url": "https://www.apple.com/support/systemstatus/data/system_status_en_US.js",
+    "format": "json",
+    "covers": "Entries \"Apple Music\", \"Apple TV\", \"Apple Pay\", \"Apple Arcade\" and others",
+    "cors": false
+   },
+   "refs": [
+    18,
+    0,
+    47,
+    46,
+    9,
+    6
+   ]
+  },
+  {
+   "id": "siri-ai",
+   "name": "Siri and Apple Intelligence",
+   "layer": "product",
+   "what": "The assistant and the AI functions for text, pictures and speech in Apple devices.",
+   "how": "A component on the device selects a model on the device or a model on a server. Harder tasks go to Private Cloud Compute.",
+   "icon": "speaker",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "models-device",
+     "why": "answers simple requests"
+    },
+    {
+     "to": "models-cloud",
+     "why": "answers harder requests"
+    }
+   ],
+   "status": {
+    "url": "https://www.apple.com/support/systemstatus/data/system_status_en_US.js",
+    "format": "json",
+    "covers": "Entries \"Siri\", \"Dictation\" and \"Private Cloud Compute\"",
+    "cors": false
+   },
+   "refs": [
+    48,
+    41,
+    30,
+    6
+   ]
+  },
+  {
+   "id": "find-my",
+   "name": "Find My",
+   "layer": "product",
+   "what": "Finds lost devices and objects. Other Apple devices near a lost item report its place.",
+   "how": "Near devices send the place of the item to iCloud in encrypted form. The report is anonymous, and the design uses public key cryptography.",
+   "icon": "map",
+   "size": {
+    "value": 1000000000,
+    "unit": "count",
+    "measure": "Devices in the Find My network (more than)",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 49
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "iphone",
+     "why": "phones report lost items"
+    },
+    {
+     "to": "icloud",
+     "why": "reports go through iCloud"
+    }
+   ],
+   "status": {
+    "url": "https://www.apple.com/support/systemstatus/data/system_status_en_US.js",
+    "format": "json",
+    "covers": "Entry \"Find My\"",
+    "cors": false
+   },
+   "refs": [
+    49,
+    50,
+    6
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "title": "Apple Inc. Form 10-K for fiscal year 2026",
+   "publisher": "Apple / SEC",
+   "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+   "kind": "filing",
+   "date": "2026-11",
+   "supports": "Headquarters, own data centers and third-party cloud, manufacturing countries",
+   "opened": true
+  },
+  {
+   "title": "Environmental Progress Report 2026",
+   "publisher": "Apple",
+   "url": "https://www.apple.com/environment/pdf/Apple_Environmental_Progress_Report_2026.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Electricity by site, suppliers' renewable energy, eight owned data centers",
+   "opened": true
+  },
+  {
+   "title": "Apple Edge Cache",
+   "publisher": "Apple",
+   "url": "https://cache.edge.apple/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Apple equipment in provider networks and the 25 Gb/s requirement",
+   "opened": true
+  },
+  {
+   "title": "AS714 - Apple Inc.",
+   "publisher": "PeeringDB",
+   "url": "https://www.peeringdb.com/net/3554",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Internet exchanges and facilities that Apple lists for its network",
+   "opened": true
+  },
+  {
+   "title": "iCloud Private Relay Overview",
+   "publisher": "Apple",
+   "url": "https://www.apple.com/icloud/docs/iCloud_Private_Relay_Overview_Dec2021.pdf",
+   "kind": "docs",
+   "date": "2021-12",
+   "supports": "Two relays; content delivery networks run the second one",
+   "opened": true
+  },
+  {
+   "title": "About iCloud Private Relay",
+   "publisher": "Apple Support",
+   "url": "https://support.apple.com/en-us/102602",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Apple runs the first relay, another company runs the second",
+   "opened": true
+  },
+  {
+   "title": "Apple System Status",
+   "publisher": "Apple Support",
+   "url": "https://www.apple.com/support/systemstatus/",
+   "kind": "status",
+   "date": "2026",
+   "supports": "State of iCloud, App Store, Siri and other services",
+   "opened": true
+  },
+  {
+   "title": "Globalstar Form 10-Q for the third quarter of 2026",
+   "publisher": "Globalstar / SEC",
+   "url": "https://www.sec.gov/Archives/edgar/data/1366868/000136686826000046/gsat-20260930.htm",
+   "kind": "filing",
+   "date": "2026-11",
+   "supports": "Replacement satellites, new network and service agreements with Apple",
+   "opened": true
+  },
+  {
+   "title": "Use Emergency SOS via satellite on your iPhone",
+   "publisher": "Apple Support",
+   "url": "https://support.apple.com/en-us/101573",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Emergency messages by satellite on iPhone 14 or later",
+   "opened": true
+  },
+  {
+   "title": "Apple increases U.S. commitment to $600 billion",
+   "publisher": "Apple Newsroom",
+   "url": "https://www.apple.com/newsroom/2025/08/apple-increases-us-commitment-to-600-billion-usd-announces-ambitious-program/",
+   "kind": "press",
+   "date": "2025-08",
+   "supports": "Houston server factory, services that Maiden supports, chips from TSMC",
+   "opened": true
+  },
+  {
+   "title": "iCloud in China mainland",
+   "publisher": "Apple Support",
+   "url": "https://support.apple.com/en-us/111754",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "GCBD operates iCloud in China mainland",
+   "opened": true
+  },
+  {
+   "title": "Apple Platform Security guide",
+   "publisher": "Apple",
+   "url": "https://help.apple.com/pdf/security/en_US/apple-platform-security-guide.pdf",
+   "kind": "docs",
+   "date": "2026-08",
+   "supports": "Common chip design; iCloud key protection also in third-party data centers",
+   "opened": true
+  },
+  {
+   "title": "PCC guide: Google Cloud node architecture",
+   "publisher": "Apple Security Research",
+   "url": "https://security.apple.com/documentation/private-cloud-compute/googlecloudnodearchitecture",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Bare-metal A4 machines with eight NVIDIA B200 GPUs",
+   "opened": true
+  },
+  {
+   "title": "Apple Park opens to employees in April",
+   "publisher": "Apple Newsroom",
+   "url": "https://www.apple.com/newsroom/2017/02/apple-park-opens-to-employees-in-april/",
+   "kind": "press",
+   "date": "2017-02",
+   "supports": "Size of the campus and of the main building",
+   "opened": true
+  },
+  {
+   "title": "Apple Store list",
+   "publisher": "Apple",
+   "url": "https://www.apple.com/retail/storelist/",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Full list of stores by country or region",
+   "opened": true
+  },
+  {
+   "title": "Apple introduces M6 and M5 Ultra",
+   "publisher": "Apple Newsroom",
+   "url": "https://www.apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute/",
+   "kind": "press",
+   "date": "2026-08",
+   "supports": "2-nanometer process and Neural Engine of M6",
+   "opened": true
+  },
+  {
+   "title": "PCC guide: Apple silicon node architecture",
+   "publisher": "Apple Security Research",
+   "url": "https://security.apple.com/documentation/private-cloud-compute/applesiliconnodearchitecture",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Custom servers, several nodes in each chassis, no hypervisor",
+   "opened": true
+  },
+  {
+   "title": "Apple begins shipping first US-assembled Mac minis from Houston factory",
+   "publisher": "Fox Business",
+   "url": "https://www.foxbusiness.com/fox-news-tech/apple-ships-first-us-assembled-mac-minis-houston-factory",
+   "kind": "press",
+   "date": "2026-12",
+   "supports": "Houston factory ships AI servers and Mac minis",
+   "opened": true
+  },
+  {
+   "title": "Apple Q4 fiscal 2026 results, Exhibit 99.1",
+   "publisher": "Apple / SEC",
+   "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm",
+   "kind": "filing",
+   "date": "2026-11",
+   "supports": "Net sales by product category for fiscal year 2026",
+   "opened": true
+  },
+  {
+   "title": "Registering your app with APNs",
+   "publisher": "Apple Developer",
+   "url": "https://developer.apple.com/documentation/usernotifications/registering-your-app-with-apns",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "How apps get a device token for notifications",
+   "opened": true
+  },
+  {
+   "title": "FoundationDB: A Distributed Unbundled Transactional Key Value Store",
+   "publisher": "ACM SIGMOD '21",
+   "url": "https://www.foundationdb.org/files/fdb-paper.pdf",
+   "kind": "paper",
+   "date": "2021",
+   "supports": "Size and load of one production cluster at Apple",
+   "opened": true
+  },
+  {
+   "title": "FoundationDB repository",
+   "publisher": "Apple / GitHub",
+   "url": "https://github.com/apple/foundationdb",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Source code of FoundationDB",
+   "opened": true
+  },
+  {
+   "title": "FoundationDB documentation",
+   "publisher": "Apple",
+   "url": "https://apple.github.io/foundationdb/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Design, operation and client interfaces",
+   "opened": true
+  },
+  {
+   "title": "FoundationDB Kubernetes operator",
+   "publisher": "FoundationDB / GitHub",
+   "url": "https://github.com/FoundationDB/fdb-kubernetes-operator",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Runs FoundationDB clusters on Kubernetes",
+   "opened": true
+  },
+  {
+   "title": "FoundationDB Record Layer: A Multi-Tenant Structured Datastore",
+   "publisher": "ACM SIGMOD '19",
+   "url": "https://www.foundationdb.org/files/record-layer-paper.pdf",
+   "kind": "paper",
+   "date": "2019",
+   "supports": "CloudKit hosts billions of databases on the Record Layer",
+   "opened": true
+  },
+  {
+   "title": "FoundationDB Record Layer repository",
+   "publisher": "FoundationDB / GitHub",
+   "url": "https://github.com/FoundationDB/fdb-record-layer",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Source code of the Record Layer",
+   "opened": true
+  },
+  {
+   "title": "CloudKit: Structured Storage for Mobile Applications",
+   "publisher": "VLDB",
+   "url": "https://www.vldb.org/pvldb/vol11/p540-shraer.pdf",
+   "kind": "paper",
+   "date": "2018",
+   "supports": "Earlier design with Cassandra and Solr, petabytes of data",
+   "opened": true
+  },
+  {
+   "title": "CloudKit",
+   "publisher": "Apple Developer",
+   "url": "https://developer.apple.com/icloud/cloudkit/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "What app developers can store with CloudKit",
+   "opened": true
+  },
+  {
+   "title": "Apple Developer system status",
+   "publisher": "Apple Developer",
+   "url": "https://developer.apple.com/system-status/",
+   "kind": "status",
+   "date": "2026",
+   "supports": "State of APNs, CloudKit Database and developer tools",
+   "opened": true
+  },
+  {
+   "title": "Private Cloud Compute Security Guide",
+   "publisher": "Apple Security Research",
+   "url": "https://security.apple.com/documentation/private-cloud-compute",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Goals and overall design of Private Cloud Compute",
+   "opened": true
+  },
+  {
+   "title": "PCC guide: request flow",
+   "publisher": "Apple Security Research",
+   "url": "https://security.apple.com/documentation/private-cloud-compute/requestflow",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Anonymous credential, third-party relay and node validation",
+   "opened": true
+  },
+  {
+   "title": "PCC guide: management and operations",
+   "publisher": "Apple Security Research",
+   "url": "https://security.apple.com/documentation/private-cloud-compute/management",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Filtered telemetry and a back end for the swift-metrics interface",
+   "opened": true
+  },
+  {
+   "title": "PCC guide: source code",
+   "publisher": "Apple Security Research",
+   "url": "https://security.apple.com/documentation/private-cloud-compute/sourcecode",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Which PCC components have public source code",
+   "opened": true
+  },
+  {
+   "title": "Private Cloud Compute: A new frontier for AI privacy in the cloud",
+   "publisher": "Apple Security Research",
+   "url": "https://security.apple.com/blog/private-cloud-compute/",
+   "kind": "blog",
+   "date": "2024-06",
+   "supports": "First description of the requirements and the design",
+   "opened": true
+  },
+  {
+   "title": "security-pcc repository",
+   "publisher": "Apple / GitHub",
+   "url": "https://github.com/apple/security-pcc",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Source code of security components",
+   "opened": true
+  },
+  {
+   "title": "Swift programming language",
+   "publisher": "Swift.org",
+   "url": "https://www.swift.org/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Overview of the language and its uses",
+   "opened": true
+  },
+  {
+   "title": "Swift repository",
+   "publisher": "Swift / GitHub",
+   "url": "https://github.com/swiftlang/swift",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Source code of the compiler and standard library",
+   "opened": true
+  },
+  {
+   "title": "Swift at Apple: Migrating the Password Monitoring service from Java",
+   "publisher": "Swift.org",
+   "url": "https://www.swift.org/blog/swift-at-apple-migrating-the-password-monitoring-service-from-java/",
+   "kind": "blog",
+   "date": "2025-06",
+   "supports": "Billions of requests per day and about 40% more throughput",
+   "opened": true
+  },
+  {
+   "title": "SwiftNIO repository",
+   "publisher": "Apple / GitHub",
+   "url": "https://github.com/apple/swift-nio",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Network framework for servers in Swift",
+   "opened": true
+  },
+  {
+   "title": "WebKit",
+   "publisher": "WebKit project",
+   "url": "https://webkit.org/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Project site with policies, documentation and feature status",
+   "opened": true
+  },
+  {
+   "title": "WebKit repository",
+   "publisher": "WebKit / GitHub",
+   "url": "https://github.com/WebKit/WebKit",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Engine of Safari, Mail, App Store and other apps",
+   "opened": true
+  },
+  {
+   "title": "Introducing the Third Generation of Apple Foundation Models",
+   "publisher": "Apple Machine Learning Research",
+   "url": "https://machinelearning.apple.com/research/introducing-third-generation-of-apple-foundation-models",
+   "kind": "paper",
+   "date": "2026-06",
+   "supports": "Five models, parameter counts on device, Google Cloud for one model",
+   "opened": true
+  },
+  {
+   "title": "Apple Intelligence Foundation Language Models Tech Report 2025",
+   "publisher": "Apple Machine Learning Research",
+   "url": "https://machinelearning.apple.com/research/apple-foundation-models-tech-report-2025",
+   "kind": "paper",
+   "date": "2025",
+   "supports": "Technical report on the model generation before this one",
+   "opened": true
+  },
+  {
+   "title": "MLX repository",
+   "publisher": "Apple / GitHub",
+   "url": "https://github.com/ml-explore/mlx",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Array framework for machine learning on Apple silicon",
+   "opened": true
+  },
+  {
+   "title": "iCloud data security overview",
+   "publisher": "Apple Support",
+   "url": "https://support.apple.com/en-us/102651",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Encryption keys in Apple data centers; Advanced Data Protection",
+   "opened": true
+  },
+  {
+   "title": "2025 App Store Transparency Report",
+   "publisher": "Apple",
+   "url": "https://www.apple.com/legal/app-store/transparency/2025/",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Weekly visitors, downloads and updates; number of apps",
+   "opened": true
+  },
+  {
+   "title": "2025 marked a record-breaking year for Apple services",
+   "publisher": "Apple Newsroom",
+   "url": "https://www.apple.com/newsroom/2026/01/2025-marked-a-record-breaking-year-for-apple-services/",
+   "kind": "press",
+   "date": "2026-01",
+   "supports": "App Store in 175 countries and regions; Apple Pay in 89 markets",
+   "opened": true
+  },
+  {
+   "title": "Apple reports first quarter results",
+   "publisher": "Apple Newsroom",
+   "url": "https://www.apple.com/newsroom/2026/01/apple-reports-first-quarter-results/",
+   "kind": "press",
+   "date": "2026-01",
+   "supports": "More than 2.5 billion active devices",
+   "opened": true
+  },
+  {
+   "title": "Apple Intelligence and Siri",
+   "publisher": "Apple",
+   "url": "https://www.apple.com/apple-intelligence/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Features of Siri AI and Apple Intelligence",
+   "opened": true
+  },
+  {
+   "title": "iCloud - Find My",
+   "publisher": "Apple",
+   "url": "https://www.apple.com/icloud/find-my/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Network of over a billion devices",
+   "opened": true
+  },
+  {
+   "title": "Find My security",
+   "publisher": "Apple Support",
+   "url": "https://support.apple.com/guide/security/find-my-security-sec6cbc80fd0/web",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Find My uses public key cryptography",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "The number of servers is not public, for normal data centers and for Private Cloud Compute.",
+  "The sizes of the server AI models are not public.",
+  "Apple does not publish its list of cloud providers or their share. The present security guide does not name the providers for iCloud.",
+  "The electricity that Apple uses at public cloud providers is not in the table of sites.",
+  "Apple reports one electricity figure for its two data centers in China, not one for each.",
+  "The places of the rented data center space are not public.",
+  "The number of Edge Cache sites and the capacity of the Apple network are not public. The figure here counts internet exchanges.",
+  "The number of iCloud users and the amount of stored data are not public.",
+  "Unit sales of iPhone, Mac and iPad are not public; only net sales are.",
+  "The FoundationDB figures describe one cluster in 2021. The size of the full fleet is not public.",
+  "The number of push notifications and Siri requests is not public in recent sources.",
+  "The store count is our count of the entries in the public store list. Apple gives no total there.",
+  "The JSON file of the system status page sends no CORS header, so a browser on another site cannot read it directly."
+ ]
+}

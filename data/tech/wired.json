@@ -1,0 +1,3146 @@
+{
+ "group": "wired",
+ "asOf": "2026-12-23",
+ "items": [
+  {
+   "id": "optical-telegraph",
+   "name": "Optical telegraph",
+   "generation": 1,
+   "from": 1794,
+   "to": 1855,
+   "family": "telegraph",
+   "medium": "none",
+   "what": "The forerunner of all networks. Towers with moving wooden arms passed signals across France by sight.",
+   "how": "Each tower had a beam with two smaller arms. A worker looked at the next tower through a telescope and copied its position. A pair of positions pointed to a word in a code book that only a few officials had. Night and fog stopped the network.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": 10,
+    "other": [
+     {
+      "name": "Longest usual distance between towers",
+      "value": 15,
+      "unit": "km"
+     },
+     {
+      "name": "Stations at the largest size",
+      "value": 556,
+      "unit": "stations"
+     },
+     {
+      "name": "Best time for one signal, Lille to Paris",
+      "value": 2,
+      "unit": "minutes"
+     },
+     {
+      "name": "Best time for one signal, Toulon to Paris",
+      "value": 12,
+      "unit": "minutes"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Two bankers ran a secret data channel on this network from 1834 to 1836. A bribed worker in Tours sent a false signal and then the official \"error\" sign. The official text stayed clean, but a helper in Bordeaux saw the false signal and knew how Paris prices moved.",
+     "ref": 1
+    },
+    {
+     "text": "The news of the price came to Tours by mail, as a parcel of clothes: gloves meant a rise, and stockings meant a fall. The jury found that bribes were paid, but the bribery law did not cover false signals, so the men paid only the legal costs. A new law followed in 1837.",
+     "ref": 1
+    },
+    {
+     "text": "The first electric telegraph in France was a small copy of these towers. Electric current moved tiny arms and sent the old codes, until Morse replaced them in 1855.",
+     "ref": 0
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "electric-telegraph"
+    ],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Télégraphe station, Paris",
+     "lat": 48.88,
+     "lon": 2.4,
+     "why": "This metro station has its name from a Chappe tower on the hill"
+    },
+    {
+     "name": "Haut-Barr castle, Saverne",
+     "lat": 48.73,
+     "lon": 7.34,
+     "why": "A Chappe tower stands next to this castle"
+    }
+   ],
+   "look": "A small stone tower with a tall mast on the roof, where a long black beam turns with a short arm at each end. A ladder and two telescopes point to the towers on both sides.",
+   "refs": [
+    0,
+    1,
+    91
+   ]
+  },
+  {
+   "id": "electric-telegraph",
+   "name": "Electric telegraph",
+   "generation": 1,
+   "from": 1839,
+   "to": 2006,
+   "family": "telegraph",
+   "medium": "telegraph-wire",
+   "what": "Messages as pulses of electric current on a wire. The current moved a needle or a magnet at the far end.",
+   "how": "A key closes a circuit, and current flows along the wire. At the other end a coil moves a needle or pulls an iron arm. On long lines a relay uses the weak pulse to switch a new battery, so the message starts fresh. Many lines used one wire and let the current return through the ground.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "First permanent line in England, 1839",
+      "value": 13,
+      "unit": "miles"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "In September 1859 a solar storm pushed so much current through the wires that operators in Boston and Portland disconnected their batteries. They worked for about two hours on current from the aurora, and the line worked better than before.",
+     "ref": 4
+    },
+    {
+     "text": "The telegraph company kept the line between Paddington and Slough as a daily show. Visitors could see how it worked and watch games of chess and draughts that were played over the wire.",
+     "ref": 3
+    }
+   ],
+   "links": {
+    "earlier": [
+     "optical-telegraph"
+    ],
+    "later": [
+     "copper-telephone-line",
+     "submarine-telegraph-cable",
+     "spark-gap-telegraphy"
+    ],
+    "instead": [
+     "pneumatic-post",
+     "spark-gap-telegraphy"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "morse-code",
+     "baudot-code",
+     "teleprinter",
+     "message-switching"
+    ]
+   },
+   "places": [
+    {
+     "name": "Paddington station, London",
+     "lat": 51.52,
+     "lon": -0.18,
+     "why": "Start of the 1839 line to West Drayton"
+    },
+    {
+     "name": "Portland, Maine",
+     "lat": 43.66,
+     "lon": -70.26,
+     "why": "Its operator worked on current from the 1859 aurora"
+    }
+   ],
+   "look": "Wooden poles with one crossbar, glass or white ceramic insulators and thin bare wires that hang in long curves. At the end is a desk with a brass key, a sounder and jars of battery acid.",
+   "refs": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "pneumatic-post",
+   "name": "Pneumatic tube post",
+   "generation": 1,
+   "from": 1853,
+   "to": 2002,
+   "family": "post",
+   "medium": "none",
+   "what": "A network that moved the paper itself. Air pressure pushed capsules with letters through pipes below the streets.",
+   "how": "A capsule fits closely in a smooth pipe. A pump pushes air behind it or pulls air in front of it, so the capsule moves like a piston. Workers or switches send it into the next pipe. Cities used the tubes to go around crowded telegraph lines and slow streets.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "New York test: time for 3,750 feet, 1897",
+      "value": 90,
+      "unit": "seconds"
+     },
+     {
+      "name": "Letters in one New York carrier",
+      "value": 600,
+      "unit": "letters"
+     },
+     {
+      "name": "Length of the Prague network",
+      "value": 55,
+      "unit": "km"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "A live cat went through the New York mail tube at the opening in 1897. It came out dazed, and then it ran. It was not the first load, as some stories say: that was a Bible, a flag and the Constitution.",
+     "ref": 6
+    },
+    {
+     "text": "Prague used its city tube post until 2002. It carried about 9,000 capsules a month in the 1990s. A flood stopped it, not the internet.",
+     "ref": 7
+    }
+   ],
+   "links": {
+    "earlier": [
+     "electric-telegraph"
+    ],
+    "later": [
+     "smtp-email"
+    ],
+    "instead": [
+     "electric-telegraph",
+     "copper-telephone-line"
+    ],
+    "madeOf": [],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "London Stock Exchange",
+     "lat": 51.52,
+     "lon": -0.1,
+     "why": "The first tube of this kind served the exchange in 1853 (position of the building today)"
+    },
+    {
+     "name": "City Hall post office, New York",
+     "lat": 40.71,
+     "lon": -74.01,
+     "why": "The cat came out of the tube here in 1897"
+    }
+   ],
+   "look": "Bright brass pipes along a wall that end in small doors with levers, with fat metal capsules in a tray. Below the street, a cut shows two pipes and a blower.",
+   "refs": [
+    3,
+    6,
+    7,
+    92
+   ]
+  },
+  {
+   "id": "atlantic-cable-1858",
+   "name": "1858 Atlantic cable",
+   "generation": 1,
+   "from": 1858,
+   "to": 1858,
+   "family": "cable",
+   "medium": "telegraph-wire",
+   "what": "The first telegraph cable between Europe and America. It worked for 26 days.",
+   "how": "A copper core in gutta-percha, a natural plastic from trees, lay on the floor of the Atlantic. Iron wires gave it strength. The long cable soaked up electric charge along its whole length, so each pulse arrived slow and smeared. The engineers answered with higher voltage, which a damaged cable cannot take.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": 3200,
+    "other": [
+     {
+      "name": "Working life",
+      "value": 26,
+      "unit": "days"
+     },
+     {
+      "name": "Highest voltage used",
+      "value": 2000,
+      "unit": "V"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The usual story blames Wildman Whitehouse, who put up to 2,000 volts on the cable. A study in 1985 found that the cable was bad from the start: the copper was off-center, and it was stored badly before the trip. It would have failed in any case, but one guilty man was good for later investors.",
+     "ref": 8
+    },
+    {
+     "text": "The jeweler Tiffany bought the spare cable and sold 10 cm pieces as souvenirs for 50 cents. A large unsold stock came back on the market in 1974.",
+     "ref": 8
+    }
+   ],
+   "links": {
+    "earlier": [
+     "electric-telegraph"
+    ],
+    "later": [
+     "submarine-telegraph-cable"
+    ],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "morse-code"
+    ]
+   },
+   "places": [
+    {
+     "name": "Valentia Island, Ireland",
+     "lat": 51.9,
+     "lon": -10.35,
+     "why": "European end of the early Atlantic cables"
+    }
+   ],
+   "look": "A thin dark cable with twisted iron wires on a grey sea floor, broken in one place. A short piece with a brass collar, like a souvenir, lies in a small box beside it.",
+   "refs": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "submarine-telegraph-cable",
+   "name": "Ocean telegraph cable",
+   "generation": 1,
+   "from": 1866,
+   "to": 1970,
+   "family": "cable",
+   "medium": "telegraph-wire",
+   "what": "Copper cables on the sea floor that carried telegrams between continents. A cable crossed the English Channel in 1850, and the first lasting Atlantic link opened in 1866.",
+   "how": "There is no amplifier on the way, so one battery must drive the whole ocean. The cable must fill with charge before the far end sees a signal. That is why the signal has no fixed speed: it rises slowly, and a longer cable is much slower. Very sensitive instruments read the first small rise.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Message rate of the 1866 link",
+      "value": 7,
+      "unit": "words per minute"
+     },
+     {
+      "name": "Test in 1866: time through a 3,700 mile loop, a little more than",
+      "value": 1,
+      "unit": "second"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "In 1866 engineers joined two Atlantic cables into one loop of 3,700 miles. A battery in a silver sewing thimble, with a little acid and two bits of metal, sent signals through all of it.",
+     "ref": 10
+    },
+    {
+     "text": "Whales caused 16 cable faults from 1877 to 1955. Thirteen of them were sperm whales, found wrapped in the cable. A review of 5,740 cable faults from 1959 to 2006 found no whale at all.",
+     "ref": 9
+    },
+    {
+     "text": "In 1929 an earthquake off Newfoundland cut the nearest cables at once. Then more cables broke one after the other, farther and farther down the slope. The times of the breaks showed scientists an underwater avalanche of mud that moved at about 65 km per hour.",
+     "ref": 9
+    }
+   ],
+   "links": {
+    "earlier": [
+     "atlantic-cable-1858"
+    ],
+    "later": [
+     "loaded-telegraph-cable",
+     "submarine-coax-cable",
+     "hf-shortwave"
+    ],
+    "instead": [
+     "spark-gap-telegraphy",
+     "alternator-longwave",
+     "hf-shortwave"
+    ],
+    "madeOf": [
+     "electric-telegraph"
+    ],
+    "usedBy": [
+     "morse-code",
+     "baudot-code"
+    ]
+   },
+   "places": [
+    {
+     "name": "Heart's Content, Newfoundland",
+     "lat": 47.87,
+     "lon": -53.37,
+     "why": "North American end of the 1866 cable; the station closed in 1965 and is now a museum"
+    },
+    {
+     "name": "Porthcurno, Cornwall",
+     "lat": 50.04,
+     "lon": -5.65,
+     "why": "Landing place of many cables; now a telegraph museum"
+    },
+    {
+     "name": "Grand Banks",
+     "lat": 44.69,
+     "lon": -56,
+     "why": "Center of the 1929 earthquake that broke 12 cables"
+    }
+   ],
+   "look": "A dark cable as thick as a wrist, with tarred rope and iron wires, runs from a small brick station down a beach into the sea. A side-wheel steam ship with a large cable drum floats above it.",
+   "refs": [
+    9,
+    10,
+    11,
+    12,
+    93,
+    94
+   ]
+  },
+  {
+   "id": "copper-telephone-line",
+   "name": "Telephone pair",
+   "generation": 1,
+   "from": 1881,
+   "to": null,
+   "family": "telephone",
+   "medium": "copper-pair",
+   "what": "Two copper wires from each home to a telephone exchange. The same pair later carried dial-up, ISDN and DSL.",
+   "how": "The voice moves a thin plate, and the plate changes an electric current in the pair. The first lines used one iron wire and the ground, and they picked up much noise. With two wires twisted together, noise hits both almost the same way and cancels out. The exchange sends power on the same two wires, so a simple telephone needs no power plug.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "The twisted pair is not a computer idea. Bell described it in a patent of 1881 as protection against noise from other wires. Office network cables still use that trick.",
+     "ref": 14
+    },
+    {
+     "text": "Ranchers in the American West used their barbed wire fences as telephone lines. An electrical journal reported it from California in 1897.",
+     "ref": 15
+    },
+    {
+     "text": "The United Kingdom has set a date for the end: BT plans to switch off the analog telephone network on January 31, 2027.",
+     "ref": 16
+    }
+   ],
+   "links": {
+    "earlier": [
+     "electric-telegraph"
+    ],
+    "later": [
+     "loading-coil",
+     "t1-e1-line",
+     "twisted-pair-ethernet",
+     "cellular-1g"
+    ],
+    "instead": [
+     "pneumatic-post",
+     "cellular-2g"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "modem",
+     "isdn",
+     "dsl",
+     "manual-switchboard",
+     "step-by-step-exchange",
+     "minitel",
+     "bulletin-board"
+    ]
+   },
+   "places": [
+    {
+     "name": "New Haven, Connecticut",
+     "lat": 41.31,
+     "lon": -72.92,
+     "why": "First telephone exchange, 1878; its lines were still single wires"
+    }
+   ],
+   "look": "A wooden pole with many crossbars and dozens of glass insulators, then one thin black drop wire to each house. Later versions show a fat lead cable with hundreds of colored pairs.",
+   "refs": [
+    14,
+    15,
+    16,
+    95
+   ]
+  },
+  {
+   "id": "loading-coil",
+   "name": "Loading coil",
+   "generation": 1,
+   "from": 1901,
+   "to": null,
+   "family": "telephone",
+   "medium": "copper-pair",
+   "what": "Small iron and copper coils that made longer telephone calls possible before there were good amplifiers.",
+   "how": "A cable loses a voice because the two wires act like a store for charge. A coil at regular points balances that effect. The loss falls to about a third or a quarter. The price is a hard upper limit on frequency and a much slower signal.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 0.053,
+    "hopKm": 1.83,
+    "other": [
+     {
+      "name": "Speed on medium heavy loaded cable",
+      "value": 16000,
+      "unit": "km/s"
+     },
+     {
+      "name": "Speed on extra light loaded cable",
+      "value": 32000,
+      "unit": "km/s"
+     },
+     {
+      "name": "Loss compared with a line without coils, about",
+      "value": 0.25,
+      "unit": "fraction (up to 0.33)"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The coils made the voice stronger but slower. On one common cable type the signal crossed only about 16,000 km in a second, one nineteenth of the speed of light. On a 1,000 mile call, the echo became a real problem.",
+     "ref": 17
+    },
+    {
+     "text": "A coil that helps a voice blocks fast data. Workers had to take the coils off each pair before digital T1 lines could use it. The first T1 repeaters stood 6,000 feet apart, the same as the usual distance between coils.",
+     "ref": 45
+    },
+    {
+     "text": "Two men invented the coil in 1899, one at Bell and one at Columbia University. Michael Pupin won the patent case in 1904 because of a disclosure that was only a few days older.",
+     "ref": 18
+    }
+   ],
+   "links": {
+    "earlier": [
+     "copper-telephone-line"
+    ],
+    "later": [
+     "loaded-telegraph-cable",
+     "t1-e1-line",
+     "coaxial-cable"
+    ],
+    "instead": [
+     "vacuum-tube"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "copper-telephone-line"
+    ]
+   },
+   "places": [],
+   "look": "A round iron pot in a manhole or on a pole, with a thick lead cable in and out. A cut shows a stack of dark rings with copper wire around each ring, one ring for each pair.",
+   "refs": [
+    17,
+    18,
+    45
+   ]
+  },
+  {
+   "id": "loaded-telegraph-cable",
+   "name": "Loaded undersea telegraph",
+   "generation": 2,
+   "from": 1924,
+   "to": 1969,
+   "family": "cable",
+   "medium": "telegraph-wire",
+   "what": "An undersea telegraph cable with a magnetic metal tape around the copper. It carried about four times the messages of an ordinary cable.",
+   "how": "A long cable smears pulses because it stores charge. A thin tape of permalloy, a nickel and iron metal, adds inductance along the whole length, and that works against the smear. The pulses stay sharp, so the operator can send them closer together. It is the loading coil idea, spread out over an ocean.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Letters on one cable, New York to the Azores, 1924, more than",
+      "value": 1900,
+      "unit": "letters per minute"
+     },
+     {
+      "name": "Length, New York to the Azores",
+      "value": 2300,
+      "unit": "miles"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The cable was too fast for the usual equipment. The test at more than 1,900 letters a minute needed a special recorder. The test text was plain: one line said \"freshest eggs at bottom market prices\".",
+     "ref": 12
+    }
+   ],
+   "links": {
+    "earlier": [
+     "submarine-telegraph-cable",
+     "loading-coil"
+    ],
+    "later": [
+     "submarine-coax-cable"
+    ],
+    "instead": [
+     "alternator-longwave",
+     "hf-shortwave"
+    ],
+    "madeOf": [
+     "electric-telegraph"
+    ],
+    "usedBy": [
+     "teleprinter",
+     "baudot-code"
+    ]
+   },
+   "places": [
+    {
+     "name": "Horta, Azores",
+     "lat": 38.58,
+     "lon": -28.72,
+     "why": "Mid-ocean cable station; a cable post from 1893 to 1969"
+    }
+   ],
+   "look": "An undersea cable cut open in steps. The inner copper has a shiny silver tape wound around it, then black insulation, jute and iron wires.",
+   "refs": [
+    12,
+    13
+   ]
+  },
+  {
+   "id": "power-line-communication",
+   "name": "Signals on power lines",
+   "generation": 2,
+   "from": 1918,
+   "to": null,
+   "family": "grid",
+   "medium": "power",
+   "what": "Data and voice on the same wires that carry electric power. Telephone calls came first, in Japan in 1918, and today grids use it to switch loads and to read meters.",
+   "how": "The mains is a slow wave of 50 or 60 cycles a second. A sender adds a small signal at a much higher frequency. Filters at the other end keep the signal and block the power. The line is very noisy, because each motor and lamp on it makes noise.",
+   "specs": {
+    "bitrate": {
+     "value": 20000,
+     "counts": "design minimum for one G3-PLC meter network",
+     "year": 2017
+    },
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "French control tone",
+      "value": 175,
+      "unit": "Hz"
+     },
+     {
+      "name": "Line voltage of an early system, 1925",
+      "value": 110000,
+      "unit": "V"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "A quiet tone can be hidden in the power itself. In France a 175 Hz tone of about 2.3 volts on the mains tells meters and water heaters when to change the rate or switch on.",
+     "ref": 20
+    },
+    {
+     "text": "Early power companies hung two extra wires of 1,000 feet next to a 110,000 volt line to put telephone calls on it. People called them antennas. The engineers wrote that this was wrong: the wires were one side of a capacitor.",
+     "ref": 19
+    }
+   ],
+   "links": {
+    "earlier": [
+     "copper-telephone-line"
+    ],
+    "later": [],
+    "instead": [
+     "cellular-2g",
+     "lora"
+    ],
+    "madeOf": [
+     "vacuum-tube"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Anniston, Alabama",
+     "lat": 33.66,
+     "lon": -85.83,
+     "why": "Early telephone system on a 110,000 volt line"
+    }
+   ],
+   "look": "A steel lattice tower where two thin extra wires hang between the heavy power wires and go down to a small hut. A tiny ripple runs on top of a large slow wave.",
+   "refs": [
+    19,
+    20,
+    21,
+    96
+   ]
+  },
+  {
+   "id": "coaxial-cable",
+   "name": "Long-distance coax (L-carrier)",
+   "generation": 2,
+   "from": 1941,
+   "to": 1984,
+   "family": "telephone",
+   "medium": "coax",
+   "what": "Buried copper tubes that carried thousands of telephone calls across the United States. By 1984 glass fiber had taken over new long lines.",
+   "how": "Each tube has a wire in the center and a copper wall around it. The wall keeps the signal in and noise out, so one tube can carry a very wide band. Each call moves to its own frequency, like a radio station. An amplifier each few miles lifts the signal again.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 0.834,
+    "hopKm": 13,
+    "other": [
+     {
+      "name": "Calls on one pair of tubes, L1, 1941",
+      "value": 600,
+      "unit": "calls"
+     },
+     {
+      "name": "Calls on one cable, L5, 1974",
+      "value": 108000,
+      "unit": "calls"
+     },
+     {
+      "name": "Repeater spacing of L5",
+      "value": 1.6,
+      "unit": "km"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The seasons changed the volume. The cable lay 4 feet deep, but a change of 20 degrees Fahrenheit in the ground still changed the loss at the highest frequencies by 52 dB over 75 miles. That is a factor of more than 100,000 in power, and the repeaters had to correct it all the time.",
+     "ref": 23
+    },
+    {
+     "text": "Engineers planned the 1960s repeaters for manholes that can fill with water, and for the effects of nuclear attack. A small sensor in the soil told each repeater how much to amplify.",
+     "ref": 24
+    }
+   ],
+   "links": {
+    "earlier": [
+     "copper-telephone-line",
+     "loading-coil"
+    ],
+    "later": [
+     "optical-fiber",
+     "cable-tv-coax"
+    ],
+    "instead": [
+     "microwave-relay",
+     "geostationary-relay"
+    ],
+    "madeOf": [
+     "vacuum-tube",
+     "transistor"
+    ],
+    "usedBy": [
+     "step-by-step-exchange"
+    ]
+   },
+   "places": [],
+   "look": "A trench with one thick cable whose cut end shows ten to twenty copper tubes in a ring, like the chamber of a revolver. A concrete manhole with a steel lid holds a row of amplifier cans.",
+   "refs": [
+    22,
+    23,
+    24,
+    25,
+    26
+   ]
+  },
+  {
+   "id": "cable-tv-coax",
+   "name": "Cable television",
+   "generation": 2,
+   "from": 1948,
+   "to": null,
+   "family": "television",
+   "medium": "coax",
+   "what": "One good antenna on a hill and a coaxial cable to many homes. It started in towns that received television badly.",
+   "how": "The antenna receives the stations, and amplifiers send them down a trunk cable. Taps split off a small part of the signal for each home. All channels travel at the same time on different frequencies. Everybody on the branch gets the same signal.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 0.83,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "Cable television began in 1948 almost at the same time in Arkansas, Oregon and Pennsylvania. The reason was not more channels. The towns got a poor picture and wanted a good one.",
+     "ref": 27
+    },
+    {
+     "text": "A shop owner in the hills of Pennsylvania drove customers up a mountain to show them that a television worked. Then he ran an army surplus cable from the mountain down to the town to sell more sets. He said that this was in June 1948, but he had no receipts to prove it.",
+     "ref": 97
+    }
+   ],
+   "links": {
+    "earlier": [
+     "coaxial-cable"
+    ],
+    "later": [
+     "docsis"
+    ],
+    "instead": [
+     "geostationary-relay"
+    ],
+    "madeOf": [
+     "vacuum-tube"
+    ],
+    "usedBy": [
+     "docsis"
+    ]
+   },
+   "places": [
+    {
+     "name": "Lansford, Pennsylvania",
+     "lat": 40.83,
+     "lon": -75.88,
+     "why": "Dealers built a well-known early system here in 1950"
+    }
+   ],
+   "look": "A tall antenna mast on a green hill above a small town. One black cable goes from pole to pole, with silver amplifier boxes and small taps, and one line to each roof.",
+   "refs": [
+    27,
+    28,
+    29,
+    97
+   ]
+  },
+  {
+   "id": "hvdc-link",
+   "name": "High-voltage DC link",
+   "generation": 2,
+   "from": 1954,
+   "to": null,
+   "family": "grid",
+   "medium": "power",
+   "what": "A power line that carries direct current, not alternating current. It crosses seas and joins grids that do not match.",
+   "how": "A converter station turns alternating current into direct current. A cable carries it, and a second station turns it back. Direct current has no frequency, so the two grids do not need to be in step. A long undersea cable with alternating current would use up its capacity just to charge itself again and again.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "First link to Gotland, 1954: power",
+      "value": 20,
+      "unit": "MW"
+     },
+     {
+      "name": "First link to Gotland, 1954: length",
+      "value": 98,
+      "unit": "km"
+     },
+     {
+      "name": "North Sea Link, 2021: length",
+      "value": 720,
+      "unit": "km"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Japan has two power grids that cannot connect directly. The east runs at 50 hertz because Tokyo bought German generators, and the west runs at 60 hertz because Osaka bought American ones. In 2011, after the tsunami, only 1.2 gigawatts could pass between them.",
+     "ref": 31
+    },
+    {
+     "text": "A DC link can have almost no length. At Sakuma, from 1965, one station turned the power into direct current and at once back again, only to join the two Japanese grids.",
+     "ref": 31
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Sakuma, Japan",
+     "lat": 35.08,
+     "lon": 137.8,
+     "why": "First back-to-back link between grids, 1965"
+    },
+    {
+     "name": "Visby, Gotland",
+     "lat": 57.63,
+     "lon": 18.3,
+     "why": "Main town of the island that got the first commercial link in 1954"
+    },
+    {
+     "name": "Blyth, England",
+     "lat": 55.13,
+     "lon": -1.51,
+     "why": "British end area of the North Sea Link"
+    }
+   ],
+   "look": "A tall windowless hall where towers of switches hang from the ceiling like chandeliers. One thick cable goes from the hall into the sea.",
+   "refs": [
+    30,
+    31,
+    32,
+    33,
+    98
+   ]
+  },
+  {
+   "id": "submarine-coax-cable",
+   "name": "Ocean telephone cable",
+   "generation": 3,
+   "from": 1956,
+   "to": 2002,
+   "family": "cable",
+   "medium": "coax",
+   "what": "Coaxial cables with amplifiers on the sea floor. After a trial between Florida and Cuba in 1950, TAT-1 was the first to carry calls across the Atlantic, in 1956.",
+   "how": "Each call has its own frequency on the cable. An amplifier in the cable lifts the signals every 69 km. The power for all of them comes from the shore, on the same center wire. TAT-1 used two cables, because its amplifiers worked in one direction only.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 0.556,
+    "hopKm": 69,
+    "other": [
+     {
+      "name": "Calls at the same time, TAT-1, 1956",
+      "value": 36,
+      "unit": "calls"
+     },
+     {
+      "name": "Amplifiers in the two TAT-1 cables",
+      "value": 102,
+      "unit": "amplifiers"
+     },
+     {
+      "name": "Planned life",
+      "value": 20,
+      "unit": "years"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The engineers used old technology on purpose. They could not repair a vacuum tube on the ocean floor, so they chose materials with a long record and not the better new ones. In 22 years none of the more than 300 tubes failed.",
+     "ref": 37
+    },
+    {
+     "text": "The power supply had to be ready for magnetic storms. A storm on the sun can add hundreds of volts between two continents, so the designers kept a margin of 400 volts.",
+     "ref": 34
+    }
+   ],
+   "links": {
+    "earlier": [
+     "loaded-telegraph-cable",
+     "coaxial-cable"
+    ],
+    "later": [
+     "submarine-fiber-cable"
+    ],
+    "instead": [
+     "hf-shortwave",
+     "geostationary-relay",
+     "telstar"
+    ],
+    "madeOf": [
+     "vacuum-tube",
+     "transistor"
+    ],
+    "usedBy": [
+     "electronic-exchange"
+    ]
+   },
+   "places": [
+    {
+     "name": "Oban, Scotland",
+     "lat": 56.41,
+     "lon": -5.47,
+     "why": "European end of TAT-1"
+    },
+    {
+     "name": "Clarenville, Newfoundland",
+     "lat": 48.16,
+     "lon": -53.97,
+     "why": "Canadian end of the deep-sea part of TAT-1"
+    }
+   ],
+   "look": "Two parallel cables on a dark sea floor. Each has a long, slightly thicker part like a snake that ate something: that is the flexible housing with glowing glass tubes inside.",
+   "refs": [
+    26,
+    34,
+    35,
+    36,
+    37,
+    38,
+    99
+   ]
+  },
+  {
+   "id": "modem",
+   "name": "Dial-up modem",
+   "generation": 3,
+   "from": 1958,
+   "to": null,
+   "family": "telephone",
+   "medium": "copper-pair",
+   "what": "A box that turns computer data into sounds, so that a normal telephone call can carry it. The large dial-up service of AOL ended only in September 2025.",
+   "how": "The telephone network passes only the narrow band of a human voice. A modem changes tones, their strength and their timing to send bits inside that band. The modem at the other end turns the sound back into bits. The squeal at the start is two modems that test the line and agree on a speed.",
+   "specs": {
+    "bitrate": {
+     "value": 56000,
+     "counts": "one telephone line, to the user, best case of V.90",
+     "year": 1998
+    },
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "V.90 from the user",
+      "value": 33600,
+      "unit": "bit/s"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "In the United States a \"56k\" modem did not reach 56k. A rule from the 1970s limited the signal power, to stop noise in other calls. The government said in 1998 that it kept these modems at 53 or 54 kbit/s.",
+     "ref": 40
+    },
+    {
+     "text": "The long answer tone has a job: 2,100 Hz tells the telephone network to turn off its echo control. The standard gives the tones a second job too. They show a person who called by mistake that the number is wrong.",
+     "ref": 42
+    },
+    {
+     "text": "The modem is older than its use with computers. A US Air Force group built it in 1949 to send radar signals over telephone lines.",
+     "ref": 39
+    }
+   ],
+   "links": {
+    "earlier": [
+     "copper-telephone-line",
+     "teleprinter"
+    ],
+    "later": [
+     "isdn",
+     "dsl",
+     "docsis"
+    ],
+    "instead": [
+     "isdn"
+    ],
+    "madeOf": [
+     "copper-telephone-line"
+    ],
+    "usedBy": [
+     "bulletin-board",
+     "usenet",
+     "x25",
+     "time-sharing",
+     "minitel",
+     "ibm-pc"
+    ]
+   },
+   "places": [],
+   "look": "A beige box with a row of small red lights, or an older one with two rubber cups for a telephone handset. Wavy sound lines go into the wall socket.",
+   "refs": [
+    39,
+    40,
+    41,
+    42,
+    43
+   ]
+  },
+  {
+   "id": "t1-e1-line",
+   "name": "T1 and E1 digital line",
+   "generation": 3,
+   "from": 1962,
+   "to": null,
+   "family": "telephone",
+   "medium": "copper-pair",
+   "what": "Telephone lines that carry voices as bits, made from 1962. One line of two copper pairs holds 24 calls in America (T1) and 30 in Europe (E1).",
+   "how": "The system measures each voice 8,000 times a second and writes each sample as a number. It sends one number from each call in turn. Each 1.8 km a repeater reads the pulses and sends clean new ones. An amplifier would lift the noise too, but a repeater leaves it behind.",
+   "specs": {
+    "bitrate": {
+     "value": 1544000,
+     "counts": "one T1 line, each direction, 24 calls",
+     "year": 1962
+    },
+    "speedOfLight": null,
+    "hopKm": 1.83,
+    "other": [
+     {
+      "name": "E1 rate",
+      "value": 2048000,
+      "unit": "bit/s"
+     },
+     {
+      "name": "Samples of each voice",
+      "value": 8000,
+      "unit": "per second"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "A T1 line was not allowed to be silent. The repeaters took their clock from the pulses, so a long row of zeros would lose the time. The first system removed the all-zero sample: only 127 of the 128 codes were in use.",
+     "ref": 44
+    },
+    {
+     "text": "Old hardware shaped the digital network. Its repeaters sat in manholes and on poles, 6,000 feet apart. That number was the common spacing of the loading coils on voice cables, which had to come off first.",
+     "ref": 45
+    }
+   ],
+   "links": {
+    "earlier": [
+     "loading-coil",
+     "copper-telephone-line"
+    ],
+    "later": [
+     "optical-fiber",
+     "isdn"
+    ],
+    "instead": [
+     "microwave-relay"
+    ],
+    "madeOf": [
+     "transistor",
+     "copper-telephone-line"
+    ],
+    "usedBy": [
+     "electronic-exchange",
+     "digital-exchange",
+     "x25",
+     "cellular-2g",
+     "leased-line"
+    ]
+   },
+   "places": [],
+   "look": "A steel can the size of a bucket on a pole or in a manhole, with a row of 25 small repeaters inside. Square blue and red pulses go in crooked and come out clean.",
+   "refs": [
+    44,
+    45,
+    46,
+    60
+   ]
+  },
+  {
+   "id": "optical-fiber",
+   "name": "Optical fiber line",
+   "generation": 4,
+   "from": 1977,
+   "to": null,
+   "family": "cable",
+   "medium": "fiber",
+   "what": "Light pulses in a glass thread as thin as a hair. A line under Chicago carried telephone traffic of paying customers from 1977.",
+   "how": "The core of the thread has a slightly different glass than the layer around it. Light that hits the border at a flat angle goes back into the core. A laser switches on and off, and a detector at the other end reads the flashes. Glass slows light to about two thirds of its speed in empty space.",
+   "specs": {
+    "bitrate": {
+     "value": 44700000,
+     "counts": "one fiber, Chicago",
+     "year": 1977
+    },
+    "speedOfLight": 0.667,
+    "hopKm": 80,
+    "other": [
+     {
+      "name": "Possible repeater distance, Chicago, 1977, about",
+      "value": 6.5,
+      "unit": "km"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Early glass fiber was almost useless for distance. Only 1% of the light was left after 20 meters. The fix was clean glass, not stronger light.",
+     "ref": 48
+    },
+    {
+     "text": "The 1977 fiber in Chicago did not get a new route. Workers put it into old tile ducts that were already under the streets. One of its first jobs was a video meeting service.",
+     "ref": 47
+    }
+   ],
+   "links": {
+    "earlier": [
+     "coaxial-cable",
+     "t1-e1-line"
+    ],
+    "later": [
+     "submarine-fiber-cable",
+     "wavelength-division-multiplexing",
+     "hollow-core-fiber"
+    ],
+    "instead": [
+     "microwave-relay",
+     "free-space-optics",
+     "microwave-trading"
+    ],
+    "madeOf": [
+     "laser"
+    ],
+    "usedBy": [
+     "fiber-ethernet",
+     "passive-optical-network",
+     "cellular-4g",
+     "cellular-5g",
+     "hyperscale-hall",
+     "internet-exchange"
+    ]
+   },
+   "places": [
+    {
+     "name": "Brunswick Building, Chicago",
+     "lat": 41.88,
+     "lon": -87.63,
+     "why": "Customer end of the 1977 fiber line"
+    }
+   ],
+   "look": "A flat ribbon with 12 clear threads that ends in a small connector, and each thread shines at its tip. The ribbon goes into a round clay duct next to old thick copper cables.",
+   "refs": [
+    26,
+    47,
+    48,
+    112
+   ]
+  },
+  {
+   "id": "ethernet",
+   "name": "Coax Ethernet",
+   "generation": 4,
+   "from": 1981,
+   "to": 2003,
+   "family": "lan",
+   "medium": "coax",
+   "what": "The first commercial Ethernet. All computers of an office shared one thick coaxial cable.",
+   "how": "A station listens and sends when the cable is quiet. If two stations start together, their signals collide. Both hear it, stop, and try again after a random time. A sender must still be sending when news of a collision comes back from the far end, so the shortest frame is 64 bytes.",
+   "specs": {
+    "bitrate": {
+     "value": 10000000,
+     "counts": "one whole cable, shared by all stations",
+     "year": 1981
+    },
+    "speedOfLight": 0.77,
+    "hopKm": 0.5,
+    "other": [
+     {
+      "name": "Stations on one thick cable",
+      "value": 100,
+      "unit": "stations"
+     },
+     {
+      "name": "Shortest frame",
+      "value": 64,
+      "unit": "bytes"
+     },
+     {
+      "name": "Thin cable, longest segment",
+      "value": 185,
+      "unit": "m"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The cable had a black ring each 2.5 meters, and you could connect a computer only at a ring. Each connection reflects a little of the signal. The spacing makes sure that the reflections do not add up.",
+     "ref": 49
+    },
+    {
+     "text": "A computer joined this network with a bite. A clamp called a vampire tap went through the jacket of the cable and touched the center wire. All computers shared the cable, so one bad tap could stop the whole network.",
+     "ref": 113
+    },
+    {
+     "text": "The standard dropped this cable for new work in 2003. The maker Belden still lists it, with a datasheet from February 2026.",
+     "ref": 51
+    }
+   ],
+   "links": {
+    "earlier": [
+     "alohanet",
+     "coaxial-cable"
+    ],
+    "later": [
+     "twisted-pair-ethernet",
+     "fiber-ethernet",
+     "wifi"
+    ],
+    "instead": [
+     "wifi"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "tcp-ip",
+     "client-server",
+     "ibm-pc",
+     "minicomputer"
+    ]
+   },
+   "places": [
+    {
+     "name": "Xerox PARC, Palo Alto",
+     "lat": 37.4,
+     "lon": -122.15,
+     "why": "Ethernet was developed here"
+    }
+   ],
+   "look": "A thick, stiff yellow cable with black rings runs along the ceiling. Metal boxes are clamped to it at some of the rings, and a grey cable goes down from each box to a computer.",
+   "refs": [
+    49,
+    50,
+    51,
+    52,
+    102,
+    113
+   ]
+  },
+  {
+   "id": "isdn",
+   "name": "ISDN",
+   "generation": 4,
+   "from": 1986,
+   "to": null,
+   "family": "telephone",
+   "medium": "copper-pair",
+   "what": "A telephone line that is digital all the way to the home. It gives two calls or data channels at the same time on one pair.",
+   "how": "The line carries bits and not a copy of the sound. It has two channels of 64 kbit/s for voice or data. A third small channel of 16 kbit/s carries only the control messages, such as \"ring\" and \"hang up\". A call connects very fast because the control channel is always there.",
+   "specs": {
+    "bitrate": {
+     "value": 128000,
+     "counts": "both data channels of one basic line",
+     "year": 1988
+    },
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Control channel",
+      "value": 16000,
+      "unit": "bit/s"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "AI helped to end ISDN in Linux. In April 2026 the developers removed it for version 7.1, together with other old network code. The reason was a flood of AI-written bug reports for code that probably nobody uses.",
+     "ref": 61
+    },
+    {
+     "text": "ISDN and the analog line end on the same day in the United Kingdom: January 31, 2027. The digital line that was made to replace the old telephone did not outlive it there.",
+     "ref": 16
+    }
+   ],
+   "links": {
+    "earlier": [
+     "modem",
+     "t1-e1-line"
+    ],
+    "later": [
+     "dsl"
+    ],
+    "instead": [
+     "modem",
+     "x25",
+     "vsat"
+    ],
+    "madeOf": [
+     "copper-telephone-line",
+     "digital-exchange"
+    ],
+    "usedBy": [
+     "x25"
+    ]
+   },
+   "places": [],
+   "look": "A small white wall box with two sockets and one green light. Two wide lanes and one very narrow lane run side by side into a single thin cable.",
+   "refs": [
+    16,
+    60,
+    61
+   ]
+  },
+  {
+   "id": "submarine-fiber-cable",
+   "name": "Undersea fiber cable",
+   "generation": 4,
+   "from": 1986,
+   "to": null,
+   "family": "cable",
+   "medium": "fiber",
+   "what": "Glass fibers on the sea floor, which carried more than 95% of international traffic in 2009. Short ones opened in Europe and Japan in 1986, and TAT-8 was the first across the Atlantic in 1988.",
+   "how": "Lasers send light into fibers in the middle of the cable. A copper tube around them carries power from the shore to the repeaters. In the first cables each repeater read the bits and sent them again. In deep water the whole cable is only as thick as a garden hose.",
+   "specs": {
+    "bitrate": {
+     "value": 280000000,
+     "counts": "one fiber pair of TAT-8; two pairs in use",
+     "year": 1988
+    },
+    "speedOfLight": 0.667,
+    "hopKm": 70,
+    "other": [
+     {
+      "name": "Diameter in deep water",
+      "value": 17,
+      "unit": "mm (up to 21)"
+     },
+     {
+      "name": "Weight of one TAT-8 repeater, about",
+      "value": 400,
+      "unit": "kg"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Sharks do not eat the internet. All fish bites together caused about 0.5% of cable faults from 1959 to 2006. From 2007 to 2014 the cable owners found no shark fault at all.",
+     "ref": 66
+    },
+    {
+     "text": "Some people thought that TAT-8 would be the last cable that the world needed. It was full after 18 months.",
+     "ref": 65
+    },
+    {
+     "text": "Ships now pull the retired TAT-8 out of the sea to recycle it. The steel can become fences and the plastic can become bottles. The glass fiber is about the only part that is not worth it.",
+     "ref": 65
+    }
+   ],
+   "links": {
+    "earlier": [
+     "submarine-coax-cable",
+     "optical-fiber"
+    ],
+    "later": [
+     "erbium-amplifier",
+     "sdm-submarine-cable"
+    ],
+    "instead": [
+     "geostationary-relay",
+     "starlink-leo"
+    ],
+    "madeOf": [
+     "laser",
+     "optical-fiber",
+     "branching-unit"
+    ],
+    "usedBy": [
+     "bgp",
+     "cdn",
+     "public-cloud",
+     "hyperscale-hall",
+     "internet-exchange"
+    ]
+   },
+   "places": [
+    {
+     "name": "Tuckerton, New Jersey",
+     "lat": 39.59,
+     "lon": -74.33,
+     "why": "American end of TAT-8"
+    },
+    {
+     "name": "Widemouth Bay, England",
+     "lat": 50.79,
+     "lon": -4.55,
+     "why": "British end of TAT-8"
+    },
+    {
+     "name": "Leixões, Portugal",
+     "lat": 41.18,
+     "lon": -8.7,
+     "why": "Port where the recovered TAT-8 came ashore"
+    }
+   ],
+   "look": "A smooth black cable no thicker than a garden hose on the dark sea floor, cut open to show steel wires, a copper tube and a few threads that glow. A long metal cylinder sits in the cable at regular distances.",
+   "refs": [
+    9,
+    26,
+    65,
+    66,
+    67,
+    68,
+    100,
+    101
+   ]
+  },
+  {
+   "id": "branching-unit",
+   "name": "Undersea branching unit",
+   "generation": 4,
+   "from": 1988,
+   "to": null,
+   "family": "cable",
+   "medium": "fiber",
+   "what": "A three-way joint for a cable on the sea floor. One ocean crossing can serve more than one country.",
+   "how": "Three cables meet in one strong housing on the sea floor. Inside, some fibers go to the left leg and some go to the right. Some units can also switch fibers from one leg to the other. One long cable then saves a second crossing.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "TAT-8 crossed the Atlantic once but came ashore in two European countries. The split was under water, hundreds of kilometers from the English coast.",
+     "ref": 114
+    },
+    {
+     "text": "With enough branches, one cable becomes a bus line. SeaMeWe-3 stopped at 39 points in 33 countries before it retired in 2024, after 25 years.",
+     "ref": 70
+    }
+   ],
+   "links": {
+    "earlier": [
+     "submarine-coax-cable"
+    ],
+    "later": [
+     "sdm-submarine-cable"
+    ],
+    "instead": [],
+    "madeOf": [
+     "optical-fiber"
+    ],
+    "usedBy": [
+     "submarine-fiber-cable",
+     "sdm-submarine-cable"
+    ]
+   },
+   "places": [
+    {
+     "name": "Penmarch, France",
+     "lat": 47.81,
+     "lon": -4.34,
+     "why": "French branch of TAT-8"
+    }
+   ],
+   "look": "A heavy metal body on the sea floor in the shape of a Y. One cable goes in, two cables go out, and a ship above lowers it on a rope.",
+   "refs": [
+    9,
+    68,
+    70,
+    114
+   ]
+  },
+  {
+   "id": "twisted-pair-ethernet",
+   "name": "Twisted-pair Ethernet",
+   "generation": 5,
+   "from": 1990,
+   "to": null,
+   "family": "lan",
+   "medium": "copper-pair",
+   "what": "The common network cable with the clear plug. Each computer has its own cable to a hub or switch in the center.",
+   "how": "The two wires of a pair carry opposite signals, so outside noise cancels out. Gigabit Ethernet uses four pairs, and each pair sends in both directions at the same time. The receiver knows what it sends itself. It removes that echo and reads what is left.",
+   "specs": {
+    "bitrate": {
+     "value": 10000000,
+     "counts": "one cable, 10BASE-T",
+     "year": 1990
+    },
+    "speedOfLight": 0.7,
+    "hopKm": 0.1,
+    "other": [
+     {
+      "name": "Gigabit version on the same type of cable, 1999",
+      "value": 1000000000,
+      "unit": "bit/s"
+     },
+     {
+      "name": "Longest allowed time of a signal for 100 m",
+      "value": 538,
+      "unit": "ns"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Both ends of a gigabit cable talk all the time, on all four pairs, on the same wires. It is like two people who shout at once and still understand each other. Each side subtracts its own voice.",
+     "ref": 53
+    },
+    {
+     "text": "It started as a way to use wires that were already in the wall. StarLAN sent 1 Mbit/s over office telephone wiring in the 1980s, and 10BASE-T grew from it.",
+     "ref": 54
+    }
+   ],
+   "links": {
+    "earlier": [
+     "ethernet",
+     "copper-telephone-line"
+    ],
+    "later": [
+     "fiber-ethernet",
+     "wifi"
+    ],
+    "instead": [
+     "wifi",
+     "wifi-7"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "tcp-ip",
+     "hyperscale-hall",
+     "wifi-7",
+     "ibm-pc"
+    ]
+   },
+   "places": [],
+   "look": "A blue cable with a clear plug and eight thin colored wires, twisted two by two. Many of them go like a star to a flat box with rows of sockets and blinking green lights.",
+   "refs": [
+    53,
+    54,
+    55,
+    56,
+    59
+   ]
+  },
+  {
+   "id": "erbium-amplifier",
+   "name": "Erbium fiber amplifier",
+   "generation": 5,
+   "from": 1995,
+   "to": null,
+   "family": "optics",
+   "medium": "fiber",
+   "what": "A piece of special glass fiber that makes light stronger without turning it into electricity first. An undersea line in Japan used it in 1995, and the transatlantic cable TAT-12/13 in 1996.",
+   "how": "The glass contains a small amount of erbium, a rare metal. A pump laser fills the erbium atoms with energy. When a weak signal passes, the atoms release that energy as more light of the same kind. The amplifier does not know the bit rate or the number of colors, so new equipment at the ends can speed up an old cable.",
+   "specs": {
+    "bitrate": {
+     "value": 5000000000,
+     "counts": "one fiber pair of TAT-12/13, one color, each direction",
+     "year": 1996
+    },
+    "speedOfLight": 0.667,
+    "hopKm": 70,
+    "other": [
+     {
+      "name": "Strongest gain from",
+      "value": 1530,
+      "unit": "nm"
+     },
+     {
+      "name": "Strongest gain to",
+      "value": 1565,
+      "unit": "nm"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "One chemical element helped to choose the color of the internet. Erbium amplifies best near 1,530 to 1,565 nanometers, and that easy gain made this infrared band the main one for long fiber lines.",
+     "ref": 71
+    }
+   ],
+   "links": {
+    "earlier": [
+     "submarine-fiber-cable"
+    ],
+    "later": [
+     "wavelength-division-multiplexing",
+     "coherent-optics"
+    ],
+    "instead": [],
+    "madeOf": [
+     "laser",
+     "optical-fiber"
+    ],
+    "usedBy": [
+     "submarine-fiber-cable",
+     "sdm-submarine-cable",
+     "wavelength-division-multiplexing"
+    ]
+   },
+   "places": [],
+   "look": "A coil of thin fiber that glows green, with one bright pump laser at its side. A dim red pulse goes in and a bright red pulse comes out.",
+   "refs": [
+    9,
+    26,
+    69,
+    71,
+    100,
+    101
+   ]
+  },
+  {
+   "id": "wavelength-division-multiplexing",
+   "name": "Many colors on one fiber (WDM)",
+   "generation": 5,
+   "from": 1996,
+   "to": null,
+   "family": "optics",
+   "medium": "fiber",
+   "what": "Many lasers with slightly different colors share one glass fiber. Each color is its own data line.",
+   "how": "A prism-like part joins the colors at one end and splits them at the other. The colors do not disturb each other much. One optical amplifier lifts all of them together. To add capacity, you add a color and not a new cable in the ground.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 0.667,
+    "hopKm": 120,
+    "other": [
+     {
+      "name": "Colors on one fiber in the first Ciena product, 1996",
+      "value": 16,
+      "unit": "channels"
+     },
+     {
+      "name": "Anchor of the world color grid",
+      "value": 193.1,
+      "unit": "THz"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The makers of repeaters knew about this idea but moved slowly. With many colors and one amplifier, a line needs far fewer of the repeaters that they sold. A small new company, Ciena, came to the market first with 16 colors, in May 1996.",
+     "ref": 72
+    },
+    {
+     "text": "All makers count colors from one number: 193.1 terahertz. To fit more colors, the standard cuts the spacing in half again and again, from 100 GHz to 50, 25 and 12.5.",
+     "ref": 73
+    }
+   ],
+   "links": {
+    "earlier": [
+     "optical-fiber",
+     "erbium-amplifier"
+    ],
+    "later": [
+     "coherent-optics"
+    ],
+    "instead": [
+     "sdm-submarine-cable"
+    ],
+    "madeOf": [
+     "laser",
+     "erbium-amplifier"
+    ],
+    "usedBy": [
+     "submarine-fiber-cable",
+     "hyperscale-hall",
+     "internet-exchange"
+    ]
+   },
+   "places": [],
+   "look": "A rainbow of thin beams goes into one glass thread and comes out again as separate beams on the other side. Each beam ends at its own small card in a rack.",
+   "refs": [
+    26,
+    72,
+    73
+   ]
+  },
+  {
+   "id": "docsis",
+   "name": "Cable internet (DOCSIS)",
+   "generation": 5,
+   "from": 1999,
+   "to": null,
+   "family": "access",
+   "medium": "coax",
+   "what": "Internet on the television cable, which all homes of an area share. The first specification came in 1996, and the first certified modems came in 1999.",
+   "how": "Data to the homes uses free television channels. Data from the homes uses a narrow band below them. A box at the cable company tells each modem exactly when it may send, because all modems share that band. Glass fiber now goes most of the way, and coax does the last part.",
+   "specs": {
+    "bitrate": {
+     "value": 40000000,
+     "counts": "one shared cable area, to the homes, DOCSIS 1.0 specification",
+     "year": 1996
+    },
+    "speedOfLight": 0.83,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "DOCSIS 1.0 from the homes, shared",
+      "value": 10000000,
+      "unit": "bit/s"
+     },
+     {
+      "name": "DOCSIS 4.0 to the homes, shared",
+      "value": 10000000000,
+      "unit": "bit/s"
+     },
+     {
+      "name": "Longest distance in the first design",
+      "value": 100,
+      "unit": "miles"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Sunspots can disturb cable internet. The band from home to network is also used by short-wave radio. Strong foreign stations leak into loose cable parts, and the 1998 standard warned that this gets worse when the sun is more active.",
+     "ref": 80
+    },
+    {
+     "text": "Newer modems must drop some data on purpose. A modem with a large full buffer makes games and calls wait, so DOCSIS 3.1 orders each modem to keep its queue short.",
+     "ref": 82
+    }
+   ],
+   "links": {
+    "earlier": [
+     "cable-tv-coax",
+     "modem"
+    ],
+    "later": [],
+    "instead": [
+     "dsl",
+     "passive-optical-network",
+     "starlink-leo"
+    ],
+    "madeOf": [
+     "cable-tv-coax",
+     "optical-fiber"
+    ],
+    "usedBy": [
+     "tcp-ip",
+     "world-wide-web",
+     "wifi"
+    ]
+   },
+   "places": [],
+   "look": "A black modem with a round screw connector. A street with one shared cable on poles, where each house takes its turn to push a colored block into the cable.",
+   "refs": [
+    29,
+    80,
+    81,
+    82,
+    110,
+    111
+   ]
+  },
+  {
+   "id": "fiber-ethernet",
+   "name": "Fiber Ethernet, 1G to 1.6T",
+   "generation": 5,
+   "from": 1998,
+   "to": null,
+   "family": "lan",
+   "medium": "fiber",
+   "what": "Ethernet on glass, from 1 gigabit in 1998 to 1.6 terabits in December 2026. It connects the switches inside and between data centers.",
+   "how": "A small plug-in module turns electric bits into light and back. Each direction has its own fiber or color, so nothing can collide. The fastest versions send several lanes side by side. Slower fiber links between Ethernet segments existed from 1987.",
+   "specs": {
+    "bitrate": {
+     "value": 1600000000000,
+     "counts": "one link, each direction, 802.3dj",
+     "year": 2026
+    },
+    "speedOfLight": 0.667,
+    "hopKm": 10,
+    "other": [
+     {
+      "name": "First gigabit version",
+      "value": 1000000000,
+      "unit": "bit/s"
+     },
+     {
+      "name": "Fastest version of 2024 (802.3df)",
+      "value": 800000000000,
+      "unit": "bit/s"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The newest Ethernet still keeps a rule from the shared yellow cable. A frame must have at least 64 bytes, so that a station can hear a collision. Collisions are impossible on these links, but the goals of the 1.6 terabit project kept the same size.",
+     "ref": 104
+    }
+   ],
+   "links": {
+    "earlier": [
+     "twisted-pair-ethernet",
+     "optical-fiber"
+    ],
+    "later": [],
+    "instead": [
+     "infiniband"
+    ],
+    "madeOf": [
+     "laser",
+     "optical-fiber"
+    ],
+    "usedBy": [
+     "hyperscale-hall",
+     "public-cloud",
+     "kubernetes",
+     "large-language-model",
+     "internet-exchange"
+    ]
+   },
+   "places": [],
+   "look": "A flat rack switch with rows of small metal modules and a thin yellow or aqua fiber in each one. Eight light lanes run side by side out of one port.",
+   "refs": [
+    26,
+    49,
+    57,
+    58,
+    59,
+    104,
+    105,
+    106
+   ]
+  },
+  {
+   "id": "dsl",
+   "name": "DSL",
+   "generation": 5,
+   "from": 1997,
+   "to": null,
+   "family": "access",
+   "medium": "copper-pair",
+   "what": "Broadband on the old telephone pair. The line carries a voice call and data at the same time.",
+   "how": "A voice uses only the lowest frequencies on the copper. DSL cuts the empty space above them into hundreds of narrow channels and measures each one. Clean channels get many bits, and noisy channels get few or none. The speed falls fast with distance.",
+   "specs": {
+    "bitrate": {
+     "value": 6000000,
+     "counts": "one telephone line, to the user, ADSL",
+     "year": 1999
+    },
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "ADSL from the user",
+      "value": 640000,
+      "unit": "bit/s"
+     },
+     {
+      "name": "G.fast on a very short line, both directions together, up to about",
+      "value": 2000000000,
+      "unit": "bit/s"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "One old television stopped the broadband of a whole Welsh village for 18 months. It came on at 7 each morning and sent out electric noise that disturbed the lines. New cables did not help, and only a noise detector found it.",
+     "ref": 64
+    }
+   ],
+   "links": {
+    "earlier": [
+     "isdn",
+     "modem",
+     "copper-telephone-line"
+    ],
+    "later": [
+     "passive-optical-network"
+    ],
+    "instead": [
+     "docsis",
+     "passive-optical-network",
+     "starlink-leo"
+    ],
+    "madeOf": [
+     "copper-telephone-line"
+    ],
+    "usedBy": [
+     "tcp-ip",
+     "world-wide-web",
+     "wifi"
+    ]
+   },
+   "places": [
+    {
+     "name": "Aberhosan, Wales",
+     "lat": 52.56,
+     "lon": -3.75,
+     "why": "Village that lost its broadband each morning because of one television"
+    }
+   ],
+   "look": "An old brown telephone wire with a wide comb of small colored bars above a tiny voice wave, with gaps where noise is. A grey street cabinet stands between the exchange and the house.",
+   "refs": [
+    62,
+    63,
+    64,
+    108,
+    109
+   ]
+  },
+  {
+   "id": "infiniband",
+   "name": "InfiniBand",
+   "generation": 5,
+   "from": 2001,
+   "to": null,
+   "family": "fabric",
+   "medium": "fiber",
+   "what": "A very fast network for supercomputers and AI clusters. Computers read and write the memory of other computers over it.",
+   "how": "A sender may send only if the receiver has said that it has free space. So the network does not drop data when it is busy, as ordinary Ethernet can. The network card copies data straight into memory, and the processor does not have to help. Short cables are copper and longer ones are fiber.",
+   "specs": {
+    "bitrate": {
+     "value": 10000000000,
+     "counts": "one link of the first products, raw signal rate (8 Gbit/s of data)",
+     "year": 2001
+    },
+    "speedOfLight": 0.667,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "InfiniBand failed at its first job and won another. It was made to replace the PCI bus inside each computer, but Intel chose PCI Express. It found its home in supercomputers.",
+     "ref": 86
+    },
+    {
+     "text": "Virginia Tech built the third fastest computer in the world in 2003 from 1,105 Apple desktop computers. InfiniBand joined them.",
+     "ref": 89
+    }
+   ],
+   "links": {
+    "earlier": [
+     "ethernet"
+    ],
+    "later": [],
+    "instead": [
+     "fiber-ethernet"
+    ],
+    "madeOf": [
+     "laser",
+     "optical-fiber"
+    ],
+    "usedBy": [
+     "gpu-server",
+     "ai-rack",
+     "large-language-model",
+     "hyperscale-hall"
+    ]
+   },
+   "places": [
+    {
+     "name": "Virginia Tech, Blacksburg",
+     "lat": 37.23,
+     "lon": -80.42,
+     "why": "Cluster of 1,105 Power Macs, 2003"
+    },
+    {
+     "name": "Jülich, Germany",
+     "lat": 50.91,
+     "lon": 6.41,
+     "why": "JUPITER, a top ten system on InfiniBand"
+    }
+   ],
+   "look": "Tall black racks with thick bundles of cables that all meet at one large switch. The links form a neat tree that gets wider and not thinner toward the top.",
+   "refs": [
+    85,
+    86,
+    87,
+    88,
+    89,
+    90
+   ]
+  },
+  {
+   "id": "passive-optical-network",
+   "name": "Fiber to the home (PON)",
+   "generation": 5,
+   "from": 1997,
+   "to": null,
+   "family": "access",
+   "medium": "fiber",
+   "what": "One fiber from the exchange serves many homes. A small glass splitter in the street divides the light and needs no power.",
+   "how": "Light to the homes goes through the splitter, and each home gets a weak copy of all of it. The home box keeps only its own data. In the other direction the homes take turns in very short time slots. The exchange measures the distance to each home, so that the bursts do not overlap.",
+   "specs": {
+    "bitrate": {
+     "value": 2488320000,
+     "counts": "one fiber shared by all its homes, to the homes, GPON",
+     "year": 2008
+    },
+    "speedOfLight": 0.667,
+    "hopKm": 20,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "Your home box receives the data of your neighbors too. The network sends everything to everybody and uses encryption to keep it private. The way back is different: other homes cannot see it, so the standard lets a home send its secret key without encryption.",
+     "ref": 84
+    }
+   ],
+   "links": {
+    "earlier": [
+     "dsl",
+     "optical-fiber"
+    ],
+    "later": [],
+    "instead": [
+     "docsis",
+     "dsl",
+     "cellular-5g",
+     "starlink-leo"
+    ],
+    "madeOf": [
+     "laser",
+     "optical-fiber"
+    ],
+    "usedBy": [
+     "tcp-ip",
+     "world-wide-web",
+     "cellular-5g"
+    ]
+   },
+   "places": [],
+   "look": "One glowing thread goes into a small clear block and leaves it as 32 thin threads, one to each house. The block has no plug and no lights.",
+   "refs": [
+    26,
+    83,
+    84,
+    107
+   ]
+  },
+  {
+   "id": "coherent-optics",
+   "name": "Coherent optics",
+   "generation": 6,
+   "from": 2008,
+   "to": null,
+   "family": "optics",
+   "medium": "fiber",
+   "what": "A receiver that measures the light wave itself and not only its brightness. One color can carry far more data on the same old fiber.",
+   "how": "The sender changes the strength, the phase and the polarization of the light. The receiver mixes the signal with its own laser, like a radio that is tuned to a station. A fast chip then does the math to remove the smear from thousands of kilometers of glass. Special fiber to correct the smear is not needed any more.",
+   "specs": {
+    "bitrate": {
+     "value": 40000000000,
+     "counts": "one color, first commercial system",
+     "year": 2008
+    },
+    "speedOfLight": 0.667,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "The same receivers can feel earthquakes. A shake turns the polarization of the light in an ocean cable, and the receiver already tracks that. In January 2020 Google saw a magnitude 7.7 earthquake near Jamaica in a cable 1,500 km away, with no extra sensor.",
+     "ref": 75
+    }
+   ],
+   "links": {
+    "earlier": [
+     "wavelength-division-multiplexing",
+     "erbium-amplifier"
+    ],
+    "later": [
+     "sdm-submarine-cable"
+    ],
+    "instead": [],
+    "madeOf": [
+     "laser",
+     "microprocessor"
+    ],
+    "usedBy": [
+     "submarine-fiber-cable",
+     "sdm-submarine-cable",
+     "hyperscale-hall",
+     "public-cloud"
+    ]
+   },
+   "places": [],
+   "look": "A light wave that twists like a corkscrew enters a small metal module. Behind it, a chip shows a square pattern of 16 clear dots that come out of a cloud.",
+   "refs": [
+    26,
+    74,
+    75
+   ]
+  },
+  {
+   "id": "sdm-submarine-cable",
+   "name": "Many-fiber undersea cable (SDM)",
+   "generation": 7,
+   "from": 2021,
+   "to": null,
+   "family": "cable",
+   "medium": "fiber",
+   "what": "Undersea cables that use more fibers in place of faster fibers. Dunant between Virginia and France was the first long one, in 2021.",
+   "how": "All repeaters get their power from the two shores, so electric power is the real limit of an ocean cable. More power on one fiber gives less and less extra capacity. It is better to split the power over more fibers. The pump lasers in each repeater serve a group of fiber pairs and not only one.",
+   "specs": {
+    "bitrate": {
+     "value": 250000000000000,
+     "counts": "one cable, all 12 fiber pairs",
+     "year": 2021
+    },
+    "speedOfLight": 0.667,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Fiber pairs",
+      "value": 12,
+      "unit": "pairs"
+     },
+     {
+      "name": "Length",
+      "value": 6400,
+      "unit": "km"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The step to a record cable was to share, not to speed up. Older cables gave each fiber pair its own pump lasers. Dunant lets fiber pairs share them, and so 12 pairs fit where 6 or 8 were normal.",
+     "ref": 76
+    }
+   ],
+   "links": {
+    "earlier": [
+     "submarine-fiber-cable",
+     "coherent-optics"
+    ],
+    "later": [],
+    "instead": [
+     "starlink-leo",
+     "geostationary-relay"
+    ],
+    "madeOf": [
+     "optical-fiber",
+     "erbium-amplifier",
+     "branching-unit",
+     "laser"
+    ],
+    "usedBy": [
+     "public-cloud",
+     "hyperscale-hall",
+     "cdn"
+    ]
+   },
+   "places": [
+    {
+     "name": "Virginia Beach, Virginia",
+     "lat": 36.85,
+     "lon": -75.98,
+     "why": "American end of Dunant"
+    },
+    {
+     "name": "Saint-Hilaire-de-Riez, France",
+     "lat": 46.72,
+     "lon": -1.94,
+     "why": "French end of Dunant"
+    }
+   ],
+   "look": "A black cable in cross-section with 24 glowing threads in the center, close together. In the repeater, a few bright pump lasers feed all threads through a shared bar of light.",
+   "refs": [
+    26,
+    76,
+    77
+   ]
+  },
+  {
+   "id": "hollow-core-fiber",
+   "name": "Hollow-core fiber",
+   "generation": 7,
+   "from": 2021,
+   "to": null,
+   "family": "optics",
+   "medium": "hollow-fiber",
+   "what": "A glass fiber with air in the middle. Light travels in the air and arrives about a third sooner than in normal fiber.",
+   "how": "A ring of very thin glass tubes surrounds the hollow center. The thin glass walls act like mirrors for the right colors and keep the light in the air. Air slows light much less than glass does. It also disturbs strong light less.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 0.997,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Speed of light in it, about",
+      "value": 300000,
+      "unit": "km/s"
+     },
+     {
+      "name": "Speed of light in solid glass, about",
+      "value": 200000,
+      "unit": "km/s"
+     },
+     {
+      "name": "Lowest loss measured, 2025",
+      "value": 0.091,
+      "unit": "dB/km"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The first commercial cable, in 2021, carried traffic to the London Stock Exchange. Fast traders have complained for years, half as a joke, that light is too slow for the market.",
+     "ref": 78
+    },
+    {
+     "text": "For decades solid glass was the clearest path for light in a cable. In 2025 a hollow fiber beat it: 0.091 dB per km against a record of 0.14 for solid glass. Air in a tube now loses less light than the best glass.",
+     "ref": 79
+    }
+   ],
+   "links": {
+    "earlier": [
+     "optical-fiber"
+    ],
+    "later": [],
+    "instead": [
+     "optical-fiber",
+     "microwave-trading",
+     "free-space-optics"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "hyperscale-hall",
+     "public-cloud"
+    ]
+   },
+   "places": [
+    {
+     "name": "London Stock Exchange",
+     "lat": 51.52,
+     "lon": -0.1,
+     "why": "The first commercial hollow-core cable carried traffic here in 2021"
+    }
+   ],
+   "look": "A glass thread in cross-section with a dark empty center and a ring of five or six thin bubbles around it. A bright beam floats in the middle and overtakes a pulse in a normal fiber.",
+   "refs": [
+    78,
+    79,
+    103
+   ]
+  }
+ ],
+ "external": [
+  "ai-rack",
+  "alohanet",
+  "alternator-longwave",
+  "baudot-code",
+  "bgp",
+  "bulletin-board",
+  "cdn",
+  "cellular-1g",
+  "cellular-2g",
+  "cellular-4g",
+  "cellular-5g",
+  "client-server",
+  "digital-exchange",
+  "electronic-exchange",
+  "free-space-optics",
+  "geostationary-relay",
+  "gpu-server",
+  "hf-shortwave",
+  "hyperscale-hall",
+  "ibm-pc",
+  "internet-exchange",
+  "kubernetes",
+  "large-language-model",
+  "laser",
+  "leased-line",
+  "lora",
+  "manual-switchboard",
+  "message-switching",
+  "microprocessor",
+  "microwave-relay",
+  "microwave-trading",
+  "minicomputer",
+  "minitel",
+  "morse-code",
+  "public-cloud",
+  "smtp-email",
+  "spark-gap-telegraphy",
+  "starlink-leo",
+  "step-by-step-exchange",
+  "tcp-ip",
+  "teleprinter",
+  "telstar",
+  "time-sharing",
+  "transistor",
+  "usenet",
+  "vacuum-tube",
+  "vsat",
+  "wifi",
+  "wifi-7",
+  "world-wide-web",
+  "x25"
+ ],
+ "refs": [
+  {
+   "title": "The Telegraph of Claude Chappe: an optical telecommunication network for the XVIIIth century",
+   "publisher": "J-M. Dilhac, IEEE history site (ETHW)",
+   "url": "https://ethw-images.s3.us-east-va.perf.cloud.ovh.us/ethw/1/17/Dilhac.pdf",
+   "year": null,
+   "supports": "Stations 10 to 15 km apart, 556 stations and about 5,000 km, 92 signals and code books, 2 minutes from Lille to Paris, no service at night, 1794 to 1855, first French electric telegraph copied the arms"
+  },
+  {
+   "title": "The Blanc Brothers' Telegraph Hack (1834): How It Actually Worked",
+   "publisher": "Artwaste Land",
+   "url": "https://artwaste.land/strata/the-error-was-the-message/",
+   "year": null,
+   "supports": "False signal plus error sign at Tours from 1834 to 1836, visible at Bordeaux, gloves and stockings code, court result, law of 1837; quotes the 1837 court reports"
+  },
+  {
+   "title": "Distant Writing: Cooke and Wheatstone",
+   "publisher": "Distant Writing (Steven Roberts)",
+   "url": "https://distantwriting.co.uk/cookewheatstone.html",
+   "year": null,
+   "supports": "First permanent line in England, Paddington to West Drayton, 13 miles, completed July 9, 1839"
+  },
+  {
+   "title": "Distant Writing: The Electric Telegraph Company",
+   "publisher": "Distant Writing (Steven Roberts)",
+   "url": "https://distantwriting.co.uk/electrictelegraphcompany.html",
+   "year": null,
+   "supports": "Paddington and Slough stations kept as a daily exhibition, with chess and draughts played by telegraph"
+  },
+  {
+   "title": "Eyewitness Reports of the Great Auroral Storm of 1859",
+   "publisher": "NASA",
+   "url": "https://ntrs.nasa.gov/api/citations/20050210157/downloads/20050210157.pdf",
+   "year": 2005,
+   "supports": "Boston and Portland operators disconnected the batteries and worked about two hours on auroral current"
+  },
+  {
+   "title": "Western Union",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Western_Union",
+   "year": null,
+   "supports": "Plain year only: Western Union ended its communications business in 2006"
+  },
+  {
+   "title": "First Pneumatic Mail Delivery In New York 1897",
+   "publisher": "Stuff Nobody Cares About",
+   "url": "https://stuffnobodycaresabout.com/2012/12/11/first-pneumatic-mail-delivery-in-new-york-1897/",
+   "year": 2012,
+   "supports": "Quotes the postal official Connelly: live cat in a later tube; first load was a Bible and papers; 3,750 feet in one and a half minutes; 600 letters in one carrier"
+  },
+  {
+   "title": "New owner promises bright future for world's largest pneumatic post system",
+   "publisher": "Radio Prague International",
+   "url": "https://english.radio.cz/new-owner-promises-bright-future-worlds-largest-pneumatic-post-system-8552161",
+   "year": null,
+   "supports": "Prague tube post: 55 km, in use until the floods of August 2002, about 9,000 capsules a month in the 1990s"
+  },
+  {
+   "title": "The First Transatlantic Telegraph Cable Was a Bold, Beautiful Failure",
+   "publisher": "IEEE Spectrum",
+   "url": "https://spectrum.ieee.org/the-first-transatlantic-telegraph-cable-was-a-bold-beautiful-failure",
+   "year": null,
+   "supports": "1858 cable, 3,200 km, up to 2,000 volts, manufacturing faults found by de Cogan, Tiffany souvenirs and the stock that came back in 1974"
+  },
+  {
+   "title": "Submarine cables and the oceans: connecting the world",
+   "publisher": "International Cable Protection Committee and UNEP",
+   "url": "https://www.iscpc.org/documents/?id=132",
+   "year": 2009,
+   "supports": "1858 cable failed after 26 days; 1866 link at seven words a minute; whale faults 1877 to 1955; 1929 Grand Banks cable breaks and 65 km/h current; repeater spacing; cable size; share of international traffic; branching unit"
+  },
+  {
+   "title": "The Atlantic Telegraphs: manufacture, laying and working of the cables of 1865 and 1866",
+   "publisher": "E. B. Bright, Historic Society of Lancashire and Cheshire",
+   "url": "https://www.hslc.org.uk/wp-content/uploads/2017/08/19-10-Bright.pdf",
+   "year": 1866,
+   "supports": "Thimble battery sent signals through a loop of 3,700 miles in little more than a second"
+  },
+  {
+   "title": "Heart's Content Cable Station",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Heart%27s_Content_Cable_Station",
+   "year": null,
+   "supports": "Plain dates only: cable landed July 27, 1866, station closed 1965; position"
+  },
+  {
+   "title": "The Loaded Submarine Telegraph Cable (Buckley)",
+   "publisher": "Bell System Technical Journal (Internet Archive)",
+   "url": "https://archive.org/stream/bstj4-3-355/bstj4-3-355_djvu.txt",
+   "year": 1925,
+   "supports": "New York to Azores cable of 1924, permalloy tape, over 1,900 letters a minute, about four times an ordinary cable, test messages; why long cables limit speed"
+  },
+  {
+   "title": "Horta, Azores",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Horta,_Azores",
+   "year": null,
+   "supports": "Plain years only: Horta was a cable post from 1893 to 1969"
+  },
+  {
+   "title": "US patent 244,426: Telephone-circuit (A. G. Bell)",
+   "publisher": "Google Patents",
+   "url": "https://patents.google.com/patent/US244426",
+   "year": 1881,
+   "supports": "Two-wire metallic circuits with twisted wires against inductive disturbance"
+  },
+  {
+   "title": "Joined by a Fence",
+   "publisher": "Texas Co-op Power",
+   "url": "https://texascooppower.com/joined-by-a-fence/",
+   "year": null,
+   "supports": "Telephones on barbed wire fences: 1897 report from ranch camps in California, 1902 report from Montana"
+  },
+  {
+   "title": "The UK's PSTN network will switch off in 2027",
+   "publisher": "BT Business",
+   "url": "https://business.bt.com/insights/uk-pstn-switch-off/",
+   "year": null,
+   "supports": "UK analog telephone network and ISDN switch off on January 31, 2027; UK ISDN began in 1986"
+  },
+  {
+   "title": "Telephone Transmission Over Long Cable Circuits (Clark)",
+   "publisher": "Bell System Technical Journal (Internet Archive)",
+   "url": "https://archive.org/stream/bstj2-1-67/bstj2-1-67_djvu.txt",
+   "year": 1923,
+   "supports": "Speed on loaded cable: about 10,000 and 20,000 miles a second; delay and echo over 1,000 miles"
+  },
+  {
+   "title": "The Evolution of Inductive Loading for Bell System Telephone Facilities (Shaw)",
+   "publisher": "Bell System Technical Journal (Internet Archive)",
+   "url": "https://archive.org/stream/bstj30-1-149/bstj30-1-149_djvu.txt",
+   "year": 1951,
+   "supports": "Campbell and Pupin, 1899; priority to Pupin in 1904 on a few days; loss cut to a third or a quarter; coil spacing 6,000 feet; pressed iron powder cores"
+  },
+  {
+   "title": "Carrier Telephony on High Voltage Power Lines (Wolfe)",
+   "publisher": "Bell System Technical Journal (Internet Archive)",
+   "url": "https://archive.org/stream/bstj4-1-152/bstj4-1-152_djvu.txt",
+   "year": 1925,
+   "supports": "Telephone calls on 110,000 volt lines; coupling wires of about 1,000 feet, sometimes incorrectly called antennae; Anniston, Alabama"
+  },
+  {
+   "title": "Remote control frequencies",
+   "publisher": "J. M. Polard, VLF OpenLab",
+   "url": "http://www.vlf.it/polard/rcf.html",
+   "year": null,
+   "supports": "Control tones of 110 to 1,600 Hz on European mains; French Pulsadis tone 175 Hz, at least 2.3 V"
+  },
+  {
+   "title": "ITU-T G.9903: Narrowband OFDM power line communication transceivers for G3-PLC networks",
+   "publisher": "International Telecommunication Union",
+   "url": "https://www.itu.int/rec/dologin_pub.asp?lang=e&type=items&id=T-REC-G.9903-201708-I%21%21PDF-E",
+   "year": 2017,
+   "supports": "Design target of at least 20 kbit/s in very harsh power line channels"
+  },
+  {
+   "title": "L5 System: Overall Description and System Design",
+   "publisher": "Bell System Technical Journal (Internet Archive)",
+   "url": "https://archive.org/stream/bstj53-10-1901/bstj53-10-1901_djvu.txt",
+   "year": 1974,
+   "supports": "Table of L1, L3, L4 and L5: first service, technology, repeater spacing, channels"
+  },
+  {
+   "title": "L5 System: Repeatered Line",
+   "publisher": "Bell System Technical Journal (Internet Archive)",
+   "url": "https://archive.org/stream/bstj53-10-1935/bstj53-10-1935_djvu.txt",
+   "year": 1974,
+   "supports": "Cable buried 4 feet deep; ground temperature changes the loss by 52 dB over 75 miles; repeaters correct it"
+  },
+  {
+   "title": "The L-4 Coaxial System",
+   "publisher": "Bell System Technical Journal (Internet Archive)",
+   "url": "https://archive.org/stream/bstj48-4-821/bstj48-4-821_djvu.txt",
+   "year": 1969,
+   "supports": "Manhole repeaters designed for flooding and the effects of nuclear attack; a sensor buried in the ground sets the gain"
+  },
+  {
+   "title": "L-carrier",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/L-carrier",
+   "year": null,
+   "supports": "Plain figures only: L-1 service 1941 from Stevens Point to Minneapolis, 8 mile repeater spacing, fiber replaced new long lines by 1984"
+  },
+  {
+   "title": "ITU-T G.114: One-way transmission time",
+   "publisher": "International Telecommunication Union",
+   "url": "https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-G.114-200305-I%21%21PDF-E&type=items",
+   "year": 2003,
+   "supports": "Planning delay per km: land coax 4, optical fiber 5, submarine coax 6 microseconds, repeaters included"
+  },
+  {
+   "title": "History of Cable",
+   "publisher": "California Cable and Telecommunications Association",
+   "url": "https://calcable.org/learn/history-of-cable/",
+   "year": null,
+   "supports": "Cable television began in 1948 in Arkansas, Oregon and Pennsylvania because of poor reception"
+  },
+  {
+   "title": "Robert Tarlton, 2003 Cable Hall of Fame Honoree",
+   "publisher": "Syndeo Institute at The Cable Center",
+   "url": "https://syndeoinstitute.org/honorees/past-honorees/2003-honorees/robert-tarlton/",
+   "year": 2003,
+   "supports": "Lansford, Pennsylvania, 1950; built by television sellers"
+  },
+  {
+   "title": "Product 1829A: Broadband Coax, Series 6 (datasheet)",
+   "publisher": "Belden",
+   "url": "https://catalog.belden.com/techdata/EN/1829A_techdata.pdf",
+   "year": null,
+   "supports": "Signal speed 83% of the speed of light"
+  },
+  {
+   "title": "HVDC Gotland",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/HVDC_Gotland",
+   "year": null,
+   "supports": "Plain figures only: 1954, 20 MW, 100 kV, 98 km, mercury arc valves"
+  },
+  {
+   "title": "Why Japan's Fragmented Grid Can't Cope",
+   "publisher": "IEEE Spectrum",
+   "url": "https://spectrum.ieee.org/why-japans-fragmented-grid-cant-cope",
+   "year": 2011,
+   "supports": "50 Hz east and 60 Hz west; German and US generators; three converter stations with 1.2 GW in total; Sakuma 1965 first back-to-back link"
+  },
+  {
+   "title": "North Sea Link",
+   "publisher": "North Sea Link",
+   "url": "https://www.northsealink.com/",
+   "year": null,
+   "supports": "Commissioned 2021; 720 km between Norway and Great Britain"
+  },
+  {
+   "title": "North Sea Link",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/North_Sea_Link",
+   "year": null,
+   "supports": "Plain place only: the cable comes ashore at Cambois near Blyth"
+  },
+  {
+   "title": "System Design for the North Atlantic Link",
+   "publisher": "Bell System Technical Journal (Internet Archive)",
+   "url": "https://archive.org/stream/bstj36-1-29/bstj36-1-29_djvu.txt",
+   "year": 1957,
+   "supports": "Two cables, 102 repeaters, 37.5 nautical mile spacing, power feed near 2,000 volts and a 400 volt margin for magnetic storms"
+  },
+  {
+   "title": "Transatlantic Telephone Cable System: Planning and Over-All Performance",
+   "publisher": "Bell System Technical Journal (Internet Archive)",
+   "url": "https://archive.org/stream/bstj36-1-7/bstj36-1-7_djvu.txt",
+   "year": 1957,
+   "supports": "36 telephone circuits; service life objective of 20 years"
+  },
+  {
+   "title": "Electron Tubes for the Transatlantic Cable System",
+   "publisher": "Bell System Technical Journal (Internet Archive)",
+   "url": "https://archive.org/stream/bstj36-1-163/bstj36-1-163_djvu.txt",
+   "year": 1957,
+   "supports": "Tube work began in 1933; older materials chosen because experience with them was longer"
+  },
+  {
+   "title": "Tube 175HQ",
+   "publisher": "Radiomuseum",
+   "url": "https://www.radiomuseum.org/tubes/tube_175hq.html",
+   "year": null,
+   "supports": "More than 300 tubes ran for 22 years without a failure"
+  },
+  {
+   "title": "TAT-1",
+   "publisher": "Secret Scotland",
+   "url": "https://www.secretscotland.org.uk/index.php/Secrets/TAT-1",
+   "year": null,
+   "supports": "In service from September 25, 1956 until 1978"
+  },
+  {
+   "title": "Timeline of Computer History: Networking and the Web",
+   "publisher": "Computer History Museum",
+   "url": "https://www.computerhistory.org/timeline/networking-the-web/",
+   "year": null,
+   "supports": "Modem built in 1949 for radar signals; Bell sold it from 1958"
+  },
+  {
+   "title": "Notice of Proposed Rulemaking FCC 98-221",
+   "publisher": "US Federal Communications Commission",
+   "url": "https://transition.fcc.gov/Bureaus/Common_Carrier/Notices/1998/fcc98221.txt",
+   "year": 1998,
+   "supports": "A signal power limit kept 56 kbit/s modems to 53 or 54 kbit/s"
+  },
+  {
+   "title": "ITU-T V.90: A digital modem and analogue modem pair",
+   "publisher": "International Telecommunication Union",
+   "url": "https://www.itu.int/rec/dologin_pub.asp?lang=e&type=items&id=T-REC-V.90-199809-I%21%21PDF-E",
+   "year": 1998,
+   "supports": "Up to 56,000 bit/s to the user and 33,600 bit/s from the user"
+  },
+  {
+   "title": "ITU-T V.25: Automatic answering equipment and calling procedures",
+   "publisher": "International Telecommunication Union",
+   "url": "https://www.itu.int/rec/dologin_pub.asp?lang=e&type=items&id=T-REC-V.25-199610-I%21%21PDF-E",
+   "year": 1996,
+   "supports": "Answer tone of 2,100 Hz turns off echo control; tones also tell a person that the number is wrong"
+  },
+  {
+   "title": "AOL ends dial-up internet service after more than 30 years",
+   "publisher": "BBC News",
+   "url": "https://www.bbc.com/news/articles/cj0yy3e6z4zo",
+   "year": 2025,
+   "supports": "AOL dial-up ended September 30, 2025"
+  },
+  {
+   "title": "The T1 Carrier System (Fultz and Penick)",
+   "publisher": "Bell System Technical Journal (Internet Archive)",
+   "url": "https://archive.org/stream/bstj44-7-1405/bstj44-7-1405_djvu.txt",
+   "year": 1965,
+   "supports": "Made from 1962; 24 channels, 1.544 Mbit/s, repeaters each 6,000 feet; the all-zero code is not used because repeaters take their clock from the pulses"
+  },
+  {
+   "title": "Engineering of T1 Carrier System Repeatered Lines",
+   "publisher": "Bell System Technical Journal (Internet Archive)",
+   "url": "https://archive.org/stream/bstj42-2-431/bstj42-2-431_djvu.txt",
+   "year": 1963,
+   "supports": "Repeater spacing matches the usual loading coil spacing; loading coils must come off the pairs"
+  },
+  {
+   "title": "ITU-T G.703: Physical/electrical characteristics of hierarchical digital interfaces",
+   "publisher": "International Telecommunication Union",
+   "url": "https://www.itu.int/rec/dologin_pub.asp?lang=e&type=items&id=T-REC-G.703-201604-I%21%21PDF-E",
+   "year": 2016,
+   "supports": "Interface at 2,048 kbit/s (E1)"
+  },
+  {
+   "title": "Atlanta Fiber System Experiment: The Chicago Lightwave Communications Project",
+   "publisher": "Bell System Technical Journal (Internet Archive)",
+   "url": "https://archive.org/stream/bstj57-6-1881/bstj57-6-1881_djvu.txt",
+   "year": 1978,
+   "supports": "Service from April and May 1977; 44.7 Mbit/s per fiber; old tile ducts; about 6.5 km between regenerators possible"
+  },
+  {
+   "title": "Two revolutionary optical technologies: scientific background on the Nobel Prize in Physics 2009",
+   "publisher": "Royal Swedish Academy of Sciences",
+   "url": "https://www.nobelprize.org/uploads/2018/06/advanced-physicsprize2009.pdf",
+   "year": 2009,
+   "supports": "Early glass fiber lost about 1,000 dB per km: 1% of the light left after 20 m"
+  },
+  {
+   "title": "The Ethernet: A Local Area Network, Data Link Layer and Physical Layer Specifications",
+   "publisher": "Digital Equipment Corporation, Intel, Xerox",
+   "url": "http://decnet.ipv7.net/docs/dundas/aa-k759b-tk.pdf",
+   "year": 1982,
+   "supports": "Marks each 2.5 m on the cable against reflections; cable speed 0.77 c; slot time and shortest frame"
+  },
+  {
+   "title": "AN-442: Ethernet/Cheapernet Physical Layer Made Easy",
+   "publisher": "National Semiconductor (Bitsavers)",
+   "url": "http://bitsavers.trailing-edge.com/components/national/_appNotes/AN-0442.pdf",
+   "year": null,
+   "supports": "Thick and thin cable: 500 m and 185 m, 100 and 30 stations"
+  },
+  {
+   "title": "Product 9880: Thicknet 10BASE5 (datasheet)",
+   "publisher": "Belden",
+   "url": "https://catalog.belden.com/techdata/EN/9880_techdata.pdf",
+   "year": 2026,
+   "supports": "Thick Ethernet cable is still a catalog product; datasheet revised February 20, 2026"
+  },
+  {
+   "title": "10BASE5",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/10BASE5",
+   "year": null,
+   "supports": "First commercial Ethernet; plain year only: not recommended for new installations from 2003"
+  },
+  {
+   "title": "1000BASE-T: Duffer's Guide to Basics and Startup",
+   "publisher": "IEEE 802.3 meeting documents",
+   "url": "https://grouper.ieee.org/groups/802/3/minutes/july98/E2_0798.pdf",
+   "year": 1998,
+   "supports": "Four pairs send and receive at the same time; five levels; receiver cancels echo and crosstalk"
+  },
+  {
+   "title": "10 things you may not know about Ethernet",
+   "publisher": "Network World",
+   "url": "https://www.networkworld.com/article/673522/lan-wan-10-things-you-may-not-know-about-ethernet.html",
+   "year": null,
+   "supports": "StarLAN reused telephone wiring in the 1980s and led to 10BASE-T"
+  },
+  {
+   "title": "Product 1583A: Category 5e cable (datasheet)",
+   "publisher": "Belden",
+   "url": "https://catalog.belden.com/techdata/EN/1583A_techdata.pdf",
+   "year": null,
+   "supports": "Signal speed 70% of the speed of light"
+  },
+  {
+   "title": "Ethernet over twisted pair",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ethernet_over_twisted_pair",
+   "year": null,
+   "supports": "Plain year only: 10BASE-T published in 1990"
+  },
+  {
+   "title": "Adopted Changes to 802.3bs Project Objectives",
+   "publisher": "IEEE 802.3",
+   "url": "http://www.ieee802.org/3/bs/NGOATH_3bs_Objectives_16_0122.pdf",
+   "year": 2016,
+   "supports": "200 and 400 Gbit/s: full duplex only, smallest and largest frame size stay the same, reach to 10 km"
+  },
+  {
+   "title": "IEEE P802.3df Standard Approved",
+   "publisher": "IEEE 802.3",
+   "url": "https://www.ieee802.org/3/B400G/email/msg01072.html",
+   "year": 2024,
+   "supports": "Standard for 400 and 800 Gbit/s approved on February 16, 2024"
+  },
+  {
+   "title": "Gigabit Ethernet",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gigabit_Ethernet",
+   "year": null,
+   "supports": "Plain year only: gigabit Ethernet on fiber standardized in June 1998"
+  },
+  {
+   "title": "ITU-T I.412: ISDN user-network interfaces",
+   "publisher": "International Telecommunication Union",
+   "url": "https://www.itu.int/rec/dologin_pub.asp?lang=e&type=items&id=T-REC-I.412-198811-I%21%21PDF-E",
+   "year": 1988,
+   "supports": "Basic access: two 64 kbit/s channels and one 16 kbit/s signal channel"
+  },
+  {
+   "title": "Farewell ISDN, Ham Radio and Old Network Drivers: Linus Torvalds Merges 138k L.O.C. Removal",
+   "publisher": "Phoronix",
+   "url": "https://www.phoronix.com/news/Linux-7.1-Removes-Old-Net",
+   "year": 2026,
+   "supports": "Linux 7.1 removed ISDN; reason: many AI-generated bug reports for code with probably no users"
+  },
+  {
+   "title": "ITU-T G.992.1: Asymmetric digital subscriber line (ADSL) transceivers",
+   "publisher": "International Telecommunication Union",
+   "url": "https://www.itu.int/rec/dologin_pub.asp?lang=e&type=items&id=T-REC-G.992.1-199907-I%21%21PDF-E",
+   "year": 1999,
+   "supports": "About 6 Mbit/s to the user and 640 kbit/s back on one pair, together with telephone service"
+  },
+  {
+   "title": "ITU-T G.9701: Fast access to subscriber terminals (G.fast)",
+   "publisher": "International Telecommunication Union",
+   "url": "https://www.itu.int/rec/dologin_pub.asp?lang=e&type=items&id=T-REC-G.9701-201903-I%21%21PDF-E",
+   "year": 2019,
+   "supports": "Up to about 2 Gbit/s in total on a short copper pair"
+  },
+  {
+   "title": "Internet: Old TV caused village broadband outages for 18 months",
+   "publisher": "BBC News",
+   "url": "https://www.bbc.com/news/uk-wales-54239180",
+   "year": 2020,
+   "supports": "One old television in Aberhosan stopped the broadband at 7 each morning for 18 months"
+  },
+  {
+   "title": "Say Goodbye to the Undersea Cable That Made the Global Internet Possible",
+   "publisher": "WIRED",
+   "url": "https://www.wired.com/story/say-goodbye-to-the-undersea-cable-that-made-the-global-internet-possible/",
+   "year": 2026,
+   "supports": "TAT-8: in service December 14, 1988, full in 18 months, retired 2002, now pulled up and recycled"
+  },
+  {
+   "title": "Sharks are not the Nemesis of the Internet: ICPC Findings",
+   "publisher": "International Cable Protection Committee",
+   "url": "https://iscpc.org/documents/?id=1959",
+   "year": 2015,
+   "supports": "Fish bites: 0.5% of cable faults 1959 to 2006; no shark faults 2007 to 2014"
+  },
+  {
+   "title": "The world's first transatlantic fiber cable is being pulled off the ocean floor",
+   "publisher": "TechSpot",
+   "url": "https://www.techspot.com/news/111442-world-first-transatlantic-fiber-cable-pulled-off-ocean.html",
+   "year": 2026,
+   "supports": "TAT-8 repeaters worked at about 280 Mbit/s"
+  },
+  {
+   "title": "TAT-8",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/TAT-8",
+   "year": null,
+   "supports": "Two working fiber pairs at 280 Mbit/s, branching unit, landing places"
+  },
+  {
+   "title": "TAT-12/13",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/TAT-12/13",
+   "year": null,
+   "supports": "In operation from 1996 with 2 x 5 Gbit/s; first transatlantic cable with erbium amplifiers"
+  },
+  {
+   "title": "SeaMeWe-3 cable retired after 25 years in service",
+   "publisher": "Data Center Dynamics",
+   "url": "https://www.datacenterdynamics.com/en/news/seamewe-3-cable-retired-after-25-years-in-service/",
+   "year": 2024,
+   "supports": "39 points in 33 countries, 39,000 km, from 1999"
+  },
+  {
+   "title": "Erbium-doped Fiber Amplifiers",
+   "publisher": "RP Photonics Encyclopedia",
+   "url": "https://www.rp-photonics.com/erbium_doped_fiber_amplifiers.html",
+   "year": null,
+   "supports": "Largest gain near 1530 to 1565 nm, the telecom C band; easy amplification there made the band popular"
+  },
+  {
+   "title": "Communications: the next wave",
+   "publisher": "Forbes",
+   "url": "https://www.forbes.com/forbes/1997/1006/6007070a.html",
+   "year": 1997,
+   "supports": "Ciena products from May 1996, 16 channels on one fiber, Sprint first customer; optical amplifiers each 75 miles; regenerator makers moved slowly"
+  },
+  {
+   "title": "ITU-T G.694.1: Spectral grids for WDM applications: DWDM frequency grid",
+   "publisher": "International Telecommunication Union",
+   "url": "https://www.itu.int/rec/dologin_pub.asp?lang=e&type=items&id=T-REC-G.694.1-202010-I%21%21PDF-E",
+   "year": 2020,
+   "supports": "Grid starts at 193.1 THz; spacing from 100 GHz down to 12.5 GHz"
+  },
+  {
+   "title": "What is coherent optics?",
+   "publisher": "Ciena",
+   "url": "https://www.ciena.com/insights/what-is/what-is-coherent-optics",
+   "year": null,
+   "supports": "First commercial 40G coherent system in March 2008; receiver laser and signal processor; no separate dispersion correction"
+  },
+  {
+   "title": "Using subsea cables to detect earthquakes",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/products/infrastructure/using-subsea-cables-to-detect-earthquakes",
+   "year": 2020,
+   "supports": "Receivers track the light polarization; magnitude 7.7 earthquake seen from 1,500 km on January 28, 2020"
+  },
+  {
+   "title": "Google's Dunant subsea cable is now ready for service",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/products/infrastructure/googles-dunant-subsea-cable-is-now-ready-for-service",
+   "year": 2021,
+   "supports": "Ready for service February 3, 2021; 12 fiber pairs; 250 Tbit/s"
+  },
+  {
+   "title": "A quick hop across the pond: Supercharging the Dunant subsea cable with SDM technology",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/products/infrastructure/a-quick-hop-across-the-pond-supercharging-the-dunant-subsea-cable-with-sdm-technology",
+   "year": 2019,
+   "supports": "Pump lasers shared between fiber pairs; power comes from the shore; 6,400 km"
+  },
+  {
+   "title": "Speeding light, mitigating loss: Hollow-core fibers step to the fore",
+   "publisher": "SPIE",
+   "url": "https://spie.org/news/photonics-focus/julyaug-2022/speeding-light-with-hollow-core-fibers",
+   "year": 2022,
+   "supports": "First commercial cable 2021 to the London Stock Exchange; 300,000 km/s against 200,000 km/s in glass; traders and the speed of light"
+  },
+  {
+   "title": "Broadband optical fibre with an attenuation lower than 0.1 decibel per kilometre",
+   "publisher": "Nature Photonics",
+   "url": "https://www.nature.com/articles/s41566-025-01747-5",
+   "year": 2025,
+   "supports": "Loss of 0.091 dB/km, below the 0.14 dB/km of the best solid glass; 45% faster"
+  },
+  {
+   "title": "ITU-T J.112: Transmission systems for interactive cable television services",
+   "publisher": "International Telecommunication Union",
+   "url": "https://www.itu.int/rec/dologin_pub.asp?lang=e&type=items&id=T-REC-J.112-199803-I%21%21PDF-E",
+   "year": 1998,
+   "supports": "Return path 5 to 42 MHz; up to 100 miles; short-wave stations leak into the cable; ingress follows the sunspot cycle"
+  },
+  {
+   "title": "DOCSIS 4.0 Technology",
+   "publisher": "CableLabs",
+   "url": "https://www.cablelabs.com/technologies/docsis-4-0-technology",
+   "year": null,
+   "supports": "DOCSIS 1.0 of 1996: 40 Mbit/s down, 10 Mbit/s up; DOCSIS 4.0: 10 Gbit/s down, 6 Gbit/s up"
+  },
+  {
+   "title": "RFC 8034: Active Queue Management Based on PIE for DOCSIS Cable Modems",
+   "publisher": "IETF",
+   "url": "https://www.rfc-editor.org/rfc/rfc8034.txt",
+   "year": 2017,
+   "supports": "DOCSIS 3.1 modems must manage their queue to limit delay from large buffers"
+  },
+  {
+   "title": "ITU-T G.984.1: Gigabit-capable passive optical networks: General characteristics",
+   "publisher": "International Telecommunication Union",
+   "url": "https://www.itu.int/rec/dologin_pub.asp?lang=e&type=items&id=T-REC-G.984.1-200803-I%21%21PDF-E",
+   "year": 2008,
+   "supports": "Reach of 10 and 20 km"
+  },
+  {
+   "title": "ITU-T G.984.3: Gigabit-capable passive optical networks: Transmission convergence layer specification",
+   "publisher": "International Telecommunication Union",
+   "url": "https://www.itu.int/rec/dologin_pub.asp?lang=e&type=items&id=T-REC-G.984.3-201401-I%21%21PDF-E",
+   "year": 2014,
+   "supports": "Downstream reaches all homes and is encrypted; other homes cannot see the upstream, so keys can go up unprotected; 2.48832 Gbit/s"
+  },
+  {
+   "title": "InfiniBand",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/InfiniBand",
+   "year": null,
+   "supports": "Plain figures only: first product line in 2001 at 10 Gbit/s; 8 Gbit/s of data after line coding"
+  },
+  {
+   "title": "Is InfiniBand Poised For A Comeback?",
+   "publisher": "InfoStor",
+   "url": "https://www.infostor.com/index/articles/display/248655/articles/infostor/volume-10/issue-2/news-analysis-trends/news-analysis-trends/is-infiniband-poised-for-a-comeback.html",
+   "year": 2006,
+   "supports": "InfiniBand was meant to replace the PCI bus; Intel chose PCI Express"
+  },
+  {
+   "title": "About InfiniBand",
+   "publisher": "InfiniBand Trade Association",
+   "url": "https://infinibandta.org/about-infiniband/",
+   "year": null,
+   "supports": "Direct memory access without software in the data path; lossless network; copper and fiber links"
+  },
+  {
+   "title": "Sun confirms commitment to InfiniBand",
+   "publisher": "The Register",
+   "url": "https://www.theregister.com/on-prem/2002/12/30/sun-confirms-commitment-to-infiniband/1442236",
+   "year": 2002,
+   "supports": "Intel and Microsoft dropped InfiniBand work in 2002"
+  },
+  {
+   "title": "Virginia Tech Builds 10 TeraFlop Computer",
+   "publisher": "Research and Development World",
+   "url": "https://www.rdworldonline.com/virginia-tech-builds-10-teraflop-computer/",
+   "year": 2003,
+   "supports": "1,105 Power Mac G5 computers on InfiniBand, 10.28 teraflops, third fastest in the world"
+  },
+  {
+   "title": "Highlights, November 2026",
+   "publisher": "TOP500",
+   "url": "https://www.top500.org/lists/top500/2026/11/highs/",
+   "year": 2026,
+   "supports": "InfiniBand in current top ten systems such as JUPITER"
+  },
+  {
+   "title": "Le Télégraphe et l'administration télégraphique (Maxime Du Camp)",
+   "publisher": "Revue des Deux Mondes (Wikisource)",
+   "url": "https://fr.wikisource.org/wiki/Le_T%C3%A9l%C3%A9graphe_et_l%E2%80%99administration_t%C3%A9l%C3%A9graphique",
+   "year": 1867,
+   "supports": "Second account of the Tours case: a false signal, then the error sign, repeated to Bordeaux; clothes sent by post as the code; the law had not foreseen the case"
+  },
+  {
+   "title": "The Pneumatic Mail Tubes: New York's Hidden Highway and Its Development",
+   "publisher": "US Postal Service",
+   "url": "https://about.usps.com/who-we-are/postal-history/pneumatic-tubes.pdf",
+   "year": null,
+   "supports": "New York 1897: first carrier with a Bible, a flag and the Constitution, second with an imitation peach, third with a black cat"
+  },
+  {
+   "title": "Our history",
+   "publisher": "PK Porthcurno, Museum of Global Communications",
+   "url": "https://www.pkporthcurno.com/about-us/our-history/",
+   "year": null,
+   "supports": "Telegraph work at Porthcurno ended in 1970"
+  },
+  {
+   "title": "The 1929 magnitude 7.2 Grand Banks earthquake and tsunami",
+   "publisher": "Natural Resources Canada",
+   "url": "https://www.earthquakescanada.nrcan.gc.ca/historic-historique/events/19291118-en.php",
+   "year": null,
+   "supports": "Position 44.69 N, 56.00 W; magnitude 7.2; an undersea slide broke 12 transatlantic cables"
+  },
+  {
+   "title": "Telephone Transmission",
+   "publisher": "Engineering and Technology History Wiki (IEEE)",
+   "url": "https://ethw.org/Telephone_Transmission",
+   "year": null,
+   "supports": "First exchange in New Haven, 1878; first lines were single iron or steel wires with a ground return; Boston to Providence changed to two wires in 1881; twisted pairs widely used after 1891"
+  },
+  {
+   "title": "Telephony over Power Lines (Early History)",
+   "publisher": "Engineering and Technology History Wiki (IEEE)",
+   "url": "https://ethw.org/Telephony_over_Power_Lines_(Early_History)",
+   "year": null,
+   "supports": "First commercial operation in December 1918 on a 22 kV line of Fuji Hydro-Electric, Japan"
+  },
+  {
+   "title": "John Walson, oral history (Penn State Collection)",
+   "publisher": "Syndeo Institute at The Cable Center",
+   "url": "https://syndeoinstitute.org/the-hauser-oral-history-project/w-z-listings/john-walson-program-penn-state-collection/",
+   "year": null,
+   "supports": "Appliance dealer in Mahanoy City drove buyers to a mountaintop to show a television, then ran a surplus cable down to sell more sets; he gives June 1948 but has no receipts"
+  },
+  {
+   "title": "Milestones: Sakuma Frequency Converter Station, 1965",
+   "publisher": "Engineering and Technology History Wiki (IEEE)",
+   "url": "https://ethw.org/Milestones:Sakuma_Frequency_Converter_Station,_1965",
+   "year": null,
+   "supports": "1965, 300 MW, joins the 50 Hz and 60 Hz grids; position 35.08 N, 137.80 E"
+  },
+  {
+   "title": "Bearers: international",
+   "publisher": "Awarua Communications Museum",
+   "url": "http://www.awaruamuseum.co.nz/nzpo-evolution/bearers-international.html",
+   "year": null,
+   "supports": "ANZCAN coaxial telephone cable, in service from 1984 to May 2002"
+  },
+  {
+   "title": "Happy Birthday EDFA",
+   "publisher": "History of the Atlantic Cable and Undersea Communications",
+   "url": "https://atlantic-cable.com/Article/SA/57/index.htm",
+   "year": null,
+   "supports": "First international fiber cable, United Kingdom to Belgium, opened May 4, 1986; TAT-12 and TAT-13 opened in 1996 with one wavelength at 5 Gbit/s"
+  },
+  {
+   "title": "Japanese Submarine Cables",
+   "publisher": "History of the Atlantic Cable and Undersea Communications",
+   "url": "https://atlantic-cable.com/Article/SA/48/",
+   "year": null,
+   "supports": "First undersea fiber system with repeaters in commercial service, Hachinohe to Tomakomai, 1986; first with optical amplifiers, Kagoshima to Okinawa, 900 km, 1995"
+  },
+  {
+   "title": "Automotive Ethernet (front matter with timeline)",
+   "publisher": "Cambridge University Press",
+   "url": "http://assets.cambridge.org/97811071/83223/frontmatter/9781107183223_frontmatter.pdf",
+   "year": 2017,
+   "supports": "Ethernet specification of September 30, 1980; 3Com shipped its first 10 Mbit/s Ethernet transceiver in March 1981"
+  },
+  {
+   "title": "Towards high-capacity fibre-optic communications at the speed of light in vacuum",
+   "publisher": "Nature Photonics",
+   "url": "https://www.nature.com/articles/nphoton.2013.45",
+   "year": 2013,
+   "supports": "Data in a hollow-core fiber at 99.7% of the speed of light in vacuum"
+  },
+  {
+   "title": "Adopted IEEE P802.3dj Objectives",
+   "publisher": "IEEE 802.3",
+   "url": "https://www.ieee802.org/3/dj/projdoc/objectives_P802d3dj_240314.pdf",
+   "year": 2024,
+   "supports": "1.6 Tbit/s rate; full duplex only; smallest and largest frame size stay the same"
+  },
+  {
+   "title": "IEEE 802.3dj-2026 Std Approved!",
+   "publisher": "IEEE 802.3",
+   "url": "https://www.ieee802.org/3/B400G/email/msg02026.html",
+   "year": 2026,
+   "supports": "Standard for Ethernet at 1.6 Tbit/s approved on December 9, 2026"
+  },
+  {
+   "title": "Fiber-optic inter-repeater link",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fiber-optic_inter-repeater_link",
+   "year": null,
+   "supports": "Plain year only: 10 Mbit/s Ethernet over fiber between repeaters since 802.3d of 1987"
+  },
+  {
+   "title": "Access System Technologies for Service Diversification",
+   "publisher": "NTT Technical Review",
+   "url": "https://www.ntt-review.jp/archive/ntttechnical.php?contents=ntr201604fa6_s.html",
+   "year": 2016,
+   "supports": "Commercial fiber to the home in Japan from 1997 on passive optical networks"
+  },
+  {
+   "title": "ADSL trials and planned service deployments",
+   "publisher": "Telecompaper",
+   "url": "https://www.telecompaper.com/news/adsl-trials-and-planned-service-deployments--116111",
+   "year": 1997,
+   "supports": "Hongkong Telecom: commercial ADSL rollout in July 1997"
+  },
+  {
+   "title": "US West launches fast Internet access service",
+   "publisher": "Telecompaper",
+   "url": "https://www.telecompaper.com/news/us-west-launches-fast-internet-access-service--122146",
+   "year": 1997,
+   "supports": "ADSL service of US West in November 1997"
+  },
+  {
+   "title": "Cogeco Cable Selects Cisco Solution to Enable Internet Access over Cable",
+   "publisher": "Cisco",
+   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y1999/m02/cogeco-cable-selects-cisco-solution-to-enable-internet-access-over-cable.html",
+   "year": 1999,
+   "supports": "First DOCSIS internet service in Canada, announced February 3, 1999"
+  },
+  {
+   "title": "DOCSIS Testing Rides Past Wave 100",
+   "publisher": "Multichannel News",
+   "url": "https://www.nexttv.com/blog/docsis-testing-rides-past-wave-100-373145",
+   "year": null,
+   "supports": "First certified DOCSIS 1.0 modems in March 1999"
+  },
+  {
+   "title": "US patent 7,173,756: Optical amplification system for variable span length WDM optical communication systems",
+   "publisher": "Google Patents",
+   "url": "https://patents.google.com/patent/US7173756B2/en",
+   "year": 2007,
+   "supports": "Optical amplifiers on fiber lines are typically about 80 km apart"
+  },
+  {
+   "title": "Connections: Local Networks",
+   "publisher": "Computer History Museum",
+   "url": "https://www.computerhistory.org/revolution/networking/19/381",
+   "year": null,
+   "supports": "The vampire tap pierced the jacket and touched the center conductor; a poor installation could stop the shared network"
+  },
+  {
+   "title": "Section of TAT-8 transatlantic optical fibre cable, 1989",
+   "publisher": "Science Museum Group",
+   "url": "https://collection.sciencemuseumgroup.org.uk/objects/co34077/section-of-tat-8-transatlantic-optical-fibre-cable-1989",
+   "year": null,
+   "supports": "TAT-8 between Cornwall and New Jersey; a branching unit about 500 km from Cornwall connected France"
+  }
+ ]
+}

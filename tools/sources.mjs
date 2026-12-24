@@ -1,0 +1,34 @@
+// Writes SOURCES.md from the credits inside the data files: node tools/sources.mjs. The data files are the only place to edit a credit.
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), read = f => JSON.parse(fs.readFileSync(path.join(root, 'data', f), 'utf8')), files = d => fs.readdirSync(path.join(root, 'data', d)).filter(f => f.endsWith('.json')).map(f => `${d}/${f}`);
+const cell = s => String(s ?? '').replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim(), link = (t, u) => (/^https?:/.test(u || '') ? `[${cell(t)}](${u})` : cell(t)), rows = new Map();
+const add = (part, text, a) => { const k = `${text}|${a.licence}`, r = rows.get(k); if (r) r.parts.add(part); else rows.set(k, { ...a, parts: new Set([part]), text }); };
+for (const s of Object.values(read('earth/index.json').sources)) add('The Earth: relief, day and night', [s.name, s.attribution, s.notice].filter(Boolean).map(t => t.replace(/\.$/, '')).join('. '), s);
+for (const a of read('world.json').attribution) add('The Earth: coasts, satellites, cables', a.text, a);
+for (const f of ['site.json', ...files('places').filter(f => !f.endsWith('/index.json'))]) for (const a of read(f).attribution) if (a.layer !== 'this file') add('Places', a.text.replace(/ data (\d{4}(, \d{4})*) \(median of \d Sentinel-2/, ' data 2023 to 2026 (median of up to 5 Sentinel-2'), a);
+for (const s of read('hubs.json').sources) if (!/^No open licence/.test(s.licence || '')) add('Technology sites', s.name, s);
+for (const a of read('status.json').attribution) add('Provider status', a.text, a);
+const table = [...rows.values()].map(r => `| ${[...r.parts].join(', ')} | ${link(r.text, r.url)} | ${r.licence ? link(r.licence, r.licenceUrl) : 'See the source'} |`), facts = read('hubs.json').sources.filter(s => /^No open licence/.test(s.licence || '')).length, tech = files('tech').reduce((n, f) => n + read(f).refs.length, 0), firms = files('companies').reduce((n, f) => n + (read(f).refs || []).length, 0);
+fs.writeFileSync(path.join(root, 'SOURCES.md'), `# Sources
+
+\`node tools/sources.mjs\` writes this file from the credits in \`data/\`. Do not edit it by hand.
+
+The code has the [MIT license](LICENSE). That license does not apply to this data: each data set keeps its own license.
+
+All data sets were changed for this project: cut to the area, resampled, simplified, merged and rounded. The files \`data/site.json\` and \`data/places/*.json\` hold data of OpenStreetMap and Overture Maps. They are under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
+| Used for | Source | License |
+| --- | --- | --- |
+${table.join('\n')}
+
+## Single facts
+
+These records quote single facts, each with a link to its source. No text or table of a source is copied.
+
+- Technology sites: ${facts} more sources, in \`data/hubs.json\`.
+- Technologies: ${tech} references, in \`data/tech/\`.
+- Companies: ${firms} references, in \`data/companies/\`.
+- Dimensions of the models: in \`data/parts.json\`.
+- Provider status: the public status page of each provider, named in \`src/live/\`.
+`);
+console.log(`SOURCES.md: ${table.length} data sources, ${facts + tech + firms} references to single facts`);

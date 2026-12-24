@@ -1,0 +1,82 @@
+# Technoscaper
+
+Technoscaper is a 3D world of technology that you can explore in a browser. It shows real places, real networks and real machines, from the satellites to the seabed. Seven drawing styles come from the time of the technology that they show, from a Victorian engraving to a satellite photo.
+
+## What you can explore
+
+| Scene | What it shows |
+| --- | --- |
+| World | The Earth with its present day and night, satellites, sea cables, more than 1,200 technology sites and the status of 33 network providers |
+| Ages | Seven ages of technology, each in the drawing technique of its time |
+| Technologies | 167 technologies. Click one to see what came before it, what it uses and what uses it |
+| Signals | Twelve ways to carry a signal. The pulses move at their real relative speed |
+| Section | 20 real places as 3D maps, with their data centers, cables and masts |
+| Company | The technology of seven large companies, from public records. The area of a block is its published size |
+| Assembly | 23 machines that you can take apart |
+| Diagram | Your Mermaid flowchart as a 3D drawing |
+
+## Start it
+
+You need Node.js 22.7 or later. There is nothing to install.
+
+```sh
+node tools/serve.mjs
+```
+
+Open <http://localhost:8000>. The page loads three.js, Mermaid, ELK, the Hershey letters and its fonts from public content networks. The World scene and the company pages also read the public status feeds of the providers directly from your browser.
+
+## Move around
+
+| Do this | To |
+| --- | --- |
+| Drag | Move the drawing. On the globe: turn the globe |
+| Drag with the right button | Turn the drawing |
+| Slide two fingers on a trackpad | On the globe: turn it in any direction. In a drawing: sideways turns it, up and down comes closer or goes away |
+| Pinch, or turn the mouse wheel | Come closer. On the globe, the place under the pointer stays there |
+| `Shift` and the mouse wheel | Turn sideways |
+| Click a thing or its label | Go to its place, its machine or its technology. The hint at the pointer says which |
+| Arrow keys, `+` and `-` | Turn in small steps, come closer, go away |
+| `Q` and `E` | Turn a quarter; on the globe half of that |
+| `1` to `8` | Change the scene |
+| `[` and `]` | Change the style |
+| `H`, `L`, `C`, `Esc` | Reset the view, show or hide labels, compare styles, go back |
+
+## How it is built
+
+The page is plain JavaScript modules. It has no build step.
+
+| Folder | Contents |
+| --- | --- |
+| `src/core/` | The renderer, the model kit and the label solver |
+| `src/styles/` | One file for each drawing style |
+| `src/scenes/` | One file for each scene |
+| `src/parts/` | The models. Code makes each one from its real dimensions |
+| `src/graph/` | Reads and lays out Mermaid text |
+| `src/live/` | Reads the status feeds of the providers |
+| `data/` | The data of the world |
+| `tools/` | The local server, the picture tool and the scripts that make the maps, the site list and the status snapshot |
+
+The renderer draws the scene once into a set of buffers: surface, depth, object number and light. A style is a small shader that turns these buffers into a drawing. Thus each scene works in each style.
+
+The label solver looks at the finished picture. It finds the empty paper near each part and places all labels together, so that lines do not cross and text stays clear of the drawing.
+
+## Test it
+
+```sh
+node --test "src/**/*.test.mjs" "tools/**/*.test.mjs"
+```
+
+`tools/shot.sh` makes pictures of any scene. The comments at its top explain the options.
+
+## What the data can and cannot tell you
+
+- Company sizes come from public filings and reports. If we found no public size, the block has a dashed outline and no size. If a source calls its number an estimate, or the number comes from the press, the text says so.
+- Areas compare only inside one unit, such as square meters or megawatts.
+- Cable routes on the globe are schematic. Do not use them for navigation or survey.
+- Icons on the maps are larger than life. Their positions are real.
+- Provider status comes from the public status page of each provider. If a page does not open the feed to browsers, you see the last stored reading with its time. Four providers limit the reuse of their feed. For these you see only a link to their status page.
+- Technoscaper is an independent project. The companies and organizations that it shows have no part in it and do not endorse it. Their names and trademarks belong to them.
+
+## License
+
+The code has the [MIT license](LICENSE). The data in `data/` does not: each data set keeps the license of its source. [SOURCES.md](SOURCES.md) lists each source with its license.

@@ -1,0 +1,57 @@
+// Where a click leads, in one table for all scenes. A door is 'scene:arg'. A thing without an entry has no page of its own.
+export const go = door => { if (!door) return undefined; const i = door.indexOf(':'); return i < 0 ? { scene: door, arg: '' } : { scene: door.slice(0, i), arg: door.slice(i + 1) }; };
+/** What a click does, in words. title: the name of the page that opens, or 'it' for the thing itself. */
+export const says = ({ scene, arg }, title) => (/^age-/.test(arg) ? 'Click to see all its technologies.' : title ? { tech: title === 'it' ? 'Click to read about it.' : `Click to read about: ${title}.`, assembly: title === 'it' ? 'Click to take it apart.' : `Click to take apart: ${title}.`, section: title === 'it' ? 'Click to go there.' : `Click to go to ${title}.` }[scene] : null) || { tech: 'Click to read about the technology.', assembly: 'Click to take one apart.', section: 'Click to go to the place.', stack: 'Click to open the company.', links: 'Click to compare the ways to carry a signal.', world: 'Click to go to the globe.', diagram: 'Click to go in.' }[scene];
+const all = (names, door) => Object.fromEntries(names.map(n => [n, door]));
+
+/** The technology page of each machine. */
+export const ABOUT = {
+  geosat: 'geostationary-relay', gpssat: 'gps', leosat: 'starlink-leo', cellmast: 'cellular-4g', earthstation: 'geostationary-relay', cableship: 'submarine-fiber-cable', datahall: 'raised-floor-room', rack: 'rack-server', server: 'rack-server',
+  router: 'passive-optical-network', phone: 'smartphone', towerpc: 'ibm-pc', harddisk: 'winchester-disk', modem: 'modem', manhole: 'submarine-fiber-cable', streetduct: 'optical-fiber', repeater: 'erbium-amplifier', cable: 'submarine-fiber-cable', branch: 'branching-unit',
+};
+/** The machine to take apart for a technology. */
+export const APART = { 'submarine-fiber-cable': 'cable', gps: 'gpssat', 'starlink-leo': 'leosat', 'geostationary-relay': 'geosat', modem: 'modem', 'helium-disk': 'harddisk', 'rack-server': 'server', 'cellular-4g': 'cellmast', smartphone: 'phone', 'hyperscale-hall': 'datahall', 'raised-floor-room': 'datahall', 'passive-optical-network': 'router', 'erbium-amplifier': 'repeater', 'branching-unit': 'branch' };
+/** Parts of the machines, by their names. */
+export const PARTS = {
+  geosat: { 'Solar wing': 'tech:solar-cell' },
+  gpssat: { ...all(['L-band antenna', 'Transmitters'], 'tech:gps'), 'Atomic clocks': 'tech:atomic-clock', 'Solar wing': 'tech:solar-cell' },
+  leosat: { 'Phased arrays': 'tech:starlink-leo', 'Gateway antenna': 'assembly:earthstation', 'Laser terminal': 'tech:laser-crosslink', 'Solar array': 'tech:solar-cell' },
+  airliner: { 'Satellite antenna': 'tech:geostationary-relay', 'Cabin network': 'tech:wifi' },
+  cellmast: { ...all(['Panel antenna', 'Radio unit'], 'tech:cellular-4g'), 'Antenna elements': 'tech:cellular-5g', 'Microwave dish': 'tech:microwave-relay' },
+  cableship: { ...all(['Cable tanks', 'Linear cable engine', 'Drum engine'], 'assembly:cable'), 'Sea plough': 'tech:submarine-fiber-cable' },
+  datahall: { ...all(['Rack row A', 'Rack row B'], 'assembly:rack'), 'Raised floor': 'tech:raised-floor-room', 'Cooling units': 'assembly:chiller', 'Cable trays': 'tech:fiber-ethernet' },
+  rack: { ...all(['1U servers', '2U servers'], 'assembly:server'), 'Network switches': 'tech:fiber-ethernet', UPS: 'tech:battery-ups', 'Cable bundle': 'tech:twisted-pair-ethernet' },
+  server: { ...all(['Drive cage', 'Hot-swap drive'], 'assembly:harddisk'), Mainboard: 'diagram', Processors: 'tech:microprocessor', 'Network cards': 'tech:fiber-ethernet' },
+  router: { Antennas: 'tech:wifi', 'Router board': 'tech:router', 'Network cable': 'tech:twisted-pair-ethernet', ...all(['Optical module', 'Terminal board'], 'tech:passive-optical-network'), 'Fiber plug': 'tech:optical-fiber' },
+  phone: { 'Main board': 'tech:microprocessor' },
+  towerpc: { 'CD-ROM drive': 'tech:optical-disc', 'Floppy drive': 'tech:floppy-disk', Mainboard: 'tech:microprocessor', 'Picture tube': 'tech:vacuum-tube' },
+  harddisk: all(['Top platter', 'Middle platter', 'Bottom platter', 'Head stack'], 'tech:winchester-disk'),
+  modem: { 'Signal processor': 'tech:modem', ...all(['Phone jacks', 'Phone cord'], 'tech:copper-telephone-line') },
+  manhole: { ...all(['Sea cable', 'Sea ducts'], 'assembly:cable'), ...all(['Land cable', 'Splice closure'], 'assembly:streetduct') },
+  streetduct: all(['Splice closure', 'Slack coil', 'Ducts'], 'tech:optical-fiber'),
+  repeater: { 'Amplifier section': 'tech:erbium-amplifier', 'Sea cable': 'assembly:cable' },
+  cable: { 'Copper conductor': 'assembly:repeater', ...all(['Fiber tube', 'Optical fibers'], 'tech:optical-fiber') },
+  branch: { ...all(['Trunk leg', 'Main leg', 'Branch leg'], 'assembly:cable'), 'Relay unit': 'tech:branching-unit' },
+};
+/** Ways to carry a signal: ids of core/media.js. */
+export const MEDIUM = {
+  'telegraph-wire': 'tech:electric-telegraph', 'copper-pair': 'tech:copper-telephone-line', coax: 'tech:coaxial-cable', fiber: 'tech:optical-fiber', 'hollow-fiber': 'tech:hollow-core-fiber', 'radio-hf': 'tech:hf-shortwave', microwave: 'tech:microwave-relay',
+  troposcatter: 'tech:troposcatter', 'satellite-geo': 'tech:geostationary-relay', 'satellite-leo': 'tech:starlink-leo', cellular: 'tech:cellular-4g', power: 'tech:power-line-communication',
+};
+/** The machine that stands for each of the seven ages. */
+export const AGE = ['tech:electric-telegraph', 'tech:vacuum-tube', 'tech:magnetic-tape-reel', 'tech:video-terminal', 'assembly:towerpc', 'assembly:rack', 'tech:starlink-leo'];
+/** Satellites on the globe: names of the groups in data/world.json. */
+export const ORBIT = { GPS: 'tech:gps', Galileo: 'tech:gps', Geostationary: 'tech:geostationary-relay', Starlink: 'tech:starlink-leo', ISS: 'tech:tdrs', Hubble: 'tech:tdrs' };
+/** Models of a diagram, by their ids in parts/icons.js: only those that stand for one real machine or one technology. */
+export const KIND = { server: 'assembly:server', computer: 'assembly:towerpc', phone: 'assembly:phone', mast: 'assembly:cellmast', satellite: 'assembly:leosat', globe: 'world', database: 'tech:relational-database', queue: 'tech:event-log', browser: 'tech:world-wide-web', cloud: 'tech:public-cloud', model: 'tech:large-language-model' };
+/** Words in a diagram that name a technology. The first match counts, so the narrow ones stand first. */
+export const WORDS = {
+  'smtp-email': /\be-?mails?\b|\bSMTP\b/i, tls: /\b(m?TLS|SSL|HTTPS)\b|\bcertificates?\b|\bencrypt/i, ssh: /\bSSH\b/i, 'quic-http3': /\bQUIC\b|\bHTTP\/3\b/i, 'tcp-ip': /\b(TCP|UDP|SYN|ACK)\b/i, 'world-wide-web': /\b(HTTP|HTML|browser)\b|\bweb ?(page|site)s?\b/i, dns: /\bDNS\b|\bresolvers?\b|\bname ?servers?\b/i, cdn: /\bCDNs?\b/i, bgp: /\bBGP\b/i, ntp: /\bNTP\b/i, ptp: /\bPTP\b/i, snmp: /\bSNMP\b/i,
+  gps: /\b(GPS|GNSS|Galileo)\b/i, wifi: /\bWi-?Fi\b/i, bluetooth: /\bBluetooth\b/i, lora: /\bLoRa(WAN)?\b/i, 'starlink-leo': /\bStarlink\b/i, 'cellular-5g': /\b5G\b/i, 'cellular-4g': /\b(4G|LTE)\b/i, 'cellular-3g': /\b3G\b/i, 'cellular-2g': /\b(2G|GSM)\b/i, router: /\brouters?\b/i, 'internet-exchange': /\binternet exchange\b|\bIXP\b/i, dsl: /\bDSL\b/i, modem: /\bmodems?\b/i, 'optical-fiber': /\bfib(er|re)( optic)?s?\b/i,
+  kubernetes: /\b(kubernetes|k8s|k3s)\b/i, 'service-mesh': /\bservice mesh\b|\bistio\b/i, containers: /\b(docker|podman|containerd|containers?)\b/i, 'virtual-machine': /\bVMs?\b|\bvirtual machines?\b|\bhypervisors?\b/i, serverless: /\b(serverless|lambda)\b/i, 'configuration-management': /\b(ansible|puppet|chef|saltstack)\b/i, 'infrastructure-as-code': /\b(terraform|opentofu|pulumi)\b/i, git: /\bgit(hub|lab|ea)?\b/i, opentelemetry: /\b(opentelemetry|otel|telemetry|prometheus|grafana)\b/i, consensus: /\b(etcd|raft|paxos|zookeeper)\b/i,
+  'distributed-database': /\b(mongo(db)?|cassandra|dynamo(db)?|spanner|cockroach(db)?)\b/i, 'relational-database': /\b(my|postgre)?SQL\b|\b(postgres|mariadb|sqlite)\b/i, 'event-log': /\bkafka\b/i, 'public-cloud': /\b(AWS|Azure|GCP|S3)\b/i, 'mainframe-today': /\bmainframes?\b/i, 'gpu-server': /\bGPUs?\b/i, 'tensor-processor': /\bTPUs?\b/i, microprocessor: /\bCPUs?\b/i, 'lto-tape': /\btape (library|cartridge|drive)\b|\bLTO\b/i, 'nvme-ssd': /\b(NVMe|SSD)s?\b/i, 'battery-ups': /\bUPS\b/,
+  'large-language-model': /\bLLMs?\b|\blanguage model\b|\b(GPT|Claude|Gemini|Llama)\b/i, 'ai-agents': /\bAI agents?\b|^agents?$/i, 'client-server': /\b(micro ?)?services?\b|\bAPIs?\b/i,
+};
+const named = text => Object.keys(WORDS).find(id => WORDS[id].test(text || ''));
+/** The door of a box in a diagram: the technology that its text names, or what its model stands for, or the technology that the title of its group names. */
+export const box = (text, kind, group) => { const id = named(text); return go(id ? `tech:${id}` : KIND[kind] || (named(group) && `tech:${named(group)}`)); };

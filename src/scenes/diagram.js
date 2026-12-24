@@ -1,0 +1,195 @@
+// Mermaid text in, isometric drawing out. Groups are cut slabs, nodes are models on plinths, edges are cables that
+// lie on the slabs and climb their steps. "Take apart" lifts every group off the sheet along dashed lines.
+import * as T from 'three';
+import { icons, names } from '../parts/icons.js';
+import { parse } from '../graph/parse.js';
+import { layout } from '../graph/layout.js';
+import { height, trace, beside } from '../graph/cables.js';
+import { choose } from '../graph/choose.js';
+import { letter, letterable, wrap } from '../graph/letters.js';
+import { samples } from '../graph/samples.js';
+import { box as doorOf } from '../core/doors.js';
+
+const TILE = 1.16, FOOT = .07, SLAB = .2, SKIN = .035, EPS = .014, NAME = .23, NOTE = .19, TAG = .03, RIM = .085;
+const UP_XZ = 1 / Math.sqrt(3), UP_Y = Math.sqrt(2 / 3), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const role = e => ({ dotted: 'radio', thick: 'signal' })[e.line] || 'fibre';
+const clip = (s, n) => (s.length > n ? s.slice(0, n - 1).trimEnd() + '\u2026' : s);
+
+const baked = new Map();
+/** A model as one mesh per kind of surface. Its parts keep their id and tone as vertex data, so that 40 models stay fast. */
+function bake(k, kind) {
+  if (!baked.has(kind)) {
+    const o = icons[kind](k), sets = new Map(), m4 = new T.Matrix4(); o.updateMatrixWorld(true);
+    o.traverse(m => {
+      if (!m.isMesh) return; const d = m.userData, key = `${d.kind ?? 0}/${d.accent ?? 0}`, set = sets.get(key) || sets.set(key, { list: [], ids: 0, d: { kind: d.kind ?? 0, accent: d.accent ?? 0, tone: 0 } }).get(key), n = m.isInstancedMesh ? m.count : 1;
+      for (let i = 0; i < n; i++) {
+        const g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone(), c = g.attributes.position.count; if (m.isInstancedMesh) { m.getMatrixAt(i, m4); g.applyMatrix4(m4); } g.applyMatrix4(m.matrixWorld);
+        for (const a of Object.keys(g.attributes)) if (a !== 'position' && a !== 'normal') g.deleteAttribute(a); if (!i || d.eachId) set.ids++;
+        g.setAttribute('aId', new T.BufferAttribute(new Float32Array(c).fill(set.ids - 1), 1)); g.setAttribute('aTone', new T.BufferAttribute(new Float32Array(c).fill(d.tone ?? .5), 1)); set.list.push(g);
+      }
+    });
+    baked.set(kind, [...sets.values()].map(s => [k.mergeGeometries(s.list), { ...s.d, idSpan: s.ids }]));
+  }
+  return k.group(baked.get(kind).map(([g, d]) => k.mesh(g, d)));
+}
+
+/** Build the 3D drawing of a placed graph. */
+function draw(k, g, eng) {
+  const { KIND, Links, group, at, box, slab, extrude, mesh, cyl } = k, root = new T.Group(), byId = new Map(), rise = []; // rise: things that move with a surface
+  const inside = (r, x, z) => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1, areas = g.groups.map(a => ({ ...a, lift: 0, top: 0 })); areas.forEach(a => byId.set(a.id, a));
+  for (const a of areas) a.up = byId.get(a.parent) || null;
+  const flat = !areas.length, half = TILE / 2, nodes = g.nodes.map(n => ({ ...n, on: byId.get(n.group) || null, kind: choose(n) }));
+  // A node that is in no group is a small layer of its own, so nothing in front can hide it.
+  if (!flat) for (const n of nodes) if (!n.on) { n.on = { id: n.id, x0: n.x - half, z0: n.z - half, x1: n.x + half, z1: n.z + half, up: null, loose: true, lift: 0, top: 0, level: 1 }; areas.push(n.on); }
+  // Lift: the front layer rises least and the back layer most, so the layers open like a stair and never cover each other.
+  const kids = new Map(); for (const a of areas) kids.set(a.up, [...(kids.get(a.up) || []), a]);
+  for (const [up, list] of kids) { const far = a => -(a.x0 + a.x1 + a.z0 + a.z1), row = [...new Set(list.map(a => Math.round(far(a) * 2)))].sort((a, b) => a - b), step = Math.min(up ? .5 : .7, 3.2 / row.length); for (const a of list) a.lift = (up ? .75 : .8) + step * row.indexOf(Math.round(far(a) * 2)); }
+  // A cable that runs past a layer hides behind it when it lies lower. So the node at its end stands as high as the top of the lowest layer.
+  const front = Math.min(...areas.filter(a => !a.loose && !a.up).map(a => a.lift)); if (front < 9) for (const e of g.edges) for (const id of [e.from, e.to]) { const o = nodes.find(n => n.id === id)?.on; if (o?.loose) o.lift = Math.max(o.lift, front + .3); }
+  const order = [...areas].sort((a, b) => a.level - b.level), area = (x, z) => order.findLast(a => !a.loose && inside(a, x, z)) || null, topOf = a => (a ? a.top : 0); // topOf: the height at which a cable arrives at a layer
+
+  // The sheet: small crosses on the grid, as on a plan.
+  const marks = [], mx = Math.ceil(g.w / 2 / 1.5) * 1.5, mz = Math.ceil(g.d / 2 / 1.5) * 1.5, c = .07; for (let x = -mx; x <= mx + .01; x += 1.5) for (let z = -mz; z <= mz + .01; z += 1.5) marks.push([[x - c, 0, z], [x + c, 0, z]], [[x, 0, z - c], [x, 0, z + c]]);
+  root.add(new Links(marks, 'ghost', { hidden: 0, alpha: .22, dash: [0, 0] }));
+
+  for (const a of areas) {
+    if (a.loose) continue; const w = a.x1 - a.x0, d = a.z1 - a.z0, skin = at(box(w, SKIN, d, { tone: a.level % 2 ? .97 : .88 }), 0, SLAB - SKIN, 0), o = group(box(w, SLAB - SKIN, d, { kind: KIND.cut, tone: 0 }), skin); a.skin = skin;
+    o.userData.label = { name: a.label || a.id, note: 'Group.' }; o.position.set((a.x0 + a.x1) / 2, 0, (a.z0 + a.z1) / 2); root.add(o); rise.push([o, () => a.top - SLAB]);
+  }
+  for (const n of nodes) {
+    const model = bake(k, n.kind), plinth = n.kind === 'junction' ? null : slab(TILE, FOOT, TILE, .06, { tone: .8 }), o = group(plinth, at(model, 0, plinth ? FOOT : 0, 0));
+    o.userData.label = { name: n.label || 'Junction', note: `Drawn as: ${names[n.kind]}.`, enter: doorOf(n.label, n.kind, n.on?.label) }; o.position.set(n.x, 0, n.z); root.add(o); n.o = o; n.model = model; rise.push([o, () => topOf(n.on)]);
+    const b = new T.Box3().setFromObject(model); n.aim = new T.Vector3((b.min.x + b.max.x) / 2, FOOT + (b.max.y - b.min.y) * .72, (b.min.z + b.max.z) / 2);
+  }
+
+  for (const e of g.edges) if (e.spot && e.text) e.spot = beside(e.spot, nodes.filter(n => n.kind !== 'junction'), TILE, e.path, [...nodes.map(n => ({ x: n.x - half, z: n.z - half, w: TILE, h: TILE })), ...g.edges.filter(o => o !== e).flatMap(o => [...(o.spot && o.text ? [o.spot] : []), ...o.path.slice(1).map((b, i) => { const a = o.path[i]; return { x: Math.min(a[0], b[0]) - .05, z: Math.min(a[1], b[1]) - .05, w: Math.abs(a[0] - b[0]) + .1, h: Math.abs(a[1] - b[1]) + .1 }; })])]);
+  // Cables. Each path is cut where it crosses the border of a slab; a crossing of two cables gets a small bridge.
+  const runs = g.edges.filter(e => e.line !== 'invisible').map(e => {
+    const list = []; for (let i = 1; i < e.path.length; i++) {
+      const [a, b] = [e.path[i - 1], e.path[i]], len = Math.hypot(b[0] - a[0], b[1] - a[1]), cut = new Set([0, 1]); if (len < 1e-6) continue;
+      for (const r of areas) if (!r.loose) for (const [v0, v1, q] of [[a[0], b[0], [r.x0, r.x1]], [a[1], b[1], [r.z0, r.z1]]]) for (const v of q) { const t = (v - v0) / (v1 - v0); if (t > 1e-6 && t < 1 - 1e-6) cut.add(t); }
+      const ts = [...cut].sort((p, q) => p - q), P = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+      for (let j = 1; j < ts.length; j++) { const p = P(ts[j - 1]), q = P(ts[j]), on = area((p[0] + q[0]) / 2, (p[1] + q[1]) / 2), old = list.at(-1); if (old && old.on === on) old.pts.push(q); else list.push({ on, pts: [p, q] }); }
+    }
+    // Between two layers there is only air: the cable leaves its layer, goes straight to the level of the next one and arrives flat.
+    const own = id => byId.get(id) || nodes.find(n => n.id === id)?.on; list.forEach((s, i) => { const to = list[i + 1]?.on || own(e.to); s.floor = () => topOf(s.on || to); s.y = () => s.level; s.level = 0; });
+    return { e, list, from: own(e.from) };
+  });
+  const bars = runs.flatMap((r, i) => r.list.flatMap(s => s.pts.slice(1).map((q, j) => ({ i, s, on: s.on, a: s.pts[j], b: q })))).filter(s => Math.abs(s.a[0] - s.b[0]) < 1e-4);
+  const HOP = .1, bridge = (i, s) => { // bars run along z; a cable along x steps over them
+    const out = [[...s.pts[0], 0]]; for (let j = 1; j < s.pts.length; j++) { const a = s.pts[j - 1], b = s.pts[j]; if (Math.abs(a[1] - b[1]) < 1e-4) { const dir = Math.sign(b[0] - a[0]), hit = bars.filter(q => q.i !== i && q.on === s.on && Math.abs(q.s.level - s.level) < .01 && (q.a[0] - a[0]) * dir > HOP * 1.3 && (b[0] - q.a[0]) * dir > HOP * 1.3 && a[1] > Math.min(q.a[1], q.b[1]) + .02 && a[1] < Math.max(q.a[1], q.b[1]) - .02).map(q => q.a[0]).sort((p, q) => (p - q) * dir); for (const x of hit) for (let m = 0; m <= 6; m++) { const t = Math.PI * m / 6; out.push([x - Math.cos(t) * HOP * dir, a[1], Math.sin(t) * HOP]); } } out.push([...b, 0]); } return out; };
+  const wires = Object.fromEntries(['fibre', 'signal', 'radio'].map(q => [q, new Links([], q, { hidden: .4 }) /* faint where a layer hides it, so that a reader can follow it */])), drops = new Links([], 'guide'), foot = new Links([], 'guide', { alpha: .3 }); root.add(...Object.values(wires), drops, foot);
+
+  // Ends: a flat arrowhead that touches the plinth, a disc or a cross.
+  const head = extrude([[-.1, 0], [-.42, .14], [-.42, -.14]], .06).geometry.rotateX(-Math.PI / 2).translate(0, .03, 0), hint = { kind: KIND.signal, accent: 1, tone: .5, cast: false, plain: true };
+  const put = (p, q, run, type) => { if (!type || type === 'none') return; const o = type === 'point' ? mesh(head, hint) : type === 'circle' ? at(cyl(.09, .09, .05, hint, 24), -.09, 0, 0) : group([1, -1].map(s => k.turn(at(box(.24, .05, .05, hint), 0, 0, 0), 0, s * Math.PI / 4, 0))) , w = group(o); if (type === 'cross') o.position.x = -.12; w.position.set(q[0], 0, q[1]); w.rotation.y = Math.atan2(-(q[1] - p[1]), q[0] - p[0]); root.add(w); rise.push([w, run.floor]); };
+  for (const { e, list } of runs) { if (!list.length) continue; const a = list[0], b = list.at(-1); put(b.pts.at(-2), b.pts.at(-1), b, e.toEnd ?? 'point'); put(a.pts[1], a.pts[0], a, e.fromEnd); }
+
+  // Lettering lies on the slabs. It turns over when the view comes from the other side, so that it stays readable.
+  const plates = new T.Group(), texts = [], tint = new Map(); root.add(plates);
+  /** Ink or paper colour of the style: the one that stands out on the parts under the letters. Read once for each style, as the
+   *  middle value of many pixels: most of a slab is empty, so the lines and models on it do not count, also on a small screen. */
+  const stands = () => {
+    const c = eng.style.css, lum = q => q.r * .3 + q.g * .59 + q.b * .11, ink = lum(new T.Color(c.ink)), paper = lum(new T.Color(c.paper)), px = new Uint8Array(4), f = eng.dpr * eng.ss, seen = [];
+    for (const { o, on: [x0, z0, x1, z1] } of texts.slice(0, 8)) for (let i = 0; i < 25; i++) {
+      const p = eng.project(new T.Vector3(x0 + (x1 - x0) * (i % 5 + .5) / 5, o.position.y, z0 + (z1 - z0) * ((i / 5 | 0) + .5) / 5)), X = Math.round(p.x * f), Y = eng.H - 1 - Math.round(p.y * f);
+      if (X < 0 || Y < 0 || X >= eng.W || Y >= eng.H) continue; px.fill(0); eng.r.readRenderTargetPixels(eng.ink, X, Y, 1, 1, px); if (px[3]) seen.push(lum({ r: px[0], g: px[1], b: px[2] }) / 255);
+    }
+    if (!seen.length) return null; const l = seen.sort((a, b) => a - b)[seen.length >> 1]; return Math.abs(ink - l) >= Math.abs(paper - l) ? c.ink : c.paper;
+  };
+  const say = (text, size, x, z, y, flip, on) => /* on: the surface under the letters */ { const t = letter(text, size), o = new Links([], 'ink', { hidden: 0 }); plates.add(o); o.onBeforeRender = () => { const c = tint.get(eng.style) || stands(), u = o.material.uniforms; if (c) { tint.set(eng.style, c); u.uColor.value.set(c); } u.uAlpha.value = 1; o.material.uniformsNeedUpdate = true; }; rise.push([o, () => y() + EPS]); texts.push({ o, t, x, z, flip, on, tag: size === NOTE }); };
+  for (const a of areas) if (!a.loose && a.label && letterable(a.label)) say(a.title, NAME, a.x0 + .3, a.z1 - .22, () => a.top, [a.x1 - .3, a.z0 + .24], [a.x0, a.z0, a.x1, a.z1]);
+  for (const { e, list } of runs) if (e.spot && e.text) { // on the same level as the nearest piece of its cable
+    const s = e.spot, x = s.x + s.w / 2, z = s.z + s.h / 2, off = r => Math.min(...r.pts.slice(1).map((q, i) => { const p = r.pts[i]; return Math.hypot(x - Math.min(Math.max(x, Math.min(p[0], q[0])), Math.max(p[0], q[0])), z - Math.min(Math.max(z, Math.min(p[1], q[1])), Math.max(p[1], q[1]))); }));
+    const run = list.reduce((a, b) => (off(b) < off(a) ? b : a)), tag = box(s.w, TAG, s.h, { tone: .6, cast: false, plain: true }); tag.position.set(x, 0, z); plates.add(tag); rise.push([tag, () => run.y() + .02]);
+    say(e.text, NOTE, s.x + RIM, s.z + s.h - RIM, () => run.y() + .02 + TAG, [s.x + s.w - RIM, s.z + RIM], [s.x, s.z, s.x + s.w, s.z + s.h]);
+  }
+  const words = () => texts.map(({ o, t, x, z, tag, on: [x0, z0, x1, z1] }) => (tag ? [[x0 - .1, z0 - .1], [x1 + .1, z0 - .1], [x1 + .1, z1 + .1], [x0 - .1, z1 + .1]] : [[x, z], [x + t.width, z], [x + t.width, z - t.height], [x, z - t.height]]).map(([u, v]) => new T.Vector3(u, o.position.y, v)));
+  let side = 0; const face = s => { if (s === side) return; side = s; for (const { o, t, x, z, flip } of texts) o.set(t.strokes.map(p => p.map(([u, v]) => (s > 0 ? [x + u, 0, z - v] : [flip[0] - u, 0, flip[1] + v])))); };
+  face(1);
+
+  let view = [1, 1]; /** The corner that the viewer looks from. Cables take the heights that are in view from there. */ const look = az => { const v = [Math.sin(az), Math.cos(az)].map((q, i) => (Math.abs(q) < 1e-3 ? view[i] : Math.sign(q))); if (v.every((q, i) => q === view[i])) return false; view = v; return true; };
+  const lay = t => {
+    for (const a of order) a.top = topOf(a.up) + (a.loose ? 0 : SLAB) + a.lift * t; for (const { list } of runs) for (const s of list) s.level = height(s.pts, s.floor(), areas, SLAB, view); for (const [i, r] of runs.entries()) for (const s of r.list) s.line = bridge(i, s); for (const [o, y] of rise) o.position.y = y();
+    const paths = { fibre: [], signal: [], radio: [] }, falls = [], prints = [];
+    for (const { e, list, from } of runs) {
+      if (!list.length) continue; paths[role(e)].push(trace(list.map(s => ({ line: s.line, y: s.level + EPS })), (from?.loose ? from.top : list[0].floor()) + EPS, list.at(-1).floor() + EPS));
+    }
+    for (const [q, w] of Object.entries(wires)) w.set(paths[q]);
+    if (t > .02) for (const a of areas) { const y0 = topOf(a.up) + EPS, q = [[a.x0, a.z0], [a.x1, a.z0], [a.x1, a.z1], [a.x0, a.z1]]; for (const [x, z] of q) falls.push([[x, a.top - (a.loose ? 0 : SLAB), z], [x, y0, z]]); prints.push([...q, q[0]].map(([x, z]) => [x, y0, z])); }
+    if (flat) for (const n of nodes) { const y = t * .55; n.model.position.y = (n.kind === 'junction' ? 0 : FOOT) + y; if (t > .02 && n.kind !== 'junction') for (const [x, z] of [[-.42, -.42], [.42, -.42], [.42, .42], [-.42, .42]]) falls.push([[n.x + x, FOOT + y, n.z + z], [n.x + x, FOOT, n.z + z]]); }
+    drops.set(falls); foot.set(prints);
+  };
+  return { root, nodes, areas, runs, plates, lay, look, face, flat, words };
+}
+
+/** The view that shows the whole drawing in the part of the stage that the panel leaves free. aim(az): the view target for an azimuth. */
+function frame({ nodes, areas, runs, lay, flat }, g) {
+  const S = document.getElementById('stage').getBoundingClientRect(), P = document.getElementById('side'), wide = S.width > 620, m = wide ? { l: 70, r: 70, t: 84, b: 50 } : { l: 26, r: 26, t: 120, b: 26 };
+  if (P.style.display !== 'none') wide ? (m.r = Math.min(320, innerWidth * .42) + 40) : (m.b = 190); // the panel is not on the page yet at the first call, so its size comes from app.css
+  const pts = [], add = (x, y, z) => pts.push([x, y, z]);
+  for (const t of [0, 1]) { lay(t); for (const a of areas) for (const x of [a.x0, a.x1]) for (const z of [a.z0, a.z1]) add(x, a.top, z), add(x, a.top - SLAB, z); for (const { list } of runs) for (const s of list) for (const [x, z] of s.pts) add(x, s.y(), z);
+    for (const n of nodes) for (const s of [-1, 1]) for (const r of [-1, 1]) add(n.x + s * .6, n.o.position.y, n.z + r * .6), add(n.x + s * .4, n.o.position.y + 1.2 + (flat ? .55 * t : 0), n.z + r * .4); }
+  const span = az => { const c = Math.cos(az), n = Math.sin(az), axes = [[c, 0, -n], [-n * UP_XZ, UP_Y, -c * UP_XZ]]; return { axes, box: axes.map(a => { const v = pts.map(p => dot(a, p)); return [Math.min(...v), Math.max(...v)]; }) }; };
+  const { box: [[l, r], [b, t]] } = span(Math.PI / 4), px = Math.min(150, Math.max(40, S.width - m.l - m.r) / (r - l), Math.max(40, S.height - m.t - m.b) / (t - b));
+  const aim = az => { const { axes: [right, up], box: [h, v] } = span(az), R = (h[0] + h[1]) / 2 + (m.r - m.l) / 2 / px, U = (v[0] + v[1]) / 2 + (m.t - m.b) / 2 / px; return new T.Vector3(...[0, 1, 2].map(i => right[i] * R + up[i] * U)); }, target = aim(Math.PI / 4);
+  return { aim, view: { target: target.toArray(), height: S.height / px, aspect: S.width / S.height }, radius: Math.hypot(g.w, g.d) / 2 + 3 + target.length() };
+}
+
+/** Mermaid's message in plain words. */
+function plain(err, text) {
+  const m = String(err?.message || err), lines = text.split('\n');
+  if (/fetch|import|network|load/i.test(m) && !/line/i.test(m)) return 'The Mermaid reader did not load. Check the connection.';
+  if (/No diagram type|UnknownDiagram|not detected/i.test(m)) return 'The first line must name the diagram, for example: flowchart LR';
+  if (/^Cannot draw/.test(m)) return m;
+  const n = Math.min(+m.match(/line (\d+)/i)?.[1], lines.length); if (!n) return 'This text is not complete yet: ' + clip(m.split('\n')[0], 90);
+  // Mermaid reads on after an open bracket and names a later line, so look for the open one first.
+  const count = (s, c) => s.split(c).length, open = lines.slice(0, n).findIndex(s => !/^\s*%%/.test(s) && (['[]', '()', '{}'].some(([a, b]) => count(s, a) !== count(s, b)) || count(s, '"') % 2 === 0));
+  if (open >= 0) return `Line ${open + 1} has a bracket or a quote that is not closed: ${clip(lines[open].trim(), 60)}`;
+  if (lines.filter(s => /^\s*subgraph\b/.test(s)).length > lines.filter(s => /^\s*end\s*;?\s*$/.test(s)).length) return 'A subgraph needs a line with the word: end';
+  let k = n - 1; while (k > 0 && !lines[k].trim()) k--; return `Line ${k + 1} does not read as Mermaid: ${clip(lines[k].trim(), 60)}`;
+}
+
+// The text that was typed last, so that it is still there after a visit to another drawing.
+let mine = '';
+const credits = [{ what: 'Diagram text', text: 'Mermaid', url: 'https://mermaid.js.org/', licence: 'MIT' }, { what: 'Layout', text: 'Eclipse Layout Kernel (elkjs)', url: 'https://eclipse.dev/elk/', licence: 'EPL 2.0' }, { what: 'Lettering', text: 'Hershey Fonts, by Dr. A. V. Hershey at the U.S. National Bureau of Standards; data format by James Hurt, Cognition, Inc.' }];
+
+export default {
+  async build({ kit, eng, side, rebuild, refresh, arg, setArg }) {
+    const q = new URLSearchParams(location.search), pick = document.createElement('select'), area = document.createElement('textarea'), note = document.createElement('p');
+    pick.setAttribute('aria-label', 'Example'); pick.innerHTML = samples.map(s => `<option value="${s.id}">${s.name}</option>`).join('') + '<option value="own" hidden>Your own text</option>';
+    area.setAttribute('aria-label', 'Mermaid text'); area.spellcheck = false; area.wrap = 'off'; area.style.cssText = `margin:8px 0 0;${innerWidth > 620 ? 'height:min(38vh,340px)' : ''}`; note.setAttribute('role', 'status'); note.style.cssText = 'margin:8px 0 0;overflow-wrap:anywhere';
+    side.append(pick, area, note);
+    const start = samples.find(s => s.id === arg) || samples[0], given = arg === 'own' ? mine : q.get('mermaid'); pick.value = given ? 'own' : start.id; area.value = given || start.text; // ?mermaid=... opens a drawing from a link
+    let amount = .7;
+    const make = async text => {
+      const g = await parse(text); if (!g.nodes.length && !g.groups.length) throw new Error('empty');
+      for (const a of g.groups) a.title = letterable(a.label) ? wrap(a.label, 28) : ''; for (const e of g.edges) e.text = e.label && letterable(e.label) ? wrap(clip(e.label, 60), /[TB]/.test(g.direction) ? 10 : 18) : '';
+      const placed = await layout(g, { tile: TILE, label: e => { const t = e.text && letter(e.text, NOTE); return t ? { width: t.width + 2 * RIM, height: t.height + 2 * RIM } : null; }, title: a => (a.title ? letter(a.title, NAME) : { width: 0, height: 0 }) });
+      const d = draw(kit, placed, eng), { aim, ...f } = frame(d, placed); d.lay(amount);
+      const V = (x, y, z) => new kit.T.Vector3(x, y, z), small = document.getElementById('stage').clientWidth <= 620;
+      const calls = d.nodes.filter(n => n.label).map((n, i) => { const [text, ...more] = wrap(n.label, 26).split('\n'); return { n: small ? i + 1 : undefined, text, sub: more.length ? clip(more.join(' '), 40) : '', node: n.model, at: () => n.model.localToWorld(n.aim.clone().setY(n.aim.y - FOOT)) }; });
+      // Names that the plotter letters cannot show: other scripts, and every name when the style draws in big pixels.
+      const spare = every => [...d.areas.filter(a => !a.loose && a.label && (every || !a.title)).map(a => ({ text: a.label, at: () => V(a.x0 + .4, a.top, a.z1 - .2) })), ...d.runs.filter(({ e, list }) => e.label && list.length && (every || !e.text)).map(({ e, list }) => { const [run, a, b] = list.flatMap(r => r.pts.slice(1).map((q, i) => [r, r.pts[i], q])).reduce((p, q) => (Math.hypot(q[2][0] - q[1][0], q[2][1] - q[1][1]) > Math.hypot(p[2][0] - p[1][0], p[2][1] - p[1][1]) ? q : p)); return { text: e.label, at: () => V((a[0] + b[0]) / 2, run.y(), (a[1] + b[1]) / 2) }; })]; // at the middle of the longest straight piece
+      let seen = null, az = null; const tick = () => {
+        const now = eng.ctl.getAzimuthalAngle(); d.face(Math.cos(now) > -1e-3 ? 1 : -1); if (d.look(now)) { d.lay(amount); eng.touch(); }
+        if (seen !== eng.style) { const first = !seen; seen = eng.style; d.plates.visible = !(seen.pixel > 1); if (!first) refresh(); }
+        if (eng.anim) requestAnimationFrame(() => eng.touch()); // one more frame after the last step of a turn
+        // The view target sits beside the drawing to leave room for the panel. When the view turns, move it so that the drawing stays in its place.
+        const home = Math.abs(now - eng.view.az) < 1e-4 && eng.ctl.target.distanceTo(eng.view.target) < 1e-4, was = az ?? eng.view.az; az = now; if (home || Math.abs(now - was) < 1e-6) return;
+        // shift: how far the reader has moved the view
+        const shift = eng.ctl.target.clone().sub(aim(was)).applyAxisAngle(V(0, 1, 0), now - was), move = aim(now).add(shift).sub(eng.ctl.target); eng.ctl.target.add(move); eng.cam.position.add(move); eng.touch();
+      };
+      return { root: d.root, title: 'Diagram', caption: g.title || (pick.value === 'own' ? 'Mermaid text as an isometric drawing' : samples.find(s => s.id === pick.value)?.name) || '', ...f, start: amount, explode: t => { amount = t; d.lay(t); }, callouts: () => [...calls, ...spare(eng.style.pixel > 1)], calm: d.areas.filter(a => a.skin).map(a => a.skin), words: () => (eng.style.pixel > 1 ? [] : d.words()), tick, credits };
+    };
+    let turn = 0, timer; const update = async () => {
+      const at = ++turn, text = area.value; if (!text.trim()) { note.textContent = 'Write a diagram, for example: flowchart LR, and then a --> b on the next line.'; return null; }
+      try { const c = await make(text); if (at !== turn) return null; note.textContent = ''; return c; }
+      catch (err) { if (at === turn) note.textContent = err.message === 'empty' ? 'There is nothing to draw yet. Add a line such as a --> b.' : plain(err, text); return null; }
+    };
+    const redraw = async () => { const c = await update(); if (c) rebuild(c); };
+    area.oninput = () => { pick.value = 'own'; mine = area.value; setArg('own'); clearTimeout(timer); timer = setTimeout(redraw, 450); };
+    pick.onchange = () => { const s = samples.find(x => x.id === pick.value); if (s) { area.value = s.text; setArg(s.id); redraw(); } };
+    return (await update()) || make(start.text);
+  },
+};

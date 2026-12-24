@@ -1,0 +1,2066 @@
+{
+ "group": "basics",
+ "asOf": "2026-12-23",
+ "items": [
+  {
+   "id": "vacuum-tube",
+   "name": "Vacuum tube",
+   "group": "computing",
+   "generation": 1,
+   "from": 1905,
+   "to": null,
+   "family": "chip",
+   "medium": "none",
+   "what": "A glass or metal tube with almost no air in it. A small voltage controls a stream of electrons, so the tube can make a weak signal strong.",
+   "how": "A hot wire gives off electrons, and they fly through the empty space to a metal plate. A grid between the two lets more or fewer of them pass. The first valves in service, in 1905, had no grid and only detected radio waves. From 1913, tubes with a better vacuum lifted voices on long telephone lines.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Life of a repeater filament in the laboratory, 1913",
+      "value": 1000,
+      "unit": "hours"
+     },
+     {
+      "name": "Design life of the Voyager radio tubes, more than",
+      "value": 50000,
+      "unit": "hours"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Many kitchens still have a vacuum tube. The part that makes the waves in a microwave oven is a magnetron, a tube that came from the radar of World War II.",
+     "ref": 0
+    },
+    {
+     "text": "Lee de Forest, who added the grid, thought that his tube needed some gas to work. In 1912 Harold Arnold saw a blue haze in it, understood that the gas was the problem, and proposed to pump it out. The better pump came in April 1913.",
+     "ref": 1
+    },
+    {
+     "text": "The Voyager 2 spacecraft left in 1977 and sends its data through a vacuum tube. The tube still worked 45 years later. A NASA engineer says that nobody can explain why.",
+     "ref": 2
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "transistor"
+    ],
+    "instead": [
+     "loading-coil"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "power-line-communication",
+     "coaxial-cable",
+     "cable-tv-coax",
+     "submarine-coax-cable",
+     "hf-shortwave",
+     "vlf-submarine-radio",
+     "mobile-radio-telephone",
+     "microwave-relay",
+     "troposcatter",
+     "telstar",
+     "valve-computer"
+    ]
+   },
+   "places": [
+    {
+     "name": "Poldhu, Cornwall",
+     "lat": 50.03,
+     "lon": -5.26,
+     "why": "Fleming sent five valves to the Marconi station here in June 1905."
+    }
+   ],
+   "look": "A clear glass bulb the size of a thumb on a dark base with metal pins. Inside, a gray metal cylinder stands around a wire that glows orange.",
+   "refs": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "transistor",
+   "name": "Transistor",
+   "group": "computing",
+   "generation": 2,
+   "from": 1952,
+   "to": null,
+   "family": "chip",
+   "medium": "none",
+   "what": "A small piece of semiconductor that works as a switch or an amplifier. It does the job of a vacuum tube with no hot wire and no glass.",
+   "how": "A small signal at one contact controls a larger current between two others. The first one, of December 1947, was a piece of germanium with two gold contacts. As a switch it is on or off, and that is enough to store and compute bits. Chips now put billions of them on one piece of silicon.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Transistors in the first hearing aid with one, 1952",
+      "value": 1,
+      "unit": "transistor"
+     },
+     {
+      "name": "Transistors made from 1947 to 2018, an estimate",
+      "value": 13,
+      "unit": "sextillion"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Bell Labs chose the name by a vote. The ballot of May 1948 had about half a dozen names, and one of them was \"Iotatron\". When the news came out, the New York Times put it on page 46, in its radio column.",
+     "ref": 6
+    },
+    {
+     "text": "The first consumer product in the US with a transistor was a hearing aid of 1952. It had one transistor and two vacuum tubes. Two years later, 97 percent of hearing aids used only transistors.",
+     "ref": 7
+    },
+    {
+     "text": "People have made more transistors than any other object. One analyst put the total for 1947 to 2018 at 13 sextillion, which is 13 with 21 zeros.",
+     "ref": 8
+    }
+   ],
+   "links": {
+    "earlier": [
+     "vacuum-tube"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "coaxial-cable",
+     "submarine-coax-cable",
+     "t1-e1-line",
+     "telstar",
+     "geostationary-relay",
+     "transistor-mainframe",
+     "microprocessor"
+    ]
+   },
+   "places": [
+    {
+     "name": "Murray Hill, New Jersey",
+     "lat": 40.68,
+     "lon": -74.4,
+     "why": "The first transistor worked at Bell Labs here in December 1947."
+    }
+   ],
+   "look": "A small metal can like a tiny hat, with three thin wire legs. For the first one, show a clear plastic wedge with gold foil that a bent spring pushes onto a gray crystal.",
+   "refs": [
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "laser",
+   "name": "Laser",
+   "group": "wired",
+   "generation": 3,
+   "from": 1961,
+   "to": null,
+   "family": "optics",
+   "medium": "none",
+   "what": "A light source with one pure color and a very narrow beam. It writes data into glass fiber, reads discs and measures distance.",
+   "how": "Energy from a lamp or a current lifts the atoms of a material to a higher state. Light that passes makes them give off more light of the same color and direction. Two mirrors send the light back and forth, and it grows. A part of it leaves through one mirror as the beam.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Color of the first ruby laser",
+      "value": 694.3,
+      "unit": "nm"
+     },
+     {
+      "name": "Precision of the distance to the Moon with ruby lasers, about",
+      "value": 3,
+      "unit": "cm"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The famous photo of the first laser does not show the first laser. The photographer found the real one too small and wanted a larger lamp and rod. Other laboratories copied the lamp in the photo, and their lasers worked too.",
+     "ref": 10
+    },
+    {
+     "text": "A leading physics journal turned down the paper on the first laser. After the press event of July 1960, one headline called the device a \"science-fiction death ray\".",
+     "ref": 11
+    },
+    {
+     "text": "Gelatin can be a laser. In 1971 three physicists published one made of clear gelatin and a dye. The popular story says colored dessert, but the paper does not.",
+     "ref": 12
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "optical-fiber",
+     "submarine-fiber-cable",
+     "erbium-amplifier",
+     "wavelength-division-multiplexing",
+     "fiber-ethernet",
+     "infiniband",
+     "passive-optical-network",
+     "coherent-optics",
+     "sdm-submarine-cable",
+     "hollow-core-fiber",
+     "laser-crosslink",
+     "free-space-optics",
+     "optical-disc"
+    ]
+   },
+   "places": [
+    {
+     "name": "Malibu, California",
+     "lat": 34.04,
+     "lon": -118.7,
+     "why": "The first laser flashed at the Hughes laboratory here on May 16, 1960."
+    }
+   ],
+   "look": "For the first laser, a short pink rod inside a spiral glass lamp, in a metal tube that fits in a hand. A thin red beam leaves one end.",
+   "refs": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ]
+  },
+  {
+   "id": "solar-cell",
+   "name": "Solar cell",
+   "group": "wireless",
+   "generation": 3,
+   "from": 1955,
+   "to": null,
+   "family": "power",
+   "medium": "none",
+   "what": "A thin slice of silicon that turns sunlight into electric current. It gives power to satellites, remote radio stations and telephone equipment far from the grid.",
+   "how": "Two layers of silicon with different added atoms meet and make an electric field. A photon that hits the cell gives an electron a kick, and the field pushes the electron one way. That is a current. One cell gives little power, so a panel connects many of them, and a battery covers the night.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Sunlight turned into power, first silicon cells, 1954",
+      "value": 6,
+      "unit": "%"
+     },
+     {
+      "name": "Sunlight turned into power, record cell of silicon and perovskite, 2026",
+      "value": 35.5,
+      "unit": "%"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The first trial in real service was on a telephone line. In October 1955 Bell put a panel on a rural line at Americus, Georgia. It worked well, but power from the usual sources was cheaper.",
+     "ref": 15
+    },
+    {
+     "text": "Vanguard 1 was the first satellite with solar cells. Its battery radio stopped within weeks, and its solar radio worked until 1964. The dead satellite is still in orbit, the oldest one there.",
+     "ref": 16
+    },
+    {
+     "text": "At the first show, in April 1954, the new silicon cells turned a small toy Ferris wheel.",
+     "ref": 17
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "telstar",
+     "geostationary-relay",
+     "meteor-burst",
+     "tdrs",
+     "gps",
+     "iridium",
+     "o3b-meo",
+     "loon",
+     "starlink-leo"
+    ]
+   },
+   "places": [
+    {
+     "name": "Americus, Georgia",
+     "lat": 32.07,
+     "lon": -84.23,
+     "why": "The first solar panel in telephone service worked here from October 1955."
+    }
+   ],
+   "look": "A flat dark blue panel in a thin silver frame, with a grid of square cells and fine silver lines. Tilt it to the sun on a short pole.",
+   "refs": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ]
+  },
+  {
+   "id": "atomic-clock",
+   "name": "Atomic clock",
+   "group": "wireless",
+   "generation": 3,
+   "from": 1956,
+   "to": null,
+   "family": "time",
+   "medium": "none",
+   "what": "A clock that counts the beat of atoms and not of a pendulum or a crystal. Navigation satellites, networks and official time depend on it.",
+   "how": "A cesium atom takes in and gives off microwaves at one exact frequency. The clock tunes its microwaves until the atoms respond most, and then counts the cycles. Since 1967 the second is by definition 9,192,631,770 of these cycles. All cesium atoms are the same, so the clocks agree.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Cycles of cesium in one second",
+      "value": 9192631770,
+      "unit": "cycles"
+     },
+     {
+      "name": "Weight of the first commercial cesium clock, 1956",
+      "value": 350,
+      "unit": "pounds"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The first atomic clock, of 1949, was a cabinet the size of a refrigerator. Its makers put an ordinary clock with a face on it, so that people could see that it was a clock.",
+     "ref": 22
+    },
+    {
+     "text": "Your head gets older faster than your feet. In 2010 NIST lifted one of two clocks by about 33 cm and saw it run faster, as Einstein said. In a life of 79 years that makes about 90 billionths of a second.",
+     "ref": 23
+    },
+    {
+     "text": "In December 2025 a windstorm cut the power at NIST in Boulder and a backup generator failed. The clocks ran on with batteries, but the link to them broke. Official US time was slow by 4.8 microseconds.",
+     "ref": 24
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "deep-space-network",
+     "longwave-time-signal",
+     "gps",
+     "ntp",
+     "distributed-database",
+     "ptp"
+    ]
+   },
+   "places": [
+    {
+     "name": "NIST, Boulder, Colorado",
+     "lat": 39.99,
+     "lon": -105.26,
+     "why": "The clocks here keep official time for the United States."
+    }
+   ],
+   "look": "A gray cabinet taller than a person, with dials and a long metal tube inside. Put a small wall clock on top, as on the clock of 1949.",
+   "refs": [
+    22,
+    23,
+    24
+   ]
+  },
+  {
+   "id": "router",
+   "name": "Router",
+   "group": "wired",
+   "generation": 4,
+   "from": 1976,
+   "to": null,
+   "family": "network",
+   "medium": "none",
+   "what": "A computer that joins networks and sends each packet one step closer to its goal. The Internet is many networks with routers between them.",
+   "how": "The router reads the destination address of each packet. It finds the best match in a table and sends the packet out on that line. Other routers tell it which addresses they can reach. The first one, of 1976, was called a gateway and joined a radio network to ARPANET. Special memory now makes the search fast.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "IPv4 routes in the global table, January 2026, about",
+      "value": 1050000,
+      "unit": "routes"
+     },
+     {
+      "name": "Default limit of a common Cisco model in 2014",
+      "value": 512000,
+      "unit": "routes"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The ceremony for the first message through two networks with TCP/IP was at a biker bar. On August 27, 1976 engineers parked a radio van next to it in Portola Valley, California, and ran wires to a picnic table.",
+     "ref": 25
+    },
+    {
+     "text": "On August 12, 2014 the table of Internet routes grew past 512,000 entries. That was the default limit of a popular Cisco switch, and parts of the Internet slowed down or stopped.",
+     "ref": 26
+    },
+    {
+     "text": "A Cisco bug report of 2016 named cosmic radiation as a possible cause of lost traffic. Cisco did not confirm it for that case. But it had studied the effect since 2001 and had put equipment in a particle accelerator.",
+     "ref": 27
+    }
+   ],
+   "links": {
+    "earlier": [
+     "arpanet"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "snmp"
+    ],
+    "usedBy": [
+     "tcp-ip",
+     "bgp",
+     "ipv6",
+     "internet-exchange"
+    ]
+   },
+   "places": [
+    {
+     "name": "Alpine Inn, Portola Valley",
+     "lat": 37.38,
+     "lon": -122.19,
+     "why": "Two networks passed a TCP/IP message from a table at this bar in 1976."
+    }
+   ],
+   "look": "A flat metal box as wide as a rack, with a row of ports and small green lights on the front. For a large one, a tall frame with upright cards and a bundle of yellow fibers.",
+   "refs": [
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
+   ]
+  },
+  {
+   "id": "internet-exchange",
+   "name": "Internet exchange",
+   "group": "wired",
+   "generation": 5,
+   "from": 1989,
+   "to": null,
+   "family": "network",
+   "medium": "fiber",
+   "what": "A shared switch where many networks meet and pass traffic directly to each other. It saves them the price and the delay of a path through a third network.",
+   "how": "Each network brings one fiber to a large Ethernet switch in a neutral building. Two networks that agree to exchange traffic, called peering, tell each other their routes with BGP. Their packets then cross the switch. The exchange carries the packets and does not choose their path. Two exchanges for US government networks opened in 1989. The first commercial one opened in California in 1991.",
+   "specs": {
+    "bitrate": {
+     "value": 18730000000000,
+     "counts": "peak traffic through DE-CIX Frankfurt, all networks together",
+     "year": 2025
+    },
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Networks at DE-CIX Frankfurt, 2025, about",
+      "value": 1100,
+      "unit": "networks"
+     },
+     {
+      "name": "Data through DE-CIX Frankfurt in 2025, more than",
+      "value": 48,
+      "unit": "exabytes"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The Seattle exchange began in 1997 between two providers on the same floor of one building. Their traffic went to Texas and back to get from one side of the floor to the other.",
+     "ref": 34
+    },
+    {
+     "text": "An early hub of the US Internet, MAE-East near Washington, grew into a room of cinder blocks in an underground parking garage around 1996.",
+     "ref": 35
+    },
+    {
+     "text": "On November 20, 2024 the Frankfurt exchange had a record of 18.11 terabits per second. The cause was mainly people who play games.",
+     "ref": 36
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "optical-fiber",
+     "submarine-fiber-cable",
+     "wavelength-division-multiplexing",
+     "fiber-ethernet",
+     "bgp",
+     "router"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Westin Building, Seattle",
+     "lat": 47.61,
+     "lon": -122.34,
+     "why": "Two providers on one floor started the exchange here in 1997."
+    },
+    {
+     "name": "Frankfurt",
+     "lat": 50.1,
+     "lon": 8.66,
+     "why": "DE-CIX started in an old post office in the Gutleut quarter in 1995."
+    },
+    {
+     "name": "Tysons, Virginia",
+     "lat": 38.92,
+     "lon": -77.22,
+     "why": "MAE-East joined the early networks here from 1992."
+    }
+   ],
+   "look": "A wire cage in a plain hall with one tall black switch in the center. Hundreds of thin yellow fibers come from all sides, each with a colored tag for its network.",
+   "refs": [
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    93
+   ]
+  },
+  {
+   "id": "teleprinter",
+   "name": "Teleprinter",
+   "group": "wired",
+   "generation": 2,
+   "from": 1910,
+   "to": 2020,
+   "family": "telegraph",
+   "medium": "telegraph-wire",
+   "what": "A typewriter that types on another typewriter far away. It put telegrams, news and Telex messages on paper without a person who knew Morse code.",
+   "how": "Each key sends five pulses, which are on or off. A start pulse before them and a stop pulse after them tell the other machine when to listen, so the two motors need to agree only for one letter. The receiver turns the pulses into a letter and prints it. BT ended its Telex service in Britain in 2008, and the last Swiss exchange for Telex stopped in 2020.",
+   "specs": {
+    "bitrate": {
+     "value": 50,
+     "counts": "one British Telex line with a 5-unit code",
+     "year": 2003
+    },
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "Salt paid for the teleprinter. Joy Morton, the head of Morton Salt, gave the money from 1902. The company name Morkrum joins Morton with Krum, the engineer.",
+     "ref": 40
+    },
+    {
+     "text": "The hotline between Washington and Moscow was never a red phone. From 1963 it was a pair of teleprinter links. The first American message was the test line about the quick brown fox, and the Soviets answered with a poetic text on the Moscow sunset.",
+     "ref": 41
+    }
+   ],
+   "links": {
+    "earlier": [
+     "morse-code"
+    ],
+    "later": [
+     "modem",
+     "teletype-33"
+    ],
+    "instead": [],
+    "madeOf": [
+     "electric-telegraph",
+     "loaded-telegraph-cable",
+     "baudot-code",
+     "punched-tape",
+     "leased-line"
+    ],
+    "usedBy": [
+     "message-switching",
+     "air-traffic-control"
+    ]
+   },
+   "places": [],
+   "look": "A heavy black typewriter with a roll of paper on top and no person at it. The keys stay still and the type basket hammers out a line by itself.",
+   "refs": [
+    40,
+    41,
+    42,
+    43,
+    94
+   ]
+  },
+  {
+   "id": "manual-switchboard",
+   "name": "Manual switchboard",
+   "group": "wired",
+   "generation": 1,
+   "from": 1878,
+   "to": 1993,
+   "family": "exchange",
+   "medium": "copper-pair",
+   "what": "A board where a person connects telephone calls by hand. The caller asks for a name or a number, and the operator plugs a cord between the two lines.",
+   "how": "Each line ends in a hole, called a jack. A small shutter falls or a lamp lights when somebody calls. The operator plugs in, asks for the number, puts the other end of the cord in that jack and rings. The last American hand-crank exchange, in Maine, closed in 1983. The last manual exchange in Norway closed in 1993.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Customers of the first exchange, 1878",
+      "value": 21,
+      "unit": "subscribers"
+     },
+     {
+      "name": "Price of the first service, 1878",
+      "value": 1.5,
+      "unit": "US dollars a month"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The first commercial switchboard, in New Haven in 1878, was made of carriage bolts, wire and handles from teapot lids.",
+     "ref": 44
+    },
+    {
+     "text": "Telephone numbers started because of measles. In Lowell, Massachusetts, a doctor feared in 1879 that all four operators would get sick. Numbers would help new people to do the work.",
+     "ref": 45
+    },
+    {
+     "text": "The first operators were teenage boys. They fought, drank beer and swore at the customers, so Bell hired women in their place.",
+     "ref": 46
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "step-by-step-exchange"
+    ],
+    "instead": [],
+    "madeOf": [
+     "copper-telephone-line"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "New Haven, Connecticut",
+     "lat": 41.31,
+     "lon": -72.92,
+     "why": "The first commercial exchange opened here on January 28, 1878."
+    },
+    {
+     "name": "Lowell, Massachusetts",
+     "lat": 42.64,
+     "lon": -71.31,
+     "why": "The first telephone numbers came into use here around 1879."
+    },
+    {
+     "name": "Bryant Pond, Maine",
+     "lat": 44.38,
+     "lon": -70.65,
+     "why": "The switchboard stood in the living room of the owners until 1983."
+    },
+    {
+     "name": "Karasjok, Norway",
+     "lat": 69.47,
+     "lon": 25.51,
+     "why": "The operators here also translated for Sami callers, until January 1, 1993."
+    }
+   ],
+   "look": "An upright wooden cabinet with a wall of small holes and a shelf in front. Pairs of cords with brass plugs stand on the shelf, and some cross in loops between the holes.",
+   "refs": [
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    95
+   ]
+  },
+  {
+   "id": "minitel",
+   "name": "Minitel",
+   "group": "computing",
+   "generation": 4,
+   "from": 1982,
+   "to": 2012,
+   "family": "terminal",
+   "medium": "copper-pair",
+   "what": "A small French terminal for the telephone line. Millions of homes used it to look up numbers, buy tickets, bank and chat, years before the web.",
+   "how": "The user dials a short number, and a modem in the terminal connects to a packet network. Text and simple block pictures come in at 1,200 bits per second, and the keys go back at only 75. The state gave the terminals away and saved on printed phone books. The price of each service was on the telephone bill.",
+   "specs": {
+    "bitrate": {
+     "value": 1200,
+     "counts": "from the network to the terminal; 75 bit/s the other way",
+     "year": 1988
+    },
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Services at the high point, 1997",
+      "value": 26000,
+      "unit": "services"
+     },
+     {
+      "name": "Users at the high point, 1997, about",
+      "value": 25000000,
+      "unit": "users"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "At first only newspaper publishers could sell services on the billed system. So other people printed fake newspapers to qualify. They were known as the \"ghost press\".",
+     "ref": 51
+    },
+    {
+     "text": "In late 1984 the terminals began to save the last page that a user saw, as a browser cookie does today. People were angry, and about 3,000 terminals went back. The feature was soon dropped.",
+     "ref": 51
+    },
+    {
+     "text": "Farmers in Brittany used it to the end. They typed a number to call an inseminator or to report the birth of an animal.",
+     "ref": 52
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "world-wide-web"
+    ],
+    "instead": [
+     "bulletin-board"
+    ],
+    "madeOf": [
+     "copper-telephone-line",
+     "modem",
+     "x25"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Saint-Malo",
+     "lat": 48.65,
+     "lon": -2.03,
+     "why": "The first trial started here in 1980 with 55 users."
+    }
+   ],
+   "look": "A small beige box with a round-cornered screen and a keyboard that folds up over the glass. The screen shows blocky letters, and a flat cord goes to a telephone.",
+   "refs": [
+    51,
+    52,
+    53,
+    54,
+    55
+   ]
+  },
+  {
+   "id": "leased-line",
+   "name": "Leased line",
+   "group": "wired",
+   "generation": 1,
+   "from": 1875,
+   "to": null,
+   "family": "telephone",
+   "medium": "copper-pair",
+   "what": "A line that one customer rents from a telephone company all day and night. Nobody dials, and nobody else can use it.",
+   "how": "The company joins pieces of its cables into one fixed path between two places. The path does not use the telephone switches, so it is always connected. The price depends on the line and not on the calls. The Associated Press leased a telegraph wire in 1875. Later came traders and the first computer networks.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Soviet share of the hotline lease, Helsinki to London, 1963",
+      "value": 50,
+      "unit": "%"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The hotline agreement of 1963 is also a telephone bill. The USSR paid for the lease from Moscow to Helsinki, and the United States from Washington to London. They shared the part between.",
+     "ref": 56
+    },
+    {
+     "text": "Junkyards on the US East Coast were among the first users of lines that are always open. They put up their own wires, with a loudspeaker in each yard, the squawk box, to ask for a part. Stock brokers now use the same idea on leased lines.",
+     "ref": 57
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [
+     "frame-relay"
+    ],
+    "madeOf": [
+     "t1-e1-line",
+     "electric-telegraph",
+     "copper-telephone-line"
+    ],
+    "usedBy": [
+     "arpanet",
+     "x25",
+     "teleprinter",
+     "atm-cash-machine"
+    ]
+   },
+   "places": [],
+   "look": "One colored line that runs without a break through many gray cables, from a small box on one wall to the same box on another. A lock hangs on each box.",
+   "refs": [
+    56,
+    57,
+    58,
+    59,
+    60
+   ]
+  },
+  {
+   "id": "ptp",
+   "name": "Precision Time Protocol",
+   "group": "software",
+   "generation": 5,
+   "from": 2002,
+   "to": null,
+   "family": "time",
+   "medium": "none",
+   "what": "A way to set clocks over a network to less than a millionth of a second. Mobile networks, stock exchanges, data centers and particle accelerators use it.",
+   "how": "A main clock sends a message and says exactly when it left. The other clock notes the arrival and sends a message back, and so learns the delay of the cable. NTP does the same in software. In PTP the network card itself stamps the time, so a busy computer does not spoil the result.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Error of the White Rabbit version, less than",
+      "value": 1,
+      "unit": "ns"
+     },
+     {
+      "name": "Limit for fast traders in Europe",
+      "value": 100,
+      "unit": "microseconds from UTC"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "A very exact version from CERN has the name of the White Rabbit, who fears in \"Alice\" that he will be late. It was made to time the accelerators there and can keep thousands of devices within one nanosecond.",
+     "ref": 61
+    },
+    {
+     "text": "Two colors of light do not move at the same speed in glass. White Rabbit sends one color each way on the same fiber, so it must calculate this small difference and remove it.",
+     "ref": 62
+    },
+    {
+     "text": "Around 1998 a vice president of Hewlett-Packard said that this protocol would never be used in telecom. In the committee for the version of 2008, telecom people were 42 percent.",
+     "ref": 63
+    }
+   ],
+   "links": {
+    "earlier": [
+     "ntp"
+    ],
+    "later": [],
+    "instead": [
+     "gps"
+    ],
+    "madeOf": [
+     "gps",
+     "atomic-clock",
+     "ethernet"
+    ],
+    "usedBy": [
+     "cellular-5g"
+    ]
+   },
+   "places": [
+    {
+     "name": "CERN, Geneva",
+     "lat": 46.23,
+     "lon": 6.05,
+     "why": "White Rabbit started here to time the accelerators."
+    }
+   ],
+   "look": "One large clock in the center and thin fibers to many small clocks, with all second hands in the same position. A white rabbit with a pocket watch sits on the center clock.",
+   "refs": [
+    61,
+    62,
+    63,
+    64,
+    65,
+    66
+   ]
+  },
+  {
+   "id": "punched-tape",
+   "name": "Punched tape",
+   "group": "computing",
+   "generation": 1,
+   "from": 1867,
+   "to": 2019,
+   "family": "tape",
+   "medium": "none",
+   "what": "A long paper strip that stores a message as rows of holes. It fed telegraph lines from 1867, and later early computers and secret code machines.",
+   "how": "A person punches the message first, at any speed. A machine then pulls the tape and sends the holes as pulses, faster and more evenly than a hand can. Each row across the tape is one character. A line of small holes in the middle moves the tape and keeps the time.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Reading speed of the Colossus computer",
+      "value": 5000,
+      "unit": "characters per second"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The Delete character of ASCII comes from tape. Nobody can remove a hole, so an operator wiped out a wrong character with holes in all seven places. In ASCII, Delete is still the code with all seven bits on.",
+     "ref": 67
+    },
+    {
+     "text": "The Colossus code breaker read tape at 5,000 characters a second. Its designer, Tommy Flowers, once turned the speed up to see what happened. At 9,600 the tape burst and flew around the room at 60 miles an hour.",
+     "ref": 68
+    },
+    {
+     "text": "The US National Security Agency sent secret keys on punched tape until October 2019. By 2000 it was already hard to find the paper.",
+     "ref": 69
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "magnetic-tape-reel"
+    ],
+    "instead": [
+     "punched-card"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "message-switching",
+     "electric-telegraph",
+     "teleprinter",
+     "teletype-33",
+     "ascii",
+     "valve-computer"
+    ]
+   },
+   "places": [
+    {
+     "name": "Bletchley Park",
+     "lat": 52,
+     "lon": -0.74,
+     "why": "Colossus read punched tape here in World War II."
+    }
+   ],
+   "look": "A narrow strip of pale paper that curls from a roll into a loose pile. Rows of round holes cross it, with a line of smaller holes near the middle.",
+   "refs": [
+    67,
+    68,
+    69,
+    70,
+    96
+   ]
+  },
+  {
+   "id": "frame-relay",
+   "name": "Frame relay",
+   "group": "software",
+   "generation": 5,
+   "from": 1991,
+   "to": 2022,
+   "family": "network",
+   "medium": "none",
+   "what": "A data service that joined the offices of a company through a shared network. It cost less than a private line to each office.",
+   "how": "Each office has one line to the network. The network sets up fixed virtual paths, and a short number on each frame says which path to take. X.25 checked the data at each step because old lines had many errors. Digital lines and fiber have few, so frame relay drops a bad frame and lets the computers send it again. AT&T planned its end for April 2016, and Telstra in Australia for August 2022.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Length of the path number",
+      "value": 10,
+      "unit": "bits"
+     },
+     {
+      "name": "Longest part of the AT&T failure, 1998",
+      "value": 26,
+      "unit": "hours"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "On April 13, 1998 AT&T upgraded a card in a switch that had no customers. The switch was still connected, went into a loop and flooded the network. Banks and card centers were offline for 6 to 26 hours.",
+     "ref": 71
+    },
+    {
+     "text": "In August 1999 the MCI WorldCom network had trouble for ten days, and about 3,000 business customers felt it. The company gave two free days for each bad day.",
+     "ref": 72
+    }
+   ],
+   "links": {
+    "earlier": [
+     "x25"
+    ],
+    "later": [],
+    "instead": [
+     "leased-line"
+    ],
+    "madeOf": [
+     "t1-e1-line"
+    ],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "A cloud with a few office buildings around it, each on one short line. Inside the cloud, dotted colored paths join the offices, and small frames with number tags move on them.",
+   "refs": [
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    97
+   ]
+  },
+  {
+   "id": "ssh",
+   "name": "SSH, Secure Shell",
+   "group": "software",
+   "generation": 5,
+   "from": 1995,
+   "to": null,
+   "family": "security",
+   "medium": "none",
+   "what": "A safe way to log in to a computer far away and type commands. It is the usual way to run a server from another place.",
+   "how": "The two computers first agree on a secret key, and from then on all bytes are encrypted. The server proves who it is with its own key. The user proves the same with a password or a key pair. One connection can also carry files and other traffic. It was made to replace Telnet, which had no such protection.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Port",
+      "value": 22,
+      "unit": "port number"
+     },
+     {
+      "name": "Servers with SSH on port 22, found by a scan in 2024, about",
+      "value": 23900000,
+      "unit": "servers"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "SSH has port 22 because its author asked. In July 1995 Tatu Ylonen sent an email for the free number between FTP, 21, and Telnet, 23. The answer came one day later.",
+     "ref": 77
+    },
+    {
+     "text": "In 2024 one engineer saw that his SSH logins took half a second too long. He looked for the cause and found a backdoor that somebody had hidden in a common compression library.",
+     "ref": 78
+    },
+    {
+     "text": "For almost two years, until May 2008, Debian Linux made weak SSH keys. The only random part was a process number, so there were at most 32,768 possible keys of each type and size.",
+     "ref": 79
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [
+     "tls"
+    ],
+    "madeOf": [
+     "tcp-ip"
+    ],
+    "usedBy": [
+     "git",
+     "unix",
+     "configuration-management",
+     "public-cloud"
+    ]
+   },
+   "places": [
+    {
+     "name": "Otaniemi, Espoo",
+     "lat": 60.19,
+     "lon": 24.83,
+     "why": "Tatu Ylonen wrote the first version at the university here in 1995."
+    }
+   ],
+   "look": "A black window with one line of green text and a blinking block. It sits at the end of a closed steel pipe, and a key with a long row of teeth fits the pipe.",
+   "refs": [
+    77,
+    78,
+    79,
+    80,
+    81
+   ]
+  },
+  {
+   "id": "air-traffic-control",
+   "name": "Air traffic control",
+   "group": "wireless",
+   "generation": 2,
+   "from": 1920,
+   "to": null,
+   "family": "operations",
+   "medium": "none",
+   "what": "The people, radios, radars and computers that keep aircraft apart. A control center knows the plan of each flight and tells the pilot when to turn, climb or wait.",
+   "how": "An airline files a flight plan, and computers send it to each center on the route. Radar and radio show where the aircraft is. One controller has one block of airspace and talks to the pilots in it by radio. At the edge of the block the controller hands the flight to the next one.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Flights a day in the care of the US system, more than",
+      "value": 44000,
+      "unit": "flights"
+     },
+     {
+      "name": "Passengers hit by the UK failure of August 2023, more than",
+      "value": 700000,
+      "unit": "passengers"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "In August 2023 one flight plan stopped the UK system that reads flight plans. It had two points with the name DVL: Devils Lake in North Dakota and Deauville in France. The main system and its backup ran the same logic, and both stopped in less than 20 seconds.",
+     "ref": 82
+    },
+    {
+     "text": "US air traffic control still used floppy disks in November 2026, for weather and other data. The systems came from the 1980s. A replacement is to reach 435 sites by the end of 2028.",
+     "ref": 83
+    },
+    {
+     "text": "The first US route controllers could not talk to the pilots. They moved small markers, called shrimp boats, over a map and telephoned the airlines.",
+     "ref": 84
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "message-switching",
+     "teleprinter",
+     "floppy-disk"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Croydon Airport, London",
+     "lat": 51.36,
+     "lon": -0.12,
+     "why": "The first building with the name control tower was ordered for this airport in 1920."
+    },
+    {
+     "name": "Deauville, France",
+     "lat": 49.31,
+     "lon": 0.31,
+     "why": "The radio beacon here is one of the two DVL points in the flight plan of August 2023."
+    },
+    {
+     "name": "Devils Lake, North Dakota",
+     "lat": 48.12,
+     "lon": -98.91,
+     "why": "The radio beacon here is the other DVL point in the flight plan of August 2023."
+    }
+   ],
+   "look": "A tall thin tower with a glass room on top that is wider than the shaft. A radar antenna turns next to it. Inside, dark round screens show small green marks.",
+   "refs": [
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    98
+   ]
+  },
+  {
+   "id": "atm-cash-machine",
+   "name": "Cash machine (ATM)",
+   "group": "computing",
+   "generation": 3,
+   "from": 1967,
+   "to": null,
+   "family": "terminal",
+   "medium": "none",
+   "what": "A machine in a wall that gives out bank notes at any hour. It is a terminal of the computer of the bank, with a safe behind it.",
+   "how": "The machine reads the card and asks for a secret number. It sends both over a network to the bank, and the bank looks at the account and says yes or no. Rollers then count the notes out of a box in the safe. The Barclays machine of 1967 had no such link. A Lloyds machine of 1972 in Brentwood, England checked the account in the central computer.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Most cash at one time, 1967",
+      "value": 10,
+      "unit": "pounds"
+     },
+     {
+      "name": "Machines in the world, 2007, more than",
+      "value": 1600000,
+      "unit": "machines"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The first Barclays machine took no cards. It took paper cheques marked with carbon-14, which is slightly radioactive. Its inventor worked out later that a person would have to eat 136,000 of them for an effect.",
+     "ref": 89
+    },
+    {
+     "text": "The inventor wanted a secret number of six figures. His wife said at the kitchen table that she could remember only four. That is his story of the four-figure PIN.",
+     "ref": 89
+    },
+    {
+     "text": "McMurdo Station in Antarctica has two cash machines, and one works at a time. The other is there for spare parts. They get service every two years.",
+     "ref": 90
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "x25",
+     "leased-line"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Enfield, London",
+     "lat": 51.65,
+     "lon": -0.08,
+     "why": "The first Barclays machine opened here on June 27, 1967."
+    },
+    {
+     "name": "McMurdo Station, Antarctica",
+     "lat": -77.85,
+     "lon": 166.67,
+     "why": "The cash machine farthest south."
+    }
+   ],
+   "look": "A steel panel in a brick wall at chest height, with a small screen, twelve metal keys and a slot. A few bank notes stick out of the slot.",
+   "refs": [
+    89,
+    90,
+    91,
+    92
+   ]
+  }
+ ],
+ "external": [
+  "arpanet",
+  "ascii",
+  "baudot-code",
+  "bgp",
+  "bulletin-board",
+  "cable-tv-coax",
+  "cellular-5g",
+  "coaxial-cable",
+  "coherent-optics",
+  "configuration-management",
+  "copper-telephone-line",
+  "deep-space-network",
+  "distributed-database",
+  "electric-telegraph",
+  "erbium-amplifier",
+  "ethernet",
+  "fiber-ethernet",
+  "floppy-disk",
+  "free-space-optics",
+  "geostationary-relay",
+  "git",
+  "gps",
+  "hf-shortwave",
+  "hollow-core-fiber",
+  "infiniband",
+  "ipv6",
+  "iridium",
+  "laser-crosslink",
+  "loaded-telegraph-cable",
+  "loading-coil",
+  "longwave-time-signal",
+  "loon",
+  "magnetic-tape-reel",
+  "message-switching",
+  "meteor-burst",
+  "microprocessor",
+  "microwave-relay",
+  "mobile-radio-telephone",
+  "modem",
+  "morse-code",
+  "ntp",
+  "o3b-meo",
+  "optical-disc",
+  "optical-fiber",
+  "passive-optical-network",
+  "power-line-communication",
+  "public-cloud",
+  "punched-card",
+  "sdm-submarine-cable",
+  "snmp",
+  "starlink-leo",
+  "step-by-step-exchange",
+  "submarine-coax-cable",
+  "submarine-fiber-cable",
+  "t1-e1-line",
+  "tcp-ip",
+  "tdrs",
+  "teletype-33",
+  "telstar",
+  "tls",
+  "transistor-mainframe",
+  "troposcatter",
+  "unix",
+  "valve-computer",
+  "vlf-submarine-radio",
+  "wavelength-division-multiplexing",
+  "world-wide-web",
+  "x25"
+ ],
+ "refs": [
+  {
+   "title": "Microwave ovens",
+   "publisher": "IEEE Technology Navigator",
+   "url": "https://technav.ieee.org/topic/microwave-ovens/",
+   "year": null,
+   "supports": "The magnetron is the vacuum tube in microwave ovens; it came from radar"
+  },
+  {
+   "title": "Birth of the Electron Tube Amplifier, Radio & Television News, March 1957",
+   "publisher": "RF Cafe (magazine text)",
+   "url": "https://rfcafe.com/references/radio-news/birth-electron-tube-amplifier-march-1957-radio-television-news.htm",
+   "year": 1957,
+   "supports": "In 1912 Arnold saw the blue haze of ionized gas and proposed to pump the gas out; before him the gas was thought to be necessary; tube repeaters on telephone lines in 1913"
+  },
+  {
+   "title": "Traveling-Wave Tubes Travel Far",
+   "publisher": "NASA Spinoff",
+   "url": "https://spinoff.nasa.gov/Traveling-Wave-Tubes-Travel-Far",
+   "year": 2023,
+   "supports": "The tube of Voyager 2, launched in 1977, still worked after 45 years; an engineer says nobody can explain why; tubes stay better than solid-state parts at microwave power"
+  },
+  {
+   "title": "Saga of the Vacuum Tube, by Gerald F. J. Tyne",
+   "publisher": "Course copy at the Massachusetts Institute of Technology",
+   "url": "https://tubes.mit.edu/6S917/_static/2025/resources/saga_of_tube.pdf",
+   "year": null,
+   "supports": "Fleming sent five valves to Marconi at Poldhu on June 15, 1905 for use in service; de Forest's belief in the gas; high-vacuum repeater in service October 18, 1913; filament life of 1,000 hours in the laboratory"
+  },
+  {
+   "title": "Voyager Telecommunications, chapter 3",
+   "publisher": "NASA Jet Propulsion Laboratory",
+   "url": "https://voyager.gsfc.nasa.gov/Library/DeepCommo_Chapter3--141029.pdf",
+   "year": null,
+   "supports": "The X-band tube amplifiers were designed for more than 50,000 hours"
+  },
+  {
+   "title": "Always Break Yolks: The Joy of Microwave Cooking",
+   "publisher": "IEEE Spectrum",
+   "url": "https://spectrum.ieee.org/microwave-oven",
+   "year": null,
+   "supports": "The magnetron was developed for radar in World War II; the first Radarange of 1947 was about 1.7 m tall and weighed 340 kg"
+  },
+  {
+   "title": "Scientist of the Day: The Transistor",
+   "publisher": "Linda Hall Library",
+   "url": "https://www.lindahall.org/about/news/scientist-of-the-day/the-transistor/",
+   "year": null,
+   "supports": "Ballot of May 1948 with half a dozen names, Iotatron among them; the New York Times report on page 46"
+  },
+  {
+   "title": "1952: Transistorized Consumer Products Appear",
+   "publisher": "Computer History Museum",
+   "url": "https://www.computerhistory.org/siliconengine/transistorized-consumer-products-appear/",
+   "year": null,
+   "supports": "Sonotone hearing aid of 1952 at $229.50 with two vacuum tubes and one transistor; 97 percent of hearing aids used only transistors by 1954"
+  },
+  {
+   "title": "13 Sextillion & Counting",
+   "publisher": "Computer History Museum",
+   "url": "https://computerhistory.org/blog/13-sextillion-counting-the-long-winding-road-to-the-most-frequently-manufactured-human-artifact-in-history/",
+   "year": 2018,
+   "supports": "An estimate of 13 sextillion transistors made from 1947 to 2018; most frequently manufactured human artifact"
+  },
+  {
+   "title": "Seventy Years of Getting Transistorized, by Massimo Guarnieri",
+   "publisher": "IEEE Industrial Electronics Magazine (University of Padua copy)",
+   "url": "https://www.research.unipd.it/bitstream/11577/3257397/1/30%2070YearsTransistor.pdf",
+   "year": 2017,
+   "supports": "First transistor on December 23, 1947 at Bell Labs with two gold contacts on germanium; Sonotone 1010 as the first commercial product; amplifier and two-state switch"
+  },
+  {
+   "title": "The Laser",
+   "publisher": "HRL Laboratories",
+   "url": "https://www.hrl.com/about/laser",
+   "year": null,
+   "supports": "First laser on May 16, 1960 in Malibu; a 1 x 2 cm ruby in a flash lamp; the photographer wanted a larger lamp and rod, and other laboratories copied the lamp in the photo"
+  },
+  {
+   "title": "And then there was light",
+   "publisher": "Physics World",
+   "url": "https://physicsworld.com/a/and-then-there-was-light/",
+   "year": null,
+   "supports": "Physical Review Letters turned down the first laser paper; Nature printed it; the press photo showed a later prototype; the death ray headline"
+  },
+  {
+   "title": "Edible Lasers: What's the Next Course?",
+   "publisher": "Optics & Photonics News, Optica",
+   "url": "https://www.optica-opn.org/home/articles/volume_20/issue_5/departments/light_touch/edible_lasers_what_s_the_next_course/",
+   "year": 2009,
+   "supports": "Hansch, Pernier and Schawlow, Laser Action of Dyes in Gelatin, January 1971; clear gelatin with a fluorescein dye and not colored dessert"
+  },
+  {
+   "title": "The first laser, by Charles H. Townes",
+   "publisher": "University of Chicago Press",
+   "url": "https://press.uchicago.edu/Misc/Chicago/284158_townes.html",
+   "year": null,
+   "supports": "The laser as a solution looking for a problem; the distance to the Moon measured to about three centimeters"
+  },
+  {
+   "title": "A History of the Laser: 1960 - 2019",
+   "publisher": "Photonics Spectra (University of California, Santa Barbara copy)",
+   "url": "https://optoelectronics.ece.ucsb.edu/sites/default/files/2019-06/A%20History%20of%20the%20Laser_%201960%20-%202019%20%7C%20Features%20%7C%20Jun%202019%20%7C%20Photonics%20Spectra.pdf",
+   "year": 2019,
+   "supports": "Lasers on the commercial market in 1961; first medical treatment with a laser in December 1961"
+  },
+  {
+   "title": "The Solar Battery (Photovoltaics)",
+   "publisher": "Bell System Memorial",
+   "url": "https://memorial.bellsystem.com/belllabs_photovoltaics.html",
+   "year": null,
+   "supports": "Field trial on a rural telephone line at Americus, Georgia from October 1955; the solar battery was reliable, but conventional power was cheaper"
+  },
+  {
+   "title": "Vanguard 1",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Vanguard_1",
+   "year": null,
+   "supports": "Launched on March 17, 1958; first satellite with solar power; the battery transmitter and the solar transmitter; last contact in May 1964; orbit of about 240 years"
+  },
+  {
+   "title": "April 25, 1954: Bell Labs Demonstrates the First Practical Silicon Solar Cell",
+   "publisher": "APS News, American Physical Society",
+   "url": "https://www.aps.org/apsnews/2009/04/bell-labs-silicon-solar-cell",
+   "year": 2009,
+   "supports": "Demonstration in Murray Hill with a toy Ferris wheel and a radio transmitter; about 6 percent efficient; how a photon starts a current"
+  },
+  {
+   "title": "On This Day in Telephone History, October 4, 1955",
+   "publisher": "The Telephone Museum",
+   "url": "https://telephone-museum.org/telephone-history-337/",
+   "year": null,
+   "supports": "First trial of the Bell System's solar battery in actual service, at Americus, Georgia"
+  },
+  {
+   "title": "Vanguard 1 is the oldest satellite orbiting Earth",
+   "publisher": "Space.com",
+   "url": "https://www.space.com/space-exploration/launches-spacecraft/vanguard-1-is-the-oldest-satellite-orbiting-earth-scientists-want-to-bring-it-home-after-67-years",
+   "year": 2025,
+   "supports": "Vanguard 1 went silent in May 1964 and is still tracked in orbit"
+  },
+  {
+   "title": "35.5%: LONGi Once Again Breaks World Record for Crystalline Silicon-Perovskite Tandem Solar Cell Efficiency",
+   "publisher": "LONGi",
+   "url": "https://www.longi.com/en/news/crystalline-silicon-perovskite-tandem-solar-cell-new-world-efficiency-2026/",
+   "year": 2026,
+   "supports": "Record of 35.5 percent for a tandem cell, announced on July 14, 2026"
+  },
+  {
+   "title": "Longi sets new world record with 35.5%-efficient perovskite-silicon tandem cell",
+   "publisher": "pv magazine",
+   "url": "https://www.pv-magazine.com/2026/07/15/longi-sets-new-world-record-with-35-5-efficient-perovskite-silicon-tandem-cell/",
+   "year": 2026,
+   "supports": "The European Solar Test Installation certified the 35.5 percent record"
+  },
+  {
+   "title": "A Brief History of Atomic Time",
+   "publisher": "National Institute of Standards and Technology (NIST)",
+   "url": "https://www.nist.gov/atomic-clocks/brief-history-atomic-time",
+   "year": null,
+   "supports": "Ammonia clock of 1949 with an ordinary clock on top; Atomichron of 1956 at $50,000, 350 pounds and more than 2 m; compact clock of 1964; the second as 9,192,631,770 cycles since 1967"
+  },
+  {
+   "title": "NIST Pair of Aluminum Atomic Clocks Reveal Einstein's Relativity at a Personal Scale",
+   "publisher": "NIST",
+   "url": "https://www.nist.gov/news-events/news/2010/09/nist-pair-aluminum-atomic-clocks-reveal-einsteins-relativity-personal-scale",
+   "year": 2010,
+   "supports": "A clock about 33 cm higher runs measurably faster; about 90 billionths of a second in a life of 79 years"
+  },
+  {
+   "title": "How a power outage in Colorado caused U.S. official time to be 4.8 microseconds off",
+   "publisher": "NPR, at KUNC",
+   "url": "https://www.kunc.org/npr-news/2025-12-21/how-a-power-outage-in-colorado-caused-u-s-official-time-to-be-4-8-microseconds-off",
+   "year": 2025,
+   "supports": "Windstorm, failed backup generator, clocks on batteries, lost link to the distribution system, reserve diesel generator"
+  },
+  {
+   "title": "SRI Mobile Van, X1590.99",
+   "publisher": "Computer History Museum",
+   "url": "https://www.computerhistory.org/collections/catalog/X1590.99",
+   "year": null,
+   "supports": "First two-network TCP/IP transmission on August 27, 1976, from a van next to a biker bar, with wires to a picnic table"
+  },
+  {
+   "title": "512K Day",
+   "publisher": "The Serial Port",
+   "url": "https://serialport.org/blog/512k-day/",
+   "year": 2025,
+   "supports": "August 12, 2014; the Cisco 6500 had a default limit of 512,000 IPv4 routes; the table had less than 150,000 in 2004; how a router uses its table"
+  },
+  {
+   "title": "Cisco: Yes, cosmic radiation could have caused router bug",
+   "publisher": "Network World",
+   "url": "https://www.networkworld.com/article/955626/cisco-yes-cosmic-radiation-could-have-caused-router-bug.html",
+   "year": 2016,
+   "supports": "Cisco has studied the effect since 2001 and put equipment in a particle accelerator"
+  },
+  {
+   "title": "Ginny Strazisar, BBN",
+   "publisher": "Computer History Museum",
+   "url": "https://www.computerhistory.org/revolution/networking/19/375/2071",
+   "year": null,
+   "supports": "She wrote the first internetworking router software, then called a gateway, for TCP/IP; BBN made a business of it"
+  },
+  {
+   "title": "The SRI Van and Computer Internetworking, CORE 3.1",
+   "publisher": "Computer History Museum magazine, at ed-thelen.org",
+   "url": "http://ed-thelen.org/comp-hist/CORE-3-1-SRI-TCP-IP.html",
+   "year": null,
+   "supports": "The two-way gateway software of Ginny Strazisar between the radio network and ARPANET, summer of 1976; tests ran for months before the ceremony of August 27"
+  },
+  {
+   "title": "AGS launches",
+   "publisher": "Cisco heritage site",
+   "url": "https://heritage.cisco.com/1986_ags/",
+   "year": null,
+   "supports": "Cisco released its AGS router in 1986 and calls it the first commercial multi-protocol router"
+  },
+  {
+   "title": "The Internet just broke under its own weight: we explain how",
+   "publisher": "The Register",
+   "url": "https://www.theregister.com/on-prem/2014/08/13/the-internet-just-broke-under-its-own-weight-we-explain-how/725933",
+   "year": 2014,
+   "supports": "Outages at providers and hosts as the route table went past 512,000"
+  },
+  {
+   "title": "BGP in 2025",
+   "publisher": "Geoff Huston, APNIC",
+   "url": "https://blog.apnic.net/2026/01/08/bgp-in-2025/",
+   "year": 2026,
+   "supports": "About 1,050,000 IPv4 routes in January 2026"
+  },
+  {
+   "title": "Cisco says router bug could be result of 'cosmic radiation'",
+   "publisher": "Network World",
+   "url": "https://www.networkworld.com/article/955590/cisco-says-router-bug-could-be-result-of-cosmic-radiation-seriously.html",
+   "year": 2016,
+   "supports": "Bug report on the ASR 9000 names cosmic radiation as a possible cause of partial traffic loss"
+  },
+  {
+   "title": "About the SIX",
+   "publisher": "Seattle Internet Exchange",
+   "url": "https://www.seattleix.net/about",
+   "year": null,
+   "supports": "It began in April 1997 as a link between two providers in one building whose traffic went to Texas and back"
+  },
+  {
+   "title": "The future of data centers in Virginia, post-Loudoun",
+   "publisher": "Data Center Dynamics",
+   "url": "https://www.datacenterdynamics.com/en/analysis/the-future-of-virginia-post-loudoun/",
+   "year": null,
+   "supports": "MAE-East from 1992 in Tysons Corner; later a cinder-block room in an underground parking garage"
+  },
+  {
+   "title": "Anniversary of the world's largest Internet exchange: DE-CIX turns 30",
+   "publisher": "heise online",
+   "url": "https://www.heise.de/en/news/Anniversary-of-the-world-s-largest-Internet-exchange-DE-CIX-turns-30-10459960.html",
+   "year": 2025,
+   "supports": "Peak of 18.11 terabits per second on November 20, 2024, mainly because of gamers"
+  },
+  {
+   "title": "The Digital Handshake: Connecting Internet Backbones, by Michael Kende",
+   "publisher": "Federal Communications Commission, OPP Working Paper No. 32",
+   "url": "https://docs.fcc.gov/public/attachments/DOC-206157A2.pdf",
+   "year": 2000,
+   "supports": "PSINet, UUNET and CERFnet set up the Commercial Internet Exchange in 1991, with a router in Santa Clara, California"
+  },
+  {
+   "title": "Looking back 25 years of Internet history",
+   "publisher": "DE-CIX",
+   "url": "https://www.de-cix.net/en/about-de-cix/news/looking-back-25-years-of-internet-history",
+   "year": 2020,
+   "supports": "Start in 1995 in an old post office in Frankfurt with three providers; before that, local email went to Washington and back"
+  },
+  {
+   "title": "DE-CIX scales global interconnection to new heights as demand surges into 2026",
+   "publisher": "DE-CIX",
+   "url": "https://www.de-cix.net/_Resources/Persistent/0/c/9/e/0c9efed6bc902da926205a9c70fab22a96ad75ff/2026-05-12%20-%20DE-CIX%20scales%20global%20interconnection%20to%20new%20heights%20as%20demand%20surges%20into%202026.pdf",
+   "year": 2026,
+   "supports": "Frankfurt in 2025: peak of 18.73 terabits per second, close to 1,100 networks, more than 48 exabytes"
+  },
+  {
+   "title": "A Brief History of the Morkrum Company",
+   "publisher": "rtty.com",
+   "url": "https://www.rtty.com/history/krum.htm",
+   "year": null,
+   "supports": "Joy Morton of Morton Salt paid for the work from 1902; the start-stop signal; first commercial installation between New York and Boston in 1910"
+  },
+  {
+   "title": "Washington-Moscow Hotline",
+   "publisher": "Crypto Museum",
+   "url": "https://www.cryptomuseum.com/crypto/hotline/index.htm",
+   "year": null,
+   "supports": "The hotline of 1963 was a pair of teleprinter links and never a red phone; the first messages; end of the teleprinter link in 1988"
+  },
+  {
+   "title": "The Teletype Story",
+   "publisher": "Teletype Corporation, at soemtron.org",
+   "url": "https://www.soemtron.org/downloads/teletypes/old%20files/theteletypestory.pdf",
+   "year": null,
+   "supports": "Morkrum named for Morton and Krum; Morse needed a trained operator at each end; first sale in 1910; pages and paper tape"
+  },
+  {
+   "title": "The Telex Service",
+   "publisher": "lightstraw.uk, a history of the British telephone service",
+   "url": "https://www.lightstraw.uk/ate/tass/telex1.html",
+   "year": null,
+   "supports": "Telex lines at 50 baud with a 5-unit code (update of May 2003); BT stopped its Telex service in March 2008; Swiss Telex continued"
+  },
+  {
+   "title": "First Commercial Telephone Exchange: Today in History, January 28",
+   "publisher": "ConnecticutHistory.org",
+   "url": "https://connecticuthistory.org/the-first-commercial-telephone-exchange-today-in-history/",
+   "year": null,
+   "supports": "New Haven, January 28, 1878; carriage bolts, teapot lid handles and wire; 21 subscribers at $1.50 a month"
+  },
+  {
+   "title": "On This Day in Telephone History, December 9, 1879",
+   "publisher": "The Telephone Museum",
+   "url": "https://telephone-museum.org/telephone-history-5/",
+   "year": null,
+   "supports": "Measles in Lowell, Dr. Parker's idea of numbers, four operators, more than 200 subscribers, the fear that customers would object"
+  },
+  {
+   "title": "Long Before Siri, Emma Nutt's Voice Was on the Other End of the Line",
+   "publisher": "Smithsonian Magazine",
+   "url": "https://www.smithsonianmag.com/smart-news/long-siri-emma-nutts-voice-was-other-end-line-180964651/",
+   "year": 2017,
+   "supports": "The first operators were teenage boys who fought, drank beer and swore at customers; women replaced them"
+  },
+  {
+   "title": "Automation and the Fate of Young Workers: Evidence from Telephone Operation in the Early 20th Century",
+   "publisher": "Cato Institute",
+   "url": "https://www.cato.org/article/automation-fate-young-workers-evidence-telephone-operation-early-20th-century",
+   "year": null,
+   "supports": "Around 4 percent of young, white, American-born working women were operators at the peak; more than half of the network became mechanical from 1920 to 1940"
+  },
+  {
+   "title": "Telephone History, Part 11, by Tom Farley",
+   "publisher": "TelephoneWorld",
+   "url": "https://telephoneworld.org/landline-telephone-history/tom-farleys-landline-telehone-history-part-11/",
+   "year": null,
+   "supports": "Bryant Pond, Maine: a switchboard in the owners' living room, about 400 customers, last call on October 11, 1983"
+  },
+  {
+   "title": "Western Maine town the last to use hand-crank phones in the U.S.",
+   "publisher": "Sun Journal",
+   "url": "https://www.sunjournal.com/2022/06/19/western-maine-town-the-last-to-use-hand-crank-phones-in-the-u-s/",
+   "year": 2022,
+   "supports": "The last hand-crank telephone service in the nation ended in October 1983"
+  },
+  {
+   "title": "Pulling the Plug: Phone Company to Replace Last Manual Switchboard",
+   "publisher": "Los Angeles Times",
+   "url": "https://www.latimes.com/archives/la-xpm-1991-04-08-mn-130-story.html",
+   "year": 1991,
+   "supports": "A manual board for a few services still worked in Kerman, California in 1991"
+  },
+  {
+   "title": "Minitel: The Online World France Built Before the Web",
+   "publisher": "IEEE Spectrum",
+   "url": "https://spectrum.ieee.org/minitel-the-online-world-france-built-before-the-web",
+   "year": null,
+   "supports": "The ghost press; one third of the revenue for the state; the saved last page of 1984 and 3,000 returned terminals; billing on the telephone bill"
+  },
+  {
+   "title": "Farmers mourn death of French proto-internet",
+   "publisher": "AFP, at ABC News (Australia)",
+   "url": "https://www.abc.net.au/news/2012-06-29/french-internet-precursor-shuts-down/4099492",
+   "year": 2012,
+   "supports": "Farmers in Brittany used it to call an inseminator or report a birth; closed on June 30, 2012; 30 million euros of revenue in 2010"
+  },
+  {
+   "title": "Minitel: The rise and fall of the France-wide web",
+   "publisher": "BBC News",
+   "url": "https://www.bbc.com/news/magazine-18610692",
+   "year": 2012,
+   "supports": "National from 1982; free terminals; 25 million users and 26,000 services at the high point in 1997; about 600,000 sets at the end"
+  },
+  {
+   "title": "The Teletel/Minitel System in France, by Jeffrey Hart",
+   "publisher": "Telecommunications Policy, at Fermat's Library",
+   "url": "https://fermatslibrary.com/s/the-teletel-minitel-system-in-france",
+   "year": 1988,
+   "supports": "1,200 baud to the terminal and 75 baud back; the electronic directory in place of the printed one; the TRANSPAC packet network"
+  },
+  {
+   "title": "Historique du Minitel",
+   "publisher": "Obligement",
+   "url": "http://obligement.free.fr/articles/histoire_minitel.php",
+   "year": null,
+   "supports": "First trial in Saint-Malo in July 1980 with 55 users; free terminals saved the cost of printed directories"
+  },
+  {
+   "title": "Hot Line Agreement, Memorandum of June 20, 1963",
+   "publisher": "U.S. Department of State",
+   "url": "https://2009-2017.state.gov/t/isn/4785.htm",
+   "year": 1963,
+   "supports": "The route by London, Copenhagen, Stockholm and Helsinki, and who pays to lease each part of the circuit"
+  },
+  {
+   "title": "Hoot and Holler, from Cisco Voice over IP (CVoice), 2nd edition",
+   "publisher": "Cisco Press, at Flylib",
+   "url": "https://flylib.com/books/en/3.437.1.74/1/",
+   "year": null,
+   "supports": "Junkyard operators on the East Coast were among the first users of always-on circuits with squawk boxes; today brokers use leased-line versions"
+  },
+  {
+   "title": "Press Associations",
+   "publisher": "Encyclopedia.com (Dictionary of American History)",
+   "url": "https://www.encyclopedia.com/history/dictionaries-thesauruses-pictures-and-press-releases/press-associations",
+   "year": null,
+   "supports": "The Associated Press leased its own telegraph wire in 1875"
+  },
+  {
+   "title": "Memorandum of Understanding regarding the Establishment of a Direct Communications Link, No. 6839",
+   "publisher": "United Nations Treaty Series",
+   "url": "https://treaties.un.org/doc/Publication/UNTS/Volume%20472/volume-472-I-6839-English.pdf",
+   "year": 1963,
+   "supports": "Paragraph 7 of the annex: shares of the lease cost, 50 percent each from Helsinki to London"
+  },
+  {
+   "title": "Public Notice DA 12-1881",
+   "publisher": "Federal Communications Commission",
+   "url": "https://docs.fcc.gov/public/attachments/DA-12-1881A1.pdf",
+   "year": 2012,
+   "supports": "Verizon got permission to end its older private lines of up to 44.7 Mbit/s; revenue of the service fell"
+  },
+  {
+   "title": "The White Rabbit Project, slides",
+   "publisher": "CERN",
+   "url": "https://indico.cern.ch/event/145070/contributions/173791/attachments/136078/193103/The_White_Rabbit_Project.pdf",
+   "year": null,
+   "supports": "The name comes from the late rabbit; different wavelengths in the two directions give different delays"
+  },
+  {
+   "title": "The White Rabbit Project, IBIC 2013 paper THBL2",
+   "publisher": "JACoW",
+   "url": "https://proceedings.jacow.org/IBIC2013/papers/thbl2.pdf",
+   "year": 2013,
+   "supports": "One wavelength to send and a different one to receive on one fiber; the system compensates for the dispersion of the fiber"
+  },
+  {
+   "title": "Whither IEEE 1588?, by John C. Eidson",
+   "publisher": "Workshop on Synchronization in Telecommunication Systems, at NIST",
+   "url": "https://tf.nist.gov/seminars/WSTS/PDFs/3-0_Eidson_Whither_IEEE_1588.pdf",
+   "year": 2013,
+   "supports": "First version published in November 2002 by 13 members; an HP vice president said it would never be used in telecom; telecom was 42 percent of the next committee"
+  },
+  {
+   "title": "White Rabbit, official CERN website",
+   "publisher": "CERN",
+   "url": "https://white-rabbit.web.cern.ch/",
+   "year": null,
+   "supports": "Extension of PTP and Ethernet; better than one nanosecond with thousands of nodes and typical links of 10 km"
+  },
+  {
+   "title": "A complete guide to time stamping regulations in the financial sector",
+   "publisher": "National Physical Laboratory (NPL)",
+   "url": "https://www.npl.co.uk/getattachment/3ea3704a-8c51-442e-a035-44479439faf2/NPLTime-Brochure.pdf?lang=en-US",
+   "year": null,
+   "supports": "The European rules want clocks of high-frequency traders within 100 microseconds of UTC, to find who made what trade and when"
+  },
+  {
+   "title": "How Precision Time Protocol is being deployed at Meta",
+   "publisher": "Engineering at Meta",
+   "url": "https://engineering.fb.com/2022/11/21/production-engineering/precision-time-protocol-at-meta/",
+   "year": 2022,
+   "supports": "Antenna, time appliance and network cards; time stamps in hardware; how the messages of PTP work"
+  },
+  {
+   "title": "RFC 20: ASCII format for Network Interchange",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc20.txt",
+   "year": 1969,
+   "supports": "DEL has all seven bits set and is used to obliterate unwanted characters in perforated tape"
+  },
+  {
+   "title": "The Colossus Rebuild Project, by Tony Sale",
+   "publisher": "Codes and Ciphers",
+   "url": "https://www.codesandciphers.org.uk/lorenz/rebuild.htm",
+   "year": null,
+   "supports": "Tape read at 5,000 characters a second; the sprocket holes gave the clock; the tape burst at 9,600 characters a second"
+  },
+  {
+   "title": "Canister, secure key tape cassette",
+   "publisher": "Crypto Museum",
+   "url": "https://www.cryptomuseum.com/crypto/usa/canister/",
+   "year": null,
+   "supports": "Key tapes in one-way plastic canisters from 1977; paper tape hard to find by 2000; the NSA stopped in October 2019"
+  },
+  {
+   "title": "A Short History of Telegraphy, part 2",
+   "publisher": "Sam Hallas",
+   "url": "http://www.samhallas.co.uk/telhist1/telehist2.htm",
+   "year": null,
+   "supports": "Wheatstone's automatic sender of 1867; operators hit the buttons of the punch with sticks"
+  },
+  {
+   "title": "Frame relay outage causes disruption in AT&T network",
+   "publisher": "IEEE Cipher newsletter",
+   "url": "https://www.ieee-security.org/Cipher/Newsbriefs/1998/980427.ATT.html",
+   "year": 1998,
+   "supports": "April 13, 1998: firmware upgrade on a switch with no customers, a flood of false messages, 6 to 26 hours without service for banks and card centers"
+  },
+  {
+   "title": "MCI says outage fixed; Ebbers apologizes for failures, promises client compensation",
+   "publisher": "The Baltimore Sun",
+   "url": "https://www.baltimoresun.com/1999/08/17/mci-says-outage-fixed-ebbers-apologizes-for-failures-promises-client-compensation/",
+   "year": 1999,
+   "supports": "Ten days, about 3,000 customers, two free days for each lost day, software from Lucent"
+  },
+  {
+   "title": "StrataCom, Inc.",
+   "publisher": "Encyclopedia.com",
+   "url": "https://www.encyclopedia.com/books/politics-and-business-magazines/stratacom-inc",
+   "year": null,
+   "supports": "WilTel's frame relay service began in March 1991 with StrataCom switches"
+  },
+  {
+   "title": "How not to handle a network outage",
+   "publisher": "IDG, at CNN",
+   "url": "https://www.cnn.com/TECH/computing/9908/23/network.nono.idg/",
+   "year": 1999,
+   "supports": "The Chicago Board of Trade was among the customers that threatened to leave; the AT&T failure of 1998"
+  },
+  {
+   "title": "Application of AT&T to discontinue frame relay and ATM services",
+   "publisher": "Florida Public Service Commission",
+   "url": "https://www.psc.state.fl.us/library/filings/2012/02431-2012/02431-2012.pdf",
+   "year": 2012,
+   "supports": "No new customers from May 31, 2012; planned end on April 30, 2016; replaced by MPLS"
+  },
+  {
+   "title": "Frame Relay",
+   "publisher": "Rhys Haden",
+   "url": "https://www.rhyshaden.com/frame.htm",
+   "year": null,
+   "supports": "Made for reliable digital and fiber lines, with little error checking; virtual circuits with a DLCI number"
+  },
+  {
+   "title": "SSH Port, by Tatu Ylonen",
+   "publisher": "SSH Communications Security",
+   "url": "https://www.ssh.com/academy/ssh/port",
+   "year": 2017,
+   "supports": "First version in spring 1995 to replace Telnet and FTP; request for port 22 on July 10, 1995 and the answer one day later"
+  },
+  {
+   "title": "backdoor in upstream xz/liblzma leading to ssh server compromise",
+   "publisher": "Andres Freund, oss-security list",
+   "url": "https://www.openwall.com/lists/oss-security/2024/03/29/4",
+   "year": 2024,
+   "supports": "He found the backdoor because of slow logins: 0.3 s before and 0.8 s after"
+  },
+  {
+   "title": "Debian OpenSSL Predictable PRNG Toys, by H D Moore",
+   "publisher": "Internet Archive copy of digitaloffense.net",
+   "url": "https://web.archive.org/web/20110723183748/http://digitaloffense.net/tools/debian-openssl/",
+   "year": 2008,
+   "supports": "Keys made on Debian from September 2006 to May 13, 2008 came from a process ID with a limit of 32,768"
+  },
+  {
+   "title": "RFC 4251: The Secure Shell (SSH) Protocol Architecture",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc4251.txt",
+   "year": 2006,
+   "supports": "Host keys, user authentication, encrypted channels over one connection"
+  },
+  {
+   "title": "Catch-22: Uncovering Compromised Hosts using SSH Public Keys",
+   "publisher": "USENIX",
+   "url": "https://www.usenix.org/system/files/usenixsecurity25-munteanu.pdf",
+   "year": 2025,
+   "supports": "A scan from April to June 2024 found 23.9 million servers with SSH on port 22"
+  },
+  {
+   "title": "NATS Major Incident Investigation, Final Report: Flight Plan Reception Suite Automated (FPRSA-R) Sub-system Incident 28th August 2023",
+   "publisher": "NATS, at the UK Civil Aviation Authority",
+   "url": "https://www.caa.co.uk/publication/download/23340",
+   "year": null,
+   "supports": "Two waypoints with the name DVL; primary and backup stopped in less than 20 seconds; four hours of stored flight data"
+  },
+  {
+   "title": "Trump's Transportation Secretary Sean P. Duffy Begins Retiring Decades Old Floppy Disks from Air Traffic Control",
+   "publisher": "FAA",
+   "url": "https://www.faa.gov/newsroom/trumps-transportation-secretary-sean-p-duffy-begins-retiring-decades-old-floppy-disks-air",
+   "year": 2026,
+   "supports": "November 5, 2026: a new information display system replaces systems with floppy disks for weather and other data; 435 sites by the end of 2028"
+  },
+  {
+   "title": "A Brief History of the FAA",
+   "publisher": "Federal Aviation Administration (FAA)",
+   "url": "https://www.faa.gov/about/history/brief_history",
+   "year": null,
+   "supports": "Flags in St. Louis; early controllers moved shrimp boats on maps and had no direct radio link with aircraft"
+  },
+  {
+   "title": "Genesis of Air Traffic Control",
+   "publisher": "Historic Croydon Airport Trust",
+   "url": "https://www.historiccroydonairport.org.uk/interesting-topics/air-traffic-control/",
+   "year": null,
+   "supports": "Control tower specified on February 25, 1920; platform 15 feet above the ground and windows in all four walls; route control by radio telephone from June 1920"
+  },
+  {
+   "title": "Celebrating 75 Years of Federal Air Traffic Control",
+   "publisher": "FAA",
+   "url": "https://www.faa.gov/sites/faa.gov/files/about/history/milestones/Celebrating_75_Years_of_Federal_Air_Traffic_Control.pdf",
+   "year": null,
+   "supports": "Blackboard, map table and markers shaped like shrimp boats, each with a clip for a note"
+  },
+  {
+   "title": "Aviation regulator publishes independent review into August 2023 NATS flight planning system failure",
+   "publisher": "UK Civil Aviation Authority",
+   "url": "https://www.caa.co.uk/newsroom/news/aviation-regulator-publishes-independent-review-into-august-2023-nats-flight-planning-system-failure/",
+   "year": null,
+   "supports": "More than 700,000 passengers affected"
+  },
+  {
+   "title": "Air Traffic By The Numbers",
+   "publisher": "FAA",
+   "url": "https://www.faa.gov/air_traffic/by_the_numbers",
+   "year": null,
+   "supports": "More than 44,000 flights a day in more than 29 million square miles of airspace"
+  },
+  {
+   "title": "The man who invented the cash machine",
+   "publisher": "BBC News",
+   "url": "http://news.bbc.co.uk/2/hi/business/6230194.stm",
+   "year": 2007,
+   "supports": "Cheques with carbon-14; 136,000 cheques; the four-figure PIN; tram wires in Zurich; 1.6 million machines"
+  },
+  {
+   "title": "Southernmost ATM in McMurdo Station",
+   "publisher": "Atlas Obscura",
+   "url": "https://www.atlasobscura.com/places/southernmost-atm",
+   "year": null,
+   "supports": "Two machines at McMurdo Station, one for spare parts; a technician comes every two years"
+  },
+  {
+   "title": "From the archives: the ATM is 50",
+   "publisher": "Barclays",
+   "url": "https://home.barclays/news/2017/06/from-the-archives-the-atm-is-50/",
+   "year": 2017,
+   "supports": "June 27, 1967 in Enfield; Reg Varney; 10 pounds at a time"
+  },
+  {
+   "title": "Happy 40th Birthday to the modern-day cash machine",
+   "publisher": "IBM UK",
+   "url": "https://uk.newsroom.ibm.com/2012-12-11-Happy-40th-Birthday-to-the-modern-day-cash-machine",
+   "year": 2012,
+   "supports": "Lloyds machine in Brentwood, December 1972, with a link to the central computer and the account"
+  },
+  {
+   "title": "IT Talk, July to September 2019, History Issue",
+   "publisher": "NASA",
+   "url": "https://www.nasa.gov/wp-content/uploads/2023/03/419866-jul-sep-2019-it-talk-design-final.pdf",
+   "year": 2019,
+   "supports": "Two Federal Internet Exchanges were established in June 1989, at the University of Maryland and at the Ames Research Center"
+  },
+  {
+   "title": "Telex; Fernschreiber",
+   "publisher": "Old Swissphones",
+   "url": "https://www.old-swissphones.ch/telex",
+   "year": null,
+   "supports": "SwissTelex ended its Telex service on August 31, 2020; its exchange in Lugano was possibly the last conventional one in the world"
+  },
+  {
+   "title": "The Sami telephone exchange",
+   "publisher": "Telenor Cultural Heritage",
+   "url": "https://telenorkulturarv.no/en/the-sami-telephone-exchange",
+   "year": null,
+   "supports": "The last manual exchange in Norway, at Karasjok, closed on January 1, 1993; the operators were also translators"
+  },
+  {
+   "title": "History of Telegraphy in the UK, an article of 1956",
+   "publisher": "britishtelephones.com",
+   "url": "https://www.britishtelephones.com/cto/history1956.htm",
+   "year": 1956,
+   "supports": "Wheatstone's automatic system was patented in 1858 and first brought into use in 1867"
+  },
+  {
+   "title": "Update to previously advised Stop Sell and Exit of legacy products",
+   "publisher": "Telstra Wholesale",
+   "url": "https://www.telstrawholesale.com.au/content/dam/tw/products/Mobiles/Documents/Update_Exit_and_Stop_Sell_of_Telstra_Wholesale_Legacy_products.pdf",
+   "year": null,
+   "supports": "Telstra stopped new frame relay services on June 30, 2018 and set August 31, 2022 as the day to disconnect all that remained"
+  },
+  {
+   "title": "Navaids with the identifier DVL",
+   "publisher": "OurAirports",
+   "url": "https://ourairports.com/navaids/DVL/",
+   "year": null,
+   "supports": "Radio beacons with the code DVL at Deauville and at Devils Lake; the pages of the two beacons give the coordinates"
+  }
+ ]
+}

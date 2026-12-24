@@ -1,0 +1,23 @@
+// One component, taken apart along its assembly lines.
+import { catalogue } from '../parts/index.js';
+import { go, ABOUT, PARTS } from '../core/doors.js';
+import { library } from '../core/tech.js';
+// Records of data/parts.json: the real dimensions behind each model, with their sources.
+const FACTS = { repeater: ['repeater'], branch: ['branching_unit'], cable: ['cable_da', 'cable_lw'], manhole: ['beach_manhole'], streetduct: ['duct_manhole', 'splice_closure'], rack: ['rack_42u'], server: ['server_2u'], datahall: ['data_hall'], cellmast: ['cell_site', 'panel_antenna'], earthstation: ['earth_station'], geosat: ['geo_satellite'], gpssat: ['nav_satellite'], leosat: ['leo_satellite'], generator: ['generator'], chiller: ['chiller'], transformer: ['transformer'], router: ['home_gateway'], phone: ['smartphone'], harddisk: ['hard_disk'], modem: ['modem_56k'], towerpc: ['tower_pc', 'crt_monitor'], cableship: ['cable_ship'] };
+export default {
+  async build({ kit, data, side, rebuild, arg, setArg, open }) {
+    const facts = await data('parts').then(d => d.components, () => []), credits = id => (FACTS[id] || []).flatMap(k => facts.filter(c => c.id === k)).flatMap(c => [{ what: 'Dimensions', text: c.basis }, ...c.source.map(url => ({ what: 'Source', text: new URL(url).pathname.startsWith('/web/') ? new URL(url.replace(/^.*?\/web\/\d+\//, '')).host : new URL(url).host, url }))]);
+    const make = async id => {
+      const mod = await import(`../parts/${id}.js`), a = mod.default(kit), m = mod.meta;
+      for (const p of a.parts) p.enter = go(PARTS[id]?.[p.name]); // what you find when you go further into a part
+      story.hidden = !ABOUT[id]; story.textContent = 'Read about it'; library(data).then(l => { if (ABOUT[id]) story.textContent = `Read about: ${l.get(ABOUT[id])?.name || 'it'}`; }, () => {}); story.onclick = () => open({ scene: 'tech', arg: ABOUT[id] });
+      const view = { target: [0, 0, 0], height: 4, aspect: 1.35, ...m.view }; a.explode(1); a.updateMatrixWorld(true); // a narrow screen shows the widest state in full
+      const f = kit.framing(a.parts.map(p => new kit.T.Box3().setFromObject(p.node)).filter(b => !b.isEmpty()), view.az ?? Math.PI / 4, view.pol ?? Math.acos(1 / Math.sqrt(3)), [view.height * .03, 0, 0]), c = Math.SQRT1_2; view.aspect = Math.max(view.aspect, (f.aspect * f.height + 2 * Math.abs((f.target[0] - view.target[0]) * c - (f.target[2] - view.target[2]) * c)) / view.height);
+      return { root: a, title: m.name, caption: m.caption, view, radius: m.view?.radius, explode: t => a.explode(t), credits: credits(id), callouts: () => a.parts.filter(p => p.call !== false).map(p => ({ n: p.n, text: p.name, node: p.aim || p.node, at: () => kit.centre(p.node) })) };
+    };
+    const story = document.createElement('button'); Object.assign(story, { type: 'button', className: 'line' }); const sel = document.createElement('select'), tiers = [...new Set(catalogue.map(c => c.tier))];
+    sel.id = 'part'; sel.setAttribute('aria-label', 'Component'); sel.innerHTML = tiers.map(t => `<optgroup label="${t}">${catalogue.filter(c => c.tier === t).map(c => `<option value="${c.id}">${c.name}</option>`).join('')}</optgroup>`).join('');
+    sel.value = catalogue.some(c => c.id === arg) ? arg : catalogue[0].id; sel.onchange = async () => { rebuild(await make(sel.value)); setArg(sel.value); }; side.append(sel, story);
+    return make(arg || sel.value);
+  },
+};

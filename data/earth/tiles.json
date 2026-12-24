@@ -1,0 +1,107 @@
+[
+  {
+    "id": "mapterhorn-terrain", "kind": "elevation", "url": "https://tiles.mapterhorn.com/{z}/{x}/{y}.webp",
+    "minzoom": 0, "maxzoom": 12, "tileSize": 512, "projection": "EPSG:3857", "encoding": "terrarium",
+    "coverage": "All land. The sea is 0. From about zoom 4 a tile with only open sea does not exist (404): use 0 there, do not keep the parent tile. Zoom 13 to 17 exists where a country gives open lidar or survey data; elsewhere on land the answer is 404, so keep the parent tile.",
+    "source": "Copernicus GLO-30 (30 m) and open national elevation models",
+    "licence": "Copernicus DEM free licence; national sources have CC BY, open government licences or public domain, and Japan has the terms of its survey office (GSI). No licence of its own. The list is in the attribution file.",
+    "licenceUrl": "https://mapterhorn.com/attribution",
+    "attribution": "Mapterhorn. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. National sources: mapterhorn.com/attribution",
+    "terms": "Commercial and non-commercial use of the endpoint allowed, caching allowed, no rate limit now, no uptime promise. For bulk use take the PMTiles files.",
+    "termsUrl": "https://mapterhorn.com/faq", "cors": true, "tested": "2026-12-23"
+  },
+  {
+    "id": "aws-terrain-tiles", "kind": "elevation", "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+    "minzoom": 0, "maxzoom": 15, "tileSize": 256, "projection": "EPSG:3857", "encoding": "terrarium",
+    "coverage": "Land and seabed. Stop at zoom 10 over water: above it many sea tiles are flat 0 and some are wrong by kilometers (Gulf of Mexico). In Greenland and Antarctica zoom 5 to 9, and in places 10 and more, show the rock below the ice, up to 3.5 km too low: use mapterhorn-terrain or height.png there.",
+    "source": "Mapzen mix of SRTM, GMTED2010, 3DEP, EU-DEM, ArcticDEM and others; ETOPO1 at sea. Not updated since about 2018.",
+    "licence": "Mix of public domain and attribution licences", "licenceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "attribution": "Terrain Tiles by Mapzen, on AWS Open Data. ArcticDEM terrain data DEM(s) were created from DigitalGlobe, Inc., imagery and funded under National Science Foundation awards 1043681, 1559691, and 1542736; Australia terrain data © Commonwealth of Australia (Geoscience Australia) 2017; Austria terrain data © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich; Canada terrain data contains information licensed under the Open Government Licence – Canada; Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers; Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration; Mexico terrain data source: INEGI, Continental relief, 2016; New Zealand terrain data Copyright 2011 Crown copyright (c) Land Information New Zealand and the New Zealand Government (All rights reserved); Norway terrain data © Kartverket; United Kingdom terrain data © Environment Agency copyright and/or database right 2015. All rights reserved; United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.",
+    "terms": "Open data bucket, no key, no uptime promise.", "termsUrl": "https://registry.opendata.aws/terrain-tiles/", "cors": true, "tested": "2026-12-23"
+  },
+  {
+    "id": "mapterhorn-imagery", "kind": "imagery", "url": "https://tiles.mapterhorn.com/imagery/{z}/{x}/{y}.webp",
+    "minzoom": 0, "maxzoom": 13, "tileSize": 512, "projection": "EPSG:3857", "encoding": "rgb",
+    "coverage": "World. Zoom 0 to 6 is NASA Blue Marble, zoom 7 to 13 is Sentinel-2 (10 m), up to zoom 17 in Switzerland. Open sea can be missing (404) at high zoom: keep the parent tile.",
+    "source": "Copernicus Sentinel-2 cloudless mosaics, NASA Blue Marble Next Generation, SWISSIMAGE",
+    "licence": "Copernicus Sentinel data: free, full and open; NASA: public domain; swisstopo: open government data", "licenceUrl": "https://mapterhorn.com/attribution",
+    "attribution": "Mapterhorn. Contains modified Copernicus Sentinel data. NASA Earth Observatory. © swisstopo",
+    "terms": "Commercial and non-commercial use of the endpoint allowed, caching allowed, no rate limit now, no uptime promise.",
+    "termsUrl": "https://mapterhorn.com/faq", "cors": true, "tested": "2026-12-23"
+  },
+  {
+    "id": "usgs-imagery", "kind": "imagery", "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+    "minzoom": 0, "maxzoom": 16, "tileSize": 256, "projection": "EPSG:3857", "encoding": "rgb",
+    "coverage": "United States only: aerial photographs, about 2 m for each pixel at zoom 16. 404 elsewhere at high zoom.",
+    "source": "USGS The National Map (NAIP and others)", "licence": "Public domain",
+    "licenceUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+    "attribution": "Map services and data available from U.S. Geological Survey, National Geospatial Program.",
+    "terms": "No restrictions, credit asked. Note the order {z}/{y}/{x}.",
+    "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map", "cors": true, "tested": "2026-12-23"
+  },
+  {
+    "id": "eox-s2cloudless-2016", "kind": "imagery", "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+    "minzoom": 0, "maxzoom": 14, "tileSize": 256, "projection": "EPSG:3857", "encoding": "rgb",
+    "coverage": "World, 10 m. Older and darker than mapterhorn-imagery: a reserve. The editions of 2018 and later are non-commercial and must not be used here.",
+    "source": "Sentinel-2 cloudless 2016 by EOX", "licence": "CC BY 4.0 (this edition only)", "licenceUrl": "https://cloudless.eox.at/license-non-commercial",
+    "attribution": "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017)",
+    "terms": "Fair use, no uptime promise. Do not resell or redistribute the raw tiles as a dataset. Link back to EOX. Note the order {z}/{y}/{x}.",
+    "termsUrl": "https://cloudless.eox.at/documentation/faq", "cors": true, "tested": "2026-12-23"
+  },
+  {
+    "id": "gibs-land-500m", "kind": "imagery", "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Combined_L3_Nadir-BRDF_Daily/default/{time}/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg",
+    "minzoom": 0, "maxzoom": 8, "tileSize": 256, "projection": "EPSG:3857", "encoding": "rgb", "time": "YYYY-MM-DD in UTC. Start with the day before yesterday: a newer day can be empty",
+    "coverage": "Land, 500 m, a cloud-corrected picture for each day. Grey (128,128,128) is no data. Same source as color.jpg.",
+    "source": "MODIS on Terra and Aqua, MCD43A4", "licence": "CC0 (NASA data)", "licenceUrl": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance",
+    "attribution": "We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).",
+    "terms": "Open, credit asked.", "termsUrl": "https://nasa-gibs.github.io/gibs-api-docs/", "cors": true, "tested": "2026-12-23"
+  },
+  {
+    "id": "gibs-blue-marble-relief", "kind": "imagery", "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg",
+    "minzoom": 0, "maxzoom": 8, "tileSize": 256, "projection": "EPSG:3857", "encoding": "rgb",
+    "coverage": "World with a drawn seabed, 500 m, year 2004. The shading is part of the picture.",
+    "source": "NASA Blue Marble Next Generation", "licence": "Public domain (NASA)", "licenceUrl": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance",
+    "attribution": "We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).",
+    "terms": "Open, credit asked.", "termsUrl": "https://nasa-gibs.github.io/gibs-api-docs/", "cors": true, "tested": "2026-12-23"
+  },
+  {
+    "id": "gibs-night-daily", "kind": "night", "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA20_GapFilled_BRDF_Corrected_DayNightBand_Radiance/default/{time}/GoogleMapsCompatible_Level8/{z}/{y}/{x}.png",
+    "minzoom": 0, "maxzoom": 8, "tileSize": 256, "projection": "EPSG:3857", "encoding": "grey ramp, 0 to 38 nW/(cm2 sr), no data is transparent: https://gibs.earthdata.nasa.gov/colormaps/v1.3/VIIRS_DayNightBand_At_Sensor_Radiance.xml",
+    "time": "YYYY-MM-DD in UTC. Start with the day before yesterday: a newer day can be empty", "coverage": "City lights of each night, 500 m. Same source as night.jpg.",
+    "source": "VIIRS on NOAA-20, VJ146A2 (Black Marble)", "licence": "CC0 (NASA data)", "licenceUrl": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance",
+    "attribution": "We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).",
+    "terms": "Open, credit asked.", "termsUrl": "https://nasa-gibs.github.io/gibs-api-docs/", "cors": true, "tested": "2026-12-23"
+  },
+  {
+    "id": "gibs-today", "kind": "live", "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA20_CorrectedReflectance_TrueColor/default/{time}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpeg",
+    "minzoom": 0, "maxzoom": 9, "tileSize": 256, "projection": "EPSG:3857", "encoding": "rgb", "time": "YYYY-MM-DD in UTC. The day of yesterday is complete; today fills up during the day.",
+    "coverage": "The whole Earth with its clouds, one picture a day, 250 m.",
+    "source": "VIIRS on NOAA-20", "licence": "CC0 (NASA data)", "licenceUrl": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance",
+    "attribution": "We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).",
+    "terms": "Open, credit asked.", "termsUrl": "https://nasa-gibs.github.io/gibs-api-docs/", "cors": true, "tested": "2026-12-23"
+  },
+  {
+    "id": "gibs-goes-east", "kind": "live", "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/GOES-East_ABI_GeoColor/default/default/GoogleMapsCompatible_Level7/{z}/{y}/{x}.png",
+    "minzoom": 0, "maxzoom": 7, "tileSize": 256, "projection": "EPSG:3857", "encoding": "rgba", "time": "The newest picture; a new one each 10 minutes. For a fixed time write YYYY-MM-DDTHH:MM:00Z in place of the second 'default'.",
+    "coverage": "The Americas and the Atlantic with live clouds, from geostationary orbit.",
+    "source": "NOAA GOES-East, ABI GeoColor", "licence": "NOAA data, open to the public, can be used as desired", "licenceUrl": "https://registry.opendata.aws/noaa-goes/",
+    "attribution": "NOAA GOES-East. We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).",
+    "terms": "Open, credit asked.", "termsUrl": "https://nasa-gibs.github.io/gibs-api-docs/", "cors": true, "tested": "2026-12-23"
+  },
+  {
+    "id": "gibs-goes-west", "kind": "live", "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/GOES-West_ABI_GeoColor/default/default/GoogleMapsCompatible_Level7/{z}/{y}/{x}.png",
+    "minzoom": 0, "maxzoom": 7, "tileSize": 256, "projection": "EPSG:3857", "encoding": "rgba", "time": "The newest picture; a new one each 10 minutes. For a fixed time write YYYY-MM-DDTHH:MM:00Z in place of the second 'default'.",
+    "coverage": "The Pacific and western North America with live clouds, from geostationary orbit.",
+    "source": "NOAA GOES-West, ABI GeoColor", "licence": "NOAA data, open to the public, can be used as desired", "licenceUrl": "https://registry.opendata.aws/noaa-goes/",
+    "attribution": "NOAA GOES-West. We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).",
+    "terms": "Open, credit asked.", "termsUrl": "https://nasa-gibs.github.io/gibs-api-docs/", "cors": true, "tested": "2026-12-23"
+  },
+  {
+    "id": "gibs-himawari", "kind": "live", "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/Himawari_AHI_Band13_Clean_Infrared/default/default/GoogleMapsCompatible_Level6/{z}/{y}/{x}.png",
+    "minzoom": 0, "maxzoom": 6, "tileSize": 256, "projection": "EPSG:3857", "encoding": "rgba", "time": "The newest picture; a new one each 10 minutes. For a fixed time write YYYY-MM-DDTHH:MM:00Z in place of the second 'default'.",
+    "coverage": "East Asia, Australia and the western Pacific with live clouds, day and night. Infrared in false color: grey is warm, bright colors are the high cold cloud tops.",
+    "source": "JMA Himawari-9, AHI band 13", "licence": "JMA data, which NOAA distributes freely and openly to the public; credit asked", "licenceUrl": "https://registry.opendata.aws/noaa-himawari/",
+    "attribution": "JMA Himawari-9, distributed by NOAA. We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).",
+    "terms": "Open, credit asked.", "termsUrl": "https://nasa-gibs.github.io/gibs-api-docs/", "cors": true, "tested": "2026-12-23"
+  }
+]

@@ -1,0 +1,3628 @@
+{
+ "group": "wireless",
+ "asOf": "2026-12-23",
+ "items": [
+  {
+   "id": "spark-gap-telegraphy",
+   "name": "Spark-gap telegraphy",
+   "generation": 1,
+   "from": 1898,
+   "to": 1940,
+   "family": "longwave",
+   "medium": "radio-hf",
+   "what": "The first working radio. An electric spark made a burst of radio waves, and an operator keyed the bursts as Morse code.",
+   "how": "A high voltage jumps across a gap and makes a tuned circuit and an antenna ring like a struck bell. Each spark gives a short wave train that dies away fast. A dying wave spreads over many frequencies, so one spark station disturbs all its neighbors. That is why a steady wave replaced the spark.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Smallest set still allowed after the ban: input power below",
+      "value": 300,
+      "unit": "W"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Lord Kelvin, the physicist, sent the first paid radio message on June 3, 1898. He insisted on paying one shilling a message, to show that radio was ready for business. One of his messages that day says that it was \"commercially paid\".",
+     "ref": 0
+    },
+    {
+     "text": "The spark did not fade away: a treaty banned it. The 1927 rules closed the spark stations in steps, and from January 1, 1940 only small sets under 300 watts could stay.",
+     "ref": 1
+    }
+   ],
+   "links": {
+    "earlier": [
+     "electric-telegraph"
+    ],
+    "later": [
+     "alternator-longwave",
+     "hf-shortwave"
+    ],
+    "instead": [
+     "submarine-telegraph-cable"
+    ],
+    "madeOf": [
+     "morse-code"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Alum Bay, Isle of Wight",
+     "lat": 50.66,
+     "lon": -1.58,
+     "why": "Marconi station here sent the first paid radio message in 1898"
+    }
+   ],
+   "look": "A small wooden hut beside one very tall mast that is made of ship spars, with stay ropes and one long wire. Inside, two brass balls on glass or ebonite rods with a bright blue-white spark between them.",
+   "refs": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "alternator-longwave",
+   "name": "Alternator longwave station",
+   "generation": 2,
+   "from": 1918,
+   "to": 1960,
+   "family": "longwave",
+   "medium": "radio-hf",
+   "what": "A radio station that makes its wave with a spinning machine, not with electronics. The first one of full size ran in New Jersey in 1918. Grimeton in Sweden sent telegrams to America this way until 1960.",
+   "how": "A motor turns a steel wheel with many slots in its edge. The teeth and the slots pass a coil with a strong magnetic field and make the field rise and fall. This makes alternating current directly at the radio frequency. The wave is about 17 km long. Such a long wave follows the curve of the Earth, so one station can reach another continent by day and by night.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Frequency",
+      "value": 17.2,
+      "unit": "kHz"
+     },
+     {
+      "name": "Speed of the wheel",
+      "value": 2115,
+      "unit": "rpm"
+     },
+     {
+      "name": "Power",
+      "value": 200,
+      "unit": "kW"
+     },
+     {
+      "name": "Height of each of the six towers",
+      "value": 127,
+      "unit": "m"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "A steel wheel, not a tube or a transistor, makes this radio wave. It turns 2,115 times a minute.",
+     "ref": 2
+    },
+    {
+     "text": "The machine from 1924 still works. A friends association starts it on a few days of the year, and it sends a Christmas telegram on the morning of December 24.",
+     "ref": 3
+    }
+   ],
+   "links": {
+    "earlier": [
+     "spark-gap-telegraphy"
+    ],
+    "later": [
+     "vlf-submarine-radio",
+     "longwave-time-signal",
+     "hf-shortwave"
+    ],
+    "instead": [
+     "hf-shortwave",
+     "submarine-telegraph-cable"
+    ],
+    "madeOf": [
+     "morse-code"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Grimeton Radio Station, Sweden",
+     "lat": 57.11,
+     "lon": 12.4,
+     "why": "World Heritage site with the last working alternator transmitter"
+    }
+   ],
+   "look": "A row of six equal steel lattice towers, 127 m high, each with a wide crossbar like a capital T, with wires from tower to tower. Beside them stands a low, pale building in a classical style.",
+   "refs": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "hf-shortwave",
+   "name": "Shortwave radio",
+   "generation": 2,
+   "from": 1926,
+   "to": null,
+   "family": "skywave",
+   "medium": "radio-hf",
+   "what": "Radio that travels around the world because the upper air bends it back to the ground. It carried telegrams and calls between continents, and ships, aircraft and armies still use it.",
+   "how": "Sunlight makes a layer of charged gas high in the air, the ionosphere. It turns waves of 3 to 30 MHz back to Earth. The ground sends them up again, so the signal goes in jumps. The layer changes with the hour and the season, so operators change frequency during the day, and a strong solar flare can black out the whole sunlit side of Earth at once.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Bodmin beam station: length of the antenna rows",
+      "value": 800,
+      "unit": "m"
+     },
+     {
+      "name": "Bodmin beam station: height of the masts",
+      "value": 84,
+      "unit": "m"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Shortwave almost killed the undersea cable companies. British beam stations opened in 1926 and 1927 with much lower prices. The government then joined cable and radio in one company, because only cable gave \"absolute certainty and secrecy\".",
+     "ref": 6
+    },
+    {
+     "text": "From 1976 to 1989 a tapping noise, ten taps a second, disturbed shortwave all over the world. Listeners named it the Russian Woodpecker. It came from a large Soviet station near Chernobyl.",
+     "ref": 7
+    },
+    {
+     "text": "Shortwave came back for the stock market. In 2018 a blog traced shortwave antennas near Chicago that point at Europe and have microwave links to the futures exchange.",
+     "ref": 8
+    }
+   ],
+   "links": {
+    "earlier": [
+     "alternator-longwave",
+     "spark-gap-telegraphy"
+    ],
+    "later": [
+     "geostationary-relay",
+     "meteor-burst",
+     "troposcatter",
+     "moon-relay"
+    ],
+    "instead": [
+     "submarine-telegraph-cable",
+     "geostationary-relay"
+    ],
+    "madeOf": [
+     "vacuum-tube"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Duga antenna near Chernobyl",
+     "lat": 51.31,
+     "lon": 30.07,
+     "why": "The giant receiver of the Russian Woodpecker still stands"
+    },
+    {
+     "name": "West Chicago, Illinois",
+     "lat": 41.88,
+     "lon": -88.2,
+     "why": "Trading firms use shortwave antennas near here"
+    }
+   ],
+   "look": "A long straight row of thin steel masts with a curtain of wires between them, like a very large fence. The curtain is much wider than it is high and faces one far country.",
+   "refs": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "vlf-submarine-radio",
+   "name": "VLF submarine radio",
+   "generation": 2,
+   "from": 1943,
+   "to": null,
+   "family": "longwave",
+   "medium": "radio-hf",
+   "what": "Giant shore stations that send short text messages to submarines below the surface. The German Navy ran one from 1943. Jim Creek in the state of Washington was the strongest radio station in the world when it opened in 1953.",
+   "how": "Seawater swallows short radio waves at once. A wave of 10 km or more goes about 20 m deep. The antenna must be very large, and even then the signal is too slow for voice. The link goes one way only, because a submarine cannot carry such an antenna.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Frequency of Jim Creek",
+      "value": 24.8,
+      "unit": "kHz"
+     },
+     {
+      "name": "Highest power of Jim Creek",
+      "value": 1200,
+      "unit": "kW"
+     },
+     {
+      "name": "Depth in seawater",
+      "value": 20,
+      "unit": "m"
+     },
+     {
+      "name": "Longest cable of the antenna",
+      "value": 2652,
+      "unit": "m"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The antenna at Jim Creek is a valley. Ten steel and copper cables, each 1.7 to 2.7 km long, hang from one mountain to the other.",
+     "ref": 16
+    },
+    {
+     "text": "The radio wave goes around the world but only about 20 m into the sea. The submarine must come near the surface to listen, and it cannot answer on the same radio.",
+     "ref": 16
+    }
+   ],
+   "links": {
+    "earlier": [
+     "alternator-longwave"
+    ],
+    "later": [
+     "elf-submarine-radio"
+    ],
+    "instead": [
+     "elf-submarine-radio"
+    ],
+    "madeOf": [
+     "vacuum-tube"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Jim Creek, Washington",
+     "lat": 48.2,
+     "lon": -121.92,
+     "why": "Cables from mountain to mountain"
+    },
+    {
+     "name": "Kalbe, Germany",
+     "lat": 52.67,
+     "lon": 11.42,
+     "why": "Site of the German Navy station Goliath, in service from 1943"
+    }
+   ],
+   "look": "A green valley with towers along both ridges and ten long cables that sag from side to side in a zigzag, like the strings of a giant hammock. One small white building stands on the valley floor.",
+   "refs": [
+    16,
+    106
+   ]
+  },
+  {
+   "id": "mobile-radio-telephone",
+   "name": "Car telephone (0G)",
+   "generation": 2,
+   "from": 1946,
+   "to": 1989,
+   "family": "cellular",
+   "medium": "cellular",
+   "what": "The first public telephone for cars. One tall transmitter served a whole city, and an operator connected each call by hand.",
+   "how": "The car had a radio set in the trunk and a handset under the dashboard. One strong transmitter covered the city, and several receivers listened for the weaker cars. Each call took one radio channel over the whole area. Nobody nearby could use that channel again, and this limit led to the idea of small cells.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Calls at one time in one city (1946)",
+      "value": 3,
+      "unit": "calls"
+     },
+     {
+      "name": "Weight of the set in the car",
+      "value": 36,
+      "unit": "kg"
+     },
+     {
+      "name": "Price of a month (1946)",
+      "value": 15,
+      "unit": "US dollars"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The first car telephone weighed 80 pounds (36 kg). It took so much power that the headlights went dim during a call.",
+     "ref": 11
+    },
+    {
+     "text": "Even after an upgrade in the 1960s, New York City had only 12 channels for 2,000 subscribers. They usually waited 30 minutes to place a call.",
+     "ref": 11
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "cellular-1g"
+    ],
+    "instead": [],
+    "madeOf": [
+     "vacuum-tube"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "St. Louis, Missouri",
+     "lat": 38.63,
+     "lon": -90.2,
+     "why": "First car telephone call of the service, June 17, 1946"
+    }
+   ],
+   "look": "A 1940s sedan with an open trunk that is full of metal boxes with tubes, a black handset under the dashboard and one thin whip antenna on the roof.",
+   "refs": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "microwave-relay",
+   "name": "Microwave relay chain",
+   "generation": 2,
+   "from": 1947,
+   "to": 1999,
+   "family": "relay",
+   "medium": "microwave",
+   "what": "A chain of towers that pass a narrow radio beam from hilltop to hilltop. In the United States it carried network television and most long-distance calls before fiber.",
+   "how": "Microwaves travel in a straight line, like light. The Earth is round, so each tower must stand in view of the next one, about 40 km away. Every station receives the weak beam, makes it strong and sends it on at a different frequency. A new frequency is necessary, or the station would hear itself.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 1,
+    "hopKm": 40,
+    "other": [
+     {
+      "name": "Longest usual step of the TD-2 system",
+      "value": 48,
+      "unit": "km"
+     },
+     {
+      "name": "Broadband channels on one TD-2 route",
+      "value": 12,
+      "unit": "channels"
+     },
+     {
+      "name": "First New York to Chicago route: number of steps",
+      "value": 34,
+      "unit": "steps"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Television, not the telephone, filled the first chains. In 1951 Bell expected more than 20,000 channel miles by the end of the year, two thirds of them for television.",
+     "ref": 13
+    },
+    {
+     "text": "When trading firms built the fastest links between Chicago and New York in 2011 and 2012, they went back to this old method. AT&T had opened its own chain of 34 steps between the two cities in 1949.",
+     "ref": 14
+    }
+   ],
+   "links": {
+    "earlier": [
+     "coaxial-cable"
+    ],
+    "later": [
+     "microwave-trading",
+     "optical-fiber",
+     "passive-reflector",
+     "troposcatter"
+    ],
+    "instead": [
+     "coaxial-cable",
+     "passive-reflector",
+     "troposcatter"
+    ],
+    "madeOf": [
+     "vacuum-tube",
+     "passive-reflector"
+    ],
+    "usedBy": [
+     "cellular-1g"
+    ]
+   },
+   "places": [
+    {
+     "name": "AT&T Long Lines Building, New York",
+     "lat": 40.72,
+     "lon": -74.01,
+     "why": "A tower without windows, built for the long-distance switches of AT&T"
+    }
+   ],
+   "look": "A square steel tower on a bare hill, with a wide platform on top and four large horn antennas like upside-down sugar scoops. A windowless concrete block stands at the foot.",
+   "refs": [
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "troposcatter",
+   "name": "Troposcatter",
+   "generation": 3,
+   "from": 1955,
+   "to": null,
+   "family": "skywave",
+   "medium": "troposcatter",
+   "what": "A radio link that sends a very strong beam at the horizon and catches the tiny part that the air scatters back down. It crossed 300 km of ice or sea without a station between. Armies still use it.",
+   "how": "The lower air is never smooth. Small differences in heat and moisture scatter a very small part of a radio beam. A strong transmitter and a very large antenna light up a volume of air above the horizon. A second large antenna, far beyond the horizon, looks at the same volume and collects the weak rest.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 1,
+    "hopKm": 320,
+    "other": [
+     {
+      "name": "Longest step of ACE High",
+      "value": 402,
+      "unit": "km"
+     },
+     {
+      "name": "Length of ACE High, Norway to Turkey",
+      "value": 13358,
+      "unit": "km"
+     },
+     {
+      "name": "Scatter links in ACE High",
+      "value": 49,
+      "unit": "links"
+     },
+     {
+      "name": "Largest White Alice antennas",
+      "value": 37,
+      "unit": "m"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The plan for White Alice in Alaska gave each far station six people and one 25 kW generator. The real stations needed 20 people and 120 to 180 kW. The first phase, planned at $38 million, cost $113 million.",
+     "ref": 18
+    },
+    {
+     "text": "NATO's ACE High network used frequencies that the first British cell phone networks needed in 1985. Before that, people in Kent could tune a television above channel 68 and hear the military link as whistles.",
+     "ref": 19
+    },
+    {
+     "text": "The official record has two stories for the name White Alice. In one, \"Alice White\" was already a film actress, so the planners swapped the words.",
+     "ref": 18
+    }
+   ],
+   "links": {
+    "earlier": [
+     "microwave-relay",
+     "hf-shortwave"
+    ],
+    "later": [
+     "geostationary-relay"
+    ],
+    "instead": [
+     "microwave-relay",
+     "geostationary-relay",
+     "meteor-burst"
+    ],
+    "madeOf": [
+     "vacuum-tube"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Anvil Mountain, Nome, Alaska",
+     "lat": 64.56,
+     "lon": -165.37,
+     "why": "Four White Alice antennas still stand above the town"
+    },
+    {
+     "name": "Stenigot, Lincolnshire",
+     "lat": 53.33,
+     "lon": -0.12,
+     "why": "Dishes of the ACE High network lay here on the ground"
+    }
+   ],
+   "look": "Pairs of huge curved steel walls, like drive-in cinema screens that lean forward, up to 37 m high. A small feed horn on a mast stands in front of each wall, and low huts stand between them in the snow.",
+   "refs": [
+    18,
+    19,
+    20,
+    107,
+    108
+   ]
+  },
+  {
+   "id": "passive-reflector",
+   "name": "Passive microwave reflector",
+   "generation": 3,
+   "from": 1956,
+   "to": 1999,
+   "family": "relay",
+   "medium": "microwave",
+   "what": "A flat metal wall on a mountain that turns a microwave beam into the next valley. It is a relay station with no radio in it.",
+   "how": "The panel works like a mirror, so it must be very flat and must not bend in the wind. The larger the panel, the narrower and stronger the beam that leaves it. For a sharp turn one panel is enough. For an almost straight path, two panels work like a periscope.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Largest standard panel",
+      "value": 223,
+      "unit": "m2"
+     },
+     {
+      "name": "Gain of the largest panel at 6.175 GHz",
+      "value": 120.48,
+      "unit": "dB"
+     },
+     {
+      "name": "Electric power used",
+      "value": 0,
+      "unit": "W"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "It needs no power, no road and almost no visits. One example from 1969 sent 600 phone calls around a mountain with two bare metal panels. A road to a normal station could cost $40,000 a mile.",
+     "ref": 17
+    },
+    {
+     "text": "The maker of thousands of these panels began in an aircraft repair shop. A power company in Montana needed a wall that stays flat in the wind, and its engineer had a brother who repaired airplanes.",
+     "ref": 15
+    },
+    {
+     "text": "Western Union turned the idea on its side. The antenna lay on the roof and pointed straight up at a tilted metal sheet on the tower. Engineers called it a flyswatter.",
+     "ref": 15
+    }
+   ],
+   "links": {
+    "earlier": [
+     "microwave-relay"
+    ],
+    "later": [
+     "optical-fiber"
+    ],
+    "instead": [
+     "microwave-relay",
+     "troposcatter"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "microwave-relay"
+    ]
+   },
+   "places": [
+    {
+     "name": "Hoover Dam",
+     "lat": 36.02,
+     "lon": -114.74,
+     "why": "A panel on the canyon rim turns the beam down to the power plant"
+    },
+    {
+     "name": "Seligman, Arizona",
+     "lat": 35.33,
+     "lon": -112.88,
+     "why": "An old panel looks over the cemetery"
+    }
+   ],
+   "look": "A plain flat billboard with no picture, about as high as a four-story house, on a frame of steel legs on a bare slope. It leans a little and faces nothing that you can see.",
+   "refs": [
+    15,
+    17
+   ]
+  },
+  {
+   "id": "echo-balloon",
+   "name": "Echo balloon satellite",
+   "generation": 3,
+   "from": 1960,
+   "to": 1968,
+   "family": "satellite",
+   "medium": "satellite-leo",
+   "what": "A shiny balloon in orbit, 30 m wide, that reflected radio signals. People could see it move across the night sky.",
+   "how": "Echo had no amplifier. Its metal skin reflected a radio wave in all directions, and only a very small part came back to Earth. The ground needed a strong transmitter and a very quiet receiver. Because it was only a mirror, any station could use it at any frequency.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Diameter",
+      "value": 30.48,
+      "unit": "m"
+     },
+     {
+      "name": "Thickness of the skin",
+      "value": 0.0127,
+      "unit": "mm"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The satellite was thinner than a hair: 0.0127 mm of plastic film with a metal coat, 30 m across. It stayed up for almost eight years.",
+     "ref": 21
+    },
+    {
+     "text": "The horn antenna for Echo later found the echo of the Big Bang. E. A. Ohm, who described its receiver, had already measured 3.3 K too much noise. The famous pigeons in the horn were not the cause: when they were gone, the noise fell only a little.",
+     "ref": 22
+    }
+   ],
+   "links": {
+    "earlier": [
+     "moon-relay"
+    ],
+    "later": [
+     "telstar",
+     "geostationary-relay"
+    ],
+    "instead": [
+     "moon-relay",
+     "telstar"
+    ],
+    "madeOf": [],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Horn antenna, Holmdel, New Jersey",
+     "lat": 40.39,
+     "lon": -74.18,
+     "why": "Built for Echo, then used to find the cosmic background"
+    }
+   ],
+   "look": "A perfect mirror ball as high as a ten-story house, with thin seams like a beach ball and nothing attached to it. On the ground, a wooden and aluminum horn as large as a truck.",
+   "refs": [
+    21,
+    22
+   ]
+  },
+  {
+   "id": "moon-relay",
+   "name": "Moon relay",
+   "generation": 3,
+   "from": 1960,
+   "to": 1965,
+   "family": "skywave",
+   "medium": "microwave",
+   "what": "A US Navy link that used the Moon as a mirror. It carried messages between Washington and Hawaii before useful satellites existed.",
+   "how": "A large dish in Maryland sent radio waves at the Moon. The rough ground of the Moon threw a very small part back, and a dish in Hawaii caught it. The path is about 750,000 km long, so each message was about two and a half seconds late. It did not depend on the ionosphere, so solar storms did not stop it.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Diameter of each dish",
+      "value": 26,
+      "unit": "m"
+     },
+     {
+      "name": "Hours of use in a day, at most",
+      "value": 8,
+      "unit": "h"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "It worked only while the Moon was up in both Maryland and Hawaii, four to eight hours a day.",
+     "ref": 23
+    },
+    {
+     "text": "The first picture over the Moon in January 1960 was a pin-up photo that the Navy history calls a \"moon maiden\". A more suitable picture for the press came second.",
+     "ref": 23
+    },
+    {
+     "text": "US security agencies did not allow coded messages on the link, because \"all the world could hear it\". Shortwave radio had carried coded messages in public for years.",
+     "ref": 23
+    }
+   ],
+   "links": {
+    "earlier": [
+     "hf-shortwave"
+    ],
+    "later": [
+     "echo-balloon",
+     "geostationary-relay",
+     "telstar"
+    ],
+    "instead": [
+     "hf-shortwave"
+    ],
+    "madeOf": [],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Opana, Oahu, Hawaii",
+     "lat": 21.68,
+     "lon": -158.01,
+     "why": "One of the two Navy sites in Hawaii"
+    },
+    {
+     "name": "Cheltenham, Maryland",
+     "lat": 38.74,
+     "lon": -76.84,
+     "why": "Receiver for the messages from Hawaii"
+    }
+   ],
+   "look": "One 26 m steel dish on a heavy turning mount that follows the rising Moon. Draw the Moon itself as the relay station, with the beam up and the weak echo down.",
+   "refs": [
+    23
+   ]
+  },
+  {
+   "id": "telstar",
+   "name": "Telstar",
+   "generation": 3,
+   "from": 1962,
+   "to": 1963,
+   "family": "satellite",
+   "medium": "satellite-meo",
+   "what": "The first satellite that received television from one continent and sent it on to another with its own amplifier. It worked for about seven months.",
+   "how": "Telstar received the weak signal, made it stronger and sent it back at a different frequency. It moved across the sky, so large antennas on both sides of the ocean had to follow it. A link was possible only while both stations saw it. This problem is the reason for the fixed orbit that came next.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Mass",
+      "value": 77,
+      "unit": "kg"
+     },
+     {
+      "name": "Lowest point of the orbit",
+      "value": 952,
+      "unit": "km"
+     },
+     {
+      "name": "Highest point of the orbit",
+      "value": 5933,
+      "unit": "km"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "An American nuclear bomb ruined an American satellite. A test in space one day before the launch in July 1962 left far more radiation than anybody expected, and it broke transistors in Telstar.",
+     "ref": 24
+    },
+    {
+     "text": "Engineers on the ground found a way around the damage and got it to work again. It failed for good in February 1963.",
+     "ref": 24
+    }
+   ],
+   "links": {
+    "earlier": [
+     "echo-balloon",
+     "moon-relay"
+    ],
+    "later": [
+     "geostationary-relay",
+     "o3b-meo"
+    ],
+    "instead": [
+     "echo-balloon"
+    ],
+    "madeOf": [
+     "transistor",
+     "solar-cell",
+     "vacuum-tube"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Andover, Maine",
+     "lat": 44.63,
+     "lon": -70.7,
+     "why": "American ground station"
+    },
+    {
+     "name": "Pleumeur-Bodou, France",
+     "lat": 48.79,
+     "lon": -3.52,
+     "why": "French ground station that received the first pictures"
+    },
+    {
+     "name": "Goonhilly, Cornwall",
+     "lat": 50.05,
+     "lon": -5.18,
+     "why": "British ground station"
+    }
+   ],
+   "look": "A ball less than one meter wide with many flat faces, dark solar panels on most of them and a belt of small square openings around the middle.",
+   "refs": [
+    24,
+    25
+   ]
+  },
+  {
+   "id": "deep-space-network",
+   "name": "Deep Space Network",
+   "generation": 3,
+   "from": 1963,
+   "to": null,
+   "family": "tracking",
+   "medium": "microwave",
+   "what": "Three groups of very large dishes that talk to spacecraft far from Earth. They stand in California, Spain and Australia, so that one of them always faces each spacecraft.",
+   "how": "The sites are about 120 degrees apart around the globe. As the Earth turns, one site hands the spacecraft to the next. The signal of a far spacecraft is extremely weak, so the dish must be large and its receiver very cold. Several dishes can work together as one larger antenna.",
+   "specs": {
+    "bitrate": {
+     "value": 160,
+     "counts": "science data in real time from one Voyager spacecraft",
+     "year": 2002
+    },
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Largest dish at each site",
+      "value": 70,
+      "unit": "m"
+     },
+     {
+      "name": "Distance to Voyager 2 in 2020",
+      "value": 18.8,
+      "unit": "billion km"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Only one antenna on Earth can give orders to Voyager 2: the 70 m dish at Canberra. In 1989 the spacecraft flew over the north pole of Neptune, which bent its path to the south. When the dish closed for repairs in March 2020, nobody could send it an order for months.",
+     "ref": 26
+    },
+    {
+     "text": "For Neptune in 1989, NASA borrowed a radio telescope. The 27 dishes of the Very Large Array in New Mexico joined the large dish in California and almost tripled the signal.",
+     "ref": 27
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "laser-crosslink"
+    ],
+    "instead": [],
+    "madeOf": [
+     "atomic-clock"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Goldstone, California",
+     "lat": 35.43,
+     "lon": -116.89,
+     "why": "American site"
+    },
+    {
+     "name": "Canberra Complex, Australia",
+     "lat": -35.4,
+     "lon": 148.98,
+     "why": "The only site that can command Voyager 2"
+    },
+    {
+     "name": "Madrid Complex, Spain",
+     "lat": 40.43,
+     "lon": -4.25,
+     "why": "European site"
+    }
+   ],
+   "look": "A white dish 70 m wide, about as wide as a soccer field, on a round concrete base as large as a house. Three white cones stand in the middle of the dish, and small dishes around it show the scale.",
+   "refs": [
+    26,
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "id": "longwave-time-signal",
+   "name": "Longwave time signal",
+   "generation": 3,
+   "from": 1965,
+   "to": null,
+   "family": "time",
+   "medium": "radio-hf",
+   "what": "Radio stations that send the time as a code. Clocks that \"set themselves\" listen to them, such as WWVB in the United States and DCF77 in Germany. WWVB went on the air in 1963 and has sent its code since 1965.",
+   "how": "The station lowers and raises its power once a second. The length of each pause is one bit, and one minute of bits gives the time and the date. The wave is about 5 km long and goes through walls and over the horizon. Reception is best at night, so most clocks set themselves while you sleep.",
+   "specs": {
+    "bitrate": {
+     "value": 1,
+     "counts": "the whole station WWVB",
+     "year": 1965
+    },
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Frequency of WWVB",
+      "value": 60,
+      "unit": "kHz"
+     },
+     {
+      "name": "Power of WWVB",
+      "value": 70,
+      "unit": "kW"
+     },
+     {
+      "name": "Frequency of DCF77",
+      "value": 77.5,
+      "unit": "kHz"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Bad soil made a good station. Its engineers chose the field in Colorado because the alkaline ground conducts very well. Its strong transmitters came second-hand from US Navy stations in Virginia, Scotland and Iceland.",
+     "ref": 30
+    },
+    {
+     "text": "The United States, Britain and Japan all send their time on 60 kHz, each with its own code. A clock must know which country it is in.",
+     "ref": 31
+    },
+    {
+     "text": "The makers of DCF77 call it the most varied radio program in the world: it never repeats anything. It runs station clocks and traffic lights in Germany.",
+     "ref": 32
+    }
+   ],
+   "links": {
+    "earlier": [
+     "alternator-longwave"
+    ],
+    "later": [
+     "gps"
+    ],
+    "instead": [
+     "gps",
+     "ntp"
+    ],
+    "madeOf": [
+     "atomic-clock"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "WWVB, Fort Collins, Colorado",
+     "lat": 40.68,
+     "lon": -105.04,
+     "why": "American time station"
+    },
+    {
+     "name": "DCF77, Mainflingen, Germany",
+     "lat": 50.02,
+     "lon": 9.01,
+     "why": "German time station"
+    }
+   ],
+   "look": "Four thin masts at the corners of a wide field, with a flat net of wires between their tops like a table without legs, and one wire down to a small hut in the middle.",
+   "refs": [
+    30,
+    31,
+    32,
+    33
+   ]
+  },
+  {
+   "id": "geostationary-relay",
+   "name": "Geostationary satellite",
+   "generation": 3,
+   "from": 1965,
+   "to": null,
+   "family": "satellite",
+   "medium": "satellite-geo",
+   "what": "A satellite that turns with the Earth and so stands still in the sky. A fixed dish can use it all day, and one satellite covers about a third of the globe.",
+   "how": "At a height of 35,786 km over the equator, one orbit takes as long as one turn of the Earth. The dish on the ground never has to move. The price is distance: a signal needs about a quarter of a second to go up and down. That is fine for television, but people notice it in a phone call.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 1,
+    "hopKm": 35786,
+    "other": [
+     {
+      "name": "Intelsat I: phone circuits",
+      "value": 240,
+      "unit": "circuits"
+     },
+     {
+      "name": "Mass of Syncom 3",
+      "value": 39,
+      "unit": "kg"
+     },
+     {
+      "name": "Planned life of Intelsat I",
+      "value": 18,
+      "unit": "months"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Intelsat I, the first commercial one, could carry 240 phone calls or one television channel, but not both at the same time.",
+     "ref": 34
+    },
+    {
+     "text": "Its builders planned for 18 months, but it worked for almost four years. It went into reserve in January 1969, and in June it was called back to help with Apollo 11.",
+     "ref": 34
+    }
+   ],
+   "links": {
+    "earlier": [
+     "telstar",
+     "echo-balloon",
+     "hf-shortwave",
+     "troposcatter",
+     "moon-relay"
+    ],
+    "later": [
+     "vsat",
+     "tdrs",
+     "o3b-meo",
+     "iridium"
+    ],
+    "instead": [
+     "submarine-coax-cable",
+     "troposcatter",
+     "o3b-meo",
+     "starlink-leo"
+    ],
+    "madeOf": [
+     "transistor",
+     "solar-cell"
+    ],
+    "usedBy": [
+     "vsat"
+    ]
+   },
+   "places": [
+    {
+     "name": "Tokyo",
+     "lat": 35.68,
+     "lon": 139.77,
+     "why": "Television from the 1964 Olympic Games crossed the Pacific through Syncom 3"
+    }
+   ],
+   "look": "A short drum covered with dark blue solar cells, a little wider than high, with a small antenna rod on top. It spins like a top to stay upright.",
+   "refs": [
+    34,
+    35,
+    36
+   ]
+  },
+  {
+   "id": "alohanet",
+   "name": "ALOHAnet packet radio",
+   "generation": 4,
+   "from": 1971,
+   "to": 1976,
+   "family": "wlan",
+   "medium": "wifi",
+   "what": "An early computer network that sent its packets by radio. It joined terminals on the Hawaiian islands with a central computer in Honolulu.",
+   "how": "Every station sends a packet whenever it wants, on one shared channel. If the center receives it, it sends an answer. If two packets collide, no answer comes, and each station waits for a random time and tries again. The method is wasteful but needs no plan and no controller.",
+   "specs": {
+    "bitrate": {
+     "value": 9600,
+     "counts": "one radio channel that all users share",
+     "year": 1976
+    },
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Largest useful share of the channel",
+      "value": 18.4,
+      "unit": "%"
+     },
+     {
+      "name": "Longest packet of data",
+      "value": 80,
+      "unit": "bytes"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Mathematics says that this method can use only 18.4 percent of the channel. It still won: the inventor of Ethernet took the idea and put it on a cable.",
+     "ref": 37
+    },
+    {
+     "text": "The small computer that ran the radio channel had the name Menehune. The authors explain it as \"Hawaiian for IMP\", the packet switch of the ARPANET. In Hawaii the Menehune are little people of legend.",
+     "ref": 37
+    }
+   ],
+   "links": {
+    "earlier": [
+     "arpanet"
+    ],
+    "later": [
+     "ethernet",
+     "wifi"
+    ],
+    "instead": [
+     "ethernet"
+    ],
+    "madeOf": [
+     "minicomputer"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "University of Hawaii, Honolulu",
+     "lat": 21.3,
+     "lon": -157.82,
+     "why": "Home of the network"
+    }
+   ],
+   "look": "A teletype on a desk with a gray metal box the size of a suitcase and a small antenna on the roof. Radio rings from several islands meet at one tower.",
+   "refs": [
+    37,
+    38,
+    39
+   ]
+  },
+  {
+   "id": "meteor-burst",
+   "name": "Meteor burst radio",
+   "generation": 4,
+   "from": 1978,
+   "to": 2023,
+   "family": "telemetry",
+   "medium": "radio-hf",
+   "what": "Radio that bounces off the trails of meteors. The US snow survey used it to read stations in the mountains, far from any phone line.",
+   "how": "Billions of meteors, most of them as small as a grain of sand, burn up each day about 100 km above us. Each one leaves a thin trail of charged gas that reflects VHF radio for a moment. The master station calls all the time. When a trail is in the right place, the far station hears the call and sends its data in one short burst.",
+   "specs": {
+    "bitrate": {
+     "value": 4800,
+     "counts": "one link during a burst, highest usual rate",
+     "year": 1990
+    },
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Average text speed with the waiting time",
+      "value": 100,
+      "unit": "words/min"
+     },
+     {
+      "name": "Remote snow stations",
+      "value": 500,
+      "unit": "stations"
+     },
+     {
+      "name": "Time to read all snow stations",
+      "value": 20,
+      "unit": "min"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The link is best at dawn and worst at sunset. In the morning your side of the Earth is the front side, and it sweeps up meteors like a windshield sweeps up insects.",
+     "ref": 40
+    },
+    {
+     "text": "From 1978, two master stations read more than 500 snow stations in the American West in about 20 minutes, with nothing between them but grains of burning dust.",
+     "ref": 40
+    }
+   ],
+   "links": {
+    "earlier": [
+     "hf-shortwave"
+    ],
+    "later": [
+     "iridium"
+    ],
+    "instead": [
+     "geostationary-relay",
+     "troposcatter",
+     "hf-shortwave"
+    ],
+    "madeOf": [
+     "solar-cell",
+     "microprocessor"
+    ],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "A lonely mountain hut in deep snow with a solar panel, a flat snow pillow on the ground and a small antenna that points up. Above it, a short bright line in the sky joins two dashed beams for one moment.",
+   "refs": [
+    40,
+    41,
+    42
+   ]
+  },
+  {
+   "id": "cellular-1g",
+   "name": "Analog cell phone (1G)",
+   "generation": 4,
+   "from": 1979,
+   "to": 2017,
+   "family": "cellular",
+   "medium": "cellular",
+   "what": "The first phone network made of cells. It sent the voice as plain FM radio and handed each call from cell to cell as the car moved.",
+   "how": "The city is cut into cells, and each cell has its own low-power station. Two cells that are far enough apart can use the same channels at the same time. When there are more customers, the company makes the cells smaller. A computer measures the signal and moves the call to the next station.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Largest cell radius at the start",
+      "value": 16,
+      "unit": "km"
+     },
+     {
+      "name": "Usual pattern of cells that share all channels",
+      "value": 7,
+      "unit": "cells"
+     },
+     {
+      "name": "Channels in one cell, example with 350 in all",
+      "value": 50,
+      "unit": "channels"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "A leftover law outlived the network. Analog calls had no protection, so US radio scanners must not be able to tune the cellular bands. The duty of US companies to run analog service ended in 2008, but the rule is still in force.",
+     "ref": 43
+    },
+    {
+     "text": "Real cells are not hexagons. Their shapes are irregular, because each phone simply uses the strongest station. The engineer who planned the system writes that people still draw them as \"ideal hexagons\".",
+     "ref": 44
+    }
+   ],
+   "links": {
+    "earlier": [
+     "mobile-radio-telephone"
+    ],
+    "later": [
+     "cellular-2g"
+    ],
+    "instead": [
+     "mobile-radio-telephone"
+    ],
+    "madeOf": [
+     "microprocessor",
+     "microwave-relay"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Soldier Field, Chicago",
+     "lat": 41.86,
+     "lon": -87.62,
+     "why": "First commercial cell phone call in the United States, October 13, 1983"
+    },
+    {
+     "name": "Tokyo",
+     "lat": 35.68,
+     "lon": 139.77,
+     "why": "First cellular network with customers, 1979"
+    }
+   ],
+   "look": "A phone as large as a brick with a thick rubber antenna. Behind it stands a triangular mast platform with long whip antennas on its corners.",
+   "refs": [
+    43,
+    44,
+    45,
+    46,
+    47
+   ]
+  },
+  {
+   "id": "tdrs",
+   "name": "Tracking relay satellites",
+   "generation": 4,
+   "from": 1983,
+   "to": null,
+   "family": "tracking",
+   "medium": "satellite-geo",
+   "what": "NASA satellites in high orbit that look down at other satellites. They relay data from the Hubble telescope and other low spacecraft to the ground.",
+   "how": "A spacecraft in low orbit sees one ground station for only a few minutes. From the high orbit, one relay satellite can see it for about half of each turn. Several of them, spread around the globe, give an almost constant link. The data comes down at White Sands in New Mexico or at Guam.",
+   "specs": {
+    "bitrate": {
+     "value": 275000000,
+     "counts": "the high-rate link from the South Pole through one relay satellite, 1998 to 2009",
+     "year": 1998
+    },
+    "speedOfLight": 1,
+    "hopKm": 35786,
+    "other": [
+     {
+      "name": "Force of each small thruster on TDRS-1",
+      "value": 4,
+      "unit": "N"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The first of these satellites got lost on its way when its rocket stage failed in 1983. Controllers pushed it up to its orbit over almost three months with two thrusters the size of a finger.",
+     "ref": 48
+    },
+    {
+     "text": "Because the first satellite was old and its orbit had a tilt, it could see the South Pole for about five hours a day. On April 28, 1999 it carried the first phone call from pole to pole.",
+     "ref": 49
+    }
+   ],
+   "links": {
+    "earlier": [
+     "geostationary-relay"
+    ],
+    "later": [
+     "laser-crosslink"
+    ],
+    "instead": [
+     "laser-crosslink"
+    ],
+    "madeOf": [
+     "solar-cell"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "White Sands Complex, New Mexico",
+     "lat": 32.5,
+     "lon": -106.61,
+     "why": "Main ground station"
+    },
+    {
+     "name": "Guam",
+     "lat": 13.59,
+     "lon": 144.84,
+     "why": "Second ground station"
+    },
+    {
+     "name": "South Pole Station",
+     "lat": -90,
+     "lon": 0,
+     "why": "Used the tilted first satellite from 1998 to 2009"
+    }
+   ],
+   "look": "A box with two long solar wings and two gold mesh umbrellas, each almost 5 m wide, on arms to the left and right. The umbrellas turn to follow other satellites.",
+   "refs": [
+    35,
+    48,
+    49,
+    50
+   ]
+  },
+  {
+   "id": "vsat",
+   "name": "Small dish network (VSAT)",
+   "generation": 4,
+   "from": 1985,
+   "to": null,
+   "family": "satellite",
+   "medium": "satellite-geo",
+   "what": "Small satellite dishes on the roofs of shops, gas stations and ships. They join thousands of sites to one center without any local phone company.",
+   "how": "Each small dish talks to a satellite high above the equator, and the satellite sends the signal to one large hub antenna. The hub is large so that the dishes can be small. The cost is the same in a city and in a desert. The delay is about half a second for a question and its answer.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 1,
+    "hopKm": 35786,
+    "other": [
+     {
+      "name": "Dishes for the British lottery (2008)",
+      "value": 25000,
+      "unit": "sites"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "A discount store helped to start this market. Wal-Mart had a satellite network in all its stores in 1985, and rival store chains then had to buy the same.",
+     "ref": 51
+    },
+    {
+     "text": "Even in a small and crowded country, space can win. In 2008 one company put about 25,000 satellite dishes on British shops for the national lottery.",
+     "ref": 51
+    }
+   ],
+   "links": {
+    "earlier": [
+     "geostationary-relay"
+    ],
+    "later": [
+     "starlink-leo"
+    ],
+    "instead": [
+     "cellular-4g",
+     "starlink-leo",
+     "dsl"
+    ],
+    "madeOf": [
+     "geostationary-relay"
+    ],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "A white dish about one meter wide on the flat roof of a store, with a small box on an arm in front of it and one cable that goes down through the roof.",
+   "refs": [
+    35,
+    51
+   ]
+  },
+  {
+   "id": "elf-submarine-radio",
+   "name": "ELF submarine radio",
+   "generation": 5,
+   "from": 1989,
+   "to": 2004,
+   "family": "longwave",
+   "medium": "radio-hf",
+   "what": "A US Navy radio that reached submarines deep under the sea. Its waves were 4,000 km long from crest to crest.",
+   "how": "Seawater stops normal radio within a few meters, but very slow waves go deeper. At 76 Hz the wave is as long as a continent is wide. No antenna can have that size, so the Navy sent the current through hard rock that conducts badly. The current went deep and made a very large loop.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Frequency",
+      "value": 76,
+      "unit": "Hz"
+     },
+     {
+      "name": "Length of the wave",
+      "value": 4000,
+      "unit": "km"
+     },
+     {
+      "name": "Length of the antenna lines",
+      "value": 135,
+      "unit": "km"
+     },
+     {
+      "name": "Time to send three letters, at most",
+      "value": 15,
+      "unit": "min"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "More than two million watts went in, and only two or three watts came out as radio. That was enough to reach submarines almost anywhere in the world.",
+     "ref": 52
+    },
+    {
+     "text": "Three letters took 10 to 15 minutes. So the message could not say much: it told the submarine to come up and listen to another radio.",
+     "ref": 52
+    }
+   ],
+   "links": {
+    "earlier": [
+     "vlf-submarine-radio"
+    ],
+    "later": [],
+    "instead": [
+     "vlf-submarine-radio"
+    ],
+    "madeOf": [],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Republic, Michigan",
+     "lat": 46.34,
+     "lon": -87.88,
+     "why": "One of the two transmitter sites"
+    },
+    {
+     "name": "Clam Lake, Wisconsin",
+     "lat": 46.08,
+     "lon": -90.92,
+     "why": "The other transmitter site"
+    }
+   ],
+   "look": "It looks like a normal power line on wooden poles in a straight cut through a forest, but it goes nowhere: the end of the wire runs down a pole into the ground.",
+   "refs": [
+    52,
+    53
+   ]
+  },
+  {
+   "id": "cellular-2g",
+   "name": "Digital cell phone (2G)",
+   "generation": 5,
+   "from": 1991,
+   "to": null,
+   "family": "cellular",
+   "medium": "cellular",
+   "what": "The first digital cell phone network. It brought the SIM card, text messages and calls that a scanner could not simply hear.",
+   "how": "The phone turns the voice into numbers and sends them in short bursts. In GSM, eight calls take turns on one radio channel. The bursts are encrypted. A separate channel sets up calls and is empty most of the time, and text messages use that free space.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Length of one text message",
+      "value": 160,
+      "unit": "characters"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Text messages began as a use for an empty channel. At first only 128 characters fitted. The team cut the alphabet to make it 160, then checked postcards and Telex messages to see if that was enough.",
+     "ref": 54
+    },
+    {
+     "text": "This old network often lives longer than the newer 3G. Elevators, meters and emergency call boxes in cars still need it. In Switzerland the operator warned elevator companies in 2015 about a switch-off in 2021.",
+     "ref": 55
+    }
+   ],
+   "links": {
+    "earlier": [
+     "cellular-1g"
+    ],
+    "later": [
+     "cellular-3g"
+    ],
+    "instead": [
+     "cellular-3g",
+     "lora"
+    ],
+    "madeOf": [
+     "microprocessor"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Helsinki, Finland",
+     "lat": 60.17,
+     "lon": 24.94,
+     "why": "Finland had the first GSM network in 1991"
+    }
+   ],
+   "look": "A small phone with number keys, a green screen and a short antenna stub. Behind it stands a slim mast with three groups of tall, narrow panels.",
+   "refs": [
+    54,
+    55,
+    56
+   ]
+  },
+  {
+   "id": "gps",
+   "name": "Satellite time (GPS)",
+   "generation": 5,
+   "from": 1993,
+   "to": null,
+   "family": "time",
+   "medium": "satellite-meo",
+   "what": "Satellites that send exact time from atomic clocks. Phones use it to find their place, and phone networks, power grids and stock markets use it to set their clocks.",
+   "how": "Each satellite sends its position and the time of its clock. A receiver compares the arrival times from four satellites and solves for its position and its own clock error. Light travels 30 cm in a nanosecond, so a small time error is a large place error. A receiver that does not move can use all satellites only for time.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Satellites in the full system",
+      "value": 24,
+      "unit": "satellites"
+     },
+     {
+      "name": "Error in January 2016",
+      "value": 13,
+      "unit": "microseconds"
+     },
+     {
+      "name": "Speed-up of a satellite clock without correction",
+      "value": 38000,
+      "unit": "ns/day"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "In January 2016 the retirement of the oldest satellite set off a software bug. Half of the satellites then sent a time correction that was wrong by 13 microseconds. Of 80 clocks that NIST could check, only about 11 percent came through without a jump.",
+     "ref": 57
+    },
+    {
+     "text": "Before the test satellite of 1977, some people doubted that relativity was real. So its correction had a switch. For 20 days the clock ran fast, almost exactly as Einstein's theory said, and then the engineers switched the correction on.",
+     "ref": 58
+    }
+   ],
+   "links": {
+    "earlier": [
+     "longwave-time-signal"
+    ],
+    "later": [],
+    "instead": [
+     "longwave-time-signal",
+     "ptp"
+    ],
+    "madeOf": [
+     "atomic-clock",
+     "solar-cell"
+    ],
+    "usedBy": [
+     "cellular-4g",
+     "cellular-5g",
+     "microwave-trading",
+     "ntp",
+     "ptp",
+     "distributed-database",
+     "smartphone"
+    ]
+   },
+   "places": [
+    {
+     "name": "NIST, Boulder, Colorado",
+     "lat": 39.99,
+     "lon": -105.26,
+     "why": "Watches satellite time and measured the error of 2016"
+    }
+   ],
+   "look": "A box with two long solar wings and a group of short, thick rods that point down at Earth like a bundle of candles. On the ground, a small white cone on a data center roof.",
+   "refs": [
+    57,
+    58,
+    59
+   ]
+  },
+  {
+   "id": "wifi",
+   "name": "First Wi-Fi",
+   "generation": 5,
+   "from": 1997,
+   "to": null,
+   "family": "wlan",
+   "medium": "wifi",
+   "what": "The first version of the standard that was later sold as Wi-Fi. It joins computers in the office and at home without a cable, on radio bands that need no license.",
+   "how": "All devices near one access point share one channel. Each device listens first and sends only when the channel is quiet. Then it waits for a short random time, so that two devices do not start together. The receiver confirms each packet, because a radio cannot hear a collision while it sends.",
+   "specs": {
+    "bitrate": {
+     "value": 2000000,
+     "counts": "one radio channel that all users share",
+     "year": 1997
+    },
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Frequency band",
+      "value": 2.4,
+      "unit": "GHz"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Wi-Fi at 5 GHz must listen for weather radar and move away when it hears one. In 2009, engineers traced black stripes on the storm radar at San Juan, Puerto Rico. Nine of ten sources were license-free radio links in this band, most of them not Wi-Fi. The tenth was a cruise ship.",
+     "ref": 60
+    }
+   ],
+   "links": {
+    "earlier": [
+     "alohanet",
+     "ethernet"
+    ],
+    "later": [
+     "wifi-7"
+    ],
+    "instead": [
+     "ethernet",
+     "bluetooth"
+    ],
+    "madeOf": [
+     "microprocessor"
+    ],
+    "usedBy": [
+     "smartphone"
+    ]
+   },
+   "places": [
+    {
+     "name": "San Juan airport, Puerto Rico",
+     "lat": 18.44,
+     "lon": -66,
+     "why": "Storm radar that license-free 5 GHz links disturbed in 2009"
+    }
+   ],
+   "look": "A flat plastic box with two stub antennas and a row of green lights, next to a thick laptop with a radio card that sticks out of its side.",
+   "refs": [
+    60,
+    61
+   ]
+  },
+  {
+   "id": "iridium",
+   "name": "Iridium satellite phone",
+   "generation": 5,
+   "from": 1998,
+   "to": null,
+   "family": "satellite",
+   "medium": "satellite-leo",
+   "what": "The first phone network with satellites in low orbit. A handheld phone works anywhere on Earth, also at the poles.",
+   "how": "Sixty-six satellites fly over the poles in six rings, 780 km up. They are close, so a small phone can reach them. Each satellite also has radio links to its neighbors, so a call can go from satellite to satellite and needs few ground stations. The satellites move fast, and the call changes to a new beam about once a minute.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 1,
+    "hopKm": 780,
+    "other": [
+     {
+      "name": "Satellites in service",
+      "value": 66,
+      "unit": "satellites"
+     },
+     {
+      "name": "Beams of each first-generation satellite",
+      "value": 48,
+      "unit": "beams"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The name is left over from an older plan. That plan had 77 satellites, and element 77 is iridium. Then the engineers found that 66 were enough, but they kept the name.",
+     "ref": 62
+    },
+    {
+     "text": "The owner planned to burn up the whole network in the air in 2000, because cell phones had won. A small group of investors with a US government contract saved it a few days before.",
+     "ref": 62
+    },
+    {
+     "text": "An Iridium satellite was in the first accidental crash of two whole satellites. On February 10, 2009 it met a dead Russian one at more than 11 km a second. By the end of March, trackers had listed 823 pieces.",
+     "ref": 63
+    }
+   ],
+   "links": {
+    "earlier": [
+     "geostationary-relay",
+     "meteor-burst"
+    ],
+    "later": [
+     "starlink-leo",
+     "direct-to-phone"
+    ],
+    "instead": [
+     "cellular-2g",
+     "geostationary-relay",
+     "direct-to-phone"
+    ],
+    "madeOf": [
+     "solar-cell"
+    ],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "A tall, three-sided body with three shiny flat antennas like door panels at the bottom and two solar wings at the top. On the ground, a heavy phone with an antenna as thick as a cigar.",
+   "refs": [
+    62,
+    63,
+    64
+   ]
+  },
+  {
+   "id": "bluetooth",
+   "name": "Bluetooth",
+   "generation": 5,
+   "from": 1999,
+   "to": null,
+   "family": "wlan",
+   "medium": "wifi",
+   "what": "A short radio link that replaces the cable between a phone and a headset, a keyboard or a car.",
+   "how": "Two devices agree on an order of 79 channels and jump through them together, about 1,600 times a second. If another radio disturbs one channel, only a very short piece is lost. The power is low, so the battery lasts long and the reach is only some meters.",
+   "specs": {
+    "bitrate": {
+     "value": 3000000,
+     "counts": "one link, fastest mode of classic Bluetooth",
+     "year": 2026
+    },
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Channels",
+      "value": 79,
+      "unit": "channels"
+     },
+     {
+      "name": "Hops",
+      "value": 1600,
+      "unit": "hops/s"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Bluetooth, the name of a Danish king, was only a code name. The planned name was too common, and nobody could check the second choice in time. The logo joins two old Nordic letters, his initials H and B.",
+     "ref": 65
+    },
+    {
+     "text": "The code name worked too well. The US Trademark Office rejected it at first, because the word had come to mean short-range wireless. The group answered that it had created this meaning itself, and got the name.",
+     "ref": 66
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [
+     "wifi"
+    ],
+    "madeOf": [
+     "microprocessor"
+    ],
+    "usedBy": [
+     "smartphone"
+    ]
+   },
+   "places": [],
+   "look": "A tiny silver chip and an earbud with a small blue light. The link is a thin line that jumps from color to color between 79 narrow lanes.",
+   "refs": [
+    65,
+    66,
+    67,
+    68
+   ]
+  },
+  {
+   "id": "cellular-3g",
+   "name": "Mobile internet (3G)",
+   "generation": 5,
+   "from": 2001,
+   "to": null,
+   "family": "cellular",
+   "medium": "cellular",
+   "what": "The first cell network that was built for data as well as voice. It brought video calls and usable web pages to phones.",
+   "how": "All phones in a cell send at the same time on the same wide channel. Each one multiplies its data with its own fast code. The station knows the codes and can pick out one phone from the mix. The method is flexible, but a phone that sends too loud drowns all the others, so the network corrects its power all the time.",
+   "specs": {
+    "bitrate": {
+     "value": 384000,
+     "counts": "one user of the first network, highest rate",
+     "year": 2001
+    },
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Price of the British licenses",
+      "value": 22.5,
+      "unit": "billion GBP"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "British phone companies paid 22.5 billion pounds in 2000 only for the right to use the radio waves. That is about 380 pounds for each person in the country, before anybody built a 3G mast.",
+     "ref": 69
+    },
+    {
+     "text": "In many countries the newer 3G went dark before the older 2G. Old machines still needed 2G, but 4G had already taken over the work of 3G.",
+     "ref": 55
+    }
+   ],
+   "links": {
+    "earlier": [
+     "cellular-2g"
+    ],
+    "later": [
+     "cellular-4g"
+    ],
+    "instead": [
+     "cellular-2g",
+     "cellular-4g"
+    ],
+    "madeOf": [
+     "microprocessor"
+    ],
+    "usedBy": [
+     "smartphone"
+    ]
+   },
+   "places": [
+    {
+     "name": "Tokyo",
+     "lat": 35.68,
+     "lon": 139.77,
+     "why": "First 3G service, 2001"
+    }
+   ],
+   "look": "A flip phone with a color screen and a second camera above it for video calls. The mast behind it has wide white panels in groups of three.",
+   "refs": [
+    55,
+    69,
+    70
+   ]
+  },
+  {
+   "id": "laser-crosslink",
+   "name": "Laser link between satellites",
+   "generation": 5,
+   "from": 2003,
+   "to": null,
+   "family": "optical",
+   "medium": "laser-link",
+   "what": "Satellites that talk to each other with light. The first daily service, from 2003, sent pictures from the satellite SPOT 4 up to Artemis. The European system EDRS has used such links since 2016, and many low satellites have them too.",
+   "how": "A small telescope on one satellite sends an infrared beam to a telescope on another. No air or cloud in space absorbs the light, and the beam stays far narrower than a radio beam. More data gets through with less power. The hard part is the aim: both satellites move, so each one must point at the place where the other will be.",
+   "specs": {
+    "bitrate": {
+     "value": 1800000000,
+     "counts": "one laser link of EDRS",
+     "year": 2026
+    },
+    "speedOfLight": 1,
+    "hopKm": 45000,
+    "other": [
+     {
+      "name": "Longest link in EDRS",
+      "value": 45000,
+      "unit": "km"
+     },
+     {
+      "name": "Test link from the Moon to Earth (2013)",
+      "value": 622,
+      "unit": "Mbit/s"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The aim must be extremely fine. The European Space Agency compares it to hitting a coin from 1,000 km away.",
+     "ref": 80
+    },
+    {
+     "text": "The first picture that one satellite sent to another by laser came on November 30, 2001, and one end was in the wrong place. A rocket fault had left the satellite Artemis far too low. It had climbed to 31,000 km, still short of its goal, and the laser worked anyway.",
+     "ref": 81
+    }
+   ],
+   "links": {
+    "earlier": [
+     "tdrs",
+     "deep-space-network"
+    ],
+    "later": [],
+    "instead": [
+     "tdrs",
+     "submarine-fiber-cable"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "starlink-leo"
+    ]
+   },
+   "places": [],
+   "look": "Two satellites far apart, each with a small turning telescope like a short black drum, and one perfectly straight thin line of light between them.",
+   "refs": [
+    80,
+    81,
+    82,
+    83,
+    84,
+    109,
+    110
+   ]
+  },
+  {
+   "id": "cellular-4g",
+   "name": "Mobile broadband (4G LTE)",
+   "generation": 6,
+   "from": 2009,
+   "to": null,
+   "family": "cellular",
+   "medium": "cellular",
+   "what": "A cell network that carries only internet packets. Voice calls became one more application.",
+   "how": "The channel is cut into many narrow lanes that sit side by side without disturbing each other. Every millisecond the station decides which phone gets which lanes, and it picks the lanes that this phone hears best. With two or more antennas on both sides, several streams go through the same air at once.",
+   "specs": {
+    "bitrate": {
+     "value": 80000000,
+     "counts": "one user, top of the normal range that the equipment maker expected",
+     "year": 2009
+    },
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "The first customers in Stockholm and Oslo in 2009 needed two modems. The new one spoke only 4G, so outside the city center they had to use the old one.",
+     "ref": 71
+    },
+    {
+     "text": "Some 4G phones quietly used 3G for emergency calls. When Australia switched 3G off, a law made the companies block these phones, although their normal calls still worked.",
+     "ref": 72
+    }
+   ],
+   "links": {
+    "earlier": [
+     "cellular-3g"
+    ],
+    "later": [
+     "cellular-5g",
+     "loon",
+     "direct-to-phone"
+    ],
+    "instead": [
+     "wifi-7",
+     "cellular-5g"
+    ],
+    "madeOf": [
+     "microprocessor",
+     "optical-fiber"
+    ],
+    "usedBy": [
+     "direct-to-phone",
+     "smartphone"
+    ]
+   },
+   "places": [
+    {
+     "name": "Stockholm",
+     "lat": 59.33,
+     "lon": 18.07,
+     "why": "One of the first two cities with 4G, December 2009"
+    },
+    {
+     "name": "Oslo",
+     "lat": 59.91,
+     "lon": 10.75,
+     "why": "The other first city"
+    }
+   ],
+   "look": "A flat black touch phone. The mast carries long panels with small radio boxes right behind them, and thick bundles of fiber and power cable go down the pole.",
+   "refs": [
+    71,
+    72
+   ]
+  },
+  {
+   "id": "microwave-trading",
+   "name": "Low-latency microwave",
+   "generation": 6,
+   "from": 2011,
+   "to": null,
+   "family": "relay",
+   "medium": "microwave",
+   "what": "Private chains of microwave dishes that carry stock prices between Chicago and New Jersey. They exist to be a few thousandths of a second faster than fiber.",
+   "how": "Light in glass moves at only about two thirds of its speed in air, and a cable never runs straight. Microwaves go through the air at almost full light speed from tower to tower. Each hop is as long as possible, because every radio box adds delay. Rain can stop the link, so the traders keep fiber as well.",
+   "specs": {
+    "bitrate": {
+     "value": 190000000,
+     "counts": "one radio channel, top of the range of 140 to 190 Mbit/s",
+     "year": 2013
+    },
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Distance",
+      "value": 1179,
+      "unit": "km"
+     },
+     {
+      "name": "Fewest hops for this distance",
+      "value": 20,
+      "unit": "hops"
+     },
+     {
+      "name": "One-way time, light in empty space",
+      "value": 3.93,
+      "unit": "ms"
+     },
+     {
+      "name": "One-way time, best microwave (estimate, 2012)",
+      "value": 4.2,
+      "unit": "ms"
+     },
+     {
+      "name": "One-way time, best fiber",
+      "value": 6.65,
+      "unit": "ms"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "By September 2012, 15 private networks between Chicago and New Jersey had licenses or had asked for them. The estimate is about $250 million to build and run them for five years, all to save up to 2.5 milliseconds.",
+     "ref": 14
+    },
+    {
+     "text": "Trade data can seem to beat light. If a firm starts orders in Chicago and New Jersey at the same moment by satellite clock, it looks as if the news traveled faster than physics allows.",
+     "ref": 14
+    }
+   ],
+   "links": {
+    "earlier": [
+     "microwave-relay"
+    ],
+    "later": [
+     "hollow-core-fiber"
+    ],
+    "instead": [
+     "optical-fiber",
+     "hollow-core-fiber",
+     "hf-shortwave"
+    ],
+    "madeOf": [
+     "gps"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Aurora, Illinois",
+     "lat": 41.8,
+     "lon": -88.24,
+     "why": "Data center of the Chicago futures exchange"
+    },
+    {
+     "name": "Carteret, New Jersey",
+     "lat": 40.58,
+     "lon": -74.25,
+     "why": "Data center of the Nasdaq stock exchange"
+    }
+   ],
+   "look": "An old telephone tower or a thin mast in a corn field with new round white dishes high up, all in one exact line to the next tower on the horizon.",
+   "refs": [
+    14
+   ]
+  },
+  {
+   "id": "o3b-meo",
+   "name": "Medium orbit satellites (O3b)",
+   "generation": 6,
+   "from": 2014,
+   "to": null,
+   "family": "satellite",
+   "medium": "satellite-meo",
+   "what": "Satellites at a middle height that bring fast internet to islands, ships and remote towns. The first customer was the phone company of the Cook Islands.",
+   "how": "The satellites circle above the equator at 8,062 km, more than four times closer than the fixed ones. So the delay is much shorter. But they move across the sky, and the user needs two dishes: one follows the satellite that leaves, and the other waits for the next. The change happens without a break.",
+   "specs": {
+    "bitrate": {
+     "value": 1200000000,
+     "counts": "one steerable beam, 700 km wide",
+     "year": 2014
+    },
+    "speedOfLight": 1,
+    "hopKm": 8062,
+    "other": [
+     {
+      "name": "Round-trip delay, less than",
+      "value": 150,
+      "unit": "ms"
+     },
+     {
+      "name": "Width of one beam",
+      "value": 700,
+      "unit": "km"
+     },
+     {
+      "name": "Highest latitude with limited service",
+      "value": 62,
+      "unit": "degrees"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The name is a number of people. O3b stands for the \"other 3 billion\", who had no good internet or none at all when the first satellites flew.",
+     "ref": 73
+    },
+    {
+     "text": "All the satellites fly above the equator, so the system cannot serve the poles. And close to the equator it must take care, because there it lines up with the older fixed satellites and could disturb them.",
+     "ref": 74
+    }
+   ],
+   "links": {
+    "earlier": [
+     "geostationary-relay",
+     "telstar"
+    ],
+    "later": [
+     "starlink-leo"
+    ],
+    "instead": [
+     "geostationary-relay",
+     "starlink-leo",
+     "submarine-fiber-cable"
+    ],
+    "madeOf": [
+     "solar-cell"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Rarotonga, Cook Islands",
+     "lat": -21.21,
+     "lon": -159.78,
+     "why": "First customer, March 12, 2014"
+    }
+   ],
+   "look": "A pair of white domes or dishes side by side on a tropical shore. One dish looks east and one looks west, and both turn slowly across the sky.",
+   "refs": [
+    73,
+    74
+   ]
+  },
+  {
+   "id": "lora",
+   "name": "LoRa sensor radio",
+   "generation": 6,
+   "from": 2015,
+   "to": null,
+   "family": "telemetry",
+   "medium": "wifi",
+   "what": "A slow radio for small sensors. A water meter or a cow tag can send a few bytes over many kilometers and run for years on one battery.",
+   "how": "Each symbol is a chirp: a tone that slides from low to high, like a slide whistle. The receiver knows the shape of the slide, so it can find a chirp that is weaker than the noise. A longer chirp goes farther but takes more time. A gateway passes on every packet that it hears to the network on the internet.",
+   "specs": {
+    "bitrate": {
+     "value": 5500,
+     "counts": "one device in a common setting (spreading factor 7, 125 kHz)",
+     "year": 2026
+    },
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Longest link on record (2023)",
+      "value": 1336,
+      "unit": "km"
+     },
+     {
+      "name": "Weakest signal that it can read, below the noise",
+      "value": 20,
+      "unit": "dB"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "A fishing boat set a distance record. In 2023, trackers on a boat and its buoys off Portugal reached a gateway in the Canary Islands, 1,336 km away.",
+     "ref": 75
+    },
+    {
+     "text": "A device must stay silent almost all the time. In several European bands the limit is 1 percent of the time, which is 36 seconds in an hour.",
+     "ref": 76
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [
+     "cellular-2g",
+     "cellular-4g",
+     "iridium"
+    ],
+    "madeOf": [
+     "microprocessor"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Sesimbra, Portugal",
+     "lat": 38.44,
+     "lon": -9.1,
+     "why": "Home of the fishing boat that set the distance record of 2023"
+    }
+   ],
+   "look": "A gray plastic box as large as a matchbox with a small antenna, on a pole in a field. Its signal is a line that slides up like a ramp, again and again.",
+   "refs": [
+    75,
+    76,
+    77,
+    78,
+    79
+   ]
+  },
+  {
+   "id": "cellular-5g",
+   "name": "Fast cell network (5G)",
+   "generation": 6,
+   "from": 2019,
+   "to": null,
+   "family": "cellular",
+   "medium": "cellular",
+   "what": "The present cell network. It adds wider channels at higher frequencies and antennas that aim a beam at each phone.",
+   "how": "A panel holds many small antennas. When each one sends at a slightly different moment, the waves add up in one direction and cancel in others. So the station can send a beam to one phone and another beam to its neighbor. Often the station and the phones use the same channel in turns, so all stations must keep the same time.",
+   "specs": {
+    "bitrate": {
+     "value": 20000000000,
+     "counts": "one phone alone in a cell under ideal conditions, down; a design target, not a measured speed",
+     "year": 2017
+    },
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Largest time difference between neighbor cells",
+      "value": 3,
+      "unit": "microseconds"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "South Korea switched on its network at 11 in the evening of April 3, 2019, two days early. It wanted to beat a US company. The first users included six celebrities, and normal customers had to wait.",
+     "ref": 85
+    },
+    {
+     "text": "Neighbor cells must agree on the time within 3 millionths of a second, or one cell shouts while the other listens. So many cell sites depend on clocks from satellites.",
+     "ref": 86
+    },
+    {
+     "text": "In the United States the new frequencies are close to those of the height meters in aircraft. Airlines had to change equipment, and phone companies accepted limits until at least January 1, 2028.",
+     "ref": 87
+    }
+   ],
+   "links": {
+    "earlier": [
+     "cellular-4g"
+    ],
+    "later": [],
+    "instead": [
+     "wifi-7",
+     "cellular-4g"
+    ],
+    "madeOf": [
+     "gps",
+     "optical-fiber",
+     "ptp"
+    ],
+    "usedBy": [
+     "smartphone"
+    ]
+   },
+   "places": [
+    {
+     "name": "Seoul",
+     "lat": 37.57,
+     "lon": 126.98,
+     "why": "Start of the first national network, April 3, 2019"
+    }
+   ],
+   "look": "A thick white box as large as a suitcase, flat and without visible antennas, high on a mast. Several narrow beams leave it like the fingers of a hand, one for each phone.",
+   "refs": [
+    85,
+    86,
+    87,
+    88,
+    89
+   ]
+  },
+  {
+   "id": "loon",
+   "name": "Balloon cell towers (Loon)",
+   "generation": 7,
+   "from": 2020,
+   "to": 2021,
+   "family": "cellular",
+   "medium": "cellular",
+   "what": "Balloons 20 km up that worked as cell towers for normal phones. The paid service in Kenya ran for less than a year.",
+   "how": "The air at different heights blows in different directions. The helium was in an inner bag. A pump moved air into and out of the space around it, which made the craft heavier or lighter, so it could go to a layer with the right wind. Software planned these moves. The balloons passed data to each other and to a ground station, and each one covered a very large area.",
+   "specs": {
+    "bitrate": {
+     "value": 18900000,
+     "counts": "one test phone in Kenya, down",
+     "year": 2020
+    },
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Balloons for the Kenya service",
+      "value": 35,
+      "unit": "balloons"
+     },
+     {
+      "name": "Area in Kenya",
+      "value": 50000,
+      "unit": "km2"
+     },
+     {
+      "name": "Delay in the test",
+      "value": 19,
+      "unit": "ms"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The balloons in service had no motor to push them forward. They steered only by going up or down into another wind. By 2013, one had gone around the world in 22 days.",
+     "ref": 90
+    },
+    {
+     "text": "Loon ran its balloons like a web service. Site reliability engineers had service level objectives and an on-call team that answered within five minutes, but here an outage could mean that a tower had drifted away.",
+     "ref": 90
+    },
+    {
+     "text": "To test its laser link in the sky, the team sent a copy of the film \"Real Genius\", a comedy about a laser, over 60 miles from balloon to balloon.",
+     "ref": 91
+    }
+   ],
+   "links": {
+    "earlier": [
+     "cellular-4g"
+    ],
+    "later": [
+     "direct-to-phone",
+     "free-space-optics"
+    ],
+    "instead": [
+     "cellular-4g",
+     "starlink-leo"
+    ],
+    "madeOf": [
+     "solar-cell",
+     "cellular-4g"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Iten, Kenya",
+     "lat": 0.67,
+     "lon": 35.51,
+     "why": "Town in the first service area"
+    },
+    {
+     "name": "Canterbury, New Zealand",
+     "lat": -43.53,
+     "lon": 172.64,
+     "why": "A sheep farmer was the first user in 2013"
+    }
+   ],
+   "look": "A clear, ribbed balloon like a giant jellyfish or pumpkin. A thin line below it carries a small box with solar panels and antennas, and dark sky is above it.",
+   "refs": [
+    90,
+    91,
+    92,
+    93
+   ]
+  },
+  {
+   "id": "starlink-leo",
+   "name": "Low orbit broadband (Starlink)",
+   "generation": 7,
+   "from": 2020,
+   "to": null,
+   "family": "satellite",
+   "medium": "satellite-leo",
+   "what": "Thousands of small satellites close to Earth that bring internet to a flat dish at home. At the end of 2025 the system had more than nine million customers.",
+   "how": "The satellites fly about 480 to 550 km up, so the delay is similar to a cable link. A low satellite sees only a small area and is gone after a few minutes, so the system needs thousands. The flat dish has no motor for this: it steers its beam with electronics. Laser links pass data between satellites where no ground station is near.",
+   "specs": {
+    "bitrate": {
+     "value": 10000000000,
+     "counts": "one community gateway in each direction, not a home dish",
+     "year": 2025
+    },
+    "speedOfLight": 1,
+    "hopKm": 550,
+    "other": [
+     {
+      "name": "Usual delay in the United States at busy hours (2024)",
+      "value": 33,
+      "unit": "ms"
+     },
+     {
+      "name": "Customers at the end of 2025",
+      "value": 9000000,
+      "unit": "customers"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The whole network changes partners on a fixed beat. Every 15 seconds, at 12, 27, 42 and 57 seconds past the minute, dishes can get a new satellite. You can see the steps in a normal ping test.",
+     "ref": 94
+    },
+    {
+     "text": "A moderate solar storm in February 2022 killed 38 of 49 new satellites. It heated the upper air, the air pushed out, and the drag pulled the satellites down.",
+     "ref": 95
+    },
+    {
+     "text": "Space now covers for the sea floor. When the undersea fiber to Nome in Alaska broke in January 2025, a satellite gateway kept the important systems of the town online.",
+     "ref": 84
+    }
+   ],
+   "links": {
+    "earlier": [
+     "iridium",
+     "o3b-meo",
+     "vsat"
+    ],
+    "later": [
+     "direct-to-phone"
+    ],
+    "instead": [
+     "geostationary-relay",
+     "submarine-fiber-cable",
+     "cellular-5g"
+    ],
+    "madeOf": [
+     "laser-crosslink",
+     "solar-cell"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Nome, Alaska",
+     "lat": 64.5,
+     "lon": -165.41,
+     "why": "Used the satellites as a backup when the undersea fiber broke"
+    }
+   ],
+   "look": "A flat satellite like a table top with one or two very long solar wings. Draw many of them in rows around the globe, and on the ground a plain white tablet on a short foot.",
+   "refs": [
+    84,
+    94,
+    95,
+    96,
+    97,
+    112
+   ]
+  },
+  {
+   "id": "free-space-optics",
+   "name": "Light link on the ground (Taara)",
+   "generation": 7,
+   "from": 2021,
+   "to": null,
+   "family": "optical",
+   "medium": "laser-link",
+   "what": "A beam of invisible light between two boxes on roofs or towers. It works like a fiber without the glass and crosses rivers, roads and valleys. Short links between city offices were on sale by 2001. Taara reaches up to 20 km.",
+   "how": "Both boxes hold a small telescope, mirrors and sensors. They search for each other, lock on and correct their aim all the time. The light is invisible, and nobody has to dig a trench. Birds and light rain do little harm, but fog can stop the beam.",
+   "specs": {
+    "bitrate": {
+     "value": 20000000000,
+     "counts": "one link, highest rate",
+     "year": 2021
+    },
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Longest reach",
+      "value": 20,
+      "unit": "km"
+     },
+     {
+      "name": "Electric power",
+      "value": 40,
+      "unit": "W"
+     },
+     {
+      "name": "Link across the Congo River",
+      "value": 4.8,
+      "unit": "km"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Two capitals face each other across the Congo River, only 4.8 km apart. The fiber between them goes more than 400 km around. A light beam took the short way and carried nearly 700 TB in 20 days.",
+     "ref": 98
+    },
+    {
+     "text": "The company lists birds and \"a curious monkey\" among the things that got into the beam. The system changes its power and coding at once, and the service did not stop.",
+     "ref": 98
+    },
+    {
+     "text": "The aim is hard work. A beam as wide as a chopstick must hit a target of 5 cm from 10 km away.",
+     "ref": 98
+    }
+   ],
+   "links": {
+    "earlier": [
+     "loon"
+    ],
+    "later": [],
+    "instead": [
+     "optical-fiber",
+     "microwave-relay"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "cellular-5g"
+    ]
+   },
+   "places": [
+    {
+     "name": "Brazzaville",
+     "lat": -4.27,
+     "lon": 15.28,
+     "why": "One end of the link across the Congo River"
+    },
+    {
+     "name": "Kinshasa",
+     "lat": -4.32,
+     "lon": 15.31,
+     "why": "The other end"
+    }
+   ],
+   "look": "A white box as large as a traffic light, with one round glass eye, on a steel pole on a roof. A dead straight, hair-thin beam goes over a wide brown river to a second box.",
+   "refs": [
+    98,
+    99,
+    100,
+    111
+   ]
+  },
+  {
+   "id": "direct-to-phone",
+   "name": "Satellite to normal phone",
+   "generation": 7,
+   "from": 2022,
+   "to": null,
+   "family": "cellular",
+   "medium": "satellite-leo",
+   "what": "Satellites that talk to the phone in your pocket. It began with emergency messages, and now some satellites act as cell towers for normal phones.",
+   "how": "A phone is weak, and the satellite is hundreds of kilometers away. So the satellite needs a very large antenna or a very slow signal. A satellite that acts as a cell tower must also correct for its own speed, which changes the frequency that the phone hears. The phone believes that it talks to a normal tower.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Speed of the \"tower\"",
+      "value": 7.7,
+      "unit": "km/s"
+     },
+     {
+      "name": "Antenna of BlueWalker 3",
+      "value": 64.3,
+      "unit": "m2"
+     },
+     {
+      "name": "Time for an emergency message with a clear view, at best",
+      "value": 15,
+      "unit": "s"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The first system asks you to be the antenna motor: the phone shows where to point it. It also makes each text three times smaller, and still a message can take minutes.",
+     "ref": 101
+    },
+    {
+     "text": "Some of these satellites are cell towers that pass at 7.7 km a second. They speak normal 4G, so an old phone needs no new part and no app.",
+     "ref": 102
+    },
+    {
+     "text": "The large antennas have a price. The test satellite BlueWalker 3 became one of the brightest objects in the night sky, which is bad news for astronomy.",
+     "ref": 103
+    }
+   ],
+   "links": {
+    "earlier": [
+     "iridium",
+     "starlink-leo",
+     "cellular-4g",
+     "loon"
+    ],
+    "later": [],
+    "instead": [
+     "iridium",
+     "cellular-4g"
+    ],
+    "madeOf": [
+     "cellular-4g",
+     "starlink-leo",
+     "smartphone"
+    ],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "A satellite that is almost only antenna: a flat black and white square as large as a small apartment, unfolded like a paper map. Far below, one person holds up a normal phone.",
+   "refs": [
+    101,
+    102,
+    103
+   ]
+  },
+  {
+   "id": "wifi-7",
+   "name": "Wi-Fi 7",
+   "generation": 7,
+   "from": 2024,
+   "to": null,
+   "family": "wlan",
+   "medium": "wifi",
+   "what": "The present Wi-Fi. It uses very wide channels and can send over two bands at the same time.",
+   "how": "A normal device picks one band. A Wi-Fi 7 device can use a channel at 5 GHz and one at 6 GHz together, so a busy channel no longer stops it. Each symbol carries 12 bits, up from 10. That works only close to the access point, where the signal is very clean.",
+   "specs": {
+    "bitrate": {
+     "value": 30000000000,
+     "counts": "target of the standard for one network in at least one mode, not a user speed",
+     "year": 2024
+    },
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Widest channel",
+      "value": 320,
+      "unit": "MHz"
+     },
+     {
+      "name": "Gain from the denser signal",
+      "value": 20,
+      "unit": "%"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The same box is faster in one country than in another. Its widest channels work only where the government has opened the 6 GHz band to Wi-Fi.",
+     "ref": 104
+    }
+   ],
+   "links": {
+    "earlier": [
+     "wifi"
+    ],
+    "later": [],
+    "instead": [
+     "ethernet",
+     "cellular-5g"
+    ],
+    "madeOf": [
+     "microprocessor",
+     "ethernet"
+    ],
+    "usedBy": [
+     "smartphone"
+    ]
+   },
+   "places": [],
+   "look": "A smooth white tower or a flat disk on a ceiling, without visible antennas and with one small light. Two or three bands of rings leave it at the same time.",
+   "refs": [
+    104,
+    105
+   ]
+  }
+ ],
+ "external": [
+  "arpanet",
+  "atomic-clock",
+  "coaxial-cable",
+  "distributed-database",
+  "dsl",
+  "electric-telegraph",
+  "ethernet",
+  "hollow-core-fiber",
+  "microprocessor",
+  "minicomputer",
+  "morse-code",
+  "ntp",
+  "optical-fiber",
+  "ptp",
+  "smartphone",
+  "solar-cell",
+  "submarine-coax-cable",
+  "submarine-fiber-cable",
+  "submarine-telegraph-cable",
+  "transistor",
+  "vacuum-tube"
+ ],
+ "refs": [
+  {
+   "title": "The first paid Marconigram, from Marconi in The Fortnightly (1902)",
+   "publisher": "Today in Science History",
+   "url": "https://todayinsci.com/M/Marconi_Guglielmo/MarconiGuglielmo-FirstPaidMarconigram.htm",
+   "year": 1902,
+   "supports": "First paid wireless message, June 3, 1898; Lord Kelvin insisted on paying one shilling a message"
+  },
+  {
+   "title": "United States Statutes at Large, volume 45, part 2: General Regulations of the 1927 Washington radio convention",
+   "publisher": "US Government, at Wikisource",
+   "url": "https://en.wikisource.org/wiki/Page:United_States_Statutes_at_Large_Volume_45_Part_2.djvu/1176",
+   "year": 1927,
+   "supports": "Steps of the ban on Type B (damped, spark) waves from 1930 to January 1, 1940, and the 300 watt exception"
+  },
+  {
+   "title": "The Alexanderson transmitter",
+   "publisher": "Alexander Association, Grimeton",
+   "url": "https://alexander.n.se/en/the-radio-station-saq-grimeton/the-alexanderson-transmitter/",
+   "year": 2026,
+   "supports": "Speeds of the motor and the generator, 17,200 Hz"
+  },
+  {
+   "title": "Grimeton SAQ friendship association, home page",
+   "publisher": "Alexander Association, Grimeton",
+   "url": "https://alexander.n.se/en/",
+   "year": 2026,
+   "supports": "Service from December 1, 1924; 200 kW; Christmas transmission on December 24, 2026"
+  },
+  {
+   "title": "Grimeton Radio Station, Varberg",
+   "publisher": "UNESCO World Heritage Centre",
+   "url": "https://whc.unesco.org/en/list/1134",
+   "year": null,
+   "supports": "Built 1922-24, six steel towers of 127 m, kept in working order, only surviving major station of its kind"
+  },
+  {
+   "title": "The Varberg Radio Station at Grimeton, World Heritage nomination 1134",
+   "publisher": "County Administrative Board of Halland, at UNESCO World Heritage Centre",
+   "url": "https://whc.unesco.org/uploads/nominations/1134.pdf",
+   "year": 2001,
+   "supports": "Table of the 200 kW alternators: New Brunswick, New Jersey, from 1918; Grimeton from 1924, out of commercial service in 1960, later some military use"
+  },
+  {
+   "title": "Imperial Telegraphs Bill, House of Lords, 19 December 1928",
+   "publisher": "UK Parliament, Historic Hansard",
+   "url": "https://api.parliament.uk/historic-hansard/lords/1928/dec/19/imperial-telegraphs-bill",
+   "year": 1928,
+   "supports": "Beam services opened October 1926 to September 1927, lower rates, danger to the cable companies, reason for the merger"
+  },
+  {
+   "title": "The Russian Woodpecker",
+   "publisher": "Wireless Institute of Australia",
+   "url": "https://www.wia.org.au/newsevents/news/2008/20081221-1/index.php",
+   "year": 2008,
+   "supports": "July 1976 to December 1989, 10 taps a second, 7 to 19 MHz, transmitter near Chernobyl"
+  },
+  {
+   "title": "Shortwave trading, part I: the West Chicago tower mystery",
+   "publisher": "Sniper in Mahwah",
+   "url": "https://sniperinmahwah.wordpress.com/2018/05/07/shortwave-trading-part-i-the-west-chicago-tower-mystery/",
+   "year": 2018,
+   "supports": "Shortwave antennas near Chicago that point at Europe, with microwave links to the futures exchange"
+  },
+  {
+   "title": "CTO and beam radio",
+   "publisher": "britishtelephones.com",
+   "url": "https://www.britishtelephones.com/cto/beam.htm",
+   "year": null,
+   "supports": "Size and years of the Bodmin beam station"
+  },
+  {
+   "title": "Solar flares (radio blackouts)",
+   "publisher": "NOAA Space Weather Prediction Center",
+   "url": "https://www.swpc.noaa.gov/phenomena/solar-flares-radio-blackouts",
+   "year": null,
+   "supports": "Flares can black out HF radio on the sunlit side of Earth at once"
+  },
+  {
+   "title": "Your Engineering Heritage: the foundations of mobile and cellular telephony",
+   "publisher": "IEEE-USA InSight",
+   "url": "https://insight.ieeeusa.org/articles/your-engineering-heritage-the-foundations-of-mobile-and-cellular-telephony/",
+   "year": 2012,
+   "supports": "First call June 17, 1946; three calls at one time; 80 pounds; headlights; 12 channels and 30 minutes of waiting in New York"
+  },
+  {
+   "title": "Mobile Telephone Service",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mobile_Telephone_Service",
+   "year": 2026,
+   "supports": "Period only: replaced by cellular in most areas in the 1980s or later"
+  },
+  {
+   "title": "The TD-2 Microwave Radio Relay System, Bell System Technical Journal, October 1951",
+   "publisher": "Bell Telephone Laboratories, at Internet Archive",
+   "url": "https://dn790006.ca.archive.org/0/items/bstj30-4-1041/bstj30-4-1041_text.pdf",
+   "year": 1951,
+   "supports": "New York-Boston in November 1947; steps of 25 to 30 miles; 12 channels; plan for the end of 1951: two thirds of the channel miles for television"
+  },
+  {
+   "title": "Information transmission between financial markets in Chicago and New York",
+   "publisher": "Laughlin, Aguirre and Grundfest, arXiv 1302.5966",
+   "url": "https://arxiv.org/pdf/1302.5966",
+   "year": 2013,
+   "supports": "AT&T route of 1949 with 34 hops and 838 miles; times of light, fiber and microwave; 15 networks; about $250 million for the microwave networks over five years; GPS-timed orders"
+  },
+  {
+   "title": "Passive microwave repeaters",
+   "publisher": "computer.rip",
+   "url": "https://computer.rip/2025-08-16-passive-microwave-repeaters.html",
+   "year": 2025,
+   "supports": "Origin in Montana and at a Salem aircraft shop, sizes and gain, flyswatter antenna, rise and end of microwave networks"
+  },
+  {
+   "title": "Jim Creek Naval Radio Station",
+   "publisher": "HistoryLink.org",
+   "url": "https://www.historylink.org/file/20778",
+   "year": null,
+   "supports": "Ten cables of 5,640 to 8,700 feet across a valley, 24.8 kHz, up to 1.2 MW, about 65 feet deep in seawater, one-way"
+  },
+  {
+   "title": "Radio mirrors for communications, Electronics World, May 1969",
+   "publisher": "RF Cafe",
+   "url": "https://www.rfcafe.com/references/electronics-world/radio-mirrors-communications-electronics-world-may-1969.htm",
+   "year": 1969,
+   "supports": "Gain of 100 to 130 dB from area alone; two panels of 30 by 32 feet carry 600 calls; cost of access roads"
+  },
+  {
+   "title": "Rabbit Creek White Alice Site, record HAER AK-23",
+   "publisher": "Historic American Engineering Record, Library of Congress",
+   "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ak/ak0200/ak0213/data/ak0213data.pdf",
+   "year": null,
+   "supports": "Costs, staff, power, antenna sizes and origin of the name of White Alice; reach of 200 miles"
+  },
+  {
+   "title": "ACE High NATO communications system",
+   "publisher": "Subterranea Britannica",
+   "url": "https://www.subbrit.org.uk/features/ace-high-nato-communications-system/",
+   "year": null,
+   "supports": "Route, number of links, hop lengths, circuits, frequencies later used for cell phones, whistles on television sets"
+  },
+  {
+   "title": "White Alice Communications System history and technology",
+   "publisher": "The Military Standard",
+   "url": "https://www.themilitarystandard.com/communications/white-alice/history/",
+   "year": null,
+   "supports": "Last troposcatter link, Boswell Bay to Cape Yakataga, off in 1984"
+  },
+  {
+   "title": "Echo 1, spacecraft 1960-009A",
+   "publisher": "NASA Space Science Data Coordinated Archive",
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1960-009A",
+   "year": null,
+   "supports": "Diameter 30.48 m, film 0.0127 mm, launch August 12, 1960, re-entry May 24, 1968"
+  },
+  {
+   "title": "The cosmic microwave background radiation, Nobel lecture",
+   "publisher": "Robert W. Wilson, NobelPrize.org",
+   "url": "https://www.nobelprize.org/uploads/2018/06/wilson-lecture-1.pdf",
+   "year": 1978,
+   "supports": "Horn built for Echo; Ohm found 3.3 K too much; removing the pigeons gave only a small reduction"
+  },
+  {
+   "title": "From the Sea to the Stars: a chronicle of the US Navy's space and space-related activities",
+   "publisher": "Naval History and Heritage Command, at HyperWar",
+   "url": "https://www.ibiblio.org/hyperwar/NHC/FromTheSeaToTheStars2013/FromTheSeaToTheStars.htm",
+   "year": 2013,
+   "supports": "Moon relay between Maryland and Hawaii: antennas, first pictures, hours of use, no coded messages, end in the mid-1960s"
+  },
+  {
+   "title": "How the US accidentally nuked its own communications satellite",
+   "publisher": "Scientific American",
+   "url": "https://www.scientificamerican.com/article/how-us-accidentally-nuked-own-communications-satellite/",
+   "year": 2012,
+   "supports": "Bomb test one day before launch, transistor failure, repair from the ground, end in February 1963"
+  },
+  {
+   "title": "Telstar 1",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Telstar_1",
+   "year": 2026,
+   "supports": "Orbit heights and period only"
+  },
+  {
+   "title": "NASA contacts Voyager 2 using upgraded Deep Space Network dish",
+   "publisher": "NASA Jet Propulsion Laboratory",
+   "url": "https://www.jpl.nasa.gov/news/nasa-contacts-voyager-2-using-upgraded-deep-space-network-dish/",
+   "year": 2020,
+   "supports": "Only the 70 m dish in Canberra can command Voyager 2, and why; distance in 2020"
+  },
+  {
+   "title": "Voyager Telecommunications, DESCANSO design summary 4",
+   "publisher": "NASA Jet Propulsion Laboratory",
+   "url": "https://descanso.jpl.nasa.gov/DPSummary/Descanso4--Voyager_new.pdf",
+   "year": 2002,
+   "supports": "160 bit/s of real-time science data; the 27 dishes of the Very Large Array at Neptune"
+  },
+  {
+   "title": "Uplink-Downlink: a history of the Deep Space Network 1957-1997, SP-4227",
+   "publisher": "NASA",
+   "url": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4227.pdf",
+   "year": 2001,
+   "supports": "Formal start of the Deep Space Network on December 24, 1963"
+  },
+  {
+   "title": "What is the Deep Space Network?",
+   "publisher": "NASA",
+   "url": "https://www.nasa.gov/directorates/somd/space-communications-navigation-program/what-is-the-deep-space-network/",
+   "year": null,
+   "supports": "Three sites about 120 degrees apart: Goldstone, Madrid, Canberra"
+  },
+  {
+   "title": "WWVB improvements: new power from an old timer",
+   "publisher": "NIST Time and Frequency Division",
+   "url": "https://tf.nist.gov/general/pdf/1406.pdf",
+   "year": null,
+   "supports": "On air July 5, 1963; time code July 1, 1965; alkaline soil; surplus Navy transmitters"
+  },
+  {
+   "title": "WWVB radio controlled clocks: recommended practices, SP 960-14",
+   "publisher": "NIST",
+   "url": "https://tf.nist.gov/general/pdf/2422.pdf",
+   "year": 2009,
+   "supports": "Table of time stations: WWVB, MSF and JJY on 60 kHz, DCF77 on 77.5 kHz; best reception at night"
+  },
+  {
+   "title": "Das abwechslungsreichste Radioprogramm der Welt",
+   "publisher": "Physikalisch-Technische Bundesanstalt, at idw",
+   "url": "https://idw-online.de/pages/de/news59790",
+   "year": 2003,
+   "supports": "DCF77 runs station clocks and traffic lights; the program never repeats; about 30 kW"
+  },
+  {
+   "title": "Radio station WWVB",
+   "publisher": "NIST",
+   "url": "https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwvb",
+   "year": null,
+   "supports": "60 kHz, 70 kW, 1 bit/s, phase modulation since 2012 and its effect on older receivers"
+  },
+  {
+   "title": "Intelsat 1",
+   "publisher": "Gunter's Space Page",
+   "url": "https://space.skyrocket.de/doc_sdat/intelsat-1.htm",
+   "year": null,
+   "supports": "240 circuits or one TV channel; planned 18 months, nearly 4 years of service; called back for Apollo 11"
+  },
+  {
+   "title": "Types of orbits",
+   "publisher": "European Space Agency",
+   "url": "https://www.esa.int/Enabling_Support/Space_Transportation/Types_of_orbits",
+   "year": null,
+   "supports": "Height of the geostationary orbit, 35,786 km"
+  },
+  {
+   "title": "Syncom 3, spacecraft 1964-047A",
+   "publisher": "NASA Space Science Data Coordinated Archive",
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1964-047A",
+   "year": null,
+   "supports": "First geostationary satellite, at 180 degrees, television from the Tokyo Olympics, 39 kg"
+  },
+  {
+   "title": "Computer networks: the ALOHA system, Journal of Research of the NBS 86 (6)",
+   "publisher": "Franklin F. Kuo, National Bureau of Standards",
+   "url": "https://nvlpubs.nist.gov/nistpubs/jres/086/jresv86n6p591_A1b.pdf",
+   "year": 1981,
+   "supports": "9,600 bit/s, minicomputer Menehune at the center of the radio channel, limit of 0.184, end in the fall of 1976, step to Ethernet"
+  },
+  {
+   "title": "Internet history of the 1970s",
+   "publisher": "Computer History Museum",
+   "url": "https://www.computerhistory.org/internethistory/1970s/",
+   "year": null,
+   "supports": "Seven computers on four islands; Metcalfe modeled a wired system on ALOHA"
+  },
+  {
+   "title": "ALOHAnet",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/ALOHAnet",
+   "year": 2026,
+   "supports": "Start of operation in June 1971 only"
+  },
+  {
+   "title": "Meteor burst communications: an additional means of long-haul communications",
+   "publisher": "US Marine Corps student paper, at GlobalSecurity.org",
+   "url": "https://www.globalsecurity.org/space/library/report/1990/JJP.htm",
+   "year": 1990,
+   "supports": "Snow network since 1978, 2 master stations, 20 minutes; size and height of meteors; best at dawn, worst at sunset"
+  },
+  {
+   "title": "Meteor burst communications: an ignored phenomenon?",
+   "publisher": "US National Security Agency",
+   "url": "https://media.defense.gov/2021/Jun/29/2002751644/-1/-1/0/METEO_BURST.PDF",
+   "year": 1990,
+   "supports": "Bursts of 2 to 4.8 kbit/s, about 100 words a minute on average, more than 500 snow sites in 11 states"
+  },
+  {
+   "title": "Know snow: monitoring snowpack with the SNOTEL network",
+   "publisher": "Hackaday",
+   "url": "https://hackaday.com/2023/06/29/know-snow-monitoring-snowpack-with-the-snotel-network/",
+   "year": 2023,
+   "supports": "By June 2023 satellite and cell links had replaced the meteor radios of the snow network"
+  },
+  {
+   "title": "47 CFR 15.121: scanning receivers",
+   "publisher": "Legal Information Institute, Cornell",
+   "url": "https://www.law.cornell.edu/cfr/text/47/15.121",
+   "year": null,
+   "supports": "Scanners must not be able to tune the cellular bands"
+  },
+  {
+   "title": "Creating cellular: a history of the AMPS project",
+   "publisher": "Richard Frenkiel, IEEE Communications Magazine, at Rutgers WINLAB",
+   "url": "https://www.winlab.rutgers.edu/~narayan/Course/Wireless_Revolution/Frenkiel_AMPS.pdf",
+   "year": 2010,
+   "supports": "Real cells are irregular, hexagons are a drawing; first cells of 5 to 10 miles radius; 7-cell pattern"
+  },
+  {
+   "title": "1G",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/1G",
+   "year": 2026,
+   "supports": "Start in Tokyo in 1979 and end of the last known network, in Russia in 2017; years only"
+  },
+  {
+   "title": "The first commercial cellular call in America",
+   "publisher": "RCR Wireless News",
+   "url": "https://rcrwireless.com/20181016/opinion/readerforum/cellular-under-the-tree-in-83-the-first-commercial-cellular-call-in-america",
+   "year": 2018,
+   "supports": "October 13, 1983 at Soldier Field, Chicago"
+  },
+  {
+   "title": "Sunset of the cellular radiotelephone service analog service requirement",
+   "publisher": "US Federal Communications Commission, Federal Register",
+   "url": "https://www.federalregister.gov/d/E7-13727",
+   "year": 2007,
+   "supports": "The duty to offer analog service ended on February 18, 2008"
+  },
+  {
+   "title": "Innovative approach enabled the retirement of TDRS-1 compliant with NASA orbital debris requirements",
+   "publisher": "NASA Goddard Space Flight Center",
+   "url": "https://ntrs.nasa.gov/api/citations/20110012816/downloads/20110012816.pdf",
+   "year": 2010,
+   "supports": "Upper stage failure; two finger-sized 4-newton thrusters raised TDRS-1 to its orbit"
+  },
+  {
+   "title": "Serendipity in the space program: TDRS-1, GEODSS, and one amazing phone call",
+   "publisher": "The Space Review",
+   "url": "https://www.thespacereview.com/article/3234/1",
+   "year": 2017,
+   "supports": "Final burn almost three months after the launch; tilt of the orbit, South Pole relay 1998 to 2009, 275 Mbit/s, first call from pole to pole on April 28, 1999"
+  },
+  {
+   "title": "Tracking and Data Relay Satellites",
+   "publisher": "NASA",
+   "url": "https://www.nasa.gov/mission/tracking-and-data-relay-satellites/",
+   "year": null,
+   "supports": "Ground stations at White Sands and Guam; link for the Hubble telescope"
+  },
+  {
+   "title": "COMSYS VSAT Report, 14th edition: Hughes market summary",
+   "publisher": "COMSYS, published by Hughes",
+   "url": "https://www.hughes.com/sites/hughes.com/files/2023-10/COMSYS-V14e-Hughes-Full-Report-Market-Summary-2017.pdf",
+   "year": 2017,
+   "supports": "Wal-Mart network of 1985; about 25,000 UK lottery sites in 2008; BP gas stations"
+  },
+  {
+   "title": "ELF Station, Republic, Michigan",
+   "publisher": "Michigan Technological University, Military History of the Upper Great Lakes",
+   "url": "https://ss.sites.mtu.edu/mhugl/2015/10/10/elf-sta-republic-mi/",
+   "year": 2015,
+   "supports": "76 Hz, 84 miles of lines, 2 million watts in and 2 to 3 watts out, 10 to 15 minutes for three letters, end in 2004"
+  },
+  {
+   "title": "Clam Lake, Wisconsin ELF transmitter",
+   "publisher": "Michigan Technological University, Military History of the Upper Great Lakes",
+   "url": "https://ss.sites.mtu.edu/mhugl/2015/10/11/clam-lake-wi-elf-transmitter/",
+   "year": 2015,
+   "supports": "The sister site in Wisconsin"
+  },
+  {
+   "title": "Why text messages are limited to 160 characters",
+   "publisher": "Los Angeles Times",
+   "url": "https://www.latimes.com/archives/blogs/technology-blog/story/2009-05-03/why-text-messages-are-limited-to-160-characters",
+   "year": 2009,
+   "supports": "SMS in the idle control link; 128, then 160 characters; test against postcards and Telex"
+  },
+  {
+   "title": "International experience of 2G sunsetting",
+   "publisher": "Plum Consulting for the Digital Connectivity Forum",
+   "url": "https://www.connectivityuk.org/wp-content/uploads/2026/01/DCF-Report-International-experience-of-2G-sunsetting.pdf",
+   "year": 2026,
+   "supports": "Lifts, meters and car emergency calls keep 2G alive; Swisscom warned lift operators in 2015; Vodafone Germany to 2030"
+  },
+  {
+   "title": "GSM",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/GSM",
+   "year": 2026,
+   "supports": "Year only: first network, Radiolinja in Finland, 1991"
+  },
+  {
+   "title": "The effects of the January 2016 UTC offset anomaly on GPS-controlled clocks monitored at NIST",
+   "publisher": "NIST Time and Frequency Division",
+   "url": "https://tf.nist.gov/general/pdf/2886.pdf",
+   "year": 2016,
+   "supports": "Bug set off by the removal of the oldest satellite; 13 microseconds; 15 satellites; about 11 percent of 80 clocks not affected"
+  },
+  {
+   "title": "General relativity in the global positioning system, in Matters of Gravity 9",
+   "publisher": "Neil Ashby, arXiv gr-qc/9702010",
+   "url": "https://arxiv.org/pdf/gr-qc/9702010",
+   "year": 1997,
+   "supports": "Switchable correction on the 1977 satellite; 442.5 parts in 10^12 fast, about 38,000 ns a day"
+  },
+  {
+   "title": "Global Positioning System history",
+   "publisher": "NASA",
+   "url": "https://www.nasa.gov/general/global-positioning-system-history/",
+   "year": null,
+   "supports": "First satellite 1978, 24 satellites fully in operation in 1993"
+  },
+  {
+   "title": "Case study: investigation of interference into 5 GHz weather radars from unlicensed devices, part I, TR-11-473",
+   "publisher": "US NTIA Institute for Telecommunication Sciences",
+   "url": "https://its.ntia.gov/publications/download/11-473.pdf",
+   "year": 2010,
+   "supports": "Study at San Juan in March 2009: ten directions, nine from license-free 5 GHz links, one from a cruise ship; most links used frame-based systems, not 802.11"
+  },
+  {
+   "title": "The evolution of Wi-Fi technology and standards",
+   "publisher": "IEEE Standards Association",
+   "url": "https://standards.ieee.org/beyond-standards/the-evolution-of-wi-fi-technology-and-standards/",
+   "year": 2023,
+   "supports": "First 802.11 standard in 1997, 2 Mbit/s at 2.4 GHz; Apple AirPort in 1999"
+  },
+  {
+   "title": "Iridium: an overview",
+   "publisher": "Iridium Museum",
+   "url": "https://www.iridiummuseum.com/exhibits/iridium-an-overview/",
+   "year": null,
+   "supports": "Name from element 77, 66 satellites, first call, bankruptcy, rescue days before the plan to burn the satellites"
+  },
+  {
+   "title": "Orbital Debris Quarterly News 13 (2)",
+   "publisher": "NASA Orbital Debris Program Office",
+   "url": "https://orbitaldebris.jsc.nasa.gov/newsletter/pdfs/ODQNv13i2.pdf",
+   "year": 2009,
+   "supports": "Iridium 33 and Cosmos 2251 collided on February 10, 2009 at more than 11 km/s; 823 pieces in the catalog by the end of March"
+  },
+  {
+   "title": "The Iridium LEO satellite system for global mobile communications",
+   "publisher": "Microwave Journal",
+   "url": "https://www.microwavejournal.com/articles/37587-the-iridium-leo-satellite-system-for-global-mobile-communications",
+   "year": null,
+   "supports": "780 km, 6 planes, radio links to neighbor satellites, new beam about once a minute"
+  },
+  {
+   "title": "Origin of the name",
+   "publisher": "Bluetooth SIG",
+   "url": "https://www.bluetooth.com/about-us/bluetooth-origin/",
+   "year": null,
+   "supports": "Bluetooth was a placeholder; PAN and RadioWire failed; runes in the logo"
+  },
+  {
+   "title": "Naming Bluetooth",
+   "publisher": "Jim Kardach, who proposed the name",
+   "url": "https://www.kardach.com/bluetooth/naming-bluetooth",
+   "year": null,
+   "supports": "The only trademark rejection came from the United States office, because the word had come to mean short-range wireless; the group then got the mark"
+  },
+  {
+   "title": "Bluetooth technology overview",
+   "publisher": "Bluetooth SIG",
+   "url": "https://www.bluetooth.com/learn-about-bluetooth/tech-overview/",
+   "year": null,
+   "supports": "79 channels of 1 MHz, 1 to 3 Mbit/s"
+  },
+  {
+   "title": "Bluetooth",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bluetooth",
+   "year": 2026,
+   "supports": "Year of version 1.0 (1999) and 1,600 hops a second only"
+  },
+  {
+   "title": "The auction of radio spectrum for the third generation of mobile telephones",
+   "publisher": "UK National Audit Office",
+   "url": "https://www.nao.org.uk/report/radiocommunications-agency-the-auction-of-radio-spectrum-for-the-third-generation-of-mobile-telephones/",
+   "year": 2001,
+   "supports": "22.5 billion pounds, about 380 pounds for each person"
+  },
+  {
+   "title": "Operator experience in transitioning to IMT-2000 systems, annex G",
+   "publisher": "International Telecommunication Union",
+   "url": "https://www.itu.int/ITU-D/tech/MobileCommunications/IMT_Intermediate/Case%20studies%20ITU%20Meetings/OperatorExperience.pdf",
+   "year": null,
+   "supports": "Start of FOMA in 2001 with 384 kbit/s"
+  },
+  {
+   "title": "TeliaSonera launches first commercial LTE services",
+   "publisher": "Computerworld",
+   "url": "https://www.computerworld.com/article/1462053/teliasonera-launches-first-commercial-lte-services.html",
+   "year": 2009,
+   "supports": "Stockholm and Oslo, December 14, 2009; modem for LTE only; 20 to 80 Mbit/s expected"
+  },
+  {
+   "title": "Australian 3G network shutdown: everything you need to know",
+   "publisher": "WhistleOut",
+   "url": "https://www.whistleout.com.au/MobilePhones/Guides/Australian-3G-network-shutdown-what-you-need-to-know",
+   "year": null,
+   "supports": "4G phones that still used 3G for emergency calls, and the law that blocked them"
+  },
+  {
+   "title": "O3b launches 4 more satellites",
+   "publisher": "Telecompaper",
+   "url": "https://www.telecompaper.com/news/o3b-launches-4-more-satellites--1024762",
+   "year": 2014,
+   "supports": "O3b means the other 3 billion"
+  },
+  {
+   "title": "O3b Networks presentation, ITU workshop Cyprus 2014",
+   "publisher": "O3b Networks, at ITU",
+   "url": "https://www.itu.int/en/ITU-R/space/workshops/cyprus-2014/Documents/Presentations/Hazem%20Moakkit%20-%20O3b.pdf",
+   "year": 2014,
+   "supports": "Cook Islands on March 12, 2014; 8,062 km; under 150 ms; 1.2 Gbit/s a beam; handover; interference near the equator"
+  },
+  {
+   "title": "New LoRa world record: 1336 km",
+   "publisher": "The Things Network",
+   "url": "https://www.thethingsnetwork.org/article/new-lora-world-record-1336-km-830-mi",
+   "year": 2023,
+   "supports": "Fishing boat and buoys off Portugal reached a gateway in the Canary Islands"
+  },
+  {
+   "title": "Duty cycle",
+   "publisher": "The Things Network",
+   "url": "https://www.thethingsnetwork.org/docs/lorawan/duty-cycle/",
+   "year": null,
+   "supports": "European limits of 0.1, 1 and 10 percent of the time"
+  },
+  {
+   "title": "What are LoRa and LoRaWAN?",
+   "publisher": "The Things Network",
+   "url": "https://www.thethingsnetwork.org/docs/lorawan/what-is-lorawan/",
+   "year": null,
+   "supports": "Principle, and LoRaWAN 1.0 in January 2015"
+  },
+  {
+   "title": "RSSI and SNR",
+   "publisher": "The Things Network",
+   "url": "https://www.thethingsnetwork.org/docs/lorawan/rssi-and-snr/",
+   "year": null,
+   "supports": "Signals down to 20 dB below the noise can be read"
+  },
+  {
+   "title": "Spreading factors",
+   "publisher": "The Things Network",
+   "url": "https://www.thethingsnetwork.org/docs/lorawan/spreading-factors/",
+   "year": null,
+   "supports": "Bit rates for spreading factor 7"
+  },
+  {
+   "title": "European Data Relay System (EDRS)",
+   "publisher": "European Space Agency",
+   "url": "https://resilience.esa.int/archives/partnership-projects/european-data-relay-system-edrs",
+   "year": null,
+   "supports": "Up to 45,000 km and 1.8 Gbit/s; aim like a coin from 1,000 km; first users Sentinel-1 and Sentinel-2"
+  },
+  {
+   "title": "Perfect images transmitted via a laser link between Artemis and SPOT 4",
+   "publisher": "European Space Agency",
+   "url": "https://www.esa.int/Newsroom/Press_Releases/Perfect_images_transmitted_via_a_laser_link_between_Artemis_and_SPOT_4",
+   "year": 2001,
+   "supports": "First picture sent by laser from one satellite to another, November 30, 2001: SPOT 4 at 832 km to Artemis at 31,000 km"
+  },
+  {
+   "title": "European Data Relay System",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/European_Data_Relay_System",
+   "year": 2026,
+   "supports": "Year only: service for the Sentinel satellites since 2016"
+  },
+  {
+   "title": "Historic demonstration proves laser communication possible",
+   "publisher": "NASA",
+   "url": "https://www.nasa.gov/content/goddard/historic-demonstration-proves-laser-communication-possible/",
+   "year": 2013,
+   "supports": "622 Mbit/s by laser from Moon orbit to Earth, October 18, 2013"
+  },
+  {
+   "title": "Starlink progress report 2025",
+   "publisher": "SpaceX",
+   "url": "https://starlink.com/public-files/starlinkProgressReport_2025.pdf",
+   "year": 2025,
+   "supports": "More than 9 million customers, five years of service, backup for Nome, 10 Gbit/s gateway, laser links"
+  },
+  {
+   "title": "South Korea launches first national 5G networks",
+   "publisher": "TRT World with AFP",
+   "url": "https://www.trtworld.com/article/12724069",
+   "year": 2019,
+   "supports": "Start at 11 pm on April 3, 2019, two days early, for six celebrities"
+  },
+  {
+   "title": "5G synchronization requirements and solutions",
+   "publisher": "Ericsson Technology Review",
+   "url": "https://www.ericsson.com/en/reports-and-papers/ericsson-technology-review/articles/5g-synchronization-requirements-and-solutions",
+   "year": null,
+   "supports": "Neighbor cells must agree within 3 microseconds"
+  },
+  {
+   "title": "5G and Aviation Safety",
+   "publisher": "US Federal Aviation Administration",
+   "url": "https://www.faa.gov/5g",
+   "year": null,
+   "supports": "Changes to radio altimeters; limits by the phone companies until at least January 1, 2028"
+  },
+  {
+   "title": "Requirements for IMT-2020",
+   "publisher": "International Telecommunication Union, ITU-R",
+   "url": "https://www.itu.int/en/ITU-R/study-groups/rsg5/rwp5d/imt-2020/Documents/S01-1_Requirements%20for%20IMT-2020_Rev.pdf",
+   "year": null,
+   "supports": "Peak of 20 Gbit/s down and 10 Gbit/s up: one phone with all radio resources under ideal conditions"
+  },
+  {
+   "title": "How Verizon beat the Koreans with the first 5G phone service",
+   "publisher": "Fortune",
+   "url": "https://www.fortune.com/2019/04/09/verizon-5g-mobile-race-korea",
+   "year": 2019,
+   "supports": "The dispute about who was first"
+  },
+  {
+   "title": "The Loon Library: lessons from building Loon's stratospheric communications service",
+   "publisher": "Loon",
+   "url": "https://storage.googleapis.com/x-prod.appspot.com/files/The%20Loon%20Library.pdf",
+   "year": 2021,
+   "supports": "Steering by the wind; helium in the inner bag, air in the outer one; propeller only in the last test version; lap of the world in 22 days; sheep farmer; reliability engineers on call within five minutes"
+  },
+  {
+   "title": "Google laser-beams the film Real Genius 60 miles between balloons",
+   "publisher": "Wired",
+   "url": "https://www.wired.com/2016/02/google-shot-laser-60-miles-just-send-copy-real-genius/",
+   "year": 2016,
+   "supports": "Film sent by laser between two balloons"
+  },
+  {
+   "title": "Loon is live in Kenya",
+   "publisher": "X, the moonshot factory",
+   "url": "https://x.company/blog/posts/loon-is-live-in-kenya/",
+   "year": 2020,
+   "supports": "July 2020, about 35 balloons for nearly 50,000 square km, 18.9 Mbit/s and 19 ms in a test"
+  },
+  {
+   "title": "Alphabet is shutting down Loon, its internet balloon company",
+   "publisher": "The Verge",
+   "url": "https://www.theverge.com/2021/1/21/22243484/alphabet-google-shutting-down-loon-internet-balloon-company-x",
+   "year": 2021,
+   "supports": "End of the company and of the Kenya service in March 2021"
+  },
+  {
+   "title": "Making sense of constellations: methodologies for understanding Starlink's scheduling algorithms",
+   "publisher": "Tanveer and others, arXiv 2307.00402",
+   "url": "https://arxiv.org/pdf/2307.00402",
+   "year": 2023,
+   "supports": "Change every 15 seconds at 12, 27, 42 and 57 seconds past the minute, at all test places"
+  },
+  {
+   "title": "The loss of Starlink satellites in February 2022",
+   "publisher": "Space Weather, at the NSF Public Access Repository",
+   "url": "https://par.nsf.gov/biblio/10523466-loss-starlink-satellites-february-how-moderate-geomagnetic-storms-can-adversely-affect-assets-lowearth-orbit",
+   "year": 2023,
+   "supports": "38 of 49 satellites lost after a moderate storm; planned height 550 km"
+  },
+  {
+   "title": "A transport protocol's view of Starlink",
+   "publisher": "APNIC Blog",
+   "url": "https://blog.apnic.net/2024/05/17/a-transport-protocols-view-of-starlink/",
+   "year": 2024,
+   "supports": "Steps in the delay every 15 seconds"
+  },
+  {
+   "title": "Improving Starlink's latency",
+   "publisher": "SpaceX",
+   "url": "https://starlink.com/public-files/StarlinkLatency.pdf",
+   "year": 2024,
+   "supports": "Median delay in the United States of 33 ms at busy hours"
+  },
+  {
+   "title": "Taara: beaming broadband across the Congo River",
+   "publisher": "X, the moonshot factory",
+   "url": "https://x.company/blog/posts/taara-beaming-broadband-across-congo/",
+   "year": 2021,
+   "supports": "4.8 km against 400 km of fiber; nearly 700 TB in 20 days at 99.9 percent; birds and a monkey"
+  },
+  {
+   "title": "Taara project page",
+   "publisher": "X, the moonshot factory",
+   "url": "https://x.company/projects/taara/",
+   "year": null,
+   "supports": "20 Gbit/s, 20 km, 40 watts, more than a dozen countries"
+  },
+  {
+   "title": "Google's Taara hopes to usher in a new era of internet powered by light",
+   "publisher": "Wired",
+   "url": "https://www.wired.com/story/plaintext-google-taara-chip-internet-by-light/",
+   "year": 2025,
+   "supports": "Fog is the biggest problem"
+  },
+  {
+   "title": "Emergency SOS via satellite available today on the iPhone 14 lineup",
+   "publisher": "Apple",
+   "url": "https://www.apple.com/newsroom/2022/11/emergency-sos-via-satellite-available-today-on-iphone-14-lineup/",
+   "year": 2022,
+   "supports": "November 15, 2022; text made 3 times smaller; 15 seconds with a clear view"
+  },
+  {
+   "title": "Direct to Cell first text update",
+   "publisher": "SpaceX",
+   "url": "https://api.starlink.com/public-files/DIRECT_TO_CELL_FIRST_TEXT_UPDATE.pdf",
+   "year": 2024,
+   "supports": "Plain LTE phones; satellites that act as cell towers at 7.7 km/s"
+  },
+  {
+   "title": "The high optical brightness of the BlueWalker 3 satellite",
+   "publisher": "Nature 623",
+   "url": "https://www.nature.com/articles/s41586-023-06672-7",
+   "year": 2023,
+   "supports": "Antenna of 64.3 square meters, peak magnitude 0.4"
+  },
+  {
+   "title": "Wi-Fi Alliance introduces Wi-Fi CERTIFIED 7",
+   "publisher": "Wi-Fi Alliance",
+   "url": "https://www.wi-fi.org/news-events/newsroom/wi-fi-alliance-introduces-wi-fi-certified-7",
+   "year": 2024,
+   "supports": "January 8, 2024; 320 MHz channels only where 6 GHz is open; multi-link; 4K QAM"
+  },
+  {
+   "title": "IEEE 802.11be-2024",
+   "publisher": "IEEE Standards Association",
+   "url": "https://standards.ieee.org/ieee/802.11be/7516/",
+   "year": 2025,
+   "supports": "At least 30 Gbit/s in at least one mode; approved September 26, 2024"
+  },
+  {
+   "title": "Längstwellensender Goliath in Kalbe",
+   "publisher": "Radiomuseum.org",
+   "url": "https://www.radiomuseum.org/forum/laengstwellensender_goliath_in_kalbe.html",
+   "year": null,
+   "supports": "German Navy longwave station for submarines, in service from spring 1943, 1,000 kW, 15 to 60 kHz"
+  },
+  {
+   "title": "Tropospheric scatter system (Pole Vault)",
+   "publisher": "Pinetree Line pages, Communications and Electronics Museum",
+   "url": "http://www.c-and-e-museum.org/Pinetreeline/misc/misc3.html",
+   "year": 2004,
+   "supports": "Troposcatter chain from Newfoundland to Frobisher Bay, built from 1954 and complete in 1955"
+  },
+  {
+   "title": "Next-Generation Troposcatter brings communication to the modern era",
+   "publisher": "US Marine Corps Systems Command, in CHIPS, US Department of the Navy",
+   "url": "https://www.doncio.navy.mil/chips/ArticleDetails.aspx?ID=17972",
+   "year": 2024,
+   "supports": "New troposcatter sets given to units from August 2024; the older set is in use since the 1980s"
+  },
+  {
+   "title": "SILEX: more than one thousand successful optical links",
+   "publisher": "EADS Astrium press release, at SpaceNews",
+   "url": "https://spacenews.com/silex-more-than-one-thousand-successful-optical-links/",
+   "year": 2005,
+   "supports": "Laser link between Artemis and SPOT 4 fully operational since October 2003 and used daily"
+  },
+  {
+   "title": "SPOT-4",
+   "publisher": "eoPortal, European Space Agency",
+   "url": "https://www.eoportal.org/satellite-missions/spot-4",
+   "year": null,
+   "supports": "Routine links from April 1, 2003, about one a day; 1,862 laser links in almost five years"
+  },
+  {
+   "title": "Fiber optics without fiber",
+   "publisher": "IEEE Spectrum",
+   "url": "https://spectrum.ieee.org/fiber-optics-without-fiber",
+   "year": 2001,
+   "supports": "Light links between city buildings on sale in 2001; 1.25 Gbit/s between two offices in Manhattan; fog limits the reach"
+  },
+  {
+   "title": "Starlink to descend satellites for space safety",
+   "publisher": "RCR Wireless News",
+   "url": "https://www.rcrwireless.com/20260106/networks/starlink-to-descend-satellites-for-space-safety",
+   "year": 2026,
+   "supports": "About 4,400 satellites move from 550 km to 480 km during 2026"
+  }
+ ]
+}

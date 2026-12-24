@@ -1,0 +1,2659 @@
+{
+ "id": "meta",
+ "name": "Meta",
+ "ticker": "META",
+ "asOf": "2026-12-23",
+ "hq": {
+  "name": "Meta headquarters",
+  "city": "Menlo Park, California",
+  "lat": 37.4848,
+  "lon": -122.1484,
+  "ref": 0
+ },
+ "summary": "Meta runs social, messaging and AI products on its own data centers, networks, chips and software.",
+ "components": [
+  {
+   "id": "electricity",
+   "name": "Electricity use",
+   "layer": "energy",
+   "what": "All electricity that Meta used in one year. Data centers use almost all of it.",
+   "how": "More than 99% of the electricity comes from the public grid. Meta says that contracts for clean and renewable energy match 100% of its use.",
+   "icon": "transformer",
+   "size": {
+    "value": 24849122,
+    "unit": "MWh/year",
+    "measure": "Total electricity that Meta used, all sites",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 24523035,
+     "unit": "MWh/year",
+     "measure": "Electricity used by all data centers, with leased ones",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 326086,
+     "unit": "MWh/year",
+     "measure": "Electricity used by all offices",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 1.08,
+     "unit": "PUE",
+     "measure": "Average power usage effectiveness of owned data centers",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 1145,
+     "unit": "million gallons/year",
+     "measure": "Water withdrawn by all data centers",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "clean-power",
+     "why": "contracts match the use"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "clean-power",
+   "name": "Clean power contracts",
+   "layer": "energy",
+   "what": "Long-term contracts for solar, wind, storage and nuclear power. They add supply to the grids where Meta works.",
+   "how": "Meta signs contracts with power producers; the producers build and run the plants. The nuclear part covers existing Vistra plants and new reactors from TerraPower and Oklo.",
+   "icon": "solar",
+   "size": {
+    "value": 30,
+    "unit": "GW",
+    "measure": "Clean and renewable capacity under contract (more than)",
+    "asOf": "2026-08",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 12,
+     "unit": "GW",
+     "measure": "Contracted capacity that already produces energy (nearly)",
+     "asOf": "2026-08",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 10,
+     "unit": "GW",
+     "measure": "Capacity contracted in 2025 alone (more than)",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 6.6,
+     "unit": "GW",
+     "measure": "Nuclear capacity from the January 2026 agreements, by 2035 (up to)",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "cable-2africa",
+   "name": "2Africa cable",
+   "layer": "network",
+   "what": "A submarine cable around Africa that also reaches Europe and Asia. Meta leads the group of eight owners.",
+   "how": "The cable has up to 16 fiber pairs. Meta reported the core system as complete in November 2025. In March 2026, press reports said that the war in the Middle East stopped the work on the Pearls branch to the Gulf, Pakistan and India.",
+   "icon": "cable",
+   "size": {
+    "value": 45000,
+    "unit": "km",
+    "measure": "Planned length of the full system, with the unfinished Pearls branch",
+    "asOf": "2025-11",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 33,
+     "unit": "count",
+     "measure": "Countries that the full system reaches, as Meta counts them",
+     "asOf": "2025-11",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 180,
+     "unit": "Tbps",
+     "measure": "Capacity of the west trunk, England to South Africa (up to)",
+     "asOf": "2025-11",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [
+    {
+     "name": "Genoa, Italy",
+     "lat": 44.41,
+     "lon": 8.93,
+     "kind": "cable-landing"
+    },
+    {
+     "name": "Port Said, Egypt",
+     "lat": 31.27,
+     "lon": 32.3,
+     "kind": "cable-landing"
+    },
+    {
+     "name": "Ras Ghareb, Egypt",
+     "lat": 28.36,
+     "lon": 33.08,
+     "kind": "cable-landing"
+    },
+    {
+     "name": "Barka, Oman (Pearls)",
+     "lat": 23.71,
+     "lon": 57.89,
+     "kind": "cable-landing"
+    },
+    {
+     "name": "Abu Dhabi, UAE (Pearls)",
+     "lat": 24.45,
+     "lon": 54.38,
+     "kind": "cable-landing"
+    },
+    {
+     "name": "Kalba, UAE (Pearls)",
+     "lat": 25.07,
+     "lon": 56.35,
+     "kind": "cable-landing"
+    },
+    {
+     "name": "Doha, Qatar (Pearls)",
+     "lat": 25.29,
+     "lon": 51.53,
+     "kind": "cable-landing"
+    },
+    {
+     "name": "Manama, Bahrain (Pearls)",
+     "lat": 26.23,
+     "lon": 50.59,
+     "kind": "cable-landing"
+    },
+    {
+     "name": "Karachi, Pakistan (Pearls)",
+     "lat": 24.86,
+     "lon": 67,
+     "kind": "cable-landing"
+    },
+    {
+     "name": "Mumbai, India (Pearls)",
+     "lat": 19.08,
+     "lon": 72.88,
+     "kind": "cable-landing"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    3,
+    4,
+    5,
+    77
+   ]
+  },
+  {
+   "id": "cable-waterworth",
+   "name": "Project Waterworth cable",
+   "layer": "network",
+   "what": "A planned submarine cable that will join five continents. It is the longest cable project that Meta has announced.",
+   "how": "The plan uses 24 fiber pairs. Much of the cable will lie in deep water, down to 7,000 meters, to avoid ship anchors. Meta expects to land it by the end of the decade.",
+   "icon": "cable",
+   "size": {
+    "value": 50000,
+    "unit": "km",
+    "measure": "Planned length (more than)",
+    "asOf": "2025-02",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [
+    {
+     "value": 24,
+     "unit": "count",
+     "measure": "Planned fiber pairs",
+     "asOf": "2025-02",
+     "basis": "reported",
+     "ref": 6
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    6,
+    7
+   ]
+  },
+  {
+   "id": "cable-petal",
+   "name": "Petal cable",
+   "layer": "network",
+   "what": "A planned submarine cable between the United States and France. Meta expects it to enter service in 2029.",
+   "how": "Each fiber has two light paths (cores) instead of one. This gives 24 fiber pairs the capacity of 48. NEC and Sumitomo Electric are the partners, and Orange helps with the landing in France.",
+   "icon": "cable",
+   "size": {
+    "value": 7000,
+    "unit": "km",
+    "measure": "Planned length (about)",
+    "asOf": "2026-09",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [
+    {
+     "value": 1,
+     "unit": "Pbps",
+     "measure": "Planned capacity",
+     "asOf": "2026-09",
+     "basis": "reported",
+     "ref": 8
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    8
+   ]
+  },
+  {
+   "id": "cable-candle",
+   "name": "Candle and Pacific cables",
+   "layer": "network",
+   "what": "Cables that join East Asia, Southeast Asia and North America. Candle is the newest one; it should be ready in 2028.",
+   "how": "Candle will use 24 fiber pairs. In October 2025, Bifrost joined Singapore, Indonesia, the Philippines and the United States; Echo joined Guam and California; Apricot joined Japan, Taiwan and Guam.",
+   "icon": "cable",
+   "size": {
+    "value": 8000,
+    "unit": "km",
+    "measure": "Planned length of Candle",
+    "asOf": "2025-10",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 12000,
+     "unit": "km",
+     "measure": "Full planned length of Apricot",
+     "asOf": "2025-10",
+     "basis": "reported",
+     "ref": 7
+    },
+    {
+     "value": 570,
+     "unit": "Tbps",
+     "measure": "Planned capacity of Candle",
+     "asOf": "2025-10",
+     "basis": "reported",
+     "ref": 7
+    },
+    {
+     "value": 260,
+     "unit": "Tbps",
+     "measure": "Capacity of Echo between Guam and California",
+     "asOf": "2025-10",
+     "basis": "reported",
+     "ref": 7
+    }
+   ],
+   "places": [
+    {
+     "name": "Guam (Echo, Apricot)",
+     "lat": 13.44,
+     "lon": 144.79,
+     "kind": "cable-landing"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    7
+   ]
+  },
+  {
+   "id": "backbone",
+   "name": "Backbone network",
+   "layer": "network",
+   "what": "The private long-distance network of Meta. Express Backbone joins data centers to each other; Classic Backbone joins them to the edge sites.",
+   "how": "Express Backbone runs several parallel planes. A central controller calculates the routes, and Open/R agents on the routers react to failures. A 2026 paper adds control across the planes and in each device.",
+   "icon": "router",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "dc-fleet",
+     "why": "joins the data centers"
+    },
+    {
+     "to": "edge",
+     "why": "Classic Backbone reaches edge sites"
+    }
+   ],
+   "status": null,
+   "refs": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "edge",
+   "name": "Edge sites and peering",
+   "layer": "network",
+   "what": "Small sites near users where Meta connects to internet providers. They shorten the path to the apps.",
+   "how": "Meta says that it runs hundreds of these sites. Edge Fabric, described in 2017, selects the outgoing route for user traffic. Katran and Proxygen balance the load, and Taiji spreads it over the data centers.",
+   "icon": "globe",
+   "size": {
+    "value": 218,
+    "unit": "count",
+    "measure": "Internet exchanges where Meta (AS32934) is present",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 12
+   },
+   "more": [
+    {
+     "value": 144,
+     "unit": "count",
+     "measure": "Facilities where Meta offers private connections",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 12
+    }
+   ],
+   "places": [
+    {
+     "name": "Ashburn, Virginia",
+     "lat": 39.04,
+     "lon": -77.49,
+     "kind": "edge"
+    },
+    {
+     "name": "Los Angeles, California",
+     "lat": 34.05,
+     "lon": -118.24,
+     "kind": "edge"
+    },
+    {
+     "name": "Dallas, Texas",
+     "lat": 32.78,
+     "lon": -96.8,
+     "kind": "edge"
+    },
+    {
+     "name": "Paris, France",
+     "lat": 48.86,
+     "lon": 2.35,
+     "kind": "edge"
+    },
+    {
+     "name": "Frankfurt, Germany",
+     "lat": 50.11,
+     "lon": 8.68,
+     "kind": "edge"
+    },
+    {
+     "name": "London, United Kingdom",
+     "lat": 51.51,
+     "lon": -0.13,
+     "kind": "edge"
+    },
+    {
+     "name": "Tokyo, Japan",
+     "lat": 35.68,
+     "lon": 139.69,
+     "kind": "edge"
+    },
+    {
+     "name": "Singapore",
+     "lat": 1.35,
+     "lon": 103.82,
+     "kind": "edge"
+    },
+    {
+     "name": "Chennai, India",
+     "lat": 13.08,
+     "lon": 80.27,
+     "kind": "edge"
+    },
+    {
+     "name": "Buenos Aires, Argentina",
+     "lat": -34.6,
+     "lon": -58.38,
+     "kind": "edge"
+    }
+   ],
+   "links": [
+    {
+     "to": "dc-fleet",
+     "why": "sends requests to data centers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "dc-fleet",
+   "name": "All data centers",
+   "layer": "sites",
+   "what": "The full set of data centers. At the end of 2025, Meta owned 30 locations and leased more space.",
+   "how": "A region has several similar buildings at one location. The list below gives the electricity of each owned site that used power in 2025; the blocks for Prineville and the leased sites are parts of the same total. The map shows the 33 sites on the public list of Meta, also those under construction.",
+   "icon": "datahall",
+   "size": {
+    "value": 24523035,
+    "unit": "MWh/year",
+    "measure": "Electricity used by all data centers, owned and leased",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 2124570,
+     "unit": "MWh/year",
+     "measure": "Electricity used at Altoona, Iowa",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 1182516,
+     "unit": "MWh/year",
+     "measure": "Electricity used at Clonee, Ireland",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 591002,
+     "unit": "MWh/year",
+     "measure": "Electricity used at DeKalb, Illinois",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 1303626,
+     "unit": "MWh/year",
+     "measure": "Electricity used at Eagle Mountain, Utah",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 623445,
+     "unit": "MWh/year",
+     "measure": "Electricity used at Forest City, North Carolina",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 1214517,
+     "unit": "MWh/year",
+     "measure": "Electricity used at Fort Worth, Texas",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 552308,
+     "unit": "MWh/year",
+     "measure": "Electricity used at Gallatin, Tennessee",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 1222949,
+     "unit": "MWh/year",
+     "measure": "Electricity used at Henrico, Virginia",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 1147715,
+     "unit": "MWh/year",
+     "measure": "Electricity used at Huntsville, Alabama",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 166464,
+     "unit": "MWh/year",
+     "measure": "Electricity used at Kansas City, Missouri",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 33181,
+     "unit": "MWh/year",
+     "measure": "Electricity used at Kuna, Idaho",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 1402163,
+     "unit": "MWh/year",
+     "measure": "Electricity used at Los Lunas, New Mexico",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 528979,
+     "unit": "MWh/year",
+     "measure": "Electricity used at Luleå, Sweden",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 304213,
+     "unit": "MWh/year",
+     "measure": "Electricity used at Mesa, Arizona",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 626717,
+     "unit": "MWh/year",
+     "measure": "Electricity used at New Albany, Ohio",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 623551,
+     "unit": "MWh/year",
+     "measure": "Electricity used at Odense, Denmark",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 2220881,
+     "unit": "MWh/year",
+     "measure": "Electricity used at Prineville, Oregon",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 1674620,
+     "unit": "MWh/year",
+     "measure": "Electricity used at Sarpy County, Nebraska",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 1513186,
+     "unit": "MWh/year",
+     "measure": "Electricity used at Stanton Springs, Georgia",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 20982,
+     "unit": "MWh/year",
+     "measure": "Electricity used at Temple, Texas",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 484161,
+     "unit": "MWh/year",
+     "measure": "Electricity used at other data center-related facilities",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 30,
+     "unit": "count",
+     "measure": "Owned data center locations",
+     "asOf": "2025-12",
+     "basis": "reported",
+     "ref": 0
+    }
+   ],
+   "places": [
+    {
+     "name": "Altoona, Iowa",
+     "lat": 41.64,
+     "lon": -93.46,
+     "kind": "region"
+    },
+    {
+     "name": "Clonee, Ireland",
+     "lat": 53.41,
+     "lon": -6.44,
+     "kind": "region"
+    },
+    {
+     "name": "DeKalb, Illinois",
+     "lat": 41.93,
+     "lon": -88.75,
+     "kind": "region"
+    },
+    {
+     "name": "Eagle Mountain, Utah",
+     "lat": 40.31,
+     "lon": -112.01,
+     "kind": "region"
+    },
+    {
+     "name": "Forest City, North Carolina",
+     "lat": 35.33,
+     "lon": -81.87,
+     "kind": "region"
+    },
+    {
+     "name": "Fort Worth, Texas",
+     "lat": 32.76,
+     "lon": -97.33,
+     "kind": "region"
+    },
+    {
+     "name": "Gallatin, Tennessee",
+     "lat": 36.39,
+     "lon": -86.45,
+     "kind": "region"
+    },
+    {
+     "name": "Henrico, Virginia",
+     "lat": 37.55,
+     "lon": -77.4,
+     "kind": "region"
+    },
+    {
+     "name": "Huntsville, Alabama",
+     "lat": 34.73,
+     "lon": -86.59,
+     "kind": "region"
+    },
+    {
+     "name": "Kansas City, Missouri",
+     "lat": 39.1,
+     "lon": -94.58,
+     "kind": "region"
+    },
+    {
+     "name": "Kuna, Idaho",
+     "lat": 43.49,
+     "lon": -116.42,
+     "kind": "region"
+    },
+    {
+     "name": "Los Lunas, New Mexico",
+     "lat": 34.81,
+     "lon": -106.73,
+     "kind": "region"
+    },
+    {
+     "name": "Luleå, Sweden",
+     "lat": 65.58,
+     "lon": 22.15,
+     "kind": "region"
+    },
+    {
+     "name": "Mesa, Arizona",
+     "lat": 33.42,
+     "lon": -111.83,
+     "kind": "region"
+    },
+    {
+     "name": "New Albany, Ohio",
+     "lat": 40.08,
+     "lon": -82.81,
+     "kind": "region"
+    },
+    {
+     "name": "Odense, Denmark",
+     "lat": 55.4,
+     "lon": 10.4,
+     "kind": "region"
+    },
+    {
+     "name": "Prineville, Oregon",
+     "lat": 44.3,
+     "lon": -120.83,
+     "kind": "region"
+    },
+    {
+     "name": "Sarpy County, Nebraska",
+     "lat": 41.11,
+     "lon": -96.11,
+     "kind": "region"
+    },
+    {
+     "name": "Stanton Springs, Georgia",
+     "lat": 33.66,
+     "lon": -83.72,
+     "kind": "region"
+    },
+    {
+     "name": "Temple, Texas",
+     "lat": 31.1,
+     "lon": -97.34,
+     "kind": "region"
+    },
+    {
+     "name": "Singapore",
+     "lat": 1.35,
+     "lon": 103.82,
+     "kind": "region"
+    },
+    {
+     "name": "Sturgeon County, Alberta",
+     "lat": 53.8,
+     "lon": -113.65,
+     "kind": "region"
+    },
+    {
+     "name": "Montgomery, Alabama",
+     "lat": 32.37,
+     "lon": -86.3,
+     "kind": "region"
+    },
+    {
+     "name": "Jeffersonville, Indiana",
+     "lat": 38.28,
+     "lon": -85.74,
+     "kind": "region"
+    },
+    {
+     "name": "Lebanon, Indiana",
+     "lat": 40.05,
+     "lon": -86.47,
+     "kind": "region"
+    },
+    {
+     "name": "Richland Parish, Louisiana",
+     "lat": 32.42,
+     "lon": -91.76,
+     "kind": "region"
+    },
+    {
+     "name": "Rosemount, Minnesota",
+     "lat": 44.74,
+     "lon": -93.13,
+     "kind": "region"
+    },
+    {
+     "name": "Bowling Green, Ohio",
+     "lat": 41.37,
+     "lon": -83.65,
+     "kind": "region"
+    },
+    {
+     "name": "Tulsa, Oklahoma",
+     "lat": 36.15,
+     "lon": -95.99,
+     "kind": "region"
+    },
+    {
+     "name": "Aiken, South Carolina",
+     "lat": 33.56,
+     "lon": -81.72,
+     "kind": "region"
+    },
+    {
+     "name": "El Paso, Texas",
+     "lat": 31.76,
+     "lon": -106.49,
+     "kind": "region"
+    },
+    {
+     "name": "Beaver Dam, Wisconsin",
+     "lat": 43.46,
+     "lon": -88.84,
+     "kind": "region"
+    },
+    {
+     "name": "Cheyenne, Wyoming",
+     "lat": 41.14,
+     "lon": -104.82,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "largest part of the total"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    16,
+    0
+   ]
+  },
+  {
+   "id": "dc-prineville",
+   "name": "Prineville data center",
+   "layer": "sites",
+   "what": "The owned site with the largest electricity use in 2025. It was the first data center that Meta built.",
+   "how": "Work started in 2010. Meta lists an investment of more than 2 billion dollars.",
+   "icon": "datahall",
+   "size": {
+    "value": 2220881,
+    "unit": "MWh/year",
+    "measure": "Electricity used at Prineville, Oregon",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 61,
+     "unit": "million gallons/year",
+     "measure": "Water withdrawn at Prineville",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [
+    {
+     "name": "Prineville, Oregon",
+     "lat": 44.3,
+     "lon": -120.83,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "part of the total"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    16
+   ]
+  },
+  {
+   "id": "dc-leased",
+   "name": "Leased data centers",
+   "layer": "sites",
+   "what": "Data center space that Meta rents. Together it uses more than twice the electricity of the largest owned site.",
+   "how": "Meta does not name the sites. It also buys capacity from public clouds, because new buildings take years.",
+   "icon": "building",
+   "size": {
+    "value": 4961290,
+    "unit": "MWh/year",
+    "measure": "Electricity used at leased data centers",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 3069504,
+     "unit": "MWh/year",
+     "measure": "Electricity used at leased data centers, one year before",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 454520000000,
+     "unit": "USD",
+     "measure": "Contract commitments, mostly for cloud capacity, servers, network, energy and devices",
+     "asOf": "2026-09",
+     "basis": "reported",
+     "ref": 17
+    },
+    {
+     "value": 355730000000,
+     "unit": "USD",
+     "measure": "Leases signed but not yet started: data centers, energy and network",
+     "asOf": "2026-09",
+     "basis": "reported",
+     "ref": 17
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "part of the total"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    17,
+    18
+   ]
+  },
+  {
+   "id": "dc-hyperion",
+   "name": "Hyperion, Richland Parish",
+   "layer": "sites",
+   "what": "The largest data center project of Meta, in Louisiana. It is under construction and will hold the Hyperion AI cluster.",
+   "how": "A venture with outside investors develops the campus; Meta holds 20%. The lease of Meta starts in 2029. The cooling system will circulate a glycol mixture in a closed loop.",
+   "icon": "datahall",
+   "size": null,
+   "more": [
+    {
+     "value": 5,
+     "unit": "GW",
+     "measure": "Planned compute capacity",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 19
+    },
+    {
+     "value": 50000000000,
+     "unit": "USD",
+     "measure": "Announced investment (more than)",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 19
+    },
+    {
+     "value": 1000,
+     "unit": "count",
+     "measure": "Jobs after completion",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 19
+    }
+   ],
+   "places": [
+    {
+     "name": "Richland Parish, Louisiana",
+     "lat": 32.42,
+     "lon": -91.76,
+     "kind": "cluster"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    19,
+    17,
+    20
+   ]
+  },
+  {
+   "id": "gpu-racks",
+   "name": "NVL72 GPU racks",
+   "layer": "hardware",
+   "what": "Racks in which 72 NVIDIA GPUs work as one accelerator. Catalina uses GB200 parts and Clemente uses GB300 parts.",
+   "how": "The racks follow Open Rack V3 and use liquid cooling. A training job uses 64 of the 72 GPUs and keeps eight as spares. Meta reports hundreds of thousands of GPUs in Prometheus, but no exact number.",
+   "icon": "rack",
+   "size": null,
+   "more": [
+    {
+     "value": 72,
+     "unit": "count",
+     "measure": "GPUs in one domain",
+     "asOf": "2026-10",
+     "basis": "reported",
+     "ref": 20
+    },
+    {
+     "value": 135,
+     "unit": "kW",
+     "measure": "Power of one Clemente rack (about)",
+     "asOf": "2026-10",
+     "basis": "reported",
+     "ref": 20
+    },
+    {
+     "value": 120,
+     "unit": "kW",
+     "measure": "Power of a Catalina two-rack pair (about)",
+     "asOf": "2026-10",
+     "basis": "reported",
+     "ref": 20
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "open-compute",
+     "why": "uses Open Rack V3"
+    }
+   ],
+   "status": null,
+   "refs": [
+    20,
+    21
+   ]
+  },
+  {
+   "id": "mtia",
+   "name": "MTIA chips",
+   "layer": "hardware",
+   "what": "AI chips that Meta designs for itself. They rank content and ads, and newer types will run generative AI.",
+   "how": "MTIA 300 has the network interfaces in the chip package and 216 GB of HBM3E memory. The software is built on PyTorch. In March 2026, Meta planned to deploy MTIA 400, 450 and 500 in 2026 and 2027.",
+   "icon": "chip",
+   "size": null,
+   "more": [
+    {
+     "value": 216,
+     "unit": "GB",
+     "measure": "Memory of one MTIA 300 chip",
+     "asOf": "2026-08",
+     "basis": "reported",
+     "ref": 24
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "pytorch",
+     "why": "software builds on PyTorch"
+    },
+    {
+     "to": "open-compute",
+     "why": "racks follow OCP standards"
+    },
+    {
+     "to": "fboss",
+     "why": "rack switch runs FBOSS"
+    }
+   ],
+   "status": null,
+   "refs": [
+    22,
+    23,
+    24,
+    18
+   ]
+  },
+  {
+   "id": "open-compute",
+   "name": "Open Compute hardware",
+   "layer": "hardware",
+   "what": "Open designs for servers, racks, power and switches. Facebook started the Open Compute Project in 2011.",
+   "how": "Meta gives designs to the project, and other companies build and use them. Examples are the Grand Teton GPU server, which joins power, control, compute and network in one chassis, and the IceCube switch.",
+   "icon": "server",
+   "size": {
+    "value": 187,
+    "unit": "count",
+    "measure": "Contributions from Meta to the project",
+    "asOf": "2025-09",
+    "basis": "reported",
+    "ref": 13
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    13,
+    25,
+    26,
+    18
+   ]
+  },
+  {
+   "id": "quest-glasses",
+   "name": "Quest and AI glasses",
+   "layer": "hardware",
+   "what": "Consumer devices: virtual reality headsets and glasses with a camera and an assistant.",
+   "how": "The Ray-Ban Display model shows text and pictures in the lens. A wristband reads muscle signals for control. Meta does not publish the number of devices sold.",
+   "icon": "headset",
+   "size": {
+    "value": 2207000000,
+    "unit": "USD/year",
+    "measure": "Revenue of the Reality Labs segment",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "meta-ai",
+     "why": "runs the assistant"
+    }
+   ],
+   "status": {
+    "url": "https://metastatus.com/data/orgs.json",
+    "format": "json",
+    "covers": "Entry \"device-manager\": Meta Horizon Device Manager for companies",
+    "cors": true
+   },
+   "refs": [
+    0,
+    27,
+    28,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "twine",
+   "name": "Twine",
+   "layer": "platform",
+   "what": "The cluster manager. It starts, moves and updates the containers of nearly all services.",
+   "how": "The 2020 paper describes one control plane for all data centers in a region, so jobs can move between clusters. At that time, no region had one million machines yet, but the design allows for more. MAST, described in 2024, adds a global scheduler for AI training jobs.",
+   "icon": "container",
+   "size": {
+    "value": 1000000,
+    "unit": "count",
+    "measure": "Machines that the largest global allocator manages, over several regions (more than)",
+    "asOf": "2020",
+    "basis": "reported",
+    "ref": 31
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "dc-fleet",
+     "why": "manages the servers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    31,
+    32,
+    33,
+    13
+   ]
+  },
+  {
+   "id": "tectonic",
+   "name": "Tectonic",
+   "layer": "platform",
+   "what": "The storage layer for files, blobs and the data warehouse. Meta runs hundreds of clusters of exabyte scale.",
+   "how": "Each cluster serves one region and many tenants. File metadata lives in ZippyDB, apart from the data. A new design from 2026 removes metadata steps so that GPUs do not wait.",
+   "icon": "database",
+   "size": {
+    "value": 1590,
+    "unit": "PB",
+    "measure": "Capacity of one production cluster in the paper",
+    "asOf": "2021",
+    "basis": "reported",
+    "ref": 34
+   },
+   "more": [
+    {
+     "value": 1250,
+     "unit": "PB",
+     "measure": "Space used in that cluster",
+     "asOf": "2021",
+     "basis": "reported",
+     "ref": 34
+    },
+    {
+     "value": 4208,
+     "unit": "count",
+     "measure": "Storage nodes in that cluster",
+     "asOf": "2021",
+     "basis": "reported",
+     "ref": 34
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "zippydb",
+     "why": "keeps file metadata"
+    }
+   ],
+   "status": null,
+   "refs": [
+    34,
+    35,
+    36
+   ]
+  },
+  {
+   "id": "tao",
+   "name": "TAO and Memcache",
+   "layer": "platform",
+   "what": "The data store for the social graph: people, posts, likes and the relations between them. Memcache is the older general cache.",
+   "how": "The 2013 papers describe two cache levels in each region in front of MySQL, and a Memcache load of billions of requests per second. In 2023, MySQL still held the permanent copy. CacheLib is an open-source cache library of Meta.",
+   "icon": "database",
+   "size": {
+    "value": 1000000000,
+    "unit": "reads/second",
+    "measure": "Reads that TAO can process",
+    "asOf": "2013",
+    "basis": "reported",
+    "ref": 37
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    37,
+    38,
+    39,
+    40,
+    46
+   ]
+  },
+  {
+   "id": "zippydb",
+   "name": "ZippyDB and RocksDB",
+   "layer": "platform",
+   "what": "ZippyDB is a key-value store; in 2021 it was the largest one with strong consistency at Facebook. RocksDB is the open-source storage engine inside it.",
+   "how": "ZippyDB copies each shard to several regions, with Paxos or with asynchronous copies. Shard Manager selects the leaders and places the shards. RocksDB writes to fast storage in a log-structured form.",
+   "icon": "database",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    41,
+    42,
+    43,
+    44
+   ]
+  },
+  {
+   "id": "xfaas",
+   "name": "XFaaS functions",
+   "layer": "platform",
+   "what": "The serverless platform for background work. In 2023, it handled trillions of function calls each day.",
+   "how": "The aim is that any worker can run any function at once, to remove the cold start. The platform delays work that can wait and moves it to regions with free capacity.",
+   "icon": "function",
+   "size": {
+    "value": 100000,
+    "unit": "count",
+    "measure": "Servers that run the platform (more than)",
+    "asOf": "2023",
+    "basis": "reported",
+    "ref": 45
+   },
+   "more": [
+    {
+     "value": 66,
+     "unit": "%",
+     "measure": "Average daily CPU use",
+     "asOf": "2023",
+     "basis": "reported",
+     "ref": 45
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    45,
+    46
+   ]
+  },
+  {
+   "id": "service-router",
+   "name": "ServiceRouter",
+   "layer": "platform",
+   "what": "The service mesh. It sends requests between services; in 2023, these were tens of billions of requests per second.",
+   "how": "For 99% of requests, a library in the client selects the server directly, without a proxy. It supports sharded services and prefers near servers.",
+   "icon": "router",
+   "size": null,
+   "more": [
+    {
+     "value": 99,
+     "unit": "%",
+     "measure": "Share of requests that use no proxy",
+     "asOf": "2023",
+     "basis": "reported",
+     "ref": 47
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    47
+   ]
+  },
+  {
+   "id": "conveyor",
+   "name": "Conveyor and Buck2",
+   "layer": "platform",
+   "what": "Conveyor puts new software into production. Buck2 builds the software, and Sapling stores the source code.",
+   "how": "In 2023, 97% of the pipelines for services in containers deployed without manual steps. More than half deployed each change after the tests passed.",
+   "icon": "code",
+   "size": {
+    "value": 30000,
+    "unit": "count",
+    "measure": "Deployment pipelines (more than)",
+    "asOf": "2023",
+    "basis": "reported",
+    "ref": 48
+   },
+   "more": [
+    {
+     "value": 97,
+     "unit": "%",
+     "measure": "Container service pipelines with fully automatic deployment",
+     "asOf": "2023",
+     "basis": "reported",
+     "ref": 48
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    48,
+    49,
+    50
+   ]
+  },
+  {
+   "id": "observability",
+   "name": "Scuba and Gorilla",
+   "layer": "platform",
+   "what": "Tools to see the state of the systems. Scuba answers questions about live events; Gorilla stores metrics.",
+   "how": "The papers from 2013 and 2015 describe both as stores in memory. A Scuba query runs on all its servers. Gorilla compresses the time series and sits in front of an older long-term store.",
+   "icon": "chart",
+   "size": {
+    "value": 2000000000,
+    "unit": "count",
+    "measure": "Time series in the monitoring system (more than)",
+    "asOf": "2015",
+    "basis": "reported",
+    "ref": 52
+   },
+   "more": [
+    {
+     "value": 12000000,
+     "unit": "data points/second",
+     "measure": "Data points added (about)",
+     "asOf": "2015",
+     "basis": "reported",
+     "ref": 52
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    51,
+    52
+   ]
+  },
+  {
+   "id": "fboss",
+   "name": "FBOSS switches",
+   "layer": "platform",
+   "what": "The software that runs the data center switches. Meta publishes the source code.",
+   "how": "Meta treats a switch like a server and updates it often. FBOSS controls the AI networks in Prometheus and the new IceCube switch.",
+   "icon": "router",
+   "size": null,
+   "more": [
+    {
+     "value": 102.4,
+     "unit": "Tbps",
+     "measure": "Capacity of one IceCube switch",
+     "asOf": "2026-10",
+     "basis": "reported",
+     "ref": 18
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    53,
+    54,
+    18,
+    20
+   ]
+  },
+  {
+   "id": "presto",
+   "name": "Presto and Velox",
+   "layer": "platform",
+   "what": "Presto runs SQL queries on the data warehouse. Velox is a fast library that executes parts of a query.",
+   "how": "In 2023, Meta reported hundreds of clusters and tens of millions of queries each day. Presto started at Facebook in 2012 and is now a Linux Foundation project.",
+   "icon": "chart",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "tectonic",
+     "why": "warehouse data is on Tectonic"
+    }
+   ],
+   "status": null,
+   "refs": [
+    55,
+    56,
+    57,
+    58,
+    36
+   ]
+  },
+  {
+   "id": "pytorch",
+   "name": "PyTorch",
+   "layer": "platform",
+   "what": "The open-source framework to build and train AI models. It started at Meta.",
+   "how": "The PyTorch Foundation now hosts it. The same model code can run on GPUs and on MTIA chips.",
+   "icon": "code",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    59,
+    60,
+    23
+   ]
+  },
+  {
+   "id": "react",
+   "name": "React",
+   "layer": "platform",
+   "what": "A library to build user interfaces for web pages and apps. It started at Facebook.",
+   "how": "Since February 2026, the React Foundation owns the project, not Meta. Meta still tests each change on its own products.",
+   "icon": "code",
+   "size": {
+    "value": 100000,
+    "unit": "count",
+    "measure": "React components in use at Meta (more than)",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 61
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    61,
+    62,
+    63
+   ]
+  },
+  {
+   "id": "prometheus",
+   "name": "Prometheus AI cluster",
+   "layer": "data",
+   "what": "A training cluster in New Albany, Ohio. The first phase is complete and trained the Muse models.",
+   "how": "Several normal buildings, light structures and leased sites work as one machine. A network named BAG joins them over 2 to more than 100 km. The plan is about one million GPUs.",
+   "icon": "chip",
+   "size": {
+    "value": 1,
+    "unit": "GW",
+    "measure": "Planned capacity (about)",
+    "asOf": "2026-10",
+    "basis": "reported",
+    "ref": 18
+   },
+   "more": [
+    {
+     "value": 1000000,
+     "unit": "count",
+     "measure": "Planned number of GPUs (about)",
+     "asOf": "2026-10",
+     "basis": "reported",
+     "ref": 20
+    },
+    {
+     "value": 626717,
+     "unit": "MWh/year",
+     "measure": "Electricity used at the New Albany site, all work",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [
+    {
+     "name": "New Albany, Ohio",
+     "lat": 40.08,
+     "lon": -82.81,
+     "kind": "cluster"
+    }
+   ],
+   "links": [
+    {
+     "to": "gpu-racks",
+     "why": "computes on these racks"
+    },
+    {
+     "to": "fboss",
+     "why": "network runs FBOSS"
+    },
+    {
+     "to": "twine",
+     "why": "Twine extended for this cluster"
+    }
+   ],
+   "status": null,
+   "refs": [
+    20,
+    64,
+    18,
+    13,
+    1
+   ]
+  },
+  {
+   "id": "muse",
+   "name": "Muse and Llama models",
+   "layer": "data",
+   "what": "The AI models of Meta. Muse is the new family; Llama is the older open family.",
+   "how": "Muse Wonder (October 2026) is the most capable model for agents; newer Muse models from December 2026 make images and video. Muse Spark Open has public weights: 816 billion parameters, of which 42 billion work on each token.",
+   "icon": "model",
+   "size": {
+    "value": 816,
+    "unit": "billion parameters",
+    "measure": "Total size of Muse Spark Open",
+    "asOf": "2026-10",
+    "basis": "reported",
+    "ref": 66
+   },
+   "more": [
+    {
+     "value": 42,
+     "unit": "billion parameters",
+     "measure": "Active part of Muse Spark Open",
+     "asOf": "2026-10",
+     "basis": "reported",
+     "ref": 66
+    },
+    {
+     "value": 400,
+     "unit": "billion parameters",
+     "measure": "Total size of Llama 4 Maverick",
+     "asOf": "2025-04",
+     "basis": "reported",
+     "ref": 68
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "prometheus",
+     "why": "trained on this cluster"
+    }
+   ],
+   "status": null,
+   "refs": [
+    65,
+    66,
+    67,
+    68,
+    20,
+    78
+   ]
+  },
+  {
+   "id": "facebook",
+   "name": "Facebook",
+   "layer": "product",
+   "what": "The social network that started the company. People share posts, videos and messages in groups.",
+   "how": "TAO holds the social graph: people, posts and the relations between them. Photos and videos are in the shared storage layer.",
+   "icon": "phone",
+   "size": {
+    "value": 2000000000,
+    "unit": "daily users",
+    "measure": "People who use Facebook each day (more than)",
+    "asOf": "2026-07",
+    "basis": "reported",
+    "ref": 29
+   },
+   "more": [
+    {
+     "value": 3640000000,
+     "unit": "daily users",
+     "measure": "People who use at least one Meta app each day, average for the month",
+     "asOf": "2026-09",
+     "basis": "reported",
+     "ref": 69
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "tao",
+     "why": "reads the social graph"
+    },
+    {
+     "to": "tectonic",
+     "why": "stores photos and videos"
+    },
+    {
+     "to": "edge",
+     "why": "users connect at the edge"
+    }
+   ],
+   "status": {
+    "url": "https://metastatus.com/data/orgs.json",
+    "format": "json",
+    "covers": "Entries \"graph-api\", \"facebook-login\" and \"fbs\": tools for companies, not the app for users",
+    "cors": true
+   },
+   "refs": [
+    29,
+    69,
+    38,
+    35,
+    30,
+    34
+   ]
+  },
+  {
+   "id": "instagram",
+   "name": "Instagram",
+   "layer": "product",
+   "what": "An app for photos, short videos and messages.",
+   "how": "Recommendation models select much of the content. For the 2026 World Cup, extra capacity was ready in all serving levels, so that the app did not have to wait for automatic scaling.",
+   "icon": "video",
+   "size": {
+    "value": 2000000000,
+    "unit": "daily users",
+    "measure": "People who use Instagram each day",
+    "asOf": "2026-07",
+    "basis": "reported",
+    "ref": 29
+   },
+   "more": [
+    {
+     "value": 3000000000,
+     "unit": "monthly users",
+     "measure": "People who use Instagram each month",
+     "asOf": "2025-10",
+     "basis": "reported",
+     "ref": 70
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "tectonic",
+     "why": "stores photos and videos"
+    },
+    {
+     "to": "edge",
+     "why": "users connect at the edge"
+    }
+   ],
+   "status": {
+    "url": "https://metastatus.com/data/orgs.json",
+    "format": "json",
+    "covers": "Entries \"ig-boost\" and \"ig-messenger\": tools for companies",
+    "cors": true
+   },
+   "refs": [
+    29,
+    70,
+    15,
+    35,
+    30
+   ]
+  },
+  {
+   "id": "whatsapp",
+   "name": "WhatsApp",
+   "layer": "product",
+   "what": "An app for private messages and calls. Companies can also use it to talk to customers.",
+   "how": "It uses the shared edge and load balancing systems of Meta. Before the 2026 World Cup, Meta tested and resized more than 100 internal services. The peak during the final was more than 30 million messages per second.",
+   "icon": "chat",
+   "size": {
+    "value": 2000000000,
+    "unit": "daily users",
+    "measure": "People who use WhatsApp each day (more than)",
+    "asOf": "2026-01",
+    "basis": "reported",
+    "ref": 71
+   },
+   "more": [
+    {
+     "value": 3000000000,
+     "unit": "monthly users",
+     "measure": "People who use WhatsApp each month (more than)",
+     "asOf": "2025-04",
+     "basis": "reported",
+     "ref": 72
+    },
+    {
+     "value": 30000000,
+     "unit": "messages/second",
+     "measure": "Peak message rate, 19 July 2026 (more than)",
+     "asOf": "2026-07",
+     "basis": "reported",
+     "ref": 15
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "edge",
+     "why": "users connect at the edge"
+    }
+   ],
+   "status": {
+    "url": "https://metastatus.com/outage-events-feed-whatsapp-business-api.rss",
+    "format": "rss",
+    "covers": "Outages of the WhatsApp Business Platform, not the app for users",
+    "cors": true
+   },
+   "refs": [
+    71,
+    72,
+    15,
+    73
+   ]
+  },
+  {
+   "id": "threads",
+   "name": "Threads",
+   "layer": "product",
+   "what": "An app for short public text posts. It started in 2023.",
+   "how": "Posts and replies are in TAO and MySQL. ZippyDB keeps counters, feed state and search data. The Async function platform copied the follow lists of new users from Instagram.",
+   "icon": "chat",
+   "size": {
+    "value": 150000000,
+    "unit": "daily users",
+    "measure": "People who use Threads each day (more than)",
+    "asOf": "2025-10",
+    "basis": "reported",
+    "ref": 70
+   },
+   "more": [
+    {
+     "value": 500000000,
+     "unit": "monthly users",
+     "measure": "People who use Threads each month",
+     "asOf": "2026-06",
+     "basis": "reported",
+     "ref": 74
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "zippydb",
+     "why": "keeps counters and feed state"
+    },
+    {
+     "to": "tao",
+     "why": "stores posts and replies"
+    },
+    {
+     "to": "xfaas",
+     "why": "runs background work"
+    }
+   ],
+   "status": null,
+   "refs": [
+    70,
+    74,
+    46
+   ]
+  },
+  {
+   "id": "ads",
+   "name": "Ads system",
+   "layer": "product",
+   "what": "The system that selects and sells advertisements in the apps. It brings almost all of the revenue.",
+   "how": "A large model named GEM learns from ads and from normal content. It then teaches smaller models, which answer each request. MTIA chips run many of these models.",
+   "icon": "chart",
+   "size": {
+    "value": 196175000000,
+    "unit": "USD/year",
+    "measure": "Revenue from advertising",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "mtia",
+     "why": "chips run ads models"
+    },
+    {
+     "to": "tectonic",
+     "why": "stores ads data"
+    }
+   ],
+   "status": {
+    "url": "https://metastatus.com/data/orgs.json",
+    "format": "json",
+    "covers": "Entries \"ads-manager\" and \"marketing-api\": create, deliver and report ads",
+    "cors": true
+   },
+   "refs": [
+    0,
+    75,
+    13,
+    35,
+    30
+   ]
+  },
+  {
+   "id": "meta-ai",
+   "name": "Meta AI and Muse agent",
+   "layer": "product",
+   "what": "Assistants that answer questions and do tasks. They work in the apps, on the web and on the glasses.",
+   "how": "Meta AI uses the Muse models since 2026. Muse is also the name of a personal agent that does tasks for a person.",
+   "icon": "speaker",
+   "size": {
+    "value": 1000000000,
+    "unit": "monthly users",
+    "measure": "People who use Meta AI each month (more than)",
+    "asOf": "2025-10",
+    "basis": "reported",
+    "ref": 70
+   },
+   "more": [
+    {
+     "value": 10000000,
+     "unit": "count",
+     "measure": "People in the US and Canada who set up the Muse agent (more than)",
+     "asOf": "2026-10",
+     "basis": "reported",
+     "ref": 76
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "muse",
+     "why": "uses these models"
+    }
+   ],
+   "status": null,
+   "refs": [
+    70,
+    76,
+    65,
+    67
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "title": "Meta Platforms Form 10-K for fiscal year 2025",
+   "publisher": "Meta / SEC",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+   "kind": "filing",
+   "date": "2026-01",
+   "supports": "Headquarters, 30 owned data center locations, revenue by source, product list",
+   "opened": true
+  },
+  {
+   "title": "Meta 2026 Sustainability Report",
+   "publisher": "Meta",
+   "url": "https://sustainability.atmeta.com/wp-content/uploads/2026/08/Meta-2026-Sustainability-Report.pdf",
+   "kind": "report",
+   "date": "2026-08",
+   "supports": "Electricity by site for 2021 to 2025, PUE, clean energy contracts",
+   "opened": true
+  },
+  {
+   "title": "Meta Announces Nuclear Energy Projects",
+   "publisher": "Meta",
+   "url": "https://about.fb.com/news/2026/01/meta-nuclear-energy-projects-power-american-ai-leadership/",
+   "kind": "press",
+   "date": "2026-01",
+   "supports": "Nuclear agreements with Vistra, TerraPower and Oklo, up to 6.6 GW",
+   "opened": true
+  },
+  {
+   "title": "Announcing the Completion of the Core 2Africa System",
+   "publisher": "Engineering at Meta",
+   "url": "https://engineering.fb.com/2025/11/17/connectivity/core-2africa-system-completion-future-connectivity/",
+   "kind": "blog",
+   "date": "2025-11",
+   "supports": "Length, countries, fiber pairs and partners of 2Africa",
+   "opened": true
+  },
+  {
+   "title": "2Africa Updates",
+   "publisher": "2Africa consortium",
+   "url": "https://www.2africacable.net/updates",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Names of landing places, with the Pearls branch",
+   "opened": true
+  },
+  {
+   "title": "2Africa frequently asked questions",
+   "publisher": "2Africa consortium",
+   "url": "https://www.2africacable.net/faq",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Landing places in Egypt: Ras Ghareb and Port Said",
+   "opened": true
+  },
+  {
+   "title": "Unlocking global AI potential with next-generation subsea infrastructure",
+   "publisher": "Engineering at Meta",
+   "url": "https://engineering.fb.com/2025/02/14/connectivity/project-waterworth-ai-subsea-infrastructure/",
+   "kind": "blog",
+   "date": "2025-02",
+   "supports": "Length, fiber pairs and depth of Project Waterworth",
+   "opened": true
+  },
+  {
+   "title": "Introducing the Candle Subsea Cable, Updates to Our Asia-Pacific Projects",
+   "publisher": "Engineering at Meta",
+   "url": "https://engineering.fb.com/2025/10/05/connectivity/introducing-the-candle-subsea-cable-updates-to-our-asia-pacific-connectivity-projects/",
+   "kind": "blog",
+   "date": "2025-10",
+   "supports": "Candle, Apricot, Bifrost and Echo lengths, capacity and state",
+   "opened": true
+  },
+  {
+   "title": "Inside Petal: Building the First Petabit-Class Transoceanic Subsea Cable",
+   "publisher": "Engineering at Meta",
+   "url": "https://engineering.fb.com/2026/09/21/connectivity/petal-petabit-transoceanic-subsea-cable/",
+   "kind": "blog",
+   "date": "2026-09",
+   "supports": "Petal length, capacity, two-core fiber and service year",
+   "opened": true
+  },
+  {
+   "title": "10X Backbone: How Meta Is Scaling Backbone Connectivity for AI",
+   "publisher": "Engineering at Meta",
+   "url": "https://engineering.fb.com/2025/10/16/data-center-engineering/10x-backbone-how-meta-is-scaling-backbone-connectivity-for-ai/",
+   "kind": "blog",
+   "date": "2025-10",
+   "supports": "Classic Backbone and Express Backbone, their roles and growth",
+   "opened": true
+  },
+  {
+   "title": "Express Lane to Efficiency and Reliability: Control in Meta's Express Backbone",
+   "publisher": "USENIX NSDI '26",
+   "url": "https://www.usenix.org/conference/nsdi26/presentation/iqbal",
+   "kind": "paper",
+   "date": "2026",
+   "supports": "Multi-plane software-defined network and new control methods",
+   "opened": true
+  },
+  {
+   "title": "Building Express Backbone: Facebook's new long-haul network",
+   "publisher": "Engineering at Meta",
+   "url": "https://engineering.fb.com/2017/05/01/data-center-engineering/building-express-backbone-facebook-s-new-long-haul-network/",
+   "kind": "blog",
+   "date": "2017-05",
+   "supports": "Parallel planes, central controller and Open/R agents",
+   "opened": true
+  },
+  {
+   "title": "AS32934 - Meta",
+   "publisher": "PeeringDB",
+   "url": "https://www.peeringdb.com/net/979",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Internet exchanges and facilities that Meta lists for its network",
+   "opened": true
+  },
+  {
+   "title": "Meta's Infrastructure Evolution and the Advent of AI",
+   "publisher": "Engineering at Meta",
+   "url": "https://engineering.fb.com/2025/09/29/data-infrastructure/metas-infrastructure-evolution-and-the-advent-of-ai/",
+   "kind": "blog",
+   "date": "2025-09",
+   "supports": "Overview of the stack, edge sites, MTIA, OCP and AI clusters",
+   "opened": true
+  },
+  {
+   "title": "Steering oceans of content to the world",
+   "publisher": "Engineering at Meta",
+   "url": "https://engineering.fb.com/2017/08/21/networking-traffic/steering-oceans-of-content-to-the-world/",
+   "kind": "blog",
+   "date": "2017-08",
+   "supports": "Edge Fabric steers traffic at points of presence",
+   "opened": true
+  },
+  {
+   "title": "2026 World Cup: Breaking Records, Spiky Charts and Reliability at Scale",
+   "publisher": "Engineering at Meta",
+   "url": "https://engineering.fb.com/2026/10/15/production-engineering/2026-world-cup-record-traffic-reliability-at-scale/",
+   "kind": "blog",
+   "date": "2026-10",
+   "supports": "Peak load, load balancing systems and capacity preparation",
+   "opened": true
+  },
+  {
+   "title": "Meta data centre locations",
+   "publisher": "Meta Data Centers",
+   "url": "https://datacenters.atmeta.com/all-locations/",
+   "kind": "docs",
+   "date": "2026-09",
+   "supports": "List of owned data center locations with ground-breaking years",
+   "opened": true
+  },
+  {
+   "title": "Meta Platforms Form 10-Q for the third quarter of 2026",
+   "publisher": "Meta / SEC",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+   "kind": "filing",
+   "date": "2026-10",
+   "supports": "Louisiana and Texas ventures, lease start years, cloud and server commitments",
+   "opened": true
+  },
+  {
+   "title": "OCP Summit 2026: Powering AI with Open Innovations",
+   "publisher": "Engineering at Meta",
+   "url": "https://engineering.fb.com/2026/10/12/open-source/ocp-summit-2026-powering-ai-with-open-innovations-in-scale-up-scale-out-and-scale-across-networks/",
+   "kind": "blog",
+   "date": "2026-10",
+   "supports": "IceCube and Tahan switches, FBOSS, 1 gigawatt for Prometheus",
+   "opened": true
+  },
+  {
+   "title": "The largest Meta data center yet brings big impact to Louisiana",
+   "publisher": "Meta Data Centers",
+   "url": "https://datacenters.atmeta.com/richland-parish-data-center/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Richland Parish site, 5 gigawatts, Hyperion and cooling",
+   "opened": true
+  },
+  {
+   "title": "Inside Prometheus: Meta's Journey to a Gigawatt-Scale Supercluster",
+   "publisher": "Engineering at Meta",
+   "url": "https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster/",
+   "kind": "blog",
+   "date": "2026-10",
+   "supports": "GPU racks, network, reliability and state of Prometheus",
+   "opened": true
+  },
+  {
+   "title": "Meta's open AI hardware vision",
+   "publisher": "Engineering at Meta",
+   "url": "https://engineering.fb.com/2024/10/15/data-infrastructure/metas-open-ai-hardware-vision/",
+   "kind": "blog",
+   "date": "2024-10",
+   "supports": "Catalina rack, Open Rack V3 and 140 kW power limit",
+   "opened": true
+  },
+  {
+   "title": "Expanding Meta's Custom Silicon to Power Our AI Workloads",
+   "publisher": "Meta",
+   "url": "https://about.fb.com/news/2026/03/expanding-metas-custom-silicon-to-power-our-ai-workloads/",
+   "kind": "press",
+   "date": "2026-03",
+   "supports": "Hundreds of thousands of MTIA chips in use; four new generations",
+   "opened": true
+  },
+  {
+   "title": "Four MTIA Chips in Two Years: Scaling AI Experiences for Billions",
+   "publisher": "AI at Meta",
+   "url": "https://ai.meta.com/blog/meta-mtia-scale-ai-chips-for-billions/",
+   "kind": "blog",
+   "date": "2026-03",
+   "supports": "MTIA 300 to 500 roadmap and PyTorch-native software",
+   "opened": true
+  },
+  {
+   "title": "MTIA 300: Meta's First Training Chip with Built-in NICs",
+   "publisher": "Engineering at Meta",
+   "url": "https://engineering.fb.com/2026/08/24/networking-traffic/mtia-300-meta-training-chip-built-in-nics/",
+   "kind": "blog",
+   "date": "2026-08",
+   "supports": "Chip layout, memory and network interfaces of MTIA 300",
+   "opened": true
+  },
+  {
+   "title": "About the Open Compute Project",
+   "publisher": "Open Compute Project",
+   "url": "https://www.opencompute.org/about/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Facebook, now Meta, started the project in 2011",
+   "opened": true
+  },
+  {
+   "title": "OCP Summit 2022: Open hardware for AI infrastructure",
+   "publisher": "Engineering at Meta",
+   "url": "https://engineering.fb.com/2022/10/18/open-source/ocp-summit-2022-grand-teton/",
+   "kind": "blog",
+   "date": "2022-10",
+   "supports": "Design of the Grand Teton GPU platform",
+   "opened": true
+  },
+  {
+   "title": "Meta Ray-Ban Display: AI Glasses With an EMG Wristband",
+   "publisher": "Meta",
+   "url": "https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/",
+   "kind": "press",
+   "date": "2025-09",
+   "supports": "Glasses with a display and a wristband control",
+   "opened": true
+  },
+  {
+   "title": "Compare devices",
+   "publisher": "Meta",
+   "url": "https://developers.meta.com/vr/resources/compare-devices/",
+   "kind": "docs",
+   "date": "2026-10",
+   "supports": "Current headset models and their hardware",
+   "opened": true
+  },
+  {
+   "title": "Meta Q2 2026 Earnings Call Transcript",
+   "publisher": "Meta",
+   "url": "https://s21.q4cdn.com/399680738/files/doc_financials/2026/q2/META-Q2-2026-Earnings-Call-Transcript.pdf",
+   "kind": "filing",
+   "date": "2026-07",
+   "supports": "Daily users of Instagram and Facebook; glasses with Muse Spark",
+   "opened": true
+  },
+  {
+   "title": "Status data of Meta business products (JSON)",
+   "publisher": "Meta",
+   "url": "https://metastatus.com/data/orgs.json",
+   "kind": "status",
+   "date": "2026",
+   "supports": "Machine-readable state of each business product",
+   "opened": true
+  },
+  {
+   "title": "Twine: A Unified Cluster Management System for Shared Infrastructure",
+   "publisher": "USENIX OSDI '20",
+   "url": "https://www.usenix.org/system/files/osdi20-tang.pdf",
+   "kind": "paper",
+   "date": "2020",
+   "supports": "One control plane per region; largest global allocator manages over one million machines",
+   "opened": true
+  },
+  {
+   "title": "Twine: Efficient, reliable cluster management",
+   "publisher": "Engineering at Meta",
+   "url": "https://engineering.fb.com/2019/06/06/data-center-engineering/twine/",
+   "kind": "blog",
+   "date": "2019-06",
+   "supports": "Twine runs containers for nearly all services",
+   "opened": true
+  },
+  {
+   "title": "MAST: Global Scheduling of ML Training across Geo-Distributed Datacenters",
+   "publisher": "USENIX OSDI '24",
+   "url": "https://www.usenix.org/conference/osdi24/presentation/choudhury",
+   "kind": "paper",
+   "date": "2024",
+   "supports": "Global scheduler for training jobs",
+   "opened": true
+  },
+  {
+   "title": "Facebook's Tectonic Filesystem: Efficiency from Exascale",
+   "publisher": "USENIX FAST '21",
+   "url": "https://www.usenix.org/system/files/fast21-pan.pdf",
+   "kind": "paper",
+   "date": "2021",
+   "supports": "Cluster size table and metadata in ZippyDB",
+   "opened": true
+  },
+  {
+   "title": "Meta's AI Storage Blueprint at Scale",
+   "publisher": "Engineering at Meta",
+   "url": "https://engineering.fb.com/2026/07/01/data-infrastructure/metas-ai-storage-blueprint-at-scale/",
+   "kind": "blog",
+   "date": "2026-07",
+   "supports": "Hundreds of exabyte-scale clusters serve apps, ads and AI",
+   "opened": true
+  },
+  {
+   "title": "Tectonic file system: Consolidating storage infra",
+   "publisher": "Engineering at Meta",
+   "url": "https://engineering.fb.com/2021/06/21/data-infrastructure/tectonic-file-system/",
+   "kind": "blog",
+   "date": "2021-06",
+   "supports": "Data warehouse moved to Tectonic; exabyte-scale clusters",
+   "opened": true
+  },
+  {
+   "title": "TAO: Facebook's Distributed Data Store for the Social Graph",
+   "publisher": "USENIX ATC '13",
+   "url": "https://www.usenix.org/conference/atc13/technical-sessions/presentation/bronson",
+   "kind": "paper",
+   "date": "2013",
+   "supports": "A billion reads and millions of writes each second",
+   "opened": true
+  },
+  {
+   "title": "TAO: The power of the graph",
+   "publisher": "Engineering at Meta",
+   "url": "https://engineering.fb.com/2013/06/25/core-infra/tao-the-power-of-the-graph/",
+   "kind": "blog",
+   "date": "2013-06",
+   "supports": "Two cache tiers in front of MySQL shards",
+   "opened": true
+  },
+  {
+   "title": "Scaling Memcache at Facebook",
+   "publisher": "USENIX NSDI '13",
+   "url": "https://www.usenix.org/conference/nsdi13/technical-sessions/presentation/nishtala",
+   "kind": "paper",
+   "date": "2013",
+   "supports": "Billions of requests per second and trillions of items",
+   "opened": true
+  },
+  {
+   "title": "CacheLib",
+   "publisher": "Meta / GitHub",
+   "url": "https://github.com/meta/CacheLib",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Source code of the caching engine",
+   "opened": true
+  },
+  {
+   "title": "ZippyDB: Facebook's key value store",
+   "publisher": "Engineering at Meta",
+   "url": "https://engineering.fb.com/2021/08/06/core-infra/zippydb/",
+   "kind": "blog",
+   "date": "2021-08",
+   "supports": "ZippyDB uses RocksDB, Paxos and Shard Manager",
+   "opened": true
+  },
+  {
+   "title": "RocksDB",
+   "publisher": "Meta Open Source",
+   "url": "https://rocksdb.org/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Embedded key-value store with a log-structured engine",
+   "opened": true
+  },
+  {
+   "title": "RocksDB repository",
+   "publisher": "Meta / GitHub",
+   "url": "https://github.com/meta/rocksdb",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Source code of RocksDB",
+   "opened": true
+  },
+  {
+   "title": "Scaling services with Shard Manager",
+   "publisher": "Engineering at Meta",
+   "url": "https://engineering.fb.com/2020/08/24/production-engineering/scaling-services-with-shard-manager/",
+   "kind": "blog",
+   "date": "2020-08",
+   "supports": "Tens of millions of shards on hundreds of thousands of servers",
+   "opened": true
+  },
+  {
+   "title": "XFaaS: Hyperscale and Low Cost Serverless Functions at Meta",
+   "publisher": "ACM SOSP '23",
+   "url": "https://www.cs.cmu.edu/~dskarlat/publications/xfaas_sosp23.pdf",
+   "kind": "paper",
+   "date": "2023",
+   "supports": "Trillions of calls per day on more than 100,000 servers",
+   "opened": true
+  },
+  {
+   "title": "How Meta built the infrastructure for Threads",
+   "publisher": "Engineering at Meta",
+   "url": "https://engineering.fb.com/2023/12/19/core-infra/how-meta-built-the-infrastructure-for-threads/",
+   "kind": "blog",
+   "date": "2023-12",
+   "supports": "Threads uses ZippyDB, TAO and the Async function platform",
+   "opened": true
+  },
+  {
+   "title": "ServiceRouter: Hyperscale and Minimal Cost Service Mesh at Meta",
+   "publisher": "USENIX OSDI '23",
+   "url": "https://www.usenix.org/conference/osdi23/presentation/saokar",
+   "kind": "paper",
+   "date": "2023",
+   "supports": "Service mesh load, routing library and sharded services",
+   "opened": true
+  },
+  {
+   "title": "Conveyor: One-Tool-Fits-All Continuous Software Deployment at Meta",
+   "publisher": "USENIX OSDI '23",
+   "url": "https://www.usenix.org/conference/osdi23/presentation/grubic",
+   "kind": "paper",
+   "date": "2023",
+   "supports": "More than 30,000 deployment pipelines, 97% fully automatic",
+   "opened": true
+  },
+  {
+   "title": "Why Buck2",
+   "publisher": "Meta Open Source",
+   "url": "https://buck2.build/docs/about/why/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Build system from Meta; replaced Buck1 inside the company",
+   "opened": true
+  },
+  {
+   "title": "Sapling",
+   "publisher": "Meta / GitHub",
+   "url": "https://github.com/meta/sapling",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Source control for repositories with many millions of files",
+   "opened": true
+  },
+  {
+   "title": "Scuba: Diving into Data at Facebook",
+   "publisher": "Meta Research",
+   "url": "https://research.facebook.com/publications/scuba-diving-into-data-at-facebook/",
+   "kind": "paper",
+   "date": "2013",
+   "supports": "In-memory store for live event analysis",
+   "opened": true
+  },
+  {
+   "title": "Gorilla: A Fast, Scalable, In-Memory Time Series Database",
+   "publisher": "VLDB",
+   "url": "https://www.vldb.org/pvldb/vol8/p1816-teller.pdf",
+   "kind": "paper",
+   "date": "2015",
+   "supports": "More than 2 billion time series in the monitoring system",
+   "opened": true
+  },
+  {
+   "title": "FBOSS repository",
+   "publisher": "Meta / GitHub",
+   "url": "https://github.com/meta/fboss",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Source code for the switch software",
+   "opened": true
+  },
+  {
+   "title": "FBOSS: Building Switch Software at Scale",
+   "publisher": "Meta Research",
+   "url": "https://research.facebook.com/publications/fboss-building-switch-software-at-scale/",
+   "kind": "paper",
+   "date": "2018",
+   "supports": "Switch software run like a normal server service",
+   "opened": true
+  },
+  {
+   "title": "Scaling Presto for Data Analytics - Insights from Meta, Uber, and Intuit",
+   "publisher": "Presto Foundation",
+   "url": "https://prestodb.io/blog/2023/08/17/scaling-presto-panel-blog/",
+   "kind": "blog",
+   "date": "2023-08",
+   "supports": "Hundreds of clusters and tens of millions of daily queries",
+   "opened": true
+  },
+  {
+   "title": "Presto",
+   "publisher": "Presto Foundation",
+   "url": "https://prestodb.io/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Created at Facebook in 2012; now at the Linux Foundation",
+   "opened": true
+  },
+  {
+   "title": "Presto repository",
+   "publisher": "Presto / GitHub",
+   "url": "https://github.com/prestodb/presto",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Source code of Presto",
+   "opened": true
+  },
+  {
+   "title": "Velox repository",
+   "publisher": "Velox / GitHub",
+   "url": "https://github.com/velox-foundation/velox",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "C++ execution engine library",
+   "opened": true
+  },
+  {
+   "title": "PyTorch repository",
+   "publisher": "PyTorch / GitHub",
+   "url": "https://github.com/pytorch/pytorch",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Source code of PyTorch",
+   "opened": true
+  },
+  {
+   "title": "PyTorch Foundation",
+   "publisher": "PyTorch Foundation",
+   "url": "https://pytorch.org/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Foundation that hosts the project",
+   "opened": true
+  },
+  {
+   "title": "React",
+   "publisher": "React Foundation",
+   "url": "https://react.dev/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "More than 100,000 React components in use at Meta",
+   "opened": true
+  },
+  {
+   "title": "The React Foundation: A New Home for React",
+   "publisher": "React Foundation",
+   "url": "https://react.dev/blog/2026/02/24/the-react-foundation",
+   "kind": "blog",
+   "date": "2026-02",
+   "supports": "React is no longer owned by Meta",
+   "opened": true
+  },
+  {
+   "title": "React repository",
+   "publisher": "React / GitHub",
+   "url": "https://github.com/react/react",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Source code of React",
+   "opened": true
+  },
+  {
+   "title": "Building Prometheus: How Backend Aggregation Enables Gigawatt-Scale AI Clusters",
+   "publisher": "Engineering at Meta",
+   "url": "https://engineering.fb.com/2026/02/09/data-center-engineering/building-prometheus-how-backend-aggregation-enables-gigawatt-scale-ai-clusters/",
+   "kind": "blog",
+   "date": "2026-02",
+   "supports": "Backend aggregation network between buildings and regions",
+   "opened": true
+  },
+  {
+   "title": "Introducing Muse Wonder and Muse Wonder Full",
+   "publisher": "Meta",
+   "url": "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/",
+   "kind": "press",
+   "date": "2026-10",
+   "supports": "Muse Wonder models from October 2026",
+   "opened": true
+  },
+  {
+   "title": "Muse-Spark-Open-816B-A42B model card",
+   "publisher": "Meta / Hugging Face",
+   "url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
+   "kind": "repository",
+   "date": "2026-10",
+   "supports": "816 billion parameters, 42 billion active, open weights",
+   "opened": true
+  },
+  {
+   "title": "Introducing Muse Spark: Scaling Towards Personal Superintelligence",
+   "publisher": "AI at Meta",
+   "url": "https://ai.meta.com/blog/introducing-muse-spark-msl/",
+   "kind": "blog",
+   "date": "2026-04",
+   "supports": "First model of the Muse family",
+   "opened": true
+  },
+  {
+   "title": "The Llama 4 herd",
+   "publisher": "AI at Meta",
+   "url": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+   "kind": "blog",
+   "date": "2025-04",
+   "supports": "Llama 4 Maverick has 400 billion total parameters",
+   "opened": true
+  },
+  {
+   "title": "Meta Reports Third Quarter 2026 Results",
+   "publisher": "Meta",
+   "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx",
+   "kind": "filing",
+   "date": "2026-10",
+   "supports": "Family daily active people and capital expenditures",
+   "opened": true
+  },
+  {
+   "title": "Meta Q3 2025 Earnings Call Transcript",
+   "publisher": "Meta",
+   "url": "https://s21.q4cdn.com/399680738/files/doc_financials/2025/q3/META-Q3-2025-Earnings-Call-Transcript.pdf",
+   "kind": "filing",
+   "date": "2025-10",
+   "supports": "Threads daily users, Instagram and Meta AI monthly users",
+   "opened": true
+  },
+  {
+   "title": "Meta Q4 2025 Earnings Call Transcript",
+   "publisher": "Meta",
+   "url": "https://s21.q4cdn.com/399680738/files/doc_financials/2025/q4/META-Q4-2025-Earnings-Call-Transcript.pdf",
+   "kind": "filing",
+   "date": "2026-01",
+   "supports": "Daily users of Facebook and WhatsApp; growth of glasses sales",
+   "opened": true
+  },
+  {
+   "title": "Meta Q1 2025 Earnings Call Transcript",
+   "publisher": "Meta",
+   "url": "https://s21.q4cdn.com/399680738/files/doc_financials/2025/q1/Transcripts/META-Q1-2025-Earnings-Call-Transcript-1.pdf",
+   "kind": "filing",
+   "date": "2025-04",
+   "supports": "WhatsApp has more than 3 billion monthly users",
+   "opened": true
+  },
+  {
+   "title": "Status and outages of Meta business products",
+   "publisher": "Meta",
+   "url": "https://metastatus.com/",
+   "kind": "status",
+   "date": "2026",
+   "supports": "Status page for business products",
+   "opened": true
+  },
+  {
+   "title": "New Features to Celebrate 500 Million Monthly Users on Threads",
+   "publisher": "Meta",
+   "url": "https://about.fb.com/news/2026/06/meta-launching-new-features-500-million-monthly-threads-users/",
+   "kind": "press",
+   "date": "2026-06",
+   "supports": "Threads has 500 million monthly users",
+   "opened": true
+  },
+  {
+   "title": "Meta's Generative Ads Model (GEM)",
+   "publisher": "Engineering at Meta",
+   "url": "https://engineering.fb.com/2025/11/10/ml-applications/metas-generative-ads-model-gem-the-central-brain-accelerating-ads-recommendation-ai-innovation/",
+   "kind": "blog",
+   "date": "2025-11",
+   "supports": "Foundation model that teaches other ads models",
+   "opened": true
+  },
+  {
+   "title": "Meta Q3 2026 Earnings Call Transcript",
+   "publisher": "Meta",
+   "url": "https://s21.q4cdn.com/399680738/files/content_files/META-Q3-2026-Earnings-Call-Transcript.pdf",
+   "kind": "filing",
+   "date": "2026-10",
+   "supports": "More than 10 million people set up the Muse agent",
+   "opened": true
+  },
+  {
+   "title": "ASN ceases work on 2Africa cable citing force majeure",
+   "publisher": "Mobile Europe",
+   "url": "https://www.mobileeurope.co.uk/asn-ceases-work-on-2africa-cable-citing-force-majeure/",
+   "kind": "press",
+   "date": "2026-03",
+   "supports": "Work on the Persian Gulf section of 2Africa stopped in March 2026",
+   "opened": true
+  },
+  {
+   "title": "Tell Your Story With New Muse Image and Video Features",
+   "publisher": "Meta",
+   "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+   "kind": "press",
+   "date": "2026-12",
+   "supports": "Muse Video 2 and Muse Image 2",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "The number of servers and the exact number of GPUs are not public; Meta says only \"millions\" and \"hundreds of thousands\".",
+  "The number of MTIA chips is not public; Meta says \"hundreds of thousands\".",
+  "The electricity use and the live capacity of Prometheus alone are not public.",
+  "Hyperion has no published electricity use, because it is under construction. Meta names 2028 as the first year in one source, and its lease starts in 2029 in another.",
+  "Meta does not name its leased data centers or its public cloud regions.",
+  "The exact number and the places of edge sites are not public; the figure here counts internet exchanges.",
+  "The capacity of the backbone in bits per second is not public.",
+  "The landing places of Petal, Candle and Waterworth are not public in Meta sources.",
+  "Meta gives no new date for the Pearls branch of 2Africa, on which work stopped in March 2026. The cable length includes this branch.",
+  "Many platform figures are old: TAO and Memcache 2013, Gorilla 2015, Twine 2020, Tectonic 2021.",
+  "The sizes of the Muse Wonder models are not public.",
+  "Sales numbers for Quest headsets and glasses are not public; only the revenue of Reality Labs is.",
+  "The public status page covers business products only. There is no official status page for the apps of normal users.",
+  "WhatsApp has no newer official monthly user number than April 2025."
+ ]
+}

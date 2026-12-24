@@ -1,0 +1,1929 @@
+{
+ "id": "tesla",
+ "name": "Tesla",
+ "ticker": "TSLA",
+ "asOf": "2026-12-23",
+ "hq": {
+  "name": "Gigafactory Texas",
+  "city": "Austin, Texas",
+  "lat": 30.2219,
+  "lon": -97.6188,
+  "ref": 0
+ },
+ "summary": "Tesla makes cars, batteries and robots, runs a charging network and trains its driving software on its own clusters in Texas.",
+ "components": [
+  {
+   "id": "electricity",
+   "name": "Electricity use",
+   "layer": "energy",
+   "what": "Electricity for the factories, offices and service sites of Tesla. The annual report gives no figure.",
+   "how": "The impact report of Tesla covers energy. It was not read for this page, so no number is given here.",
+   "icon": "transformer",
+   "size": null,
+   "more": [
+    {
+     "value": 2.1,
+     "unit": "times",
+     "measure": "Output of customer solar systems against the electricity use of all Tesla sites (more than)",
+     "asOf": "2025",
+     "basis": "estimate",
+     "ref": 12
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    12,
+    1
+   ]
+  },
+  {
+   "id": "supercharger-energy",
+   "name": "Supercharger energy",
+   "layer": "energy",
+   "what": "Electricity that the Supercharger network put into cars in one year.",
+   "how": "Tesla builds some stations next to its own solar panels and batteries. Press reports give the 2025 total from a Tesla statement. A Tesla filing gives the total for 2024.",
+   "icon": "transformer",
+   "size": {
+    "value": 6.7,
+    "unit": "TWh/year",
+    "measure": "Energy delivered by Superchargers in the world",
+    "asOf": "2025",
+    "basis": "estimate",
+    "ref": 11
+   },
+   "more": [
+    {
+     "value": 5.2,
+     "unit": "TWh/year",
+     "measure": "Energy delivered by Superchargers, one year before (more than)",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 34
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "supercharger-network",
+     "why": "delivered by these chargers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    11,
+    1,
+    34
+   ]
+  },
+  {
+   "id": "storage-deployed",
+   "name": "Batteries deployed",
+   "layer": "energy",
+   "what": "Battery storage that Tesla delivered for power grids, companies and homes in one year. The figure covers Megapack and Powerwall together.",
+   "how": "The figure is energy capacity, not electricity used.",
+   "icon": "generator",
+   "size": {
+    "value": 46.7,
+    "unit": "GWh/year",
+    "measure": "Energy storage products deployed",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 36,
+     "unit": "GWh",
+     "measure": "Deployed from January to September 2026",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 13.7,
+     "unit": "GWh/quarter",
+     "measure": "Deployed in one quarter",
+     "asOf": "Q3 2026",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "megapack",
+     "why": "large batteries"
+    },
+    {
+     "to": "powerwall",
+     "why": "home batteries"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "supercharger-network",
+   "name": "Supercharger network",
+   "layer": "network",
+   "what": "Fast chargers for cars. Many cars of other brands can use them too.",
+   "how": "The factory in Buffalo makes the V4 cabinets. Other companies can buy chargers in a separate program, and Tesla then runs the software and the maintenance.",
+   "icon": "cable",
+   "size": {
+    "value": 84465,
+    "unit": "connectors",
+    "measure": "Supercharger connectors",
+    "asOf": "2026-09-30",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 8904,
+     "unit": "stations",
+     "measure": "Supercharger stations",
+     "asOf": "2026-09-30",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 600,
+     "unit": "stalls",
+     "measure": "Chargers that other companies own (more than)",
+     "asOf": "2026-09-30",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "giga-newyork",
+     "why": "makes the V4 cabinets"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    5,
+    1
+   ]
+  },
+  {
+   "id": "corporate-network",
+   "name": "Company network",
+   "layer": "network",
+   "what": "The internet network that Tesla itself runs, number AS394161.",
+   "how": "Tesla places equipment in the data centers of other companies in America, Europe and Asia. The record lists no public exchange and does not say what the network carries.",
+   "icon": "globe",
+   "size": {
+    "value": 13,
+    "unit": "facilities",
+    "measure": "Data centers of other companies where the network is present",
+    "asOf": "2026-08",
+    "basis": "reported",
+    "ref": 13
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Ashburn, Virginia",
+     "lat": 39.03,
+     "lon": -77.47,
+     "kind": "edge"
+    },
+    {
+     "name": "San Jose, California",
+     "lat": 37.34,
+     "lon": -121.89,
+     "kind": "edge"
+    },
+    {
+     "name": "Santa Clara, California",
+     "lat": 37.35,
+     "lon": -121.96,
+     "kind": "edge"
+    },
+    {
+     "name": "El Segundo, California",
+     "lat": 33.92,
+     "lon": -118.42,
+     "kind": "edge"
+    },
+    {
+     "name": "Denver, Colorado",
+     "lat": 39.74,
+     "lon": -104.98,
+     "kind": "edge"
+    },
+    {
+     "name": "Dallas, Texas",
+     "lat": 32.78,
+     "lon": -96.8,
+     "kind": "edge"
+    },
+    {
+     "name": "Austin, Texas",
+     "lat": 30.26,
+     "lon": -97.75,
+     "kind": "edge"
+    },
+    {
+     "name": "Atlanta, Georgia",
+     "lat": 33.75,
+     "lon": -84.39,
+     "kind": "edge"
+    },
+    {
+     "name": "Amsterdam, Netherlands",
+     "lat": 52.37,
+     "lon": 4.89,
+     "kind": "edge"
+    },
+    {
+     "name": "Frankfurt, Germany",
+     "lat": 50.11,
+     "lon": 8.68,
+     "kind": "edge"
+    },
+    {
+     "name": "Mumbai, India",
+     "lat": 19.05,
+     "lon": 72.87,
+     "kind": "edge"
+    },
+    {
+     "name": "Singapore",
+     "lat": 1.36,
+     "lon": 103.82,
+     "kind": "edge"
+    },
+    {
+     "name": "Tokyo, Japan",
+     "lat": 35.68,
+     "lon": 139.76,
+     "kind": "edge"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    13
+   ]
+  },
+  {
+   "id": "ttpoe",
+   "name": "TTPoE protocol",
+   "layer": "network",
+   "what": "A network protocol that Tesla made for its Dojo training computer. It does the job of TCP, but in hardware.",
+   "how": "It runs on normal Ethernet switches and accepts lost packets: the hardware sends them again. Tesla published the code. The last change was in December 2024.",
+   "icon": "router",
+   "size": null,
+   "more": [
+    {
+     "value": 100,
+     "unit": "Gb/s",
+     "measure": "Speed of the network card for the protocol",
+     "asOf": "2024-08",
+     "basis": "reported",
+     "ref": 14
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    14,
+    15
+   ]
+  },
+  {
+   "id": "giga-texas",
+   "name": "Gigafactory Texas",
+   "layer": "sites",
+   "what": "The headquarters and a large factory. It makes Model Y, Cybertruck and Cybercab.",
+   "how": "The site covers 2,500 acres. It also holds the Cortex training clusters. Buildings for a line of Optimus robots are under construction.",
+   "icon": "factory",
+   "size": {
+    "value": 625000,
+    "unit": "vehicles/year",
+    "measure": "Installed capacity: sum of three reported lines, made for this file (more than)",
+    "asOf": "2026-09-30",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 375000,
+     "unit": "vehicles/year",
+     "measure": "Line for Model Y (more than)",
+     "asOf": "2026-09-30",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 125000,
+     "unit": "vehicles/year",
+     "measure": "Line for Cybertruck (more than)",
+     "asOf": "2026-09-30",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 125000,
+     "unit": "vehicles/year",
+     "measure": "Line for Cybercab (more than)",
+     "asOf": "2026-09-30",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 40,
+     "unit": "GWh/year",
+     "measure": "Capacity for 4680 battery cells in Texas (more than)",
+     "asOf": "2026-09-30",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 10000000,
+     "unit": "sq ft",
+     "measure": "Factory floor (more than)",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 7
+    }
+   ],
+   "places": [
+    {
+     "name": "Austin, Texas",
+     "lat": 30.2219,
+     "lon": -97.6188,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    7,
+    3,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "fremont",
+   "name": "Fremont Factory",
+   "layer": "sites",
+   "what": "The car factory in California. It makes Model 3 and Model Y, and in 2026 it started to make Optimus robots.",
+   "how": "Tesla removed the lines for Model S and Model X in 2026. The first Optimus lines replace them.",
+   "icon": "factory",
+   "size": {
+    "value": 550000,
+    "unit": "vehicles/year",
+    "measure": "Installed capacity, at the end of the quarter (more than)",
+    "asOf": "2026-09-30",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Fremont, California",
+     "lat": 37.55,
+     "lon": -121.99,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    3,
+    5,
+    9,
+    1
+   ]
+  },
+  {
+   "id": "giga-shanghai",
+   "name": "Gigafactory Shanghai",
+   "layer": "sites",
+   "what": "The car factory with the highest capacity. It makes Model 3 and Model Y.",
+   "how": "Tesla owns the building and holds the right to use the land for 50 years.",
+   "icon": "factory",
+   "size": {
+    "value": 950000,
+    "unit": "vehicles/year",
+    "measure": "Installed capacity, at the end of the quarter (more than)",
+    "asOf": "2026-09-30",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Shanghai, China",
+     "lat": 31.23,
+     "lon": 121.47,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    3,
+    1
+   ]
+  },
+  {
+   "id": "giga-berlin",
+   "name": "Gigafactory Berlin",
+   "layer": "sites",
+   "what": "The first Tesla factory in Europe, in Grünheide near Berlin. It makes Model Y.",
+   "how": "Tesla is also building a plant for 4680 battery cells there.",
+   "icon": "factory",
+   "size": {
+    "value": 375000,
+    "unit": "vehicles/year",
+    "measure": "Installed capacity, at the end of the quarter (more than)",
+    "asOf": "2026-09-30",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Grünheide, Germany",
+     "lat": 52.43,
+     "lon": 13.82,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    3,
+    8,
+    1
+   ]
+  },
+  {
+   "id": "giga-nevada",
+   "name": "Gigafactory Nevada",
+   "layer": "sites",
+   "what": "The factory for Powerwall home batteries, the Semi truck and battery cells for storage.",
+   "how": "A new line makes LFP cells. LFP stands for lithium iron phosphate. The first Megapacks with only these cells left the factory in the third quarter of 2026.",
+   "icon": "factory",
+   "size": {
+    "value": 25000,
+    "unit": "vehicles/year",
+    "measure": "Installed capacity, at the end of the quarter, Semi trucks",
+    "asOf": "2026-09-30",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 6,
+     "unit": "GWh/year",
+     "measure": "Capacity for Powerwall (more than)",
+     "asOf": "2026-09-30",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 7,
+     "unit": "GWh/year",
+     "measure": "Capacity for LFP cells, early stage",
+     "asOf": "2026-09-30",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [
+    {
+     "name": "Sparks, Nevada",
+     "lat": 39.53,
+     "lon": -119.75,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    3,
+    2,
+    1,
+    30
+   ]
+  },
+  {
+   "id": "megafactory-lathrop",
+   "name": "Megafactory Lathrop",
+   "layer": "sites",
+   "what": "The Megapack factory in California.",
+   "how": "Tesla leases the building. The capacity equals 10,000 Megapack units a year.",
+   "icon": "factory",
+   "size": {
+    "value": 40,
+    "unit": "GWh/year",
+    "measure": "Installed capacity, at the end of the quarter, Megapack",
+    "asOf": "2026-09-30",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Lathrop, California",
+     "lat": 37.82,
+     "lon": -121.28,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    3,
+    10,
+    1
+   ]
+  },
+  {
+   "id": "megafactory-shanghai",
+   "name": "Megafactory Shanghai",
+   "layer": "sites",
+   "what": "The Megapack factory in China.",
+   "how": "Tesla owns the building and holds the right to use the land for 50 years.",
+   "icon": "factory",
+   "size": {
+    "value": 20,
+    "unit": "GWh/year",
+    "measure": "Installed capacity, at the end of the quarter, Megapack",
+    "asOf": "2026-09-30",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Shanghai, China",
+     "lat": 31.23,
+     "lon": 121.47,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    3,
+    1
+   ]
+  },
+  {
+   "id": "megafactory-houston",
+   "name": "Megafactory Houston",
+   "layer": "sites",
+   "what": "The newest and largest Megapack factory. It is near Houston, and Tesla now also calls it Megafactory Texas.",
+   "how": "It started production in the third quarter of 2026. Tesla notes that installed capacity is not the same as present output.",
+   "icon": "factory",
+   "size": {
+    "value": 50,
+    "unit": "GWh/year",
+    "measure": "Installed capacity, at the end of the quarter, Megapack",
+    "asOf": "2026-09-30",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Houston, Texas",
+     "lat": 29.76,
+     "lon": -95.37,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    3,
+    2
+   ]
+  },
+  {
+   "id": "giga-newyork",
+   "name": "Gigafactory New York",
+   "layer": "sites",
+   "what": "The factory for Supercharger cabinets and solar panels, in Buffalo.",
+   "how": "Tesla leases the building. The V4 cabinet from this factory serves twice as many stalls as the older cabinet. Tesla gives no capacity figure.",
+   "icon": "factory",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "Buffalo, New York",
+     "lat": 42.89,
+     "lon": -78.88,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    5,
+    1
+   ]
+  },
+  {
+   "id": "lithium-refinery",
+   "name": "Lithium refinery",
+   "layer": "sites",
+   "what": "A plant in Texas that refines lithium for batteries.",
+   "how": "It started in January 2026. The capacity is what Tesla expects after the start-up phase.",
+   "icon": "factory",
+   "size": {
+    "value": 30,
+    "unit": "GWh/year",
+    "measure": "Expected capacity, counted in battery energy",
+    "asOf": "2026-09-30",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "vehicles",
+   "name": "Cars and trucks",
+   "layer": "hardware",
+   "what": "All vehicles that Tesla delivered to customers in one year. Model 3 and Model Y are almost all of them.",
+   "how": "Tesla writes almost all the software in the car itself. Updates reach the cars over the air.",
+   "icon": "car",
+   "size": {
+    "value": 1636129,
+    "unit": "vehicles/year",
+    "measure": "Vehicles delivered",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [
+    {
+     "value": 1585279,
+     "unit": "vehicles/year",
+     "measure": "Model 3 and Model Y delivered",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 6
+    },
+    {
+     "value": 50850,
+     "unit": "vehicles/year",
+     "measure": "Other models delivered",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 6
+    },
+    {
+     "value": 10200000,
+     "unit": "vehicles",
+     "measure": "All deliveries since the start, with Robotaxis in service (about)",
+     "asOf": "2026-09-30",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "vehicle-software",
+     "why": "software in the car"
+    },
+    {
+     "to": "fsd-computer",
+     "why": "computer for driving"
+    },
+    {
+     "to": "fremont",
+     "why": "factory"
+    },
+    {
+     "to": "giga-shanghai",
+     "why": "factory"
+    },
+    {
+     "to": "giga-berlin",
+     "why": "factory"
+    },
+    {
+     "to": "giga-texas",
+     "why": "factory"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6,
+    3,
+    1
+   ]
+  },
+  {
+   "id": "cybercab",
+   "name": "Cybercab",
+   "layer": "hardware",
+   "what": "A car that Tesla designed for the Robotaxi service. Rides started in Austin on 3 September 2026.",
+   "how": "Tesla builds it at Gigafactory Texas. The number of cars built so far is not public.",
+   "icon": "car",
+   "size": null,
+   "more": [
+    {
+     "value": 125000,
+     "unit": "vehicles/year",
+     "measure": "Installed factory capacity, not output (more than)",
+     "asOf": "2026-09-30",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "giga-texas",
+     "why": "factory"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "megapack",
+   "name": "Megapack",
+   "layer": "hardware",
+   "what": "A large battery for power grids and companies.",
+   "how": "Tesla builds it in three Megafactories. Cells come from suppliers and now also from the Tesla line in Nevada. Tesla reports storage in GWh and not in units.",
+   "icon": "generator",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "megafactory-lathrop",
+     "why": "factory"
+    },
+    {
+     "to": "megafactory-shanghai",
+     "why": "factory"
+    },
+    {
+     "to": "megafactory-houston",
+     "why": "factory"
+    },
+    {
+     "to": "giga-nevada",
+     "why": "LFP battery cells"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    2,
+    3,
+    10
+   ]
+  },
+  {
+   "id": "powerwall",
+   "name": "Powerwall",
+   "layer": "hardware",
+   "what": "A battery for homes. Many Powerwalls together can support the grid as a virtual power plant.",
+   "how": "Tesla software controls the batteries as a group. In 2025 the group helped in more than 89,000 grid events.",
+   "icon": "generator",
+   "size": {
+    "value": 1000000,
+    "unit": "units",
+    "measure": "Installed Powerwall units (more than)",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [
+    {
+     "value": 89000,
+     "unit": "events/year",
+     "measure": "Virtual power plant events (more than)",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 6
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "giga-nevada",
+     "why": "factory"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6,
+    1
+   ]
+  },
+  {
+   "id": "fsd-computer",
+   "name": "Car computer, AI4",
+   "layer": "hardware",
+   "what": "The computer in the car that runs the driving software. AI4 is the version in new cars, and Tesla plans to keep it for years.",
+   "how": "Tesla published details only for the first version, in 2019. That chip had two accelerators for neural networks, 12 CPU cores and 6 billion transistors. One computer has two chips.",
+   "icon": "chip",
+   "size": null,
+   "more": [
+    {
+     "value": 36.8,
+     "unit": "TOPS",
+     "measure": "Speed of one accelerator in the 2019 chip",
+     "asOf": "2019-08",
+     "basis": "reported",
+     "ref": 27
+    },
+    {
+     "value": 100,
+     "unit": "W",
+     "measure": "Design goal for the power of the 2019 computer (less than)",
+     "asOf": "2019-08",
+     "basis": "reported",
+     "ref": 27
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    27,
+    31,
+    4
+   ]
+  },
+  {
+   "id": "ai5",
+   "name": "AI5 chip",
+   "layer": "hardware",
+   "what": "The next inference chip that Tesla designed. It is not in volume production yet.",
+   "how": "Tesla completed the design in April 2026. Managers named the second quarter of 2027 as the target for volume production, and Optimus should get the chip before the cars. Tesla works with Samsung on chips and builds its own chip plant in Austin.",
+   "icon": "chip",
+   "size": null,
+   "more": [
+    {
+     "value": 10,
+     "unit": "times",
+     "measure": "Target for raw computing speed against AI4",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 6
+    },
+    {
+     "value": 9,
+     "unit": "times",
+     "measure": "Target for memory against AI4",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 6
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    5,
+    6,
+    3,
+    30,
+    32,
+    1
+   ]
+  },
+  {
+   "id": "optimus",
+   "name": "Optimus",
+   "layer": "hardware",
+   "what": "A robot with a human shape. Production started in Fremont in 2026 and is at an early stage.",
+   "how": "The training of its software uses the Cortex 2 cluster. Tesla has not published how many robots it built.",
+   "icon": "robot",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "fremont",
+     "why": "first production lines"
+    },
+    {
+     "to": "cortex-2",
+     "why": "training of its software"
+    },
+    {
+     "to": "ai5",
+     "why": "planned chip, April 2027"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    4,
+    30
+   ]
+  },
+  {
+   "id": "fleet-api",
+   "name": "Fleet API",
+   "layer": "platform",
+   "what": "The public interface for apps from other companies. An app can read data from a car or an energy product and can send commands.",
+   "how": "It is a REST interface with OAuth. Tesla runs three regional addresses: one for North America and Asia-Pacific, one for Europe, the Middle East and Africa, and one for China. Tesla posts changes on a notice page but has no status page.",
+   "icon": "cloud",
+   "size": null,
+   "more": [
+    {
+     "value": 3,
+     "unit": "regions",
+     "measure": "Regional addresses",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 17
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "vehicles",
+     "why": "reads data, sends commands"
+    },
+    {
+     "to": "vehicle-command",
+     "why": "signs the commands"
+    }
+   ],
+   "status": null,
+   "refs": [
+    16,
+    17,
+    18
+   ]
+  },
+  {
+   "id": "fleet-telemetry",
+   "name": "Fleet Telemetry",
+   "layer": "platform",
+   "what": "An open server that receives live data direct from cars. A company can run it for its own cars.",
+   "how": "The server is in Go, and each car opens a WebSocket with certificates on both sides. Tesla recommends a load balancer, then this server, then Kafka. A Helm chart starts it on Kubernetes.",
+   "icon": "queue",
+   "size": null,
+   "more": [
+    {
+     "value": 500,
+     "unit": "ms",
+     "measure": "Time that a car collects changes before it sends them",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 19
+    },
+    {
+     "value": 922,
+     "unit": "stars",
+     "measure": "Stars on GitHub, a sign of interest and not of use",
+     "asOf": "2026-12-23",
+     "basis": "reported",
+     "ref": 20
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "vehicles",
+     "why": "cars send the data"
+    },
+    {
+     "to": "vehicle-command",
+     "why": "proxy signs the settings"
+    },
+    {
+     "to": "fleet-api",
+     "why": "sets what a car sends"
+    }
+   ],
+   "status": null,
+   "refs": [
+    20,
+    19
+   ]
+  },
+  {
+   "id": "vehicle-command",
+   "name": "Vehicle Command",
+   "layer": "platform",
+   "what": "Open tools that sign each command to a car, for example \"unlock\" or \"start to charge\". The car checks the signature.",
+   "how": "The kit is in Go. A proxy changes simple web requests into signed commands. It can also send commands over Bluetooth.",
+   "icon": "lock",
+   "size": null,
+   "more": [
+    {
+     "value": 749,
+     "unit": "stars",
+     "measure": "Stars on GitHub, a sign of interest and not of use",
+     "asOf": "2026-12-23",
+     "basis": "reported",
+     "ref": 21
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "vehicles",
+     "why": "the car checks the signature"
+    }
+   ],
+   "status": null,
+   "refs": [
+    21
+   ]
+  },
+  {
+   "id": "vehicle-software",
+   "name": "Car software and updates",
+   "layer": "platform",
+   "what": "The software in the car: screen, charging, energy and driving. Cars get new versions over the air.",
+   "how": "Tesla writes almost all of it. The company publishes sources for the open parts, for example its Linux kernel and the Buildroot tool that builds the system.",
+   "icon": "code",
+   "size": null,
+   "more": [
+    {
+     "value": 1494,
+     "unit": "stars",
+     "measure": "Stars of the Linux repository on GitHub, not a measure of use",
+     "asOf": "2026-12-23",
+     "basis": "reported",
+     "ref": 22
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    22,
+    23,
+    24
+   ]
+  },
+  {
+   "id": "energy-platform",
+   "name": "Energy platform",
+   "layer": "platform",
+   "what": "The cloud software that connects batteries in homes and power grids and controls them in groups.",
+   "how": "Tesla engineers described it in talks from 2020 and 2022; the present state is not public. At that time, devices held a WebSocket to the cloud, Kafka buffered the messages, and services in Scala with Akka ran on Kubernetes. One software actor stood for each battery.",
+   "icon": "queue",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "powerwall",
+     "why": "devices send data"
+    },
+    {
+     "to": "megapack",
+     "why": "devices send data"
+    }
+   ],
+   "status": null,
+   "refs": [
+    26,
+    25
+   ]
+  },
+  {
+   "id": "autobidder",
+   "name": "Autobidder and Powerhub",
+   "layer": "platform",
+   "what": "Control software for batteries. Autobidder trades the energy of Megapacks on power markets, and Powerhub manages Powerwalls and similar devices.",
+   "how": "In a talk in 2020, Tesla engineers said that Autobidder makes forecasts and sends a control plan to the batteries. At that time it used the services of the energy platform.",
+   "icon": "chart",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "energy-platform",
+     "why": "used its services in 2020"
+    },
+    {
+     "to": "megapack",
+     "why": "controls these batteries"
+    },
+    {
+     "to": "powerwall",
+     "why": "Powerhub manages these"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    25
+   ]
+  },
+  {
+   "id": "cortex-1",
+   "name": "Cortex 1",
+   "layer": "data",
+   "what": "The first AI training cluster at Gigafactory Texas. It trains the driving software.",
+   "how": "Tesla reports the size in MW since the second quarter of 2026. Before that, it reported more than 100,000 GPUs, counted as NVIDIA H100.",
+   "icon": "rack",
+   "size": {
+    "value": 105,
+    "unit": "MW",
+    "measure": "Installed power of the cluster (more than)",
+    "asOf": "2026-09-30",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 100000,
+     "unit": "H100 equivalents",
+     "measure": "GPUs, counted as NVIDIA H100 (more than)",
+     "asOf": "2026-Q1",
+     "basis": "reported",
+     "ref": 5
+    }
+   ],
+   "places": [
+    {
+     "name": "Austin, Texas",
+     "lat": 30.26,
+     "lon": -97.75,
+     "kind": "cluster"
+    }
+   ],
+   "links": [
+    {
+     "to": "giga-texas",
+     "why": "stands on this site"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    5,
+    2
+   ]
+  },
+  {
+   "id": "cortex-2",
+   "name": "Cortex 2",
+   "layer": "data",
+   "what": "The second AI training cluster at Gigafactory Texas. It works for the cars and for the Optimus robot.",
+   "how": "It started its first training jobs in early 2026. Tesla plans 400 MW of training power for all clusters at the end of 2026.",
+   "icon": "rack",
+   "size": {
+    "value": 120,
+    "unit": "MW",
+    "measure": "Installed power of the cluster (more than)",
+    "asOf": "2026-09-30",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 130000,
+     "unit": "H100 equivalents",
+     "measure": "GPUs, counted as NVIDIA H100, early stage (more than)",
+     "asOf": "2026-Q1",
+     "basis": "reported",
+     "ref": 5
+    },
+    {
+     "value": 40,
+     "unit": "MW",
+     "measure": "Other training power outside Cortex 1 and 2",
+     "asOf": "2026-09-30",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 400,
+     "unit": "MW",
+     "measure": "Plan for all training power at the end of 2026",
+     "asOf": "2026-10",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [
+    {
+     "name": "Austin, Texas",
+     "lat": 30.26,
+     "lon": -97.75,
+     "kind": "cluster"
+    }
+   ],
+   "links": [
+    {
+     "to": "giga-texas",
+     "why": "stands on this site"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "dojo",
+   "name": "Dojo",
+   "layer": "data",
+   "what": "A training computer with chips that Tesla designed. Tesla closed the team in August 2025 and announced a new version, Dojo 3, in January 2026.",
+   "how": "The first chip, D1, had 354 small processors, and 25 chips formed one tile. In April 2026 Tesla wrote that the work on Dojo 3 continues. No size or date is public.",
+   "icon": "chip",
+   "size": null,
+   "more": [
+    {
+     "value": 354,
+     "unit": "processors",
+     "measure": "Processors in one D1 chip",
+     "asOf": "2022-08",
+     "basis": "reported",
+     "ref": 28
+    },
+    {
+     "value": 11,
+     "unit": "GB",
+     "measure": "Fast memory in one tile",
+     "asOf": "2022-08",
+     "basis": "reported",
+     "ref": 28
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "ttpoe",
+     "why": "network protocol"
+    }
+   ],
+   "status": null,
+   "refs": [
+    28,
+    29,
+    5,
+    31
+   ]
+  },
+  {
+   "id": "fsd-model",
+   "name": "FSD model and drive data",
+   "layer": "data",
+   "what": "The AI model that drives the car, and the driving data from the fleet that trains it.",
+   "how": "Tesla calls it an end-to-end model and trains it on drives of customers and of Robotaxis. In late 2026 Tesla started to give version 15 to customers. The size of the model is not public.",
+   "icon": "model",
+   "size": null,
+   "more": [
+    {
+     "value": 500,
+     "unit": "years/day",
+     "measure": "Driving time that the fleet can record in one day (more than)",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 6
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "cortex-1",
+     "why": "training"
+    },
+    {
+     "to": "cortex-2",
+     "why": "training"
+    },
+    {
+     "to": "vehicles",
+     "why": "cars record the data"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6,
+    4,
+    31
+   ]
+  },
+  {
+   "id": "fsd-supervised",
+   "name": "FSD (Supervised)",
+   "layer": "product",
+   "what": "Driver assistance that steers, brakes and follows a route. The driver must watch the road at all times.",
+   "how": "The model runs on the computer in the car. The count includes owners who paid once and owners who pay each month.",
+   "icon": "car",
+   "size": {
+    "value": 1740000,
+    "unit": "subscriptions",
+    "measure": "Active subscriptions, single payments included, free trials not",
+    "asOf": "2026-09-30",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "fsd-model",
+     "why": "the driving model"
+    },
+    {
+     "to": "fsd-computer",
+     "why": "runs on this computer"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    1
+   ]
+  },
+  {
+   "id": "robotaxi",
+   "name": "Robotaxi",
+   "layer": "product",
+   "what": "A taxi service that people order in an app. It runs in nine areas in California, Texas and Florida.",
+   "how": "Cybercab and Model Y drive in Austin, Dallas and Miami, and Model Y drives in the other areas. In the San Francisco Bay Area a driver sits in the car. Las Vegas, Phoenix and Jacksonville come next.",
+   "icon": "map",
+   "size": {
+    "value": 9,
+    "unit": "areas",
+    "measure": "Areas marked as open on the map",
+    "asOf": "2026-12-23",
+    "basis": "reported",
+    "ref": 33
+   },
+   "more": [
+    {
+     "value": 2000000,
+     "unit": "miles",
+     "measure": "Miles without a person who supervises, since the start (almost)",
+     "asOf": "2026-09-30",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [
+    {
+     "name": "San Francisco Bay Area",
+     "lat": 37.79,
+     "lon": -122.41,
+     "kind": "region"
+    },
+    {
+     "name": "Austin, Texas",
+     "lat": 30.26,
+     "lon": -97.75,
+     "kind": "region"
+    },
+    {
+     "name": "Dallas, Texas",
+     "lat": 32.78,
+     "lon": -96.8,
+     "kind": "region"
+    },
+    {
+     "name": "Fort Worth, Texas",
+     "lat": 32.75,
+     "lon": -97.33,
+     "kind": "region"
+    },
+    {
+     "name": "Houston, Texas",
+     "lat": 29.76,
+     "lon": -95.37,
+     "kind": "region"
+    },
+    {
+     "name": "San Antonio, Texas",
+     "lat": 29.42,
+     "lon": -98.5,
+     "kind": "region"
+    },
+    {
+     "name": "Miami, Florida",
+     "lat": 25.77,
+     "lon": -80.19,
+     "kind": "region"
+    },
+    {
+     "name": "Orlando, Florida",
+     "lat": 28.54,
+     "lon": -81.38,
+     "kind": "region"
+    },
+    {
+     "name": "Tampa, Florida",
+     "lat": 27.95,
+     "lon": -82.46,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "cybercab",
+     "why": "car for this service"
+    },
+    {
+     "to": "vehicles",
+     "why": "Model Y cars"
+    },
+    {
+     "to": "fsd-model",
+     "why": "the driving model"
+    }
+   ],
+   "status": null,
+   "refs": [
+    33,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "car-business",
+   "name": "Car business",
+   "layer": "product",
+   "what": "Sales and leases of cars, with credits and paid software. This is the largest part of the revenue.",
+   "how": null,
+   "icon": "cart",
+   "size": {
+    "value": 69526000000,
+    "unit": "USD/year",
+    "measure": "Automotive revenue",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [
+    {
+     "value": 20560000000,
+     "unit": "USD/quarter",
+     "measure": "Automotive revenue in one quarter",
+     "asOf": "Q3 2026",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "vehicles",
+     "why": "sells these cars"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6,
+    3
+   ]
+  },
+  {
+   "id": "energy-business",
+   "name": "Energy business",
+   "layer": "product",
+   "what": "Sales of batteries and solar systems for homes, companies and power grids.",
+   "how": "Tesla also makes solar panels and the Solar Roof. It does not publish the solar capacity in the documents used here.",
+   "icon": "solar",
+   "size": {
+    "value": 12771000000,
+    "unit": "USD/year",
+    "measure": "Revenue from energy generation and storage",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [
+    {
+     "value": 2881000000,
+     "unit": "USD/quarter",
+     "measure": "Revenue in one quarter",
+     "asOf": "Q3 2026",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "storage-deployed",
+     "why": "batteries sold"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6,
+    3,
+    1
+   ]
+  },
+  {
+   "id": "services",
+   "name": "Services and charging",
+   "layer": "product",
+   "what": "Paid charging, repairs, used cars, insurance and parts.",
+   "how": "Tesla counts Supercharger payments in this group.",
+   "icon": "building",
+   "size": {
+    "value": 12530000000,
+    "unit": "USD/year",
+    "measure": "Revenue from services and other",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [
+    {
+     "value": 4605000000,
+     "unit": "USD/quarter",
+     "measure": "Revenue in one quarter",
+     "asOf": "Q3 2026",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 1553,
+     "unit": "locations",
+     "measure": "Stores and service sites (Tesla locations)",
+     "asOf": "2025-12-31",
+     "basis": "reported",
+     "ref": 6
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "supercharger-network",
+     "why": "paid charging"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6,
+    3,
+    1
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "title": "Gigafactory Texas main building (way 990257143)",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/990257143",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the headquarters building",
+   "opened": true
+  },
+  {
+   "title": "Tesla Form 10-K for fiscal year 2025",
+   "publisher": "Tesla / SEC",
+   "url": "https://ir.tesla.com/_flysystem/s3/sec/000162828026003952/tsla-20251231-gen.pdf",
+   "kind": "filing",
+   "date": "2026-01",
+   "supports": "Headquarters, factories, storage deployed, energy software, chips, suppliers",
+   "opened": true
+  },
+  {
+   "title": "Tesla Form 10-Q, third quarter 2026",
+   "publisher": "Tesla / SEC",
+   "url": "https://ir.tesla.com/_flysystem/s3/sec/000162828026066775/tsla-20260930-gen.pdf",
+   "kind": "filing",
+   "date": "2026-10",
+   "supports": "Storage deployed in 2026, Megafactory near Houston, Cortex",
+   "opened": true
+  },
+  {
+   "title": "Tesla Q3 2026 update",
+   "publisher": "Tesla",
+   "url": "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf",
+   "kind": "report",
+   "date": "2026-10",
+   "supports": "Factory capacity, Cortex power, Superchargers, FSD subscriptions, Robotaxi",
+   "opened": true
+  },
+  {
+   "title": "Tesla Q2 2026 update",
+   "publisher": "Tesla",
+   "url": "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q2-2026-Update.pdf",
+   "kind": "report",
+   "date": "2026-07",
+   "supports": "Robotaxi state by city; purpose of Cortex 2",
+   "opened": true
+  },
+  {
+   "title": "Tesla Q1 2026 update",
+   "publisher": "Tesla",
+   "url": "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q1-2026-Update.pdf",
+   "kind": "report",
+   "date": "2026-04",
+   "supports": "AI5 design complete, Dojo 3, Supercharger cabinets, Cortex in H100 equivalents",
+   "opened": true
+  },
+  {
+   "title": "Tesla Q4 2025 update",
+   "publisher": "Tesla",
+   "url": "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q4-2025-Update.pdf",
+   "kind": "report",
+   "date": "2026-01",
+   "supports": "Deliveries and revenue for 2025, Powerwall fleet, FSD training data",
+   "opened": true
+  },
+  {
+   "title": "Gigafactory Texas",
+   "publisher": "Tesla",
+   "url": "https://www.tesla.com/giga-texas",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Land area, factory floor and products",
+   "opened": true
+  },
+  {
+   "title": "Gigafactory Berlin-Brandenburg",
+   "publisher": "Tesla",
+   "url": "https://www.tesla.com/giga-berlin",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "First European factory; cars and battery cells",
+   "opened": true
+  },
+  {
+   "title": "Fremont Factory",
+   "publisher": "Tesla",
+   "url": "https://www.tesla.com/fremont-factory",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Makes Model 3, Model Y and Optimus",
+   "opened": true
+  },
+  {
+   "title": "Megafactory",
+   "publisher": "Tesla",
+   "url": "https://www.tesla.com/megafactory",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Lathrop: 10,000 Megapacks a year, equal to 40 GWh",
+   "opened": true
+  },
+  {
+   "title": "Supercharging network delivered 6.7 TWh in 2025",
+   "publisher": "EV Charging Stations",
+   "url": "https://evchargingstations.com/chargingnews/tesla-supercharging-network-delivered-record-6-7-twh-of-energy-in-2025/",
+   "kind": "press",
+   "date": "2026-01",
+   "supports": "Energy delivered in 2025, from a Tesla statement",
+   "opened": true
+  },
+  {
+   "title": "Tesla 2025 impact report, summary",
+   "publisher": "Not a Tesla App",
+   "url": "https://www.notateslaapp.com/news/4421/tesla-2025-impact-report-37m-tons-of-co2-avoided-14000-tons-of-batteries-recycled-more",
+   "kind": "press",
+   "date": "2026-07",
+   "supports": "Customer solar output against the electricity use of Tesla",
+   "opened": true
+  },
+  {
+   "title": "AS394161, Tesla",
+   "publisher": "PeeringDB, record kept by Tesla",
+   "url": "https://www.peeringdb.com/asn/394161",
+   "kind": "docs",
+   "date": "2026-08",
+   "supports": "Data centers where the Tesla network is present",
+   "opened": true
+  },
+  {
+   "title": "TTPoE, Hot Chips 2024 slides",
+   "publisher": "Tesla / Hot Chips",
+   "url": "https://hc2024.hotchips.org/assets/program/conference/day2/17_HC2024_Tesla_TTPoE_v5.pdf",
+   "kind": "paper",
+   "date": "2024-08",
+   "supports": "Transport protocol in hardware for the Dojo network",
+   "opened": true
+  },
+  {
+   "title": "TTPoE repository",
+   "publisher": "Tesla on GitHub",
+   "url": "https://github.com/teslamotors/ttpoe",
+   "kind": "repository",
+   "date": "2024-12",
+   "supports": "Source code of the protocol",
+   "opened": true
+  },
+  {
+   "title": "What is the Fleet API",
+   "publisher": "Tesla developer documentation",
+   "url": "https://developer.tesla.com/docs/fleet-api/getting-started/what-is-fleet-api",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "What partners can read and control",
+   "opened": true
+  },
+  {
+   "title": "Fleet API regions and countries",
+   "publisher": "Tesla developer documentation",
+   "url": "https://developer.tesla.com/docs/fleet-api/getting-started/regions-countries",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Three regional addresses",
+   "opened": true
+  },
+  {
+   "title": "Fleet API announcements",
+   "publisher": "Tesla developer documentation",
+   "url": "https://developer.tesla.com/docs/fleet-api/announcements",
+   "kind": "docs",
+   "date": "2026-11",
+   "supports": "Notices of changes; it is not a status page",
+   "opened": true
+  },
+  {
+   "title": "Fleet Telemetry documentation",
+   "publisher": "Tesla developer documentation",
+   "url": "https://developer.tesla.com/docs/fleet-api/fleet-telemetry",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Cars stream direct to a server; limits and versions",
+   "opened": true
+  },
+  {
+   "title": "Fleet Telemetry repository",
+   "publisher": "Tesla on GitHub",
+   "url": "https://github.com/teslamotors/fleet-telemetry",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Server in Go, WebSocket, mutual TLS, Kafka, Helm chart",
+   "opened": true
+  },
+  {
+   "title": "Vehicle Command repository",
+   "publisher": "Tesla on GitHub",
+   "url": "https://github.com/teslamotors/vehicle-command",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Signed commands from end to end, proxy, Bluetooth",
+   "opened": true
+  },
+  {
+   "title": "Linux sources",
+   "publisher": "Tesla on GitHub",
+   "url": "https://github.com/teslamotors/linux",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Linux kernel sources from Tesla",
+   "opened": true
+  },
+  {
+   "title": "Buildroot sources",
+   "publisher": "Tesla on GitHub",
+   "url": "https://github.com/teslamotors/buildroot",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Tool that builds the Linux system image",
+   "opened": true
+  },
+  {
+   "title": "Tesla on GitHub",
+   "publisher": "Tesla on GitHub",
+   "url": "https://github.com/teslamotors",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "List of public repositories",
+   "opened": true
+  },
+  {
+   "title": "Tesla virtual power plant",
+   "publisher": "InfoQ",
+   "url": "https://www.infoq.com/news/2020/03/tesla-vpp/",
+   "kind": "press",
+   "date": "2020-03",
+   "supports": "Talk by Tesla engineers: Akka, Kafka, Kubernetes, Autobidder",
+   "opened": true
+  },
+  {
+   "title": "Tesla energy platform, talk by Tesla engineers",
+   "publisher": "InfoQ",
+   "url": "https://www.infoq.com/presentations/tesla-energy-platform/",
+   "kind": "press",
+   "date": "2022-11",
+   "supports": "WebSockets, thousands of services, Kafka, Kubernetes",
+   "opened": true
+  },
+  {
+   "title": "FSD computer, Hot Chips 2019 slides",
+   "publisher": "Tesla / Hot Chips",
+   "url": "https://old.hotchips.org/hc31/HC31_2.3_Tesla_Hotchips_ppt_Final_0817.pdf",
+   "kind": "paper",
+   "date": "2019-08",
+   "supports": "Two accelerators, memory, power and transistors",
+   "opened": true
+  },
+  {
+   "title": "Dojo microarchitecture, Hot Chips 2022 slides",
+   "publisher": "Tesla / Hot Chips",
+   "url": "https://hc34.hotchips.org/assets/program/conference/day2/Machine%20Learning/HotChips_tesla_dojo_uarch.pdf",
+   "kind": "paper",
+   "date": "2022-08",
+   "supports": "D1 chip with 354 nodes; tiles of 25 chips",
+   "opened": true
+  },
+  {
+   "title": "Tesla to restart Dojo chip project",
+   "publisher": "Data Center Dynamics",
+   "url": "https://www.datacenterdynamics.com/en/news/elon-musk-says-tesla-is-aiming-for-a-nine-month-chip-design-cadence-will-resurrect-its-dojo-chip-project/",
+   "kind": "press",
+   "date": "2026-01",
+   "supports": "Dojo team closed in August 2025; Dojo 3 announced",
+   "opened": true
+  },
+  {
+   "title": "Tesla Q3 2026 earnings call transcript",
+   "publisher": "The Motley Fool",
+   "url": "https://www.fool.com/earnings/call-transcripts/2026/10/22/tesla-tsla-q3-2026-earnings-call-transcript/",
+   "kind": "press",
+   "date": "2026-10",
+   "supports": "Plan to put AI5 into Optimus in April 2027",
+   "opened": true
+  },
+  {
+   "title": "Tesla shareholder meeting 2026, transcript",
+   "publisher": "Stock Analysis",
+   "url": "https://stockanalysis.com/stocks/tsla/transcripts/775937-agm-2026/",
+   "kind": "press",
+   "date": "2026-12",
+   "supports": "Cars stay on AI4 for years; Dojo 3; first release of FSD 15",
+   "opened": true
+  },
+  {
+   "title": "Shareholder meeting 2026, recap",
+   "publisher": "Not a Tesla App",
+   "url": "https://www.notateslaapp.com/news/5131/2026-tesla-shareholder-meeting-recap-optimus-fsd-cybercab-more",
+   "kind": "press",
+   "date": "2026-12",
+   "supports": "Target for AI5 volume production",
+   "opened": true
+  },
+  {
+   "title": "Robotaxi",
+   "publisher": "Tesla",
+   "url": "https://www.tesla.com/robotaxi",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Map of open and planned areas",
+   "opened": true
+  },
+  {
+   "title": "Tesla Q4 2024 update (Form 8-K)",
+   "publisher": "Tesla",
+   "url": "https://ir.tesla.com/_flysystem/s3/sec/000162828025002993/tsla-20250129-gen.pdf",
+   "kind": "filing",
+   "date": "2025-01",
+   "supports": "Energy that Superchargers delivered in 2024",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "Tesla has no official public status page for its app, cars, chargers or Fleet API, so no part has a status link.",
+  "The electricity use of Tesla is not in its filings; the impact report was not available to automated readers.",
+  "The energy that Superchargers delivered in 2025 comes from press reports about a Tesla statement, not from a filing. A filing gives only the total for 2024.",
+  "The present number of GPUs in Cortex is not public; since the second quarter of 2026 Tesla reports only MW.",
+  "The place of the 40 MW of other training power is not public.",
+  "The number of Robotaxi cars is not public. Only volunteers publish counts, and this file does not use them.",
+  "Tesla does not say which cloud or data centers run the Fleet API or the car services.",
+  "The design and date of Dojo 3 are not public. The dates for AI5 are targets from managers.",
+  "The size of the FSD model and of its training data set is not public.",
+  "Tesla does not publish chargers by country, robots built, Cybercabs built or Megapack units.",
+  "The architecture of the energy platform comes from talks in 2020 and 2022; the present state is not public.",
+  "The filings do not give the floor area of the factories or the town of the lithium refinery."
+ ]
+}

@@ -1,0 +1,2586 @@
+{
+ "id": "nvidia",
+ "name": "NVIDIA",
+ "ticker": "NVDA",
+ "asOf": "2026-12-23",
+ "hq": {
+  "name": "NVIDIA headquarters, Endeavor building",
+  "city": "Santa Clara, California",
+  "lat": 37.3705,
+  "lon": -121.9671,
+  "ref": 0
+ },
+ "summary": "NVIDIA designs chips, networks and software for AI and graphics; partners make the hardware, and NVIDIA rents cloud capacity for its own research.",
+ "components": [
+  {
+   "id": "electricity",
+   "name": "Bought electricity",
+   "layer": "energy",
+   "what": "Electricity that NVIDIA buys for the sites that it operates. All of it counts as renewable in the report.",
+   "how": "Long-term power contracts, green tariffs and energy certificates match the use. The report counts this match with the market-based method.",
+   "icon": "transformer",
+   "size": {
+    "value": 1004842,
+    "unit": "MWh/year",
+    "measure": "Renewable electricity bought",
+    "asOf": "FY2026, ended 2026-01-25",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 779316,
+     "unit": "MWh/year",
+     "measure": "Renewable electricity bought, one year before",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 4
+    },
+    {
+     "value": 1053479,
+     "unit": "MWh/year",
+     "measure": "Total energy use, with fuel, heating and cooling",
+     "asOf": "FY2026, ended 2026-01-25",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    4
+   ]
+  },
+  {
+   "id": "onsite-solar",
+   "name": "Solar panels on site",
+   "layer": "energy",
+   "what": "Electricity from solar panels on NVIDIA buildings.",
+   "how": "The report names panels at two headquarters buildings in Santa Clara and at the campus in Hyderabad.",
+   "icon": "solar",
+   "size": {
+    "value": 622,
+    "unit": "MWh/year",
+    "measure": "Renewable electricity made on site",
+    "asOf": "FY2026, ended 2026-01-25",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 818,
+     "unit": "MWh/year",
+     "measure": "Renewable electricity made on site, one year before",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [
+    {
+     "name": "Santa Clara, California",
+     "lat": 37.35,
+     "lon": -121.96,
+     "kind": "office"
+    },
+    {
+     "name": "Hyderabad, India",
+     "lat": 17.36,
+     "lon": 78.47,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    4
+   ]
+  },
+  {
+   "id": "fuel",
+   "name": "Fuel, heating and cooling",
+   "layer": "energy",
+   "what": "Fuel that NVIDIA sites use, plus heating and cooling that NVIDIA buys. Fuel is the second-largest line in the energy table.",
+   "how": "The energy table does not split the fuel by site.",
+   "icon": "generator",
+   "size": {
+    "value": 46258,
+    "unit": "MWh/year",
+    "measure": "Fuel, counted as energy",
+    "asOf": "FY2026, ended 2026-01-25",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 862,
+     "unit": "MWh/year",
+     "measure": "Heating bought",
+     "asOf": "FY2026, ended 2026-01-25",
+     "basis": "reported",
+     "ref": 4
+    },
+    {
+     "value": 895,
+     "unit": "MWh/year",
+     "measure": "Cooling bought",
+     "asOf": "FY2026, ended 2026-01-25",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    4
+   ]
+  },
+  {
+   "id": "flexible-power",
+   "name": "Flexible power use",
+   "layer": "energy",
+   "what": "The Eos supercomputer uses less power when the local grid is short of it. The city utility Silicon Valley Power sends the signal.",
+   "how": "Conductor, software from Emerald AI, gets the signal and slows jobs that can wait. Important jobs continue. NVIDIA plans the same idea as a product with the name DSX Flex.",
+   "icon": "transformer",
+   "size": null,
+   "more": [
+    {
+     "value": 4,
+     "unit": "MW",
+     "measure": "Power of the AI factory before one signal in August",
+     "asOf": "2026-08",
+     "basis": "reported",
+     "ref": 5
+    },
+    {
+     "value": 3,
+     "unit": "MW",
+     "measure": "Power of the AI factory after that signal",
+     "asOf": "2026-08",
+     "basis": "reported",
+     "ref": 5
+    },
+    {
+     "value": 200,
+     "unit": "count",
+     "measure": "Signals that the utility sent so far (more than)",
+     "asOf": "2026-09",
+     "basis": "reported",
+     "ref": 5
+    }
+   ],
+   "places": [
+    {
+     "name": "Santa Clara, California",
+     "lat": 37.35,
+     "lon": -121.96,
+     "kind": "cluster"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    5
+   ]
+  },
+  {
+   "id": "gfn-net-global",
+   "name": "GeForce NOW network",
+   "layer": "network",
+   "what": "The network that carries game streams in North America, India and Japan. It is network number AS20347.",
+   "how": "NVIDIA places equipment in the data centers of other companies. The record gives a traffic range of 500 to 1,000 Gbps and lists no public exchange.",
+   "icon": "globe",
+   "size": {
+    "value": 14,
+    "unit": "facilities",
+    "measure": "Data centers of other companies where the network is present",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Ashburn, Virginia",
+     "lat": 39.03,
+     "lon": -77.47,
+     "kind": "edge"
+    },
+    {
+     "name": "Tempe, Arizona",
+     "lat": 33.39,
+     "lon": -111.93,
+     "kind": "edge"
+    },
+    {
+     "name": "Atlanta, Georgia",
+     "lat": 33.75,
+     "lon": -84.39,
+     "kind": "edge"
+    },
+    {
+     "name": "Santa Clara, California",
+     "lat": 37.35,
+     "lon": -121.96,
+     "kind": "edge"
+    },
+    {
+     "name": "Irvine, California",
+     "lat": 33.69,
+     "lon": -117.83,
+     "kind": "edge"
+    },
+    {
+     "name": "Miami, Florida",
+     "lat": 25.77,
+     "lon": -80.19,
+     "kind": "edge"
+    },
+    {
+     "name": "Panvel, India",
+     "lat": 18.99,
+     "lon": 73.12,
+     "kind": "edge"
+    },
+    {
+     "name": "Chicago, Illinois",
+     "lat": 41.88,
+     "lon": -87.62,
+     "kind": "edge"
+    },
+    {
+     "name": "Piscataway, New Jersey",
+     "lat": 40.55,
+     "lon": -74.47,
+     "kind": "edge"
+    },
+    {
+     "name": "Dallas, Texas",
+     "lat": 32.78,
+     "lon": -96.8,
+     "kind": "edge"
+    },
+    {
+     "name": "Shiroi, Japan",
+     "lat": 35.79,
+     "lon": 140.06,
+     "kind": "edge"
+    },
+    {
+     "name": "Montreal, Canada",
+     "lat": 45.5,
+     "lon": -73.57,
+     "kind": "edge"
+    },
+    {
+     "name": "Barrie, Canada",
+     "lat": 44.39,
+     "lon": -79.69,
+     "kind": "edge"
+    },
+    {
+     "name": "Hillsboro, Oregon",
+     "lat": 45.52,
+     "lon": -122.99,
+     "kind": "edge"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    8
+   ]
+  },
+  {
+   "id": "gfn-net-emea",
+   "name": "GeForce NOW network, Europe",
+   "layer": "network",
+   "what": "The network that carries game streams in Europe. It is network number AS50889.",
+   "how": "It connects at three exchanges: AMS-IX and NL-ix in the Netherlands and THINX in Warsaw. The record gives a traffic range of 1 to 5 Tbps.",
+   "icon": "globe",
+   "size": {
+    "value": 10,
+    "unit": "facilities",
+    "measure": "Data centers of other companies where the network is present",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 9
+   },
+   "more": [
+    {
+     "value": 3,
+     "unit": "count",
+     "measure": "Connections to public internet exchanges",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 9
+    }
+   ],
+   "places": [
+    {
+     "name": "Frankfurt, Germany",
+     "lat": 50.11,
+     "lon": 8.68,
+     "kind": "edge"
+    },
+    {
+     "name": "Stockholm, Sweden",
+     "lat": 59.33,
+     "lon": 18.07,
+     "kind": "edge"
+    },
+    {
+     "name": "Rotterdam, Netherlands",
+     "lat": 51.92,
+     "lon": 4.48,
+     "kind": "edge"
+    },
+    {
+     "name": "Warsaw, Poland",
+     "lat": 52.23,
+     "lon": 21.07,
+     "kind": "edge"
+    },
+    {
+     "name": "Amsterdam, Netherlands",
+     "lat": 52.37,
+     "lon": 4.89,
+     "kind": "edge"
+    },
+    {
+     "name": "Paris, France",
+     "lat": 48.86,
+     "lon": 2.32,
+     "kind": "edge"
+    },
+    {
+     "name": "Vélizy-Villacoublay, France",
+     "lat": 48.78,
+     "lon": 2.19,
+     "kind": "edge"
+    },
+    {
+     "name": "Sofia, Bulgaria",
+     "lat": 42.7,
+     "lon": 23.32,
+     "kind": "edge"
+    },
+    {
+     "name": "Feltham, United Kingdom",
+     "lat": 51.44,
+     "lon": -0.41,
+     "kind": "edge"
+    },
+    {
+     "name": "Slough, United Kingdom",
+     "lat": 51.51,
+     "lon": -0.59,
+     "kind": "edge"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    9
+   ]
+  },
+  {
+   "id": "nvlink",
+   "name": "NVLink 6",
+   "layer": "network",
+   "what": "The direct link between GPUs in one rack. It lets 72 GPUs work as one large GPU.",
+   "how": "Switch chips in the rack join each GPU to each other GPU. The product page now gives 3 TB/s for each GPU; the January 2026 blog gave 3.6 TB/s.",
+   "icon": "cable",
+   "size": null,
+   "more": [
+    {
+     "value": 3,
+     "unit": "TB/s",
+     "measure": "Bandwidth for each Rubin GPU",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 10
+    },
+    {
+     "value": 216,
+     "unit": "TB/s",
+     "measure": "GPU bandwidth in one Vera Rubin NVL72 rack",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 10
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "infiniband",
+   "name": "Quantum InfiniBand",
+   "layer": "network",
+   "what": "A network for supercomputers and large training jobs. It joins many racks into one cluster.",
+   "how": "The switches add up results on the way through the network. NVIDIA calls this method SHARP. Adaptive routing sends traffic around busy links.",
+   "icon": "router",
+   "size": null,
+   "more": [
+    {
+     "value": 144,
+     "unit": "count",
+     "measure": "Ports on one Quantum-X800 switch",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 12
+    },
+    {
+     "value": 800,
+     "unit": "Gb/s",
+     "measure": "Speed of each port",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 12
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    12,
+    54
+   ]
+  },
+  {
+   "id": "spectrum-x",
+   "name": "Spectrum-X Ethernet",
+   "layer": "network",
+   "what": "Ethernet that NVIDIA changed for AI clusters. A version with the name Spectrum-XGS joins data centers that are far apart.",
+   "how": "Switches and network cards control traffic together. The multiplane design splits the traffic of each GPU over two or more separate networks.",
+   "icon": "router",
+   "size": null,
+   "more": [
+    {
+     "value": 102.4,
+     "unit": "Tb/s",
+     "measure": "Capacity of one Spectrum-6 switch chip",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 13
+    },
+    {
+     "value": 512000,
+     "unit": "GPUs",
+     "measure": "Largest two-tier network with the multiplane design",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 13
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    13,
+    57
+   ]
+  },
+  {
+   "id": "hq-campus",
+   "name": "Santa Clara campus",
+   "layer": "sites",
+   "what": "The headquarters, with the Voyager and Endeavor buildings. NVIDIA owns one part and leases the other part.",
+   "how": "Both buildings have the LEED Gold certificate for green buildings. A trellis with solar panels shades the park between them. NVIDIA also leases data center space in the city.",
+   "icon": "building",
+   "size": {
+    "value": 3000000,
+    "unit": "sq ft",
+    "measure": "Office and building space at the headquarters, owned and leased (about)",
+    "asOf": "FY2026, ended 2026-01-25",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Santa Clara, California",
+     "lat": 37.3705,
+     "lon": -121.9671,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "onsite-solar",
+     "why": "panels on the campus"
+    },
+    {
+     "to": "electricity",
+     "why": "uses bought electricity"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    4,
+    0
+   ]
+  },
+  {
+   "id": "rented-cloud",
+   "name": "Rented cloud capacity",
+   "layer": "sites",
+   "what": "Cloud capacity that NVIDIA rents from cloud providers for its own research. It supports open models and software for self-driving cars.",
+   "how": "The contracts run for several years. The filings do not name the providers. A separate promise of 32 billion USD to smaller cloud companies takes effect only under conditions.",
+   "icon": "cloud",
+   "size": {
+    "value": 28000000000,
+    "unit": "USD",
+    "measure": "Future payments under cloud service agreements",
+    "asOf": "2026-10-25",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 27000000000,
+     "unit": "USD",
+     "measure": "Future payments under cloud service agreements, nine months before",
+     "asOf": "2026-01-25",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 32000000000,
+     "unit": "USD",
+     "measure": "Conditional agreements with smaller cloud companies",
+     "asOf": "2026-10-25",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2,
+    1
+   ]
+  },
+  {
+   "id": "leased-datacentres",
+   "name": "Data center leases to come",
+   "layer": "sites",
+   "what": "Data centers that NVIDIA agreed to lease but does not use yet. Engineers will design and test systems and networks there.",
+   "how": "The leases start between the end of fiscal 2027 and fiscal 2033. They run for up to 20 years. NVIDIA can pass some of them to other companies.",
+   "icon": "datahall",
+   "size": {
+    "value": 74000000000,
+    "unit": "USD",
+    "measure": "Future payments for data center leases that have not started",
+    "asOf": "2026-10-25",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 8433000000,
+     "unit": "USD",
+     "measure": "Future payments for leases in use, data centers and offices",
+     "asOf": "2026-10-25",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "suppliers",
+   "name": "Chip and server makers",
+   "layer": "sites",
+   "what": "Other companies make all NVIDIA products. NVIDIA has no factories of its own.",
+   "how": "TSMC and Samsung make the chips. SK Hynix, Micron and Samsung supply memory; Hon Hai, Wistron and Fabrinet assemble and test. Most of this work is in Asia, and new lines are in Arizona and Texas.",
+   "icon": "factory",
+   "size": {
+    "value": 390000000000,
+    "unit": "USD",
+    "measure": "Promised purchases, mostly memory and factory capacity",
+    "asOf": "2026-10-25",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 1000000,
+     "unit": "sq ft",
+     "measure": "Factory space that NVIDIA and partners ordered in Arizona and Texas (more than)",
+     "asOf": "2025-04",
+     "basis": "reported",
+     "ref": 19
+    },
+    {
+     "value": 324000,
+     "unit": "sq ft",
+     "measure": "Wistron plant in Fort Worth",
+     "asOf": "2026-08",
+     "basis": "reported",
+     "ref": 21
+    }
+   ],
+   "places": [
+    {
+     "name": "Phoenix, Arizona",
+     "lat": 33.45,
+     "lon": -112.07,
+     "kind": "factory"
+    },
+    {
+     "name": "Houston, Texas",
+     "lat": 29.76,
+     "lon": -95.37,
+     "kind": "factory"
+    },
+    {
+     "name": "Fort Worth, Texas",
+     "lat": 32.75,
+     "lon": -97.33,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    2,
+    4,
+    19,
+    20,
+    21
+   ]
+  },
+  {
+   "id": "research-center",
+   "name": "AI Factory Research Center",
+   "layer": "sites",
+   "what": "A test site for complete AI data centers, in a Digital Realty data center in Virginia. NVIDIA plans to run Vera Rubin systems there.",
+   "how": "NVIDIA uses a digital twin of the building to plan power, cooling and racks together. In September 2026 NVIDIA still wrote about the site as a future project.",
+   "icon": "datahall",
+   "size": {
+    "value": 96,
+    "unit": "MW",
+    "measure": "Planned power of the Vera Rubin site",
+    "asOf": "2026-09",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Manassas, Virginia",
+     "lat": 38.75,
+     "lon": -77.48,
+     "kind": "cluster"
+    }
+   ],
+   "links": [
+    {
+     "to": "nvl72",
+     "why": "Vera Rubin systems"
+    },
+    {
+     "to": "omniverse",
+     "why": "digital twin of the site"
+    },
+    {
+     "to": "flexible-power",
+     "why": "first DSX Flex site, planned"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "gfn-regions",
+   "name": "GeForce NOW regions",
+   "layer": "sites",
+   "what": "Places where the game servers run. On the status page, 12 of them carry the label of a partner company.",
+   "how": "The status page lists each region. The tag RTX 5080 marks the regions with the newest GPU class. A player needs less than 80 ms of delay to an NVIDIA data center.",
+   "icon": "server",
+   "size": {
+    "value": 36,
+    "unit": "regions",
+    "measure": "Region groups on the status page, partners included",
+    "asOf": "2026-12-23",
+    "basis": "reported",
+    "ref": 15
+   },
+   "more": [
+    {
+     "value": 24,
+     "unit": "regions",
+     "measure": "Region groups without the partner label",
+     "asOf": "2026-12-23",
+     "basis": "reported",
+     "ref": 15
+    },
+    {
+     "value": 23,
+     "unit": "regions",
+     "measure": "Region groups with the RTX 5080 tag",
+     "asOf": "2026-12-23",
+     "basis": "reported",
+     "ref": 15
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "gfn-net-global",
+     "why": "network outside Europe"
+    },
+    {
+     "to": "gfn-net-emea",
+     "why": "network in Europe"
+    },
+    {
+     "to": "geforce-gpu",
+     "why": "RTX 5080-class GPUs"
+    }
+   ],
+   "status": {
+    "url": "https://status.geforcenow.com/api/v2/summary.json",
+    "format": "json",
+    "covers": "State of each GeForce NOW region",
+    "cors": true
+   },
+   "refs": [
+    14,
+    15,
+    18,
+    17
+   ]
+  },
+  {
+   "id": "dc-compute",
+   "name": "Data center compute",
+   "layer": "hardware",
+   "what": "GPUs, CPUs and complete systems for data centers. This is the largest business of NVIDIA.",
+   "how": "NVIDIA sells single boards such as HGX with eight GPUs, and full racks such as NVL72. Other companies build the parts.",
+   "icon": "server",
+   "size": {
+    "value": 162361000000,
+    "unit": "USD/year",
+    "measure": "Revenue from data center compute",
+    "asOf": "FY2026, ended 2026-01-25",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 102196000000,
+     "unit": "USD/year",
+     "measure": "Revenue from data center compute, one year before",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 107610000000,
+     "unit": "USD/quarter",
+     "measure": "Data center revenue in one quarter, with networking",
+     "asOf": "Q3 FY2027",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "suppliers",
+     "why": "partners make chips and systems"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    2,
+    26
+   ]
+  },
+  {
+   "id": "networking-gear",
+   "name": "Networking products",
+   "layer": "hardware",
+   "what": "Switches, network cards, cables and links for data centers.",
+   "how": "The group contains NVLink, InfiniBand and Ethernet products. The annual report gives no split between them.",
+   "icon": "router",
+   "size": {
+    "value": 31376000000,
+    "unit": "USD/year",
+    "measure": "Revenue from data center networking",
+    "asOf": "FY2026, ended 2026-01-25",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 12990000000,
+     "unit": "USD/year",
+     "measure": "Revenue from data center networking, one year before",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "nvlink",
+     "why": "links inside the rack"
+    },
+    {
+     "to": "infiniband",
+     "why": "cluster network"
+    },
+    {
+     "to": "spectrum-x",
+     "why": "cluster network"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "geforce-gpu",
+   "name": "GeForce graphics",
+   "layer": "hardware",
+   "what": "Graphics chips for desktop and laptop PCs. The current family is the RTX 50 series.",
+   "how": "The RTX 50 series uses the Blackwell design. The revenue figure also contains GeForce NOW and chips for game consoles.",
+   "icon": "game",
+   "size": {
+    "value": 16042000000,
+    "unit": "USD/year",
+    "measure": "Revenue from gaming, all products",
+    "asOf": "FY2026, ended 2026-01-25",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "suppliers",
+     "why": "partners make the chips"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    31,
+    17
+   ]
+  },
+  {
+   "id": "pro-viz",
+   "name": "Workstation graphics",
+   "layer": "hardware",
+   "what": "RTX PRO graphics for design and simulation work, and DGX Spark, a small AI computer for a desk.",
+   "how": "DGX Spark contains the GB10 chip, which joins an Arm CPU and a Blackwell GPU with shared memory.",
+   "icon": "chip",
+   "size": {
+    "value": 3191000000,
+    "unit": "USD/year",
+    "measure": "Revenue from professional visualization",
+    "asOf": "FY2026, ended 2026-01-25",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    29
+   ]
+  },
+  {
+   "id": "automotive",
+   "name": "Car computers",
+   "layer": "hardware",
+   "what": "Computers, sensors and software for self-driving cars. The base design has the name Hyperion.",
+   "how": "Hyperion uses two DRIVE AGX Thor chips and a standard set of sensors. The Alpamayo models and the Halos safety system run with it.",
+   "icon": "car",
+   "size": {
+    "value": 2349000000,
+    "unit": "USD/year",
+    "measure": "Revenue from automotive",
+    "asOf": "FY2026, ended 2026-01-25",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "av-dataset",
+     "why": "trains and tests Alpamayo models"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    30,
+    65
+   ]
+  },
+  {
+   "id": "rubin-gpu",
+   "name": "Rubin GPU",
+   "layer": "hardware",
+   "what": "The newest GPU for data centers. It trains and runs AI models.",
+   "how": "It has 224 compute units of the type SM and HBM4 memory next to the chip. NVLink 6 joins it to other GPUs. The number of units shipped is not public.",
+   "icon": "chip",
+   "size": null,
+   "more": [
+    {
+     "value": 336,
+     "unit": "billion transistors",
+     "measure": "Transistors in one GPU",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 11
+    },
+    {
+     "value": 288,
+     "unit": "GB",
+     "measure": "HBM4 memory in one GPU (up to)",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 11
+    },
+    {
+     "value": 50,
+     "unit": "PFLOPS",
+     "measure": "Inference speed in the NVFP4 number format",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 11
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "nvlink",
+     "why": "link to other GPUs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    11,
+    3
+   ]
+  },
+  {
+   "id": "vera-cpu",
+   "name": "Vera CPU",
+   "layer": "hardware",
+   "what": "A CPU with Arm cores that NVIDIA designed. It feeds data to Rubin GPUs, and NVIDIA also sells it alone.",
+   "how": "It has 88 Olympus cores and runs 176 threads. A fast link lets the CPU and the GPU share one memory space.",
+   "icon": "chip",
+   "size": null,
+   "more": [
+    {
+     "value": 88,
+     "unit": "cores",
+     "measure": "Cores in one CPU",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 11
+    },
+    {
+     "value": 1.8,
+     "unit": "TB/s",
+     "measure": "Link between CPU and GPU",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 11
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    23,
+    11,
+    3
+   ]
+  },
+  {
+   "id": "bluefield",
+   "name": "BlueField-4",
+   "layer": "hardware",
+   "what": "A small computer on the network card. It does network, storage and security work, so the main CPU is free for other work.",
+   "how": "It combines a 64-core Grace CPU with a ConnectX-9 network chip. Developers program it with the DOCA software kit.",
+   "icon": "chip",
+   "size": null,
+   "more": [
+    {
+     "value": 800,
+     "unit": "Gb/s",
+     "measure": "Network speed of one unit",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 24
+    },
+    {
+     "value": 64,
+     "unit": "cores",
+     "measure": "CPU cores in one unit",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 11
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    24,
+    11
+   ]
+  },
+  {
+   "id": "nvl72",
+   "name": "Vera Rubin NVL72",
+   "layer": "hardware",
+   "what": "One rack with 72 Rubin GPUs and 36 Vera CPUs that works as one machine. NVIDIA started to ship it in 2026.",
+   "how": "NVLink joins the GPUs in the rack. InfiniBand or Spectrum-X joins the racks. An extra rack, Groq 3 LPX, can stand next to it for very fast answers.",
+   "icon": "rack",
+   "size": null,
+   "more": [
+    {
+     "value": 72,
+     "unit": "GPUs",
+     "measure": "Rubin GPUs in one rack",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 22
+    },
+    {
+     "value": 20.7,
+     "unit": "TB",
+     "measure": "HBM4 memory in one rack",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 22
+    },
+    {
+     "value": 256,
+     "unit": "accelerators",
+     "measure": "Accelerators in one Groq 3 LPX rack",
+     "asOf": "2026-03",
+     "basis": "reported",
+     "ref": 25
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "rubin-gpu",
+     "why": "72 GPUs"
+    },
+    {
+     "to": "vera-cpu",
+     "why": "36 CPUs"
+    },
+    {
+     "to": "bluefield",
+     "why": "network and storage work"
+    },
+    {
+     "to": "nvlink",
+     "why": "link inside the rack"
+    },
+    {
+     "to": "infiniband",
+     "why": "link between racks"
+    },
+    {
+     "to": "spectrum-x",
+     "why": "link between racks"
+    }
+   ],
+   "status": null,
+   "refs": [
+    22,
+    3,
+    25
+   ]
+  },
+  {
+   "id": "superpod",
+   "name": "DGX SuperPOD",
+   "layer": "hardware",
+   "what": "A complete AI cluster that customers can buy: servers, network, storage and software.",
+   "how": "NVIDIA based the product on Eos, its own internal system. The Rubin version joins eight NVL72 racks.",
+   "icon": "rack",
+   "size": null,
+   "more": [
+    {
+     "value": 8,
+     "unit": "racks",
+     "measure": "DGX Vera Rubin NVL72 racks in one SuperPOD",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 11
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "nvl72",
+     "why": "eight racks"
+    },
+    {
+     "to": "spectrum-x",
+     "why": "network of the Rubin version"
+    },
+    {
+     "to": "mission-control",
+     "why": "operations software"
+    }
+   ],
+   "status": null,
+   "refs": [
+    27,
+    28,
+    11
+   ]
+  },
+  {
+   "id": "cuda",
+   "name": "CUDA",
+   "layer": "platform",
+   "what": "The programming platform for NVIDIA GPUs: a compiler, libraries and tools. NVIDIA introduced it in 2006.",
+   "how": "Developers write normal code with functions that run on the GPU in many threads. The same platform works on all NVIDIA GPUs, from laptops to data centers.",
+   "icon": "code",
+   "size": {
+    "value": 11000000,
+    "unit": "developers",
+    "measure": "Developers who build on CUDA (more than)",
+    "asOf": "2026-11",
+    "basis": "reported",
+    "ref": 32
+   },
+   "more": [
+    {
+     "value": 6000000,
+     "unit": "developers",
+     "measure": "Developers, earlier NVIDIA figure (more than)",
+     "asOf": "2026-03",
+     "basis": "reported",
+     "ref": 34
+    },
+    {
+     "value": 7500000,
+     "unit": "developers",
+     "measure": "Developers who use CUDA and other NVIDIA software tools (more than)",
+     "asOf": "FY2026 annual report, 2026-02",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 6000,
+     "unit": "applications",
+     "measure": "Applications that the platform supports",
+     "asOf": "FY2026, ended 2026-01-25",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "dc-compute",
+     "why": "runs on these GPUs"
+    },
+    {
+     "to": "geforce-gpu",
+     "why": "runs on these GPUs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    33,
+    32,
+    34,
+    1
+   ]
+  },
+  {
+   "id": "nccl",
+   "name": "NCCL",
+   "layer": "platform",
+   "what": "A library that moves and adds up data between many GPUs. Large training jobs need these steps to keep all GPUs in line.",
+   "how": "It gives operations such as all-reduce and all-gather. It uses PCIe, NVLink, InfiniBand or normal TCP sockets, in one server or in many.",
+   "icon": "function",
+   "size": null,
+   "more": [
+    {
+     "value": 5316,
+     "unit": "stars",
+     "measure": "Stars on GitHub, a sign of interest and not of use",
+     "asOf": "2026-12-23",
+     "basis": "reported",
+     "ref": 35
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "cuda",
+     "why": "built with CUDA"
+    },
+    {
+     "to": "nvlink",
+     "why": "fast path in the rack"
+    },
+    {
+     "to": "infiniband",
+     "why": "path between servers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    35
+   ]
+  },
+  {
+   "id": "tensorrt-llm",
+   "name": "TensorRT-LLM",
+   "layer": "platform",
+   "what": "A library that makes language models answer faster on NVIDIA GPUs.",
+   "how": "It has a Python framework and GPU kernels made for the most common model operations. A cache keeps earlier results, so the GPU does not compute them again.",
+   "icon": "function",
+   "size": null,
+   "more": [
+    {
+     "value": 15351,
+     "unit": "stars",
+     "measure": "Stars on GitHub, a sign of interest and not of use",
+     "asOf": "2026-12-23",
+     "basis": "reported",
+     "ref": 36
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "cuda",
+     "why": "needs the CUDA toolkit"
+    }
+   ],
+   "status": null,
+   "refs": [
+    36
+   ]
+  },
+  {
+   "id": "dynamo",
+   "name": "Dynamo",
+   "layer": "platform",
+   "what": "Software that spreads model requests over many GPU servers. It sits above the engines that run the model.",
+   "how": "It separates the reading of a prompt from the writing of the answer. It sends a request to the server that already holds useful cached data. The core is in Rust.",
+   "icon": "queue",
+   "size": null,
+   "more": [
+    {
+     "value": 8764,
+     "unit": "stars",
+     "measure": "Stars on GitHub, a sign of interest and not of use",
+     "asOf": "2026-12-23",
+     "basis": "reported",
+     "ref": 37
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "tensorrt-llm",
+     "why": "one of the supported engines"
+    },
+    {
+     "to": "ngc",
+     "why": "containers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    37
+   ]
+  },
+  {
+   "id": "triton",
+   "name": "Triton Inference Server",
+   "layer": "platform",
+   "what": "A server that offers trained models over HTTP and gRPC. One server can run models from many frameworks.",
+   "how": "Each framework has a backend, for example TensorRT, PyTorch or ONNX. The server can group requests and can chain several models.",
+   "icon": "server",
+   "size": null,
+   "more": [
+    {
+     "value": 11224,
+     "unit": "stars",
+     "measure": "Stars on GitHub, a sign of interest and not of use",
+     "asOf": "2026-12-23",
+     "basis": "reported",
+     "ref": 38
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "ngc",
+     "why": "monthly container"
+    }
+   ],
+   "status": null,
+   "refs": [
+    38
+   ]
+  },
+  {
+   "id": "nemo",
+   "name": "NeMo and Megatron",
+   "layer": "platform",
+   "what": "Open libraries to train, adjust and test large AI models.",
+   "how": "Megatron-LM splits a model over many GPUs in several ways at the same time. NeMo RL adds reinforcement learning with Ray.",
+   "icon": "code",
+   "size": null,
+   "more": [
+    {
+     "value": 18868,
+     "unit": "stars",
+     "measure": "Stars of Megatron-LM on GitHub, not a measure of use",
+     "asOf": "2026-12-23",
+     "basis": "reported",
+     "ref": 39
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    41,
+    39,
+    40
+   ]
+  },
+  {
+   "id": "run-ai",
+   "name": "Run:ai and KAI Scheduler",
+   "layer": "platform",
+   "what": "Software that shares GPUs between teams on Kubernetes. It is now open source.",
+   "how": "The KAI Scheduler gives each team a queue with a quota and a fair share. It can start all parts of a job together and give a job one part of a GPU.",
+   "icon": "queue",
+   "size": null,
+   "more": [
+    {
+     "value": 1707,
+     "unit": "stars",
+     "measure": "Stars of KAI Scheduler on GitHub, not a measure of use",
+     "asOf": "2026-12-23",
+     "basis": "reported",
+     "ref": 43
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    42,
+    43
+   ]
+  },
+  {
+   "id": "slurm",
+   "name": "Slurm",
+   "layer": "platform",
+   "what": "A scheduler that puts jobs on the nodes of a cluster. NVIDIA bought its maker, SchedMD, in December 2025.",
+   "how": "A central controller keeps the queue. A daemon on each node starts the work. NVIDIA says that Slurm stays open source and neutral.",
+   "icon": "queue",
+   "size": null,
+   "more": [
+    {
+     "value": 4597,
+     "unit": "stars",
+     "measure": "Stars on GitHub, a sign of interest and not of use",
+     "asOf": "2026-12-23",
+     "basis": "reported",
+     "ref": 45
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    45,
+    46,
+    44
+   ]
+  },
+  {
+   "id": "gpu-operator",
+   "name": "GPU Operator",
+   "layer": "platform",
+   "what": "Software that prepares Kubernetes nodes for GPU work. It installs and updates all the parts that a GPU node needs.",
+   "how": "It installs the driver, the container runtime, the device plugin and DCGM monitoring. DCGM checks GPU health and gives metrics.",
+   "icon": "container",
+   "size": null,
+   "more": [
+    {
+     "value": 3020,
+     "unit": "stars",
+     "measure": "Stars on GitHub, a sign of interest and not of use",
+     "asOf": "2026-12-23",
+     "basis": "reported",
+     "ref": 47
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "cuda",
+     "why": "installs the driver for CUDA"
+    }
+   ],
+   "status": null,
+   "refs": [
+    47,
+    48
+   ]
+  },
+  {
+   "id": "mission-control",
+   "name": "Mission Control",
+   "layer": "platform",
+   "what": "Operations software for AI clusters. It schedules the work, watches the machines and restarts jobs after a fault.",
+   "how": "It works with both Slurm and Kubernetes and includes Run:ai. The related Base Command Manager installs and monitors the nodes of a cluster.",
+   "icon": "chart",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "run-ai",
+     "why": "shares the GPUs"
+    },
+    {
+     "to": "slurm",
+     "why": "runs batch jobs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    49,
+    50
+   ]
+  },
+  {
+   "id": "ngc",
+   "name": "NGC catalog",
+   "layer": "platform",
+   "what": "The registry where NVIDIA publishes containers, models and Helm charts.",
+   "how": "Clients pull containers from a registry address. Companies can keep private images in the same service.",
+   "icon": "container",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": {
+    "url": "https://status.ngc.nvidia.com/api/v2/summary.json",
+    "format": "json",
+    "covers": "NGC catalog, private registry, NVIDIA Build and Cloud Functions",
+    "cors": true
+   },
+   "refs": [
+    51,
+    52
+   ]
+  },
+  {
+   "id": "dgx-cloud",
+   "name": "DGX Cloud",
+   "layer": "data",
+   "what": "The internal cloud where NVIDIA trains its own models and tests new systems.",
+   "how": "It runs at cloud providers and NVIDIA partners; NVIDIA rents cloud capacity for research under long contracts. Its software goes back to partners under the name DSX OS. NVIDIA speaks of training over tens of thousands of GPUs.",
+   "icon": "cloud",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "rented-cloud",
+     "why": "runs at cloud providers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    53,
+    2
+   ]
+  },
+  {
+   "id": "eos",
+   "name": "Eos",
+   "layer": "data",
+   "what": "A supercomputer for NVIDIA developers. It is number 26 on the TOP500 list of November 2026.",
+   "how": "It has 576 DGX H100 systems on a Quantum-2 InfiniBand network. In 2024 NVIDIA wrote that the software includes Base Command. A blog of September 2026 says that Eos takes part in a power program of the Santa Clara utility.",
+   "icon": "rack",
+   "size": {
+    "value": 121.4,
+    "unit": "PFlop/s",
+    "measure": "Measured speed (Rmax) in the Linpack test",
+    "asOf": "2026-11",
+    "basis": "reported",
+    "ref": 55
+   },
+   "more": [
+    {
+     "value": 4608,
+     "unit": "GPUs",
+     "measure": "H100 GPUs",
+     "asOf": "2024-02",
+     "basis": "reported",
+     "ref": 58
+    }
+   ],
+   "places": [
+    {
+     "name": "Santa Clara, California",
+     "lat": 37.35,
+     "lon": -121.96,
+     "kind": "cluster"
+    }
+   ],
+   "links": [
+    {
+     "to": "infiniband",
+     "why": "network between servers"
+    },
+    {
+     "to": "mission-control",
+     "why": "Base Command software, as of 2024"
+    },
+    {
+     "to": "flexible-power",
+     "why": "uses less power on request"
+    }
+   ],
+   "status": null,
+   "refs": [
+    58,
+    54,
+    55,
+    5
+   ]
+  },
+  {
+   "id": "selene",
+   "name": "Selene",
+   "layer": "data",
+   "what": "An older NVIDIA supercomputer. It is number 48 on the TOP500 list of November 2026.",
+   "how": "It uses DGX A100 systems with AMD CPUs on an HDR InfiniBand network. TOP500 gives the country but not the city.",
+   "icon": "rack",
+   "size": {
+    "value": 63.46,
+    "unit": "PFlop/s",
+    "measure": "Measured speed (Rmax) in the Linpack test",
+    "asOf": "2026-11",
+    "basis": "reported",
+    "ref": 56
+   },
+   "more": [
+    {
+     "value": 2646,
+     "unit": "kW",
+     "measure": "Power during the test",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 56
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "infiniband",
+     "why": "network between servers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    54,
+    56
+   ]
+  },
+  {
+   "id": "israel-1",
+   "name": "Israel-1",
+   "layer": "data",
+   "what": "An NVIDIA supercomputer in Israel. It is number 66 on the TOP500 list of November 2026.",
+   "how": "It uses Dell servers with H100 GPUs. The network is Spectrum-X Ethernet and not InfiniBand.",
+   "icon": "rack",
+   "size": {
+    "value": 41.5,
+    "unit": "PFlop/s",
+    "measure": "Measured speed (Rmax) in the Linpack test",
+    "asOf": "2026-11",
+    "basis": "reported",
+    "ref": 57
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "spectrum-x",
+     "why": "network between servers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    54,
+    57
+   ]
+  },
+  {
+   "id": "nemotron",
+   "name": "Nemotron 3 Ultra",
+   "layer": "data",
+   "what": "A large open language model. NVIDIA publishes the model, much of the data and the recipe.",
+   "how": "It mixes two designs, Mamba and attention, and uses only one part of the model for each token. The pretraining used 20 trillion tokens. The later training ran with NeMo RL on GB200 servers under Slurm.",
+   "icon": "model",
+   "size": {
+    "value": 550,
+    "unit": "billion parameters",
+    "measure": "All parameters of the model",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 59
+   },
+   "more": [
+    {
+     "value": 55,
+     "unit": "billion parameters",
+     "measure": "Parameters active for each token",
+     "asOf": "2026-06",
+     "basis": "reported",
+     "ref": 59
+    },
+    {
+     "value": 20,
+     "unit": "trillion tokens",
+     "measure": "Text used for pretraining",
+     "asOf": "2026-06",
+     "basis": "reported",
+     "ref": 59
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "dgx-cloud",
+     "why": "trained there"
+    },
+    {
+     "to": "nemo",
+     "why": "training libraries"
+    },
+    {
+     "to": "slurm",
+     "why": "schedules its later training"
+    }
+   ],
+   "status": null,
+   "refs": [
+    59,
+    60,
+    53
+   ]
+  },
+  {
+   "id": "cosmos",
+   "name": "Cosmos 3 and GR00T",
+   "layer": "data",
+   "what": "Cosmos makes and explains video of the physical world. GR00T is a model for robots with a human shape.",
+   "how": "Cosmos 3 joins one part that reasons with one part that creates video. GR00T 1.7 uses a Cosmos model inside and learned from 20,000 hours of video from people.",
+   "icon": "model",
+   "size": {
+    "value": 64,
+    "unit": "billion parameters",
+    "measure": "Parameters of Cosmos3-Super",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 61
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "dgx-cloud",
+     "why": "built on DGX Cloud"
+    }
+   ],
+   "status": null,
+   "refs": [
+    61,
+    66,
+    62,
+    63,
+    64,
+    53
+   ]
+  },
+  {
+   "id": "av-dataset",
+   "name": "Open driving dataset",
+   "layer": "data",
+   "what": "Recorded drives with cameras and other sensors, for research on self-driving cars. It is on Hugging Face; a user must accept the conditions first.",
+   "how": "NVIDIA recorded 306,150 clips of 20 seconds each on planned drives. The drives cover 25 countries.",
+   "icon": "database",
+   "size": {
+    "value": 133,
+    "unit": "TB",
+    "measure": "Size of the dataset",
+    "asOf": "2026-12-23",
+    "basis": "reported",
+    "ref": 65
+   },
+   "more": [
+    {
+     "value": 1700,
+     "unit": "hours",
+     "measure": "Recorded driving",
+     "asOf": "2026-12-23",
+     "basis": "reported",
+     "ref": 65
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    65,
+    66
+   ]
+  },
+  {
+   "id": "geforce-now",
+   "name": "GeForce NOW",
+   "layer": "product",
+   "what": "A service that runs PC games in a data center and streams the picture to a phone, TV or laptop. NVIDIA does not publish the number of members.",
+   "how": "Players bring games from their own stores. The newest servers use GPUs of the RTX 5080 class.",
+   "icon": "game",
+   "size": null,
+   "more": [
+    {
+     "value": 4500,
+     "unit": "games",
+     "measure": "Games that the product page gives (more than)",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 16
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "gfn-regions",
+     "why": "game servers"
+    },
+    {
+     "to": "geforce-gpu",
+     "why": "RTX 5080-class GPUs"
+    }
+   ],
+   "status": {
+    "url": "https://status.geforcenow.com/api/v2/summary.json",
+    "format": "json",
+    "covers": "State of the service in each region",
+    "cors": true
+   },
+   "refs": [
+    16,
+    17,
+    14
+   ]
+  },
+  {
+   "id": "nvidia-build",
+   "name": "NVIDIA Build and NIM",
+   "layer": "product",
+   "what": "A site where developers try AI models over an interface that NVIDIA hosts. NIM is the same model as a container for own servers.",
+   "how": "A NIM container holds a model and a tuned engine, for example TensorRT-LLM, vLLM or SGLang. Helm charts start it on Kubernetes.",
+   "icon": "function",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "tensorrt-llm",
+     "why": "one of the engines"
+    }
+   ],
+   "status": {
+    "url": "https://status.ngc.nvidia.com/api/v2/summary.json",
+    "format": "json",
+    "covers": "Entry \"NVIDIA Build\", next to NGC and Cloud Functions",
+    "cors": true
+   },
+   "refs": [
+    68,
+    67,
+    52
+   ]
+  },
+  {
+   "id": "ai-enterprise",
+   "name": "AI Enterprise",
+   "layer": "product",
+   "what": "Paid software and support for companies that run AI on NVIDIA GPUs.",
+   "how": "The suite collects tested versions of tools such as NIM, NeMo, Run:ai and Triton.",
+   "icon": "lock",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "nvidia-build",
+     "why": "includes NIM"
+    },
+    {
+     "to": "triton",
+     "why": "includes Triton"
+    },
+    {
+     "to": "run-ai",
+     "why": "includes Run:ai"
+    }
+   ],
+   "status": null,
+   "refs": [
+    69,
+    38
+   ]
+  },
+  {
+   "id": "omniverse",
+   "name": "Omniverse and Isaac Sim",
+   "layer": "product",
+   "what": "Libraries for digital copies of factories, robots and cities. Isaac Sim uses them to train and test robots.",
+   "how": "The libraries give RTX rendering, physics and sensor simulation. OpenUSD is the common file format for the scenes.",
+   "icon": "globe",
+   "size": null,
+   "more": [
+    {
+     "value": 4681,
+     "unit": "stars",
+     "measure": "Stars of Isaac Sim on GitHub, not a measure of use",
+     "asOf": "2026-12-23",
+     "basis": "reported",
+     "ref": 71
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "pro-viz",
+     "why": "Isaac Sim runs on RTX GPUs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    70,
+    71
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "title": "NVIDIA Endeavor building (way 543998399)",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/543998399",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the headquarters building",
+   "opened": true
+  },
+  {
+   "title": "NVIDIA Form 10-K for fiscal year 2026",
+   "publisher": "NVIDIA / SEC",
+   "url": "https://investor.nvidia.com/files/doc_financials/2026/q4/10K-NVDA.pdf",
+   "kind": "filing",
+   "date": "2026-02",
+   "supports": "Revenue by market, headquarters, suppliers, cloud service agreements",
+   "opened": true
+  },
+  {
+   "title": "NVIDIA Form 10-Q, third quarter of fiscal 2027",
+   "publisher": "NVIDIA / SEC",
+   "url": "https://s201.q4cdn.com/141608511/files/content_files/5ee35d28-005e-4c9f-81b8-f84d23cec374.pdf",
+   "kind": "filing",
+   "date": "2026-12",
+   "supports": "Commitments for cloud services, data center leases and supply",
+   "opened": true
+  },
+  {
+   "title": "NVIDIA third quarter fiscal 2027 results",
+   "publisher": "NVIDIA",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+   "kind": "press",
+   "date": "2026-11",
+   "supports": "Vera Rubin NVL72 ships; Vera CPU as a separate product",
+   "opened": true
+  },
+  {
+   "title": "NVIDIA Sustainability Report, fiscal year 2026",
+   "publisher": "NVIDIA",
+   "url": "https://images.nvidia.com/aem-dam/Solutions/documents/NVIDIA-Sustainability-Report-Fiscal-Year-2026.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Energy table, clean electricity match, solar panels, no own factories",
+   "opened": true
+  },
+  {
+   "title": "From megawatts to tokens: power in AI factories",
+   "publisher": "NVIDIA blog",
+   "url": "https://blogs.nvidia.com/blog/from-megawatts-to-tokens-how-nvidia-maximizes-ai-factory-production/",
+   "kind": "blog",
+   "date": "2026-09",
+   "supports": "Eos follows grid signals; 96 MW site planned in Manassas",
+   "opened": true
+  },
+  {
+   "title": "Omniverse DSX blueprint for AI factories",
+   "publisher": "NVIDIA blog",
+   "url": "https://blogs.nvidia.com/blog/omniverse-dsx-blueprint/",
+   "kind": "blog",
+   "date": "2025-10",
+   "supports": "Research center at a Digital Realty site in Manassas",
+   "opened": true
+  },
+  {
+   "title": "NVIDIA and partners build AI infrastructure in the US",
+   "publisher": "NVIDIA",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-partners-ai-infrastructure-america",
+   "kind": "press",
+   "date": "2025-10",
+   "supports": "Research center in Virginia gets the first Vera Rubin systems",
+   "opened": true
+  },
+  {
+   "title": "AS20347, NVIDIA GFN",
+   "publisher": "PeeringDB, record kept by NVIDIA",
+   "url": "https://www.peeringdb.com/asn/20347",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Facilities and traffic range of the GeForce NOW network",
+   "opened": true
+  },
+  {
+   "title": "AS50889, NVIDIA GFN EMEA",
+   "publisher": "PeeringDB, record kept by NVIDIA",
+   "url": "https://www.peeringdb.com/asn/50889",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Facilities, exchanges and traffic range in Europe",
+   "opened": true
+  },
+  {
+   "title": "NVLink and NVLink Switch",
+   "publisher": "NVIDIA",
+   "url": "https://www.nvidia.com/en-us/data-center/nvlink/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Bandwidth per GPU and per rack for the sixth generation",
+   "opened": true
+  },
+  {
+   "title": "Inside the NVIDIA Rubin platform",
+   "publisher": "NVIDIA technical blog",
+   "url": "https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/",
+   "kind": "blog",
+   "date": "2026-01",
+   "supports": "Design of the Rubin GPU, Vera CPU, BlueField-4 and NVLink 6",
+   "opened": true
+  },
+  {
+   "title": "Quantum-X800 InfiniBand platform",
+   "publisher": "NVIDIA",
+   "url": "https://www.nvidia.com/en-us/networking/products/infiniband/quantum-x800/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Ports, port speed and in-network computing",
+   "opened": true
+  },
+  {
+   "title": "Spectrum-X Ethernet platform",
+   "publisher": "NVIDIA",
+   "url": "https://www.nvidia.com/en-us/networking/spectrumx/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Switch capacity, multiplane scale and links between sites",
+   "opened": true
+  },
+  {
+   "title": "GeForce NOW status",
+   "publisher": "NVIDIA",
+   "url": "https://status.geforcenow.com/",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "List of regions and their state",
+   "opened": true
+  },
+  {
+   "title": "GeForce NOW status, JSON feed",
+   "publisher": "NVIDIA",
+   "url": "https://status.geforcenow.com/api/v2/summary.json",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "Count of region groups, 12 of them from partners",
+   "opened": true
+  },
+  {
+   "title": "GeForce NOW",
+   "publisher": "NVIDIA",
+   "url": "https://www.nvidia.com/en-us/geforce-now/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Cloud gaming service, devices and number of games",
+   "opened": true
+  },
+  {
+   "title": "Blackwell comes to GeForce NOW",
+   "publisher": "NVIDIA",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-blackwell-architecture-comes-to-geforce-now",
+   "kind": "press",
+   "date": "2025-08",
+   "supports": "RTX 5080-class GPUs in the service; more than 4,500 games",
+   "opened": true
+  },
+  {
+   "title": "GeForce NOW system requirements",
+   "publisher": "NVIDIA",
+   "url": "https://www.nvidia.com/en-us/geforce-now/system-reqs/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Latency limit from an NVIDIA data center",
+   "opened": true
+  },
+  {
+   "title": "NVIDIA to make AI supercomputers in the US",
+   "publisher": "NVIDIA blog",
+   "url": "https://blogs.nvidia.com/blog/nvidia-manufacture-american-made-ai-supercomputers-us/",
+   "kind": "blog",
+   "date": "2025-04",
+   "supports": "Factory space with partners in Arizona and Texas",
+   "opened": true
+  },
+  {
+   "title": "First Blackwell wafer made in the US",
+   "publisher": "NVIDIA blog",
+   "url": "https://blogs.nvidia.com/blog/tsmc-blackwell-manufacturing/",
+   "kind": "blog",
+   "date": "2025-10",
+   "supports": "Volume production of Blackwell wafers at TSMC in Phoenix",
+   "opened": true
+  },
+  {
+   "title": "NVIDIA and partners build in America",
+   "publisher": "NVIDIA blog",
+   "url": "https://blogs.nvidia.com/blog/nvidia-and-partners-build-in-america-for-america/",
+   "kind": "blog",
+   "date": "2026-08",
+   "supports": "Wistron plant in Fort Worth and its size",
+   "opened": true
+  },
+  {
+   "title": "Vera Rubin NVL72",
+   "publisher": "NVIDIA",
+   "url": "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Chips in one rack, memory and network options",
+   "opened": true
+  },
+  {
+   "title": "Vera CPU",
+   "publisher": "NVIDIA",
+   "url": "https://www.nvidia.com/en-us/data-center/vera-cpu/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Purpose and core design of the CPU",
+   "opened": true
+  },
+  {
+   "title": "BlueField networking platform",
+   "publisher": "NVIDIA",
+   "url": "https://www.nvidia.com/en-us/networking/products/data-processing-unit/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "What a BlueField-4 unit does and its speed",
+   "opened": true
+  },
+  {
+   "title": "Inside NVIDIA Groq 3 LPX",
+   "publisher": "NVIDIA technical blog",
+   "url": "https://developer.nvidia.com/blog/inside-nvidia-groq-3-lpx-the-low-latency-inference-accelerator-for-the-nvidia-vera-rubin-platform/",
+   "kind": "blog",
+   "date": "2026-03",
+   "supports": "Rack with 256 accelerators next to Vera Rubin NVL72",
+   "opened": true
+  },
+  {
+   "title": "HGX platform",
+   "publisher": "NVIDIA",
+   "url": "https://www.nvidia.com/en-us/data-center/hgx/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Server board with eight GPUs",
+   "opened": true
+  },
+  {
+   "title": "DGX SuperPOD",
+   "publisher": "NVIDIA",
+   "url": "https://www.nvidia.com/en-us/data-center/dgx-superpod/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Cluster product built from DGX systems",
+   "opened": true
+  },
+  {
+   "title": "DGX SuperPOD questions and answers",
+   "publisher": "NVIDIA documentation",
+   "url": "https://docs.nvidia.com/dgx-superpod/faq/latest/dgx-superpod.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "SuperPOD follows the design of the internal system Eos",
+   "opened": true
+  },
+  {
+   "title": "DGX Spark",
+   "publisher": "NVIDIA",
+   "url": "https://www.nvidia.com/en-us/products/workstations/dgx-spark/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Desktop AI computer with the GB10 chip",
+   "opened": true
+  },
+  {
+   "title": "Autonomous vehicle platform",
+   "publisher": "NVIDIA",
+   "url": "https://www.nvidia.com/en-us/solutions/autonomous-vehicles/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Hyperion with two DRIVE AGX Thor chips, and Alpamayo",
+   "opened": true
+  },
+  {
+   "title": "GeForce RTX 50 series",
+   "publisher": "NVIDIA",
+   "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Current family of graphics cards for players",
+   "opened": true
+  },
+  {
+   "title": "Twenty years of CUDA",
+   "publisher": "NVIDIA blog",
+   "url": "https://blogs.nvidia.com/blog/20-years-cuda/",
+   "kind": "blog",
+   "date": "2026-11",
+   "supports": "Number of developers; CUDA announced in 2006",
+   "opened": true
+  },
+  {
+   "title": "CUDA programming guide, introduction",
+   "publisher": "NVIDIA documentation",
+   "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/introduction.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "What CUDA is and how programs use it",
+   "opened": true
+  },
+  {
+   "title": "GTC 2026 news",
+   "publisher": "NVIDIA blog",
+   "url": "https://blogs.nvidia.com/blog/gtc-2026-news/",
+   "kind": "blog",
+   "date": "2026-03",
+   "supports": "Earlier developer count of more than 6 million",
+   "opened": true
+  },
+  {
+   "title": "NCCL repository",
+   "publisher": "NVIDIA on GitHub",
+   "url": "https://github.com/NVIDIA/nccl",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Operations and the links that the library uses",
+   "opened": true
+  },
+  {
+   "title": "TensorRT-LLM repository",
+   "publisher": "NVIDIA on GitHub",
+   "url": "https://github.com/NVIDIA/TensorRT-LLM",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Inference library for language models on NVIDIA GPUs",
+   "opened": true
+  },
+  {
+   "title": "Dynamo repository",
+   "publisher": "ai-dynamo on GitHub",
+   "url": "https://github.com/ai-dynamo/dynamo",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Layer above SGLang, TensorRT-LLM and vLLM",
+   "opened": true
+  },
+  {
+   "title": "Triton Inference Server repository",
+   "publisher": "NVIDIA on GitHub",
+   "url": "https://github.com/triton-inference-server/server",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Supported frameworks, container on NGC, AI Enterprise",
+   "opened": true
+  },
+  {
+   "title": "Megatron-LM repository",
+   "publisher": "NVIDIA on GitHub",
+   "url": "https://github.com/NVIDIA/Megatron-LM",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Library to train large transformer models",
+   "opened": true
+  },
+  {
+   "title": "NeMo RL repository",
+   "publisher": "NVIDIA on GitHub",
+   "url": "https://github.com/NVIDIA-NeMo/RL",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Library for reinforcement learning after pretraining",
+   "opened": true
+  },
+  {
+   "title": "NVIDIA NeMo projects",
+   "publisher": "NVIDIA on GitHub",
+   "url": "https://github.com/NVIDIA-NeMo",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "List of the NeMo libraries",
+   "opened": true
+  },
+  {
+   "title": "Run:ai",
+   "publisher": "NVIDIA",
+   "url": "https://www.nvidia.com/en-us/software/run-ai/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Open-source GPU orchestration for Kubernetes and its parts",
+   "opened": true
+  },
+  {
+   "title": "KAI Scheduler repository",
+   "publisher": "KAI Scheduler project on GitHub",
+   "url": "https://github.com/kai-scheduler/KAI-Scheduler",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Kubernetes scheduler for AI workloads",
+   "opened": true
+  },
+  {
+   "title": "NVIDIA acquires SchedMD",
+   "publisher": "NVIDIA blog",
+   "url": "https://blogs.nvidia.com/blog/nvidia-acquires-schedmd/",
+   "kind": "blog",
+   "date": "2025-12",
+   "supports": "Purchase of the maker of Slurm; Slurm stays open",
+   "opened": true
+  },
+  {
+   "title": "Slurm repository",
+   "publisher": "SchedMD on GitHub",
+   "url": "https://github.com/SchedMD/slurm",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Source code of the workload manager",
+   "opened": true
+  },
+  {
+   "title": "Slurm overview",
+   "publisher": "SchedMD",
+   "url": "https://slurm.schedmd.com/overview.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Architecture: central controller and a daemon on each node",
+   "opened": true
+  },
+  {
+   "title": "GPU Operator repository",
+   "publisher": "NVIDIA on GitHub",
+   "url": "https://github.com/NVIDIA/gpu-operator",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Parts that the operator installs on Kubernetes nodes",
+   "opened": true
+  },
+  {
+   "title": "DCGM repository",
+   "publisher": "NVIDIA on GitHub",
+   "url": "https://github.com/NVIDIA/DCGM",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Health checks and metrics for data center GPUs",
+   "opened": true
+  },
+  {
+   "title": "Mission Control",
+   "publisher": "NVIDIA",
+   "url": "https://www.nvidia.com/en-us/data-center/mission-control/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Version 2.5; includes Run:ai; works with Slurm and Kubernetes",
+   "opened": true
+  },
+  {
+   "title": "Base Command Manager",
+   "publisher": "NVIDIA",
+   "url": "https://www.nvidia.com/en-us/data-center/base-command-manager/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Installs and monitors clusters; version 11",
+   "opened": true
+  },
+  {
+   "title": "NGC catalog user guide",
+   "publisher": "NVIDIA documentation",
+   "url": "https://docs.nvidia.com/ngc/ngc-catalog-user-guide",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Containers, models and Helm charts in the catalog",
+   "opened": true
+  },
+  {
+   "title": "NGC status",
+   "publisher": "NVIDIA",
+   "url": "https://status.ngc.nvidia.com/",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "State of NGC, NVIDIA Build and Cloud Functions",
+   "opened": true
+  },
+  {
+   "title": "DGX Cloud",
+   "publisher": "NVIDIA",
+   "url": "https://www.nvidia.com/en-us/data-center/dgx-cloud/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Internal cloud across cloud providers; trains Nemotron and Cosmos",
+   "opened": true
+  },
+  {
+   "title": "TOP500 list, November 2026",
+   "publisher": "TOP500",
+   "url": "https://www.top500.org/lists/top500/list/2026/11/",
+   "kind": "report",
+   "date": "2026-11",
+   "supports": "Rank, speed and network of the NVIDIA systems",
+   "opened": true
+  },
+  {
+   "title": "Eos system page",
+   "publisher": "TOP500",
+   "url": "https://www.top500.org/system/180239/",
+   "kind": "report",
+   "date": "2026-11",
+   "supports": "Rmax, Rpeak and cores of Eos",
+   "opened": true
+  },
+  {
+   "title": "Selene system page",
+   "publisher": "TOP500",
+   "url": "https://www.top500.org/system/179842/",
+   "kind": "report",
+   "date": "2026-11",
+   "supports": "Rmax, power and network of Selene",
+   "opened": true
+  },
+  {
+   "title": "Israel-1 system page",
+   "publisher": "TOP500",
+   "url": "https://www.top500.org/system/180337/",
+   "kind": "report",
+   "date": "2026-11",
+   "supports": "Rmax, servers and network of Israel-1",
+   "opened": true
+  },
+  {
+   "title": "Eos supercomputer",
+   "publisher": "NVIDIA blog",
+   "url": "https://blogs.nvidia.com/blog/eos/",
+   "kind": "blog",
+   "date": "2024-02",
+   "supports": "576 DGX H100 systems, 4,608 GPUs, InfiniBand, Base Command",
+   "opened": true
+  },
+  {
+   "title": "Nemotron 3 Ultra technical report",
+   "publisher": "NVIDIA Research",
+   "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+   "kind": "paper",
+   "date": "2026-06",
+   "supports": "Model size, training data, GB200 cluster, Slurm, NeMo RL",
+   "opened": true
+  },
+  {
+   "title": "Nemotron repository",
+   "publisher": "NVIDIA on GitHub",
+   "url": "https://github.com/NVIDIA-NeMo/Nemotron",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Recipes and newer Nemotron 3.5 models",
+   "opened": true
+  },
+  {
+   "title": "Cosmos3-Super model card",
+   "publisher": "NVIDIA on Hugging Face",
+   "url": "https://huggingface.co/nvidia/Cosmos3-Super",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Model size and purpose",
+   "opened": true
+  },
+  {
+   "title": "Cosmos projects",
+   "publisher": "NVIDIA on GitHub",
+   "url": "https://github.com/nvidia-cosmos",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Cosmos code and releases",
+   "opened": true
+  },
+  {
+   "title": "GTC Taipei and Computex 2026 news",
+   "publisher": "NVIDIA blog",
+   "url": "https://blogs.nvidia.com/blog/nvidia-gtc-taipei-computex-2026-news/",
+   "kind": "blog",
+   "date": "2026-06",
+   "supports": "Cosmos 3 and GR00T 1.7",
+   "opened": true
+  },
+  {
+   "title": "Isaac GR00T repository",
+   "publisher": "NVIDIA on GitHub",
+   "url": "https://github.com/NVIDIA/Isaac-GR00T",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Robot model that uses a Cosmos model inside",
+   "opened": true
+  },
+  {
+   "title": "Physical AI autonomous vehicle dataset",
+   "publisher": "NVIDIA on Hugging Face",
+   "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicles",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Size, hours, clips and countries of the dataset",
+   "opened": true
+  },
+  {
+   "title": "NVIDIA on Hugging Face",
+   "publisher": "Hugging Face",
+   "url": "https://huggingface.co/nvidia",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "How Cosmos 3 works; list of open models and datasets",
+   "opened": true
+  },
+  {
+   "title": "NIM for developers",
+   "publisher": "NVIDIA",
+   "url": "https://developer.nvidia.com/nim",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Containers, inference engines, hosted interface, Helm charts",
+   "opened": true
+  },
+  {
+   "title": "NVIDIA Build",
+   "publisher": "NVIDIA",
+   "url": "https://build.nvidia.com/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Catalog of models with a hosted interface",
+   "opened": true
+  },
+  {
+   "title": "AI Enterprise",
+   "publisher": "NVIDIA",
+   "url": "https://www.nvidia.com/en-us/data-center/products/ai-enterprise/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "What the paid software suite contains",
+   "opened": true
+  },
+  {
+   "title": "Omniverse",
+   "publisher": "NVIDIA",
+   "url": "https://www.nvidia.com/en-us/omniverse/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Libraries for rendering, physics, sensors and OpenUSD",
+   "opened": true
+  },
+  {
+   "title": "Isaac Sim repository",
+   "publisher": "NVIDIA on GitHub",
+   "url": "https://github.com/isaac-sim/IsaacSim",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Robot simulator built on Omniverse",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "NVIDIA does not name the cloud providers behind its 28 billion USD of cloud service agreements.",
+  "The number of GPUs that NVIDIA uses for its own work is not public; it says \"tens of thousands\" for one kind of job.",
+  "Electricity use in rented cloud capacity and in leased data centers is not in the energy table as a separate line.",
+  "The number of chips or racks sold is not public; only revenue by market is public.",
+  "The annual report does not split networking revenue between NVLink, InfiniBand and Ethernet.",
+  "The city of the Selene and Israel-1 supercomputers is not in the TOP500 list; the list gives only the country.",
+  "It is not clear from public pages whether the 96 MW site in Manassas already runs.",
+  "NVIDIA does not publish the number of GeForce NOW members or servers.",
+  "The split between owned and leased space at the headquarters is not public.",
+  "NVIDIA gave 7.5 million developers in its annual report of February 2026, 6 million in March 2026 and 11 million in November 2026. It did not explain what each figure counts.",
+  "No public record shows an own backbone or submarine cable of NVIDIA.",
+  "The planned purchase of Hugging Face was not complete on 2026-10-25, so its services are not in this file."
+ ]
+}

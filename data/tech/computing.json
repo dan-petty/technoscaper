@@ -1,0 +1,3892 @@
+{
+ "group": "computing",
+ "asOf": "2026-12-23",
+ "items": [
+  {
+   "id": "punched-card",
+   "name": "Punched card",
+   "generation": 1,
+   "from": 1890,
+   "to": 1985,
+   "family": "card",
+   "medium": "none",
+   "what": "A stiff paper card that stores data as holes. Offices, governments and early computers kept their records on decks of these cards.",
+   "how": "Each column of the card stands for one character, and the position of the holes gives the value. In a reader, a wire brush or a pin makes electrical contact through a hole. Sorters and tabulators then count or route the card. The order of the deck is part of the data, so a dropped deck was a real accident.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Columns on the 1928 IBM card",
+      "value": 80,
+      "unit": "characters"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "In 1928 IBM changed to small rectangular holes. That put 80 columns on a card and nearly doubled its data. It also made the cards work only on IBM machines, and that was one of the reasons for the shape.",
+     "ref": 0
+    },
+    {
+     "text": "Cards were big business. In the mid-1950s they brought about 20 percent of IBM's revenue and about 30 percent of its profit.",
+     "ref": 0
+    },
+    {
+     "text": "The 80-column card outlived itself. Later video terminals used lines of 80 characters, and a new terminal window is still often 80 columns wide.",
+     "ref": 1
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "magnetic-tape-reel",
+     "floppy-disk"
+    ],
+    "instead": [
+     "teletype-33"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "relay-computer",
+     "transistor-mainframe",
+     "batch-processing"
+    ]
+   },
+   "places": [],
+   "look": "A thin cream card about twice as wide as it is high, with one cut corner and small upright rectangular holes. Show it as a tall tray of cards with one card pulled up.",
+   "refs": [
+    0,
+    1,
+    2,
+    3,
+    148
+   ]
+  },
+  {
+   "id": "step-by-step-exchange",
+   "name": "Step-by-step exchange",
+   "generation": 1,
+   "from": 1892,
+   "to": 2002,
+   "family": "exchange",
+   "medium": "copper-pair",
+   "what": "A telephone exchange with switches that the caller moves from home. Each digit on the dial turns a real machine one step closer to the other phone.",
+   "how": "A dial sends one pulse per count. In the exchange, each pulse lifts a metal shaft one level, up to ten. The shaft then sweeps around to a free contact and passes the call to the next switch. So the call is a physical path of metal contacts, and the number is its route.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Capacity of the first exchange, 1892",
+      "value": 99,
+      "unit": "lines"
+     },
+     {
+      "name": "Contacts on one switch",
+      "value": 100,
+      "unit": "contacts"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The well-known origin story may not be true. An undertaker, Almon Strowger, is said to have invented the switch because an operator gave his calls to a rival. In 1913 a Bell manager claimed the real fault was a metal sign on the wall that shorted his phone when the wind blew.",
+     "ref": 4
+    },
+    {
+     "text": "A switch from 1892 reached the 21st century. The last known exchange of this type in the public network of the US and Canada worked at Nantes, Quebec, until 14 June 2002.",
+     "ref": 8
+    },
+    {
+     "text": "Strowger earned little from it. He sold his patents in 1896 for 1,800 dollars, and his share of the company in 1898 for 10,000 dollars.",
+     "ref": 6
+    }
+   ],
+   "links": {
+    "earlier": [
+     "manual-switchboard"
+    ],
+    "later": [
+     "electronic-exchange"
+    ],
+    "instead": [],
+    "madeOf": [
+     "copper-telephone-line"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "La Porte, Indiana",
+     "lat": 41.61,
+     "lon": -86.72,
+     "why": "First automatic exchange, 3 November 1892."
+    },
+    {
+     "name": "Crawford, Scotland",
+     "lat": 55.47,
+     "lon": -3.65,
+     "why": "One of the last Strowger exchanges of the British network, closed on 23 June 1995."
+    },
+    {
+     "name": "Nantes, Quebec",
+     "lat": 45.63,
+     "lon": -71.02,
+     "why": "Last known step-by-step exchange of North America, replaced in 2002."
+    }
+   ],
+   "look": "Long steel frames with hundreds of upright switches, each with a thin shaft and a half circle of contacts. Shafts jump up and turn at random.",
+   "refs": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "relay-computer",
+   "name": "Relay computer",
+   "generation": 2,
+   "from": 1941,
+   "to": 1959,
+   "family": "computer",
+   "medium": "none",
+   "what": "A computer built from relays, the clicking electromagnetic switches of the telephone network. It could run a program with no human in the loop, but only a few steps per second.",
+   "how": "A small current in a coil pulls a metal contact open or closed, and that contact controls the next coil. Chains of contacts do logic and arithmetic. The Zuse Z3 read its program from punched film and worked in binary. The speed limit is mechanical, because each contact must move.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Z3 relays",
+      "value": 2600,
+      "unit": "relays"
+     },
+     {
+      "name": "Z3 memory",
+      "value": 64,
+      "unit": "words of 22 bits"
+     },
+     {
+      "name": "Z3 clock, 5 to 10",
+      "value": 10,
+      "unit": "Hz, upper value"
+     },
+     {
+      "name": "Harvard Mark I length",
+      "value": 51,
+      "unit": "ft"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The Zuse Z3 of 1941 burned in an air raid on Berlin in December 1943, and no part of it survived. The Z3 in the museum is a rebuild from the early 1960s. Zuse worked from circuit diagrams, a few photos and his own memory.",
+     "ref": 9
+    },
+    {
+     "text": "The moth found in a relay of the Harvard Mark II in 1947 is real, but it did not give us the word \"bug\". Thomas Edison already used the word for faults in 1878.",
+     "ref": 10
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "valve-computer"
+    ],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Deutsches Museum, Munich",
+     "lat": 48.13,
+     "lon": 11.58,
+     "why": "Shows the rebuilt Zuse Z3."
+    },
+    {
+     "name": "Harvard Science and Engineering Complex, Allston",
+     "lat": 42.36,
+     "lon": -71.13,
+     "why": "Shows the preserved part of the Harvard Mark I."
+    }
+   ],
+   "look": "A row of tall cabinets with glass fronts and hundreds of small relays in a grid. A strip of punched film hangs at the console.",
+   "refs": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ]
+  },
+  {
+   "id": "valve-computer",
+   "name": "Valve computer",
+   "generation": 2,
+   "from": 1944,
+   "to": 1983,
+   "family": "computer",
+   "medium": "none",
+   "what": "A computer that uses vacuum tubes, also called valves, as switches. It was far faster than relays, but the largest ones filled a building and needed their own cooling.",
+   "how": "A hot wire in a glass tube gives off electrons, and a grid near it turns the flow on or off. Nothing moves, so the switch is fast. The heater of each tube burns power all the time. Reliability comes from running tubes gently and replacing weak ones before they fail.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Colossus valves",
+      "value": 2500,
+      "unit": "valves"
+     },
+     {
+      "name": "ENIAC tubes",
+      "value": 18000,
+      "unit": "tubes, about"
+     },
+     {
+      "name": "ENIAC power",
+      "value": 150,
+      "unit": "kW"
+     },
+     {
+      "name": "SAGE AN/FSQ-7 weight",
+      "value": 250,
+      "unit": "US tons"
+     },
+     {
+      "name": "SAGE AN/FSQ-7 power",
+      "value": 3000,
+      "unit": "kW"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The story that ENIAC dimmed the lights of Philadelphia is false. Co-inventor Presper Eckert called it \"total fiction\". He said a tube failed about every two days, and staff found it within 15 minutes.",
+     "ref": 15
+    },
+    {
+     "text": "The SAGE air defense computer ran as a pair, one active and one on standby, with 49,000 tubes. Records of seven sites from 1978 to 1980 show both machines down for maintenance only 3.77 hours a year on average.",
+     "ref": 16
+    },
+    {
+     "text": "One of the first business computers belonged to a chain of tea shops. J. Lyons and Company built LEO in London, and in November 1951 it ran the bakery accounts.",
+     "ref": 17
+    }
+   ],
+   "links": {
+    "earlier": [
+     "relay-computer"
+    ],
+    "later": [
+     "transistor-mainframe"
+    ],
+    "instead": [],
+    "madeOf": [
+     "delay-line-memory",
+     "core-memory"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "The National Museum of Computing, Bletchley Park",
+     "lat": 52,
+     "lon": -0.74,
+     "why": "Shows a working rebuild of Colossus."
+    },
+    {
+     "name": "McGuire Air Force Base, New Jersey",
+     "lat": 40.02,
+     "lon": -74.59,
+     "why": "First operational SAGE site, 1 July 1958."
+    },
+    {
+     "name": "Cadby Hall, Hammersmith, London",
+     "lat": 51.5,
+     "lon": -0.21,
+     "why": "LEO I ran here from 1951 to 1965."
+    }
+   ],
+   "look": "Long rows of open racks full of small glass tubes that glow orange, which is the key detail. A big air duct runs above the racks.",
+   "refs": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "id": "delay-line-memory",
+   "name": "Mercury delay line",
+   "generation": 2,
+   "from": 1949,
+   "to": 1969,
+   "family": "memory",
+   "medium": "none",
+   "what": "Computer memory made of sound. Bits travel as pulses through a tube of liquid mercury and go around again at the end.",
+   "how": "A crystal at one end turns electrical pulses into sound waves in the mercury. A crystal at the other end turns them back. The machine cleans up each pulse and sends it in again, so the data exists only while it moves. To read a word, the computer waits until that word comes out of the tube.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "EDSAC tubes",
+      "value": 32,
+      "unit": "tubes"
+     },
+     {
+      "name": "Bits in one EDSAC tube",
+      "value": 576,
+      "unit": "bits"
+     },
+     {
+      "name": "UNIVAC average access time",
+      "value": 222,
+      "unit": "microseconds"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Delay-line memory came from radar. Presper Eckert had used mercury tubes to remove clutter from wartime radar pictures. Then he saw that a tube could also hold data.",
+     "ref": 21
+    },
+    {
+     "text": "Alan Turing proposed gin in place of mercury. He said that its mix of alcohol and water kept the speed of sound constant at room temperature. An engineer who rebuilds EDSAC says that a weak alcohol mix would really work.",
+     "ref": 22
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "core-memory"
+    ],
+    "instead": [
+     "drum-memory"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "valve-computer"
+    ]
+   },
+   "places": [],
+   "look": "A bundle of long steel tubes side by side, like organ pipes that lie flat, with a thick cable at each end. Animate small ripples that run along the tubes.",
+   "refs": [
+    21,
+    22,
+    23,
+    140
+   ]
+  },
+  {
+   "id": "magnetic-tape-reel",
+   "name": "Magnetic tape on reels",
+   "generation": 2,
+   "from": 1951,
+   "to": 1990,
+   "family": "tape",
+   "medium": "none",
+   "what": "Long magnetic tape on open reels. It held the bulk data of mainframes, and the jerking reels became the picture of a computer in films.",
+   "how": "The tape passes a head that magnetizes small spots in parallel tracks. The computer reads one block and then stops the tape, many times per second. A heavy reel cannot start that fast. So a loop of slack tape hangs in a vacuum column, and only the light loop has to jump.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Uniservo density",
+      "value": 128,
+      "unit": "bits per inch"
+     },
+     {
+      "name": "Uniservo speed",
+      "value": 7200,
+      "unit": "characters per second"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The first commercial computer tape was metal. The Uniservo of 1951 used half-inch plated bronze tape, which wore down the heads. The fix was a second, plain plastic tape between the head and the metal.",
+     "ref": 24
+    },
+    {
+     "text": "NASA most likely erased and reused the tapes with the sharpest original video of the first Moon walk. A bad glue had made many newer tapes sticky, so good tape was short in the early 1980s. Goddard withdrew 25,443 boxes from storage in 1981 alone.",
+     "ref": 25
+    }
+   ],
+   "links": {
+    "earlier": [
+     "punched-card"
+    ],
+    "later": [
+     "lto-tape"
+    ],
+    "instead": [
+     "ramac-disk",
+     "winchester-disk"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "valve-computer",
+     "transistor-mainframe",
+     "batch-processing"
+    ]
+   },
+   "places": [
+    {
+     "name": "Honeysuckle Creek, Australia",
+     "lat": -35.58,
+     "lon": 148.98,
+     "why": "Tracking station that recorded Apollo 11 telemetry on tape."
+    }
+   ],
+   "look": "A cabinet as tall as a person, with two big reels behind glass and two tall slots below. A loop of brown tape jumps up and down in each slot.",
+   "refs": [
+    24,
+    25,
+    26,
+    27
+   ]
+  },
+  {
+   "id": "core-memory",
+   "name": "Magnetic core memory",
+   "generation": 2,
+   "from": 1953,
+   "to": 1975,
+   "family": "memory",
+   "medium": "none",
+   "what": "A mat of tiny magnetic rings on crossed wires. Each ring holds one bit, and it was the main computer memory for about twenty years.",
+   "how": "Each ring sits where two wires cross. Half of the needed current goes through each wire, so only the ring at the crossing flips. The direction of its magnetism is the 1 or the 0. The ring keeps that state with no power.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Whirlwind core plane",
+      "value": 1024,
+      "unit": "bits per plane"
+     },
+     {
+      "name": "Cost per bit at the start",
+      "value": 1,
+      "unit": "US dollars"
+     },
+     {
+      "name": "Cost per bit at the end",
+      "value": 0.01,
+      "unit": "US dollars"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Reading a core erases it. The computer must write the same bit back right after each read.",
+     "ref": 28
+    },
+    {
+     "text": "People made it by hand. Most of the workers were women, who used microscopes to thread thin wires through rings about as wide as a pencil lead.",
+     "ref": 31
+    },
+    {
+     "text": "Programmers still say \"core dump\" for the saved memory of a crashed program. The name comes from these rings, which left normal use in the 1970s.",
+     "ref": 29
+    }
+   ],
+   "links": {
+    "earlier": [
+     "delay-line-memory"
+    ],
+    "later": [],
+    "instead": [
+     "drum-memory"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "valve-computer",
+     "transistor-mainframe",
+     "minicomputer"
+    ]
+   },
+   "places": [],
+   "look": "A square frame with a fine grid of copper wires and a dark ring at each crossing. Show it large, because the weave of rings is the whole point.",
+   "refs": [
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "id": "drum-memory",
+   "name": "Magnetic drum",
+   "generation": 2,
+   "from": 1950,
+   "to": 1969,
+   "family": "memory",
+   "medium": "none",
+   "what": "A fast metal cylinder with a magnetic coat. It was the main memory of many early computers, such as the popular IBM 650 of 1954.",
+   "how": "Data sits in rings around the drum, and a fixed head reads each ring. Nothing moves sideways, so the only wait is for the right spot to turn under the head. A program runs fast if each instruction arrives at the head just when the machine needs it.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "IBM 650 drum speed",
+      "value": 12500,
+      "unit": "rpm"
+     },
+     {
+      "name": "IBM 650 smallest drum",
+      "value": 1000,
+      "unit": "words of 10 digits"
+     },
+     {
+      "name": "IBM 650 installed",
+      "value": 2000,
+      "unit": "machines, about"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Each IBM 650 instruction names the place of the next one. Good programmers scattered their code around the drum so that each step arrived under the head just in time.",
+     "ref": 32
+    },
+    {
+     "text": "A program called SOAP did this placement automatically in 1955, and it was even used to speed up itself. A patient person could still beat it.",
+     "ref": 32
+    },
+    {
+     "text": "IBM expected to place only about 50 of the 650. It installed about 2,000 by 1962, more than its whole 700 series of larger computers together.",
+     "ref": 32
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "ramac-disk"
+    ],
+    "instead": [
+     "delay-line-memory",
+     "core-memory"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "valve-computer"
+    ]
+   },
+   "places": [],
+   "look": "A polished metal cylinder in a frame with a line of read heads along one side. It spins fast, and small marks blur on the surface.",
+   "refs": [
+    32,
+    33
+   ]
+  },
+  {
+   "id": "ramac-disk",
+   "name": "RAMAC disk (IBM 350)",
+   "generation": 3,
+   "from": 1956,
+   "to": 1969,
+   "family": "disk",
+   "medium": "none",
+   "what": "The first hard disk drive. It let a business look up one record at once, with no long search through a tape or a deck of cards.",
+   "how": "Fifty large disks turn on one shaft. One arm with a pair of heads moves up or down to the right disk and then slides in to the right track. Compressed air holds the heads a tiny distance above the surface.",
+   "specs": {
+    "bitrate": {
+     "value": 100000,
+     "counts": "one drive, one head at a time, all recorded bits",
+     "year": 1956
+    },
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Disks",
+      "value": 50,
+      "unit": "disks of 24 inches"
+     },
+     {
+      "name": "Speed",
+      "value": 1200,
+      "unit": "rpm"
+     },
+     {
+      "name": "Capacity",
+      "value": 5,
+      "unit": "million characters"
+     },
+     {
+      "name": "Access time",
+      "value": 600,
+      "unit": "ms, about"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The famous line \"5 megabytes and one ton\" is wrong twice. The drive held 5 million characters of 6 data bits, which is 3.75 megabytes. It weighed 785 kg, and its air compressor stood beside it with another 200 kg.",
+     "ref": 34
+    },
+    {
+     "text": "The first good disks came from a kitchen method. An engineer filtered the magnetic paint through nylon hosiery, measured it in paper cups and poured it on a spinning disk. The lab did this for a year.",
+     "ref": 35
+    },
+    {
+     "text": "The coating was not the paint of the Golden Gate Bridge, as people often say. The bridge paint was lead oxide in linseed oil. The disk used iron oxide.",
+     "ref": 34
+    }
+   ],
+   "links": {
+    "earlier": [
+     "drum-memory"
+    ],
+    "later": [
+     "winchester-disk"
+    ],
+    "instead": [
+     "magnetic-tape-reel"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "valve-computer",
+     "transistor-mainframe"
+    ]
+   },
+   "places": [
+    {
+     "name": "San Jose, California",
+     "lat": 37.34,
+     "lon": -121.89,
+     "why": "IBM developed the drive here."
+    },
+    {
+     "name": "Computer History Museum, Mountain View",
+     "lat": 37.41,
+     "lon": -122.08,
+     "why": "Shows a restored RAMAC."
+    }
+   ],
+   "look": "A tall stack of 50 brown disks, about as wide as a bicycle wheel, in an open cabinet the size of two refrigerators. One arm rides up and down the side.",
+   "refs": [
+    34,
+    35,
+    36
+   ]
+  },
+  {
+   "id": "rotary-ups",
+   "name": "Rotary UPS",
+   "generation": 3,
+   "from": 1956,
+   "to": null,
+   "family": "power",
+   "medium": "power",
+   "what": "A spinning machine that keeps the power on when the grid fails. A heavy wheel carries the load for the seconds that a diesel engine needs to start.",
+   "how": "In normal use the grid drives an electric motor with a flywheel. When the grid stops, the turning mass keeps the generator at work. A clutch then connects a diesel engine, which carries the load for as long as there is fuel. The diesel type needs no large battery room.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "First diesel rotary unit, 1968",
+      "value": 300,
+      "unit": "kVA"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "In July 2007 a power cut hit the 365 Main data center in San Francisco, and three of ten backup engines did not start. A small controller had kept bad data from its last stop. The fix was a longer wait before the reset command.",
+     "ref": 37
+    },
+    {
+     "text": "This idea is older than the data center. A Dutch company built its first battery rotary UPS in 1956 for a national telephone company, and its first diesel type in 1968 for a data center.",
+     "ref": 38
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [
+     "battery-ups"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "raised-floor-room",
+     "hyperscale-hall"
+    ]
+   },
+   "places": [
+    {
+     "name": "365 Main Street, San Francisco",
+     "lat": 37.79,
+     "lon": -122.39,
+     "why": "Site of the 2007 start failure."
+    },
+    {
+     "name": "Hengelo, Netherlands",
+     "lat": 52.27,
+     "lon": 6.79,
+     "why": "Home of the company that built its first rotary UPS in 1956."
+    }
+   ],
+   "look": "A long steel bed with a diesel engine at one end, a clutch in the middle and a fat round generator drum at the other end. The drum always turns.",
+   "refs": [
+    37,
+    38,
+    39
+   ]
+  },
+  {
+   "id": "transistor-mainframe",
+   "name": "Transistor mainframe",
+   "generation": 3,
+   "from": 1959,
+   "to": 1971,
+   "family": "computer",
+   "medium": "none",
+   "what": "A room-size computer with transistors in place of tubes. It was cooler, smaller and more reliable, and it brought computers to ordinary companies.",
+   "how": "Each transistor is a solid switch with no heater. Workers put a few of them on small plug-in circuit cards, and thousands of cards made one machine. The IBM 1401 handled text and decimal numbers one character at a time. The System/360 of 1964 then gave a whole line of machines one common instruction set.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "IBM 1401 machines made",
+      "value": 12000,
+      "unit": "machines, more than"
+     },
+     {
+      "name": "IBM 1401 largest memory",
+      "value": 16000,
+      "unit": "characters"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The word \"byte\" is from a 1956 IBM memo for the Stretch computer. At first it meant a group of 1 to 6 bits, not 8.",
+     "ref": 40
+    },
+    {
+     "text": "The spelling with a \"y\" is on purpose. It stops people from mistyping the word as \"bit\".",
+     "ref": 41
+    },
+    {
+     "text": "IBM spent 5 billion dollars over four years on System/360, and the line replaced all of its other computers. For the first time, a program could move to any other machine in the line.",
+     "ref": 42
+    }
+   ],
+   "links": {
+    "earlier": [
+     "valve-computer"
+    ],
+    "later": [
+     "mainframe-today"
+    ],
+    "instead": [
+     "minicomputer"
+    ],
+    "madeOf": [
+     "core-memory",
+     "magnetic-tape-reel",
+     "punched-card"
+    ],
+    "usedBy": [
+     "batch-processing",
+     "time-sharing",
+     "mainframe-vm"
+    ]
+   },
+   "places": [
+    {
+     "name": "Computer History Museum, Mountain View",
+     "lat": 37.41,
+     "lon": -122.08,
+     "why": "Runs restored IBM 1401 machines."
+    }
+   ],
+   "look": "A set of waist-high and shoulder-high cabinets in pale gray and blue with a sloped panel of small lights and switches. Tape cabinets stand behind it.",
+   "refs": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45
+   ]
+  },
+  {
+   "id": "raised-floor-room",
+   "name": "Raised floor computer room",
+   "generation": 3,
+   "from": 1956,
+   "to": null,
+   "family": "site",
+   "medium": "none",
+   "what": "A room with a second floor of loose tiles on short posts. Cables and cold air run in the space below, and computers stand on top.",
+   "how": "Large air units push cold air into the space under the tiles. Tiles with holes let the air rise in front of the machines. A worker lifts any tile with a suction handle to reach the cables. Many new sites use a solid floor instead and hang cables above the racks.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "Some floor tiles have a zinc coat that grows tiny metal hairs over the years. Work on the floor sets the hairs loose, and they short out electronics. A NASA data center lost at least 18 power supplies in one month.",
+     "ref": 46
+    },
+    {
+     "text": "The idea is as old as the disk drive. An IBM planning manual for the first disk system already tells customers in 1959 how to measure cables that run under a \"false floor\".",
+     "ref": 47
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "hyperscale-hall",
+     "container-data-center"
+    ],
+    "instead": [
+     "immersion-cooling"
+    ],
+    "madeOf": [
+     "battery-ups",
+     "rotary-ups"
+    ],
+    "usedBy": [
+     "transistor-mainframe",
+     "rack-server",
+     "blade-server",
+     "mainframe-today"
+    ]
+   },
+   "places": [],
+   "look": "A white room with a grid of square floor tiles, one tile lifted to show blue cables below. A few tiles have rows of small holes.",
+   "refs": [
+    46,
+    47,
+    48,
+    141
+   ]
+  },
+  {
+   "id": "teletype-33",
+   "name": "Teletype Model 33",
+   "generation": 3,
+   "from": 1963,
+   "to": 1981,
+   "family": "terminal",
+   "medium": "copper-pair",
+   "what": "An electric typewriter that sends and receives text over a wire. It was the cheap way to talk to a computer in the 1960s and 1970s.",
+   "how": "Each key sends one character as a string of on and off pulses. The machine at the far end turns the pulses back into the motion of a small type cylinder and prints the letter. A paper tape punch on the side saves the text. The computer simply acts as the far typist.",
+   "specs": {
+    "bitrate": {
+     "value": 110,
+     "counts": "one terminal line, 10 characters per second with 11 bits for each",
+     "year": 1963
+    },
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Line length",
+      "value": 72,
+      "unit": "characters"
+     },
+     {
+      "name": "Machines made",
+      "value": 600000,
+      "unit": "machines, about"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "A line of text ends with two codes, carriage return and line feed. The print head could not get back to the left edge in the time of one character, so the second code hid the delay. Windows still writes both codes, and Unix writes only one.",
+     "ref": 49
+    },
+    {
+     "text": "The Unix name \"tty\" means teletypewriter. Linux still uses the name for each terminal window, on machines that never saw a printer.",
+     "ref": 50
+    }
+   ],
+   "links": {
+    "earlier": [
+     "teleprinter"
+    ],
+    "later": [
+     "video-terminal"
+    ],
+    "instead": [
+     "punched-card"
+    ],
+    "madeOf": [
+     "ascii"
+    ],
+    "usedBy": [
+     "minicomputer",
+     "unix"
+    ]
+   },
+   "places": [],
+   "look": "A beige typewriter on a slim stand with a roll of yellow paper on top. On the left side is a small paper tape punch with a ribbon of tape that hangs down.",
+   "refs": [
+    49,
+    50,
+    51,
+    52
+   ]
+  },
+  {
+   "id": "battery-ups",
+   "name": "Battery UPS",
+   "generation": 3,
+   "from": 1964,
+   "to": null,
+   "family": "power",
+   "medium": "power",
+   "what": "A cabinet that turns battery power into clean mains power with no moving parts. It covers the gap until the generators run.",
+   "how": "Grid power becomes direct current, which charges the batteries. Power electronics turn it back into steady alternating current for the computers. If the grid fails, the batteries are already connected, so the output does not blink. Each change of form loses some energy as heat.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Central UPS efficiency, 2009, 92 to 95",
+      "value": 95,
+      "unit": "percent, upper value"
+     },
+     {
+      "name": "Google battery in the server, 2009",
+      "value": 99.9,
+      "unit": "percent"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The backup can cause the disaster. In September 2025, workers moved UPS batteries at a government data center in Daejeon, South Korea, and a fire started. It took 709 government systems offline, and a store with 858 TB of files is believed lost.",
+     "ref": 53
+    },
+    {
+     "text": "In 2009 Google showed that it had no central UPS in its data centers. Each server had its own small battery next to the power supply, and that wasted almost no energy.",
+     "ref": 54
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [
+     "rotary-ups"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "raised-floor-room",
+     "rack-server",
+     "hyperscale-hall"
+    ]
+   },
+   "places": [
+    {
+     "name": "Daejeon, South Korea",
+     "lat": 36.35,
+     "lon": 127.39,
+     "why": "City of the government data center that burned in 2025."
+    }
+   ],
+   "look": "A row of plain gray cabinets with vents and one small screen. Next to them stands an open rack with shelves of identical black battery blocks.",
+   "refs": [
+    53,
+    54,
+    55
+   ]
+  },
+  {
+   "id": "minicomputer",
+   "name": "Minicomputer",
+   "generation": 3,
+   "from": 1965,
+   "to": 1997,
+   "family": "computer",
+   "medium": "none",
+   "what": "A computer the size of a cabinet or a desk drawer that one lab or factory could buy for itself. The PDP-8 was the first to sell in large numbers.",
+   "how": "The designers cut the word to 12 bits and kept the number of instructions small, so the machine needed few parts. Users connected it straight to instruments, motors and terminals. A person could sit at it and use it alone, with no staff of operators.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "PDP-8 price in 1965",
+      "value": 18500,
+      "unit": "US dollars"
+     },
+     {
+      "name": "PDP-8 word",
+      "value": 12,
+      "unit": "bits"
+     },
+     {
+      "name": "PDP-8 family, machines sold",
+      "value": 50000,
+      "unit": "machines, about"
+     },
+     {
+      "name": "PDP-11 machines sold",
+      "value": 600000,
+      "unit": "machines, about"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Old minicomputers ran robots in nuclear plants long after their time. A 2013 job post in Canada looked for PDP-11 programmers and said that the nuclear industry would use this machine of the 1970s until 2050.",
+     "ref": 56
+    },
+    {
+     "text": "The PDP-8 grew out of a job for a nuclear laboratory. The Chalk River lab in Canada asked DEC for a device to watch a reactor. DEC built a small general computer and programmed it for the job, and a later version became the PDP-8.",
+     "ref": 58
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "workstation",
+     "microprocessor",
+     "home-computer"
+    ],
+    "instead": [
+     "transistor-mainframe"
+    ],
+    "madeOf": [
+     "core-memory"
+    ],
+    "usedBy": [
+     "unix",
+     "arpanet"
+    ]
+   },
+   "places": [
+    {
+     "name": "Maynard, Massachusetts",
+     "lat": 42.43,
+     "lon": -71.45,
+     "why": "Home of DEC, in an old wool mill."
+    },
+    {
+     "name": "Peterborough, Ontario",
+     "lat": 44.3,
+     "lon": -78.33,
+     "why": "Site of the 2013 job for PDP-11 programmers."
+    }
+   ],
+   "look": "A cabinet as high as a table with a front panel of bright orange and yellow switches and rows of small lights. A Teletype stands next to it.",
+   "refs": [
+    56,
+    57,
+    58,
+    59,
+    149
+   ]
+  },
+  {
+   "id": "electronic-exchange",
+   "name": "Electronic exchange (1ESS)",
+   "generation": 3,
+   "from": 1965,
+   "to": 2017,
+   "family": "exchange",
+   "medium": "copper-pair",
+   "what": "A telephone exchange with a computer in control. A program decides how to connect each call, so new features need new software and not new hardware.",
+   "how": "The talking path still goes through small sealed metal contacts. A pair of processors scans all lines, reads the dialed digits and sets the contacts. The two processors do the same work and compare results. If they differ, the system finds the bad unit and works on with the good one.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Goal for total down time in 40 years",
+      "value": 2,
+      "unit": "hours"
+     },
+     {
+      "name": "Goal for wrong calls",
+      "value": 0.02,
+      "unit": "percent"
+     },
+     {
+      "name": "Bits on one memory card",
+      "value": 2816,
+      "unit": "bits"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The 1964 design goal was at most two hours of down time in 40 years. That is about three minutes a year.",
+     "ref": 60
+    },
+    {
+     "text": "The program and the customer data sat in tiny magnets on aluminum cards. To record changes such as new phone numbers, staff put the cards by hand into a card writer. They did this every one to seven days.",
+     "ref": 61
+    }
+   ],
+   "links": {
+    "earlier": [
+     "step-by-step-exchange"
+    ],
+    "later": [
+     "digital-exchange"
+    ],
+    "instead": [],
+    "madeOf": [
+     "copper-telephone-line"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Succasunna, New Jersey",
+     "lat": 40.85,
+     "lon": -74.66,
+     "why": "First No. 1 ESS in service, May 1965."
+    },
+    {
+     "name": "Odessa, Texas",
+     "lat": 31.85,
+     "lon": -102.37,
+     "why": "Last 1A ESS, off in June 2017."
+    }
+   ],
+   "look": "Rows of gray-green frames with doors, and one master panel with colored lamps, dials and a teletypewriter. A tray of thin metal cards slides out of one frame.",
+   "refs": [
+    60,
+    61,
+    62,
+    63
+   ]
+  },
+  {
+   "id": "microprocessor",
+   "name": "Microprocessor (Intel 4004)",
+   "generation": 4,
+   "from": 1971,
+   "to": null,
+   "family": "chip",
+   "medium": "none",
+   "what": "A whole processor on one chip of silicon. The first one for sale was made for a desk calculator, and microprocessors now run nearly every machine in this world.",
+   "how": "Light prints the pattern of the transistors and their wires on a silicon wafer, one layer after another. Each exposure makes thousands of parts at once. The chip fetches an instruction, decodes it, does a small operation and goes to the next one. Smaller transistors switch faster and fit in larger numbers. So each new chip process gives more computing in the same area.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Intel 4004 transistors",
+      "value": 2300,
+      "unit": "transistors"
+     },
+     {
+      "name": "Intel 4004 clock",
+      "value": 740,
+      "unit": "kHz"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The first microprocessor belonged to a calculator company at first. Busicom of Japan paid for the 4004 design. In 1971 Intel returned 60,000 dollars to Busicom and got the right to sell the chip for everything except calculators.",
+     "ref": 64
+    },
+    {
+     "text": "The 4004 did not fly to Jupiter on Pioneer 10, as a popular story says. NASA looked at the chip and decided it was too new.",
+     "ref": 65
+    }
+   ],
+   "links": {
+    "earlier": [
+     "minicomputer"
+    ],
+    "later": [
+     "tensor-processor"
+    ],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "home-computer",
+     "ibm-pc",
+     "video-terminal",
+     "workstation",
+     "rack-server",
+     "smartphone"
+    ]
+   },
+   "places": [
+    {
+     "name": "Santa Clara, California",
+     "lat": 37.35,
+     "lon": -121.97,
+     "why": "Home of Intel."
+    }
+   ],
+   "look": "A small white ceramic block with a gold lid and 16 gold legs, like a flat insect. Show it many times larger than real, on a circuit board.",
+   "refs": [
+    64,
+    65,
+    66,
+    67
+   ]
+  },
+  {
+   "id": "floppy-disk",
+   "name": "Floppy disk",
+   "generation": 4,
+   "from": 1971,
+   "to": 2011,
+   "family": "disk",
+   "medium": "none",
+   "what": "A soft magnetic disk in a flat sleeve that you can carry in a bag. For thirty years it moved programs and files between computers.",
+   "how": "The disk is thin plastic with a magnetic coat. The drive spins it inside its sleeve, and the head touches the surface through a slot. That contact wears the disk, so the drive turns it slowly and stops it when it is idle. The sleeve has a soft lining that wipes the disk clean.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Capacity of the first disk, 1971",
+      "value": 80,
+      "unit": "KB"
+     },
+     {
+      "name": "Size of the first disk",
+      "value": 8,
+      "unit": "inches"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The first floppy was not for people's files. IBM made it in 1971 to load start-up code into the controller of a big disk drive. It held 80 kilobytes, and the computer could only read it.",
+     "ref": 68
+    },
+    {
+     "text": "A command system of the US nuclear forces ran on 8-inch floppy disks and a 1970s IBM Series/1 computer. The floppies left only in June 2019.",
+     "ref": 69
+    }
+   ],
+   "links": {
+    "earlier": [
+     "punched-card"
+    ],
+    "later": [
+     "optical-disc"
+    ],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "home-computer",
+     "ibm-pc"
+    ]
+   },
+   "places": [
+    {
+     "name": "Offutt Air Force Base, Nebraska",
+     "lat": 41.12,
+     "lon": -95.91,
+     "why": "Headquarters of the US nuclear forces that used the 8-inch disks."
+    }
+   ],
+   "look": "A flat black square with a round hole in the middle and an oval slot that shows the brown disk. Put the large 8-inch, the 5.25-inch and the hard 3.5-inch types side by side.",
+   "refs": [
+    68,
+    69,
+    70,
+    71,
+    72
+   ]
+  },
+  {
+   "id": "winchester-disk",
+   "name": "Winchester disk (IBM 3340)",
+   "generation": 4,
+   "from": 1973,
+   "to": 1984,
+   "family": "disk",
+   "medium": "none",
+   "what": "A disk module with the heads and the disks sealed together. This design is the ancestor of all later hard disks.",
+   "how": "The head is very light and presses on the disk with a load of less than 20 grams. As the disk speeds up, a thin film of air lifts the head. When the disk stops, the head lands on a smooth oiled surface and takes no harm. Heads and disks never part, so each head always reads its own tracks.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Small module",
+      "value": 35,
+      "unit": "MB"
+     },
+     {
+      "name": "Large module",
+      "value": 70,
+      "unit": "MB"
+     },
+     {
+      "name": "Head load, less than",
+      "value": 20,
+      "unit": "grams"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "A rifle gave the disk its name. The plan was two drives of 30 megabytes each, and project leader Ken Haughton is reported to have said, \"If it's a 30-30, then it must be a Winchester\". The product had 35 and 70 megabytes, but the name stayed.",
+     "ref": 73
+    }
+   ],
+   "links": {
+    "earlier": [
+     "ramac-disk"
+    ],
+    "later": [
+     "helium-disk",
+     "nvme-ssd"
+    ],
+    "instead": [
+     "magnetic-tape-reel"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "workstation"
+    ]
+   },
+   "places": [
+    {
+     "name": "San Jose, California",
+     "lat": 37.34,
+     "lon": -121.89,
+     "why": "IBM developed the drive here."
+    }
+   ],
+   "look": "A clear plastic pod with a handle on top, like a small round spaceship. Inside, a few brown disks and a small arm are visible.",
+   "refs": [
+    36,
+    73
+   ]
+  },
+  {
+   "id": "digital-exchange",
+   "name": "Digital exchange (4ESS)",
+   "generation": 4,
+   "from": 1976,
+   "to": 2026,
+   "family": "exchange",
+   "medium": "copper-pair",
+   "what": "A long-distance telephone exchange that handles calls as numbers, with memory and logic in place of talking contacts. France opened the first public digital exchange in 1970, and this large AT&T type came in 1976.",
+   "how": "The exchange samples each voice 8,000 times per second and turns each sample into a number. It writes the numbers into memory in one order and reads them out in another order. That change of order in time is the switching. One wire can then carry many calls that take turns.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "4ESS switches in the AT&T network, January 1990",
+      "value": 114,
+      "unit": "switches"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "On 15 January 1990 one switch in New York stopped for a few seconds to repair itself, which was normal. When it came back, its call messages made its neighbors shut down and reset, and they did the same to others. All 114 switches had the same new software with the same fault.",
+     "ref": 78
+    },
+    {
+     "text": "The popular version blames one misplaced \"break\" in a C program. That detail comes from an email four days later.",
+     "ref": 75
+    },
+    {
+     "text": "The report that AT&T published says only \"software flaw\".",
+     "ref": 74
+    },
+    {
+     "text": "This type of switch lasted for 50 years. The first started in Chicago in January 1976, and the last, in Anchorage, Alaska, was off by March 2026.",
+     "ref": 76
+    }
+   ],
+   "links": {
+    "earlier": [
+     "electronic-exchange"
+    ],
+    "later": [],
+    "instead": [
+     "tcp-ip"
+    ],
+    "madeOf": [
+     "t1-e1-line"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Anchorage, Alaska",
+     "lat": 61.22,
+     "lon": -149.89,
+     "why": "Last 4ESS, off by March 2026."
+    }
+   ],
+   "look": "Long, plain, identical cabinets with few lights and a thick river of cables on racks above them. Compare it with the busy moving parts of the older exchanges.",
+   "refs": [
+    74,
+    75,
+    76,
+    77,
+    78,
+    142
+   ]
+  },
+  {
+   "id": "home-computer",
+   "name": "Home computer",
+   "generation": 4,
+   "from": 1977,
+   "to": 1994,
+   "family": "computer",
+   "medium": "none",
+   "what": "A small computer that people bought for the living room. It often used the family television as its screen and a cassette recorder as its disk.",
+   "how": "An 8-bit microprocessor, some memory and a video circuit sit under the keyboard on one board. The machine starts straight into the BASIC language, so the first thing a user sees is a place to type a program. A cassette stores bits as two sound tones.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "BASICODE tape and radio speed",
+      "value": 1200,
+      "unit": "bit/s"
+     },
+     {
+      "name": "Commodore 64 memory",
+      "value": 64,
+      "unit": "KB"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Dutch radio sent computer programs as sound. After the first test in 1978, listeners wrote in to ask if their radio was broken. People recorded the noise on a cassette and loaded it into the computer.",
+     "ref": 79
+    },
+    {
+     "text": "Each brand had its own BASIC, so the same radio signal was useless on most machines. The answer was BASICODE, a common format from Dutch radio. From 1989, radio in East Germany sent BASICODE programs too.",
+     "ref": 80
+    }
+   ],
+   "links": {
+    "earlier": [
+     "minicomputer"
+    ],
+    "later": [
+     "ibm-pc",
+     "smartphone"
+    ],
+    "instead": [],
+    "madeOf": [
+     "microprocessor",
+     "floppy-disk"
+    ],
+    "usedBy": [
+     "bulletin-board"
+    ]
+   },
+   "places": [
+    {
+     "name": "Hilversum, Netherlands",
+     "lat": 52.23,
+     "lon": 5.17,
+     "why": "Home of the radio station that sent the programs."
+    }
+   ],
+   "look": "A thick beige or brown wedge with a built-in keyboard, joined by a cable to a small television with blue screen and big letters. A cassette recorder sits at the side.",
+   "refs": [
+    79,
+    80,
+    81,
+    82,
+    83
+   ]
+  },
+  {
+   "id": "video-terminal",
+   "name": "Video terminal (VT100)",
+   "generation": 4,
+   "from": 1978,
+   "to": 1983,
+   "family": "terminal",
+   "medium": "none",
+   "what": "A screen and keyboard with no computer of its own for the user's programs. It shows what a distant computer sends, line by line.",
+   "how": "The far computer sends letters, and also short codes that start with the escape character. The codes move the cursor, clear the screen or make text bold. A small processor in the terminal reads the codes and draws the letters. So a program can draw a full page over a slow serial line.",
+   "specs": {
+    "bitrate": {
+     "value": 19200,
+     "counts": "one serial line, highest setting",
+     "year": 1978
+    },
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Columns",
+      "value": 80,
+      "unit": "characters"
+     },
+     {
+      "name": "Rows",
+      "value": 24,
+      "unit": "lines"
+     },
+     {
+      "name": "Input buffer",
+      "value": 64,
+      "unit": "characters"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The terminal window on a modern laptop still acts as a VT100-type terminal. The xterm program still documents and obeys the control codes of this DEC family.",
+     "ref": 84
+    },
+    {
+     "text": "This \"dumb\" terminal had a full microprocessor inside, an Intel 8080. The same type of chip was the heart of early personal computers.",
+     "ref": 85
+    }
+   ],
+   "links": {
+    "earlier": [
+     "teletype-33"
+    ],
+    "later": [],
+    "instead": [
+     "workstation",
+     "ibm-pc"
+    ],
+    "madeOf": [
+     "microprocessor"
+    ],
+    "usedBy": [
+     "minicomputer",
+     "unix"
+    ]
+   },
+   "places": [],
+   "look": "A white wedge with a rounded screen, light text on black, and a separate flat keyboard on a coiled cable. The screen shows a blinking block cursor.",
+   "refs": [
+    1,
+    84,
+    85,
+    86
+   ]
+  },
+  {
+   "id": "workstation",
+   "name": "Workstation",
+   "generation": 4,
+   "from": 1979,
+   "to": 2009,
+   "family": "computer",
+   "medium": "none",
+   "what": "A strong personal computer for engineers and scientists. It had a large sharp screen, a mouse, a network connection and usually Unix.",
+   "how": "Each user gets a full processor, and does not share a big machine with others. Many makers used their own RISC chips, which run simple instructions very fast. The network lets the machines share files and printers. In the end, ordinary PC chips became as fast, and the special lines stopped.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "The first web server was a NeXT workstation in an office at CERN. Tim Berners-Lee put a label on it by hand in red ink: \"This machine is a server. DO NOT POWER IT DOWN!!\"",
+     "ref": 87
+    }
+   ],
+   "links": {
+    "earlier": [
+     "minicomputer"
+    ],
+    "later": [
+     "rack-server",
+     "gpu-server"
+    ],
+    "instead": [
+     "ibm-pc",
+     "video-terminal"
+    ],
+    "madeOf": [
+     "microprocessor",
+     "winchester-disk",
+     "ethernet"
+    ],
+    "usedBy": [
+     "unix",
+     "world-wide-web"
+    ]
+   },
+   "places": [
+    {
+     "name": "CERN, near Geneva",
+     "lat": 46.23,
+     "lon": 6.06,
+     "why": "The first web server ran here on a NeXT workstation."
+    }
+   ],
+   "look": "A black cube on a desk under a large dark screen with a mouse. Put a small paper label with red handwriting on the front of the cube.",
+   "refs": [
+    87,
+    88,
+    89
+   ]
+  },
+  {
+   "id": "ibm-pc",
+   "name": "IBM PC (Model 5150)",
+   "generation": 4,
+   "from": 1981,
+   "to": 1987,
+   "family": "computer",
+   "medium": "none",
+   "what": "The personal computer that set the standard for offices. Other companies could copy it, and those copies became the PC of today.",
+   "how": "The main board has slots, and each slot connects a card to the same shared set of wires. A user adds memory, a screen card or a disk controller by plugging in a card. A small program in a chip, the BIOS, hides many hardware details. A copy had to act like this BIOS and like the main chips to run the same software.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Time to make the main board",
+      "value": 40,
+      "unit": "days"
+     },
+     {
+      "name": "Lines in the first BIOS listing",
+      "value": 5940,
+      "unit": "lines"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "IBM published the circuit diagrams and the full source code of the BIOS in a manual. The aim was to help makers of software and add-on cards. Rivals used it too: they wrote start-up code that acted the same and sold \"IBM compatible\" machines.",
+     "ref": 91
+    },
+    {
+     "text": "The team had one year, where IBM normally took four or five. So it bought most parts from other companies, against IBM habit.",
+     "ref": 91
+    },
+    {
+     "text": "The first IBM PC had a socket for a cassette recorder, and the cheapest version had no disk drive at all.",
+     "ref": 92
+    }
+   ],
+   "links": {
+    "earlier": [
+     "home-computer"
+    ],
+    "later": [
+     "rack-server"
+    ],
+    "instead": [
+     "workstation",
+     "video-terminal"
+    ],
+    "madeOf": [
+     "microprocessor",
+     "floppy-disk"
+    ],
+    "usedBy": [
+     "bulletin-board",
+     "client-server"
+    ]
+   },
+   "places": [
+    {
+     "name": "Boca Raton, Florida",
+     "lat": 26.38,
+     "lon": -80.11,
+     "why": "IBM designed the PC here."
+    }
+   ],
+   "look": "A wide flat beige box with two black floppy drives on the right side of the front. A green-text screen stands on top and a heavy keyboard lies before it.",
+   "refs": [
+    90,
+    91,
+    92
+   ]
+  },
+  {
+   "id": "optical-disc",
+   "name": "Optical disc",
+   "generation": 4,
+   "from": 1978,
+   "to": null,
+   "family": "disk",
+   "medium": "none",
+   "what": "A plastic disc that stores pictures, sound or data as tiny pits, which a laser reads. It started in 1978 with films on LaserDisc, and the CD followed in 1982.",
+   "how": "The pits lie on one long spiral track. A laser spot follows the track, and the light that comes back changes at the edge of each pit. Nothing touches the surface, so playing does not wear it. Extra error-correction data repairs small scratches.",
+   "specs": {
+    "bitrate": {
+     "value": 1411200,
+     "counts": "one music CD at normal speed, stereo sound only, without error correction data",
+     "year": 1982
+    },
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Diameter of a CD",
+      "value": 120,
+      "unit": "mm"
+     },
+     {
+      "name": "Track length of a CD",
+      "value": 5.38,
+      "unit": "km"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The CD is not 120 mm wide because of Beethoven's Ninth Symphony. Kees Immink, a Philips engineer on the project, says it was business. Philips already had a factory for 115 mm discs, and the new size took that lead away.",
+     "ref": 93
+    },
+    {
+     "text": "In 2014 Facebook showed a test cabinet with 10,000 Blu-ray discs. It held one petabyte and used 80 percent less energy than the disk-based storage that the company had for old data.",
+     "ref": 94
+    }
+   ],
+   "links": {
+    "earlier": [
+     "floppy-disk"
+    ],
+    "later": [],
+    "instead": [
+     "lto-tape"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "ibm-pc"
+    ]
+   },
+   "places": [
+    {
+     "name": "Eindhoven, Netherlands",
+     "lat": 51.43,
+     "lon": 5.48,
+     "why": "Philips developed its side of the CD here."
+    }
+   ],
+   "look": "A thin silver disc with a rainbow shine and a hole in the center. A red laser dot moves slowly outward from the center on the underside.",
+   "refs": [
+    93,
+    94,
+    95,
+    144
+   ]
+  },
+  {
+   "id": "immersion-cooling",
+   "name": "Immersion cooling",
+   "generation": 4,
+   "from": 1985,
+   "to": null,
+   "family": "cooling",
+   "medium": "none",
+   "what": "Computers that work under a liquid that does not conduct electricity. The liquid takes heat away far better than air.",
+   "how": "Pumps move the liquid past the bare circuit boards and then through a cooler. In a second type, the liquid boils on the hot chips, and the vapor turns back into drops on a cold coil at the top. Both types need no fans in the machine. The hard part is service, because every repair is wet.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Cray-2 machines made",
+      "value": 27,
+      "unit": "machines"
+     },
+     {
+      "name": "Cray-2 highest price",
+      "value": 17,
+      "unit": "million US dollars"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The Cray-2 supercomputer of 1985 had its circuit boards in a tank of clear liquid. The liquid was Fluorinert, a 3M product, and a second tank cooled it.",
+     "ref": 96
+    },
+    {
+     "text": "The liquid can disappear before the machines do. Fluorinert belongs to a chemical group called PFAS, and 3M reports that it stopped making all PFAS at the end of 2025.",
+     "ref": 145
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [
+     "raised-floor-room"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "hyperscale-hall",
+     "gpu-server"
+    ]
+   },
+   "places": [
+    {
+     "name": "Chippewa Falls, Wisconsin",
+     "lat": 44.93,
+     "lon": -91.4,
+     "why": "Home of Cray Research."
+    }
+   ],
+   "look": "A curved row of clear tanks, chest high, with stacked boards inside under still, clear liquid. A separate clear column with moving liquid stands beside it.",
+   "refs": [
+    96,
+    97,
+    98,
+    145,
+    146
+   ]
+  },
+  {
+   "id": "rack-server",
+   "name": "Rack server",
+   "generation": 5,
+   "from": 1993,
+   "to": null,
+   "family": "server",
+   "medium": "none",
+   "what": "A computer in a flat metal box that slides into a standard frame. Dozens of them fit in one tall frame.",
+   "how": "All boxes have the same width, and their height is a multiple of one unit of 1.75 inches. Most of them move air from front to back, so cold air enters in front and hot air leaves at the back. Two power supplies and rails let a person swap parts while the rest works.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Rack width",
+      "value": 19,
+      "unit": "inches"
+     },
+     {
+      "name": "One rack unit",
+      "value": 1.75,
+      "unit": "inches"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The frame is older than the computer. In 1923 a Bell System engineer described panels for telephone equipment, all of one width, with heights in steps of 1.75 inches. A server of today still uses the same step.",
+     "ref": 143
+    }
+   ],
+   "links": {
+    "earlier": [
+     "ibm-pc",
+     "workstation"
+    ],
+    "later": [
+     "open-compute-server",
+     "blade-server"
+    ],
+    "instead": [],
+    "madeOf": [
+     "microprocessor",
+     "nvme-ssd",
+     "helium-disk"
+    ],
+    "usedBy": [
+     "hyperscale-hall",
+     "container-data-center",
+     "virtual-machine",
+     "kubernetes"
+    ]
+   },
+   "places": [],
+   "look": "A thin wide metal drawer with a row of small disk doors and tiny green lights at the front. Show many in a tall black frame, one pulled out on rails.",
+   "refs": [
+    99,
+    100,
+    143
+   ]
+  },
+  {
+   "id": "lto-tape",
+   "name": "LTO tape cartridge",
+   "generation": 5,
+   "from": 2000,
+   "to": null,
+   "family": "tape",
+   "medium": "none",
+   "what": "Tape in a palm-size cartridge, made for backups and archives. It is still a main place to keep huge amounts of data that people seldom read.",
+   "how": "A robot arm takes the cartridge from a shelf and puts it in a drive. The head writes many tracks at once along the tape, then shifts sideways and writes back the other way. The drive reads servo marks to stay on tracks much thinner than a hair. A tape on the shelf uses no power, and an attacker on the network cannot change it.",
+   "specs": {
+    "bitrate": {
+     "value": 3200000000,
+     "counts": "one LTO-10 drive, without compression",
+     "year": 2025
+    },
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "First generation, 2000",
+      "value": 0.1,
+      "unit": "TB per cartridge"
+     },
+     {
+      "name": "LTO-10 largest cartridge",
+      "value": 40,
+      "unit": "TB per cartridge"
+     },
+     {
+      "name": "Tape width",
+      "value": 12.65,
+      "unit": "mm"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "In February 2011 a software bug wiped several online copies of some Gmail accounts at the same time. Google got the mail back from tape, because the bug could not reach the tapes.",
+     "ref": 101
+    },
+    {
+     "text": "A new LTO-9 tape is not ready to use. The drive must first measure that one tape to place its narrow tracks. This takes less than an hour for most tapes, but it can take two hours.",
+     "ref": 102
+    },
+    {
+     "text": "A drive at full speed needs almost 28 hours to fill one 40 TB cartridge.",
+     "ref": 103
+    }
+   ],
+   "links": {
+    "earlier": [
+     "magnetic-tape-reel"
+    ],
+    "later": [],
+    "instead": [
+     "helium-disk",
+     "optical-disc"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "hyperscale-hall",
+     "mainframe-today"
+    ]
+   },
+   "places": [],
+   "look": "A square dark plastic cartridge with a colored label and a bar code. Show a tall library wall with hundreds of them and one robot arm on a rail.",
+   "refs": [
+    101,
+    102,
+    103,
+    104
+   ]
+  },
+  {
+   "id": "blade-server",
+   "name": "Blade server",
+   "generation": 5,
+   "from": 2001,
+   "to": null,
+   "family": "server",
+   "medium": "none",
+   "what": "A thin computer card that slides into a shared box. The box gives power, cooling and network to all the blades.",
+   "how": "A normal server has its own power supplies, fans and cables. A blade has only the processor, memory and perhaps a disk. It plugs into a wide connector at the back of the box. This removes most cables and saves space, but all blades depend on one box from one maker.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Most processors in one RLX rack, 2001",
+      "value": 336,
+      "unit": "processors"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The first blade server used a chip that was made for notebook computers and handhelds. No server had used that chip before.",
+     "ref": 106
+    },
+    {
+     "text": "RLX put up to 336 Transmeta processors in one rack in 2001. Each was slower than an Intel chip, but a rack of the usual Intel boards of that time held at most 42.",
+     "ref": 105
+    }
+   ],
+   "links": {
+    "earlier": [
+     "rack-server"
+    ],
+    "later": [],
+    "instead": [
+     "open-compute-server"
+    ],
+    "madeOf": [
+     "microprocessor"
+    ],
+    "usedBy": [
+     "virtual-machine"
+    ]
+   },
+   "places": [],
+   "look": "A deep box, as high as a chair seat, with 16 thin cards in two rows of eight, like books on two shelves. One card is half out.",
+   "refs": [
+    100,
+    105,
+    106,
+    107
+   ]
+  },
+  {
+   "id": "container-data-center",
+   "name": "Data center in a container",
+   "generation": 5,
+   "from": 2005,
+   "to": null,
+   "family": "site",
+   "medium": "none",
+   "what": "A shipping container full of servers, with power and cold water at the wall. A truck delivers it, and workers connect it in place.",
+   "how": "The factory installs and tests the racks before shipping. On site, the container needs a power cable, a water pipe and a fiber. The small closed space keeps hot and cold air apart, so cooling wastes less. Growth is simple, because you add one more box.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Google containers at the first site",
+      "value": 45,
+      "unit": "containers"
+     },
+     {
+      "name": "Most servers in one container",
+      "value": 1160,
+      "unit": "servers"
+     },
+     {
+      "name": "Power of one container",
+      "value": 250,
+      "unit": "kW"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Google built a site from 45 containers in 2005 and told nobody. It showed the design for the first time in April 2009.",
+     "ref": 108
+    },
+    {
+     "text": "In 2007 engineers in San Diego put a running Sun container on an earthquake table. The test copied a quake of magnitude 6.7, which they compared with the 1995 quake in Kobe. The programs kept running, and the damage was a few loose screws.",
+     "ref": 109
+    }
+   ],
+   "links": {
+    "earlier": [
+     "raised-floor-room"
+    ],
+    "later": [
+     "underwater-data-center"
+    ],
+    "instead": [
+     "hyperscale-hall"
+    ],
+    "madeOf": [
+     "rack-server"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "SLAC, Menlo Park, California",
+     "lat": 37.42,
+     "lon": -122.2,
+     "why": "Used a Sun container from July 2007."
+    }
+   ],
+   "look": "A standard shipping container with one long side cut open to show two rows of racks and a narrow aisle. Two thick water pipes enter at one end.",
+   "refs": [
+    108,
+    109,
+    110
+   ]
+  },
+  {
+   "id": "hyperscale-hall",
+   "name": "Hyperscale data center",
+   "generation": 6,
+   "from": 2006,
+   "to": null,
+   "family": "site",
+   "medium": "none",
+   "what": "A very large building full of servers that works as one computer. A few companies build most of them for search, cloud and AI.",
+   "how": "Servers fail all the time at this scale, so software spreads each job and each copy of data over many machines. Large sites cool with outside air and evaporating water where the weather allows it. They stand near cheap power, fiber routes and water. One hall has thousands of identical racks.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "It got so humid inside a data center that water formed on the floor. In summer 2011 a control error at Facebook in Prineville closed the outside air doors, and the misters ran at full power. Servers restarted, and power supplies failed from the damp.",
+     "ref": 111
+    },
+    {
+     "text": "The fix was a thin protective coat on parts of the power supplies. A year later a thunderstorm made water form inside again, and the coated supplies kept running.",
+     "ref": 112
+    }
+   ],
+   "links": {
+    "earlier": [
+     "raised-floor-room"
+    ],
+    "later": [],
+    "instead": [
+     "container-data-center",
+     "underwater-data-center",
+     "mainframe-today"
+    ],
+    "madeOf": [
+     "open-compute-server",
+     "gpu-server",
+     "ai-rack",
+     "helium-disk",
+     "battery-ups",
+     "rotary-ups",
+     "optical-fiber"
+    ],
+    "usedBy": [
+     "public-cloud",
+     "kubernetes",
+     "large-language-model"
+    ]
+   },
+   "places": [
+    {
+     "name": "Google, The Dalles, Oregon",
+     "lat": 45.62,
+     "lon": -121.21,
+     "why": "In use since 2006."
+    },
+    {
+     "name": "Meta, Prineville, Oregon",
+     "lat": 44.3,
+     "lon": -120.85,
+     "why": "Site of the indoor humidity event of 2011."
+    }
+   ],
+   "look": "A very long low white building with no windows, rows of fans on the roof and a line of generators along one side. Cut away one corner to show rows of racks.",
+   "refs": [
+    111,
+    112,
+    113
+   ]
+  },
+  {
+   "id": "gpu-server",
+   "name": "GPU server",
+   "generation": 6,
+   "from": 2007,
+   "to": null,
+   "family": "accelerator",
+   "medium": "none",
+   "what": "A server with several graphics processors that do math instead of pictures. It is the workhorse of science and AI.",
+   "how": "A normal processor has a few strong cores for any kind of task. A graphics processor has thousands of small ones that do the same step on different data at once. AI models are mostly large tables to multiply, and that work splits well into equal small steps. Fast memory beside each chip keeps the cores fed.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "GPUs in the first Tesla rack unit, 2007",
+      "value": 4,
+      "unit": "GPUs"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "A famous AI model grew up in a bedroom. AlexNet, the image network of 2012, trained on one computer with two NVIDIA cards at the home of Alex Krizhevsky's parents.",
+     "ref": 114
+    }
+   ],
+   "links": {
+    "earlier": [
+     "workstation"
+    ],
+    "later": [
+     "ai-rack"
+    ],
+    "instead": [
+     "tensor-processor"
+    ],
+    "madeOf": [
+     "microprocessor"
+    ],
+    "usedBy": [
+     "hyperscale-hall",
+     "large-language-model"
+    ]
+   },
+   "places": [
+    {
+     "name": "University of Toronto",
+     "lat": 43.66,
+     "lon": -79.4,
+     "why": "The AlexNet team worked here."
+    }
+   ],
+   "look": "A deep heavy box, several rack units high, with a gold-colored front mesh. Lift the lid to show eight big square modules with tall metal fins in two rows.",
+   "refs": [
+    114,
+    115,
+    116
+   ]
+  },
+  {
+   "id": "smartphone",
+   "name": "Multi-touch smartphone",
+   "generation": 6,
+   "from": 2007,
+   "to": null,
+   "family": "phone",
+   "medium": "cellular",
+   "what": "A pocket computer with a glass screen that senses several fingers at once. It is also a phone, a camera and a map.",
+   "how": "A grid of clear wires under the glass senses the small electric change of each fingertip. Several radios share the case, for the mobile network, Wi-Fi, Bluetooth and satellite positioning. One main chip holds the processors and the graphics. The software turns most parts off for most of the time to save the battery.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "Helium can stop an iPhone. In 2018 about 40 Apple devices failed at a hospital in Illinois while workers installed an MRI machine that leaked the gas. Android phones there kept working. The likely weak point is a tiny clock part that lets helium in.",
+     "ref": 117
+    },
+    {
+     "text": "Apple's safety guide really covers this. It warns that an evaporating gas such as helium may impair an iPhone.",
+     "ref": 118
+    },
+    {
+     "text": "The idea is older than the iPhone. The IBM Simon of 1994 had a touch screen and email, and about 50,000 people bought one.",
+     "ref": 119
+    }
+   ],
+   "links": {
+    "earlier": [
+     "home-computer"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "microprocessor",
+     "cellular-4g",
+     "cellular-5g"
+    ],
+    "usedBy": [
+     "direct-to-phone"
+    ]
+   },
+   "places": [
+    {
+     "name": "Morris, Illinois",
+     "lat": 41.36,
+     "lon": -88.42,
+     "why": "The hospital where helium stopped the phones."
+    }
+   ],
+   "look": "A thin black glass slab with rounded corners and one round button at the bottom. Show a grid of bright app icons and one fingertip ripple.",
+   "refs": [
+    117,
+    118,
+    119,
+    120
+   ]
+  },
+  {
+   "id": "open-compute-server",
+   "name": "Open Compute server",
+   "generation": 6,
+   "from": 2011,
+   "to": null,
+   "family": "server",
+   "medium": "none",
+   "what": "A bare server that a big user designs and a factory builds with no brand. Facebook published the plans so that anyone can make it.",
+   "how": "The design leaves out all that a large site does not need, such as paint, plastic fronts and extra screws. Taller boxes allow larger fans, which move the same air with less power. In the later rack, a shared shelf of power supplies feeds all servers over one metal bar. A worker can change most parts with no tools.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Height of the first server",
+      "value": 2.63,
+      "unit": "inches"
+     },
+     {
+      "name": "Fan size",
+      "value": 60,
+      "unit": "mm"
+     },
+     {
+      "name": "OpenU rack unit",
+      "value": 48,
+      "unit": "mm"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The first Open Compute server had no paint, no plastic front and no mounting screws. Facebook called the style \"vanity free\". It weighed six pounds less than a standard server.",
+     "ref": 121
+    },
+    {
+     "text": "The Open Rack is 24 inches wide outside, like a normal rack, but 21 inches wide inside. The old 19-inch limit is gone, and the floor plan stays the same.",
+     "ref": 122
+    }
+   ],
+   "links": {
+    "earlier": [
+     "rack-server"
+    ],
+    "later": [
+     "ai-rack"
+    ],
+    "instead": [
+     "blade-server"
+    ],
+    "madeOf": [
+     "microprocessor",
+     "nvme-ssd"
+    ],
+    "usedBy": [
+     "hyperscale-hall"
+    ]
+   },
+   "places": [
+    {
+     "name": "Prineville, Oregon",
+     "lat": 44.3,
+     "lon": -120.85,
+     "why": "First data center with these servers."
+    }
+   ],
+   "look": "A bare metal tray with no cover, green board and all, and four large fans at the back. Two metal clips at the rear touch a thick copper bar.",
+   "refs": [
+    121,
+    122,
+    123
+   ]
+  },
+  {
+   "id": "helium-disk",
+   "name": "Helium hard disk",
+   "generation": 6,
+   "from": 2013,
+   "to": null,
+   "family": "disk",
+   "medium": "none",
+   "what": "A sealed hard disk with helium inside in place of air. It holds more disks than an air-filled drive of the same size.",
+   "how": "Helium has one-seventh of the density of air, so the disks spin with less drag and flutter. Thinner disks then fit closer together in the same case. The newest drives also heat each spot with a laser. The heat lets the head write smaller bits in a material that holds them firmly.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "First helium drive, 2013",
+      "value": 6,
+      "unit": "TB"
+     },
+     {
+      "name": "Disks in the first helium drive",
+      "value": 7,
+      "unit": "disks"
+     },
+     {
+      "name": "Largest Seagate drive, 2026",
+      "value": 44,
+      "unit": "TB"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Loud noise can break hard disks. In 2016 a test of a gas fire system at an ING Bank data center in Bucharest made more than 130 decibels. It damaged dozens of drives, and the bank was offline for about ten hours.",
+     "ref": 124
+    },
+    {
+     "text": "The newest drives have a laser in each head. It heats a tiny spot to write one bit, and the spot cools again within a nanosecond.",
+     "ref": 125
+    }
+   ],
+   "links": {
+    "earlier": [
+     "winchester-disk"
+    ],
+    "later": [],
+    "instead": [
+     "nvme-ssd",
+     "lto-tape"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "hyperscale-hall",
+     "rack-server"
+    ]
+   },
+   "places": [],
+   "look": "A closed metal box the size of a thick paperback with a sealed lid. Cut it open to show seven to ten mirror disks with a comb of arms between them.",
+   "refs": [
+    124,
+    125,
+    126,
+    127,
+    128
+   ]
+  },
+  {
+   "id": "nvme-ssd",
+   "name": "NVMe flash drive",
+   "generation": 6,
+   "from": 2013,
+   "to": null,
+   "family": "flash",
+   "medium": "none",
+   "what": "Storage with no moving parts that connects straight to the fast PCI Express bus of the computer. It answers in a small fraction of the time of a disk.",
+   "how": "Each cell traps a small electric charge, and the amount of charge gives the bits. The drive must erase a large block before it can write again. So a controller moves data around all the time and spreads the wear. The NVMe rules give the processor many request queues, because flash can serve many requests at once.",
+   "specs": {
+    "bitrate": {
+     "value": 24000000000,
+     "counts": "one Samsung XS1715 drive, read speed claimed by the maker",
+     "year": 2013
+    },
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "Some server flash drives of the older SAS type stopped for good after exactly 32,768 hours of use, about three years and nine months. That number is 2 to the power 15, which suggests a counter that overflows. HPE told owners to install new firmware before that hour.",
+     "ref": 129
+    },
+    {
+     "text": "The word flash comes from a camera. Shoji Ariizumi, an engineer at Toshiba, suggested it because the memory erased as quickly as the flash of a camera.",
+     "ref": 130
+    }
+   ],
+   "links": {
+    "earlier": [
+     "winchester-disk"
+    ],
+    "later": [],
+    "instead": [
+     "helium-disk"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "rack-server",
+     "open-compute-server"
+    ]
+   },
+   "places": [],
+   "look": "A bare circuit stick the size of a piece of chewing gum with four black chips. Beside it, show the flat metal server type with a front latch.",
+   "refs": [
+    129,
+    130,
+    131
+   ]
+  },
+  {
+   "id": "tensor-processor",
+   "name": "Tensor processor (TPU)",
+   "generation": 6,
+   "from": 2015,
+   "to": null,
+   "family": "accelerator",
+   "medium": "none",
+   "what": "A chip that Google made for one job, to run neural networks. It does far more of that math per watt than a general processor.",
+   "how": "The heart is a grid of small multipliers. Data flows in from one side and moves from cell to cell like a beat, and each cell multiplies and adds. A number is read from memory once and then used many times. That saves most of the energy, because reading memory costs more than the math.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "First chip, 8-bit multipliers",
+      "value": 65536,
+      "unit": "units"
+     },
+     {
+      "name": "First chip, peak speed",
+      "value": 92,
+      "unit": "trillion operations per second"
+     },
+     {
+      "name": "Chips in one TPU v4 system",
+      "value": 4096,
+      "unit": "chips"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Google made the chip out of fear of its own success. A 2013 forecast said that three minutes of voice search per user per day would double the computing its data centers need. The chip was in use only 15 months after the design started.",
+     "ref": 132
+    },
+    {
+     "text": "The first card had the size of a disk drive, because it had to fit in the disk slot of servers that were already in place.",
+     "ref": 132
+    },
+    {
+     "text": "Tiny mirrors connect the fourth version. Moving mirrors steer light from fiber to fiber within milliseconds, so the network can change its layout and go around broken machines.",
+     "ref": 133
+    }
+   ],
+   "links": {
+    "earlier": [
+     "microprocessor"
+    ],
+    "later": [],
+    "instead": [
+     "gpu-server",
+     "ai-rack"
+    ],
+    "madeOf": [
+     "optical-fiber"
+    ],
+    "usedBy": [
+     "hyperscale-hall",
+     "large-language-model"
+    ]
+   },
+   "places": [],
+   "look": "A board with four large square chips under copper plates, joined by thin water tubes. Bright yellow fiber cables leave the front edge.",
+   "refs": [
+    132,
+    133
+   ]
+  },
+  {
+   "id": "underwater-data-center",
+   "name": "Underwater data center",
+   "generation": 6,
+   "from": 2018,
+   "to": 2020,
+   "family": "site",
+   "medium": "none",
+   "what": "A sealed steel tube with 864 servers that Microsoft placed on the sea floor near Scotland for two years. It was a test, and it worked.",
+   "how": "Pipes bring cold sea water to radiators on the back of each rack and then back into the sea. The tube holds dry nitrogen in place of air, so parts corrode less. A cable from Orkney brings power. No person can enter, so a broken server stays broken until the end.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Servers",
+      "value": 864,
+      "unit": "servers"
+     },
+     {
+      "name": "Depth",
+      "value": 117,
+      "unit": "ft"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Servers under the sea failed at one-eighth of the rate of the same type on land. The team thinks the reasons are the dry nitrogen and the absence of people who bump into things.",
+     "ref": 134
+    }
+   ],
+   "links": {
+    "earlier": [
+     "container-data-center"
+    ],
+    "later": [],
+    "instead": [
+     "hyperscale-hall"
+    ],
+    "madeOf": [
+     "rack-server"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Orkney Islands, Scotland",
+     "lat": 58.96,
+     "lon": -3.3,
+     "why": "The test site lay in the sea near here."
+    }
+   ],
+   "look": "A white steel cylinder about as long as a bus on a triangular base on the sea floor. Cover it with algae and small sea animals, with fish around it.",
+   "refs": [
+    134,
+    147
+   ]
+  },
+  {
+   "id": "mainframe-today",
+   "name": "Mainframe today (IBM z17)",
+   "generation": 7,
+   "from": 2025,
+   "to": null,
+   "family": "computer",
+   "medium": "none",
+   "what": "A large computer for banks, airlines and governments that must not stop. It is the direct heir of the machines of 1964.",
+   "how": "The machine checks each calculation, and a spare part takes over if a check fails. Many separate systems share one machine with strict walls between them. Special processors handle input, output and encryption, so the main ones do only business work. Staff can add or replace many parts while it runs.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Processors a customer can use, most",
+      "value": 208,
+      "unit": "processors"
+     },
+     {
+      "name": "Cabinets",
+      "value": 4,
+      "unit": "frames, at most"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Each machine has two spare processors that the customer does not get to use. If a processor fails for good, a spare takes over by itself, and the programs do not notice.",
+     "ref": 135
+    },
+    {
+     "text": "Old programs still run. Many programs written for the System/360 of 1964 and its successors work unchanged on the newest machine.",
+     "ref": 136
+    }
+   ],
+   "links": {
+    "earlier": [
+     "transistor-mainframe"
+    ],
+    "later": [],
+    "instead": [
+     "hyperscale-hall"
+    ],
+    "madeOf": [
+     "microprocessor",
+     "lto-tape"
+    ],
+    "usedBy": [
+     "batch-processing",
+     "relational-database",
+     "mainframe-vm"
+    ]
+   },
+   "places": [
+    {
+     "name": "Poughkeepsie, New York",
+     "lat": 41.71,
+     "lon": -73.93,
+     "why": "IBM home of the mainframe."
+    }
+   ],
+   "look": "One to four tall black cabinets side by side with sharp angled doors and one thin line of light. It looks calm, with no blinking lights.",
+   "refs": [
+    42,
+    135,
+    136,
+    137
+   ]
+  },
+  {
+   "id": "ai-rack",
+   "name": "Liquid-cooled AI rack (NVL72)",
+   "generation": 7,
+   "from": 2025,
+   "to": null,
+   "family": "accelerator",
+   "medium": "none",
+   "what": "A single rack with 72 graphics processors that act as one. It uses about 120 kW, so water must cool it.",
+   "how": "Cold plates sit on the chips, and water runs through them. A wall of copper cables at the back links each processor to all others through switch trays. Software then sees one large processor with one large memory. The short distances of one rack make copper possible, and copper links need little power.",
+   "specs": {
+    "bitrate": {
+     "value": 14400000000000,
+     "counts": "one GPU to the links in the rack, both directions together",
+     "year": 2024
+    },
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Graphics processors",
+      "value": 72,
+      "unit": "GPUs"
+     },
+     {
+      "name": "Power",
+      "value": 120,
+      "unit": "kW"
+     },
+     {
+      "name": "Weight",
+      "value": 1.36,
+      "unit": "metric tons"
+     },
+     {
+      "name": "Water flow",
+      "value": 2,
+      "unit": "liters per second"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "This new rack is full of copper. More than two miles (3.2 km) of copper cable link its chips. Optical links would have used about 20 kW more power.",
+     "ref": 138
+    },
+    {
+     "text": "The water that cools the rack is not cold. NVIDIA says that it enters at 25 degrees Celsius, about room temperature, and leaves about 20 degrees warmer.",
+     "ref": 138
+    }
+   ],
+   "links": {
+    "earlier": [
+     "gpu-server",
+     "open-compute-server"
+    ],
+    "later": [],
+    "instead": [
+     "tensor-processor"
+    ],
+    "madeOf": [
+     "microprocessor"
+    ],
+    "usedBy": [
+     "hyperscale-hall",
+     "large-language-model"
+    ]
+   },
+   "places": [],
+   "look": "A tall black rack with gold-colored trays in front. Turn it to show the back, with four thick bundles of black copper cable and two wide water pipes.",
+   "refs": [
+    138,
+    139
+   ]
+  }
+ ],
+ "external": [
+  "arpanet",
+  "ascii",
+  "batch-processing",
+  "bulletin-board",
+  "cellular-4g",
+  "cellular-5g",
+  "client-server",
+  "copper-telephone-line",
+  "direct-to-phone",
+  "ethernet",
+  "kubernetes",
+  "large-language-model",
+  "mainframe-vm",
+  "manual-switchboard",
+  "optical-fiber",
+  "public-cloud",
+  "relational-database",
+  "t1-e1-line",
+  "tcp-ip",
+  "teleprinter",
+  "time-sharing",
+  "unix",
+  "virtual-machine",
+  "world-wide-web"
+ ],
+ "refs": [
+  {
+   "title": "The punched card",
+   "publisher": "IBM",
+   "url": "https://www.ibm.com/history/punched-card",
+   "year": null,
+   "supports": "Hollerith cards, the 1890 census, the 1928 80-column card, share of IBM revenue and profit in the 1950s."
+  },
+  {
+   "title": "Characters per line",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Characters_per_line",
+   "year": null,
+   "supports": "The 80-character line of terminals follows the 80-column card."
+  },
+  {
+   "title": "Punched Cards & Paper Tape",
+   "publisher": "Computer History Museum",
+   "url": "https://www.computerhistory.org/revolution/story/326",
+   "year": null,
+   "supports": "Punched cards in the 1890 census and later use."
+  },
+  {
+   "title": "The Punched Card's Pedigree",
+   "publisher": "Computer History Museum",
+   "url": "https://www.computerhistory.org/revolution/story/4",
+   "year": null,
+   "supports": "No worldwide card standard. Round and rectangular holes and the 96-column card of the 1970s."
+  },
+  {
+   "title": "Strowger switch",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Strowger_switch",
+   "year": null,
+   "supports": "How the switch works, the first exchange at La Porte and the 1913 claim about a metal sign."
+  },
+  {
+   "title": "UK Telephone History",
+   "publisher": "britishtelephones.com, from BT Archives",
+   "url": "https://www.britishtelephones.com/histuk.htm",
+   "year": null,
+   "supports": "The last UK Strowger exchange, at Crawford, closed on 23 June 1995."
+  },
+  {
+   "title": "Almon Brown Strowger",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Almon_Brown_Strowger",
+   "year": null,
+   "supports": "The sale of the patents for 1,800 dollars in 1896."
+  },
+  {
+   "title": "Goodbye, Operator",
+   "publisher": "Federal Reserve Bank of Richmond",
+   "url": "https://www.richmondfed.org/publications/research/econ_focus/2019/q4/economic_history",
+   "year": 2019,
+   "supports": "Calls the undertaker story industry lore and gives the history of automatic switching."
+  },
+  {
+   "title": "Canadian Step by Step Recordings",
+   "publisher": "Telephone World",
+   "url": "http://telephoneworld.org/telephone-sounds/vintage-telephone-sounds/canadian-step-by-step-recordings/",
+   "year": null,
+   "supports": "Nantes, Quebec, was the last known step-by-step exchange in the US and Canada, replaced on 14 June 2002."
+  },
+  {
+   "title": "The Reconstructions of Konrad Zuse's Z3 Computer",
+   "publisher": "Raul Rojas, arXiv",
+   "url": "https://arxiv.org/pdf/2607.13089",
+   "year": 2026,
+   "supports": "The Z3 burned in the air raids of December 1943. The 1960s rebuild used diagrams, photos and memory."
+  },
+  {
+   "title": "The Bug in the Computer Bug Story",
+   "publisher": "JSTOR Daily",
+   "url": "https://daily.jstor.org/the-bug-in-the-computer-bug-story/",
+   "year": null,
+   "supports": "The word bug was in use before the 1947 moth. Edison used it in 1878."
+  },
+  {
+   "title": "Z3 (computer)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Z3_(computer)",
+   "year": null,
+   "supports": "Date, relay count, clock and memory of the Z3."
+  },
+  {
+   "title": "Harvard Mark I",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Harvard_Mark_I",
+   "year": null,
+   "supports": "Size, relay count and end of service in 1959."
+  },
+  {
+   "title": "Harvard IBM Mark I - Automatic Sequence Controlled Calculator",
+   "publisher": "Collection of Historical Scientific Instruments, Harvard",
+   "url": "https://chsi.harvard.edu/harvard-ibm-mark-1",
+   "year": null,
+   "supports": "Where the preserved part of the machine stands today."
+  },
+  {
+   "title": "First computer bug is found",
+   "publisher": "Centre for Computing History",
+   "url": "https://www.computinghistory.org.uk/det/5927/First-computer-bug-is-found/",
+   "year": null,
+   "supports": "The moth of 9 September 1947 in relay 70, panel F, of the Harvard Mark II."
+  },
+  {
+   "title": "Q&A: A lost interview with ENIAC co-inventor J. Presper Eckert",
+   "publisher": "Computerworld",
+   "url": "https://www.computerworld.com/article/1701347/q-a-a-lost-interview-with-eniac-co-inventor-j-presper-eckert.html",
+   "year": 2006,
+   "supports": "Eckert on the dimming lights story, the tube failure rate, the tube count and the power."
+  },
+  {
+   "title": "History of the Design of the SAGE Computer, the AN/FSQ-7",
+   "publisher": "IBM Research, copy at the Computer History Museum",
+   "url": "https://archive.computerhistory.org/resources/access/text/2018/09/102686388-05-01-acc.pdf",
+   "year": 1981,
+   "supports": "Downtime of the duplex machine at seven sites and the tube count."
+  },
+  {
+   "title": "History",
+   "publisher": "LEO Computers Society",
+   "url": "https://leo-computers.co.uk/history/",
+   "year": null,
+   "supports": "The bakery program of November 1951, the money for EDSAC and the end of LEO I in 1965."
+  },
+  {
+   "title": "Colossus",
+   "publisher": "The National Museum of Computing",
+   "url": "https://www.tnmoc.org/colossus",
+   "year": null,
+   "supports": "Colossus at Bletchley Park in 1944 with about 2,500 valves."
+  },
+  {
+   "title": "SAGE: Semi-Automatic Ground Environment Air Defense System",
+   "publisher": "MIT Lincoln Laboratory",
+   "url": "https://www.ll.mit.edu/about/history/sage-semi-automatic-ground-environment-air-defense-system",
+   "year": null,
+   "supports": "Weight, power and the first operational site on 1 July 1958."
+  },
+  {
+   "title": "AN/FSQ-7 Combat Direction Central",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/AN/FSQ-7_Combat_Direction_Central",
+   "year": null,
+   "supports": "The last machines left service in 1983."
+  },
+  {
+   "title": "1949: EDSAC computer employs delay-line storage",
+   "publisher": "Computer History Museum",
+   "url": "https://www.computerhistory.org/storageengine/edsac-computer-employs-delay-line-storage/",
+   "year": null,
+   "supports": "How a delay line stores data, its origin in radar, EDSAC and UNIVAC figures."
+  },
+  {
+   "title": "How Alan Turing wanted to base EDSAC's memory on BOOZE",
+   "publisher": "The Register",
+   "url": "https://www.theregister.com/2013/06/28/wilkes_centenary_mercury_memory/",
+   "year": 2013,
+   "supports": "The words of Wilkes on Turing and gin, the view of the EDSAC rebuild engineer, and the alcohol that wetted the crystals."
+  },
+  {
+   "title": "Delay-line memory",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mercury_delay_line_memory",
+   "year": null,
+   "supports": "Tank temperature and the end of use in the late 1960s."
+  },
+  {
+   "title": "Tracking the history of magnetic tape: A game of noughts and crosses",
+   "publisher": "The Register",
+   "url": "https://www.theregister.com/2013/09/19/history_of_magnetic_tape_part_two/?page=2",
+   "year": 2013,
+   "supports": "The separate Mylar tape that protected the Uniservo heads from the metal tape."
+  },
+  {
+   "title": "The Apollo 11 Telemetry Data Recordings: A Final Report",
+   "publisher": "NASA, copy at Honeysuckle Creek Tracking Station",
+   "url": "https://honeysucklecreek.net/Apollo_11/tapes/Apollo_11_Search_Report.pdf",
+   "year": 2009,
+   "supports": "The tape shortage of the early 1980s and the reuse of tapes, most likely with the Apollo 11 telemetry."
+  },
+  {
+   "title": "1951: Tape unit developed for data storage",
+   "publisher": "Computer History Museum",
+   "url": "https://www.computerhistory.org/storageengine/tape-unit-developed-for-data-storage/",
+   "year": null,
+   "supports": "Uniservo metal tape, density, speed, vacuum columns and the IBM 726."
+  },
+  {
+   "title": "Magnetic-tape data storage",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Magnetic-tape_data_storage",
+   "year": null,
+   "supports": "Open reels stayed the standard for large systems through the late 1980s."
+  },
+  {
+   "title": "Magnetic-core memory",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Magnetic-core_memory",
+   "year": null,
+   "supports": "Reading destroys the bit, so the machine must write it back. Core keeps data without power. Main years 1955 to 1975."
+  },
+  {
+   "title": "Core dump",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Core_dump",
+   "year": null,
+   "supports": "The name comes from magnetic core memory."
+  },
+  {
+   "title": "1953: Whirlwind computer debuts core memory",
+   "publisher": "Computer History Museum",
+   "url": "https://www.computerhistory.org/storageengine/whirlwind-computer-debuts-core-memory/",
+   "year": null,
+   "supports": "First core planes, the cost per bit, assembly in Asia and the end in the 1970s."
+  },
+  {
+   "title": "Magnetic Core Memory",
+   "publisher": "Computer History Museum",
+   "url": "https://www.computerhistory.org/revolution/memory-storage/8/253",
+   "year": null,
+   "supports": "Women with microscopes threaded the wires by hand."
+  },
+  {
+   "title": "The IBM 650",
+   "publisher": "Columbia University Computing History",
+   "url": "http://www.columbia.edu/cu/computinghistory/650.html",
+   "year": null,
+   "supports": "Drum speed, size, number installed, next-instruction address and the SOAP assembler."
+  },
+  {
+   "title": "Drum memory",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Drum_memory",
+   "year": null,
+   "supports": "Drums as main memory in the 1950s, and the ERA drum in the Atlas computer that the US Navy received in October 1950."
+  },
+  {
+   "title": "Myths About IBM RAMAC, First HDD",
+   "publisher": "StorageNewsletter",
+   "url": "https://www.storagenewsletter.com/2018/03/08/myths-about-ibm-ramac-first-hdd/",
+   "year": 2018,
+   "supports": "Corrects the capacity, the weight, the first customer and the bridge paint story."
+  },
+  {
+   "title": "The IBM 350 RAMAC Disk File, landmark brochure",
+   "publisher": "ASME",
+   "url": "https://contentstaging12.asme.org/wwwasmeorg/media/resourcefiles/aboutasme/who%20we%20are/engineering%20history/landmarks/90-ibm-350-ramac-disk-file.pdf",
+   "year": 1984,
+   "supports": "Data rate of 100,000 bits per second, 50 disks of 24 inches, 1,200 rpm, and the nylon hosiery and paper cups."
+  },
+  {
+   "title": "History of IBM magnetic disk drives",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/History_of_IBM_magnetic_disk_drives",
+   "year": null,
+   "supports": "Dates and capacities of the IBM 350 and the IBM 3340."
+  },
+  {
+   "title": "365 Main offers transparency with detailed root cause analysis of power outage",
+   "publisher": "Data Center Dynamics",
+   "url": "https://www.datacenterdynamics.com/en/news/365-main-offers-transparency-with-detailed-root-cause-analysis-of-power-outage-2/",
+   "year": 2007,
+   "supports": "Three units failed because an engine controller did not reset its memory."
+  },
+  {
+   "title": "About us",
+   "publisher": "HITEC Power Protection",
+   "url": "https://hitec-ups.com/about-us/",
+   "year": null,
+   "supports": "First battery rotary UPS in 1956 and first diesel rotary UPS in 1968."
+  },
+  {
+   "title": "Diesel rotary uninterruptible power supply",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Diesel_rotary_uninterruptible_power_supply",
+   "year": null,
+   "supports": "How the flywheel and the diesel engine work together."
+  },
+  {
+   "title": "The Link System, June 1956",
+   "publisher": "IBM, copy at the Computer History Museum",
+   "url": "http://archive.computerhistory.org/resources/text/IBM/Stretch/pdfs/06-07/102632284.pdf",
+   "year": 1956,
+   "supports": "The original memo that uses the word byte for a group of 1 to 6 bits."
+  },
+  {
+   "title": "byte",
+   "publisher": "The Jargon File",
+   "url": "http://catb.org/~esr/jargon/html/B/byte.html",
+   "year": null,
+   "supports": "The reason for the letter y and the later move to 8 bits."
+  },
+  {
+   "title": "The IBM System/360",
+   "publisher": "IBM",
+   "url": "https://www.ibm.com/history/system-360",
+   "year": null,
+   "supports": "The 1964 launch, the 5 billion dollar cost and one instruction set for a whole line."
+  },
+  {
+   "title": "Booting the IBM 1401: How a 1959 punch-card computer loads a program",
+   "publisher": "Ken Shirriff's blog",
+   "url": "http://www.righto.com/2021/02/an-ibm-1401-mainframe-computer-at.html",
+   "year": 2021,
+   "supports": "Germanium transistor cards and construction of the 1401."
+  },
+  {
+   "title": "IBM 1401",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/IBM_1401",
+   "year": null,
+   "supports": "Number made, memory sizes and the end of marketing in February 1971."
+  },
+  {
+   "title": "IBM 7090",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/IBM_7090",
+   "year": null,
+   "supports": "First installation of the transistor 7090 in December 1959."
+  },
+  {
+   "title": "Could Zinc Whiskers Be Impacting Your Electronics?",
+   "publisher": "NASA Technical Reports Server",
+   "url": "https://ntrs.nasa.gov/api/citations/20040034740/downloads/20040034740.pdf",
+   "year": 2003,
+   "supports": "At least 18 power supplies failed in one month in new storage equipment."
+  },
+  {
+   "title": "RAMAC 305 Installation Manual: Physical Planning",
+   "publisher": "IBM, copy at bitsavers.org",
+   "url": "http://www.bitsavers.org/pdf/ibm/305_ramac/A26-7960-2_RAMAC_305_Installation_Manual_Physical_Planning_1959.pdf",
+   "year": 1959,
+   "supports": "Tells customers how to measure cables that run under a false floor."
+  },
+  {
+   "title": "About us",
+   "publisher": "Vertiv",
+   "url": "https://www.vertiv.com/en-us/about/about-us/",
+   "year": null,
+   "supports": "Ralph Liebert and the first computer room air conditioner of 1965."
+  },
+  {
+   "title": "Newline",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Newline",
+   "year": null,
+   "supports": "Why line ends differ between Windows and Unix."
+  },
+  {
+   "title": "The TTY demystified",
+   "publisher": "Linus Akesson",
+   "url": "https://www.linusakesson.net/programming/tty/",
+   "year": null,
+   "supports": "How the Unix terminal device descends from the teletypewriter."
+  },
+  {
+   "title": "Teletype Model 33",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Teletype_Model_33",
+   "year": null,
+   "supports": "Dates, number made, line length and ASCII."
+  },
+  {
+   "title": "ASR33 connections",
+   "publisher": "Hugh Pyle, GitHub",
+   "url": "https://github.com/hughpyle/ASR33/blob/master/doc/04-connections.md",
+   "year": null,
+   "supports": "110 baud, 10 characters per second and the slow carriage return."
+  },
+  {
+   "title": "Auxiliary power remained connected during South Korea data center fire, police believe",
+   "publisher": "Data Center Dynamics",
+   "url": "https://www.datacenterdynamics.com/en/news/auxiliary-power-remained-connected-during-south-korea-data-center-fire-police-believe/",
+   "year": 2025,
+   "supports": "The battery fire of 26 September 2025, 709 systems offline and the 858 TB of lost files."
+  },
+  {
+   "title": "Efficient UPS Aids Google's Extreme PUE",
+   "publisher": "Data Center Knowledge",
+   "url": "https://www.datacenterknowledge.com/hyperscalers/efficient-ups-aids-google-s-extreme-pue-update-from-april-2009",
+   "year": 2009,
+   "supports": "One battery in each server, 99.9 percent efficient, against 92 to 95 percent for a central unit."
+  },
+  {
+   "title": "About Us",
+   "publisher": "Mitsubishi Electric Power Products",
+   "url": "https://mitsubishicritical.com/about-us/",
+   "year": null,
+   "supports": "Makes uninterruptible power supplies since 1964."
+  },
+  {
+   "title": "Nuke plants to rely on PDP-11 code until 2050",
+   "publisher": "The Register",
+   "url": "https://www.theregister.com/2013/06/19/nuke_plants_to_keep_pdp11_until_2050/",
+   "year": 2013,
+   "supports": "The job post for PDP-11 programmers and the 2050 plan."
+  },
+  {
+   "title": "PDP-8",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/PDP-8",
+   "year": null,
+   "supports": "Date, price and number sold."
+  },
+  {
+   "title": "DEC's Blockbuster: The PDP-8",
+   "publisher": "Computer History Museum",
+   "url": "https://www.computerhistory.org/revolution/minicomputers/11/331",
+   "year": null,
+   "supports": "The PDP-8 grew out of a reactor monitor for the Chalk River laboratory."
+  },
+  {
+   "title": "PDP-11",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/PDP-11",
+   "year": null,
+   "supports": "Number sold and the end of the line in 1997."
+  },
+  {
+   "title": "The Bell System Technical Journal, September 1964, No. 1 ESS issue",
+   "publisher": "Bell System, copy at bitsavers.org",
+   "url": "https://bitsavers.trailing-edge.com/magazines/Bell_System_Technical_Journal/BSTJ_V43N05_196409_Part_1.pdf",
+   "year": 1964,
+   "supports": "The goal of 2 hours down time in 40 years and the card memory with small magnets."
+  },
+  {
+   "title": "The 1ESS switch (Al Varney)",
+   "publisher": "yarchive.net, newsgroup posts by a switch engineer",
+   "url": "http://yarchive.net/phone/1ess.html",
+   "year": 1991,
+   "supports": "How staff rewrote the memory cards."
+  },
+  {
+   "title": "Number One Electronic Switching System",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Number_One_Electronic_Switching_System",
+   "year": null,
+   "supports": "First service at Succasunna, New Jersey, in May 1965."
+  },
+  {
+   "title": "Switching it up: Bidding farewell to a network workhorse",
+   "publisher": "RCR Wireless News",
+   "url": "https://www.rcrwireless.com/20171109/network-infrastructure/switching-bidding-farewell-network-workhorse",
+   "year": 2017,
+   "supports": "The last 1A ESS, in Odessa, Texas, went out of service in 2017."
+  },
+  {
+   "title": "Announcing a New Era of Integrated Electronics",
+   "publisher": "Intel",
+   "url": "https://www.intel.com/content/www/us/en/history/virtual-vault/articles/the-intel-4004.html",
+   "year": null,
+   "supports": "The Busicom contract, the 60,000 dollars and the November 1971 launch."
+  },
+  {
+   "title": "Intel 4004 is announced, November 15, 1971",
+   "publisher": "EDN",
+   "url": "https://www.edn.com/intel-4004-is-announced-november-15-1971/",
+   "year": null,
+   "supports": "NASA evaluated the 4004 for Pioneer 10 but thought it was too new."
+  },
+  {
+   "title": "Intel 4004 processor",
+   "publisher": "Science Museum Group",
+   "url": "https://collection.sciencemuseumgroup.org.uk/objects/co523245/intel-4004-processor-open-intel-microprocessor",
+   "year": null,
+   "supports": "Museum record of the 4004."
+  },
+  {
+   "title": "Intel 4004",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Intel_4004",
+   "year": null,
+   "supports": "Transistor count and clock rate."
+  },
+  {
+   "title": "1971: Floppy disk loads mainframe computer data",
+   "publisher": "Computer History Museum",
+   "url": "https://www.computerhistory.org/storageengine/floppy-disk-loads-mainframe-computer-data/",
+   "year": null,
+   "supports": "The first floppy drive was read-only, held 80 KB and loaded microcode into a disk controller."
+  },
+  {
+   "title": "The US nuclear forces' Dr. Strangelove-era messaging system finally got rid of its floppy disks",
+   "publisher": "Defense News",
+   "url": "https://www.defensenews.com/air/2019/10/17/the-us-nuclear-forces-dr-strangelove-era-messaging-system-finally-got-rid-of-its-floppy-disks/",
+   "year": 2019,
+   "supports": "The floppies left the system in June 2019."
+  },
+  {
+   "title": "Floppy disk",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Floppy_disk",
+   "year": null,
+   "supports": "Sizes, dates and the end of Sony sales in 2011."
+  },
+  {
+   "title": "The mystery of the mega-selling floppy disk",
+   "publisher": "BBC News",
+   "url": "http://news.bbc.co.uk/2/hi/technology/8646699.stm",
+   "year": 2010,
+   "supports": "Sony planned to end floppy sales in 2011."
+  },
+  {
+   "title": "Federal Agencies Need to Address Aging Legacy Systems, highlights",
+   "publisher": "US Government Accountability Office",
+   "url": "https://www.gao.gov/assets/gao-16-696t-highlights.pdf",
+   "year": 2016,
+   "supports": "The nuclear command system used an IBM Series/1 and 8-inch floppy disks."
+  },
+  {
+   "title": "1973: Winchester pioneers key HDD technology",
+   "publisher": "Computer History Museum",
+   "url": "https://www.computerhistory.org/storageengine/winchester-pioneers-key-hdd-technology/",
+   "year": null,
+   "supports": "The name, the light head and the lubricated disk that the head lands on."
+  },
+  {
+   "title": "RISKS Digest 9.63: AT&T report on the 15 January 1990 failure",
+   "publisher": "RISKS Digest, ACM",
+   "url": "https://catless.ncl.ac.uk/risks/9/63",
+   "year": 1990,
+   "supports": "AT&T's account of the fault that spread between switches."
+  },
+  {
+   "title": "RISKS Digest 9.69: message on the cause of the failure",
+   "publisher": "RISKS Digest, ACM",
+   "url": "https://catless.ncl.ac.uk/risks/9/69",
+   "year": 1990,
+   "supports": "Source of the story about a misplaced break statement in C."
+  },
+  {
+   "title": "The last 4ESS has been shut down",
+   "publisher": "Telephone World",
+   "url": "https://telephoneworld.org/possibly-the-last-4ess-is-being-shut-down/",
+   "year": 2026,
+   "supports": "The last two machines, at Lansing and Anchorage, are off as of March 2026."
+  },
+  {
+   "title": "No. 4 Electronic Switching System",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/4ESS_switch",
+   "year": null,
+   "supports": "First service in Chicago in January 1976."
+  },
+  {
+   "title": "RISKS Digest 9.62: Telephony report",
+   "publisher": "RISKS Digest, ACM",
+   "url": "https://catless.ncl.ac.uk/Risks/9.62.html",
+   "year": 1990,
+   "supports": "All 114 switches had the same software."
+  },
+  {
+   "title": "BASICODE-2, chapter one: introduction",
+   "publisher": "BASICODE-2 book, copy at meulie.net",
+   "url": "https://basicode.meulie.net/BASICODE-2-the-Chip-Shop/05.html",
+   "year": null,
+   "supports": "Hobbyscoop sent the first program by radio in 1978 and listeners thought their radios had a fault."
+  },
+  {
+   "title": "BASICODE",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/BASICODE",
+   "year": null,
+   "supports": "The sound format, 1,200 bits per second, and reception in East Germany."
+  },
+  {
+   "title": "The Apple II",
+   "publisher": "Computer History Museum",
+   "url": "https://www.computerhistory.org/revolution/personal-computers/17/300",
+   "year": null,
+   "supports": "The Apple II of 1977 and its use of a television as display."
+  },
+  {
+   "title": "Home computer",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Home_computer",
+   "year": null,
+   "supports": "The three home computers of 1977."
+  },
+  {
+   "title": "Commodore 64",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Commodore_64",
+   "year": null,
+   "supports": "Made from 1982 to April 1994."
+  },
+  {
+   "title": "XTerm Control Sequences",
+   "publisher": "Thomas Dickey, invisible-island.net",
+   "url": "https://invisible-island.net/xterm/ctlseqs/ctlseqs.html",
+   "year": null,
+   "supports": "The xterm program still implements the VT102 control sequences."
+  },
+  {
+   "title": "VT100",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/VT100",
+   "year": null,
+   "supports": "Date, Intel 8080 processor, screen size, number sold and successor."
+  },
+  {
+   "title": "VT100 User Guide, chapter 3",
+   "publisher": "Digital Equipment Corporation, copy at vt100.net",
+   "url": "https://vt100.net/docs/vt100-ug/chapter3.html",
+   "year": null,
+   "supports": "Line speeds up to 19,200 baud and the 64-character buffer."
+  },
+  {
+   "title": "A short history of the Web",
+   "publisher": "CERN",
+   "url": "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/",
+   "year": null,
+   "supports": "The first web server was a NeXT computer with a handwritten label."
+  },
+  {
+   "title": "Workstation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Workstation",
+   "year": null,
+   "supports": "Early workstations and the end of the RISC lines by January 2009."
+  },
+  {
+   "title": "PERQ",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/PERQ",
+   "year": null,
+   "supports": "First commercially made workstation with a graphical interface, launched in August 1979."
+  },
+  {
+   "title": "IBM PC (Model 5150) BIOS Sources",
+   "publisher": "PCjs Machines",
+   "url": "https://www.pcjs.org/software/pcx86/dev/rom/ibm/5150/",
+   "year": null,
+   "supports": "The BIOS source code that IBM printed, 5,940 lines in the first version."
+  },
+  {
+   "title": "The IBM PC",
+   "publisher": "IBM",
+   "url": "https://www.ibm.com/history/personal-computer",
+   "year": null,
+   "supports": "The one-year schedule, outside parts and open design."
+  },
+  {
+   "title": "IBM Personal Computer",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/IBM_Personal_Computer",
+   "year": null,
+   "supports": "Launch and end dates, the 40-day motherboard and the cassette connector."
+  },
+  {
+   "title": "The History of the Compact Disc",
+   "publisher": "Kees Schouhamer Immink, DEGA",
+   "url": "https://pub.dega-akustik.de/NAG_DAGA_2009/data/articles/000055.pdf",
+   "year": 2009,
+   "supports": "44.1 kHz and 16 bits per sample, the 5.38 km track, and the real reason for 120 mm."
+  },
+  {
+   "title": "Blu-Ray in the Data Center? Facebook Creates 1 Petabyte Storage Rack",
+   "publisher": "Data Center Knowledge",
+   "url": "https://www.datacenterknowledge.com/servers/blu-ray-in-the-data-center-facebook-creates-1-petabyte-storage-rack",
+   "year": 2014,
+   "supports": "10,000 discs in one cabinet and 80 percent less energy."
+  },
+  {
+   "title": "Compact disc",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Compact_disc",
+   "year": null,
+   "supports": "Launch in Japan in October 1982 and disc size."
+  },
+  {
+   "title": "Smaller and Faster: The Cray-2 and 3",
+   "publisher": "Computer History Museum",
+   "url": "https://www.computerhistory.org/revolution/supercomputers/10/68",
+   "year": null,
+   "supports": "The Cray-2 of 1985, its liquid bath, the 27 made and the price."
+  },
+  {
+   "title": "3M to Exit PFAS Manufacturing by the End of 2025",
+   "publisher": "3M",
+   "url": "https://news.3m.com/2022-12-20-3M-to-Exit-PFAS-Manufacturing-by-the-End-of-2025",
+   "year": 2022,
+   "supports": "The plan to stop all PFAS, including fluorinated fluids."
+  },
+  {
+   "title": "Fluorinert",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fluorinert",
+   "year": null,
+   "supports": "3M product for cooling electronics, used as a liquid or by boiling."
+  },
+  {
+   "title": "19-inch rack",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/19-inch_rack",
+   "year": null,
+   "supports": "The 19-inch rack started at AT&T around 1922, and one rack unit is 1.75 inches."
+  },
+  {
+   "title": "Dive into the history of server hardware",
+   "publisher": "TechTarget",
+   "url": "https://www.techtarget.com/news/Dive-into-the-history-of-server-hardware/859439/",
+   "year": null,
+   "supports": "First rack server in 1993 and first commercial blade server in 2001."
+  },
+  {
+   "title": "Google Turns to Tape to Rescue Lost Gmail",
+   "publisher": "Data Center Knowledge",
+   "url": "https://www.datacenterknowledge.com/hyperscalers/google-turns-to-tape-to-rescue-lost-gmail",
+   "year": 2011,
+   "supports": "The February 2011 bug and the restore from tape."
+  },
+  {
+   "title": "LTO-9 Media Initialization",
+   "publisher": "MagStor",
+   "url": "https://magstor.com/pages/magstor-lto-9-media-initialization",
+   "year": null,
+   "supports": "A new LTO-9 tape needs calibration on its first load, up to two hours."
+  },
+  {
+   "title": "LTO Generation 10 Technology",
+   "publisher": "LTO Program",
+   "url": "https://www.lto.org/lto-10/",
+   "year": null,
+   "supports": "30 TB and 40 TB cartridges and 400 MB per second without compression."
+  },
+  {
+   "title": "Linear Tape-Open",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Linear_Tape-Open",
+   "year": null,
+   "supports": "First generation in 2000, cartridge size, tape width and why LTO-10 cannot use older tapes."
+  },
+  {
+   "title": "MS 'screw Linux' Blade tech debuts in Transmeta servers",
+   "publisher": "The Register",
+   "url": "https://www.theregister.com/2001/05/09/ms_screw_linux_blade_tech",
+   "year": 2001,
+   "supports": "Up to 336 Transmeta processors in one rack against 42 with Intel boards."
+  },
+  {
+   "title": "RLX Boosts Blades' Power, Memory",
+   "publisher": "eWeek",
+   "url": "https://www.eweek.com/pc-hardware/rlx-boosts-blades-power-memory/",
+   "year": 2002,
+   "supports": "The first RLX blade used a chip made for notebook computers and handhelds."
+  },
+  {
+   "title": "HPE BladeSystem",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/BladeSystem",
+   "year": null,
+   "supports": "The HP c7000 enclosure of 2006."
+  },
+  {
+   "title": "Google Unveils Its Container Data Center",
+   "publisher": "Data Center Knowledge",
+   "url": "https://www.datacenterknowledge.com/hyperscalers/google-unveils-its-container-data-center",
+   "year": 2009,
+   "supports": "45 containers since 2005, up to 1,160 servers and 250 kW each, kept secret until 2009."
+  },
+  {
+   "title": "Thinking Inside the Box: UC San Diego Opts for Eco-Friendly Datacenters",
+   "publisher": "UC San Diego Jacobs School of Engineering",
+   "url": "https://jacobsschool.ucsd.edu/news/release/737?id=737",
+   "year": null,
+   "supports": "The shake table test at magnitude 6.7 with programs running."
+  },
+  {
+   "title": "Sun Modular Datacenter",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sun_Modular_Datacenter",
+   "year": null,
+   "supports": "The October 2006 launch and the unit at SLAC in 2007."
+  },
+  {
+   "title": "Learning Lessons at the Prineville Data Center",
+   "publisher": "Open Compute Project",
+   "url": "https://www.opencompute.org/blog/learning-lessons-at-the-prineville-data-center",
+   "year": 2013,
+   "supports": "The control error, the humid air, the condensation and the failed power supplies."
+  },
+  {
+   "title": "Humidity excursions in Facebook Prineville data center",
+   "publisher": "Electronics Cooling",
+   "url": "https://www.electronics-cooling.com/2012/12/humidity-excursions-in-facebook-prineville-data-center/",
+   "year": 2012,
+   "supports": "Same event and the conformal coating on the power supplies."
+  },
+  {
+   "title": "The Dalles, Oregon",
+   "publisher": "Google",
+   "url": "https://datacenters.google/locations/oregon/",
+   "year": null,
+   "supports": "The site has operated since 2006."
+  },
+  {
+   "title": "CHM Releases AlexNet Source Code",
+   "publisher": "Computer History Museum",
+   "url": "https://computerhistory.org/blog/chm-releases-alexnet-source-code/",
+   "year": 2025,
+   "supports": "AlexNet trained on two NVIDIA cards in a bedroom."
+  },
+  {
+   "title": "Nvidia Tesla",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Nvidia_Tesla",
+   "year": null,
+   "supports": "The S870 1U computing server with four GPUs, May 2007."
+  },
+  {
+   "title": "NVIDIA Launches World's First Deep Learning Supercomputer",
+   "publisher": "NVIDIA",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-launches-world-s-first-deep-learning-supercomputer",
+   "year": 2016,
+   "supports": "The DGX-1 of April 2016."
+  },
+  {
+   "title": "iPhones Are Allergic to Helium",
+   "publisher": "iFixit",
+   "url": "https://www.ifixit.com/News/11986/iphones-are-allergic-to-helium",
+   "year": 2018,
+   "supports": "The hospital event, the clock part and the test with an iPhone 8."
+  },
+  {
+   "title": "Important safety information for iPhone",
+   "publisher": "Apple",
+   "url": "https://support.apple.com/guide/iphone/important-safety-information-iph301fc905/ios",
+   "year": null,
+   "supports": "Apple warns that gases such as helium may impair the phone."
+  },
+  {
+   "title": "IBM Simon",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/IBM_Simon",
+   "year": null,
+   "supports": "A 1994 phone with a touch screen and email that sold about 50,000 units."
+  },
+  {
+   "title": "Apple Reinvents the Phone with iPhone",
+   "publisher": "Apple",
+   "url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/",
+   "year": 2007,
+   "supports": "Multi-touch phone, on sale in the US in June 2007."
+  },
+  {
+   "title": "Inside the Open Compute Project server",
+   "publisher": "Meta Engineering",
+   "url": "https://engineering.fb.com/2011/04/08/core-infra/inside-the-open-compute-project-server/",
+   "year": 2011,
+   "supports": "No paint, no bezel, 1.5U height and 60 mm fans."
+  },
+  {
+   "title": "Closer Look: Facebook's New Server, Storage Designs",
+   "publisher": "Data Center Knowledge",
+   "url": "https://www.datacenterknowledge.com/servers/closer-look-facebook-s-new-server-storage-designs",
+   "year": 2012,
+   "supports": "Open Rack is 21 inches wide inside with the same outside width."
+  },
+  {
+   "title": "Open Compute Project",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Open_Compute_Project",
+   "year": null,
+   "supports": "The 48 mm OpenU and project dates."
+  },
+  {
+   "title": "Noise from fire drill breaks ING Bank data center",
+   "publisher": "Data Center Dynamics",
+   "url": "https://www.datacenterdynamics.com/en/news/noise-from-fire-drill-breaks-ing-bank-data-center/",
+   "year": 2016,
+   "supports": "The gas test of 10 September 2016 in Bucharest and the damaged disks."
+  },
+  {
+   "title": "HAMR",
+   "publisher": "Seagate",
+   "url": "https://www.seagate.com/innovation/hamr/",
+   "year": null,
+   "supports": "A laser heats each bit, and the spot cools within a nanosecond."
+  },
+  {
+   "title": "HGST Ships 6TB Helium 3.5-inch HDD",
+   "publisher": "StorageNewsletter",
+   "url": "https://www.storagenewsletter.com/2013/11/05/hgst-ships-6tb-helium-3-5-inch-hdd/",
+   "year": 2013,
+   "supports": "First helium drive: 6 TB, seven disks, lower power."
+  },
+  {
+   "title": "Mozaic Platform",
+   "publisher": "Seagate",
+   "url": "https://www.seagate.com/innovation/mozaic/",
+   "year": null,
+   "supports": "Drive capacity up to 44 TB."
+  },
+  {
+   "title": "Sinorix Silent Extinguishing Technology, white paper",
+   "publisher": "Siemens, copy at Senseco Systems",
+   "url": "https://www.sensecosystems.com/wp-content/uploads/2017/11/Senseco-Systems-Siemens-Silent-Nozzle-White-Paper.pdf",
+   "year": 2015,
+   "supports": "Tests that blame the noise of the nozzles and not the gas."
+  },
+  {
+   "title": "HPE SAS Solid State Drive (SSD) advisory",
+   "publisher": "Hewlett Packard Enterprise",
+   "url": "https://www.hpe.com/us/en/services/sas-ssd-advisory.html",
+   "year": null,
+   "supports": "Drives fail at 32,768 power-on hours without a firmware update. A second batch fails at 40,000 hours."
+  },
+  {
+   "title": "Pioneers of Semiconductor Non-Volatile Memory: The First Four Decades",
+   "publisher": "Computer History Museum",
+   "url": "https://computerhistory.org/blog/pioneers-of-semiconductor-non-volatile-memory-nvm-the-first-four-decades/",
+   "year": null,
+   "supports": "Origin of flash memory and of its name."
+  },
+  {
+   "title": "NVM Express",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/NVM_Express",
+   "year": null,
+   "supports": "NVMe 1.0 in 2011 and the Samsung XS1715 of July 2013 with 3 GB per second read speed."
+  },
+  {
+   "title": "In-Datacenter Performance Analysis of a Tensor Processing Unit",
+   "publisher": "Google, arXiv",
+   "url": "https://arxiv.org/pdf/1704.04760",
+   "year": 2017,
+   "supports": "The 2013 projection, 15 months to deployment, 92 TOPS, 65,536 multipliers and the SATA-size card."
+  },
+  {
+   "title": "TPU v4: An Optically Reconfigurable Supercomputer for Machine Learning",
+   "publisher": "Google, arXiv",
+   "url": "https://arxiv.org/pdf/2304.01433",
+   "year": 2023,
+   "supports": "Optical circuit switches with moving mirrors link 4,096 chips."
+  },
+  {
+   "title": "Microsoft finds underwater datacenters are reliable, practical and use energy sustainably",
+   "publisher": "Microsoft",
+   "url": "https://news.microsoft.com/source/features/sustainability/project-natick-underwater-datacenter/",
+   "year": 2020,
+   "supports": "864 servers, 117 feet deep, 2018 to 2020, one-eighth of the failure rate on land."
+  },
+  {
+   "title": "IBM z17 (9175) Technical Guide",
+   "publisher": "IBM Redbooks",
+   "url": "https://www.redbooks.ibm.com/redbooks/pdfs/sg248579.pdf",
+   "year": 2025,
+   "supports": "208 configurable processors, spare processors, radiator cooling and one to four frames."
+  },
+  {
+   "title": "IBM Z",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/IBM_Z",
+   "year": null,
+   "supports": "The line keeps compatibility with System/360."
+  },
+  {
+   "title": "IBM z17: The First Mainframe Fully Engineered for the AI Age",
+   "publisher": "IBM Newsroom",
+   "url": "https://newsroom.ibm.com/z17",
+   "year": 2025,
+   "supports": "The z17 and its date of general availability."
+  },
+  {
+   "title": "A closer look at Nvidia's 120kW DGX GB200 NVL72 rack system",
+   "publisher": "The Register",
+   "url": "https://www.theregister.com/2024/03/21/nvidia_dgx_gb200_nvk72/",
+   "year": 2024,
+   "supports": "72 GPUs, 120 kW, weight, water cooling, 2 miles of copper cable and the power that optics would need."
+  },
+  {
+   "title": "CoreWeave announces general availability of NVIDIA GB200 NVL72 instances",
+   "publisher": "CoreWeave",
+   "url": "https://www.coreweave.com/news/coreweave-first-cloud-provider-to-announce-general-availability-of-nvidia-gb200-nvl72-instances",
+   "year": 2025,
+   "supports": "First general cloud service on this rack, February 2025."
+  },
+  {
+   "title": "Computers Then and Now, the 1967 ACM Turing Lecture",
+   "publisher": "Maurice V. Wilkes, transcription at chsasank.com",
+   "url": "https://chsasank.com/classic_papers/maurice-wilkes-computers-then-and-now.html",
+   "year": 1968,
+   "supports": "First-hand account of Turing's proposal to use gin in a delay line, in 1947."
+  },
+  {
+   "title": "Raised Floor, or Non-Raised Floor",
+   "publisher": "IBM, copy at ed-thelen.org",
+   "url": "https://ed-thelen.org/comp-hist/RaisedFloor-or-Non-Raised-Floor.pdf",
+   "year": 2013,
+   "supports": "The first raised floor rooms appeared in 1955 to 1956."
+  },
+  {
+   "title": "50 ans du site Orange de Lannion, dossier de presse",
+   "publisher": "Orange, copy at lafibre.info",
+   "url": "https://lafibre.info/images/doc/201406_orange_lab_lannion_50ans.pdf",
+   "year": 2013,
+   "supports": "The first public digital time-division exchange, at Perros-Guirec, in permanent service from March 1970."
+  },
+  {
+   "title": "Telephone Equipment for Long Cable Circuits",
+   "publisher": "C. S. Demarest, Bell System Technical Journal, copy at the Internet Archive",
+   "url": "https://archive.org/details/bstj2-3-112",
+   "year": 1923,
+   "supports": "Panels of one width for supports about 19.5 inches apart, with heights in whole multiples of 1.75 inches."
+  },
+  {
+   "title": "LaserDisc",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/LaserDisc",
+   "year": null,
+   "supports": "First commercial optical disc, on sale from 11 December 1978, with an analog video signal."
+  },
+  {
+   "title": "3M promised to phase out PFAS by the end of 2025. How has it turned out?",
+   "publisher": "ChemSec",
+   "url": "https://chemsec.org/3m-promised-to-phase-out-pfas-how-has-it-turned-out/",
+   "year": 2026,
+   "supports": "Quotes the 3M annual report: the exit from PFAS manufacturing was complete at the end of 2025."
+  },
+  {
+   "title": "3M Novec HFE Engineered Fluids and PFAS Phase Out",
+   "publisher": "Best Technology",
+   "url": "https://www.besttechnologyinc.com/3m-novec-engineered-fluids-solvents/3m-novec-hfe-engineered-fluids-replacements-and-pfas-phase-out/",
+   "year": null,
+   "supports": "A supplier states that Fluorinert is no longer available."
+  },
+  {
+   "title": "Microsoft Installs Prototype Underwater Datacenter",
+   "publisher": "The Maritime Executive",
+   "url": "https://maritime-executive.com/article/microsoft-installs-prototype-underwater-datacenter",
+   "year": 2018,
+   "supports": "Sea water flows through radiators on the 12 racks, and a cable from Orkney brings power."
+  },
+  {
+   "title": "Punched card",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Punched_card",
+   "year": null,
+   "supports": "Cards were still common for data and programs until the mid-1980s."
+  },
+  {
+   "title": "PDP-8 Frequently Asked Questions",
+   "publisher": "Douglas W. Jones, copy at faqs.org",
+   "url": "https://www.faqs.org/faqs/dec-faq/pdp8/",
+   "year": null,
+   "supports": "Dates, prices and numbers built for the PDP-5 and the PDP-8."
+  }
+ ]
+}

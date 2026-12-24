@@ -1,0 +1,2052 @@
+{
+ "components": [
+  {
+   "id": "repeater",
+   "name": "Submarine optical repeater",
+   "tier": "seabed",
+   "dims": {
+    "w": 4.24,
+    "h": 0.34,
+    "d": 0.34
+   },
+   "axis": "x",
+   "basis": "OS-560M type, used in Japan since the 1990s. 1.24 m pressure vessel plus two 1.5 m cable couplings. Mirror parts 1 to 6 at the other end. Newer units are thinner: 0.14 to 0.22 m in diameter and 2.8 to 4.6 m long. The figure prints 230 mm for the boot but draws it as wide as the cylinder.",
+   "parts": [
+    {
+     "name": "Submarine cable",
+     "size": "diameter 20.4 mm (lightweight type of the same system)",
+     "note": "It carries the light signals and the electric power."
+    },
+    {
+     "name": "Boot (bend limiter)",
+     "size": "diameter 230 mm at the wide end; full coupling 1.5 m long",
+     "note": "It stops a sharp bend where the cable enters the coupling."
+    },
+    {
+     "name": "Gimbal hub",
+     "size": "about 0.2 m long (estimate)",
+     "note": "It lets the coupling turn at least 61 degrees in all directions on the ship drum."
+    },
+    {
+     "name": "Clamp ring",
+     "size": "thin ring on the joint ring (size not published)",
+     "note": "It holds the cable coupling to the housing."
+    },
+    {
+     "name": "Joint ring",
+     "size": "diameter 340 mm",
+     "note": "It connects the pressure cylinder to the cable coupling."
+    },
+    {
+     "name": "Cover with feed-through",
+     "size": "about 0.3 m in diameter (estimate)",
+     "note": "A welded cover closes the cylinder and lets the fibers pass through a solder seal."
+    },
+    {
+     "name": "Pressure cylinder",
+     "size": "diameter 321 mm; pressure vessel 1.24 m long",
+     "note": "This beryllium-copper tube resists the water pressure at 8,000 m."
+    },
+    {
+     "name": "Springs and rubber cushions",
+     "size": "thin layer between housing and unit (size not published)",
+     "note": "They protect the unit from impact when the ship lays it."
+    },
+    {
+     "name": "Internal unit",
+     "size": "about 0.25 m in diameter and 0.8 m long (estimate)",
+     "note": "It holds the amplifier units and sends their heat to the housing."
+    },
+    {
+     "name": "Amplifier unit",
+     "size": "one for each fiber pair (size not published)",
+     "note": "It makes the light stronger in both directions with erbium-doped fiber."
+    },
+    {
+     "name": "Pump lasers",
+     "size": "two for each amplifier unit; chip-size parts",
+     "note": "These 980 nm lasers give energy to the erbium-doped fiber."
+    }
+   ],
+   "source": [
+    "https://pdfs.semanticscholar.org/20be/b3b3d8057a34207c075150712ffcfe5466b1.pdf",
+    "https://web.archive.org/web/2020/https://www.nec.com/en/global/techrep/journal/g10/n01/pdf/100104.pdf",
+    "https://www.xtera.com/wp-content/uploads/2018/05/Xtera-Repeater-Datasheet-03-May-2018-1.pdf",
+    "https://web.archive.org/web/2019/http://www.huaweimarine.com/en/Products/Wet_Plant_Products/Repeaters"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "id": "cable_lw",
+   "name": "Submarine cable, lightweight (LW)",
+   "tier": "seabed",
+   "dims": {
+    "w": 0.3,
+    "h": 0.017,
+    "d": 0.017
+   },
+   "axis": "x",
+   "basis": "OALC-4 LW cable for the deep sea, to 8,000 m. The 0.30 m length is a display choice for the cutaway.",
+   "parts": [
+    {
+     "name": "Optical fibers",
+     "size": "up to 16 fibers; 0.25 mm each with coating (typical)",
+     "note": "Each fiber carries data as light."
+    },
+    {
+     "name": "Filling jelly",
+     "size": "fills the steel tube",
+     "note": "It lets the fibers move freely and keeps water out."
+    },
+    {
+     "name": "Steel tube",
+     "size": "about 2.3 mm in diameter",
+     "note": "It holds the fibers loosely so that they do not stretch."
+    },
+    {
+     "name": "First steel wire layer",
+     "size": "8 wires of 1.4 mm; about 5.1 mm across (derived)",
+     "note": "These wires form a vault against the water pressure."
+    },
+    {
+     "name": "Second steel wire layer",
+     "size": "16 wires of 1.0 mm and 1.3 mm; about 7.7 mm across (derived)",
+     "note": "These wires give the cable its pull strength."
+    },
+    {
+     "name": "Copper tube",
+     "size": "about 8 to 9 mm across (estimate)",
+     "note": "It carries direct current to the repeaters."
+    },
+    {
+     "name": "Polyethylene insulation",
+     "size": "outer diameter 17 mm",
+     "note": "It insulates the high voltage from the sea."
+    }
+   ],
+   "source": [
+    "https://assets.gov.ie/79616/66f6b68c-4554-426d-b086-cca8a6f4c56b.pdf"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "id": "cable_da",
+   "name": "Submarine cable, double armored (DA)",
+   "tier": "seabed",
+   "dims": {
+    "w": 0.3,
+    "h": 0.0375,
+    "d": 0.0375
+   },
+   "axis": "x",
+   "basis": "OALC-4 DA cable for shallow water, to 500 m. Weight 4.0 kg/m in air. The 0.30 m length is a display choice for the cutaway.",
+   "parts": [
+    {
+     "name": "Fiber unit",
+     "size": "steel tube, about 2.3 mm in diameter",
+     "note": "It holds up to 16 optical fibers in jelly."
+    },
+    {
+     "name": "Steel wire vault and copper tube",
+     "size": "about 8 to 9 mm across (estimate)",
+     "note": "It resists pressure and carries the current for the repeaters."
+    },
+    {
+     "name": "Polyethylene insulation",
+     "size": "diameter 17 mm",
+     "note": "It completes the lightweight cable, which is the core of all other types."
+    },
+    {
+     "name": "First armour layer",
+     "size": "18 galvanized steel wires of 3.4 mm; about 23.8 mm across (derived)",
+     "note": "It protects the cable from anchors and fishing gear."
+    },
+    {
+     "name": "Bitumen and yarn bedding",
+     "size": "about 1 mm (estimate)",
+     "note": "It fills the gaps and slows corrosion."
+    },
+    {
+     "name": "Second armour layer",
+     "size": "24 galvanized steel wires of 3.4 mm; about 32 mm across (estimate)",
+     "note": "It adds protection near the shore."
+    },
+    {
+     "name": "Outer yarn cover",
+     "size": "outer diameter 37.5 mm",
+     "note": "Polypropylene yarn in bitumen holds the wires in position."
+    }
+   ],
+   "source": [
+    "https://assets.gov.ie/79616/66f6b68c-4554-426d-b086-cca8a6f4c56b.pdf"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "id": "branching_unit",
+   "name": "Submarine branching unit",
+   "tier": "seabed",
+   "dims": {
+    "w": 3.8,
+    "h": 0.25,
+    "d": 0.48
+   },
+   "axis": "x",
+   "basis": "Compact unit from patent GB2388729A. A product data sheet agrees on the scale: 3.6 to 5.1 m overall and a 1.4 to 1.6 m rigid body.",
+   "parts": [
+    {
+     "name": "Trunk cable",
+     "size": "diameter 17 to 37.5 mm",
+     "note": "It brings the main cable to the unit."
+    },
+    {
+     "name": "Cable termination",
+     "size": "about 0.7 m long (estimate)",
+     "note": "It anchors the steel wires of the cable."
+    },
+    {
+     "name": "Earth electrode",
+     "size": "around the trunk cable termination (size not published)",
+     "note": "It connects the power circuit of the unit to the sea."
+    },
+    {
+     "name": "Gimbal joint",
+     "size": "one on each cable leg (size not published)",
+     "note": "It lets the unit bend around a ship sheave of about 3 m."
+    },
+    {
+     "name": "Main joint ring",
+     "size": "about 250 mm in diameter, as the cylinder (estimate)",
+     "note": "It connects the trunk side to the pressure cylinder."
+    },
+    {
+     "name": "Pigtail cable",
+     "size": "coiled at a radius of about 130 mm",
+     "note": "It takes fibers and power from the cable into the unit."
+    },
+    {
+     "name": "Pressure cylinder",
+     "size": "diameter 250 mm; 1.4 m between the joint rings",
+     "note": "It keeps the sea out of the unit."
+    },
+    {
+     "name": "Inner unit",
+     "size": "fits in the cylinder (size not published)",
+     "note": "It holds the circuit board and the spare fiber."
+    },
+    {
+     "name": "Vacuum relays",
+     "size": "six on the circuit board",
+     "note": "They change the power path if a cable breaks."
+    },
+    {
+     "name": "Branching joint ring",
+     "size": "480 mm wide",
+     "note": "It holds two cables side by side at the branch end."
+    },
+    {
+     "name": "Branch cable",
+     "size": "diameter 17 to 37.5 mm",
+     "note": "It goes to a different landing station."
+    }
+   ],
+   "source": [
+    "https://patents.google.com/patent/GB2388729A/en",
+    "https://web.archive.org/web/2019/http://www.huaweimarine.com/en/Products/Wet_Plant_Products/Branch_Units",
+    "https://web.archive.org/web/2020/https://www.nec.com/en/global/techrep/journal/g10/n01/pdf/100104.pdf"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "id": "beach_manhole",
+   "name": "Beach manhole",
+   "tier": "underground",
+   "dims": {
+    "w": 3.5,
+    "h": 2.5,
+    "d": 2.5
+   },
+   "axis": "y",
+   "basis": "Drawing for the Equiano landing at Swakopmund: 3.5 x 2.5 m outside, 3.0 x 2.0 m inside, 0.25 m walls. The height is derived from a depth of about 2 m inside plus two slabs. A different project gives 3.6 x 2.0 x 2.1 m.",
+   "parts": [
+    {
+     "name": "Manhole covers",
+     "size": "two, 700 mm in diameter",
+     "note": "They lock, and they are the only parts that people see on the beach."
+    },
+    {
+     "name": "Roof slab",
+     "size": "3.5 x 2.5 x 0.25 m (thickness estimate)",
+     "note": "It carries the load of the sand and vehicles."
+    },
+    {
+     "name": "Concrete walls",
+     "size": "0.25 m thick",
+     "note": "They keep the sand and water out."
+    },
+    {
+     "name": "Seaward ducts",
+     "size": "150 mm apart (METISS project)",
+     "note": "The submarine cable comes in from the beach through these ducts."
+    },
+    {
+     "name": "Armour wire anchor clamp",
+     "size": "fits in the 150 mm duct spacing",
+     "note": "It holds the armour wires so that the sea cannot pull the cable out."
+    },
+    {
+     "name": "Cable joint",
+     "size": "about 0.5 m long (estimate)",
+     "note": "It connects the submarine cable to the land cable."
+    },
+    {
+     "name": "Earth rods",
+     "size": "two; 125 mm above the floor",
+     "note": "They give an earth for the power in the cable."
+    },
+    {
+     "name": "Anchor irons",
+     "size": "four or more, on the walls",
+     "note": "Crews attach pulling gear to them."
+    },
+    {
+     "name": "Landward ducts",
+     "size": "two shown, 1.3 m apart",
+     "note": "The land cable goes to the landing station through these ducts."
+    },
+    {
+     "name": "Sump",
+     "size": "0.3 x 0.3 x 0.3 m",
+     "note": "Water collects here so that a pump can remove it."
+    },
+    {
+     "name": "Base slab",
+     "size": "3.5 x 2.5 x 0.25 m (thickness estimate)",
+     "note": "It supports the chamber."
+    }
+   ],
+   "source": [
+    "https://the-eis.com/elibrary/sites/default/files/downloads/literature/2171_EIA_Alcatel%20Submarine%20Networks_Equiano%20Submarine%20Fibre%20Optic%20Cable%20System%20to%20be%20landed%20at%20Swakopmund.pdf",
+    "https://www.erm.com/contentassets/8d063ffcf00d41d5b7ec2ae84d68b10c/1-metiss-final-eia-report.pdf",
+    "https://r11.emb.gov.ph/wp-content/uploads/2023/07/PDS-APRICOT.pdf"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "duct_manhole",
+   "name": "Telecom manhole and duct bank",
+   "tier": "underground",
+   "dims": {
+    "w": 2.692,
+    "h": 2.108,
+    "d": 1.473
+   },
+   "axis": "y",
+   "basis": "University of Michigan 8 x 4 x 6 ft precast manhole. Sizes are outside sizes without the cover neck. The duct is UK type 54D.",
+   "parts": [
+    {
+     "name": "Frame and cover",
+     "size": "opening 0.686 m; 0.254 m high",
+     "note": "It gives access from the street and carries traffic."
+    },
+    {
+     "name": "Grade ring",
+     "size": "inner diameter 0.991 m",
+     "note": "It brings the cover level with the street."
+    },
+    {
+     "name": "Roof slab",
+     "size": "0.152 m thick",
+     "note": "It carries the load of highway traffic."
+    },
+    {
+     "name": "Ladder",
+     "size": "2.36 m long, galvanized steel",
+     "note": "A technician climbs down on it."
+    },
+    {
+     "name": "Cable racks",
+     "size": "ten steel racks",
+     "note": "They hold the cables off the floor."
+    },
+    {
+     "name": "Splice closure",
+     "size": "0.485 m long; dome 0.150 m in diameter",
+     "note": "It protects the points where fibers are joined."
+    },
+    {
+     "name": "Fiber cable",
+     "size": "up to 25 mm in diameter for this closure",
+     "note": "It goes from manhole to manhole through the ducts."
+    },
+    {
+     "name": "Duct bank",
+     "size": "plastic ducts, 96.5 mm outside and 90 mm inside",
+     "note": "It protects the cables between manholes."
+    },
+    {
+     "name": "Copper ground bars",
+     "size": "two on the walls (size not published)",
+     "note": "They connect metal parts to earth."
+    },
+    {
+     "name": "Concrete walls",
+     "size": "0.127 m thick; 2.44 x 1.22 x 1.83 m inside",
+     "note": "They hold the soil back."
+    },
+    {
+     "name": "Floor slab with sump",
+     "size": "0.127 m thick",
+     "note": "Water collects in the sump for a portable pump."
+    },
+    {
+     "name": "Compacted base",
+     "size": "0.305 m thick",
+     "note": "It stops the manhole from sinking."
+    }
+   ],
+   "source": [
+    "https://umaec.umich.edu/for.archs/details/Electrical/26054307%20-%208x4x6%20PRE-CAST%20TELECOMMUNICATIONS%20MANHOLE.pdf",
+    "https://www.millsltd.com/duct-54-fittings-grey-965mm-od-uqyxsq/duct-pvc-grey-965mm-od-pack-of-115-x-6-metre-lengths-duct-54",
+    "https://assets.unilogcorp.com/267/ITEM/DOC/FOSC_A15558_000_Specification_Sheet.pdf"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "id": "splice_closure",
+   "name": "Fiber splice closure",
+   "tier": "underground",
+   "dims": {
+    "w": 0.205,
+    "h": 0.485,
+    "d": 0.205
+   },
+   "axis": "y",
+   "basis": "FOSC 450 A4 dome closure. It works on poles, in pedestals and underground to a depth of 5 m. This version comes with one tray and has no fiber storage basket.",
+   "parts": [
+    {
+     "name": "Dome",
+     "size": "diameter 150 mm; total length 485 mm",
+     "note": "It covers the splices and keeps water out."
+    },
+    {
+     "name": "Splice trays",
+     "size": "24 splices on each tray; not more than 96 single splices",
+     "note": "Hinged trays hold each joined fiber in a slot."
+    },
+    {
+     "name": "Splice protectors",
+     "size": "about 60 mm long (typical)",
+     "note": "A small sleeve makes each joint stiff."
+    },
+    {
+     "name": "O-ring",
+     "size": "fits the 150 mm dome",
+     "note": "It makes the seal between dome and base."
+    },
+    {
+     "name": "Clamp",
+     "size": "diameter 205 mm",
+     "note": "It pushes the dome against the base."
+    },
+    {
+     "name": "Base with cable ports",
+     "size": "about 150 mm in diameter (estimate)",
+     "note": "The cables go in at one end only."
+    },
+    {
+     "name": "Gel cable seals",
+     "size": "in the four round ports of the base (size not published)",
+     "note": "Compressed gel closes the space around each cable."
+    },
+    {
+     "name": "Test valve",
+     "size": "small valve in the base",
+     "note": "Air pressure through this valve shows a leak."
+    },
+    {
+     "name": "Main cables",
+     "size": "up to 25 mm in diameter",
+     "note": "They bring the fibers to the closure."
+    }
+   ],
+   "source": [
+    "https://assets.unilogcorp.com/267/ITEM/DOC/FOSC_A15558_000_Specification_Sheet.pdf"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "id": "rack_42u",
+   "name": "Server rack, 42U",
+   "tier": "interior",
+   "dims": {
+    "w": 0.6,
+    "h": 1.991,
+    "d": 1.07
+   },
+   "axis": "z",
+   "basis": "APC NetShelter SX AR3100. Weight 125 kg empty. It can hold 1,700 kg when it stands still.",
+   "parts": [
+    {
+     "name": "Front door",
+     "size": "about 0.6 x 1.9 m, 16 gauge steel",
+     "note": "Holes in the door let cold air in."
+    },
+    {
+     "name": "Front mounting rails",
+     "size": "42U; 1U is 44.45 mm",
+     "note": "Servers attach to these 19 inch rails."
+    },
+    {
+     "name": "Servers",
+     "size": "up to 42 units of 1U",
+     "note": "They do the computing work."
+    },
+    {
+     "name": "Top switch",
+     "size": "1U, 44.45 mm high (typical)",
+     "note": "It connects all the servers in the rack to the network."
+    },
+    {
+     "name": "Side panels",
+     "size": "about 1.0 x 1.9 m, 18 gauge steel",
+     "note": "They stop hot air from going back to the front."
+    },
+    {
+     "name": "Frame posts",
+     "size": "16 gauge steel, 1.991 m total height",
+     "note": "They carry the weight."
+    },
+    {
+     "name": "Rear mounting rails",
+     "size": "191 to 915 mm behind the front rails",
+     "note": "They hold the back of each server."
+    },
+    {
+     "name": "Power strips",
+     "size": "about 1.8 m long (typical)",
+     "note": "They give power to each server."
+    },
+    {
+     "name": "Rear door",
+     "size": "about 0.6 x 1.9 m, 18 gauge steel",
+     "note": "Hot air goes out through it."
+    },
+    {
+     "name": "Roof",
+     "size": "0.6 x 1.07 m, 18 gauge steel",
+     "note": "Cables go through its openings."
+    },
+    {
+     "name": "Casters and levelling feet",
+     "size": "four of each",
+     "note": "They move the rack and then hold it level."
+    }
+   ],
+   "source": [
+    "https://mana-ups.com/wp-content/uploads/2021/05/NetShelter-SX-Enclosures_AR3100-Datasheet.pdf"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "id": "server_2u",
+   "name": "Rack server, 2U",
+   "tier": "interior",
+   "dims": {
+    "w": 0.448,
+    "h": 0.0875,
+    "d": 0.727
+   },
+   "axis": "y",
+   "basis": "HPE ProLiant DL380 Gen11 with 2.5 inch drives, 33 kg maximum. Part sizes come from the related open standards or from equivalent parts. A 1U server has one half of the height.",
+   "parts": [
+    {
+     "name": "Top cover",
+     "size": "0.448 m wide (length estimate 0.6 m)",
+     "note": "It closes the case and guides the air."
+    },
+    {
+     "name": "Air baffle",
+     "size": "about 0.40 x 0.25 m (estimate)",
+     "note": "It sends the air through the heat sinks."
+    },
+    {
+     "name": "Heat sinks",
+     "size": "two, 118 x 78 x 64 mm (equivalent 2U part)",
+     "note": "They move heat from the processors to the air."
+    },
+    {
+     "name": "Processors",
+     "size": "two, 77.5 x 56.5 mm",
+     "note": "They run the programs."
+    },
+    {
+     "name": "Memory modules",
+     "size": "32, each 133.35 x 31.25 mm",
+     "note": "They hold the data that the processors use now."
+    },
+    {
+     "name": "Expansion risers",
+     "size": "two or three",
+     "note": "They hold network and graphics cards."
+    },
+    {
+     "name": "Fans",
+     "size": "four or six, about 60 x 60 x 38 mm (typical)",
+     "note": "They pull cold air through the server."
+    },
+    {
+     "name": "System board",
+     "size": "about 0.42 x 0.43 m (estimate)",
+     "note": "It connects all the parts."
+    },
+    {
+     "name": "Drives",
+     "size": "eight or more, 69.85 x 100.45 x 15 mm each",
+     "note": "They keep the data when the power is off."
+    },
+    {
+     "name": "Power supplies",
+     "size": "two, about 73.5 x 40 x 185 mm (open standard size)",
+     "note": "One can fail and the server continues to run."
+    },
+    {
+     "name": "Chassis",
+     "size": "0.448 x 0.0875 x 0.727 m",
+     "note": "It holds the parts and slides into the rack."
+    }
+   ],
+   "source": [
+    "https://cdn.blueally.com/servercomputeworks/datasheets/gen11-servers/hpe_proliant_dl380_gen11-quickspecs.pdf",
+    "https://www.dynatron.co/product-page/s2",
+    "https://www.intel.com/content/www/us/en/products/sku/232378/intel-xeon-silver-4416-processor-37-5m-cache-2-00-ghz/specifications.html",
+    "https://www.micron.com/content/dam/micron/global/public/products/memory/dram-modules/broad-product/dram-module-reference-guide.pdf",
+    "https://members.snia.org/document/dl/25851",
+    "https://www.opencompute.org/documents/m-crps-r1-v1p0-rc4-pdf/",
+    "https://en.wikipedia.org/wiki/LGA_4677"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "id": "data_hall",
+   "name": "Data hall, large scale",
+   "tier": "surface",
+   "dims": {
+    "w": 48.77,
+    "h": 4.27,
+    "d": 59.44
+   },
+   "axis": "y",
+   "basis": "Derived from an Open Compute article: 52 steel frames of 12 x 40 ft in a 4 x 13 grid with a 15 ft pitch, and 14 ft wall panels. The size is the rack area only, not the building.",
+   "parts": [
+    {
+     "name": "Roof",
+     "size": "about 49 x 59 m (derived)",
+     "note": "It carries weather and equipment loads."
+    },
+    {
+     "name": "Ceiling panels",
+     "size": "3.66 m wide",
+     "note": "They close the cold aisle at the top."
+    },
+    {
+     "name": "Steel frames",
+     "size": "52 frames of 3.66 x 12.19 m",
+     "note": "Each frame arrives with trays, power and lights in position."
+    },
+    {
+     "name": "Cable trays",
+     "size": "on the frames (size not published)",
+     "note": "They carry fiber and copper cables above the racks."
+    },
+    {
+     "name": "Power busways",
+     "size": "on the frames (size not published)",
+     "note": "They carry electric power along each row."
+    },
+    {
+     "name": "Containment panels",
+     "size": "4.27 m high; not more than 2.44 m wide",
+     "note": "They keep hot air and cold air apart."
+    },
+    {
+     "name": "Server racks",
+     "size": "about 0.6 x 2.0 x 1.07 m each (42U rack)",
+     "note": "They hold the servers in long rows."
+    },
+    {
+     "name": "Cold aisle",
+     "size": "18.3 m long, with 3.05 m of free space at each end",
+     "note": "Cold air comes in here at the front of the racks."
+    },
+    {
+     "name": "Hot aisle",
+     "size": "0.91 m wide",
+     "note": "Hot air goes out here behind the racks."
+    },
+    {
+     "name": "Concrete slab",
+     "size": "about 49 x 59 m (derived)",
+     "note": "The racks and frames stand on it."
+    }
+   ],
+   "source": [
+    "https://opencompute.org/news/faster-leaner-smarter-better-data-centers",
+    "https://mana-ups.com/wp-content/uploads/2021/05/NetShelter-SX-Enclosures_AR3100-Datasheet.pdf"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "cell_site",
+   "name": "Cell site, 3 sectors on a monopole",
+   "tier": "surface",
+   "dims": {
+    "w": 3.6,
+    "h": 30.48,
+    "d": 3.6
+   },
+   "axis": "y",
+   "basis": "Sabre 100 ft monopole in Old Lyme, Connecticut: 18 sides and three sections. The 2016 design for that pole has six panel antennas and three radio units. This model shows one antenna for each sector. The 3.6 m head width is an estimate from 5 ft arms. The sizes of the antennas, radio units and cabinet come from other data sheets, and the microwave dish is not on that site.",
+   "parts": [
+    {
+     "name": "Lightning rod",
+     "size": "about 1.5 m high (estimate)",
+     "note": "It takes a lightning strike to the earth."
+    },
+    {
+     "name": "Panel antennas",
+     "size": "three, 1.851 x 0.301 x 0.180 m",
+     "note": "Each one covers one third of the circle."
+    },
+    {
+     "name": "Remote radio units",
+     "size": "three, 0.351 x 0.298 x 0.138 m",
+     "note": "They change data into radio signals near the antennas."
+    },
+    {
+     "name": "Antenna arms",
+     "size": "three, 1.52 m long",
+     "note": "They hold the antennas away from the pole."
+    },
+    {
+     "name": "Microwave dish",
+     "size": "diameter 0.6 m",
+     "note": "It connects the site by radio when there is no fiber."
+    },
+    {
+     "name": "Top pole section",
+     "size": "7.32 m long; 0.533 to 0.637 m across",
+     "note": "It has a flange joint at its lower end."
+    },
+    {
+     "name": "Middle pole section",
+     "size": "7.92 m long; 0.637 to 0.749 m across",
+     "note": "It slides down on the bottom section."
+    },
+    {
+     "name": "Bottom pole section",
+     "size": "16.23 m long; 0.721 to 0.951 m across",
+     "note": "It carries the full load."
+    },
+    {
+     "name": "Fiber and power cables",
+     "size": "inside the pole; fiber cable 32 mm",
+     "note": "They connect the radios to the cabinet."
+    },
+    {
+     "name": "Equipment cabinet",
+     "size": "0.70 x 1.45 x 0.70 m; 180 kg",
+     "note": "It holds the base station and the power supply."
+    },
+    {
+     "name": "Base plate and anchor bolts",
+     "size": "plate 57 mm thick, about 1.3 m wide (estimate); eight 57 mm bolts on a 1.10 m circle",
+     "note": "They hold the pole on the foundation."
+    },
+    {
+     "name": "Concrete foundation",
+     "size": "pad 5.18 x 5.18 x 0.46 m; pier 1.68 x 1.68 x 1.52 m",
+     "note": "Its weight stops the pole from falling."
+    }
+   ],
+   "source": [
+    "https://portal.ct.gov/-/media/CSC/2_EMS-medialibrary/Old_Lyme/ButtonballRd/T-MOBILE/emtmobile105161003conditiondocumentscompletionltrbuttonballrdpdf.pdf",
+    "https://shop.partfiniti.com/files/index/download/file/2062146",
+    "https://www.motorolasolutions.com/content/dam/msi/docs/business/solutions/business_solutions/mission_critical_communications/lte_for_government_and_public_safety/_documents/_static_files/rbs_6000_series_product_spec_sheet_1104-1.pdf",
+    "http://resources.tessco.com/attachments/582216_CommScope_VHLP2-11W-6WH_A.pdf"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "panel_antenna",
+   "name": "Sector panel antenna",
+   "tier": "air",
+   "dims": {
+    "w": 0.301,
+    "h": 1.851,
+    "d": 0.18
+   },
+   "axis": "z",
+   "basis": "CommScope SBNHH-1D65B, 18.4 kg, 65 degree beam.",
+   "parts": [
+    {
+     "name": "Radome",
+     "size": "1.851 x 0.301 x 0.180 m, fibreglass",
+     "note": "This cover lets radio waves through and keeps rain out."
+    },
+    {
+     "name": "High-band radiators",
+     "size": "about 60 mm wide (estimate)",
+     "note": "They send and receive the short waves."
+    },
+    {
+     "name": "Low-band radiators",
+     "size": "about 150 mm wide (estimate)",
+     "note": "They send and receive the long waves."
+    },
+    {
+     "name": "Reflector",
+     "size": "about 1.8 x 0.28 m, aluminum (estimate)",
+     "note": "It sends the energy forward."
+    },
+    {
+     "name": "Phase shifters",
+     "size": "behind the reflector (size not published)",
+     "note": "They tilt the beam down without a mechanical movement."
+    },
+    {
+     "name": "Tilt motor unit",
+     "size": "behind the reflector (size not published)",
+     "note": "An engineer changes the beam tilt from a remote office."
+    },
+    {
+     "name": "Connectors",
+     "size": "at the bottom",
+     "note": "Cables from the radio unit attach here."
+    },
+    {
+     "name": "Mounting brackets",
+     "size": "for pipes of 60 to 115 mm; 6 kg",
+     "note": "They hold the antenna on the pipe."
+    }
+   ],
+   "source": [
+    "https://shop.partfiniti.com/files/index/download/file/2062146"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "id": "street_cabinet",
+   "name": "Street cabinet, fiber to the cabinet",
+   "tier": "surface",
+   "dims": {
+    "w": 1.2,
+    "h": 1.6,
+    "d": 0.45
+   },
+   "axis": "z",
+   "basis": "Openreach broadband cabinet from two council planning documents. The documents give only the outer size. All inner sizes are estimates.",
+   "parts": [
+    {
+     "name": "Doors",
+     "size": "two, about 0.6 x 1.4 m (estimate)",
+     "note": "They lock and keep rain and dust out."
+    },
+    {
+     "name": "Heat exchanger and fans",
+     "size": "about 0.4 x 0.6 m (estimate)",
+     "note": "They cool the equipment."
+    },
+    {
+     "name": "Line card shelf",
+     "size": "19 inch shelf, about 0.48 m wide (typical)",
+     "note": "It changes light from the fiber into signals for copper lines."
+    },
+    {
+     "name": "Fiber tray",
+     "size": "about 0.48 x 0.04 m (estimate)",
+     "note": "The fiber from the exchange ends here."
+    },
+    {
+     "name": "Copper connection blocks",
+     "size": "about 0.3 x 0.8 m (estimate)",
+     "note": "They connect the lines that go to the homes."
+    },
+    {
+     "name": "Power unit",
+     "size": "about 0.48 x 0.09 m (estimate)",
+     "note": "It changes mains power to 48 V."
+    },
+    {
+     "name": "Batteries",
+     "size": "four, about 0.2 m long each (estimate)",
+     "note": "They keep the lines on when mains power fails."
+    },
+    {
+     "name": "Steel case",
+     "size": "1.20 x 1.60 x 0.45 m",
+     "note": "It protects the equipment in the street."
+    },
+    {
+     "name": "Plinth",
+     "size": "about 1.2 x 0.15 x 0.45 m (estimate)",
+     "note": "Ducts come up through this base."
+    }
+   ],
+   "source": [
+    "https://camdocs.camden.gov.uk/CMWebDrawer/Record/3084072/file/document",
+    "https://www.dundeecity.gov.uk/reports/plan_apps/11-00138-FUL.pdf"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "earth_station",
+   "name": "Satellite earth station, 13.1 m Cassegrain",
+   "tier": "surface",
+   "dims": {
+    "w": 13.208,
+    "h": 13.825,
+    "d": 11.98
+   },
+   "axis": "z",
+   "basis": "CPI 13.1 m antenna, kingpost pedestal, dish at the horizon. Height is above the concrete, to the top of the truss (derived: axis at 7.087 m, truss tip 0.349 m above the concrete). The top of the dish rim is at 13.69 m. The maximum height is 15.064 m when the dish turns up. Depth and some part sizes are scaled from the maker drawing.",
+   "parts": [
+    {
+     "name": "Strut apex",
+     "size": "6.603 m from the elevation axis",
+     "note": "The support struts come together here."
+    },
+    {
+     "name": "Subreflector",
+     "size": "about 1.6 m in diameter (scaled from drawing)",
+     "note": "It sends the waves from the main dish back to the feed."
+    },
+    {
+     "name": "Support struts",
+     "size": "about 5 m long (scaled from drawing)",
+     "note": "They hold the subreflector in front of the dish."
+    },
+    {
+     "name": "Feed horn",
+     "size": "about 0.5 m in diameter and 1.5 m long (scaled from drawing)",
+     "note": "It collects the waves from the subreflector."
+    },
+    {
+     "name": "Main reflector panels",
+     "size": "36 or 50 aluminum panels; dish 13.1 m in diameter",
+     "note": "They collect the weak signal from the satellite."
+    },
+    {
+     "name": "Truss frame",
+     "size": "galvanized steel, behind the panels",
+     "note": "It keeps the shape of the dish correct in wind."
+    },
+    {
+     "name": "Hub",
+     "size": "2.26 m in diameter; 1.22 m deep",
+     "note": "It holds the feed and the radio equipment."
+    },
+    {
+     "name": "Elevation jackscrew",
+     "size": "turns the dish from 0 to 90 degrees",
+     "note": "It points the dish up or down."
+    },
+    {
+     "name": "Rotating platform",
+     "size": "about 3.5 m long (scaled from drawing)",
+     "note": "Technicians reach the hub from here."
+    },
+    {
+     "name": "Kingpost pedestal",
+     "size": "about 1.2 m wide and 5.5 m high (scaled from drawing)",
+     "note": "It carries the 11.3 t reflector."
+    },
+    {
+     "name": "Azimuth drive",
+     "size": "180 degrees in three segments",
+     "note": "It turns the dish left or right."
+    },
+    {
+     "name": "Concrete foundation",
+     "size": "9.14 x 9.14 x 0.61 m",
+     "note": "It keeps the dish stable."
+    }
+   ],
+   "source": [
+    "https://www.cpii.com/docs/datasheets/498/13.1%20Meter%20Turning%20Head%20Antenna%2009-2023.pdf"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "id": "geo_satellite",
+   "name": "Geostationary communications satellite",
+   "tier": "orbit",
+   "dims": {
+    "w": 40.0,
+    "h": 7.1,
+    "d": 2.8
+   },
+   "axis": "y",
+   "basis": "Alphasat (Alphabus platform), 6,650 kg at launch. Width is the full span of the solar wings. The body is 7.1 x 2.5 x 2.8 m. The 11 m reflector goes out past the depth given here. This is a very large example.",
+   "parts": [
+    {
+     "name": "Reflector antenna",
+     "size": "diameter 11 m (ESA); a different source gives 12 m",
+     "note": "It makes many small beams on the Earth."
+    },
+    {
+     "name": "Antenna module",
+     "size": "top deck, about 2.8 x 2.5 m",
+     "note": "It points at the Earth and holds the antennas."
+    },
+    {
+     "name": "Feed array",
+     "size": "about 2 m wide (estimate)",
+     "note": "It sends the radio signals to the reflector."
+    },
+    {
+     "name": "Repeater module",
+     "size": "two halves, about 3 m high (estimate)",
+     "note": "It receives, amplifies and returns the signals."
+    },
+    {
+     "name": "Radiator panels",
+     "size": "north and south sides of the body",
+     "note": "They send waste heat into space."
+    },
+    {
+     "name": "Solar wings",
+     "size": "two wings of four panels; 10 m2 each panel",
+     "note": "They make 12 kW of power at the end of life."
+    },
+    {
+     "name": "Battery",
+     "size": "one or two lithium-ion units (size not published)",
+     "note": "It gives power when the Earth hides the Sun."
+    },
+    {
+     "name": "Central tube",
+     "size": "diameter 1.6 m",
+     "note": "It carries the launch loads and holds the tanks."
+    },
+    {
+     "name": "Propellant tanks",
+     "size": "two; 4,200 kg maximum in total",
+     "note": "They hold the fuel for 15 years."
+    },
+    {
+     "name": "Service module",
+     "size": "section 2.80 x 2.49 m",
+     "note": "It holds power, control and propulsion equipment."
+    },
+    {
+     "name": "Plasma thrusters",
+     "size": "four",
+     "note": "They keep the satellite in its position with little fuel."
+    },
+    {
+     "name": "Apogee engine",
+     "size": "one, 400 to 500 N",
+     "note": "It moves the satellite to its final orbit."
+    }
+   ],
+   "source": [
+    "https://www.esa.int/Space_in_Member_States/Germany/Alphasat_Die_Fakten",
+    "http://www.dxsatcs.com/sites/default/files/ka%20band/druzice/Alphasat-25e/Alphasat%20-%20eoPortal%20Directory%20-%20Satellite%20Missions.pdf"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "id": "nav_satellite",
+   "name": "Navigation satellite",
+   "tier": "orbit",
+   "dims": {
+    "w": 14.67,
+    "h": 1.1,
+    "d": 2.53
+   },
+   "axis": "y",
+   "basis": "Galileo FOC satellite, about 733 kg. Width is the full span of the solar wings. The body is 2.53 x 1.20 x 1.10 m. The orbit is 23,222 km high.",
+   "parts": [
+    {
+     "name": "L-band antenna",
+     "size": "about 1.2 m wide (estimate)",
+     "note": "It sends the navigation signals to the Earth."
+    },
+    {
+     "name": "Search and rescue antenna",
+     "size": "smaller, next to the L-band antenna (size not published)",
+     "note": "It receives distress signals from beacons."
+    },
+    {
+     "name": "Laser retroreflector",
+     "size": "small panel of corner cubes",
+     "note": "It returns laser light so that ground stations can measure the distance."
+    },
+    {
+     "name": "C-band antenna",
+     "size": "small antenna (size not published)",
+     "note": "It receives the mission data from the ground."
+    },
+    {
+     "name": "Hydrogen maser clocks",
+     "size": "two",
+     "note": "The master clock is accurate to 0.45 ns in 12 hours."
+    },
+    {
+     "name": "Rubidium clocks",
+     "size": "two",
+     "note": "They are the spare clocks."
+    },
+    {
+     "name": "Signal generator",
+     "size": "box on an inner panel (size not published)",
+     "note": "It makes the navigation signals from the clock signal."
+    },
+    {
+     "name": "Body",
+     "size": "2.53 x 1.20 x 1.10 m",
+     "note": "It holds all the units."
+    },
+    {
+     "name": "Solar wings",
+     "size": "two, 5.000 x 1.082 m each",
+     "note": "They make 1.9 kW of power."
+    },
+    {
+     "name": "Solar array drive",
+     "size": "one on each side",
+     "note": "It turns the wings to the Sun."
+    },
+    {
+     "name": "Reaction wheels",
+     "size": "inside the body (size not published)",
+     "note": "They turn the satellite without fuel."
+    },
+    {
+     "name": "S-band antennas",
+     "size": "two",
+     "note": "They receive commands and send health data."
+    }
+   ],
+   "source": [
+    "https://www.esa.int/Applications/Satellite_navigation/Galileo/Facts_and_figures",
+    "https://www.gsc-europa.eu/support-to-developers/galileo-satellite-metadata",
+    "https://gssc.esa.int/navipedia/index.php?title=GALILEO_Space_Segment",
+    "https://igs.org/mgex/constellations/"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "id": "leo_satellite",
+   "name": "Flat-panel LEO broadband satellite (generic)",
+   "tier": "orbit",
+   "dims": {
+    "w": 30.0,
+    "h": 0.2,
+    "d": 4.1
+   },
+   "axis": "y",
+   "basis": "Sizes from the public filing for the Starlink V2 Mini type, 800 kg. The 30 m span is a press figure. The 0.20 m body thickness is an estimate because no source gives it.",
+   "parts": [
+    {
+     "name": "Solar arrays",
+     "size": "two, 12.8 x 4.1 m each",
+     "note": "They make the electric power."
+    },
+    {
+     "name": "Battery",
+     "size": "inside the body (size not published)",
+     "note": "It gives power in the shadow of the Earth."
+    },
+    {
+     "name": "Star tracker",
+     "size": "small camera (size not published)",
+     "note": "It finds the direction of the satellite from the stars."
+    },
+    {
+     "name": "Reaction wheels",
+     "size": "four",
+     "note": "They turn the satellite without fuel."
+    },
+    {
+     "name": "Body panel",
+     "size": "4.1 x 2.7 m",
+     "note": "The flat shape lets many satellites stack in one rocket."
+    },
+    {
+     "name": "Laser terminals",
+     "size": "three, up to 200 Gbps",
+     "note": "They send data to other satellites by light."
+    },
+    {
+     "name": "Argon thruster",
+     "size": "one or more (size not published)",
+     "note": "It raises the orbit and brings the satellite down at the end."
+    },
+    {
+     "name": "Gateway antennas",
+     "size": "three, Ka-band and E-band",
+     "note": "They connect to the large ground stations."
+    },
+    {
+     "name": "User phased arrays",
+     "size": "five flat antennas, Ku-band",
+     "note": "They point beams at users without moving parts."
+    }
+   ],
+   "source": [
+    "https://planet4589.org/astro/starsim/papers/StarGen2.pdf",
+    "https://web.archive.org/web/2025/https://www.starlink.com/technology",
+    "https://spaceflightnow.com/2023/02/26/spacex-unveils-first-batch-of-larger-upgraded-starlink-satellites/"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "generator",
+   "name": "Diesel generator set, 2 MW class",
+   "tier": "surface",
+   "dims": {
+    "w": 6.761,
+    "h": 2.997,
+    "d": 2.339
+   },
+   "axis": "x",
+   "basis": "Cat 3516C, 60 Hz, 2,000 to 2,500 kW standby. Length is the minimum in the range of 6.761 to 7.019 m. Dry weight is 16.3 to 17.6 t. All inner sizes are estimates.",
+   "parts": [
+    {
+     "name": "Radiator",
+     "size": "about 2.3 x 2.9 x 0.6 m (estimate)",
+     "note": "It cools the engine water."
+    },
+    {
+     "name": "Fan",
+     "size": "about 1.9 m in diameter (estimate)",
+     "note": "It pushes air through the radiator."
+    },
+    {
+     "name": "Air cleaners",
+     "size": "two or four, about 0.5 m each (estimate)",
+     "note": "They keep dust out of the engine."
+    },
+    {
+     "name": "Turbochargers and exhaust outlet",
+     "size": "on top of the engine (size not published)",
+     "note": "They use exhaust gas to push more air into the engine."
+    },
+    {
+     "name": "Diesel engine",
+     "size": "V-16, 78 liters; about 3.2 m long (estimate)",
+     "note": "It burns fuel and turns the shaft at 1,800 rpm."
+    },
+    {
+     "name": "Electric starter",
+     "size": "on the side of the engine",
+     "note": "It starts the engine from batteries in seconds."
+    },
+    {
+     "name": "Coupling",
+     "size": "between engine and alternator",
+     "note": "It connects the two shafts."
+    },
+    {
+     "name": "Alternator",
+     "size": "about 2.0 m long and 1.6 m high (estimate)",
+     "note": "It changes rotation into electric power."
+    },
+    {
+     "name": "Control panel",
+     "size": "about 0.6 x 0.8 m (estimate)",
+     "note": "It starts, stops and protects the set."
+    },
+    {
+     "name": "Base rails",
+     "size": "full length of the set",
+     "note": "They hold the engine and the alternator in line."
+    }
+   ],
+   "source": [
+    "https://www.cat.com/en_ID/products/new/power-systems/electric-power/diesel-generator-sets/1000028912.html"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "id": "ups",
+   "name": "Uninterruptible power supply, 1 MW",
+   "tier": "interior",
+   "dims": {
+    "w": 3.6,
+    "h": 1.97,
+    "d": 0.9
+   },
+   "axis": "x",
+   "basis": "Schneider Galaxy VX 1,000 kW with a 1,250 kW input and output cabinet, 2,780 kg. The battery is not in this size.",
+   "parts": [
+    {
+     "name": "Input and output cabinet",
+     "size": "1.20 x 1.97 x 0.90 m; 620 kg",
+     "note": "The mains cables come in and the load cables go out here."
+    },
+    {
+     "name": "Static bypass switch",
+     "size": "inside the first cabinet (size not published)",
+     "note": "It sends mains power directly to the load if the unit fails."
+    },
+    {
+     "name": "Display",
+     "size": "about 0.2 m wide (estimate)",
+     "note": "It shows the condition of the unit."
+    },
+    {
+     "name": "Power cabinet 1",
+     "size": "0.60 x 1.97 x 0.90 m; 540 kg; 250 kW",
+     "note": "It changes the mains power to clean power."
+    },
+    {
+     "name": "Power cabinet 2",
+     "size": "0.60 x 1.97 x 0.90 m; 540 kg; 250 kW",
+     "note": "It shares the load with the other cabinets."
+    },
+    {
+     "name": "Power cabinet 3",
+     "size": "0.60 x 1.97 x 0.90 m; 540 kg; 250 kW",
+     "note": "It shares the load with the other cabinets."
+    },
+    {
+     "name": "Power cabinet 4",
+     "size": "0.60 x 1.97 x 0.90 m; 540 kg; 250 kW",
+     "note": "It shares the load with the other cabinets."
+    },
+    {
+     "name": "Battery cabinets",
+     "size": "separate; about 0.6 to 1.0 m wide each (typical)",
+     "note": "They hold the load for the minutes until the generator starts."
+    }
+   ],
+   "source": [
+    "https://productinfo.se.com/galaxyvx_ul/5968bd3b46e0fb0001f24e08/990-5451E%20Technical%20Specifications%20480%20V/English/990-5451L_EN.pdf"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "id": "chiller",
+   "name": "Water-cooled centrifugal chiller, 500 ton",
+   "tier": "interior",
+   "dims": {
+    "w": 4.359,
+    "h": 2.13,
+    "d": 1.88
+   },
+   "axis": "y",
+   "basis": "Carrier 19XR, 1,758 kW of cooling, 8.4 t in operation. The catalogue gives only the full size. All inner sizes are estimates.",
+   "parts": [
+    {
+     "name": "Motor",
+     "size": "about 0.9 m long (estimate)",
+     "note": "It turns the compressor."
+    },
+    {
+     "name": "Centrifugal compressor",
+     "size": "about 0.9 m in diameter (estimate)",
+     "note": "It pushes the refrigerant gas to a high pressure."
+    },
+    {
+     "name": "Suction pipe",
+     "size": "about 0.4 m in diameter (estimate)",
+     "note": "It takes gas from the evaporator to the compressor."
+    },
+    {
+     "name": "Starter or speed drive",
+     "size": "cabinet on the unit or on the floor",
+     "note": "It controls the motor."
+    },
+    {
+     "name": "Control panel",
+     "size": "about 0.4 m wide (estimate)",
+     "note": "It keeps the water temperature correct."
+    },
+    {
+     "name": "Condenser",
+     "size": "shell about 0.8 m in diameter and 3.7 m long (estimate)",
+     "note": "It gives the heat to the cooling tower water."
+    },
+    {
+     "name": "Economizer",
+     "size": "about 0.5 m in diameter (estimate; two-stage units)",
+     "note": "It makes the compressor cycle more efficient."
+    },
+    {
+     "name": "Evaporator",
+     "size": "shell about 0.9 m in diameter and 3.7 m long (estimate)",
+     "note": "It makes the cold water for the data hall."
+    },
+    {
+     "name": "Waterboxes",
+     "size": "one at each end of each shell",
+     "note": "They send the water through the tubes two times."
+    },
+    {
+     "name": "Water connections",
+     "size": "200 mm pipes",
+     "note": "They connect the chiller to the building pipes."
+    },
+    {
+     "name": "Feet",
+     "size": "four (size not published)",
+     "note": "They carry the weight to the floor."
+    }
+   ],
+   "source": [
+    "https://www.carrier.com/commercial/en/hk/media/19XR%20Product%20Catalog_as%20of%20202503_tcm173-231622.pdf"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "id": "cooling_tower",
+   "name": "Cooling tower, crossflow",
+   "tier": "surface",
+   "dims": {
+    "w": 5.537,
+    "h": 3.638,
+    "d": 2.559
+   },
+   "axis": "y",
+   "basis": "Marley NC8403, one cell, 7.2 t in operation. The height is with the fan guard. A tall fan cylinder raises the height to 5.010 m.",
+   "parts": [
+    {
+     "name": "Fan guard",
+     "size": "a little wider than the fan",
+     "note": "It keeps people and birds away from the fan."
+    },
+    {
+     "name": "Fan",
+     "size": "diameter 2.13 m, aluminum blades",
+     "note": "It pulls air up through the tower."
+    },
+    {
+     "name": "Fan cylinder",
+     "size": "inner diameter a little more than 2.13 m",
+     "note": "It guides the air around the fan."
+    },
+    {
+     "name": "Gear drive and motor",
+     "size": "2.2 to 30 kW; below the fan",
+     "note": "They turn the fan slowly."
+    },
+    {
+     "name": "Hot water basins",
+     "size": "two, one above each fill bank",
+     "note": "Hot water falls through nozzles in the floor of each basin."
+    },
+    {
+     "name": "Drift eliminators",
+     "size": "plastic, behind the fill",
+     "note": "They catch water drops before the air goes out."
+    },
+    {
+     "name": "Fill with louvers",
+     "size": "two banks; plastic sheets 0.38 mm thick",
+     "note": "The water makes a thin film here and becomes cooler."
+    },
+    {
+     "name": "Casing",
+     "size": "galvanized steel; 5.537 x 2.559 m in plan",
+     "note": "It closes two sides of the tower."
+    },
+    {
+     "name": "Access door",
+     "size": "about 0.8 x 1.1 m (scaled from drawing)",
+     "note": "A technician goes in for maintenance."
+    },
+    {
+     "name": "Cold water basin",
+     "size": "full plan size; about 0.8 m high (scaled from drawing)",
+     "note": "It collects the cooled water for the pumps."
+    }
+   ],
+   "source": [
+    "http://spxcooling.com/wp-content/uploads/sea_TECH-NC-18.pdf",
+    "https://images.bid-on-equipment.com/prod-documents/5528-NCSteelCoolingTower-0.pdf"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "id": "transformer",
+   "name": "High-voltage power transformer",
+   "tier": "surface",
+   "dims": {
+    "w": 8.23,
+    "h": 7.62,
+    "d": 6.4
+   },
+   "axis": "y",
+   "basis": "DOE typical size for a 230-115 kV, 300 MVA, three-phase unit: 27 ft long, 21 ft wide, 25 ft high, 170 short tons. DOE marks these as estimates. All inner sizes are estimates.",
+   "parts": [
+    {
+     "name": "High-voltage bushings",
+     "size": "three, about 2.5 to 3.5 m high (estimate)",
+     "note": "They take the 230 kV lines through the tank safely."
+    },
+    {
+     "name": "Low-voltage bushings",
+     "size": "three, about 1.5 m high (estimate)",
+     "note": "They take the 115 kV lines out of the tank."
+    },
+    {
+     "name": "Oil conservator",
+     "size": "about 0.8 m in diameter and 3 m long (estimate)",
+     "note": "It gives the oil space when it becomes hot and expands."
+    },
+    {
+     "name": "Gas relay",
+     "size": "small, in the conservator pipe",
+     "note": "It gives an alarm if a fault makes gas in the oil."
+    },
+    {
+     "name": "Tank cover",
+     "size": "about 6 x 2.5 m (estimate)",
+     "note": "It closes the tank and carries the bushings."
+    },
+    {
+     "name": "Copper windings",
+     "size": "three sets, about 1.5 m in diameter (estimate)",
+     "note": "They change the voltage."
+    },
+    {
+     "name": "Steel core",
+     "size": "three legs, about 3 m high (estimate)",
+     "note": "It carries the magnetic field between the windings."
+    },
+    {
+     "name": "Tap changer",
+     "size": "in or on the tank (size not published)",
+     "note": "It adjusts the voltage while the load is on."
+    },
+    {
+     "name": "Tank with oil",
+     "size": "about 6 x 3.5 x 2.5 m (estimate)",
+     "note": "The oil insulates and cools the windings."
+    },
+    {
+     "name": "Radiators and fans",
+     "size": "on the sides, about 3 m high (estimate)",
+     "note": "They move heat from the oil to the air."
+    },
+    {
+     "name": "Control cabinet",
+     "size": "about 1 x 1.5 m (estimate)",
+     "note": "It holds the fan controls and the alarms."
+    }
+   ],
+   "source": [
+    "https://www.energy.gov/sites/default/files/Large%20Power%20Transformer%20Study%20-%20June%202012_0.pdf",
+    "https://docs.nlr.gov/docs/fy26osti/96742.pdf",
+    "https://ieema.org/wp-content/uploads/2020/07/TManual-Chapter-02.pdf"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "home_gateway",
+   "name": "Home fiber gateway (ONT with router)",
+   "tier": "interior",
+   "dims": {
+    "w": 0.176,
+    "h": 0.028,
+    "d": 0.1385
+   },
+   "axis": "y",
+   "basis": "Huawei EchoLife HG8245H, about 500 g, without the antennas. The data sheet gives the outer size, the ports and the antenna gain. The inner layout is typical, not from a teardown.",
+   "parts": [
+    {
+     "name": "Top cover",
+     "size": "176 x 138.5 mm",
+     "note": "It has slots that let the heat out."
+    },
+    {
+     "name": "Wi-Fi antennas",
+     "size": "two, about 0.17 m long (estimate)",
+     "note": "They connect phones and computers by radio."
+    },
+    {
+     "name": "Status lights",
+     "size": "a row at the front",
+     "note": "They show power, fiber and network status."
+    },
+    {
+     "name": "Heat sink",
+     "size": "about 40 mm wide (estimate)",
+     "note": "It cools the main chip."
+    },
+    {
+     "name": "Main chip",
+     "size": "about 20 mm wide (estimate)",
+     "note": "It moves data between fiber, cable and Wi-Fi."
+    },
+    {
+     "name": "Optical module",
+     "size": "about 40 x 15 mm (estimate)",
+     "note": "It changes light into electric signals."
+    },
+    {
+     "name": "Fiber connector",
+     "size": "one SC type port",
+     "note": "The fiber from the street ends here."
+    },
+    {
+     "name": "Network ports",
+     "size": "four Gigabit Ethernet ports and two phone ports",
+     "note": "Cables to computers and telephones go here."
+    },
+    {
+     "name": "Circuit board",
+     "size": "about 160 x 120 mm (estimate)",
+     "note": "It connects all the parts."
+    },
+    {
+     "name": "Bottom case",
+     "size": "176 x 138.5 mm",
+     "note": "It lets you hang the gateway on a wall."
+    }
+   ],
+   "source": [
+    "https://hi-network.com/web/pdf/huawei-echolife-hg8245h-brochure-datasheet.pdf"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "id": "smartphone",
+   "name": "Smartphone, modular",
+   "tier": "interior",
+   "dims": {
+    "w": 0.07583,
+    "h": 0.1616,
+    "d": 0.0096
+   },
+   "axis": "z",
+   "basis": "Fairphone 5, 212 g. The owner can replace most parts, and those names are the real names of spare parts. The core module is not sold as a spare part. The camera makes one area 11.5 mm thick.",
+   "parts": [
+    {
+     "name": "Back cover",
+     "size": "about 161 x 75 mm (derived)",
+     "note": "It comes off by hand without tools."
+    },
+    {
+     "name": "Battery",
+     "size": "about 77 x 60 x 6 mm (reseller data); 4,200 mAh",
+     "note": "It gives power for a day."
+    },
+    {
+     "name": "Main camera",
+     "size": "50 megapixel module (size not published)",
+     "note": "It takes most of the photographs."
+    },
+    {
+     "name": "Ultra-wide camera",
+     "size": "50 megapixel module (size not published)",
+     "note": "It takes photographs with a wide view."
+    },
+    {
+     "name": "Top unit",
+     "size": "about 70 x 30 mm (estimate)",
+     "note": "It holds the card slots, the camera flash and the depth sensor."
+    },
+    {
+     "name": "Front camera",
+     "size": "50 megapixel module (size not published)",
+     "note": "It takes self-portraits and video calls."
+    },
+    {
+     "name": "Earpiece speaker",
+     "size": "small module at the top",
+     "note": "You hear a call through it."
+    },
+    {
+     "name": "Core module",
+     "size": "about 155 x 72 mm (estimate)",
+     "note": "It holds the processor, memory and radios."
+    },
+    {
+     "name": "Loudspeaker",
+     "size": "small module at the bottom",
+     "note": "It plays sound."
+    },
+    {
+     "name": "USB-C port",
+     "size": "small module at the bottom",
+     "note": "It charges the phone and moves data."
+    },
+    {
+     "name": "Screen",
+     "size": "6.46 inch; image about 149 x 68 mm (derived)",
+     "note": "It shows the image and senses your finger."
+    }
+   ],
+   "source": [
+    "https://support.fairphone.com/hc/en-us/articles/18020671537041-Technical-specifications-for-the-Fairphone-5",
+    "https://www.ifixit.com/Device/Fairphone_5",
+    "https://www.fairphone.com/shop/fairphone-5-top-unit-262?color=144",
+    "https://support.fairphone.com/hc/en-us/articles/18744611991825-Replace-spare-parts-on-your-Fairphone-5",
+    "https://www.bechtle.com/de-en/shop/fairphone-5-4200mah-battery--4793737--p"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "id": "hard_disk",
+   "name": "Hard disk drive, 3.5 inch, 1990s",
+   "tier": "interior",
+   "dims": {
+    "w": 0.1016,
+    "h": 0.0256,
+    "d": 0.14615
+   },
+   "axis": "y",
+   "basis": "Seagate Medalist Pro, manual of February 1999, 0.68 kg, 7,200 rpm. The manual prints 26.9 mm in one place, but 1.007 inch and the drawing give 25.6 mm. The manual shows an official exploded view. The manual gives 86 mm for the disc, but its exploded view scales to about 98 mm, so the standard 95 mm is used here.",
+   "parts": [
+    {
+     "name": "Top cover",
+     "size": "about 146 x 102 mm",
+     "note": "It closes the clean chamber."
+    },
+    {
+     "name": "Disc clamp",
+     "size": "about 33 mm in diameter (estimate)",
+     "note": "It holds the discs on the motor."
+    },
+    {
+     "name": "Discs",
+     "size": "up to four; 95 mm in diameter with a 25 mm hole (standard 3.5 inch disc)",
+     "note": "They store the data as magnetic marks."
+    },
+    {
+     "name": "Read and write heads",
+     "size": "up to eight, one for each disc side",
+     "note": "They move very near to the disc on a film of air."
+    },
+    {
+     "name": "Actuator arm",
+     "size": "about 50 mm long (estimate)",
+     "note": "It moves the heads across the discs."
+    },
+    {
+     "name": "Voice coil motor",
+     "size": "about 40 mm wide (estimate)",
+     "note": "A coil and strong magnets move the arm."
+    },
+    {
+     "name": "Air filter",
+     "size": "small filter in the chamber",
+     "note": "It catches dust."
+    },
+    {
+     "name": "Spindle motor",
+     "size": "in the 25 mm hole of the discs",
+     "note": "It turns the discs 7,200 times each minute."
+    },
+    {
+     "name": "Base",
+     "size": "146 x 101.6 mm, metal casting",
+     "note": "It holds all the mechanical parts."
+    },
+    {
+     "name": "Circuit board",
+     "size": "under the base",
+     "note": "It controls the motors and moves the data."
+    },
+    {
+     "name": "SCSI connector",
+     "size": "50, 68 or 80 pins",
+     "note": "The cable to the computer attaches here."
+    }
+   ],
+   "source": [
+    "https://www.bitsavers.org/pdf/seagate/scsi/medalist/32661-001D_Medalist_Pro_Product_Manual_Volume_1_199902.pdf",
+    "https://patents.google.com/patent/EP1252622A1/en"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "id": "modem_56k",
+   "name": "External modem, 56k",
+   "tier": "interior",
+   "dims": {
+    "w": 0.13,
+    "h": 0.03,
+    "d": 0.26
+   },
+   "axis": "y",
+   "basis": "USRobotics Courier 56K (USR3453C), 0.5 kg. The size is from a current data sheet. The black Courier of the 1990s has a different case. The inner layout is typical, not from a teardown.",
+   "parts": [
+    {
+     "name": "Top cover",
+     "size": "130 x 260 mm",
+     "note": "It protects the circuit board."
+    },
+    {
+     "name": "Status lights",
+     "size": "a row at the front",
+     "note": "They show carrier, data and connection status."
+    },
+    {
+     "name": "Speaker",
+     "size": "about 30 mm in diameter (estimate)",
+     "note": "It plays the well-known sound of the connection."
+    },
+    {
+     "name": "Signal processor",
+     "size": "about 25 mm wide (estimate)",
+     "note": "It changes data into sound and back."
+    },
+    {
+     "name": "Line transformer",
+     "size": "about 20 mm wide (estimate)",
+     "note": "It isolates the modem from the telephone line."
+    },
+    {
+     "name": "Relay",
+     "size": "about 15 mm long (estimate)",
+     "note": "It opens and closes the telephone line."
+    },
+    {
+     "name": "Phone jacks",
+     "size": "RJ-11",
+     "note": "The telephone line attaches here."
+    },
+    {
+     "name": "Serial port",
+     "size": "RS-232, 25 pins (typical)",
+     "note": "The cable to the computer attaches here."
+    },
+    {
+     "name": "Circuit board",
+     "size": "about 120 x 230 mm (estimate)",
+     "note": "It connects all the parts."
+    },
+    {
+     "name": "Bottom case",
+     "size": "130 x 260 mm",
+     "note": "It has rubber feet."
+    }
+   ],
+   "source": [
+    "https://www.usr.com/assets/datasheet-56k-business-modem-3453c.pdf"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "tower_pc",
+   "name": "Beige tower PC, 1997",
+   "tier": "interior",
+   "dims": {
+    "w": 0.2032,
+    "h": 0.437,
+    "d": 0.4445
+   },
+   "axis": "x",
+   "basis": "Dell Dimension XPS D class, Pentium II, 11 to 14 kg. The size comes from Wikipedia and has no maker source. Inner sizes are the usual sizes of the formats of that time.",
+   "parts": [
+    {
+     "name": "Side cover",
+     "size": "about 0.44 x 0.44 m (derived)",
+     "note": "It comes off for upgrades."
+    },
+    {
+     "name": "Processor cartridge",
+     "size": "about 140 x 62 mm (typical Slot 1)",
+     "note": "The Pentium II is in a cartridge that stands on the board."
+    },
+    {
+     "name": "Memory modules",
+     "size": "133.35 mm long (typical)",
+     "note": "They hold the data that the processor uses now."
+    },
+    {
+     "name": "Expansion cards",
+     "size": "PCI, ISA and AGP; up to about 0.3 m long (typical)",
+     "note": "They add sound, graphics and a modem."
+    },
+    {
+     "name": "Mainboard",
+     "size": "ATX, 305 x 244 mm maximum (typical)",
+     "note": "It connects all the parts."
+    },
+    {
+     "name": "Hard disk drive",
+     "size": "101.6 x 146 x 25.4 mm",
+     "note": "It keeps the programs and files."
+    },
+    {
+     "name": "Floppy disk drive",
+     "size": "101.6 mm wide (3.5 inch type)",
+     "note": "It reads 1.44 MB disks."
+    },
+    {
+     "name": "CD-ROM drive",
+     "size": "146 x 41 mm at the front (5.25 inch bay, typical)",
+     "note": "It reads compact discs."
+    },
+    {
+     "name": "Power supply",
+     "size": "150 x 86 x 140 mm (typical ATX)",
+     "note": "It changes mains power to low voltage."
+    },
+    {
+     "name": "Front bezel",
+     "size": "0.203 x 0.437 m, beige plastic",
+     "note": "It has the power button and the drive slots."
+    },
+    {
+     "name": "Steel case",
+     "size": "0.203 x 0.437 x 0.445 m",
+     "note": "It holds the parts and stops radio noise."
+    }
+   ],
+   "source": [
+    "https://en.wikipedia.org/wiki/Dell_Dimension"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "id": "crt_monitor",
+   "name": "CRT monitor, 17 inch",
+   "tier": "interior",
+   "dims": {
+    "w": 0.406,
+    "h": 0.417,
+    "d": 0.435
+   },
+   "axis": "z",
+   "basis": "ViewSonic E70mb, 16.2 kg, with its base. The image is 310 x 230 mm. The part names come from a CRT patent. This monitor is black and has TCO'99 approval, so it is from 1999 or later. Use beige only as a style choice.",
+   "parts": [
+    {
+     "name": "Front bezel",
+     "size": "406 x 357 mm",
+     "note": "It holds the buttons and hides the edge of the tube."
+    },
+    {
+     "name": "Glass panel with phosphor",
+     "size": "image 310 x 230 mm",
+     "note": "Red, green and blue phosphor makes light when electrons hit it."
+    },
+    {
+     "name": "Shadow mask",
+     "size": "behind the glass; 0.23 mm horizontal pitch",
+     "note": "Its holes let each beam hit only its own color."
+    },
+    {
+     "name": "Glass funnel",
+     "size": "about 0.25 m deep (estimate)",
+     "note": "It holds the vacuum and the high voltage."
+    },
+    {
+     "name": "Deflection yoke",
+     "size": "about 0.1 m in diameter (estimate)",
+     "note": "Its magnetic field moves the beams across the screen."
+    },
+    {
+     "name": "Electron gun",
+     "size": "in the glass neck, about 29 mm in diameter (typical)",
+     "note": "It sends three beams of electrons to the screen."
+    },
+    {
+     "name": "Main board",
+     "size": "about 0.3 x 0.3 m (estimate)",
+     "note": "It makes the high voltage and the scan signals."
+    },
+    {
+     "name": "Rear case",
+     "size": "about 0.4 m deep (derived)",
+     "note": "Its slots let the heat out."
+    },
+    {
+     "name": "Tilt and swivel base",
+     "size": "60 mm high (derived)",
+     "note": "It lets you turn the screen."
+    }
+   ],
+   "source": [
+    "https://www.viewsonic.com/uk/products/sheet/E70mb",
+    "https://patents.google.com/patent/US5994830"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "id": "cable_ship",
+   "name": "Cable-laying ship",
+   "tier": "surface",
+   "dims": {
+    "w": 139.1,
+    "h": 35.0,
+    "d": 21.0
+   },
+   "axis": "x",
+   "basis": "SubCom Reliance class, 13.9 knots, 80 people, draft 8.4 m. The 35 m height from keel to mast is an estimate because no source gives it. The ship lays cable over the stern. The plough size is from a different ship (Teliri).",
+   "parts": [
+    {
+     "name": "Bow thrusters",
+     "size": "two, 1,700 kW each; one of them swings down",
+     "note": "They move the bow sideways to hold the position."
+    },
+    {
+     "name": "Bridge and cabins",
+     "size": "about 25 m long, at the front (estimate)",
+     "note": "The crew controls the ship and lives here."
+    },
+    {
+     "name": "Cable tanks",
+     "size": "three, 1,139 m3 each; about 16 m in diameter (estimate)",
+     "note": "Crews coil thousands of kilometers of cable in them."
+    },
+    {
+     "name": "Repeater store",
+     "size": "space for 150 repeaters",
+     "note": "It keeps the repeaters at a controlled temperature."
+    },
+    {
+     "name": "Diesel generators",
+     "size": "five, 1,990 kW each",
+     "note": "They make power for the thrusters and the cable machines."
+    },
+    {
+     "name": "Linear cable engine",
+     "size": "20 wheel pairs; 16 t pull",
+     "note": "It holds the cable and controls its speed, up to 8 knots."
+    },
+    {
+     "name": "Drum cable engines",
+     "size": "two drums, 4.0 m in diameter; 30 t lift",
+     "note": "They pull heavy cable back up for repairs."
+    },
+    {
+     "name": "Work ROV",
+     "size": "about 3.1 x 2.0 x 2.2 m (from Teliri)",
+     "note": "This remote vehicle finds, cuts and buries cable."
+    },
+    {
+     "name": "Stern sheaves",
+     "size": "three, 3.5 m in diameter",
+     "note": "The cable goes over these wheels into the sea."
+    },
+    {
+     "name": "A-frame",
+     "size": "60 t lift",
+     "note": "It lowers the plough into the sea."
+    },
+    {
+     "name": "Sea plough",
+     "size": "9.4 x 4.6 x 4.7 m; 16 t (from Teliri)",
+     "note": "It cuts a trench up to 1.5 m deep and puts the cable in it."
+    },
+    {
+     "name": "Stern thrusters",
+     "size": "two, 3,100 kW each",
+     "note": "They push and steer the ship."
+    }
+   ],
+   "source": [
+    "https://www.subcom.com/documents/vessels/SubCom-RelianceClass-VesselSpecs-Letter-Web.pdf",
+    "https://marine.orange.com/wp-content/uploads/sites/17/2018/11/fiche-teliri-bd.pdf"
+   ],
+   "confidence": "likely"
+  }
+ ]
+}

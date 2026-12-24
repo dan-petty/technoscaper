@@ -1,0 +1,4372 @@
+{
+ "id": "alphabet",
+ "name": "Alphabet",
+ "ticker": "GOOGL",
+ "asOf": "2026-12-23",
+ "hq": {
+  "name": "Googleplex",
+  "city": "Mountain View, California",
+  "lat": 37.4208,
+  "lon": -122.0817,
+  "ref": 0
+ },
+ "summary": "Alphabet owns Google, YouTube and Waymo, and runs them on its own cables, data centers, chips and software.",
+ "components": [
+  {
+   "id": "dc-electricity",
+   "name": "Data-center electricity",
+   "layer": "energy",
+   "what": "All electricity that Google data centers used in one year. Data centers use almost all of the electricity of the company.",
+   "how": "Total use grew by 37% in 2025. Long-term contracts let the company limit or move some machine-learning work when the grid is short of power.",
+   "icon": "transformer",
+   "size": {
+    "value": 42415800,
+    "unit": "MWh/year",
+    "measure": "Electricity used by data centers",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 43586600,
+     "unit": "MWh/year",
+     "measure": "Electricity used by the whole company",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 1170800,
+     "unit": "MWh/year",
+     "measure": "Electricity used by offices and other facilities",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 30637100,
+     "unit": "MWh/year",
+     "measure": "Electricity used by data centers, one year earlier",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 1.09,
+     "unit": "ratio",
+     "measure": "Average power usage effectiveness (PUE) of the owned data centers",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 65,
+     "unit": "%",
+     "measure": "Hourly match of data-center use with carbon-free energy",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "clean-power-contracts",
+     "why": "buys power through contracts"
+    },
+    {
+     "to": "nuclear-power",
+     "why": "planned supply from 2029"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "clean-power-contracts",
+   "name": "Clean power contracts",
+   "layer": "energy",
+   "what": "Power that the company buys from wind, solar and other clean projects through long-term contracts.",
+   "how": "From 2010 to 2025 the company signed more than 240 agreements. In March 2026 Alphabet also bought Intersect, a developer of energy projects.",
+   "icon": "solar",
+   "size": {
+    "value": 32986300,
+    "unit": "MWh/year",
+    "measure": "Renewable electricity bought through contracts",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 35,
+     "unit": "GW",
+     "measure": "Clean capacity in all agreements from 2010 to 2025 (nearly)",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 12,
+     "unit": "GW",
+     "measure": "Clean capacity in the agreements of one year (more than)",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 5900000000,
+     "unit": "USD",
+     "measure": "Price of the Intersect purchase, after adjustments",
+     "asOf": "2026-03",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "onsite-solar",
+   "name": "On-site clean power",
+   "layer": "energy",
+   "what": "Renewable power that the company makes on its own sites. It is a very small part of the total.",
+   "how": "The Bay View offices have a roof made of overlapping solar panels.",
+   "icon": "solar",
+   "size": {
+    "value": 24800,
+    "unit": "MWh/year",
+    "measure": "On-site renewable electricity",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Mountain View, California",
+     "lat": 37.39,
+     "lon": -122.08,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    34
+   ]
+  },
+  {
+   "id": "nuclear-power",
+   "name": "Nuclear power (planned)",
+   "layer": "energy",
+   "what": "Nuclear plants that will supply power for Google sites. None of them supplied power to Google in 2025.",
+   "how": "NextEra Energy plans to restart the Duane Arnold plant in early 2029. Kairos Power builds a small reactor in Oak Ridge, which should run in 2030.",
+   "icon": "generator",
+   "size": {
+    "value": 600,
+    "unit": "MW",
+    "measure": "Planned capacity of the Duane Arnold plant from 2029",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 50,
+     "unit": "MW",
+     "measure": "Planned capacity from the Hermes 2 reactor in 2030",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 500,
+     "unit": "MW",
+     "measure": "Upper limit of the Kairos Power agreement",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [
+    {
+     "name": "Palo, Iowa",
+     "lat": 42.07,
+     "lon": -91.8,
+     "kind": "factory"
+    },
+    {
+     "name": "Oak Ridge, Tennessee",
+     "lat": 36.01,
+     "lon": -84.27,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    35,
+    36,
+    37
+   ]
+  },
+  {
+   "id": "backbone-fibre",
+   "name": "Global fiber network",
+   "layer": "network",
+   "what": "The private network of the company. It connects data centers, cloud regions and edge sites on land and under the sea.",
+   "how": "The network is split into independent parts, so that one fault does not stop all traffic. Its bandwidth grew seven times from 2020 to 2025.",
+   "icon": "globe",
+   "size": {
+    "value": 10000000,
+    "unit": "km",
+    "measure": "Length of fiber on land and under the sea",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "subsea-cables",
+     "why": "crosses the oceans"
+    }
+   ],
+   "status": {
+    "url": "https://status.cloud.google.com/incidents.json",
+    "format": "json",
+    "covers": "Incidents of Google Cloud products, with Cloud Networking",
+    "cors": true
+   },
+   "refs": [
+    7,
+    6,
+    9,
+    107
+   ]
+  },
+  {
+   "id": "subsea-cables",
+   "name": "Submarine cables",
+   "layer": "network",
+   "what": "Cables on the sea floor that carry traffic between continents. Google owns some of them alone and shares others.",
+   "how": "Dunant was the first long cable with 12 fiber pairs. Firmina can run from the power source at one end if the other sources fail. In 2026 Google announced new cables for the Americas and new fiber paths to India.",
+   "icon": "cable",
+   "size": {
+    "value": 33,
+    "unit": "count",
+    "measure": "Submarine cables in the network",
+    "asOf": "2025-04",
+    "basis": "reported",
+    "ref": 9
+   },
+   "more": [
+    {
+     "value": 10500,
+     "unit": "km",
+     "measure": "Length of the Curie cable, United States to Chile",
+     "asOf": "2019-11",
+     "basis": "reported",
+     "ref": 13
+    },
+    {
+     "value": 72,
+     "unit": "Tbps",
+     "measure": "Capacity of the Curie cable",
+     "asOf": "2019-11",
+     "basis": "reported",
+     "ref": 13
+    },
+    {
+     "value": 250,
+     "unit": "Tbps",
+     "measure": "Capacity of the Dunant cable",
+     "asOf": "2021-02",
+     "basis": "reported",
+     "ref": 14
+    }
+   ],
+   "places": [
+    {
+     "name": "Virginia Beach, Virginia",
+     "lat": 36.85,
+     "lon": -75.98,
+     "kind": "cable-landing"
+    },
+    {
+     "name": "Saint-Hilaire-de-Riez, France",
+     "lat": 46.72,
+     "lon": -1.95,
+     "kind": "cable-landing"
+    },
+    {
+     "name": "Valparaíso, Chile",
+     "lat": -33.04,
+     "lon": -71.63,
+     "kind": "cable-landing"
+    },
+    {
+     "name": "Las Toninas, Argentina",
+     "lat": -36.49,
+     "lon": -56.7,
+     "kind": "cable-landing"
+    },
+    {
+     "name": "Praia Grande, Brazil",
+     "lat": -24.01,
+     "lon": -46.4,
+     "kind": "cable-landing"
+    },
+    {
+     "name": "Punta del Este, Uruguay",
+     "lat": -34.95,
+     "lon": -54.93,
+     "kind": "cable-landing"
+    },
+    {
+     "name": "Port Alberni, Canada",
+     "lat": 49.24,
+     "lon": -124.8,
+     "kind": "cable-landing"
+    },
+    {
+     "name": "Lomé, Togo",
+     "lat": 6.13,
+     "lon": 1.22,
+     "kind": "cable-landing"
+    },
+    {
+     "name": "Lagos, Nigeria",
+     "lat": 6.45,
+     "lon": 3.39,
+     "kind": "cable-landing"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    9,
+    11,
+    12,
+    13,
+    14,
+    15,
+    18,
+    16,
+    17
+   ]
+  },
+  {
+   "id": "b4-wan",
+   "name": "B4 data-center WAN",
+   "layer": "network",
+   "what": "The private wide-area network between data centers. It copies large data sets between sites.",
+   "how": "Papers of 2013 and 2018 describe a central software controller that sets the path and the share of each flow. In a paper of 2021, Orion is the control platform for B4 and for Jupiter.",
+   "icon": "router",
+   "size": null,
+   "more": [
+    {
+     "value": 100,
+     "unit": "times",
+     "measure": "Growth of B4 traffic in five years",
+     "asOf": "2018",
+     "basis": "reported",
+     "ref": 20
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "backbone-fibre",
+     "why": "links between sites"
+    }
+   ],
+   "status": null,
+   "refs": [
+    19,
+    20,
+    21,
+    56
+   ]
+  },
+  {
+   "id": "espresso",
+   "name": "Espresso peering edge",
+   "layer": "network",
+   "what": "The system that sends traffic from Google to other networks on the Internet.",
+   "how": "Described in 2017. It uses simple switches and does the routing work in software on servers. It can select the exit path for each application.",
+   "icon": "router",
+   "size": null,
+   "more": [
+    {
+     "value": 22,
+     "unit": "%",
+     "measure": "Share of Google traffic to the Internet that used Espresso (over)",
+     "asOf": "2017",
+     "basis": "reported",
+     "ref": 22
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "server-fleet",
+     "why": "routes packets on hosts"
+    }
+   ],
+   "status": null,
+   "refs": [
+    22
+   ]
+  },
+  {
+   "id": "edge-sites",
+   "name": "Edge sites and caches",
+   "layer": "network",
+   "what": "Sites near users where Google joins other networks and keeps copies of popular content.",
+   "how": "Google also puts its own cache servers inside the networks of Internet providers. The map shows the cities that have Cloud CDN caches.",
+   "icon": "rack",
+   "size": {
+    "value": 200,
+    "unit": "count",
+    "measure": "Network edge locations (200 or more)",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 202,
+     "unit": "count",
+     "measure": "Network edge locations, last exact figure",
+     "asOf": "2025-04",
+     "basis": "reported",
+     "ref": 9
+    },
+    {
+     "value": 152,
+     "unit": "count",
+     "measure": "Internet exchanges in the PeeringDB record",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 25
+    },
+    {
+     "value": 135,
+     "unit": "count",
+     "measure": "Peering facilities in the PeeringDB record",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 25
+    }
+   ],
+   "places": [
+    {
+     "name": "Ashburn, Virginia",
+     "lat": 39.04,
+     "lon": -77.49,
+     "kind": "edge"
+    },
+    {
+     "name": "Atlanta, Georgia",
+     "lat": 33.75,
+     "lon": -84.39,
+     "kind": "edge"
+    },
+    {
+     "name": "Charleston, South Carolina",
+     "lat": 32.78,
+     "lon": -79.93,
+     "kind": "edge"
+    },
+    {
+     "name": "Columbus, Ohio",
+     "lat": 39.96,
+     "lon": -83,
+     "kind": "edge"
+    },
+    {
+     "name": "Council Bluffs, Iowa",
+     "lat": 41.26,
+     "lon": -95.86,
+     "kind": "edge"
+    },
+    {
+     "name": "Dallas, Texas",
+     "lat": 32.78,
+     "lon": -96.81,
+     "kind": "edge"
+    },
+    {
+     "name": "Las Vegas, Nevada",
+     "lat": 36.17,
+     "lon": -115.14,
+     "kind": "edge"
+    },
+    {
+     "name": "Los Angeles, California",
+     "lat": 34.05,
+     "lon": -118.24,
+     "kind": "edge"
+    },
+    {
+     "name": "Montréal, Québec",
+     "lat": 45.51,
+     "lon": -73.59,
+     "kind": "edge"
+    },
+    {
+     "name": "Phoenix, Arizona",
+     "lat": 33.45,
+     "lon": -112.07,
+     "kind": "edge"
+    },
+    {
+     "name": "Querétaro, Mexico",
+     "lat": 20.59,
+     "lon": -100.39,
+     "kind": "edge"
+    },
+    {
+     "name": "Reno, Nevada",
+     "lat": 39.53,
+     "lon": -119.81,
+     "kind": "edge"
+    },
+    {
+     "name": "Salt Lake City, Utah",
+     "lat": 40.76,
+     "lon": -111.89,
+     "kind": "edge"
+    },
+    {
+     "name": "The Dalles, Oregon",
+     "lat": 45.59,
+     "lon": -121.18,
+     "kind": "edge"
+    },
+    {
+     "name": "Toronto, Ontario",
+     "lat": 43.65,
+     "lon": -79.38,
+     "kind": "edge"
+    },
+    {
+     "name": "Tulsa, Oklahoma",
+     "lat": 36.15,
+     "lon": -95.99,
+     "kind": "edge"
+    },
+    {
+     "name": "Santiago, Chile",
+     "lat": -33.46,
+     "lon": -70.65,
+     "kind": "edge"
+    },
+    {
+     "name": "São Paulo, Brazil",
+     "lat": -23.55,
+     "lon": -46.64,
+     "kind": "edge"
+    },
+    {
+     "name": "Berlin, Germany",
+     "lat": 52.52,
+     "lon": 13.41,
+     "kind": "edge"
+    },
+    {
+     "name": "Dublin, Ireland",
+     "lat": 53.33,
+     "lon": -6.25,
+     "kind": "edge"
+    },
+    {
+     "name": "Frankfurt, Germany",
+     "lat": 50.12,
+     "lon": 8.68,
+     "kind": "edge"
+    },
+    {
+     "name": "Groningen, Netherlands",
+     "lat": 53.22,
+     "lon": 6.57,
+     "kind": "edge"
+    },
+    {
+     "name": "Hamina, Finland",
+     "lat": 60.57,
+     "lon": 27.2,
+     "kind": "edge"
+    },
+    {
+     "name": "London, England",
+     "lat": 51.51,
+     "lon": -0.13,
+     "kind": "edge"
+    },
+    {
+     "name": "Madrid, Spain",
+     "lat": 40.42,
+     "lon": -3.7,
+     "kind": "edge"
+    },
+    {
+     "name": "Milan, Italy",
+     "lat": 45.46,
+     "lon": 9.19,
+     "kind": "edge"
+    },
+    {
+     "name": "Paris, France",
+     "lat": 48.85,
+     "lon": 2.35,
+     "kind": "edge"
+    },
+    {
+     "name": "St. Ghislain, Belgium",
+     "lat": 50.45,
+     "lon": 3.82,
+     "kind": "edge"
+    },
+    {
+     "name": "Stockholm, Sweden",
+     "lat": 59.33,
+     "lon": 18.07,
+     "kind": "edge"
+    },
+    {
+     "name": "Turin, Italy",
+     "lat": 45.07,
+     "lon": 7.69,
+     "kind": "edge"
+    },
+    {
+     "name": "Warsaw, Poland",
+     "lat": 52.23,
+     "lon": 21.01,
+     "kind": "edge"
+    },
+    {
+     "name": "Zurich, Switzerland",
+     "lat": 47.37,
+     "lon": 8.55,
+     "kind": "edge"
+    },
+    {
+     "name": "Dammam, Saudi Arabia",
+     "lat": 26.43,
+     "lon": 50.1,
+     "kind": "edge"
+    },
+    {
+     "name": "Doha, Qatar",
+     "lat": 25.29,
+     "lon": 51.53,
+     "kind": "edge"
+    },
+    {
+     "name": "Tel Aviv, Israel",
+     "lat": 32.08,
+     "lon": 34.78,
+     "kind": "edge"
+    },
+    {
+     "name": "Bangkok, Thailand",
+     "lat": 13.75,
+     "lon": 100.5,
+     "kind": "edge"
+    },
+    {
+     "name": "Changhua County, Taiwan",
+     "lat": 24.08,
+     "lon": 120.54,
+     "kind": "edge"
+    },
+    {
+     "name": "Delhi, India",
+     "lat": 28.65,
+     "lon": 77.23,
+     "kind": "edge"
+    },
+    {
+     "name": "Hong Kong",
+     "lat": 22.28,
+     "lon": 114.17,
+     "kind": "edge"
+    },
+    {
+     "name": "Jakarta, Indonesia",
+     "lat": -6.21,
+     "lon": 106.85,
+     "kind": "edge"
+    },
+    {
+     "name": "Mumbai, India",
+     "lat": 19.07,
+     "lon": 72.88,
+     "kind": "edge"
+    },
+    {
+     "name": "Osaka, Japan",
+     "lat": 34.69,
+     "lon": 135.5,
+     "kind": "edge"
+    },
+    {
+     "name": "Seoul, South Korea",
+     "lat": 37.57,
+     "lon": 126.98,
+     "kind": "edge"
+    },
+    {
+     "name": "Singapore",
+     "lat": 1.29,
+     "lon": 103.85,
+     "kind": "edge"
+    },
+    {
+     "name": "Tokyo, Japan",
+     "lat": 35.69,
+     "lon": 139.69,
+     "kind": "edge"
+    },
+    {
+     "name": "Melbourne, Australia",
+     "lat": -37.81,
+     "lon": 144.96,
+     "kind": "edge"
+    },
+    {
+     "name": "Sydney, Australia",
+     "lat": -33.87,
+     "lon": 151.21,
+     "kind": "edge"
+    },
+    {
+     "name": "Johannesburg, South Africa",
+     "lat": -26.2,
+     "lon": 28.04,
+     "kind": "edge"
+    }
+   ],
+   "links": [
+    {
+     "to": "espresso",
+     "why": "routes traffic to other networks"
+    },
+    {
+     "to": "backbone-fibre",
+     "why": "reaches the data centers"
+    }
+   ],
+   "status": {
+    "url": "https://status.cloud.google.com/incidents.json",
+    "format": "json",
+    "covers": "Incidents of Google Cloud products, with Cloud CDN",
+    "cors": true
+   },
+   "refs": [
+    7,
+    23,
+    24,
+    25,
+    9,
+    107
+   ]
+  },
+  {
+   "id": "jupiter",
+   "name": "Jupiter and Virgo networks",
+   "layer": "network",
+   "what": "Jupiter is the network inside a data center. Virgo is a second network that joins AI chips to each other.",
+   "how": "Jupiter uses optical switches with small moving mirrors and a software controller. Virgo has two flat layers of switches; Jupiter still carries storage traffic for the AI chips.",
+   "icon": "router",
+   "size": {
+    "value": 13.1,
+    "unit": "Pb/s",
+    "measure": "Bandwidth between the two halves of one Jupiter network",
+    "asOf": "2024-10",
+    "basis": "reported",
+    "ref": 27
+   },
+   "more": [
+    {
+     "value": 47,
+     "unit": "Pb/s",
+     "measure": "Bandwidth between the two halves of one Virgo network (up to)",
+     "asOf": "2026-04",
+     "basis": "reported",
+     "ref": 30
+    },
+    {
+     "value": 134000,
+     "unit": "count",
+     "measure": "TPU 8t chips that one Virgo network can join",
+     "asOf": "2026-04",
+     "basis": "reported",
+     "ref": 30
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    27,
+    26,
+    28,
+    29,
+    30,
+    21
+   ]
+  },
+  {
+   "id": "andromeda",
+   "name": "Andromeda virtual network",
+   "layer": "network",
+   "what": "The software that gives each Google Cloud customer a separate virtual network.",
+   "how": "Described in 2018. Large flows take a fast path on the host. Small flows go through shared gateways named Hoverboards, so that new networks start in seconds.",
+   "icon": "cloud",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "server-fleet",
+     "why": "runs on each host"
+    }
+   ],
+   "status": {
+    "url": "https://status.cloud.google.com/incidents.json",
+    "format": "json",
+    "covers": "Incidents of Google Cloud products, with Virtual Private Cloud",
+    "cors": true
+   },
+   "refs": [
+    31,
+    107
+   ]
+  },
+  {
+   "id": "maglev",
+   "name": "Maglev load balancer",
+   "layer": "network",
+   "what": "The load balancer that shares incoming packets between servers. It also serves Google Cloud.",
+   "how": "In service since 2008, described in 2016. It is software on normal Linux servers. Routers spread packets over all Maglev machines, and a hash helps to keep each connection on the same server.",
+   "icon": "server",
+   "size": null,
+   "more": [
+    {
+     "value": 10,
+     "unit": "Gbps",
+     "measure": "Link speed that one Maglev machine can fill with small packets",
+     "asOf": "2016",
+     "basis": "reported",
+     "ref": 32
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "server-fleet",
+     "why": "runs on normal Linux servers"
+    }
+   ],
+   "status": {
+    "url": "https://status.cloud.google.com/incidents.json",
+    "format": "json",
+    "covers": "Incidents of Google Cloud products, with load balancing",
+    "cors": true
+   },
+   "refs": [
+    32,
+    107
+   ]
+  },
+  {
+   "id": "cloud-regions",
+   "name": "Cloud regions",
+   "layer": "sites",
+   "what": "Places where customers can run work on Google Cloud. Each region has several separate zones.",
+   "how": "A region has three or more zones in three or more buildings. Stockholm, Osaka and Montreal still have fewer buildings.",
+   "icon": "cloud",
+   "size": {
+    "value": 43,
+    "unit": "count",
+    "measure": "Cloud regions",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 130,
+     "unit": "count",
+     "measure": "Cloud zones",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 7
+    }
+   ],
+   "places": [
+    {
+     "name": "Ashburn, Virginia",
+     "lat": 39.04,
+     "lon": -77.49,
+     "kind": "region"
+    },
+    {
+     "name": "Bangkok, Thailand",
+     "lat": 13.75,
+     "lon": 100.5,
+     "kind": "region"
+    },
+    {
+     "name": "Berlin, Germany",
+     "lat": 52.52,
+     "lon": 13.41,
+     "kind": "region"
+    },
+    {
+     "name": "Changhua County, Taiwan",
+     "lat": 24.08,
+     "lon": 120.54,
+     "kind": "region"
+    },
+    {
+     "name": "Columbus, Ohio",
+     "lat": 39.96,
+     "lon": -83,
+     "kind": "region"
+    },
+    {
+     "name": "Council Bluffs, Iowa",
+     "lat": 41.26,
+     "lon": -95.86,
+     "kind": "region"
+    },
+    {
+     "name": "Dallas, Texas",
+     "lat": 32.78,
+     "lon": -96.81,
+     "kind": "region"
+    },
+    {
+     "name": "Dammam, Saudi Arabia",
+     "lat": 26.43,
+     "lon": 50.1,
+     "kind": "region"
+    },
+    {
+     "name": "Delhi, India",
+     "lat": 28.65,
+     "lon": 77.23,
+     "kind": "region"
+    },
+    {
+     "name": "Doha, Qatar",
+     "lat": 25.29,
+     "lon": 51.53,
+     "kind": "region"
+    },
+    {
+     "name": "Eemshaven, Netherlands",
+     "lat": 53.45,
+     "lon": 6.85,
+     "kind": "region"
+    },
+    {
+     "name": "Frankfurt, Germany",
+     "lat": 50.12,
+     "lon": 8.68,
+     "kind": "region"
+    },
+    {
+     "name": "Hamina, Finland",
+     "lat": 60.57,
+     "lon": 27.2,
+     "kind": "region"
+    },
+    {
+     "name": "Hong Kong",
+     "lat": 22.28,
+     "lon": 114.17,
+     "kind": "region"
+    },
+    {
+     "name": "Jakarta, Indonesia",
+     "lat": -6.21,
+     "lon": 106.85,
+     "kind": "region"
+    },
+    {
+     "name": "Johannesburg, South Africa",
+     "lat": -26.2,
+     "lon": 28.04,
+     "kind": "region"
+    },
+    {
+     "name": "Jurong West, Singapore",
+     "lat": 1.35,
+     "lon": 103.71,
+     "kind": "region"
+    },
+    {
+     "name": "Las Vegas, Nevada",
+     "lat": 36.17,
+     "lon": -115.14,
+     "kind": "region"
+    },
+    {
+     "name": "London, England",
+     "lat": 51.51,
+     "lon": -0.13,
+     "kind": "region"
+    },
+    {
+     "name": "Los Angeles, California",
+     "lat": 34.05,
+     "lon": -118.24,
+     "kind": "region"
+    },
+    {
+     "name": "Madrid, Spain",
+     "lat": 40.42,
+     "lon": -3.7,
+     "kind": "region"
+    },
+    {
+     "name": "Melbourne, Australia",
+     "lat": -37.81,
+     "lon": 144.96,
+     "kind": "region"
+    },
+    {
+     "name": "Milan, Italy",
+     "lat": 45.46,
+     "lon": 9.19,
+     "kind": "region"
+    },
+    {
+     "name": "Moncks Corner, South Carolina",
+     "lat": 33.2,
+     "lon": -80.01,
+     "kind": "region"
+    },
+    {
+     "name": "Montréal, Québec",
+     "lat": 45.51,
+     "lon": -73.59,
+     "kind": "region"
+    },
+    {
+     "name": "Mumbai, India",
+     "lat": 19.07,
+     "lon": 72.88,
+     "kind": "region"
+    },
+    {
+     "name": "Osaka, Japan",
+     "lat": 34.69,
+     "lon": 135.5,
+     "kind": "region"
+    },
+    {
+     "name": "Osasco, São Paulo, Brazil",
+     "lat": -23.53,
+     "lon": -46.79,
+     "kind": "region"
+    },
+    {
+     "name": "Paris, France",
+     "lat": 48.85,
+     "lon": 2.35,
+     "kind": "region"
+    },
+    {
+     "name": "Querétaro, Mexico",
+     "lat": 20.59,
+     "lon": -100.39,
+     "kind": "region"
+    },
+    {
+     "name": "Salt Lake City, Utah",
+     "lat": 40.76,
+     "lon": -111.89,
+     "kind": "region"
+    },
+    {
+     "name": "Santiago, Chile",
+     "lat": -33.46,
+     "lon": -70.65,
+     "kind": "region"
+    },
+    {
+     "name": "Seoul, South Korea",
+     "lat": 37.57,
+     "lon": 126.98,
+     "kind": "region"
+    },
+    {
+     "name": "St. Ghislain, Belgium",
+     "lat": 50.45,
+     "lon": 3.82,
+     "kind": "region"
+    },
+    {
+     "name": "Stockholm, Sweden",
+     "lat": 59.33,
+     "lon": 18.07,
+     "kind": "region"
+    },
+    {
+     "name": "Sydney, Australia",
+     "lat": -33.87,
+     "lon": 151.21,
+     "kind": "region"
+    },
+    {
+     "name": "Tel Aviv, Israel",
+     "lat": 32.08,
+     "lon": 34.78,
+     "kind": "region"
+    },
+    {
+     "name": "The Dalles, Oregon",
+     "lat": 45.59,
+     "lon": -121.18,
+     "kind": "region"
+    },
+    {
+     "name": "Tokyo, Japan",
+     "lat": 35.69,
+     "lon": 139.69,
+     "kind": "region"
+    },
+    {
+     "name": "Toronto, Ontario",
+     "lat": 43.65,
+     "lon": -79.38,
+     "kind": "region"
+    },
+    {
+     "name": "Turin, Italy",
+     "lat": 45.07,
+     "lon": 7.69,
+     "kind": "region"
+    },
+    {
+     "name": "Warsaw, Poland",
+     "lat": 52.23,
+     "lon": 21.01,
+     "kind": "region"
+    },
+    {
+     "name": "Zurich, Switzerland",
+     "lat": 47.37,
+     "lon": 8.55,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "data-centres",
+     "why": "zones are in data centers"
+    },
+    {
+     "to": "backbone-fibre",
+     "why": "connects the regions"
+    }
+   ],
+   "status": {
+    "url": "https://status.cloud.google.com/incidents.json",
+    "format": "json",
+    "covers": "Incidents of Google Cloud products by region",
+    "cors": true
+   },
+   "refs": [
+    7,
+    8,
+    107
+   ]
+  },
+  {
+   "id": "data-centres",
+   "name": "Own data centers",
+   "layer": "sites",
+   "what": "Data-center locations that Google owns and operates. One location can have more than one site.",
+   "how": "Google designs and builds these data centers. B4 connects them to each other.",
+   "icon": "datahall",
+   "size": {
+    "value": 30,
+    "unit": "count",
+    "measure": "Active locations, as the page header states",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [
+    {
+     "value": 39,
+     "unit": "count",
+     "measure": "Locations on the same page that are not marked as in development",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 10
+    },
+    {
+     "value": 282842000000,
+     "unit": "USD",
+     "measure": "Technical infrastructure in service, before depreciation (servers, networks, land, buildings)",
+     "asOf": "2026-09-30",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 91447000000,
+     "unit": "USD/year",
+     "measure": "Capital spending of Alphabet, mostly technical infrastructure",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 0
+    },
+    {
+     "value": 10900000000,
+     "unit": "US gallons/year",
+     "measure": "Water consumed by data centers and offices",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [
+    {
+     "name": "Berkeley County, South Carolina",
+     "lat": 33.16,
+     "lon": -79.91,
+     "kind": "cluster"
+    },
+    {
+     "name": "Changhua County, Taiwan",
+     "lat": 24.08,
+     "lon": 120.54,
+     "kind": "cluster"
+    },
+    {
+     "name": "Columbus, Ohio",
+     "lat": 39.96,
+     "lon": -83,
+     "kind": "cluster"
+    },
+    {
+     "name": "Council Bluffs, Iowa",
+     "lat": 41.26,
+     "lon": -95.86,
+     "kind": "cluster"
+    },
+    {
+     "name": "The Dalles, Oregon",
+     "lat": 45.59,
+     "lon": -121.18,
+     "kind": "cluster"
+    },
+    {
+     "name": "Douglas County, Georgia",
+     "lat": 33.7,
+     "lon": -84.76,
+     "kind": "cluster"
+    },
+    {
+     "name": "Dublin, Ireland",
+     "lat": 53.33,
+     "lon": -6.25,
+     "kind": "cluster"
+    },
+    {
+     "name": "Eemshaven, Netherlands",
+     "lat": 53.45,
+     "lon": 6.85,
+     "kind": "cluster"
+    },
+    {
+     "name": "Fort Wayne, Indiana",
+     "lat": 41.13,
+     "lon": -85.13,
+     "kind": "cluster"
+    },
+    {
+     "name": "Fredericia, Denmark",
+     "lat": 55.57,
+     "lon": 9.75,
+     "kind": "cluster"
+    },
+    {
+     "name": "Groningen, Netherlands",
+     "lat": 53.22,
+     "lon": 6.57,
+     "kind": "cluster"
+    },
+    {
+     "name": "Hamina, Finland",
+     "lat": 60.57,
+     "lon": 27.2,
+     "kind": "cluster"
+    },
+    {
+     "name": "Hanau, Germany",
+     "lat": 50.13,
+     "lon": 8.91,
+     "kind": "cluster"
+    },
+    {
+     "name": "Henderson, Nevada",
+     "lat": 36.04,
+     "lon": -114.98,
+     "kind": "cluster"
+    },
+    {
+     "name": "Inzai, Japan",
+     "lat": 35.83,
+     "lon": 140.16,
+     "kind": "cluster"
+    },
+    {
+     "name": "Jackson County, Alabama",
+     "lat": 34.77,
+     "lon": -85.99,
+     "kind": "cluster"
+    },
+    {
+     "name": "Lancaster, Ohio",
+     "lat": 39.71,
+     "lon": -82.6,
+     "kind": "cluster"
+    },
+    {
+     "name": "Lenoir, North Carolina",
+     "lat": 35.91,
+     "lon": -81.54,
+     "kind": "cluster"
+    },
+    {
+     "name": "Lincoln, Nebraska",
+     "lat": 40.8,
+     "lon": -96.67,
+     "kind": "cluster"
+    },
+    {
+     "name": "Loudoun County, Virginia",
+     "lat": 39.1,
+     "lon": -77.67,
+     "kind": "cluster"
+    },
+    {
+     "name": "The Lowcountry, South Carolina",
+     "lat": 32.78,
+     "lon": -79.93,
+     "kind": "cluster"
+    },
+    {
+     "name": "Mesa, Arizona",
+     "lat": 33.42,
+     "lon": -111.82,
+     "kind": "cluster"
+    },
+    {
+     "name": "Middenmeer, Netherlands",
+     "lat": 52.81,
+     "lon": 5,
+     "kind": "cluster"
+    },
+    {
+     "name": "Midlothian, Texas",
+     "lat": 32.48,
+     "lon": -96.99,
+     "kind": "cluster"
+    },
+    {
+     "name": "Montgomery County, Tennessee",
+     "lat": 36.48,
+     "lon": -87.38,
+     "kind": "cluster"
+    },
+    {
+     "name": "New Albany, Ohio",
+     "lat": 40.08,
+     "lon": -82.81,
+     "kind": "cluster"
+    },
+    {
+     "name": "Omaha, Nebraska",
+     "lat": 41.26,
+     "lon": -95.94,
+     "kind": "cluster"
+    },
+    {
+     "name": "Papillion, Nebraska",
+     "lat": 41.15,
+     "lon": -96.04,
+     "kind": "cluster"
+    },
+    {
+     "name": "Prince William County, Virginia",
+     "lat": 38.74,
+     "lon": -77.55,
+     "kind": "cluster"
+    },
+    {
+     "name": "Mayes County, Oklahoma",
+     "lat": 36.3,
+     "lon": -95.24,
+     "kind": "cluster"
+    },
+    {
+     "name": "Quilicura, Chile",
+     "lat": -33.37,
+     "lon": -70.71,
+     "kind": "cluster"
+    },
+    {
+     "name": "Red Oak, Texas",
+     "lat": 32.52,
+     "lon": -96.8,
+     "kind": "cluster"
+    },
+    {
+     "name": "Singapore",
+     "lat": 1.29,
+     "lon": 103.85,
+     "kind": "cluster"
+    },
+    {
+     "name": "Skien, Norway",
+     "lat": 59.21,
+     "lon": 9.61,
+     "kind": "cluster"
+    },
+    {
+     "name": "St. Ghislain, Belgium",
+     "lat": 50.45,
+     "lon": 3.82,
+     "kind": "cluster"
+    },
+    {
+     "name": "Storey County, Nevada",
+     "lat": 39.46,
+     "lon": -119.52,
+     "kind": "cluster"
+    },
+    {
+     "name": "Sungai Buloh, Malaysia",
+     "lat": 3.21,
+     "lon": 101.56,
+     "kind": "cluster"
+    },
+    {
+     "name": "Waltham Cross, United Kingdom",
+     "lat": 51.69,
+     "lon": -0.04,
+     "kind": "cluster"
+    },
+    {
+     "name": "Winschoten, Netherlands",
+     "lat": 53.14,
+     "lon": 7.03,
+     "kind": "cluster"
+    }
+   ],
+   "links": [
+    {
+     "to": "dc-electricity",
+     "why": "uses this power"
+    },
+    {
+     "to": "b4-wan",
+     "why": "connects the data centers"
+    },
+    {
+     "to": "jupiter",
+     "why": "network inside each building"
+    }
+   ],
+   "status": null,
+   "refs": [
+    10,
+    2,
+    0,
+    1,
+    44,
+    56
+   ]
+  },
+  {
+   "id": "planned-data-centres",
+   "name": "Data centers in development",
+   "layer": "sites",
+   "what": "Data-center locations that Google has announced but not opened.",
+   "how": "Most locations are in the United States. Alphabet has also signed large leases that have not started.",
+   "icon": "building",
+   "size": {
+    "value": 34,
+    "unit": "count",
+    "measure": "Locations marked as in development, counted in the list",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [
+    {
+     "value": 145270000000,
+     "unit": "USD",
+     "measure": "Assets not yet in service, mostly technical infrastructure",
+     "asOf": "2026-09-30",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 130500000000,
+     "unit": "USD",
+     "measure": "Future payments for leases not yet started, mostly data centers and energy",
+     "asOf": "2026-09-30",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [
+    {
+     "name": "Andhra Pradesh, India",
+     "lat": 15.91,
+     "lon": 79.74,
+     "kind": "cluster"
+    },
+    {
+     "name": "Armstrong County, Texas",
+     "lat": 34.93,
+     "lon": -101.34,
+     "kind": "cluster"
+    },
+    {
+     "name": "Canelones, Uruguay",
+     "lat": -34.52,
+     "lon": -56.28,
+     "kind": "cluster"
+    },
+    {
+     "name": "Cedar Rapids, Iowa",
+     "lat": 42.01,
+     "lon": -91.64,
+     "kind": "cluster"
+    },
+    {
+     "name": "Chesterfield County, Virginia",
+     "lat": 37.39,
+     "lon": -77.58,
+     "kind": "cluster"
+    },
+    {
+     "name": "Columbia County, Georgia",
+     "lat": 33.53,
+     "lon": -82.26,
+     "kind": "cluster"
+    },
+    {
+     "name": "Chonburi, Thailand",
+     "lat": 13.36,
+     "lon": 100.98,
+     "kind": "cluster"
+    },
+    {
+     "name": "Dietzenbach, Germany",
+     "lat": 50.01,
+     "lon": 8.78,
+     "kind": "cluster"
+    },
+    {
+     "name": "Dorchester County, South Carolina",
+     "lat": 33.08,
+     "lon": -80.34,
+     "kind": "cluster"
+    },
+    {
+     "name": "Farciennes, Belgium",
+     "lat": 50.43,
+     "lon": 4.54,
+     "kind": "cluster"
+    },
+    {
+     "name": "Franklin Furnace, Ohio",
+     "lat": 38.63,
+     "lon": -82.85,
+     "kind": "cluster"
+    },
+    {
+     "name": "Haskell, Texas",
+     "lat": 33.16,
+     "lon": -99.73,
+     "kind": "cluster"
+    },
+    {
+     "name": "Hermantown, Minnesota",
+     "lat": 46.81,
+     "lon": -92.24,
+     "kind": "cluster"
+    },
+    {
+     "name": "Horndal, Sweden",
+     "lat": 60.3,
+     "lon": 16.42,
+     "kind": "cluster"
+    },
+    {
+     "name": "Kajaani, Finland",
+     "lat": 64.23,
+     "lon": 27.73,
+     "kind": "cluster"
+    },
+    {
+     "name": "Kansas City, Missouri",
+     "lat": 39.1,
+     "lon": -94.58,
+     "kind": "cluster"
+    },
+    {
+     "name": "Kronstorf, Austria",
+     "lat": 48.14,
+     "lon": 14.46,
+     "kind": "cluster"
+    },
+    {
+     "name": "LaGrange, Georgia",
+     "lat": 33.04,
+     "lon": -85.03,
+     "kind": "cluster"
+    },
+    {
+     "name": "Michigan City, Indiana",
+     "lat": 41.71,
+     "lon": -86.9,
+     "kind": "cluster"
+    },
+    {
+     "name": "Morgan County, Indiana",
+     "lat": 39.47,
+     "lon": -86.46,
+     "kind": "cluster"
+    },
+    {
+     "name": "Muhos, Finland",
+     "lat": 64.77,
+     "lon": 26.1,
+     "kind": "cluster"
+    },
+    {
+     "name": "Muskogee County, Oklahoma",
+     "lat": 35.66,
+     "lon": -95.39,
+     "kind": "cluster"
+    },
+    {
+     "name": "New Florence, Missouri",
+     "lat": 38.91,
+     "lon": -91.45,
+     "kind": "cluster"
+    },
+    {
+     "name": "Pampa, Texas",
+     "lat": 35.54,
+     "lon": -100.96,
+     "kind": "cluster"
+    },
+    {
+     "name": "Pine Island, Minnesota",
+     "lat": 44.2,
+     "lon": -92.65,
+     "kind": "cluster"
+    },
+    {
+     "name": "Port Dickson, Malaysia",
+     "lat": 2.52,
+     "lon": 101.8,
+     "kind": "cluster"
+    },
+    {
+     "name": "Puncak Alam, Malaysia",
+     "lat": 3.23,
+     "lon": 101.43,
+     "kind": "cluster"
+    },
+    {
+     "name": "Serendah, Malaysia",
+     "lat": 3.36,
+     "lon": 101.6,
+     "kind": "cluster"
+    },
+    {
+     "name": "Stillwater, Oklahoma",
+     "lat": 36.12,
+     "lon": -97.06,
+     "kind": "cluster"
+    },
+    {
+     "name": "Tulsa, Oklahoma",
+     "lat": 36.15,
+     "lon": -95.99,
+     "kind": "cluster"
+    },
+    {
+     "name": "Vaala, Finland",
+     "lat": 64.57,
+     "lon": 26.83,
+     "kind": "cluster"
+    },
+    {
+     "name": "Van Buren Township, Michigan",
+     "lat": 42.22,
+     "lon": -83.48,
+     "kind": "cluster"
+    },
+    {
+     "name": "West Memphis, Arkansas",
+     "lat": 35.15,
+     "lon": -90.18,
+     "kind": "cluster"
+    },
+    {
+     "name": "Wilbarger County, Texas",
+     "lat": 34.03,
+     "lon": -99.21,
+     "kind": "cluster"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    10,
+    2
+   ]
+  },
+  {
+   "id": "hq-campus",
+   "name": "Mountain View campus",
+   "layer": "sites",
+   "what": "The head office of Alphabet and Google. Bay View and Gradient Canopy are the newest parts.",
+   "how": "Bay View uses only electricity. Pipes in the ground help to heat and cool it, and its roof makes solar power.",
+   "icon": "building",
+   "size": {
+    "value": 1100000,
+    "unit": "sq ft",
+    "measure": "Floor area of the Bay View campus",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 33
+   },
+   "more": [
+    {
+     "value": 204757,
+     "unit": "count",
+     "measure": "Employees of Alphabet, all places",
+     "asOf": "2026-09-30",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 51101000000,
+     "unit": "USD",
+     "measure": "Office land and buildings in service, all places, before depreciation",
+     "asOf": "2026-09-30",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [
+    {
+     "name": "Mountain View, California",
+     "lat": 37.4208,
+     "lon": -122.0817,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "onsite-solar",
+     "why": "roof panels at Bay View"
+    }
+   ],
+   "status": null,
+   "refs": [
+    33,
+    34,
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "tpu",
+   "name": "TPU AI chips",
+   "layer": "hardware",
+   "what": "Google’s own chips for machine learning. The company uses them, rents them out and now sells complete systems.",
+   "how": "TPU 8t is for training and TPU 8i is for answers from models. Direct links join TPU 8t chips in a 3D ring pattern (torus) and TPU 8i chips in a pattern named Boardfly. TPU 8tx and TPU 8i Max followed in November 2026.",
+   "icon": "chip",
+   "size": {
+    "value": 9600,
+    "unit": "chips",
+    "measure": "TPU 8t chips in one superpod",
+    "asOf": "2026-04",
+    "basis": "reported",
+    "ref": 38
+   },
+   "more": [
+    {
+     "value": 121,
+     "unit": "exaflops",
+     "measure": "Compute of one TPU 8t superpod",
+     "asOf": "2026-04",
+     "basis": "reported",
+     "ref": 39
+    },
+    {
+     "value": 1152,
+     "unit": "chips",
+     "measure": "TPU 8i chips in one pod (up to)",
+     "asOf": "2026-04",
+     "basis": "reported",
+     "ref": 38
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "jupiter",
+     "why": "Virgo and Jupiter join pods"
+    }
+   ],
+   "status": null,
+   "refs": [
+    38,
+    39,
+    40,
+    41,
+    3
+   ]
+  },
+  {
+   "id": "axion",
+   "name": "Axion processor",
+   "layer": "hardware",
+   "what": "Google’s own server processor. It runs general work for customers and for Google services.",
+   "how": "The first version uses Arm Neoverse V2 cores. Google has ported much of its code, so that Borg can place the same service on Arm and x86 machines.",
+   "icon": "chip",
+   "size": null,
+   "more": [
+    {
+     "value": 60000,
+     "unit": "count",
+     "measure": "Software packages ported to Arm (about)",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 43
+    },
+    {
+     "value": 75,
+     "unit": "%",
+     "measure": "Share of server processor cycles that the ported packages use (about)",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 43
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": {
+    "url": "https://status.cloud.google.com/incidents.json",
+    "format": "json",
+    "covers": "Incidents of Google Cloud products, with Compute Engine",
+    "cors": true
+   },
+   "refs": [
+    42,
+    43,
+    39,
+    107
+   ]
+  },
+  {
+   "id": "server-fleet",
+   "name": "Servers and Titan chips",
+   "layer": "hardware",
+   "what": "The computers in the data centers. Google does not publish how many it has.",
+   "how": "Google designs its own servers. A small Titan chip checks the start-up software of a machine before it runs. The fleet has x86 and Arm processors, TPUs and NVIDIA chips.",
+   "icon": "server",
+   "size": null,
+   "more": [
+    {
+     "value": 60,
+     "unit": "%",
+     "measure": "Share of servers and network equipment in technical infrastructure assets (about)",
+     "asOf": "2026-09-30",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "data-centres",
+     "why": "stands in these buildings"
+    },
+    {
+     "to": "axion",
+     "why": "Arm processors"
+    },
+    {
+     "to": "tpu",
+     "why": "AI chips"
+    }
+   ],
+   "status": null,
+   "refs": [
+    44,
+    45,
+    39,
+    43,
+    2
+   ]
+  },
+  {
+   "id": "video-chip",
+   "name": "Video coding unit (VCU)",
+   "layer": "hardware",
+   "what": "A chip that converts uploaded videos into many sizes and formats. YouTube uses it.",
+   "how": "Described in 2021. Google designed the chip and the cluster software together. The software shares the video work between many chips.",
+   "icon": "chip",
+   "size": null,
+   "more": [
+    {
+     "value": 33,
+     "unit": "times",
+     "measure": "Gain in computing efficiency against software on normal servers (20 to 33)",
+     "asOf": "2021-04",
+     "basis": "reported",
+     "ref": 47
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    46,
+    47
+   ]
+  },
+  {
+   "id": "pixel",
+   "name": "Pixel phones",
+   "layer": "hardware",
+   "what": "Phones that Google designs and sells. Google does not publish the number sold.",
+   "how": "The Pixel 11 has the Google Tensor G6 chip and a Titan M3 security chip.",
+   "icon": "phone",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "android",
+     "why": "operating system"
+    }
+   ],
+   "status": null,
+   "refs": [
+    48,
+    49
+   ]
+  },
+  {
+   "id": "borg",
+   "name": "Borg cluster manager",
+   "layer": "platform",
+   "what": "The system that runs almost all work at Google. It selects a machine for each task and starts the task again after a fault.",
+   "how": "Papers of 2015 and 2020 describe how it packs tasks tightly and mixes urgent and batch work on the same machines. Omega was a research design with parallel schedulers. A check of the code and its review can block a job before it starts.",
+   "icon": "container",
+   "size": null,
+   "more": [
+    {
+     "value": 96400,
+     "unit": "machines",
+     "measure": "Machines in the public trace of eight clusters",
+     "asOf": "2019-05",
+     "basis": "reported",
+     "ref": 51
+    },
+    {
+     "value": 12000,
+     "unit": "machines",
+     "measure": "Average machines in one cluster of that trace",
+     "asOf": "2019-05",
+     "basis": "reported",
+     "ref": 51
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "server-fleet",
+     "why": "places tasks on machines"
+    }
+   ],
+   "status": null,
+   "refs": [
+    50,
+    51,
+    53,
+    52,
+    54,
+    55,
+    56,
+    57
+   ]
+  },
+  {
+   "id": "gke",
+   "name": "Kubernetes and GKE",
+   "layer": "platform",
+   "what": "Kubernetes is open-source software that runs containers on many machines. GKE is the managed version on Google Cloud.",
+   "how": "Google started Kubernetes in 2014 with ideas from Borg; a foundation, CNCF, now hosts it. Very large GKE clusters keep their state in a store based on Spanner.",
+   "icon": "container",
+   "size": {
+    "value": 65000,
+    "unit": "nodes",
+    "measure": "Largest documented size of one GKE Standard cluster",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 59
+   },
+   "more": [
+    {
+     "value": 130000,
+     "unit": "nodes",
+     "measure": "Size of a GKE test cluster",
+     "asOf": "2025-11",
+     "basis": "reported",
+     "ref": 60
+    },
+    {
+     "value": 1000,
+     "unit": "pods/second",
+     "measure": "Rate of new pods in that test",
+     "asOf": "2025-11",
+     "basis": "reported",
+     "ref": 60
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "spanner",
+     "why": "keeps state of large clusters"
+    }
+   ],
+   "status": {
+    "url": "https://status.cloud.google.com/incidents.json",
+    "format": "json",
+    "covers": "Incidents of Google Cloud products, with GKE",
+    "cors": true
+   },
+   "refs": [
+    58,
+    57,
+    59,
+    60,
+    107,
+    112,
+    113
+   ]
+  },
+  {
+   "id": "colossus",
+   "name": "Colossus file system",
+   "layer": "platform",
+   "what": "The file system under almost all Google products. It keeps data on disks and flash in each cluster.",
+   "how": "Each cluster has one Colossus file system. Software named L4 selects busy data and puts it on flash. File metadata is in Bigtable.",
+   "icon": "database",
+   "size": {
+    "value": 10,
+    "unit": "EB",
+    "measure": "Storage in each of two very large file systems (more than)",
+    "asOf": "2025-03",
+    "basis": "reported",
+    "ref": 61
+   },
+   "more": [
+    {
+     "value": 50,
+     "unit": "TB/s",
+     "measure": "Read speed of some of the largest file systems (more than)",
+     "asOf": "2025-03",
+     "basis": "reported",
+     "ref": 61
+    },
+    {
+     "value": 25,
+     "unit": "TB/s",
+     "measure": "Write speed of some of the largest file systems (more than)",
+     "asOf": "2025-03",
+     "basis": "reported",
+     "ref": 61
+    },
+    {
+     "value": 600000000,
+     "unit": "operations/second",
+     "measure": "Reads and writes of the busiest cluster (more than)",
+     "asOf": "2025-03",
+     "basis": "reported",
+     "ref": 61
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "bigtable",
+     "why": "keeps the file metadata"
+    },
+    {
+     "to": "server-fleet",
+     "why": "disks and flash"
+    }
+   ],
+   "status": {
+    "url": "https://status.cloud.google.com/incidents.json",
+    "format": "json",
+    "covers": "Incidents of Google Cloud products, with Cloud Storage",
+    "cors": true
+   },
+   "refs": [
+    61,
+    62,
+    63,
+    56,
+    107
+   ]
+  },
+  {
+   "id": "spanner",
+   "name": "Spanner database",
+   "layer": "platform",
+   "what": "A database that keeps copies in many places and still gives one correct answer. Gmail, YouTube and Google Photos use it.",
+   "how": "In a paper of 2012, GPS receivers and atomic clocks give all servers a common time. Groups of servers agree on each write with the Paxos method. The data is on Colossus.",
+   "icon": "database",
+   "size": {
+    "value": 6000000000,
+    "unit": "requests/second",
+    "measure": "Queries at the busiest time (over)",
+    "asOf": "2026-01",
+    "basis": "reported",
+    "ref": 64
+   },
+   "more": [
+    {
+     "value": 17,
+     "unit": "EB",
+     "measure": "Data in Spanner (more than)",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 64
+    },
+    {
+     "value": 7500000000,
+     "unit": "requests/second",
+     "measure": "Queries at the busiest time, from an interview",
+     "asOf": "2026-06",
+     "basis": "estimate",
+     "ref": 66
+    },
+    {
+     "value": 23,
+     "unit": "EB",
+     "measure": "Data in Spanner, from an interview (about)",
+     "asOf": "2026-06",
+     "basis": "estimate",
+     "ref": 66
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "colossus",
+     "why": "keeps the data files"
+    },
+    {
+     "to": "borg",
+     "why": "runs the server tasks"
+    },
+    {
+     "to": "stubby-grpc",
+     "why": "calls between services"
+    }
+   ],
+   "status": {
+    "url": "https://status.cloud.google.com/incidents.json",
+    "format": "json",
+    "covers": "Incidents of Google Cloud products, with Spanner",
+    "cors": true
+   },
+   "refs": [
+    64,
+    65,
+    56,
+    57,
+    66,
+    107
+   ]
+  },
+  {
+   "id": "bigtable",
+   "name": "Bigtable database",
+   "layer": "platform",
+   "what": "A very large table for simple, fast reads and writes. Search, Ads, Drive, Maps and YouTube use it.",
+   "how": "Rows are kept in order and split between servers. The data is on Colossus. In papers of 2006, the Chubby lock service selects the main server.",
+   "icon": "database",
+   "size": {
+    "value": 7000000000,
+    "unit": "requests/second",
+    "measure": "Queries at the busiest time",
+    "asOf": "2024-04",
+    "basis": "reported",
+    "ref": 67
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "colossus",
+     "why": "keeps the data files"
+    },
+    {
+     "to": "borg",
+     "why": "runs the server tasks"
+    },
+    {
+     "to": "stubby-grpc",
+     "why": "calls between services"
+    }
+   ],
+   "status": {
+    "url": "https://status.cloud.google.com/incidents.json",
+    "format": "json",
+    "covers": "Incidents of Google Cloud products, with Bigtable",
+    "cors": true
+   },
+   "refs": [
+    67,
+    68,
+    69,
+    56,
+    57,
+    107
+   ]
+  },
+  {
+   "id": "zanzibar",
+   "name": "Zanzibar access control",
+   "layer": "platform",
+   "what": "The service that decides who can open a file, photo or video. Many Google products ask it before they show data.",
+   "how": "Described in 2019. Rules are in Spanner, with copies in more than 30 places. Servers keep recent answers in memory, so that a check usually takes only a few milliseconds.",
+   "icon": "lock",
+   "size": {
+    "value": 10000000,
+    "unit": "requests/second",
+    "measure": "Queries from client services (more than)",
+    "asOf": "2018-12",
+    "basis": "reported",
+    "ref": 70
+   },
+   "more": [
+    {
+     "value": 2000000000000,
+     "unit": "count",
+     "measure": "Access rules (more than)",
+     "asOf": "2019",
+     "basis": "reported",
+     "ref": 70
+    },
+    {
+     "value": 1500,
+     "unit": "count",
+     "measure": "Separate sets of rules (more than)",
+     "asOf": "2019",
+     "basis": "reported",
+     "ref": 70
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "spanner",
+     "why": "keeps the access rules"
+    }
+   ],
+   "status": null,
+   "refs": [
+    70,
+    71
+   ]
+  },
+  {
+   "id": "monarch",
+   "name": "Monarch monitoring",
+   "layer": "platform",
+   "what": "The monitoring system for Google services. It keeps measurements in memory and sends alerts.",
+   "how": "Described in 2020. Each region keeps its own data, and a global layer joins the answers. Monarch does not depend on Colossus to receive data, so it continues to work when storage has a fault.",
+   "icon": "chart",
+   "size": {
+    "value": 6000000,
+    "unit": "requests/second",
+    "measure": "Monitoring queries (over)",
+    "asOf": "2019-07",
+    "basis": "reported",
+    "ref": 72
+   },
+   "more": [
+    {
+     "value": 950000000000,
+     "unit": "count",
+     "measure": "Time series in memory (nearly)",
+     "asOf": "2019-07",
+     "basis": "reported",
+     "ref": 72
+    },
+    {
+     "value": 750,
+     "unit": "TB",
+     "measure": "Memory for the time series (about)",
+     "asOf": "2019-07",
+     "basis": "reported",
+     "ref": 72
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "spanner",
+     "why": "keeps the settings"
+    },
+    {
+     "to": "colossus",
+     "why": "keeps recovery logs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    72
+   ]
+  },
+  {
+   "id": "dapper",
+   "name": "Dapper request tracing",
+   "layer": "platform",
+   "what": "A system that follows one request through many services. Engineers use it to find slow parts.",
+   "how": "Described in 2010. It records only a small sample of requests. The code is inside the shared call library, so that teams do not need to add it.",
+   "icon": "chart",
+   "size": null,
+   "more": [
+    {
+     "value": 1,
+     "unit": "TB/day",
+     "measure": "Sampled trace data (more than)",
+     "asOf": "2010",
+     "basis": "reported",
+     "ref": 73
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "bigtable",
+     "why": "keeps the traces"
+    },
+    {
+     "to": "stubby-grpc",
+     "why": "records a sample of calls"
+    }
+   ],
+   "status": null,
+   "refs": [
+    73
+   ]
+  },
+  {
+   "id": "bigquery",
+   "name": "BigQuery and Dremel",
+   "layer": "platform",
+   "what": "A service that runs SQL questions on very large tables. Dremel is the engine inside it.",
+   "how": "Described in 2016 and 2020. Storage and compute are separate. Dremel splits a query into many small parts, and the Jupiter network moves data between them.",
+   "icon": "chart",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "colossus",
+     "why": "reads tables from here"
+    },
+    {
+     "to": "jupiter",
+     "why": "moves data between steps"
+    },
+    {
+     "to": "borg",
+     "why": "gives the machines"
+    }
+   ],
+   "status": {
+    "url": "https://status.cloud.google.com/incidents.json",
+    "format": "json",
+    "covers": "Incidents of Google Cloud products, with BigQuery",
+    "cors": true
+   },
+   "refs": [
+    74,
+    75,
+    107
+   ]
+  },
+  {
+   "id": "stubby-grpc",
+   "name": "Stubby and gRPC",
+   "layer": "platform",
+   "what": "The library that Google services use to call each other. gRPC is the open-source version.",
+   "how": "Stubby was too close to internal systems to publish. gRPC does the same work on the public HTTP/2 standard.",
+   "icon": "code",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    76,
+    77,
+    56
+   ]
+  },
+  {
+   "id": "monorepo-bazel",
+   "name": "Monorepo, Piper and Bazel",
+   "layer": "platform",
+   "what": "Almost all Google code is in one repository, named Piper. Blaze builds it, and Bazel is the open-source version of Blaze.",
+   "how": "A book of 2020 describes Piper as a service in the production environment. Large open-source projects such as Android and Chromium are not in it.",
+   "icon": "code",
+   "size": {
+    "value": 80,
+    "unit": "TB",
+    "measure": "Content and metadata in Piper (more than)",
+    "asOf": "2020",
+    "basis": "reported",
+    "ref": 78
+   },
+   "more": [
+    {
+     "value": 50000,
+     "unit": "count",
+     "measure": "Engineers who use the repository (about)",
+     "asOf": "2020",
+     "basis": "reported",
+     "ref": 78
+    },
+    {
+     "value": 60000,
+     "unit": "commits/day",
+     "measure": "Changes on a work day (60,000 to 70,000)",
+     "asOf": "2020",
+     "basis": "reported",
+     "ref": 78
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "borg",
+     "why": "runs in production"
+    }
+   ],
+   "status": null,
+   "refs": [
+    78,
+    79,
+    80,
+    114
+   ]
+  },
+  {
+   "id": "gemini-models",
+   "name": "Gemini models",
+   "layer": "data",
+   "what": "The main AI models of Google. They work with text, pictures and sound, and many Google products use them.",
+   "how": "Gemini 4 Argon has many expert parts and uses only some of them for each step. Google trained it on TPUs with the JAX and Pathways software. Gemma is the open family.",
+   "icon": "model",
+   "size": {
+    "value": 3200000000000000,
+    "unit": "tokens/month",
+    "measure": "Tokens processed in all Google products and services (over)",
+    "asOf": "2026-05",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 32000000000,
+     "unit": "tokens/minute",
+     "measure": "Tokens processed through the model APIs (nearly)",
+     "asOf": "2026-10",
+     "basis": "reported",
+     "ref": 4
+    },
+    {
+     "value": 0.24,
+     "unit": "Wh",
+     "measure": "Energy of the median text prompt in the Gemini app",
+     "asOf": "2025-05",
+     "basis": "reported",
+     "ref": 85
+    },
+    {
+     "value": 400000000,
+     "unit": "count",
+     "measure": "Downloads of the open Gemma models (over)",
+     "asOf": "2026-04",
+     "basis": "reported",
+     "ref": 83
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "training-clusters",
+     "why": "trained here"
+    },
+    {
+     "to": "tpu",
+     "why": "trained on these chips"
+    },
+    {
+     "to": "colossus",
+     "why": "storage for Gemini"
+    }
+   ],
+   "status": {
+    "url": "https://status.cloud.google.com/incidents.json",
+    "format": "json",
+    "covers": "Incidents of Google Cloud products, with the Vertex Gemini API",
+    "cors": true
+   },
+   "refs": [
+    81,
+    82,
+    5,
+    4,
+    83,
+    85,
+    107
+   ]
+  },
+  {
+   "id": "training-clusters",
+   "name": "AI training clusters",
+   "layer": "data",
+   "what": "Groups of TPUs that train one model together. One group can span several data centers.",
+   "how": "Pathways gives each chip its work and moves data between groups. JAX is the programming library.",
+   "icon": "datahall",
+   "size": {
+    "value": 1000000,
+    "unit": "chips",
+    "measure": "TPU chips that one training cluster can use (more than)",
+    "asOf": "2026-04",
+    "basis": "reported",
+    "ref": 38
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "tpu",
+     "why": "does the computation"
+    },
+    {
+     "to": "jupiter",
+     "why": "Virgo and Jupiter networks"
+    },
+    {
+     "to": "backbone-fibre",
+     "why": "joins several sites"
+    }
+   ],
+   "status": null,
+   "refs": [
+    38,
+    30,
+    5,
+    84
+   ]
+  },
+  {
+   "id": "search-index",
+   "name": "Search index",
+   "layer": "data",
+   "what": "A list of the words on hundreds of billions of web pages. Search reads this list and not the live web.",
+   "how": "Programs named crawlers follow links and read pages. The system then keeps the words and other signals of each page.",
+   "icon": "search",
+   "size": {
+    "value": 100000000,
+    "unit": "GB",
+    "measure": "Size of the Search index (well over)",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 86
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "bigtable",
+     "why": "supports Search"
+    }
+   ],
+   "status": {
+    "url": "https://status.search.google.com/incidents.json",
+    "format": "json",
+    "covers": "Incidents of crawling, indexing, ranking and serving",
+    "cors": true
+   },
+   "refs": [
+    86,
+    87,
+    67,
+    109
+   ]
+  },
+  {
+   "id": "alphafold-db",
+   "name": "AlphaFold database",
+   "layer": "data",
+   "what": "A free database of protein shapes that an AI model predicted. Scientists use it all over the world.",
+   "how": "Google DeepMind and the EMBL-EBI institute made it. A public copy is in Google Cloud Storage and BigQuery.",
+   "icon": "database",
+   "size": {
+    "value": 260000000,
+    "unit": "count",
+    "measure": "Predicted protein structures (over)",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 88
+   },
+   "more": [
+    {
+     "value": 23,
+     "unit": "TiB",
+     "measure": "Size of the public copy of an earlier release with 214 million structures",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 89
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "google-cloud",
+     "why": "hosts the public copy"
+    },
+    {
+     "to": "bigquery",
+     "why": "lists the metadata"
+    }
+   ],
+   "status": null,
+   "refs": [
+    88,
+    89
+   ]
+  },
+  {
+   "id": "search",
+   "name": "Google Search",
+   "layer": "product",
+   "what": "The web search service and the largest source of income. AI Overviews writes a short answer above the links.",
+   "how": "Search reads its own index and uses Gemini models for the AI answers.",
+   "icon": "search",
+   "size": {
+    "value": 2500000000,
+    "unit": "users",
+    "measure": "People who see AI Overviews each month (over); total Search users are not public",
+    "asOf": "2026-05",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 5000000000000,
+     "unit": "searches/year",
+     "measure": "Searches each year (more than)",
+     "asOf": "2025-01",
+     "basis": "reported",
+     "ref": 90
+    },
+    {
+     "value": 224532000000,
+     "unit": "USD/year",
+     "measure": "Revenue of Google Search and other",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 0
+    },
+    {
+     "value": 1000000000,
+     "unit": "users",
+     "measure": "People who use AI Mode each month (over)",
+     "asOf": "2026-05",
+     "basis": "reported",
+     "ref": 5
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "search-index",
+     "why": "finds pages here"
+    },
+    {
+     "to": "gemini-models",
+     "why": "writes the AI answers"
+    },
+    {
+     "to": "bigtable",
+     "why": "keeps data"
+    }
+   ],
+   "status": {
+    "url": "https://status.search.google.com/incidents.json",
+    "format": "json",
+    "covers": "Incidents of crawling, indexing, ranking and serving",
+    "cors": true
+   },
+   "refs": [
+    5,
+    90,
+    0,
+    86,
+    67,
+    109
+   ]
+  },
+  {
+   "id": "youtube",
+   "name": "YouTube",
+   "layer": "product",
+   "what": "The video service. People upload more than 20 million videos each day.",
+   "how": "As described in 2021, a special chip helps to make copies of videos for different screens and connections. The files are on Colossus.",
+   "icon": "video",
+   "size": {
+    "value": 2000000000,
+    "unit": "users",
+    "measure": "Logged-in users each month (over); newer pages say only \"billions\"",
+    "asOf": "2021-02",
+    "basis": "reported",
+    "ref": 91
+   },
+   "more": [
+    {
+     "value": 20000000,
+     "unit": "videos/day",
+     "measure": "Videos uploaded each day (over)",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 92
+    },
+    {
+     "value": 40367000000,
+     "unit": "USD/year",
+     "measure": "Revenue from YouTube ads",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 0
+    },
+    {
+     "value": 150000000,
+     "unit": "count",
+     "measure": "YouTube Music and Premium subscribers, with trials (over)",
+     "asOf": "2026-10",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "video-chip",
+     "why": "converts the videos"
+    },
+    {
+     "to": "colossus",
+     "why": "keeps the videos"
+    },
+    {
+     "to": "spanner",
+     "why": "database"
+    },
+    {
+     "to": "bigtable",
+     "why": "database"
+    },
+    {
+     "to": "zanzibar",
+     "why": "checks access"
+    },
+    {
+     "to": "gemini-models",
+     "why": "AI functions"
+    }
+   ],
+   "status": null,
+   "refs": [
+    91,
+    92,
+    47,
+    64,
+    67,
+    71,
+    63,
+    6,
+    0,
+    3
+   ]
+  },
+  {
+   "id": "android",
+   "name": "Android and Google Play",
+   "layer": "product",
+   "what": "The operating system for phones of many makers. Google Play is the app store.",
+   "how": "The core is open source and uses the Linux kernel. A standard hardware layer lets each maker add its own drivers.",
+   "icon": "phone",
+   "size": {
+    "value": 3000000000,
+    "unit": "devices",
+    "measure": "Active Android devices (over)",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 93
+   },
+   "more": [
+    {
+     "value": 3000000000,
+     "unit": "users",
+     "measure": "Google Play users (over)",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 97
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "gemini-models",
+     "why": "AI functions"
+    }
+   ],
+   "status": {
+    "url": "https://status.play.google.com/incidents.json",
+    "format": "json",
+    "covers": "Incidents of Google Play developer services only",
+    "cors": true
+   },
+   "refs": [
+    93,
+    97,
+    94,
+    95,
+    96,
+    6,
+    110
+   ]
+  },
+  {
+   "id": "google-cloud",
+   "name": "Google Cloud",
+   "layer": "product",
+   "what": "Computers, storage, databases and AI models that other companies rent. The revenue also includes Google Workspace.",
+   "how": "Customers get versions of internal systems, for example Spanner, Bigtable and BigQuery. The customer networks run on Andromeda.",
+   "icon": "cloud",
+   "size": {
+    "value": 58705000000,
+    "unit": "USD/year",
+    "measure": "Revenue of the Google Cloud segment",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 30709000000,
+     "unit": "USD/quarter",
+     "measure": "Revenue of the Google Cloud segment, July to September",
+     "asOf": "2026-09-30",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 560800000000,
+     "unit": "USD",
+     "measure": "Signed Cloud contracts that are not yet revenue",
+     "asOf": "2026-09-30",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "cloud-regions",
+     "why": "runs in these places"
+    },
+    {
+     "to": "andromeda",
+     "why": "customer networks"
+    },
+    {
+     "to": "maglev",
+     "why": "load balancing"
+    },
+    {
+     "to": "gke",
+     "why": "managed containers"
+    },
+    {
+     "to": "spanner",
+     "why": "sold as a database"
+    },
+    {
+     "to": "bigquery",
+     "why": "sold for data analysis"
+    },
+    {
+     "to": "zanzibar",
+     "why": "checks access"
+    },
+    {
+     "to": "tpu",
+     "why": "rented and sold"
+    }
+   ],
+   "status": {
+    "url": "https://status.cloud.google.com/incidents.json",
+    "format": "json",
+    "covers": "Incidents of all Google Cloud products",
+    "cors": true
+   },
+   "refs": [
+    0,
+    3,
+    2,
+    31,
+    32,
+    71,
+    107
+   ]
+  },
+  {
+   "id": "workspace",
+   "name": "Gmail and Workspace",
+   "layer": "product",
+   "what": "Gmail, Docs, Drive, Calendar and other office services for people and companies.",
+   "how": "Gmail moved its data to Spanner. Drive uses Bigtable, and Zanzibar controls who can open a file.",
+   "icon": "mail",
+   "size": {
+    "value": 4000000000,
+    "unit": "users",
+    "measure": "People who use Workspace apps (more than)",
+    "asOf": "2026-05",
+    "basis": "reported",
+    "ref": 98
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "spanner",
+     "why": "keeps Gmail data"
+    },
+    {
+     "to": "bigtable",
+     "why": "supports Drive"
+    },
+    {
+     "to": "zanzibar",
+     "why": "checks access to files"
+    },
+    {
+     "to": "gemini-models",
+     "why": "AI functions"
+    }
+   ],
+   "status": {
+    "url": "https://www.google.com/appsstatus/dashboard/incidents.json",
+    "format": "json",
+    "covers": "Incidents of Gmail, Drive, Docs, Calendar and other services",
+    "cors": true
+   },
+   "refs": [
+    98,
+    99,
+    64,
+    67,
+    71,
+    6,
+    108
+   ]
+  },
+  {
+   "id": "gemini-app",
+   "name": "Gemini app",
+   "layer": "product",
+   "what": "An AI assistant that answers questions and does tasks. Google says that it grew faster than any of its earlier products.",
+   "how": "The app sends each question to a Gemini model in a data center.",
+   "icon": "chat",
+   "size": {
+    "value": 1000000000,
+    "unit": "users",
+    "measure": "Users of the Gemini app each month (over)",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 97
+   },
+   "more": [
+    {
+     "value": 900000000,
+     "unit": "users",
+     "measure": "Monthly active users of the Gemini app (over)",
+     "asOf": "2026-05",
+     "basis": "reported",
+     "ref": 5
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "gemini-models",
+     "why": "gives the answers"
+    }
+   ],
+   "status": {
+    "url": "https://www.google.com/appsstatus/dashboard/incidents.json",
+    "format": "json",
+    "covers": "Incidents of Workspace services, with Gemini",
+    "cors": true
+   },
+   "refs": [
+    3,
+    4,
+    5,
+    108,
+    97,
+    85
+   ]
+  },
+  {
+   "id": "maps",
+   "name": "Google Maps",
+   "layer": "product",
+   "what": "Maps, routes and traffic for people, cars and other apps.",
+   "how": "Machine-learning models find roads, addresses and buildings in millions of Street View, satellite and aerial images.",
+   "icon": "map",
+   "size": {
+    "value": 2000000000,
+    "unit": "users",
+    "measure": "Users each month (over)",
+    "asOf": "2025-02",
+    "basis": "reported",
+    "ref": 100
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "bigtable",
+     "why": "database"
+    },
+    {
+     "to": "zanzibar",
+     "why": "checks access"
+    },
+    {
+     "to": "gemini-models",
+     "why": "AI functions"
+    }
+   ],
+   "status": {
+    "url": "https://status.cloud.google.com/maps-platform/incidents.json",
+    "format": "json",
+    "covers": "Incidents of the Maps services for developers only",
+    "cors": true
+   },
+   "refs": [
+    100,
+    101,
+    67,
+    71,
+    6,
+    111
+   ]
+  },
+  {
+   "id": "photos",
+   "name": "Google Photos",
+   "layer": "product",
+   "what": "A service that keeps, sorts and edits the photos and videos of its users.",
+   "how": "Spanner keeps its records. Zanzibar controls who can see a shared photo.",
+   "icon": "cloud",
+   "size": {
+    "value": 1700000000,
+    "unit": "users",
+    "measure": "Users each month (more than)",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 102
+   },
+   "more": [
+    {
+     "value": 10000000000000,
+     "unit": "count",
+     "measure": "Photos and videos kept (over)",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 102
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "spanner",
+     "why": "database"
+    },
+    {
+     "to": "zanzibar",
+     "why": "checks access"
+    },
+    {
+     "to": "gemini-models",
+     "why": "AI functions"
+    }
+   ],
+   "status": null,
+   "refs": [
+    102,
+    64,
+    71,
+    6
+   ]
+  },
+  {
+   "id": "waymo",
+   "name": "Waymo robotaxis",
+   "layer": "product",
+   "what": "Cars that drive people without a human driver. The service is open to the public in 15 large US cities.",
+   "how": "Cameras, lidar and radar watch the road. The sixth generation uses more of Waymo’s own chips. One part of the driving model was trained using Gemini.",
+   "icon": "car",
+   "size": {
+    "value": 925000,
+    "unit": "rides/week",
+    "measure": "Rides in one week of December (more than)",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 103
+   },
+   "more": [
+    {
+     "value": 7000,
+     "unit": "count",
+     "measure": "Vehicles in the fleet (over)",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 103
+    },
+    {
+     "value": 420000000,
+     "unit": "miles",
+     "measure": "Distance driven without a driver since the start (over)",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 103
+    }
+   ],
+   "places": [
+    {
+     "name": "Phoenix, Arizona",
+     "lat": 33.45,
+     "lon": -112.07,
+     "kind": "region"
+    },
+    {
+     "name": "San Francisco, California",
+     "lat": 37.77,
+     "lon": -122.42,
+     "kind": "region"
+    },
+    {
+     "name": "Los Angeles, California",
+     "lat": 34.05,
+     "lon": -118.24,
+     "kind": "region"
+    },
+    {
+     "name": "Austin, Texas",
+     "lat": 30.27,
+     "lon": -97.74,
+     "kind": "region"
+    },
+    {
+     "name": "Atlanta, Georgia",
+     "lat": 33.75,
+     "lon": -84.39,
+     "kind": "region"
+    },
+    {
+     "name": "Miami, Florida",
+     "lat": 25.77,
+     "lon": -80.19,
+     "kind": "region"
+    },
+    {
+     "name": "Dallas, Texas",
+     "lat": 32.78,
+     "lon": -96.81,
+     "kind": "region"
+    },
+    {
+     "name": "Houston, Texas",
+     "lat": 29.76,
+     "lon": -95.36,
+     "kind": "region"
+    },
+    {
+     "name": "Denver, Colorado",
+     "lat": 39.74,
+     "lon": -104.98,
+     "kind": "region"
+    },
+    {
+     "name": "Nashville, Tennessee",
+     "lat": 36.17,
+     "lon": -86.78,
+     "kind": "region"
+    },
+    {
+     "name": "Las Vegas, Nevada",
+     "lat": 36.17,
+     "lon": -115.14,
+     "kind": "region"
+    },
+    {
+     "name": "Orlando, Florida",
+     "lat": 28.54,
+     "lon": -81.38,
+     "kind": "region"
+    },
+    {
+     "name": "San Antonio, Texas",
+     "lat": 29.42,
+     "lon": -98.49,
+     "kind": "region"
+    },
+    {
+     "name": "San Diego, California",
+     "lat": 32.72,
+     "lon": -117.16,
+     "kind": "region"
+    },
+    {
+     "name": "Tampa, Florida",
+     "lat": 27.95,
+     "lon": -82.46,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "gemini-models",
+     "why": "helped train the driving model"
+    }
+   ],
+   "status": null,
+   "refs": [
+    103,
+    104,
+    105,
+    106
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "title": "Alphabet Form 10-K for fiscal year 2025",
+   "publisher": "Alphabet",
+   "url": "https://s206.q4cdn.com/479360582/files/doc_financials/2025/q4/GOOG-10-K-2025.pdf",
+   "kind": "filing",
+   "date": "2026-02",
+   "supports": "Headquarters in Mountain View, revenue by type, capital spending, employees",
+   "opened": true
+  },
+  {
+   "title": "Google 2026 Environmental Report",
+   "publisher": "Google",
+   "url": "https://sustainability.google/files/google-2026-environmental-report.pdf",
+   "kind": "report",
+   "date": "2026-06",
+   "supports": "Electricity, clean-power contracts, PUE, water, nuclear and demand response figures for 2025",
+   "opened": true
+  },
+  {
+   "title": "Alphabet Form 10-Q for the third quarter of 2026",
+   "publisher": "Alphabet",
+   "url": "https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/GOOG-10-Q-Q3-2026.pdf",
+   "kind": "filing",
+   "date": "2026-10",
+   "supports": "Technical infrastructure assets, leases not yet started, Cloud backlog, Intersect purchase",
+   "opened": true
+  },
+  {
+   "title": "Alphabet third quarter 2026 results",
+   "publisher": "Alphabet",
+   "url": "https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/2026q3-alphabet-earnings-release.pdf",
+   "kind": "filing",
+   "date": "2026-10",
+   "supports": "Quarter revenue, tokens per minute, Gemini app users, subscribers, employees",
+   "opened": true
+  },
+  {
+   "title": "Q3 2026 earnings call: remarks from our CEO",
+   "publisher": "Google",
+   "url": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/",
+   "kind": "blog",
+   "date": "2026-10",
+   "supports": "Gemini app users, API tokens per minute, visual searches",
+   "opened": true
+  },
+  {
+   "title": "Google I/O 2026: opening keynote by Sundar Pichai",
+   "publisher": "Google",
+   "url": "https://blog.google/innovation-and-ai/sundar-pichai-io-2026/",
+   "kind": "blog",
+   "date": "2026-05",
+   "supports": "Tokens per month, AI Overviews and AI Mode users, training across sites",
+   "opened": true
+  },
+  {
+   "title": "Alphabet investor presentation, June 2026",
+   "publisher": "Alphabet",
+   "url": "https://blog.google/alphabet/investor-presentation-june-2026/",
+   "kind": "blog",
+   "date": "2026-06",
+   "supports": "Fiber length, Gemini in all products with a billion users",
+   "opened": true
+  },
+  {
+   "title": "Global locations: regions and zones",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/about/locations",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "43 regions, 130 zones, 200+ edge locations, 10 million km of fiber",
+   "opened": true
+  },
+  {
+   "title": "Regions and zones",
+   "publisher": "Google Cloud",
+   "url": "https://docs.cloud.google.com/compute/docs/regions-zones",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "City or county of each cloud region",
+   "opened": true
+  },
+  {
+   "title": "How we built Cloud WAN",
+   "publisher": "Google",
+   "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/google-cloud-wan-development/",
+   "kind": "blog",
+   "date": "2025-04",
+   "supports": "33 subsea cables, 202 edge locations, Equiano outage history",
+   "opened": true
+  },
+  {
+   "title": "Locations of Google data centers",
+   "publisher": "Google",
+   "url": "https://datacenters.google/locations/",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Active data-center locations and locations in development",
+   "opened": true
+  },
+  {
+   "title": "Introducing Alisios, Canoa and OlaLuz subsea cables",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/products/infrastructure/introducing-americas-connect",
+   "kind": "blog",
+   "date": "2026-08",
+   "supports": "Three new cable systems announced in August 2026",
+   "opened": true
+  },
+  {
+   "title": "America-India Connect",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/products/infrastructure/america-india-connect-infrastructure-connects-four-continents",
+   "kind": "blog",
+   "date": "2026-02",
+   "supports": "New fiber-optic paths to India announced in February 2026",
+   "opened": true
+  },
+  {
+   "title": "Curie subsea cable set to transmit to Chile",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/products/infrastructure/curie-subsea-cable-set-to-transmit-to-chile-with-a-pit-stop-to-panama",
+   "kind": "blog",
+   "date": "2019-11",
+   "supports": "Curie length, capacity and landing in Valparaíso",
+   "opened": true
+  },
+  {
+   "title": "Dunant subsea cable is ready for service",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/products/infrastructure/googles-dunant-subsea-cable-is-now-ready-for-service",
+   "kind": "blog",
+   "date": "2021-02",
+   "supports": "Dunant landings, 12 fiber pairs, 250 Tbps",
+   "opened": true
+  },
+  {
+   "title": "Announcing the Firmina subsea cable",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/products/infrastructure/announcing-the-firmina-subsea-cable",
+   "kind": "blog",
+   "date": "2021-06",
+   "supports": "Firmina landings and power from one end",
+   "opened": true
+  },
+  {
+   "title": "The Equiano subsea cable has arrived in Togo",
+   "publisher": "Google",
+   "url": "https://blog.google/intl/en-africa/company-news/inside-google/the-equiano-subsea-cable-has-arrived-in/",
+   "kind": "blog",
+   "date": "2022-03",
+   "supports": "Equiano landing in Lomé",
+   "opened": true
+  },
+  {
+   "title": "Equiano's next stop is in Nigeria",
+   "publisher": "Google",
+   "url": "https://blog.google/intl/en-africa/company-news/inside-google/equianos-next-stop-is-in-nigeria/",
+   "kind": "blog",
+   "date": "2022-04",
+   "supports": "Equiano landing in Lagos",
+   "opened": true
+  },
+  {
+   "title": "Topaz subsea cable connects Canada and Asia",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/products/infrastructure/topaz-subsea-cable-connects-canada-and-asia",
+   "kind": "blog",
+   "date": "2022-04",
+   "supports": "Topaz landing at Port Alberni",
+   "opened": true
+  },
+  {
+   "title": "B4: experience with a globally deployed software defined WAN",
+   "publisher": "Google / ACM SIGCOMM",
+   "url": "https://cseweb.ucsd.edu/~vahdat/papers/b4-sigcomm13.pdf",
+   "kind": "paper",
+   "date": "2013",
+   "supports": "B4 design: OpenFlow, central traffic engineering, moderate number of sites",
+   "opened": true
+  },
+  {
+   "title": "B4 and after",
+   "publisher": "Google / ACM SIGCOMM",
+   "url": "https://research.google/pubs/b4-and-after-managing-hierarchy-partitioning-and-asymmetry-for-availability-and-scale-in-googles-software-defined-wan/",
+   "kind": "paper",
+   "date": "2018",
+   "supports": "100 times more traffic in five years; new network hierarchy",
+   "opened": true
+  },
+  {
+   "title": "Orion: software-defined networking control plane",
+   "publisher": "Google / USENIX NSDI",
+   "url": "https://research.google/pubs/orion-googles-software-defined-networking-control-plane/",
+   "kind": "paper",
+   "date": "2021",
+   "supports": "One control platform for Jupiter and B4",
+   "opened": true
+  },
+  {
+   "title": "Taking the edge off with Espresso",
+   "publisher": "Google / ACM SIGCOMM",
+   "url": "https://research.google/pubs/taking-the-edge-off-with-espresso-scale-reliability-and-programmability-for-global-internet-peering/",
+   "kind": "paper",
+   "date": "2017",
+   "supports": "Peering edge design; over 22% of traffic to the Internet",
+   "opened": true
+  },
+  {
+   "title": "Cloud CDN cache locations",
+   "publisher": "Google Cloud",
+   "url": "https://docs.cloud.google.com/cdn/docs/locations",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Metropolitan areas with cache sites",
+   "opened": true
+  },
+  {
+   "title": "Introduction to Google Global Cache",
+   "publisher": "Google",
+   "url": "https://support.google.com/interconnect/answer/9058809?hl=en",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Cache servers inside the networks of Internet providers",
+   "opened": true
+  },
+  {
+   "title": "PeeringDB record for Google LLC (AS15169)",
+   "publisher": "PeeringDB",
+   "url": "https://www.peeringdb.com/asn/15169",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Number of peering facilities and Internet exchanges",
+   "opened": true
+  },
+  {
+   "title": "The evolution of Google's Jupiter data center network",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/topics/systems/the-evolution-of-googles-jupiter-data-center-network",
+   "kind": "blog",
+   "date": "2022-08",
+   "supports": "Optical circuit switches and software-defined networking in Jupiter",
+   "opened": true
+  },
+  {
+   "title": "Jupiter now scales to 13 petabits per second",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/products/networking/speed-scale-reliability-25-years-of-data-center-networking",
+   "kind": "blog",
+   "date": "2024-10",
+   "supports": "13.1 Pb/s bisection bandwidth, 64 blocks",
+   "opened": true
+  },
+  {
+   "title": "Jupiter evolving",
+   "publisher": "Google / ACM SIGCOMM",
+   "url": "https://research.google/pubs/jupiter-evolving-transforming-googles-datacenter-network-via-optical-circuit-switches-and-software-defined-networking/",
+   "kind": "paper",
+   "date": "2022",
+   "supports": "Direct-connect topology with optical circuit switches",
+   "opened": true
+  },
+  {
+   "title": "Mission Apollo: optical circuit switching at datacenter scale",
+   "publisher": "Google / arXiv",
+   "url": "https://arxiv.org/abs/2208.10041",
+   "kind": "paper",
+   "date": "2022-08",
+   "supports": "Design of the in-house optical circuit switch",
+   "opened": true
+  },
+  {
+   "title": "Introducing Virgo Network",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/products/networking/introducing-virgo-megascale-data-center-fabric",
+   "kind": "blog",
+   "date": "2026-04",
+   "supports": "134,000 chips in one fabric at 47 Pb/s; role of Jupiter",
+   "opened": true
+  },
+  {
+   "title": "Andromeda: performance, isolation and velocity at scale",
+   "publisher": "Google / USENIX NSDI",
+   "url": "https://research.google/pubs/andromeda-performance-isolation-and-velocity-at-scale-in-cloud-network-virtualization/",
+   "kind": "paper",
+   "date": "2018",
+   "supports": "Design of the Google Cloud virtual network",
+   "opened": true
+  },
+  {
+   "title": "Maglev: a fast and reliable software network load balancer",
+   "publisher": "Google / USENIX NSDI",
+   "url": "https://research.google/pubs/maglev-a-fast-and-reliable-software-network-load-balancer/",
+   "kind": "paper",
+   "date": "2016",
+   "supports": "Load balancer design; in service since 2008; 10 Gbps for each machine",
+   "opened": true
+  },
+  {
+   "title": "Bay View and Gradient Canopy",
+   "publisher": "Google",
+   "url": "https://realestate.withgoogle.com/bayview/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Bay View floor area of 1.1 million square feet",
+   "opened": true
+  },
+  {
+   "title": "Bay View campus opening",
+   "publisher": "Google",
+   "url": "https://blog.google/company-news/inside-google/life-at-google/bay-view-campus-grand-opening/",
+   "kind": "blog",
+   "date": "2022-05",
+   "supports": "Solar roof and ground heat system at Bay View",
+   "opened": true
+  },
+  {
+   "title": "Google collaborates to reopen Duane Arnold nuclear plant",
+   "publisher": "Google",
+   "url": "https://blog.google/feed/infrastructureduane-arnold-nuclear-plant-iowa/",
+   "kind": "blog",
+   "date": "2025-10",
+   "supports": "More than 600 MW, restart planned for early 2029",
+   "opened": true
+  },
+  {
+   "title": "NextEra Energy and Google announce new collaboration",
+   "publisher": "NextEra Energy",
+   "url": "https://www.investor.nexteraenergy.com/news-and-events/news-releases/2025/10-27-2025-203948689",
+   "kind": "press",
+   "date": "2025-10",
+   "supports": "Plant is in Palo, Iowa; Google buys power from it",
+   "opened": true
+  },
+  {
+   "title": "Energy Department closes loan to restart Duane Arnold",
+   "publisher": "NextEra Energy",
+   "url": "https://newsroom.nexteraenergy.com/2026-09-08-U-S-Department-of-Energy-Closes-Up-to-1-9-Billion-Loan-to-Restart-NextEra-Energys-Duane-Arnold-Energy-Center",
+   "kind": "press",
+   "date": "2026-09",
+   "supports": "Restart plan and public loan; approvals still pending in September 2026",
+   "opened": true
+  },
+  {
+   "title": "TPU 8t and TPU 8i technical deep dive",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive",
+   "kind": "blog",
+   "date": "2026-04",
+   "supports": "Chips per superpod, network design, training on 1 million chips",
+   "opened": true
+  },
+  {
+   "title": "AI infrastructure at Next '26",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/products/compute/ai-infrastructure-at-next26",
+   "kind": "blog",
+   "date": "2026-04",
+   "supports": "121 exaflops per superpod; NVIDIA A5X and Axion N4A machines",
+   "opened": true
+  },
+  {
+   "title": "Our newest TPUs: 8tx and 8i Max",
+   "publisher": "Google",
+   "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/tpu-8i-max-and-8tx/",
+   "kind": "blog",
+   "date": "2026-11",
+   "supports": "Two more eighth-generation TPU systems",
+   "opened": true
+  },
+  {
+   "title": "TPU v4: an optically reconfigurable supercomputer",
+   "publisher": "Google / arXiv",
+   "url": "https://arxiv.org/abs/2304.01433",
+   "kind": "paper",
+   "date": "2023-04",
+   "supports": "Peer-reviewed design of a 4,096-chip TPU system",
+   "opened": true
+  },
+  {
+   "title": "Introducing Google Axion processors",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/products/compute/introducing-googles-new-arm-based-cpu",
+   "kind": "blog",
+   "date": "2024-04",
+   "supports": "Axion design on Arm Neoverse V2",
+   "opened": true
+  },
+  {
+   "title": "Using AI and automation to migrate between instruction sets",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/topics/systems/using-ai-and-automation-to-migrate-between-instruction-sets",
+   "kind": "blog",
+   "date": "2026-12",
+   "supports": "60,000 packages ported to Arm; 75% of CPU cycles; Borg runs both",
+   "opened": true
+  },
+  {
+   "title": "Google infrastructure security design overview",
+   "publisher": "Google Cloud",
+   "url": "https://docs.cloud.google.com/docs/security/infrastructure/design",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Own server designs, custom chips and Titan",
+   "opened": true
+  },
+  {
+   "title": "Titan hardware chip",
+   "publisher": "Google Cloud",
+   "url": "https://docs.cloud.google.com/docs/security/titan-hardware-chip",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Titan is the hardware root of trust in servers",
+   "opened": true
+  },
+  {
+   "title": "Warehouse-scale video acceleration",
+   "publisher": "Google / ACM ASPLOS",
+   "url": "https://research.google/pubs/warehouse-scale-video-acceleration-co-design-and-deployment-in-the-wild/",
+   "kind": "paper",
+   "date": "2021",
+   "supports": "Design and deployment of the video coding unit",
+   "opened": true
+  },
+  {
+   "title": "The new era of video infrastructure",
+   "publisher": "YouTube",
+   "url": "https://blog.youtube/inside-youtube/new-era-video-infrastructure/",
+   "kind": "blog",
+   "date": "2021-04",
+   "supports": "Why YouTube made its own video chip",
+   "opened": true
+  },
+  {
+   "title": "Pixel 11 product page",
+   "publisher": "Google",
+   "url": "https://store.google.com/us/product/pixel_11?hl=en-US",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Tensor G6 and Titan M3 chips in the phone",
+   "opened": true
+  },
+  {
+   "title": "Google Tensor and Pixel",
+   "publisher": "Google",
+   "url": "https://store.google.com/us/magazine/google-tensor-pixel-smartphone?hl=en-US",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Purpose and design history of the Tensor chip",
+   "opened": true
+  },
+  {
+   "title": "Large-scale cluster management at Google with Borg",
+   "publisher": "Google / ACM EuroSys",
+   "url": "https://research.google/pubs/large-scale-cluster-management-at-google-with-borg/",
+   "kind": "paper",
+   "date": "2015",
+   "supports": "Borg functions: admission control, task-packing, isolation",
+   "opened": true
+  },
+  {
+   "title": "Borg: the next generation",
+   "publisher": "Google / ACM EuroSys",
+   "url": "https://storage.googleapis.com/gweb-research2023-media/pubtools/5532.pdf",
+   "kind": "paper",
+   "date": "2020-04",
+   "supports": "2019 trace: 8 cells, 96,400 machines, 12,000 machines per cell",
+   "opened": true
+  },
+  {
+   "title": "Borg cluster traces from Google",
+   "publisher": "Google / GitHub",
+   "url": "https://github.com/google/cluster-data",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Public traces of Borg work and power",
+   "opened": true
+  },
+  {
+   "title": "Omega: flexible, scalable schedulers for large compute clusters",
+   "publisher": "Google / ACM EuroSys",
+   "url": "https://research.google/pubs/omega-flexible-scalable-schedulers-for-large-compute-clusters/",
+   "kind": "paper",
+   "date": "2013",
+   "supports": "Parallel schedulers with shared state",
+   "opened": true
+  },
+  {
+   "title": "BeyondProd",
+   "publisher": "Google Cloud",
+   "url": "https://docs.cloud.google.com/docs/security/beyondprod",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Borg starts several billion containers a week",
+   "opened": true
+  },
+  {
+   "title": "Binary Authorization for Borg",
+   "publisher": "Google Cloud",
+   "url": "https://docs.cloud.google.com/docs/security/binary-authorization-for-borg",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Deployment check before a Borg job starts",
+   "opened": true
+  },
+  {
+   "title": "SRE book: the production environment at Google",
+   "publisher": "Google",
+   "url": "https://sre.google/sre-book/production-environment/",
+   "kind": "docs",
+   "date": "2016",
+   "supports": "How Borg, Colossus, Bigtable, Spanner, Chubby, Stubby and B4 fit together",
+   "opened": true
+  },
+  {
+   "title": "Borg: the predecessor to Kubernetes",
+   "publisher": "Kubernetes",
+   "url": "https://kubernetes.io/blog/2015/04/borg-predecessor-to-kubernetes/",
+   "kind": "blog",
+   "date": "2015-04",
+   "supports": "Kubernetes uses ideas from Borg; Bigtable and Spanner run in containers",
+   "opened": true
+  },
+  {
+   "title": "kubernetes/kubernetes",
+   "publisher": "CNCF / GitHub",
+   "url": "https://github.com/kubernetes/kubernetes",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Kubernetes source code; hosted by CNCF",
+   "opened": true
+  },
+  {
+   "title": "GKE quotas and limits",
+   "publisher": "Google Cloud",
+   "url": "https://docs.cloud.google.com/kubernetes-engine/quotas",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Limit of 65,000 nodes per Standard cluster",
+   "opened": true
+  },
+  {
+   "title": "How we built a 130,000-node GKE cluster",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/products/containers-kubernetes/how-we-built-a-130000-node-gke-cluster",
+   "kind": "blog",
+   "date": "2025-11",
+   "supports": "Test cluster of 130,000 nodes; state store based on Spanner",
+   "opened": true
+  },
+  {
+   "title": "How Colossus optimizes data placement for performance",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/products/storage-data-transfer/how-colossus-optimizes-data-placement-for-performance",
+   "kind": "blog",
+   "date": "2025-03",
+   "supports": "File systems above 10 exabytes; throughput; one file system per cluster",
+   "opened": true
+  },
+  {
+   "title": "A peek behind Colossus, Google's file system",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/products/storage-data-transfer/a-peek-behind-colossus-googles-file-system",
+   "kind": "blog",
+   "date": "2021-04",
+   "supports": "Curators, metadata in Bigtable, users of Colossus",
+   "opened": true
+  },
+  {
+   "title": "What's new in Google storage at Next '26",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/products/storage-data-transfer/next26-storage-announcements",
+   "kind": "blog",
+   "date": "2026-04",
+   "supports": "Rapid Bucket uses Colossus, which serves Gemini and YouTube",
+   "opened": true
+  },
+  {
+   "title": "Spanner in 2025",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/products/databases/spanner-in-2025",
+   "kind": "blog",
+   "date": "2026-01",
+   "supports": "6 billion queries per second, 17 exabytes; Gmail, YouTube, Photos use it",
+   "opened": true
+  },
+  {
+   "title": "Spanner: Google's globally-distributed database",
+   "publisher": "Google / USENIX OSDI",
+   "url": "https://www.usenix.org/system/files/conference/osdi12/osdi12-final-16.pdf",
+   "kind": "paper",
+   "date": "2012",
+   "supports": "TrueTime with GPS and atomic clocks; Paxos; data on Colossus",
+   "opened": true
+  },
+  {
+   "title": "The new database world according to Google",
+   "publisher": "The Register",
+   "url": "https://www.theregister.com/databases/2026/06/22/the-new-database-world-according-to-google-inexact-queries-and-ai-in-everything/5259454",
+   "kind": "press",
+   "date": "2026-06",
+   "supports": "Newer Spanner figures from a Google vice president",
+   "opened": true
+  },
+  {
+   "title": "Bigtable enhancements at Next '24",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/products/databases/bigtable-enhancements-at-next24",
+   "kind": "blog",
+   "date": "2024-04",
+   "supports": "7 billion queries per second; Search, Ads, Drive, Maps, YouTube use it",
+   "opened": true
+  },
+  {
+   "title": "Bigtable: a distributed storage system for structured data",
+   "publisher": "Google / USENIX OSDI",
+   "url": "https://research.google/pubs/bigtable-a-distributed-storage-system-for-structured-data/",
+   "kind": "paper",
+   "date": "2006",
+   "supports": "Data model and design of Bigtable",
+   "opened": true
+  },
+  {
+   "title": "The Chubby lock service",
+   "publisher": "Google / USENIX OSDI",
+   "url": "https://storage.googleapis.com/gweb-research2023-media/pubtools/4444.pdf",
+   "kind": "paper",
+   "date": "2006",
+   "supports": "Lock service that Bigtable uses",
+   "opened": true
+  },
+  {
+   "title": "Zanzibar: Google's consistent, global authorization system",
+   "publisher": "Google / USENIX ATC",
+   "url": "https://www.usenix.org/system/files/atc19-pang.pdf",
+   "kind": "paper",
+   "date": "2019",
+   "supports": "10 million queries per second, 2 trillion rules, data in Spanner",
+   "opened": true
+  },
+  {
+   "title": "Zanzibar abstract and publication page",
+   "publisher": "Google Research",
+   "url": "https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/",
+   "kind": "paper",
+   "date": "2019",
+   "supports": "Calendar, Cloud, Drive, Maps, Photos and YouTube use Zanzibar",
+   "opened": true
+  },
+  {
+   "title": "Monarch: Google's planet-scale in-memory time series database",
+   "publisher": "Google / VLDB",
+   "url": "https://www.vldb.org/pvldb/vol13/p3181-adams.pdf",
+   "kind": "paper",
+   "date": "2020",
+   "supports": "950 billion time series, 750 TB memory, 6 million queries per second",
+   "opened": true
+  },
+  {
+   "title": "Dapper, a large-scale distributed systems tracing infrastructure",
+   "publisher": "Google",
+   "url": "https://static.googleusercontent.com/media/research.google.com/en//archive/papers/dapper-2010-1.pdf",
+   "kind": "paper",
+   "date": "2010",
+   "supports": "Sampled traces kept in Bigtable; 1 terabyte per day",
+   "opened": true
+  },
+  {
+   "title": "BigQuery under the hood",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/products/bigquery/bigquery-under-the-hood",
+   "kind": "blog",
+   "date": "2016-01",
+   "supports": "Dremel, Colossus, Jupiter and Borg inside BigQuery",
+   "opened": true
+  },
+  {
+   "title": "Dremel: a decade of interactive SQL analysis at web scale",
+   "publisher": "Google / VLDB",
+   "url": "https://www.vldb.org/pvldb/vol13/p3461-melnik.pdf",
+   "kind": "paper",
+   "date": "2020",
+   "supports": "Dremel is the base of BigQuery; storage and compute are separate",
+   "opened": true
+  },
+  {
+   "title": "gRPC motivation and design principles",
+   "publisher": "gRPC",
+   "url": "https://grpc.io/blog/principles/",
+   "kind": "blog",
+   "date": "2015-09",
+   "supports": "Stubby history and why gRPC exists",
+   "opened": true
+  },
+  {
+   "title": "grpc/grpc",
+   "publisher": "gRPC / GitHub",
+   "url": "https://github.com/grpc/grpc",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "gRPC source code",
+   "opened": true
+  },
+  {
+   "title": "Software Engineering at Google, chapter 16: version control",
+   "publisher": "Google / O’Reilly",
+   "url": "https://abseil.io/resources/swe-book/html/ch16.html",
+   "kind": "docs",
+   "date": "2020",
+   "supports": "Piper: 80 TB, about 50,000 engineers, 60,000 commits per day",
+   "opened": true
+  },
+  {
+   "title": "Software Engineering at Google, chapter 18: build systems",
+   "publisher": "Google / O’Reilly",
+   "url": "https://abseil.io/resources/swe-book/html/ch18.html",
+   "kind": "docs",
+   "date": "2020",
+   "supports": "Blaze and Bazel design",
+   "opened": true
+  },
+  {
+   "title": "bazelbuild/bazel",
+   "publisher": "Bazel / GitHub",
+   "url": "https://github.com/bazelbuild/bazel",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Bazel source code",
+   "opened": true
+  },
+  {
+   "title": "Gemini 4 Argon model card",
+   "publisher": "Google DeepMind",
+   "url": "https://deepmind.google/models/model-cards/gemini-4-argon/",
+   "kind": "docs",
+   "date": "2026-10",
+   "supports": "Trained on TPUs with JAX and Pathways; mixture-of-experts design",
+   "opened": true
+  },
+  {
+   "title": "Gemini 4 Carbon model card",
+   "publisher": "Google DeepMind",
+   "url": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+   "kind": "docs",
+   "date": "2026-11",
+   "supports": "Carbon is based on Argon",
+   "opened": true
+  },
+  {
+   "title": "Gemma 4",
+   "publisher": "Google",
+   "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/",
+   "kind": "blog",
+   "date": "2026-04",
+   "supports": "Open models; over 400 million downloads",
+   "opened": true
+  },
+  {
+   "title": "Pathways: asynchronous distributed dataflow for ML",
+   "publisher": "Google / MLSys",
+   "url": "https://research.google/pubs/pathways-asynchronous-distributed-dataflow-for-ml/",
+   "kind": "paper",
+   "date": "2022",
+   "supports": "Software that schedules work on thousands of accelerators",
+   "opened": true
+  },
+  {
+   "title": "Measuring the environmental impact of AI inference",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference",
+   "kind": "blog",
+   "date": "2025-08",
+   "supports": "Energy of the median Gemini app text prompt",
+   "opened": true
+  },
+  {
+   "title": "How Search organizes information",
+   "publisher": "Google",
+   "url": "https://www.google.com/intl/en_us/search/howsearchworks/how-search-works/organizing-information/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Index above 100,000,000 gigabytes",
+   "opened": true
+  },
+  {
+   "title": "How Google Search works",
+   "publisher": "Google",
+   "url": "https://developers.google.com/search/docs/fundamentals/how-search-works",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Crawl, index and serve stages",
+   "opened": true
+  },
+  {
+   "title": "AlphaFold protein structure database",
+   "publisher": "Google DeepMind / EMBL-EBI",
+   "url": "https://alphafold.ebi.ac.uk/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "More than 260 million structure predictions",
+   "opened": true
+  },
+  {
+   "title": "AlphaFold database download guide",
+   "publisher": "Google DeepMind / GitHub",
+   "url": "https://github.com/google-deepmind/alphafold/tree/main/afdb",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Data in Cloud Storage and BigQuery; 23 TiB",
+   "opened": true
+  },
+  {
+   "title": "AI, personalization and the future of shopping",
+   "publisher": "Google",
+   "url": "https://blog.google/products/ads-commerce/ai-personalization-and-the-future-of-shopping/",
+   "kind": "blog",
+   "date": "2025-03",
+   "supports": "More than 5 trillion searches each year",
+   "opened": true
+  },
+  {
+   "title": "YouTube innovation series, February 2021",
+   "publisher": "YouTube",
+   "url": "https://blog.youtube/inside-youtube/neal-innovation-series/",
+   "kind": "blog",
+   "date": "2021-02",
+   "supports": "Over two billion logged-in users each month",
+   "opened": true
+  },
+  {
+   "title": "YouTube for press",
+   "publisher": "YouTube",
+   "url": "https://blog.youtube/press/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "20 million videos uploaded each day; users only as \"billions\"",
+   "opened": true
+  },
+  {
+   "title": "What's new on Android",
+   "publisher": "Google",
+   "url": "https://www.android.com/new-features-on-android/featured/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "More than three billion active devices",
+   "opened": true
+  },
+  {
+   "title": "Android architecture",
+   "publisher": "Android Open Source Project",
+   "url": "https://source.android.com/docs/core/architecture",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Layers of the Android system",
+   "opened": true
+  },
+  {
+   "title": "Android kernel overview",
+   "publisher": "Android Open Source Project",
+   "url": "https://source.android.com/docs/core/architecture/kernel",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "The Android kernel comes from the Linux kernel",
+   "opened": true
+  },
+  {
+   "title": "Android source code",
+   "publisher": "Android Open Source Project",
+   "url": "https://android.googlesource.com/",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Public Android code",
+   "opened": true
+  },
+  {
+   "title": "Notes from Google Play 2026",
+   "publisher": "Android Developers",
+   "url": "https://developer.android.com/blog/posts/notes-from-google-play-2026",
+   "kind": "blog",
+   "date": "2026-12",
+   "supports": "Over 3 billion Google Play users",
+   "opened": true
+  },
+  {
+   "title": "New ways to create and get things done in Google Workspace",
+   "publisher": "Google",
+   "url": "https://blog.google/products-and-platforms/products/workspace/workspace-updates/",
+   "kind": "blog",
+   "date": "2026-05",
+   "supports": "More than 4 billion Workspace users",
+   "opened": true
+  },
+  {
+   "title": "Spanner product page",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/spanner",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Gmail moved its data to Spanner",
+   "opened": true
+  },
+  {
+   "title": "Google Maps celebrates 20 years",
+   "publisher": "Google",
+   "url": "https://blog.google/products-and-platforms/products/maps/20-years-google-maps-20-features/",
+   "kind": "blog",
+   "date": "2025-02",
+   "supports": "Over 2 billion users each month",
+   "opened": true
+  },
+  {
+   "title": "Google Maps 101: AI in maps",
+   "publisher": "Google",
+   "url": "https://blog.google/products-and-platforms/products/maps/google-maps-101-ai-power-new-features-io-2021/",
+   "kind": "blog",
+   "date": "2021-05",
+   "supports": "Models find map features in Street View, satellite and aerial images",
+   "opened": true
+  },
+  {
+   "title": "Google Photos Recap 2026",
+   "publisher": "Google",
+   "url": "https://blog.google/products-and-platforms/products/photos/google-photos-recap-2026/",
+   "kind": "blog",
+   "date": "2026-12",
+   "supports": "1.7 billion users each month; 10 trillion photos and videos",
+   "opened": true
+  },
+  {
+   "title": "From 5 cities to 15: how Waymo scaled in 2026",
+   "publisher": "Waymo",
+   "url": "https://waymo.com/blog/2026/12/2026-year-in-review/",
+   "kind": "blog",
+   "date": "2026-12",
+   "supports": "925,000 rides in a week, 7,000 vehicles, 420 million miles",
+   "opened": true
+  },
+  {
+   "title": "Meet the 6th-generation Waymo Driver",
+   "publisher": "Waymo",
+   "url": "https://waymo.com/blog/2026/02/ro-on-6th-gen-waymo-driver/",
+   "kind": "blog",
+   "date": "2026-02",
+   "supports": "Cameras, lidar, radar and custom silicon",
+   "opened": true
+  },
+  {
+   "title": "Demonstrably safe AI for autonomous driving",
+   "publisher": "Waymo",
+   "url": "https://waymo.com/blog/2025/12/demonstrably-safe-ai-for-autonomous-driving/",
+   "kind": "blog",
+   "date": "2025-12",
+   "supports": "A part of the driving model is trained using Gemini",
+   "opened": true
+  },
+  {
+   "title": "Waymo rides",
+   "publisher": "Waymo",
+   "url": "https://waymo.com/rides/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Cities where the public can ride",
+   "opened": true
+  },
+  {
+   "title": "Google Cloud Service Health",
+   "publisher": "Google Cloud",
+   "url": "https://status.cloud.google.com/",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "Incidents of Google Cloud products",
+   "opened": true
+  },
+  {
+   "title": "Google Workspace Status Dashboard",
+   "publisher": "Google",
+   "url": "https://www.google.com/appsstatus/dashboard/",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "Incidents of Workspace services and Gemini",
+   "opened": true
+  },
+  {
+   "title": "Google Search Status Dashboard",
+   "publisher": "Google",
+   "url": "https://status.search.google.com/",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "Incidents of Search crawling, indexing, ranking and serving",
+   "opened": true
+  },
+  {
+   "title": "Google Play Status Dashboard",
+   "publisher": "Google",
+   "url": "https://status.play.google.com/",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "Incidents of Google Play developer services",
+   "opened": true
+  },
+  {
+   "title": "Google Maps Platform Status Dashboard",
+   "publisher": "Google",
+   "url": "https://status.cloud.google.com/maps-platform/",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "Incidents of the Maps developer services",
+   "opened": true
+  },
+  {
+   "title": "Kubernetes overview",
+   "publisher": "Kubernetes",
+   "url": "https://kubernetes.io/docs/concepts/overview/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Google made Kubernetes open source in 2014",
+   "opened": true
+  },
+  {
+   "title": "GKE supports 65,000-node clusters",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/products/containers-kubernetes/gke-65k-nodes-and-counting",
+   "kind": "blog",
+   "date": "2024-11",
+   "supports": "GKE moves cluster state from etcd to a store based on Spanner",
+   "opened": true
+  },
+  {
+   "title": "Software Engineering at Google, chapter 25: compute as a service",
+   "publisher": "Google / O’Reilly",
+   "url": "https://abseil.io/resources/swe-book/html/ch25.html",
+   "kind": "docs",
+   "date": "2020",
+   "supports": "Borg is the compute service for production work at Google",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "The number of servers, processors, TPUs and NVIDIA chips is not public.",
+  "The electricity use of each data center is not public. Google gives totals and a PUE value for each site only.",
+  "The data-center page states 30 active locations, but its own list has 39 without the \"in development\" mark. Google does not explain the difference.",
+  "There is no official count of submarine cables after April 2025, and most cable lengths are not on Google pages.",
+  "The capacity of the backbone, of B4 and of the Internet edge is not public.",
+  "The number of Borg clusters and the total number of machines is not public. The last public trace is from 2019.",
+  "The total amount of data in Colossus is not public. Google says only that two file systems have more than 10 exabytes of storage each.",
+  "The official figures for Zanzibar and Monarch are from 2018 and 2019. No newer figures were found.",
+  "Google has not published a size for Stubby, Dapper today, Andromeda, Maglev or BigQuery.",
+  "The size of the Gemini 4 models and the number of chips for their training is not public.",
+  "The total number of Search users is not public. The block uses the users of AI Overviews, which are only a part.",
+  "YouTube gives no exact number of users. The last official figure is \"over two billion\" from February 2021.",
+  "The number of Pixel phones sold is not public.",
+  "YouTube, Google Photos, Pixel and Waymo have no official public status feed that we could find.",
+  "The Curie and Dunant capacities are design figures from the announcements, not measured traffic.",
+  "Some web pages have no date. For these the date of the reference is the year or month when we read the page."
+ ]
+}

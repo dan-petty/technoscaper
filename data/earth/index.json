@@ -1,0 +1,58 @@
+{
+  "grid": {
+    "projection": "Equirectangular (plate carree), WGS84", "bounds": [-180, -90, 180, 90],
+    "size": [4096, 2048], "small": [2048, 1024],
+    "pixel": "Row 0 is north, column 0 is 180 W. The middle of pixel (x, y) is lon = -180 + (x + 0.5) * 360 / width, lat = 90 - (y + 0.5) * 180 / height. One pixel is about 10 km at the equator (20 km in the -s files)."
+  },
+  "files": {
+    "height": {
+      "file": "height.png", "small": "height-s.png", "what": "Height of land and seabed in metres above mean sea level; the top of the ice in Greenland and Antarctica",
+      "encoding": "Terrarium, lossless: metres = r * 256 + g + b / 256 - 32768. Whole metres, b is 0; at sea in steps of 2 m below -200 m, 4 m below -1000 m and 8 m below -3000 m. Decode before you interpolate.",
+      "coast": "The value is the mean of the land cells or of the sea cells of a pixel, whichever is the larger share. Above 0 is land, 0 is not used, below 0 is sea, but for dry land below sea level (Caspian lowland, Dead Sea shore, Death Valley, parts of the Netherlands) and lake beds.",
+      "sources": ["gebco", "naturalearth"], "script": "tools/data/earth_height.py"
+    },
+    "color": {
+      "file": "color.jpg", "small": "color-s.jpg", "what": "Land in true color, almost without clouds: small grey specks stay on the wettest mountains (Andes, Borneo, New Guinea, Cameroon). The sea is a tint made from the depth and the large lakes have one tint: they are not photographs. Sea ice is not shown.",
+      "encoding": "sRGB JPEG, no relief shading added, land made a little brighter than the NASA picture (power 0.88); glint and the last clouds replaced by the mean color of the land around them",
+      "dates": "2026: 21 days from 2026-01-10 to 2026-12-15. North of the tropics June to September, south of the tropics November to March, near the equator the whole year. Gaps: Blue Marble 2004, in the tone of the land around them.",
+      "sources": ["modis", "bluemarble", "gebco", "naturalearth"], "script": "tools/data/earth_imagery.py"
+    },
+    "night": {
+      "file": "night.jpg", "small": "night-s.jpg", "what": "City lights, black elsewhere. Gas flares, fishing fleets and large fires can show too.",
+      "encoding": "One channel, log scale: radiance in nW/(cm2 sr) = 0.5 * (81 ^ (v / 255) - 1), from 0 to 40",
+      "dates": "2026: median of 10 nights near new moon, 2026-01-18 to 2026-12-09",
+      "sources": ["viirs"], "script": "tools/data/earth_imagery.py"
+    },
+    "tiles": { "file": "tiles.json", "what": "Open tile services for deep zoom and live pictures. An addition: the first view needs none of them." }
+  },
+  "sources": {
+    "gebco": {
+      "name": "GEBCO_2026 Grid", "resolution": "15 arc-seconds (450 m)", "date": "2026-04-22",
+      "url": "https://www.gebco.net/data-products/gridded-bathymetry-data", "doi": "10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa",
+      "licence": "Public domain, credit required", "licenceUrl": "https://www.gebco.net/data-products/gridded-bathymetry/terms-of-use",
+      "attribution": "GEBCO Compilation Group (2026) GEBCO 2026 Grid (doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa)", "notice": "Not for navigation."
+    },
+    "modis": {
+      "name": "MODIS Terra and Aqua reflectance, view angle corrected, daily (MCD43A4), from NASA GIBS", "resolution": "500 m, read at 4 km", "date": "2026",
+      "url": "https://nasa-gibs.github.io/gibs-api-docs/", "licence": "CC0 1.0 (NASA data), credit asked",
+      "licenceUrl": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance",
+      "attribution": "We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS)."
+    },
+    "viirs": {
+      "name": "VIIRS on NOAA-20, night radiance without moonlight, gaps filled, daily (Black Marble VJ146A2), from NASA GIBS", "resolution": "500 m, read at 2 km", "date": "2026",
+      "url": "https://nasa-gibs.github.io/gibs-api-docs/", "licence": "CC0 1.0 (NASA data), credit asked",
+      "licenceUrl": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance",
+      "attribution": "We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS)."
+    },
+    "bluemarble": {
+      "name": "Blue Marble Next Generation, from NASA GIBS (only where 2026 has no clear day)", "resolution": "500 m, read at 4 km", "date": "2004",
+      "url": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/", "licence": "Public domain (NASA), credit asked",
+      "licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/", "attribution": "NASA Earth Observatory, Blue Marble Next Generation"
+    },
+    "naturalearth": {
+      "name": "Natural Earth 1:10m land and lakes (dry land below sea level, and the shapes of large lakes)", "resolution": "1:10 million", "date": "version 5.1.1",
+      "url": "https://www.naturalearthdata.com/", "licence": "Public domain", "licenceUrl": "https://www.naturalearthdata.com/about/terms-of-use/", "attribution": "Made with Natural Earth."
+    }
+  },
+  "credit": "Relief: GEBCO Compilation Group (2026) GEBCO 2026 Grid (doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa). Imagery: NASA GIBS / ESDIS (MODIS, VIIRS), 2026; NASA Earth Observatory (Blue Marble), 2004. Not for navigation."
+}

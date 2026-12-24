@@ -1,0 +1,92 @@
+// All technologies. Wide: a walk through seven ages, one plinth for each technology. Deep: one technology in the middle and
+// its relations around it: before it and after it on one line, what uses it above, what it uses below, instead of it behind, and its signal path.
+import { crown } from '../core/seams.js';
+import { library, years, GROUPS } from '../core/tech.js';
+import { MEDIA, medium } from '../core/media.js';
+import { letter, letterable, wrap } from '../graph/letters.js';
+import { sample } from '../parts/signals.js';
+import { models } from '../parts/tech/index.js';
+import { AGES } from '../styles/ages.js';
+import { APART } from '../core/doors.js';
+import { inside } from '../core/callouts.js';
+const PX = 1.8, PZ = 2.45, PAD = 1.42, SKEW = .55 /* each row in front stands a little to the right, so that a tall machine does not hide the name behind it */, el = (tag, text, attrs = {}) => { const e = document.createElement(tag); if (text != null) e.textContent = text; for (const [k, v] of Object.entries(attrs)) if (v != null) (k in e ? (e[k] = v) : e.setAttribute(k, v)); return e; };
+const SIDES = [['earlier', 'Before it'], ['later', 'After it'], ['madeOf', 'Uses'], ['usedBy', 'Used by'], ['instead', 'Instead of it']];
+const note = x => `${AGES[x.generation - 1].name}, ${years(x)}. ${x.quirks[0]?.text || x.what}`;
+
+/** Strokes of a name on the ground in front of a plinth, as large as the space allows. y: ground, z: front edge of the plinth. */
+const shapes = new Map(), sized = text => { if (!shapes.has(text)) { let best; for (const max of [30, 18, 14, 11, 8]) { const t = wrap(text, max), a = letter(t, 1), k = Math.min(.19, (PX - .12) / a.width, .82 / a.height); if (!best || k > best.k * 1.05) best = { k, t }; } shapes.set(text, letter(best.t, best.k)); } return shapes.get(text); };
+const name = (x, cx, y, z) => { if (!letterable(x.name)) return []; const t = sized(x.name); return t.strokes.map(s => s.map(([a, b]) => [cx - t.width / 2 + a, y, z + .12 + t.height - b])); };
+/** Lettering takes the ink of the style that paints the ground under it. */
+const inkOf = (eng, era) => { const s = eng.style?.ages?.[era] || eng.style; return s?.letters || s?.css.ink || '#000'; };
+
+/** The page beside a deep drawing. */
+function panel(x, { open, close }) {
+  const box = el('section', null, { id: 'part-panel' }), add = (...n) => box.append(...n.filter(Boolean)), link = (t, r) => r && el('a', t, { href: /^https?:/.test(r.url) ? r.url : null, target: '_blank', rel: 'noopener', title: r.title }), go = (t, to) => { const b = el('button', t, { type: 'button' }); b.onclick = () => open(to); return b; };
+  const shut = el('button', 'All', { type: 'button', className: 'close' }); shut.onclick = close; add(shut, el('h2', x.name), el('p', `${AGES[x.generation - 1].name}, ${years(x)}`, { className: 'when' }), el('p', x.what));
+  if (x.quirks.length) { const ul = el('ul', null, { className: 'quirks' }); for (const q of x.quirks) { const li = el('li', `${q.text} `); li.append(link(q.ref?.publisher || 'source', q.ref) || ''); ul.append(li); } add(el('h3', 'Good to know'), ul); }
+  add(el('h3', 'How it works'), el('p', x.how));
+  const n = new Intl.NumberFormat('en', { maximumSignificantDigits: 4 }), row = (k, v) => { const li = el('li', `${k}: `); li.append(el('b', v)); return li; }, ul = el('ul'), s = x.specs || {};
+  if (s.bitrate) ul.append(row('Speed', `${rate(s.bitrate.value)}`), el('li', `${s.bitrate.counts}, ${s.bitrate.year}`, { className: 'when' })); if (s.speedOfLight) ul.append(row('Signal speed', `${+(s.speedOfLight * 100).toFixed(1)}% of light speed`)); if (s.hopKm) ul.append(row('One hop', `${n.format(s.hopKm)} km`)); for (const o of s.other || []) ul.append(row(o.name, `${typeof o.value === 'number' ? n.format(o.value) : o.value} ${o.unit || ''}`)); if (ul.childNodes.length) add(el('h3', 'Numbers'), ul);
+  if (APART[x.id]) add(go('Take it apart', { scene: 'assembly', arg: APART[x.id] })); if (x.places?.length) { const ul = el('ul'); for (const p of x.places) ul.append(el('li', `${p.name}: ${p.why}`)); add(el('h3', 'Places'), ul, go('Show on the globe', { scene: 'world', arg: `tech-${x.id}` })); }
+  for (const [k, t] of SIDES) if (x.rel[k].length) { const ul = el('ul'); for (const y of x.rel[k]) { const li = el('li'); li.append(go(y.name, { scene: 'tech', arg: y.id }), ` ${y.from}`); ul.append(li); } add(el('h3', t), ul); }
+  return box;
+}
+const rate = b => { const i = Math.max(0, Math.min(5, Math.floor(Math.log10(b) / 3))); return `${+(b / 1000 ** i).toPrecision(3)} ${['bit/s', 'kbit/s', 'Mbit/s', 'Gbit/s', 'Tbit/s', 'Pbit/s'][i]}`; };
+
+export default {
+  async build(app) {
+    const { kit, eng, data, side, arg, open, refresh, still } = app, phone = eng.w <= 620, ISO = Math.acos(1 / Math.sqrt(3)), { T, box, at, group, Links, weld } = kit, [lib, make] = await Promise.all([library(data), models()]), all = [...lib.values()].sort((a, b) => a.from - b.from), root = new T.Group();
+    const find = el('input', null, { type: 'search', placeholder: `Find one of ${all.length} technologies`, 'aria-label': 'Find a technology' }), names = el('datalist', null, { id: 'tech-names' }); names.append(...all.map(x => el('option', null, { value: x.name }))); find.setAttribute('list', 'tech-names'); find.onchange = () => { const v = find.value.trim().toLowerCase(), x = v && (all.find(x => x.name.toLowerCase() === v) || all.find(x => x.name.toLowerCase().includes(v))); if (x) open({ scene: 'tech', arg: x.id }); };
+    const dice = el('button', 'Surprise me', { type: 'button', className: 'line' }); dice.onclick = () => open({ scene: 'tech', arg: all[Math.floor(Math.random() * all.length)].id }); const bar = el('div', null, { className: 'find' }); bar.append(find, names, dice); side.append(bar);
+    /** One technology on its plinth. A technology that is still in use stands on a solid block; a retired one on a flat sheet with a dashed edge. */
+    const tile = (x, k = 1, enter = true) => { const live = !x.to, h = live ? .16 : .03, g = group(box(PAD, h, PAD, { tone: live ? .85 : .6, cast: live })); let m; try { m = make[x.id]?.(kit); } catch (e) { console.error(`${x.id}: ${e.message}`); } g.add(at(m || box(.7, .5, .7, { tone: .7 }), 0, h, 0)); g.scale.setScalar(k); g.userData = { era: x.generation, tech: x, part: { name: x.name, note: note(x), ...(enter && { enter: { scene: 'tech', arg: x.id } }) } }; return g; };
+    /** Names fade out when they are too small to read. */
+    const ink = era => ({ get color() { return inkOf(eng, era); }, get alpha() { return Math.max(0, Math.min(1, (eng.pxW * .17 - 3.5) / 2)); }, hidden: 0, width: 1.15 });
+    const edge = (cx, y, cz, k = 1) => { const q = PAD / 2 * k + .03; return [[-q, -q], [q, -q], [q, q], [-q, q], [-q, -q]].map(([a, b]) => [cx + a, y, cz + b]); };
+    const one = lib.get(arg); return one ? deep(one) : wide();
+
+    function wide() { // time runs to the upper right, and each age is one step higher
+      const ages = [], lanes = GROUPS.map(g => g[0]), N = 3, LW = N * PX + .5, W = lanes.length * LW, STEP = .5, WIDE = W + 2; let z0 = 0;
+      side.append(el('p', 'Solid block: still in use. Flat sheet with a dashed edge: retired.', { id: 'legend' }));
+      for (const a of AGES) {
+        const here = all.filter(x => x.generation === a.era), by = lanes.map(l => here.filter(x => x.group === l)), rows = Math.max(1, ...by.map(l => Math.ceil(l.length / N))), d = rows * PZ + .4, y = (a.era - 1) * STEP, g = at(new T.Group(), 0, y, z0 - d / 2), words = [], dashes = [];
+        g.userData.era = a.era; const floor = at(box(WIDE, .5 + y, d, { tone: .95, cast: false }), 0, -.5 - y, 0); floor.userData.label = { name: a.name, note: `${a.years}. ${here.length} technologies. Drawn as a ${a.look}. Click to come closer.`, age: a.era - 1 }; g.add(floor);
+        by.forEach((list, l) => list.forEach((x, i) => { const cx = (l - lanes.length / 2) * LW + .25 + (i % N + .5) * PX + ((rows - 1) / 2 - Math.floor(i / N)) * SKEW, cz = d / 2 - .2 - Math.floor(i / N) * PZ - (PZ - PAD / 2); g.add(at(tile(x), cx, 0, cz)); words.push(...name(x, cx, .01, cz + PAD / 2)); if (x.to) dashes.push(edge(cx, .01, cz)); }));
+        g.add(new Links(words, 'ink', ink(a.era)), new Links(dashes, 'assembly', { get color() { return inkOf(eng, a.era); }, hidden: 0 })); root.add(g); ages.push({ a, g, d, n: here.length }); z0 -= d + .5;
+      }
+      root.position.z = -z0 / 2; let near = -1; const names = []; for (const { g } of ages) for (const t of g.children) if (t.userData.tech) { const { x, z } = t.position, h = z + PAD / 2 + .12, y = g.position.y + .01, k = g.position.z - z0 / 2, w = PX / 2 - .06; names.push({ t, shape: [[-w, h], [w, h], [w, h + .82], [-w, h + .82]].map(([u, v]) => new T.Vector3(x + u, y, k + v)) }); } const spot = i => new T.Vector3(0, ages[i].g.position.y, ages[i].g.position.z - z0 / 2);
+      const high = i => Math.max(12, (ages[i].d + W) * .5), focus = i => { near = i; eng.fly({ target: spot(i), zoom: eng.view.height / high(i) }, still ? 0 : 800).then(refresh); };
+      const whole = kit.framing(ages.map(({ g, d }) => new T.Box3(new T.Vector3(-WIDE / 2, g.position.y - .5, g.position.z - z0 / 2 - d / 2), new T.Vector3(WIDE / 2, g.position.y + 1.4, g.position.z - z0 / 2 + d / 2))), Math.PI / 4, ISO, [phone ? .5 : 6.5, .6, .4]);
+      const c = { root, title: 'Technologies', caption: `${all.length} technologies in seven ages. Each age is drawn in the technique of its own time.`, radius: 60, view: whole, home() { near = -1; c.view = whole; refresh(); },
+        act(o) { const i = o.userData.label?.age; return i == null ? undefined : () => focus(i); },
+        /** A name on the ground belongs to the machine behind it. */
+        find(x, y, o) { if (o?.userData.label?.age == null || eng.pxW * .17 < 4.5) return null; const n = names.find(n => inside(eng, n.shape, x, y)); return n && { ...n.t.userData.part, node: n.t }; },
+        callouts: () => [...ages.map(({ a, d, n }, i) => ({ n: i + 1, text: a.name, sub: `${a.years}, ${n} technologies`, note: `${a.years}, ${n} technologies. Click to come closer.`, act: near === i ? undefined : () => focus(i), dir: .7, at: () => spot(i).add(new T.Vector3(WIDE / 2, -.2, d / 2 - 1)), over: ages[i].g, also: () => [[1, -1], [-1, 1], [-1, -1]].map(([u, v]) => spot(i).add(new T.Vector3(u * WIDE / 2, -.2, v * (d / 2 - 1)))) })), ...(near < 1 ? GROUPS.map(([, t], l) => ({ text: t, row: 'groups', dir: 2, at: () => { const back = Math.cos(eng.ctl.getAzimuthalAngle()) < 0, k = back ? AGES.length - 1 : 0; return spot(k).add(new T.Vector3((l + .5 - lanes.length / 2) * LW, -.2, (back ? -1 : 1) * ages[k].d / 2)); } })) : [])] };
+      const from = +(/^age-([1-7])$/.exec(arg)?.[1] || 0) - 1; if (from >= 0) { near = from; c.view = { target: spot(from).toArray(), height: high(from), aspect: whole.aspect }; } return c; // one age, for a visitor who comes from its name
+    }
+
+    function deep(x) { // each relation is one row with the names in front, so nothing hides a name; before, now and after stand on one line of time
+      const WIDE_X = 2, signs = [], MAX = phone ? 3 : 4, D = 3, HALF = 1.95, lines = { flow: new Links([], 'fibre', { hidden: .3 }), dash: new Links([], 'assembly', { hidden: 0 }) }, hero = tile(x, 2.3, false), step = at(box(2 * HALF, .3, 2 * HALF, { tone: .9 }), 0, -.3, 0); step.userData.era = x.generation; for (const q of [step, hero]) q.traverse(m => { if (m.isMesh && !m.isLinks) m.userData.cast = false; }); /* no shadow on the names below */ root.add(step, hero, lines.flow, lines.dash);
+      const body = new T.Box3().setFromObject(hero).union(new T.Box3().setFromObject(step)), tall = body.max.y, peak = Math.max(...[[0, 0], [.14, 0], [-.14, 0], [0, .14], [0, -.14]].map(([u, v]) => crown(hero, u, v))) /* the line from above ends on the object, not beside its highest part */, parts = {}, m = MEDIA[x.medium], wire = m && medium([], x.medium, { hidden: .3 }), end = m && at(box(1.5, .16, 1.5, { tone: .97, cast: false }), 0, -.16, 0); if (m) { end.add(at(sample(kit, x.medium), 0, .16, 0)); end.userData.part = { name: m.name || 'Signal path', note: m.says, enter: { scene: 'links' } }; root.add(wire, end); }
+      for (const [k, title] of SIDES) {
+        const full = x.rel[k], list = k === 'earlier' ? full.slice(-MAX) : full.slice(0, MAX); if (!list.length) continue; const w = list.length * WIDE_X + .3, g = new T.Group(), cz = -D / 2 + PAD / 2 + .15; g.add(at(box(w, .16, D, { tone: .97, cast: false }), 0, -.16, 0)); // a lit block under the row
+        list.forEach((y, i) => { const cx = (i + .5 - list.length / 2) * WIDE_X; g.add(at(tile(y), cx, 0, cz)); signs.push({ text: y.name, enter: { scene: 'tech', arg: y.id }, at: () => g.position.clone().add(new T.Vector3(cx, .01, cz + PAD / 2 + .1)), right: new T.Vector3(1, 0, 0), down: new T.Vector3(0, 0, 1), w: WIDE_X - .34 /* a clear gap, so that two names never read as one */, h: 1.12, big: .33 }); if (y.to) g.add(new Links([edge(cx, .01, cz)], 'assembly', { hidden: 0 })); });
+        if (k === 'usedBy') g.traverse(o => { if (o.isMesh && !o.isLinks) o.userData.cast = false; }); /* no shadow on the names of the rows below */ g.updateMatrixWorld(true); root.add(g); parts[k] = { size: new T.Box3().setFromObject(g), title, g, w, more: full.length - list.length };
+      }
+      const { earlier: a, later: b, madeOf: u, usedBy: v, instead: o } = parts, all = Object.values(parts);
+      const c = {
+        root, title: x.name, caption: 'Every neighbor is a door: click one to go there.', start: .5, radius: 40, view: { target: [0, .6, 0], height: 19, aspect: 1.15 },
+        explode(t) { const gap = .5 + 1.9 * t, flow = [], dash = [], back = HALF + gap + D / 2; // the rows are parallel; these distances keep them apart on the picture
+          a?.g.position.set(-HALF - gap - a.w / 2, 0, 0); b?.g.position.set(HALF + gap + b.w / 2, 0, 0); o?.g.position.set(Math.max(1, o.w / 2 - 2.1), 0, -back); /* its first name stays clear of the machine in the middle */ const beside = [a, b].filter(p => p && v && v.w / 2 > HALF + gap - D / 2).map(p => p.size.max.y + D / 2 + .5); v?.g.position.set(0, Math.max(tall + 1.4, o ? back + 3.4 : 0, ...beside) + 1.4 * t, 0); // clear of the machines in the rows beside it
+          u?.g.position.set(m ? Math.max(0, u.w / 2 - 1.4) : 0, -3.6 - 1.6 * t, 0);
+          if (a) flow.push([[-HALF - gap, -.08, 0], [-HALF, -.08, 0]]); if (b) flow.push([[HALF, -.08, 0], [HALF + gap, -.08, 0]]); if (o) dash.push([[1, -.08, -HALF], [1, -.08, -back + D / 2]]);
+          if (v) dash.push([[0, peak, 0], [0, v.g.position.y - .16, 0]]); if (u) dash.push([[0, -.3, -1.27], [0, u.g.position.y, -1.27]]); // one line each, in the gap between the rows
+          lines.flow.set(flow); lines.dash.set(dash); if (m) { wire.set([[[0, .25, HALF], [0, .25, HALF + gap + 2.4]]]); end.position.z = HALF + gap + 3.15; } Object.assign(c.view, kit.framing([body, ...all.map(p => p.size.clone().translate(p.g.position)), ...(m ? [new T.Box3().setFromObject(end)] : [])], Math.PI / 4, eng.style?.pol ?? ISO, [phone ? .8 : 2.2, .5, .8])); if (eng.content === c) { Object.assign(eng.view, c.view, { target: new T.Vector3(...c.view.target) }); eng.ctl.target.copy(eng.view.target); eng.place(eng.ctl.getAzimuthalAngle(), eng.ctl.getPolarAngle()); eng.fit(); } },
+        signs: () => signs,
+        callouts: () => [{ text: x.name, sub: years(x), at: () => new T.Vector3(HALF, -.15, HALF), also: () => [new T.Vector3(HALF, -.15, .6), new T.Vector3(-.6, -.15, HALF), new T.Vector3(-HALF, -.15, HALF)] }, ...all.map((p, i) => { const q = phone ? .2 : 0, /* without names on the plates the dot stands on the plate */ on = (e, z = D / 2) => p.g.position.clone().add(new T.Vector3(e * (p.w / 2 - q), q ? .01 : -.08, z - Math.sign(z) * q)); return { n: i + 1, text: p.title, sub: p.more ? `and ${p.more} more in the list` : null, at: () => on(-1), also: () => [on(1), on(1, -D / 2), on(-1, -D / 2)] }; }), ...(m ? [{ n: all.length + 1, text: m.name || 'Signal path', enter: { scene: 'links' }, sub: m.sub || `${+(m.c * 100).toFixed(1)}% of light speed`, at: () => end.position.clone().add(new T.Vector3(.75, .08, .75)), also: () => [new T.Vector3(-.75, .08, .75).add(end.position), new T.Vector3(.75, .08, -.75).add(end.position)] }] : [])],
+        credits: x.refs.map(r => ({ text: r.title, url: r.url, what: r.publisher })),
+      };
+      side.append(panel(x, { open, close: () => open({ scene: 'tech', arg: '' }) })); return c;
+    }
+  },
+};
