@@ -2,6 +2,10 @@
 
 Technoscaper is a 3D world of technology that you can explore in a browser. It shows real places, real networks and real machines, from the satellites to the seabed. Seven drawing styles come from the time of the technology that they show, from a Victorian engraving to a satellite photo.
 
+**[Open Technoscaper](https://dan-petty.github.io/technoscaper/)** in your browser. There is nothing to install.
+
+[![The Earth at night with its sea cables, satellites and network providers](assets/preview.jpg)](https://dan-petty.github.io/technoscaper/)
+
 ## What you can explore
 
 | Scene | What it shows |
@@ -15,9 +19,9 @@ Technoscaper is a 3D world of technology that you can explore in a browser. It s
 | Assembly | 23 machines that you can take apart, with a list of their parts. Click a part to read what it does |
 | Diagram | Your Mermaid flowchart as a 3D drawing, 31 reference diagrams for Kubernetes and the cloud, and 13 systems that real companies run, with their sources. Choose a step of "How it works", and its path lights up. Each box has a small model of its device or the usual symbol for it. A list explains each box |
 
-## Start it
+## Run it on your computer
 
-You need Node.js 22.7 or later. There is nothing to install.
+You need Node.js 22.7 or later. There are no packages to install.
 
 ```sh
 node tools/serve.mjs
@@ -53,6 +57,7 @@ The page is plain JavaScript modules. It has no build step.
 | `src/parts/` | The models. Code makes each one from its real dimensions |
 | `src/graph/` | Reads and lays out Mermaid text |
 | `src/live/` | Reads the status feeds of the providers |
+| `assets/` | The picture that a shared link shows |
 | `data/` | The data of the world |
 | `tools/` | The local server, the picture tool and the scripts that make the maps, the site list and the status snapshot |
 
