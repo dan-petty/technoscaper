@@ -10,7 +10,7 @@ Technoscaper is a 3D world of technology that you can explore in a browser. It s
 
 | Scene | What it shows |
 | --- | --- |
-| World | The Earth with its present day and night, satellites, sea cables, more than 1,200 technology sites and the status of 35 network providers. The layer "Backbones over land" shows 59 networks, from the telegraph towers of 1840 to today |
+| World | The Earth with its present day and night, satellites, sea cables, more than 1,200 technology sites and the status of 35 network providers. Each head office is a small model of what the company makes. A legend explains each sign, and lights or hides a group. The layer "Backbones over land" shows 59 networks, from the telegraph towers of 1840 to today |
 | Ages | Seven ages of technology, each in the drawing technique of its time |
 | Technologies | 167 technologies. Click one to see what came before it, what it uses and what uses it |
 | Signals | Twelve ways to carry a signal. The pulses move at their real relative speed. Two more pages show 12 network cables, cut open at one scale with the form of their signal, and 13 wireless protocols as blocks in time and frequency |
