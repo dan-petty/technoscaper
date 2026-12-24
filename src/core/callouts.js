@@ -80,7 +80,7 @@ function clearest(rgb, colors) {
 }
 /** A name that lies on the ground of the drawing, in the type of the page: sharp in every style. { text, at: () => Vector3 of the middle of its upper edge, right, down: directions in the world, w, h: the space it may fill, big: largest letter height }. */
 function sign(s, g) {
-  const t = el('text', { 'text-anchor': 'middle' }, g); let best;
+  const t = el('text', { 'text-anchor': 'middle', ...(s.bare && { class: 'bare' }) }, g); let best; // bare: beside the models, on the ground of the page
   for (const max of [30, 20, 15, 12, 9]) { const lines = wrap(s.text, max).split('\n'); t.replaceChildren(); lines.forEach((l, i) => { el('tspan', { x: 0, y: 14 + i * 18 }, t).textContent = l; }); const k = Math.min(s.big / 16, s.w / Math.max(1, t.getBBox().width), s.h / (lines.length * 18)); if (!best || k > best.k * 1.06) best = { k, lines }; }
   t.replaceChildren(); best.lines.forEach((l, i) => { el('tspan', { x: 0, y: 14 + i * 18 }, t).textContent = l; }); return { ...s, t, k: best.k, high: best.lines.length * 18, wide: t.getBBox().width };
 }

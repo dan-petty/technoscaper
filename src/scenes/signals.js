@@ -39,7 +39,7 @@ export async function page(app, id, first) {
     credits: file.refs.map(r => ({ text: `${r.publisher}: ${r.title}`, url: r.url, ...(r.licence && { licence: r.licence }) })),
     tick(dt) { l.tick(dt); if (dt && !still) { let on = false; for (const r of rows) on = r.tick?.(eng.time) || on; if (on) eng.touch(); } },
     callouts: () => rows.map((r, i) => ({ n: i + 1, text: r.d.short, sub: rate(r.d.speed.bps), inline: true, row: 'lanes', act: () => {}, at: l.label(r) })), // a click opens the row in the list
-    signs: () => Array.from({ length: hi - lo + 1 }, (_, k) => k).filter(k => (hi - lo < 8 || k % 2 === 0)).map(k => { const s = l.side, m = 10 ** (lo + k); return { text: metres(m), at: () => new T.Vector3(x(m), .01, s * (l.deep / 2 + rows.at(-1).deep / 2 + .12)), right: new T.Vector3(s, 0, 0), down: new T.Vector3(0, 0, s), w: 1.9, h: .5, big: .46 }; }),
+    signs: () => Array.from({ length: hi - lo + 1 }, (_, k) => k).filter(k => (hi - lo < 8 || k % 2 === 0)).map(k => { const s = l.side, m = 10 ** (lo + k); return { text: metres(m), bare: true, at: () => new T.Vector3(x(m), .01, s * (l.deep / 2 + rows.at(-1).deep / 2 + .12)), right: new T.Vector3(s, 0, 0), down: new T.Vector3(0, 0, s), w: 1.9, h: .5, big: .46 }; }),
   };
 }
 const percent = c => `${Math.round(c * 100)}% of light speed`;

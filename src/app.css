@@ -12,6 +12,7 @@ body{background:var(--paper);color:var(--ink);font:var(--size,15px)/1.4 var(--fo
 .callouts .num{font-weight:var(--num-weight,600)}.callouts .sub{fill:var(--soft);font-size:calc(var(--label-size) - 1px)}
 .callouts .lead{fill:none;stroke:var(--ink);stroke-width:1}.callouts .halo{fill:none;stroke:var(--paper);stroke-width:4;stroke-linejoin:round;opacity:.8}.callouts .end{fill:var(--ink);stroke:var(--paper);stroke-width:1.2}.callouts .ring{fill:none;stroke:var(--ink);stroke-width:1.4}.callouts .case{fill:none;stroke:var(--paper);stroke-width:4.5;opacity:.85}
 .callouts .signs text{fill:var(--letters);stroke:none;font:var(--sign-weight,600) 16px/1 var(--sign,var(--label));font-stretch:80%}
+.callouts .signs .bare{fill:var(--ink)}
 .callouts .hot .txt{text-decoration:underline;text-underline-offset:3px}.callouts .hot .lead{stroke-width:2}
 .callouts.short .txt,.callouts.short .sub{display:none}
 #tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);padding:4px 9px;font-size:14px;max-width:280px;z-index:3}
