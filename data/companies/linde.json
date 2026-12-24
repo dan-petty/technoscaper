@@ -1,0 +1,1817 @@
+{
+ "id": "linde",
+ "name": "Linde",
+ "ticker": "LIN",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "Linde head office, Forge",
+  "city": "Woking, United Kingdom",
+  "lat": 51.3186,
+  "lon": -0.5624,
+  "ref": 33,
+  "note": "A second head office is in Danbury, Connecticut. The legal seat is Dublin."
+ },
+ "summary": "Linde makes industrial gases, such as the pure nitrogen for chip plants and the oxygen for rockets, and it stands on air separation plants that use a very large amount of electricity.",
+ "quirk": {
+  "text": "Linde can keep more than three billion cubic feet of helium in a salt cavern under Beaumont, Texas. Only three such helium caverns exist in the world.",
+  "ref": 6
+ },
+ "figures": {
+  "revenue": {
+   "value": 33986000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": null
+  },
+  "capex": {
+   "value": 5261000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": null
+  },
+  "property-net": {
+   "value": 28260000000,
+   "unit": "USD",
+   "period": "2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": null
+  },
+  "research-development": {
+   "value": 147000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": null
+  },
+  "employees": {
+   "value": 65177,
+   "unit": "people",
+   "period": "2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": null
+  },
+  "electricity-total": {
+   "value": 42674000,
+   "unit": "MWh/year",
+   "period": "2025",
+   "basis": "reported",
+   "ref": 1,
+   "note": "Electricity that Linde buys. Sites where the customer pays the power bill are not in the figure."
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": null
+ },
+ "components": [
+  {
+   "id": "electricity",
+   "name": "Electricity",
+   "layer": "energy",
+   "what": "Power is the main raw material of Linde after air. Air separation plants use about 90 percent of it.",
+   "how": "The plants press the air and cool it until it becomes liquid.",
+   "icon": "transformer",
+   "size": {
+    "value": 42674000,
+    "unit": "MWh/year",
+    "measure": "Total electricity consumed",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 21314000,
+     "unit": "MWh/year",
+     "measure": "Part of it that comes from fossil fuel",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 42492000,
+     "unit": "MWh/year",
+     "measure": "Total electricity consumed, one year before",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "renewable-power",
+     "why": "supplies part of it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "renewable-power",
+   "name": "Renewable power contracts",
+   "layer": "energy",
+   "what": "Long contracts for wind, solar and water power that Linde signs itself.",
+   "how": "In 2026 Linde signed six more contracts, for new wind and solar plants in Spain, Greece, South Africa and India.",
+   "icon": "solar",
+   "size": {
+    "value": 7564000,
+    "unit": "MWh/year",
+    "measure": "Renewable electricity that Linde bought by contract or made itself",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 6010000,
+     "unit": "MWh/year",
+     "measure": "The same measure, one year before",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "fuel",
+   "name": "Natural gas and other fuel",
+   "layer": "energy",
+   "what": "Hydrogen plants use natural gas in two ways: as fuel and as the raw material.",
+   "how": "This use makes hydrogen plants the largest source of direct emissions at Linde.",
+   "icon": "tank",
+   "size": {
+    "value": 19680000,
+    "unit": "MWh/year",
+    "measure": "Fuel used that is not renewable, without gas used as raw material",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "pipelines",
+   "name": "Gas pipeline complexes",
+   "layer": "network",
+   "what": "Pipes that carry oxygen, nitrogen and hydrogen from many Linde plants to large customers nearby.",
+   "how": "Many plants feed one network. This makes the supply more reliable and cheaper for a large customer.",
+   "icon": "cable",
+   "size": {
+    "value": 5,
+    "unit": "count",
+    "measure": "Major pipeline complexes in North America",
+    "asOf": "2025-12",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Houston, Texas",
+     "lat": 29.76,
+     "lon": -95.37,
+     "kind": "region"
+    },
+    {
+     "name": "Detroit, Michigan",
+     "lat": 42.33,
+     "lon": -83.05,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "air-separation",
+     "why": "feeds gas to the network"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "hydrogen-pipeline",
+   "name": "Gulf Coast hydrogen line",
+   "layer": "network",
+   "what": "A hydrogen pipeline along the coast of Texas and Louisiana. It serves more than 50 refineries and chemical plants.",
+   "how": "A cavern on the line fills the gap when demand is higher than production.",
+   "icon": "cable",
+   "size": {
+    "value": 340,
+    "unit": "miles",
+    "measure": "Length of the hydrogen pipeline",
+    "asOf": "2022",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 1000,
+     "unit": "km",
+     "measure": "Hydrogen pipelines of Linde in the world, about",
+     "asOf": "2022",
+     "basis": "reported",
+     "ref": 14
+    }
+   ],
+   "places": [
+    {
+     "name": "Sweeny, Texas",
+     "lat": 29.04,
+     "lon": -95.7,
+     "kind": "region"
+    },
+    {
+     "name": "Lake Charles, Louisiana",
+     "lat": 30.23,
+     "lon": -93.22,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "hydrogen-plants",
+     "why": "feed the pipeline"
+    },
+    {
+     "to": "hydrogen-cavern",
+     "why": "backs up the pipeline"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    14
+   ]
+  },
+  {
+   "id": "tankers",
+   "name": "Tanker trucks and tanks",
+   "layer": "network",
+   "what": "Trucks bring gases as cold liquids to a tank at the customer. Linde usually owns the tank.",
+   "how": "Oxygen and nitrogen travel a short distance only, because transport costs too much. Argon, hydrogen and helium travel much farther.",
+   "icon": "truck",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "air-separation",
+     "why": "fills them with liquid"
+    },
+    {
+     "to": "hydrogen-liquefiers",
+     "why": "fill them with liquid hydrogen"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "cylinders",
+   "name": "Gas cylinders",
+   "layer": "network",
+   "what": "Metal bottles that hold gas under high pressure for small users.",
+   "how": "A cylinder lasts about 40 years and goes back to Linde many times.",
+   "icon": "pallet",
+   "size": {
+    "value": 800,
+    "unit": "count",
+    "measure": "Plants that fill or make packaged gases, more than",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 350000,
+     "unit": "cylinders/year",
+     "measure": "Cylinders repaired at the Wolverhampton test shop, about",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [
+    {
+     "name": "Wolverhampton, United Kingdom",
+     "lat": 52.58,
+     "lon": -2.13,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "air-separation",
+     "why": "fills them with gas"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "air-separation",
+   "name": "Air separation plants",
+   "layer": "sites",
+   "what": "Plants that cool air until it is liquid and then split it into oxygen, nitrogen and argon.",
+   "how": "Each gas boils at a different temperature, so a tall column can separate them. The largest plants make 5,500 tons a day.",
+   "icon": "factory",
+   "size": {
+    "value": 450,
+    "unit": "count",
+    "measure": "Air separation plants, more than",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 5500,
+     "unit": "tons/day",
+     "measure": "Largest plant size that Linde offers",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 15
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "drives the compressors"
+    },
+    {
+     "to": "coldbox",
+     "why": "splits the air"
+    },
+    {
+     "to": "engineering-business",
+     "why": "designs the plants"
+    },
+    {
+     "to": "remote-operations",
+     "why": "runs many plants from afar"
+    },
+    {
+     "to": "power-optimizer",
+     "why": "plans the output"
+    },
+    {
+     "to": "ai-plant-control",
+     "why": "sets valves and compressors"
+    },
+    {
+     "to": "asu-patents",
+     "why": "protect the technology"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    2,
+    15
+   ]
+  },
+  {
+   "id": "hydrogen-plants",
+   "name": "Hydrogen plants",
+   "layer": "sites",
+   "what": "Plants that make hydrogen and carbon monoxide, most of them from natural gas and steam.",
+   "how": "A new plant in Beaumont, Texas, will capture its carbon dioxide. A customer plans to make ammonia with its hydrogen from 2027.",
+   "icon": "factory",
+   "size": {
+    "value": 150,
+    "unit": "count",
+    "measure": "Plants for hydrogen and carbon monoxide, more than",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Beaumont, Texas",
+     "lat": 30.08,
+     "lon": -94.13,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "fuel",
+     "why": "heat and raw material"
+    },
+    {
+     "to": "remote-operations",
+     "why": "watches the plant health"
+    },
+    {
+     "to": "carbon-capture",
+     "why": "planned for the Beaumont plant"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    1,
+    2,
+    20
+   ]
+  },
+  {
+   "id": "helium-cavern",
+   "name": "Helium cavern",
+   "layer": "sites",
+   "what": "A store for helium in a salt formation under Beaumont, Texas. Chip plants, MRI scanners and rockets need helium.",
+   "how": "Linde fills the cavern when helium is plentiful and empties it when helium is short.",
+   "icon": "tank",
+   "size": {
+    "value": 3000000000,
+    "unit": "cubic feet",
+    "measure": "Helium that the cavern can hold, more than",
+    "asOf": "2025-07",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Beaumont, Texas",
+     "lat": 30.08,
+     "lon": -94.13,
+     "kind": "region"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    6
+   ]
+  },
+  {
+   "id": "hydrogen-cavern",
+   "name": "Hydrogen cavern",
+   "layer": "sites",
+   "what": "A salt cavern for pure hydrogen in Texas, in service since 2007. No people work on the site.",
+   "how": "The compressors press the gas to 170 bar. The gas comes back pure but moist, so the plant dries it.",
+   "icon": "tank",
+   "size": {
+    "value": 6000,
+    "unit": "metric tons",
+    "measure": "Total capacity for hydrogen, about",
+    "asOf": "2022",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    7
+   ]
+  },
+  {
+   "id": "hydrogen-liquefiers",
+   "name": "Liquid hydrogen plants",
+   "layer": "sites",
+   "what": "Plants that cool hydrogen to minus 253 degrees Celsius, so that one truck can carry much more.",
+   "how": "The plant in La Porte takes its hydrogen from the Gulf Coast pipeline. Some customers of the McIntosh plant launch rockets.",
+   "icon": "factory",
+   "size": {
+    "value": 30,
+    "unit": "tons/day",
+    "measure": "Output of the La Porte plant, more than",
+    "asOf": "2021",
+    "basis": "reported",
+    "ref": 11
+   },
+   "more": [
+    {
+     "value": 30,
+     "unit": "tons/day",
+     "measure": "Highest output of the McIntosh plant",
+     "asOf": "2023",
+     "basis": "reported",
+     "ref": 12
+    }
+   ],
+   "places": [
+    {
+     "name": "La Porte, Texas",
+     "lat": 29.67,
+     "lon": -95.02,
+     "kind": "factory"
+    },
+    {
+     "name": "McIntosh, Alabama",
+     "lat": 31.27,
+     "lon": -88.03,
+     "kind": "factory"
+    },
+    {
+     "name": "Leuna, Germany",
+     "lat": 51.32,
+     "lon": 12.02,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "hydrogen-pipeline",
+     "why": "feeds the Texas plant"
+    },
+    {
+     "to": "electrolyzer",
+     "why": "feeds the liquefier in Niagara Falls"
+    }
+   ],
+   "status": null,
+   "refs": [
+    11,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "phoenix-complex",
+   "name": "Gas complex, Phoenix",
+   "layer": "sites",
+   "what": "Linde plants beside a chip factory in Arizona. They send pure nitrogen, oxygen and argon to it at all hours.",
+   "how": "Linde builds, owns and runs the plants. It adds two for two new chip plants, for 1 billion dollars.",
+   "icon": "factory",
+   "size": {
+    "value": 3,
+    "unit": "count",
+    "measure": "Air separation units on the site today",
+    "asOf": "2026-07",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [
+    {
+     "value": 2,
+     "unit": "count",
+     "measure": "Air separation units that Linde will add",
+     "asOf": "2026-07",
+     "basis": "reported",
+     "ref": 8
+    }
+   ],
+   "places": [
+    {
+     "name": "Phoenix, Arizona",
+     "lat": 33.45,
+     "lon": -112.07,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "spectra",
+     "why": "type of the two new plants"
+    }
+   ],
+   "status": null,
+   "refs": [
+    8
+   ]
+  },
+  {
+   "id": "engineering-factories",
+   "name": "Plant component factories",
+   "layer": "sites",
+   "what": "Four factories where Linde makes the parts of its own plants and of plants that it sells.",
+   "how": null,
+   "icon": "gear",
+   "size": {
+    "value": 4,
+    "unit": "count",
+    "measure": "Factories for plant components",
+    "asOf": "2025-12",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Tacherting, Germany",
+     "lat": 48.08,
+     "lon": 12.57,
+     "kind": "factory"
+    },
+    {
+     "name": "Hésingue, France",
+     "lat": 47.58,
+     "lon": 7.52,
+     "kind": "factory"
+    },
+    {
+     "name": "Dalian, China",
+     "lat": 38.9,
+     "lon": 121.6,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "coldbox",
+   "name": "Coldbox and columns",
+   "layer": "hardware",
+   "what": "A steel box that holds the coldest parts of an air separation plant: the columns, the heat exchangers and the pipes.",
+   "how": "A light mineral, perlite, fills the space around the parts and keeps the heat out. Large boxes are built at workshops near harbors.",
+   "icon": "container",
+   "size": {
+    "value": 40,
+    "unit": "m",
+    "measure": "Longest coldbox that Linde delivers, up to",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 18
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "heat-exchangers",
+     "why": "sit inside it"
+    },
+    {
+     "to": "engineering-factories",
+     "why": "build it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    18
+   ]
+  },
+  {
+   "id": "heat-exchangers",
+   "name": "Plate-fin heat exchangers",
+   "layer": "hardware",
+   "what": "Aluminum blocks with many thin layers, in which cold gas cools the air that comes in.",
+   "how": "Workers join the layers in a vacuum furnace. Thus no chemical residue stays inside.",
+   "icon": "rack",
+   "size": {
+    "value": 12000,
+    "unit": "count",
+    "measure": "Units supplied since 1981, more than",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 19
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "engineering-factories",
+     "why": "build them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    19
+   ]
+  },
+  {
+   "id": "spectra",
+   "name": "SPECTRA nitrogen plant",
+   "layer": "hardware",
+   "what": "A standard plant for the extremely pure nitrogen that chip makers need. Linde gives a delivery time of 14 months.",
+   "how": null,
+   "icon": "chip",
+   "size": {
+    "value": 1,
+    "unit": "ppb",
+    "measure": "Impurities in the nitrogen and oxygen, less than",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 17
+   },
+   "more": [
+    {
+     "value": 100,
+     "unit": "count",
+     "measure": "Units installed in the world, more than",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 17
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    16,
+    17
+   ]
+  },
+  {
+   "id": "electrolyzer",
+   "name": "Niagara Falls electrolyzer",
+   "layer": "hardware",
+   "what": "A plant that splits water into hydrogen and oxygen, most of the time with water power.",
+   "how": "Linde already had a hydrogen liquefier and a delivery network, so the new gas can go straight into them.",
+   "icon": "flask",
+   "size": {
+    "value": 35,
+    "unit": "MW",
+    "measure": "Power of the electrolyzer",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 14,
+     "unit": "metric tons/day",
+     "measure": "Hydrogen output, about",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 80,
+     "unit": "count",
+     "measure": "Electrolyzer plants that Linde operates, more than",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 20
+    }
+   ],
+   "places": [
+    {
+     "name": "Niagara Falls, New York",
+     "lat": 43.1,
+     "lon": -79.02,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    14,
+    20
+   ]
+  },
+  {
+   "id": "helium-refrigerators",
+   "name": "Helium refrigerators",
+   "layer": "hardware",
+   "what": "Machines that cool to 1.9 degrees above absolute zero. They cool the magnets of the Large Hadron Collider at CERN.",
+   "how": "Each new CERN system has two cold boxes. One at ground level cools helium to 4.5 K. The other, about 90 m below, is built to reach 1.9 K.",
+   "icon": "cart",
+   "size": {
+    "value": 3.25,
+    "unit": "kW",
+    "measure": "Cooling power of each new CERN system at 1.9 K",
+    "asOf": "2022",
+    "basis": "estimate",
+    "ref": 29
+   },
+   "more": [
+    {
+     "value": 6,
+     "unit": "count",
+     "measure": "Compression units installed for the collider upgrade",
+     "asOf": "2025-10",
+     "basis": "reported",
+     "ref": 28
+    }
+   ],
+   "places": [
+    {
+     "name": "Meyrin, Switzerland",
+     "lat": 46.22,
+     "lon": 6.07,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "id": "hydrogen-stations",
+   "name": "Hydrogen fuel stations",
+   "layer": "hardware",
+   "what": "Pumps and compressors that fill trucks, buses and cars with hydrogen.",
+   "how": "With Daimler Truck, Linde developed a pump for cold liquid hydrogen. It fills a truck in 10 to 15 minutes.",
+   "icon": "car",
+   "size": {
+    "value": 250,
+    "unit": "count",
+    "measure": "Stations with Linde technology, more than",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 400,
+     "unit": "count",
+     "measure": "Hydrogen compressors made to date, more than",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "remote-operations",
+   "name": "Remote operations centers",
+   "layer": "platform",
+   "what": "Control rooms from which a small team watches and runs many plants in other places.",
+   "how": "Linde also rents out this service, so that other companies can have their plants watched at all hours.",
+   "icon": "headset",
+   "size": {
+    "value": 1000,
+    "unit": "count",
+    "measure": "Plants that supply training data for the algorithms, more than",
+    "asOf": "2024",
+    "basis": "reported",
+    "ref": 21
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "plant-data",
+     "why": "shows the plant health"
+    },
+    {
+     "to": "valvewatch",
+     "why": "warns the operators"
+    },
+    {
+     "to": "digital-twin",
+     "why": "shows drift from the plan"
+    }
+   ],
+   "status": null,
+   "refs": [
+    21,
+    22,
+    24
+   ]
+  },
+  {
+   "id": "power-optimizer",
+   "name": "PowerOptimizer",
+   "layer": "platform",
+   "what": "Software that plans how much gas a plant makes. It follows the price of electricity, which often changes each hour.",
+   "how": "Linde first tried it at a plant in Germany. It works only at plants with tanks of liquid gas, which let the plant wait for cheap power.",
+   "icon": "chart",
+   "size": {
+    "value": 90,
+    "unit": "%",
+    "measure": "Highest share of energy in the cost of air separation",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 24
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "buys when power is cheap"
+    }
+   ],
+   "status": null,
+   "refs": [
+    24
+   ]
+  },
+  {
+   "id": "ai-plant-control",
+   "name": "AI plant control",
+   "layer": "platform",
+   "what": "Control software that learns with reinforcement learning how to run a plant. It sets the valves and the compressors.",
+   "how": "Linde and appliedAI first used it on one air separation plant. Linde now sells it with its other plant software.",
+   "icon": "robot",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "plant-data",
+     "why": "trains the controller"
+    }
+   ],
+   "status": null,
+   "refs": [
+    22,
+    23
+   ]
+  },
+  {
+   "id": "valvewatch",
+   "name": "ValveWatch",
+   "layer": "platform",
+   "what": "Software that finds valves that stick, drift or leak before they stop a plant.",
+   "how": "It compares the live behavior of each valve with the normal one and names the probable cause.",
+   "icon": "shield",
+   "size": {
+    "value": 40,
+    "unit": "count",
+    "measure": "Air separation and hydrogen plants that use it, more than",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "plant-data",
+     "why": "reads the valve signals"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "plant-data",
+   "name": "Plant sensor data",
+   "layer": "data",
+   "what": "Measurements of pressure, temperature and vibration from the Linde plants. Many plants have more than ten years of history.",
+   "how": "Algorithms filter the stream first. People see only the part that shows a possible problem.",
+   "icon": "database",
+   "size": {
+    "value": 650000,
+    "unit": "data points/minute",
+    "measure": "Data that all plants collect, more than",
+    "asOf": "2024",
+    "basis": "reported",
+    "ref": 21
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    21
+   ]
+  },
+  {
+   "id": "digital-twin",
+   "name": "Digital twin",
+   "layer": "data",
+   "what": "A computer model of a real plant that runs faster than the plant itself.",
+   "how": "New data goes in every 15 minutes. The model shows, for example, the best week to stop a furnace for cleaning.",
+   "icon": "model",
+   "size": {
+    "value": 60,
+    "unit": "days",
+    "measure": "Time that the model can look ahead, about",
+    "asOf": "2024",
+    "basis": "reported",
+    "ref": 21
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "plant-data",
+     "why": "feeds the model"
+    }
+   ],
+   "status": null,
+   "refs": [
+    21
+   ]
+  },
+  {
+   "id": "asu-patents",
+   "name": "Air separation patents",
+   "layer": "data",
+   "what": "The protected knowledge behind the plants. Linde built its first air separation plant in 1902.",
+   "how": null,
+   "icon": "lock",
+   "size": {
+    "value": 356,
+    "unit": "count",
+    "measure": "Patents on air separation, more than",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 15
+   },
+   "more": [
+    {
+     "value": 4000,
+     "unit": "count",
+     "measure": "Air separation plants delivered to date, more than",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 15
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    15
+   ]
+  },
+  {
+   "id": "on-site-supply",
+   "name": "On-site and pipeline gases",
+   "layer": "product",
+   "what": "Linde builds a plant next to a steel mill, refinery or chip plant and sells the gas, not the plant.",
+   "how": "Contracts run for 10 to 20 years. The customer pays for a minimum quantity, also when it uses less.",
+   "icon": "globe",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "air-separation",
+     "why": "plant next to the customer"
+    },
+    {
+     "to": "pipelines",
+     "why": "carry the gas"
+    },
+    {
+     "to": "hydrogen-pipeline",
+     "why": "serves the refineries"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "gases-business",
+   "name": "Industrial gases business",
+   "layer": "product",
+   "what": "The part of Linde that sells gases. It has three regions, and the Americas are the largest.",
+   "how": "Gases are hard to ship far, so each region makes most of its own supply.",
+   "icon": "building",
+   "size": {
+    "value": 15208000000,
+    "unit": "USD/year",
+    "measure": "Sales of the Americas segment",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 8549000000,
+     "unit": "USD/year",
+     "measure": "Sales of the segment for Europe, Middle East and Africa",
+     "asOf": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 0
+    },
+    {
+     "value": 6661000000,
+     "unit": "USD/year",
+     "measure": "Sales of the Asia Pacific segment",
+     "asOf": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 0
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "on-site-supply",
+     "why": "sells it"
+    },
+    {
+     "to": "merchant-supply",
+     "why": "sells it"
+    },
+    {
+     "to": "packaged-gases",
+     "why": "sells it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "merchant-supply",
+   "name": "Liquid gases by truck",
+   "layer": "product",
+   "what": "Liquid oxygen, nitrogen, argon, hydrogen and helium for customers of middle size, such as hospitals and food plants.",
+   "how": "A plant for one large customer often makes extra liquid for this market. Contracts run for three to seven years.",
+   "icon": "truck",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "tankers",
+     "why": "deliver the liquid"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "packaged-gases",
+   "name": "Gases in cylinders",
+   "layer": "product",
+   "what": "Gases for welding, laboratories and repair shops, with special mixtures. Customers can also collect them in a store.",
+   "how": null,
+   "icon": "pallet",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "cylinders",
+     "why": "hold the product"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "electronics-gases",
+   "name": "Gases for chip plants",
+   "layer": "product",
+   "what": "Pure gases for making chips, and more than 100 special gases and mixtures. Some of them clean or etch the wafer.",
+   "how": "Linde offers machines that make fluorine at the chip plant itself. It also recovers xenon and neon for new use.",
+   "icon": "wafer",
+   "size": {
+    "value": 10,
+    "unit": "%",
+    "measure": "Share of electronics in sales, without engineering",
+    "asOf": "2026-07 to 2026-09",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 2000000000,
+     "unit": "USD",
+     "measure": "Projects for chip makers under construction, about",
+     "asOf": "2026-10",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [
+    {
+     "name": "Pyeongtaek, South Korea",
+     "lat": 36.99,
+     "lon": 127.11,
+     "kind": "factory"
+    },
+    {
+     "name": "Phoenix, Arizona",
+     "lat": 33.45,
+     "lon": -112.07,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "phoenix-complex",
+     "why": "makes the pure gases"
+    },
+    {
+     "to": "helium-cavern",
+     "why": "secures the helium supply"
+    },
+    {
+     "to": "rare-gases",
+     "why": "fill the chip lasers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    4,
+    9,
+    17,
+    26,
+    27
+   ]
+  },
+  {
+   "id": "rare-gases",
+   "name": "Neon, krypton and xenon",
+   "layer": "product",
+   "what": "Gases that exist only as traces in the air. Lasers for chip making and satellite engines use them.",
+   "how": "Air has 0.0018 percent neon and even less krypton and xenon. Only large plants can collect a useful amount.",
+   "icon": "laser",
+   "size": {
+    "value": 0.0018,
+    "unit": "%",
+    "measure": "Share of neon in the air",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 25
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "air-separation",
+     "why": "collects the traces"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4,
+    25
+   ]
+  },
+  {
+   "id": "space-gases",
+   "name": "Gases for rockets",
+   "layer": "product",
+   "what": "Liquid oxygen, nitrogen and hydrogen for launch sites, and gases for satellites.",
+   "how": "Linde adds capacity near the Florida launch sites and builds a plant in Brownsville, Texas.",
+   "icon": "rocket",
+   "size": {
+    "value": 100,
+    "unit": "launches",
+    "measure": "Rocket launches supplied, more than",
+    "asOf": "2024",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Mims, Florida",
+     "lat": 28.7,
+     "lon": -80.86,
+     "kind": "factory"
+    },
+    {
+     "name": "Brownsville, Texas",
+     "lat": 25.93,
+     "lon": -97.48,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "air-separation",
+     "why": "makes the oxygen and nitrogen"
+    },
+    {
+     "to": "hydrogen-liquefiers",
+     "why": "supply rocket fuel"
+    },
+    {
+     "to": "helium-cavern",
+     "why": "secures the helium supply"
+    },
+    {
+     "to": "rare-gases",
+     "why": "drive satellite engines"
+    }
+   ],
+   "status": null,
+   "refs": [
+    10,
+    32
+   ]
+  },
+  {
+   "id": "engineering-business",
+   "name": "Plant engineering",
+   "layer": "product",
+   "what": "A business that designs and builds complete gas plants, for Linde itself and for other companies.",
+   "how": "It covers air separation, hydrogen, natural gas and basic chemicals.",
+   "icon": "gear",
+   "size": {
+    "value": 2250000000,
+    "unit": "USD/year",
+    "measure": "Sales of the Engineering segment",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 2941000000,
+     "unit": "USD",
+     "measure": "Orders for plants not yet built",
+     "asOf": "2026-09-30",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [
+    {
+     "name": "Pullach, Germany",
+     "lat": 48.05,
+     "lon": 11.52,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "engineering-factories",
+     "why": "make the plant parts"
+    },
+    {
+     "to": "helium-refrigerators",
+     "why": "sells complete systems"
+    },
+    {
+     "to": "hydrogen-stations",
+     "why": "sells the stations"
+    },
+    {
+     "to": "carbon-capture",
+     "why": "part of the plant offer"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "carbon-capture",
+   "name": "Carbon dioxide capture",
+   "layer": "product",
+   "what": "Plants that take carbon dioxide out of waste gas and clean it, for storage or for use in food and drinks.",
+   "how": "At a cement plant in Lengfurt, Germany, Linde and Heidelberg Materials turn the captured gas into a liquid product.",
+   "icon": "cloud",
+   "size": {
+    "value": 70000,
+    "unit": "metric tons/year",
+    "measure": "Carbon dioxide that the Lengfurt plant is planned to capture, about",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 100,
+     "unit": "count",
+     "measure": "Carbon dioxide plants of Linde, more than",
+     "asOf": "2026-06",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    2
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "TSMC",
+   "kind": "supplies",
+   "what": "Gases for chip plants, with new US projects",
+   "asOf": "2026",
+   "ref": 4
+  },
+  {
+   "to": "Samsung Electronics",
+   "kind": "supplies",
+   "what": "Pure gases for the Pyeongtaek chip plants",
+   "asOf": "2020",
+   "ref": 9
+  },
+  {
+   "to": "CERN",
+   "kind": "supplies",
+   "what": "Helium cooling for the LHC upgrade",
+   "asOf": "2025",
+   "ref": 28
+  },
+  {
+   "to": "PsiQuantum",
+   "kind": "supplies",
+   "what": "Cryogenic plant for a quantum computer",
+   "asOf": "2025",
+   "ref": 31
+  },
+  {
+   "to": "NASA",
+   "kind": "supplies",
+   "what": "Liquid hydrogen for three sites, to 2025",
+   "asOf": "2022",
+   "ref": 32
+  },
+  {
+   "to": "Woodside",
+   "kind": "supplies",
+   "what": "Hydrogen and gases for an ammonia plant",
+   "asOf": "2025",
+   "ref": 1
+  },
+  {
+   "to": "Vattenfall",
+   "kind": "buys",
+   "what": "Electricity for the plants in northern Europe",
+   "asOf": "2025",
+   "ref": 1
+  },
+  {
+   "to": "Shell",
+   "kind": "supplies",
+   "what": "Construction of a 100 MW electrolyzer plant",
+   "asOf": "2025",
+   "ref": 1
+  },
+  {
+   "to": "Heidelberg Materials",
+   "kind": "builds-with",
+   "what": "Carbon capture at the Lengfurt cement plant",
+   "asOf": "2025",
+   "ref": 1
+  },
+  {
+   "to": "Daimler Truck",
+   "kind": "builds-with",
+   "what": "Fueling with cold liquid hydrogen for trucks",
+   "asOf": "2025",
+   "ref": 1
+  }
+ ],
+ "refs": [
+  {
+   "title": "2025 Annual Report to Shareholders with Form 10-K",
+   "publisher": "Linde plc",
+   "url": "https://assets.linde.com/-/media/global/corporate/corporate/documents/investors/full-year-financial-reports/2025-annual-report-to-shareholders.pdf",
+   "kind": "filing",
+   "date": "2026-02",
+   "supports": "Fiscal 2025 figures, head offices, plants, pipelines, supply modes and segments",
+   "opened": true
+  },
+  {
+   "title": "2025 Sustainable Development Report",
+   "publisher": "Linde plc",
+   "url": "https://assets.linde.com/-/media/global/corporate/corporate/documents/sustainable-development/2025-sustainable-development-report.pdf",
+   "kind": "report",
+   "date": "2026-06",
+   "supports": "Electricity, fuel, electrolyzer, ValveWatch, carbon capture and hydrogen stations",
+   "opened": true
+  },
+  {
+   "title": "Why Linde, investor presentation",
+   "publisher": "Linde plc",
+   "url": "https://assets.linde.com/-/media/global/corporate/corporate/documents/investors/events-and-presentations/why-linde-presentation.pdf",
+   "kind": "report",
+   "date": "2026-06",
+   "supports": "Number of plants by type",
+   "opened": true
+  },
+  {
+   "title": "Third quarter 2026 teleconference slides",
+   "publisher": "Linde plc",
+   "url": "https://assets.linde.com/-/media/global/corporate/corporate/documents/investors/quarterly-earnings/linde3q26teleconferenceslides.pdf",
+   "kind": "report",
+   "date": "2026-10",
+   "supports": "Sales share of each end market and project backlog",
+   "opened": true
+  },
+  {
+   "title": "Third quarter 2026 call transcript",
+   "publisher": "Linde plc",
+   "url": "https://assets.linde.com/-/media/global/corporate/corporate/documents/investors/quarterly-earnings/investor-call-transcript-3q26.pdf",
+   "kind": "report",
+   "date": "2026-10",
+   "supports": "Chip projects under construction, TSMC, rocket propellant demand",
+   "opened": true
+  },
+  {
+   "title": "Linde Expands Renewable Energy Sourcing in its EMEA and APAC Regions",
+   "publisher": "Linde plc",
+   "url": "https://www.linde.com/news-and-media/2026/linde-expands-renewable-energy-sourcing-in-its-emea-and-apac-regions",
+   "kind": "press",
+   "date": "2026-07",
+   "supports": "Six new contracts for wind and solar power",
+   "opened": true
+  },
+  {
+   "title": "Linde Commissions World-Scale Helium Storage Cavern",
+   "publisher": "Linde plc",
+   "url": "https://www.linde.com/news-and-media/2025/linde-commissions-world-scale-helium-storage-cavern",
+   "kind": "press",
+   "date": "2025-07",
+   "supports": "Size and place of the helium cavern, one of three",
+   "opened": true
+  },
+  {
+   "title": "Increase Hydrogen Supply Availability with Cavern Storage",
+   "publisher": "Linde plc",
+   "url": "https://assets.linde.com/-/media/global/corporate/corporate/documents/clean-energy/expert-insights-2022-hydrogen-supply-in-caverns.pdf",
+   "kind": "paper",
+   "date": "2022",
+   "supports": "Hydrogen cavern, its size and the 340-mile pipeline",
+   "opened": true
+  },
+  {
+   "title": "Linde to Invest $1 Billion to Support Major U.S. Semiconductor Facility Expansion",
+   "publisher": "Linde plc",
+   "url": "https://www.linde.com/news-and-media/2026/linde-to-invest-$1-billion-to-support-major-u,-d-,s,-d-,-semiconductor-facility-expansion",
+   "kind": "press",
+   "date": "2026-07",
+   "supports": "Three present and two new plants in Phoenix",
+   "opened": true
+  },
+  {
+   "title": "Linde Signs Second Long-Term Agreement to Supply Samsung in Pyeongtaek",
+   "publisher": "Linde plc",
+   "url": "https://www.linde.com/news-and-media/2020/linde-signs-second-long-term-agreement-to-supply-samsung-in-pyeongtaek-south-korea",
+   "kind": "press",
+   "date": "2020-10",
+   "supports": "Gas supply for the Samsung chip plants in Pyeongtaek",
+   "opened": true
+  },
+  {
+   "title": "Linde Announces Major U.S. Investments to Support Commercial Space Sector",
+   "publisher": "Linde plc",
+   "url": "https://www.linde.com/news-and-media/2025/linde-announces-major-u,-d-,s,-d-,-investments-to-support-commercial-space-sector",
+   "kind": "press",
+   "date": "2025-07",
+   "supports": "Plants in Mims and Brownsville, over 100 launches in 2024",
+   "opened": true
+  },
+  {
+   "title": "Linde Starts Up New Liquid Hydrogen Plant in Texas",
+   "publisher": "Linde plc",
+   "url": "https://www.linde.com/news-and-media/2021/linde-starts-up-new-liquid-hydrogen-plant-in-texas",
+   "kind": "press",
+   "date": "2021-07",
+   "supports": "Over 30 tons a day, fed by the Gulf Coast pipeline",
+   "opened": true
+  },
+  {
+   "title": "Linde Increases Hydrogen Production in Southeast United States",
+   "publisher": "Linde plc",
+   "url": "https://www.linde.com/news-and-media/2023/linde-increases-hydrogen-production-in-southeast-united-states",
+   "kind": "press",
+   "date": "2023-12",
+   "supports": "Up to 30 tons a day at McIntosh",
+   "opened": true
+  },
+  {
+   "title": "Hydrogen in Leuna: The Success Story Continues",
+   "publisher": "Linde Engineering",
+   "url": "https://www.linde-engineering.com/products-and-services/success-stories/2024/hydrogen-in-leuna-the-success-story-continues",
+   "kind": "blog",
+   "date": "2024",
+   "supports": "Liquid hydrogen at minus 253 degrees, one truck instead of ten",
+   "opened": true
+  },
+  {
+   "title": "Linde to Increase Green Hydrogen Production in the United States",
+   "publisher": "Linde plc",
+   "url": "https://www.linde.com/news-and-media/2022/linde-to-increase-green-hydrogen-production-in-the-united-states",
+   "kind": "press",
+   "date": "2022-09",
+   "supports": "Electrolyzer with hydropower, 1,000 km of hydrogen pipelines",
+   "opened": true
+  },
+  {
+   "title": "Air Separation Plants",
+   "publisher": "Linde Engineering",
+   "url": "https://www.linde-engineering.com/products-and-services/process-plants/air-separation-plants",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Plant size, first plant in 1902, patents and deliveries",
+   "opened": true
+  },
+  {
+   "title": "Modular Air Separation Plants",
+   "publisher": "Linde Engineering",
+   "url": "https://www.linde-engineering.com/products-and-services/process-plants/air-separation-plants/modular-air-separation-plants",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "SPECTRA plants for chip makers and delivery time",
+   "opened": true
+  },
+  {
+   "title": "Electronics",
+   "publisher": "Linde Engineering",
+   "url": "https://www.linde-engineering.com/industries/electronics",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "SPECTRA purity and fluorine generators",
+   "opened": true
+  },
+  {
+   "title": "Coldboxes, Packaged Units and Cryogenic Columns",
+   "publisher": "Linde Engineering",
+   "url": "https://www.linde-engineering.com/products-and-services/plant-components/coldboxes-packaged-units-and-cryogenic-columns",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Size and contents of a coldbox",
+   "opened": true
+  },
+  {
+   "title": "Plate-Fin Heat Exchangers",
+   "publisher": "Linde Engineering",
+   "url": "https://www.linde-engineering.com/products-and-services/plant-components/plate-fin-heat-exchangers",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Over 12,000 units since 1981, brazed in vacuum",
+   "opened": true
+  },
+  {
+   "title": "Hydrogen Plants",
+   "publisher": "Linde Engineering",
+   "url": "https://www.linde-engineering.com/products-and-services/process-plants/hydrogen-and-synthesis-gas/hydrogen-plants",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Steam reforming, electrolysis, over 80 electrolyzer plants",
+   "opened": true
+  },
+  {
+   "title": "Turning Big Data Into Operational Insights",
+   "publisher": "Linde Engineering",
+   "url": "https://www.linde-engineering.com/products-and-services/success-stories/2024/turning-big-data-into-operational-insights",
+   "kind": "blog",
+   "date": "2024",
+   "supports": "Data points a minute, digital twin and remote operations centers",
+   "opened": true
+  },
+  {
+   "title": "AOPS Software Products",
+   "publisher": "Linde Engineering",
+   "url": "https://www.linde-engineering.com/products-and-services/linde-advanced-operations-solutions---laos",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Software for plant control and remote service at all hours",
+   "opened": true
+  },
+  {
+   "title": "Linde: AI-based plant control",
+   "publisher": "appliedAI",
+   "url": "https://www.appliedai.de/en/success-stories/linde-ai-based-plant-control/",
+   "kind": "blog",
+   "date": "2023-03",
+   "supports": "Reinforcement learning controls valves and compressors of an air plant",
+   "opened": true
+  },
+  {
+   "title": "How Linde is Transforming Energy Management with AI",
+   "publisher": "Linde plc",
+   "url": "https://www.linde-gas.com/whats-happening/how-linde-is-transforming-energy-management-with-ai",
+   "kind": "blog",
+   "date": "2025",
+   "supports": "Energy share of cost, and hourly plans by PowerOptimizer",
+   "opened": true
+  },
+  {
+   "title": "Rare gases",
+   "publisher": "Linde",
+   "url": "https://www.linde-gas.com/products-and-services/gases/rare-gases",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Share of neon, krypton and xenon in the air",
+   "opened": true
+  },
+  {
+   "title": "Rare gases for electronics",
+   "publisher": "Linde",
+   "url": "https://www.linde-gas.com/products-and-services/gases/rare-gases-for-electronics",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Recovery of xenon and neon",
+   "opened": true
+  },
+  {
+   "title": "Specialty gases for electronics",
+   "publisher": "Linde",
+   "url": "https://www.linde-gas.com/products-and-services/gases/specialty-gases-for-electronics",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Over 100 special gases and mixtures for chip makers",
+   "opened": true
+  },
+  {
+   "title": "The cold sets in: cryogenic installations",
+   "publisher": "CERN",
+   "url": "https://ats-news.web.cern.ch/the-cold-sets-in-cryogenic-installations-cern-news/",
+   "kind": "press",
+   "date": "2025-10",
+   "supports": "Six Linde compression units installed for the LHC upgrade",
+   "opened": true
+  },
+  {
+   "title": "Linde in upgrade of Large Hadron Collider",
+   "publisher": "Cooling Post",
+   "url": "https://www.coolingpost.com/world-news/linde-in-upgrade-of-large-hadron-collider/",
+   "kind": "press",
+   "date": "2022-12",
+   "supports": "Cooling power and layout of the two new systems",
+   "opened": true
+  },
+  {
+   "title": "Cooling with Superfluid Helium",
+   "publisher": "arXiv (CERN)",
+   "url": "https://arxiv.org/abs/1501.07156",
+   "kind": "paper",
+   "date": "2015",
+   "supports": "Method of cooling below 2 K with helium",
+   "opened": true
+  },
+  {
+   "title": "PsiQuantum and Linde Engineering Collaborate to Deliver Cryogenic Plant",
+   "publisher": "PsiQuantum",
+   "url": "https://www.psiquantum.com/news-import/psiquantum-linde",
+   "kind": "press",
+   "date": "2025-05",
+   "supports": "Cryogenic plant for a quantum computer in Brisbane",
+   "opened": true
+  },
+  {
+   "title": "NASA Awards Contracts for Acquisition of Liquid Hydrogen",
+   "publisher": "NASA",
+   "url": "https://www.nasa.gov/news-release/nasa-awards-contracts-for-acquisition-of-liquid-hydrogen/",
+   "kind": "press",
+   "date": "2022-11",
+   "supports": "Linde supplies Kennedy, Glenn and Armstrong with liquid hydrogen",
+   "opened": true
+  },
+  {
+   "title": "Forge, office building in Woking (way 150352626)",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/150352626",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Coordinates of the Forge building",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "Linde does not name the customers of its new plants in Phoenix and Brownsville in its releases. Only press reports link Brownsville to SpaceX.",
+  "The start of the Brownsville plant is not confirmed. The plan was the first quarter of 2026.",
+  "The number of remote operations centers has no source from Linde that could be opened.",
+  "Linde publishes no floor area and no data center electricity.",
+  "The exact place of the hydrogen cavern is not in the Linde paper.",
+  "Sales for each supply mode are given only as a chart, not as an amount, so three products have no size.",
+  "The cooling power of the new CERN systems comes from a trade magazine and is marked as an estimate.",
+  "The amount of helium in the cavern today is not public.",
+  "Linde has no public status page for its software services.",
+  "Linde does not say how many plants use its AI plant control. The source of 2023 names only the first one."
+ ]
+}

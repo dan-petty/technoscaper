@@ -1,0 +1,1521 @@
+{
+ "id": "micron",
+ "name": "Micron",
+ "ticker": "MU",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "Micron campus",
+  "city": "Boise, Idaho",
+  "lat": 43.5275,
+  "lon": -116.1444,
+  "ref": 0,
+  "note": "The map shows the center of the campus."
+ },
+ "summary": "Micron makes memory and storage chips, from HBM stacks for AI to flash drives, in its own plants in Asia and the United States.",
+ "quirk": {
+  "text": "Micron puts microphones next to pumps and robots in its plants. Software turns the sound into pictures and spots a failing machine by its new pitch.",
+  "ref": 17
+ },
+ "figures": {
+  "revenue": {
+   "value": 133188000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-09-03",
+   "basis": "reported",
+   "ref": 1,
+   "note": "A fiscal year of 53 weeks."
+  },
+  "capex": {
+   "value": 30712000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-09-03",
+   "basis": "reported",
+   "ref": 1,
+   "note": "Expenditures for property, plant and equipment, before government money."
+  },
+  "property-net": {
+   "value": 63310000000,
+   "unit": "USD",
+   "period": "At 2026-09-03",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "research-development": {
+   "value": 5650000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-09-03",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "employees": {
+   "value": 61000,
+   "unit": "people",
+   "period": "At 2026-09-03",
+   "basis": "reported",
+   "ref": 1,
+   "note": "The filing says \"approximately 61,000\"."
+  },
+  "electricity-total": null,
+  "electricity-datacentres": null,
+  "floor-area-total": null
+ },
+ "components": [
+  {
+   "id": "grid-power",
+   "name": "Other bought electricity",
+   "layer": "energy",
+   "what": "Electricity that Micron buys and does not count as renewable. It is the largest energy source of the plants.",
+   "how": null,
+   "icon": "transformer",
+   "size": {
+    "value": 8530107,
+    "unit": "MWh/year",
+    "measure": "Bought electricity that is not renewable",
+    "asOf": "FY2025, ended 2025-08-28",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 8384845,
+     "unit": "MWh/year",
+     "measure": "Bought electricity that is not renewable, one year before",
+     "asOf": "FY2024",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 79,
+     "unit": "percent",
+     "measure": "Share of electricity from the grid in all energy",
+     "asOf": "FY2025, ended 2025-08-28",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "renewable-power",
+   "name": "Renewable electricity",
+   "layer": "energy",
+   "what": "Electricity from solar and other renewable sources, bought through contracts and certificates. With these, Micron counts 100 percent of its electricity in the United States, Malaysia and mainland China as renewable.",
+   "how": "The Black Mesa solar plant in Idaho helps to power Boise. Two solar plants in Texas give Micron certificates, not power.",
+   "icon": "solar",
+   "size": {
+    "value": 1260476,
+    "unit": "MWh/year",
+    "measure": "Bought renewable electricity",
+    "asOf": "FY2025, ended 2025-08-28",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 938,
+     "unit": "MWh/year",
+     "measure": "Renewable electricity made at its own sites",
+     "asOf": "FY2025, ended 2025-08-28",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 40,
+     "unit": "MW",
+     "measure": "Power of the Black Mesa solar plant",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 77000000,
+     "unit": "kWh/year",
+     "measure": "Energy from Black Mesa in a year, about",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 683641,
+     "unit": "MWh/year",
+     "measure": "Part of it that Micron assigned to customers",
+     "asOf": "FY2025, ended 2025-08-28",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [
+    {
+     "name": "Elmore County, Idaho",
+     "lat": 43.354,
+     "lon": -115.469,
+     "kind": "region"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "plant-fuel",
+   "name": "Fuel for the plants",
+   "layer": "energy",
+   "what": "Fuel that Micron burns at its own sites. It is one fifth of all energy.",
+   "how": null,
+   "icon": "generator",
+   "size": {
+    "value": 2454135,
+    "unit": "MWh/year",
+    "measure": "Energy of the fuel used",
+    "asOf": "FY2025, ended 2025-08-28",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 78910,
+     "unit": "MWh/year",
+     "measure": "Energy of the steam that Micron buys",
+     "asOf": "FY2025, ended 2025-08-28",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 103984,
+     "unit": "MWh/year",
+     "measure": "Energy of the cooling that Micron buys",
+     "asOf": "FY2025, ended 2025-08-28",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "plant-network",
+   "name": "Route between the plants",
+   "layer": "network",
+   "what": "The path of a chip through the company. Plants in Taiwan, Singapore, Japan and the United States make wafers; plants in Asia cut, stack and test the chips.",
+   "how": "Micron uses its own plants in seven countries and regions, and also pays other companies for some steps.",
+   "icon": "pallet",
+   "size": null,
+   "more": [
+    {
+     "value": 7,
+     "unit": "countries and regions",
+     "measure": "Countries and regions with Micron plants",
+     "asOf": "At 2026-09-03",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "taiwan-plants",
+     "why": "wafers start here"
+    },
+    {
+     "to": "singapore-plants",
+     "why": "wafers start here"
+    },
+    {
+     "to": "us-plants",
+     "why": "wafers start here"
+    },
+    {
+     "to": "hiroshima-plant",
+     "why": "wafers start here"
+    },
+    {
+     "to": "assembly-plants",
+     "why": "chips and modules end here"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "customer-stock",
+   "name": "Stock near customers",
+   "layer": "network",
+   "what": "Micron keeps finished chips in stores close to its key customers, so that they get them fast. Distributors also sell from their own stock.",
+   "how": null,
+   "icon": "store",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "plant-network",
+     "why": "brings the finished chips"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "rail-spur",
+   "name": "Rail line for the Clay plant",
+   "layer": "network",
+   "what": "A short rail line for the construction of the New York plant. It will bring stone and other material and replace many truck trips. In December 2026 it was nearly finished.",
+   "how": "A conveyor will carry the material to the building site. The plan has three sets of 60 cars: one unloads, one goes back, and one is on its way.",
+   "icon": "truck",
+   "size": {
+    "value": 60,
+    "unit": "rail cars/day",
+    "measure": "Rail cars unloaded in one day during construction, plan",
+    "asOf": "2025-12",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [
+    {
+     "value": 38,
+     "unit": "acres",
+     "measure": "Site of the rail line and the conveyor, about",
+     "asOf": "2025-12",
+     "basis": "reported",
+     "ref": 6
+    }
+   ],
+   "places": [
+    {
+     "name": "Clay, New York",
+     "lat": 43.1859,
+     "lon": -76.1722,
+     "kind": "region"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    6,
+    22,
+    23
+   ]
+  },
+  {
+   "id": "taiwan-plants",
+   "name": "Taiwan plants",
+   "layer": "sites",
+   "what": "The largest group of plants by value. They make DRAM wafers, and also cut, stack and test chips.",
+   "how": "In March 2026 Micron bought a plant in Tongluo, about 15 miles from its Taichung campus. The plant came with about 300,000 square feet of clean room.",
+   "icon": "factory",
+   "size": {
+    "value": 27613000000,
+    "unit": "USD",
+    "measure": "Property, equipment and leased buildings in Taiwan, after depreciation",
+    "asOf": "At 2026-09-03",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 18965000000,
+     "unit": "USD",
+     "measure": "Property, equipment and leased buildings in Taiwan, after depreciation, one year before",
+     "asOf": "At 2025-08-28",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 300000,
+     "unit": "square feet",
+     "measure": "Clean room of the Tongluo plant, about",
+     "asOf": "2026-03",
+     "basis": "reported",
+     "ref": 7
+    }
+   ],
+   "places": [
+    {
+     "name": "Taichung, Taiwan",
+     "lat": 24.1477,
+     "lon": 120.6736,
+     "kind": "factory"
+    },
+    {
+     "name": "Tongluo, Taiwan",
+     "lat": 24.489,
+     "lon": 120.786,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "grid-power",
+     "why": "powers the plants"
+    },
+    {
+     "to": "dram-nodes",
+     "why": "process in use"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "us-plants",
+   "name": "Boise and Manassas",
+   "layer": "sites",
+   "what": "Boise develops new memory and gets two new DRAM plants. Manassas in Virginia makes DRAM for cars, industry and, from 2028, for Apple modems.",
+   "how": "The first new plant in Boise, ID1, plans its first wafers for the middle of 2027. The clean room of the second one, ID2, is planned for late 2028.",
+   "icon": "factory",
+   "size": {
+    "value": 14463000000,
+    "unit": "USD",
+    "measure": "Property, equipment and leased buildings in the United States, after depreciation",
+    "asOf": "At 2026-09-03",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 1200000,
+     "unit": "square feet",
+     "measure": "Planned footprint of the plant ID1, about",
+     "asOf": "2024-07",
+     "basis": "reported",
+     "ref": 4
+    },
+    {
+     "value": 600000,
+     "unit": "square feet",
+     "measure": "Planned clean room in ID1, about",
+     "asOf": "2024-07",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [
+    {
+     "name": "Boise, Idaho",
+     "lat": 43.615,
+     "lon": -116.2023,
+     "kind": "factory"
+    },
+    {
+     "name": "Manassas, Virginia",
+     "lat": 38.7509,
+     "lon": -77.4753,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "renewable-power",
+     "why": "counted for all U.S. electricity"
+    },
+    {
+     "to": "dram-nodes",
+     "why": "develops and uses the process"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    4,
+    19,
+    3
+   ]
+  },
+  {
+   "id": "singapore-plants",
+   "name": "Singapore plants",
+   "layer": "sites",
+   "what": "The center for NAND, the memory inside flash drives. A plant for HBM packaging and a new wafer plant are under construction.",
+   "how": "The new wafer plant has two floors of production, a first for Singapore. It is planned for the second half of 2028.",
+   "icon": "factory",
+   "size": {
+    "value": 12345000000,
+    "unit": "USD",
+    "measure": "Property, equipment and leased buildings in Singapore, after depreciation",
+    "asOf": "At 2026-09-03",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 700000,
+     "unit": "square feet",
+     "measure": "Planned clean room of the new wafer plant",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 8
+    },
+    {
+     "value": 24000000000,
+     "unit": "USD",
+     "measure": "Planned spending on the new plant in ten years, about",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 8
+    }
+   ],
+   "places": [
+    {
+     "name": "Singapore",
+     "lat": 1.3521,
+     "lon": 103.8198,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "grid-power",
+     "why": "powers the plants"
+    },
+    {
+     "to": "plant-fuel",
+     "why": "fuel to clean exhaust gases"
+    },
+    {
+     "to": "nand-nodes",
+     "why": "process in use"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    8,
+    2
+   ]
+  },
+  {
+   "id": "hiroshima-plant",
+   "name": "Hiroshima plant",
+   "layer": "sites",
+   "what": "The plant in Japan. It develops and makes DRAM wafers.",
+   "how": "A new clean room is planned for late 2028.",
+   "icon": "factory",
+   "size": {
+    "value": 7247000000,
+    "unit": "USD",
+    "measure": "Property, equipment and leased buildings in Japan, after depreciation",
+    "asOf": "At 2026-09-03",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Hiroshima, Japan",
+     "lat": 34.3853,
+     "lon": 132.4553,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "grid-power",
+     "why": "powers the plant"
+    },
+    {
+     "to": "dram-nodes",
+     "why": "process in use"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "assembly-plants",
+   "name": "Assembly and test plants",
+   "layer": "sites",
+   "what": "Plants in Malaysia, China and India. They cut the wafers, put the chips into packages and modules, and test them. Plants in Taiwan and Singapore do this work too.",
+   "how": "The plant in Sanand opened in February 2026. Its first modules went to Dell.",
+   "icon": "factory",
+   "size": {
+    "value": 1184000000,
+    "unit": "USD",
+    "measure": "Property, equipment and leased buildings in Malaysia, after depreciation",
+    "asOf": "At 2026-09-03",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 609000000,
+     "unit": "USD",
+     "measure": "Property, equipment and leased buildings in India, after depreciation",
+     "asOf": "At 2026-09-03",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 473000000,
+     "unit": "USD",
+     "measure": "Property, equipment and leased buildings in China, after depreciation",
+     "asOf": "At 2026-09-03",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 500000,
+     "unit": "square feet",
+     "measure": "Planned clean room of the first phase in Sanand, more than",
+     "asOf": "2026-02",
+     "basis": "reported",
+     "ref": 9
+    }
+   ],
+   "places": [
+    {
+     "name": "Penang, Malaysia",
+     "lat": 5.4141,
+     "lon": 100.3288,
+     "kind": "factory"
+    },
+    {
+     "name": "Xi'an, China",
+     "lat": 34.3416,
+     "lon": 108.9398,
+     "kind": "factory"
+    },
+    {
+     "name": "Sanand, India",
+     "lat": 22.992,
+     "lon": 72.3818,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "renewable-power",
+     "why": "counted for Malaysia and mainland China"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    9,
+    2
+   ]
+  },
+  {
+   "id": "new-york-plant",
+   "name": "Clay plant, not finished",
+   "layer": "sites",
+   "what": "A site for up to four DRAM plants near Syracuse. The first concrete went into the ground in July 2026.",
+   "how": "The company plans to build for more than 20 years. Each plant gets a clean room of 600,000 square feet.",
+   "icon": "factory",
+   "size": null,
+   "more": [
+    {
+     "value": 2400000,
+     "unit": "square feet",
+     "measure": "Planned clean room of all four plants",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 5
+    }
+   ],
+   "places": [
+    {
+     "name": "Clay, New York",
+     "lat": 43.1859,
+     "lon": -76.1722,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "dram-nodes",
+     "why": "planned process"
+    },
+    {
+     "to": "rail-spur",
+     "why": "will bring building material"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "hbm4",
+   "name": "HBM4 memory stack",
+   "layer": "hardware",
+   "what": "A stack of memory chips that sits next to an AI chip. It has a very wide connection, so it moves data much faster than normal memory.",
+   "how": "Twelve DRAM dies stand on a base die. The stack has 2,048 data lines and moves more than 2.8 TB each second.",
+   "icon": "chip",
+   "size": {
+    "value": 36,
+    "unit": "GB",
+    "measure": "Memory in one stack with 12 layers",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 11
+   },
+   "more": [
+    {
+     "value": 2.8,
+     "unit": "TB/s",
+     "measure": "Bandwidth of one stack, more than",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 10
+    },
+    {
+     "value": 2048,
+     "unit": "lines",
+     "measure": "Data lines of one stack",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 10
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "dram-nodes",
+     "why": "uses the older 1-beta step"
+    },
+    {
+     "to": "hbm-stacking",
+     "why": "joins the dies"
+    }
+   ],
+   "status": null,
+   "refs": [
+    10,
+    11,
+    1
+   ]
+  },
+  {
+   "id": "socamm2",
+   "name": "SOCAMM2 memory module",
+   "layer": "hardware",
+   "what": "A small memory module for AI servers. It uses the low-power memory of phones and takes one third of the power of a normal server module.",
+   "how": "The 192 GB module is in volume production. Customers have samples of the 256 GB module.",
+   "icon": "server",
+   "size": {
+    "value": 256,
+    "unit": "GB",
+    "measure": "Memory in the largest module, samples",
+    "asOf": "2026-03",
+    "basis": "reported",
+    "ref": 12
+   },
+   "more": [
+    {
+     "value": 192,
+     "unit": "GB",
+     "measure": "Memory in the module in volume production",
+     "asOf": "2026-03",
+     "basis": "reported",
+     "ref": 11
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "dram-nodes",
+     "why": "gives the memory chips"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12,
+    11
+   ]
+  },
+  {
+   "id": "capacity-drive",
+   "name": "6600 ION drive",
+   "layer": "hardware",
+   "what": "A flash drive for data centers with a very large capacity. It holds far more data in a rack than hard disks do.",
+   "how": "Each memory cell holds four bits.",
+   "icon": "drive",
+   "size": {
+    "value": 245.76,
+    "unit": "TB",
+    "measure": "Capacity of the largest model",
+    "asOf": "2026-09",
+    "basis": "reported",
+    "ref": 13
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "nand-nodes",
+     "why": "uses G9 flash chips"
+    },
+    {
+     "to": "dram-nodes",
+     "why": "uses DRAM as working memory"
+    }
+   ],
+   "status": null,
+   "refs": [
+    13
+   ]
+  },
+  {
+   "id": "fast-drive",
+   "name": "9650 drive",
+   "layer": "hardware",
+   "what": "A flash drive for AI servers, made for speed. Micron calls it the first drive with PCIe Gen6.",
+   "how": "One version has a case that fits liquid cooling.",
+   "icon": "drive",
+   "size": {
+    "value": 30.72,
+    "unit": "TB",
+    "measure": "Capacity of the largest model",
+    "asOf": "2026-02",
+    "basis": "reported",
+    "ref": 14
+   },
+   "more": [
+    {
+     "value": 28,
+     "unit": "GB/s",
+     "measure": "Read speed, at most",
+     "asOf": "2026-02",
+     "basis": "reported",
+     "ref": 14
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "nand-nodes",
+     "why": "uses G9 flash chips"
+    },
+    {
+     "to": "dram-nodes",
+     "why": "uses DRAM as working memory"
+    }
+   ],
+   "status": null,
+   "refs": [
+    14
+   ]
+  },
+  {
+   "id": "dram-nodes",
+   "name": "DRAM process, 1-gamma",
+   "layer": "platform",
+   "what": "The process for the newest DRAM chips. It makes more than two thirds of the DRAM bits of Micron.",
+   "how": "It is the first Micron process that prints some layers with extreme ultraviolet light. The next process, 1-delta, is planned for the second half of 2027.",
+   "icon": "wafer",
+   "size": null,
+   "more": [
+    {
+     "value": 30,
+     "unit": "percent",
+     "measure": "More bits per wafer than the process before it, more than",
+     "asOf": "2025-02",
+     "basis": "reported",
+     "ref": 15
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    3,
+    15,
+    1
+   ]
+  },
+  {
+   "id": "nand-nodes",
+   "name": "G9 NAND process",
+   "layer": "platform",
+   "what": "The process for flash memory. It builds the memory cells upward, in 276 layers.",
+   "how": "More than half of the flash bits come from it. The next process, G11, has more than 400 layers and joins one wafer to another.",
+   "icon": "wafer",
+   "size": {
+    "value": 276,
+    "unit": "layers",
+    "measure": "Layers of memory cells",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 3.6,
+     "unit": "GB/s",
+     "measure": "Speed of the connection of one chip",
+     "asOf": "2024-07",
+     "basis": "reported",
+     "ref": 16
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    3,
+    16
+   ]
+  },
+  {
+   "id": "hbm-stacking",
+   "name": "HBM stacking",
+   "layer": "platform",
+   "what": "The steps that turn thin memory dies into one stack. They take more wafers than normal DRAM for the same number of bits.",
+   "how": "Micron calls this the trade ratio. It grows with each generation, because the dies get larger and the steps get longer.",
+   "icon": "chip",
+   "size": null,
+   "more": [
+    {
+     "value": 3,
+     "unit": "times",
+     "measure": "Wafers for HBM3E against normal DRAM, same bits, about",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 4,
+     "unit": "times",
+     "measure": "Wafers for HBM4E against normal DRAM, same bits, nearly",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 5,
+     "unit": "times",
+     "measure": "Wafers for HBM5 against normal DRAM, same bits, forecast, more than",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "dram-nodes",
+     "why": "gives the memory dies"
+    },
+    {
+     "to": "singapore-plants",
+     "why": "gets a plant for this work"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    1
+   ]
+  },
+  {
+   "id": "famfs",
+   "name": "famfs file system",
+   "layer": "platform",
+   "what": "Open software for Linux. Several servers see the same large memory as files, so they do not need copies of the data.",
+   "how": "Micron sent the first version to the Linux community in February 2024. The work now goes into FUSE, the part of Linux for file systems outside the kernel.",
+   "icon": "code",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    18
+   ]
+  },
+  {
+   "id": "fab-telemetry",
+   "name": "Data from the plants",
+   "layer": "data",
+   "what": "Measurements from the machines in all plants. Engineers use them to find faults and to get more good chips from each wafer.",
+   "how": null,
+   "icon": "database",
+   "size": {
+    "value": 77,
+    "unit": "PB",
+    "measure": "Data stored",
+    "asOf": "2025-09",
+    "basis": "reported",
+    "ref": 17
+   },
+   "more": [
+    {
+     "value": 58,
+     "unit": "TB/day",
+     "measure": "New data in one day",
+     "asOf": "2025-09",
+     "basis": "reported",
+     "ref": 17
+    },
+    {
+     "value": 600000,
+     "unit": "sensors",
+     "measure": "Equipment sensors in the plants, more than",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "taiwan-plants",
+     "why": "sensors in the plants"
+    },
+    {
+     "to": "singapore-plants",
+     "why": "sensors in the plants"
+    },
+    {
+     "to": "us-plants",
+     "why": "sensors in the plants"
+    },
+    {
+     "to": "hiroshima-plant",
+     "why": "sensors in the plants"
+    }
+   ],
+   "status": null,
+   "refs": [
+    17,
+    3
+   ]
+  },
+  {
+   "id": "inspection-ai",
+   "name": "AI that checks wafers",
+   "layer": "data",
+   "what": "AI models that look at pictures of wafers and find scratches, bubbles and other faults. Other models listen to the machines.",
+   "how": "Microphones record the normal sound for several weeks. After that, a new pitch gives an alarm.",
+   "icon": "camera",
+   "size": {
+    "value": 100000000,
+    "unit": "images/week",
+    "measure": "Wafer images that the models check",
+    "asOf": "2025-09",
+    "basis": "reported",
+    "ref": 17
+   },
+   "more": [
+    {
+     "value": 436000000,
+     "unit": "control points",
+     "measure": "Control points that the models check each week",
+     "asOf": "2025-09",
+     "basis": "reported",
+     "ref": 17
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "fab-telemetry",
+     "why": "reads the images and sounds"
+    }
+   ],
+   "status": null,
+   "refs": [
+    17
+   ]
+  },
+  {
+   "id": "cloud-memory",
+   "name": "Memory for cloud companies",
+   "layer": "product",
+   "what": "HBM for all AI data centers, and server memory for the largest cloud companies.",
+   "how": null,
+   "icon": "cloud",
+   "size": {
+    "value": 43085000000,
+    "unit": "USD/year",
+    "measure": "Revenue of the Cloud Memory Business Unit",
+    "asOf": "FY2026, ended 2026-09-03",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 13524000000,
+     "unit": "USD/year",
+     "measure": "Revenue one year before",
+     "asOf": "FY2025, ended 2025-08-28",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "hbm4",
+     "why": "sells these stacks"
+    },
+    {
+     "to": "socamm2",
+     "why": "sells these modules"
+    },
+    {
+     "to": "customer-stock",
+     "why": "fast delivery"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "core-data-center",
+   "name": "Other data center products",
+   "layer": "product",
+   "what": "Memory for server makers and other data center customers, and flash drives for all data centers.",
+   "how": null,
+   "icon": "server",
+   "size": {
+    "value": 37592000000,
+    "unit": "USD/year",
+    "measure": "Revenue of the Core Data Center Business Unit",
+    "asOf": "FY2026, ended 2026-09-03",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 7229000000,
+     "unit": "USD/year",
+     "measure": "Revenue one year before",
+     "asOf": "FY2025, ended 2025-08-28",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "capacity-drive",
+     "why": "sells these drives"
+    },
+    {
+     "to": "fast-drive",
+     "why": "sells these drives"
+    },
+    {
+     "to": "customer-stock",
+     "why": "fast delivery"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "mobile-client",
+   "name": "Phone and PC memory",
+   "layer": "product",
+   "what": "Memory and flash storage for phones and personal computers. Micron announced in December 2025 that it leaves the shop business with the Crucial brand.",
+   "how": null,
+   "icon": "phone",
+   "size": {
+    "value": 36601000000,
+    "unit": "USD/year",
+    "measure": "Revenue of the Mobile and Client Business Unit",
+    "asOf": "FY2026, ended 2026-09-03",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 11859000000,
+     "unit": "USD/year",
+     "measure": "Revenue one year before",
+     "asOf": "FY2025, ended 2025-08-28",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "dram-nodes",
+     "why": "gives the memory chips"
+    },
+    {
+     "to": "nand-nodes",
+     "why": "gives the flash chips"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "auto-embedded",
+   "name": "Car and industry memory",
+   "layer": "product",
+   "what": "Memory and storage for cars, factories and consumer devices.",
+   "how": "Manassas makes older types of memory for them.",
+   "icon": "car",
+   "size": {
+    "value": 15886000000,
+    "unit": "USD/year",
+    "measure": "Revenue of the Automotive and Embedded Business Unit",
+    "asOf": "FY2026, ended 2026-09-03",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 4753000000,
+     "unit": "USD/year",
+     "measure": "Revenue one year before",
+     "asOf": "FY2025, ended 2025-08-28",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "us-plants",
+     "why": "Manassas makes these chips"
+    },
+    {
+     "to": "nand-nodes",
+     "why": "gives the flash chips"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "nvidia",
+   "kind": "supplies",
+   "what": "HBM4, SOCAMM2 and drives for Vera Rubin",
+   "asOf": "2026-03",
+   "ref": 11
+  },
+  {
+   "to": "nvidia",
+   "kind": "builds-with",
+   "what": "NVHBM, a custom kind of HBM4E",
+   "asOf": "2026-12",
+   "ref": 3
+  },
+  {
+   "to": "apple",
+   "kind": "supplies",
+   "what": "memory for Apple modems, made in Manassas",
+   "asOf": "2026-12",
+   "ref": 19
+  },
+  {
+   "to": "amd",
+   "kind": "supplies",
+   "what": "HBM3E memory for the MI350 series",
+   "asOf": "2025-06",
+   "ref": 20
+  },
+  {
+   "to": "applied",
+   "kind": "builds-with",
+   "what": "new DRAM, HBM and NAND steps",
+   "asOf": "2026-03",
+   "ref": 21
+  },
+  {
+   "to": "ASML",
+   "kind": "buys",
+   "what": "DUV and EUV scanners, long-term supply",
+   "asOf": "2026-12",
+   "ref": 3
+  },
+  {
+   "to": "Dell",
+   "kind": "supplies",
+   "what": "memory modules made in India",
+   "asOf": "2026-02",
+   "ref": 9
+  },
+  {
+   "to": "Powerchip",
+   "kind": "buys",
+   "what": "the Tongluo plant in Taiwan",
+   "asOf": "2026-03",
+   "ref": 7
+  },
+  {
+   "to": "Wolfspeed",
+   "kind": "buys",
+   "what": "lease of clean room space in Marcy",
+   "asOf": "2026-12",
+   "ref": 3
+  },
+  {
+   "to": "Idaho Power",
+   "kind": "buys",
+   "what": "solar electricity from Black Mesa",
+   "asOf": "2025",
+   "ref": 2
+  }
+ ],
+ "refs": [
+  {
+   "title": "Relation: Micron Technology (13674773)",
+   "publisher": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/relation/13674773",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Outline and center of the head office campus in Boise",
+   "opened": true
+  },
+  {
+   "title": "Form 10-K for fiscal year 2026",
+   "publisher": "Micron",
+   "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/ar/2026-Q4-10-K-As-Filed.pdf",
+   "kind": "filing",
+   "date": "2026-10",
+   "supports": "Revenue, spending, people, assets by country, plants, products, process technology",
+   "opened": true
+  },
+  {
+   "title": "Sustainability Report 2026",
+   "publisher": "Micron",
+   "url": "https://www.micron.com/content/dam/micron/global/public/programs/sustainability/documents/micron-technology-2026-sustainability-report.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Energy by source in fiscal 2025, and the solar contracts",
+   "opened": true
+  },
+  {
+   "title": "Prepared remarks, first quarter of fiscal 2027",
+   "publisher": "Micron",
+   "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf",
+   "kind": "report",
+   "date": "2026-12",
+   "supports": "HBM trade ratio, node shares, NVHBM, ASML supply, Marcy plant",
+   "opened": true
+  },
+  {
+   "title": "Draft environmental assessment for Micron ID1, Boise",
+   "publisher": "U.S. Department of Commerce, CHIPS Program Office",
+   "url": "https://www.nist.gov/system/files/documents/2024/07/10/2024-07-10%20Micron%20ID%20Draft%20EA-508C.pdf",
+   "kind": "report",
+   "date": "2024-07",
+   "supports": "Plan of the first new plant in Boise: floor area and clean room",
+   "opened": true
+  },
+  {
+   "title": "CHIPS award page: Micron, Clay, New York",
+   "publisher": "NIST",
+   "url": "https://www.nist.gov/chips/micron-new-york-clay",
+   "kind": "docs",
+   "date": "2025",
+   "supports": "Four planned plants with 600,000 square feet of clean room each",
+   "opened": true
+  },
+  {
+   "title": "Draft Record of Decision, Micron project in Clay, New York",
+   "publisher": "U.S. Department of Commerce",
+   "url": "https://www.nist.gov/system/files/documents/2026/01/15/Micron%20EIS_Draft%20Record%20of%20Decision_12172025_signed%20compliant.pdf",
+   "kind": "report",
+   "date": "2025-12",
+   "supports": "Rail spur, conveyor and 60 rail cars a day",
+   "opened": true
+  },
+  {
+   "title": "Micron completes acquisition of the Tongluo P5 site",
+   "publisher": "Micron",
+   "url": "https://s25.q4cdn.com/621799436/files/doc_news/2026/03/Micron-Completes-Acquisition-of-PSMC-s-Tongluo-P5-Site-in-Taiwan.pdf",
+   "kind": "press",
+   "date": "2026-03",
+   "supports": "Tongluo: 300,000 square feet of clean room, 15 miles from Taichung",
+   "opened": true
+  },
+  {
+   "title": "Micron breaks ground on advanced wafer fab in Singapore",
+   "publisher": "Singapore Economic Development Board",
+   "url": "https://www.edb.gov.sg/en/news-and-insights/micron-breaks-ground-on-advanced-wafer-fab-in-singapore",
+   "kind": "press",
+   "date": "2026-01",
+   "supports": "New two-story plant: 700,000 square feet of clean room, 24 billion dollars",
+   "opened": true
+  },
+  {
+   "title": "Micron celebrates opening of its plant in Sanand, India",
+   "publisher": "Micron",
+   "url": "https://s25.q4cdn.com/621799436/files/doc_news/2026/02/Micron-Celebrates-Opening-of-India-s-First-Semiconductor-Assembly-and-Test-Facility.pdf",
+   "kind": "press",
+   "date": "2026-02",
+   "supports": "Sanand plant, clean room plan, first modules to Dell",
+   "opened": true
+  },
+  {
+   "title": "HBM4",
+   "publisher": "Micron",
+   "url": "https://www.micron.com/products/memory/hbm/hbm4",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "HBM4: 2,048 data lines, more than 2.8 TB/s per stack",
+   "opened": true
+  },
+  {
+   "title": "Micron in high-volume production of HBM4",
+   "publisher": "Micron",
+   "url": "https://investors.micron.com/news/press-release/2026/Micron-in-High-Volume-Production-of-HBM4-Designed-for-NVIDIA-Vera-Rubin-PCIe-Gen6-SSD-and-SOCAMM2-03-16-2026/default.aspx",
+   "kind": "press",
+   "date": "2026-03",
+   "supports": "HBM4 with 36 GB and 12 layers, for NVIDIA Vera Rubin",
+   "opened": true
+  },
+  {
+   "title": "256GB SOCAMM2 module",
+   "publisher": "Micron",
+   "url": "https://investors.micron.com/news/press-release/2026/Micron-Sets-New-Benchmark-With-the-Worlds-First-High-Capacity-256GB-LPDRAM-SOCAMM2-for-Data-Center-Infrastructure-03-03-2026/default.aspx",
+   "kind": "press",
+   "date": "2026-03",
+   "supports": "Samples of the 256 GB module; one third of the power",
+   "opened": true
+  },
+  {
+   "title": "6600 ION NVMe SSD product brief",
+   "publisher": "Micron",
+   "url": "https://www.micron.com/content/dam/micron/global/public/products/storage/ssds/data-center/6600/6600-ion-nvme-ssd-product-brief.pdf",
+   "kind": "docs",
+   "date": "2026-09",
+   "supports": "245.76 TB in one drive, PCIe Gen5, G9 QLC NAND",
+   "opened": true
+  },
+  {
+   "title": "9650 NVMe SSD product brief",
+   "publisher": "Micron",
+   "url": "https://www.micron.com/content/dam/micron/global/public/products/storage/ssds/data-center/9650/9650-nvme-ssd-product-brief.pdf",
+   "kind": "docs",
+   "date": "2026-02",
+   "supports": "PCIe Gen6 drive: 28 GB/s, 30.72 TB, liquid cooling",
+   "opened": true
+  },
+  {
+   "title": "Micron announces shipment of 1-gamma DRAM",
+   "publisher": "Micron",
+   "url": "https://s25.q4cdn.com/621799436/files/doc_news/2025/02/Micron-Announces-Shipment-of-1-1-gamma-DRAM-Pioneering-Memory-Technology-Advancements-for-Future-Compute-Needs.pdf",
+   "kind": "press",
+   "date": "2025-02",
+   "supports": "1-gamma: EUV light, 30 percent more bits per wafer",
+   "opened": true
+  },
+  {
+   "title": "Volume production of ninth-generation NAND",
+   "publisher": "Micron",
+   "url": "https://investors.micron.com/news/press-release/2024/Micron-Announces-Volume-Production-of-Ninth-Generation-NAND-Flash-Technology-07-30-2024/default.aspx",
+   "kind": "press",
+   "date": "2024-07",
+   "supports": "G9 NAND moves data at 3.6 GB/s",
+   "opened": true
+  },
+  {
+   "title": "Smart manufacturing at Micron: AI at enterprise scale",
+   "publisher": "Micron",
+   "url": "https://www.micron.com/about/blog/applications/ai/smart-manufacturing-at-micron-ai-at-enterprise-scale",
+   "kind": "blog",
+   "date": "2025-09",
+   "supports": "Sensors, wafer images, stored data, and microphones that find faults",
+   "opened": true
+  },
+  {
+   "title": "cxl-micron-reskit/famfs",
+   "publisher": "Micron on GitHub",
+   "url": "https://github.com/cxl-micron-reskit/famfs",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "File system for memory that several servers share",
+   "opened": true
+  },
+  {
+   "title": "Micron and Apple expand partnership with American-made memory",
+   "publisher": "Apple",
+   "url": "https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/",
+   "kind": "press",
+   "date": "2026-12",
+   "supports": "Memory from Manassas for Apple modems, 8.5 billion dollars",
+   "opened": true
+  },
+  {
+   "title": "Micron HBM Designed into Leading AMD AI Platform",
+   "publisher": "Micron",
+   "url": "https://s25.q4cdn.com/621799436/files/doc_news/2025/06/Micron-HBM-Designed-into-Leading-AMD-AI-Platform.pdf",
+   "kind": "press",
+   "date": "2025-06",
+   "supports": "HBM3E memory in the AMD MI350 series",
+   "opened": true
+  },
+  {
+   "title": "Applied Materials and Micron partner on U.S. innovation",
+   "publisher": "Applied Materials",
+   "url": "https://ir.appliedmaterials.com/news-releases/news-release-details/applied-materials-and-micron-partner-advance-us-innovation-next",
+   "kind": "press",
+   "date": "2026-03",
+   "supports": "Joint work on DRAM, HBM and NAND at the EPIC Center",
+   "opened": true
+  },
+  {
+   "title": "Micron project moves toward vertical construction",
+   "publisher": "Construction Equipment Guide",
+   "url": "https://www.constructionequipmentguide.com/micron-project-moves-toward-vertical-construction/72967",
+   "kind": "press",
+   "date": "2026-12",
+   "supports": "Rail line and conveyor nearly finished, start expected by end of December",
+   "opened": true
+  },
+  {
+   "title": "Micron Rail Siding Project, SEQR findings statement",
+   "publisher": "New York State Department of Environmental Conservation",
+   "url": "https://dec.ny.gov/sites/default/files/2026-09/micronrailseqrfindings.pdf",
+   "kind": "report",
+   "date": "2026-08",
+   "supports": "Rail spur and conveyor on a site of about 38 acres",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "The report gives electricity in three lines and prints no total; this file keeps the total empty.",
+  "Electricity by plant is not public.",
+  "Micron does not publish how many wafers it makes in a month.",
+  "HBM revenue and the share of good HBM stacks (yield) are not in the pages read here.",
+  "Micron does not publish the size or the places of its own data centers, or facts about its internal network.",
+  "The annual report gives no total floor area.",
+  "The clean room sizes for Boise, Clay and Singapore are plans, not finished buildings.",
+  "The share of HBM that each customer buys is not public.",
+  "OpenStreetMap does not mark which building of the Boise campus is the main office.",
+  "Fuel by plant is not public; this file links fuel only to Singapore, where the report shows a use."
+ ]
+}

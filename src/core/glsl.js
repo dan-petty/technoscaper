@@ -15,7 +15,7 @@ uniform float uPx, uPxW, uSil, uPart, uCrease, uCreaseCos, uJump, uPhoto, uTime,
 // tone: 0 black .. 1 white, set by the model. ndl: -1..1. sun: 0 shadow .. 1 lit. n, w: world normal and position.
 // z: distance along the view, world units. ao: 1 open .. 0 closed. bg: no geometry here.
 // rgb: satellite or air photo of the ground when photo > 0. night: 1 where the photo shows the lights of the night side. elev: metres above sea level, below -20000 when unknown.
-struct G { bool bg; float tone, ndl, sun, z, ao, id, photo, night, elev; int kind, accent; vec3 n, w, rgb; };
+struct G { bool bg; float tone, ndl, sun, z, ao, id, photo, night, elev; int kind, accent; bool mark; vec3 n, w, rgb; }; // mark: accent 4 is accent 1 on a thing the reader looks for; a style without colors gives it one
 // 0..1 each. sil: outer contour and big depth steps. part: border between two parts. crease: fold inside a part.
 struct E { float sil, part, crease; };
 
@@ -29,7 +29,7 @@ vec3 worldAt(vec2 px, float d01){ vec4 w = uInvVP * vec4(px / uRes * 2. - 1., d0
 
 G sampleG(vec2 px){
   ivec2 p = ivec2(px); vec4 a = texelFetch(t0, p, 0); G g; g.id = idAt(p); g.bg = g.id < .5;
-  g.tone = a.r; g.ndl = a.g * 2. - 1.; g.sun = a.b; int k = int(a.a * 255. + .5); g.kind = k >> 4; g.accent = k & 15;
+  g.tone = a.r; g.ndl = a.g * 2. - 1.; g.sun = a.b; int k = int(a.a * 255. + .5); g.kind = k >> 4; g.accent = k & 15; g.mark = g.accent == 4; if (g.mark) g.accent = 1;
   vec4 nn = texelFetch(t1, p, 0); g.elev = nn.w; vec4 ph = texelFetch(t3, p, 0); g.rgb = ph.rgb; g.photo = step(.5, ph.a) * uPhoto; g.night = step(.5, ph.a) * (1. - ph.a) * 2.5;
   // With a photo, its brightness becomes the tone, so that each style draws the real ground with its own ink.
   if (g.photo > 0.) { float l = dot(g.rgb, vec3(.3, .59, .11)); g.tone = mix(g.tone, clamp((l - .08) * 1.55, .04, 1.), g.photo); }

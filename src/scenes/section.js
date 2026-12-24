@@ -4,11 +4,12 @@ import { terrain } from './terrain.js';
 import place from './place.js';
 import { icon as sign } from '../parts/icons-tech.js';
 import { go as door } from '../core/doors.js';
+import { opens } from '../core/list.js';
 
 export default {
   async build(app) {
     const { kit, data, geo: images, side, arg, open } = app, list = await data('places/index').catch(() => []), go = document.createElement('select'); go.setAttribute('aria-label', 'Place'); go.id = 'place';
-    for (const p of [{ id: '', name: 'Marseille, north port' }, ...list.filter(p => p.id !== 'marseille')]) { const o = document.createElement('option'); o.value = p.id; o.textContent = p.name.replace(/, .{22,}$/, ''); go.append(o); } go.value = arg === 'marseille' ? '' : arg || ''; go.onchange = () => open({ scene: 'section', arg: go.value }); side.append(go);
+    for (const p of [{ id: '', name: 'Marseille, north port' }, ...list.filter(p => p.id !== 'marseille')]) { const o = document.createElement('option'); o.value = p.id; o.textContent = p.name.replace(/, .{22,}$/, ''); go.append(o); } const firms = await data('companies/index').then(d => d.companies, () => []), offices = document.createElement('optgroup'); offices.label = 'Head offices'; for (const c of [...firms].sort((a, b) => a.name.localeCompare(b.name))) { const o = document.createElement('option'); o.value = `hq-${c.id}`; o.textContent = `${c.name}, ${c.city}`; offices.append(o); } go.append(offices); go.value = arg === 'marseille' ? '' : arg || ''; opens(go, v => open({ scene: 'section', arg: v, swap: true })); side.append(go);
     if (arg && arg !== 'marseille') { const c = await place(app, arg); if (go.value !== arg) { const o = document.createElement('option'); o.value = arg; o.textContent = c.title; go.prepend(o); go.value = arg; } if (/^hq-/.test(arg)) { const b = document.createElement('button'); Object.assign(b, { type: 'button', className: 'line', textContent: 'Open the technology stack' }); b.onclick = () => open({ scene: 'stack', arg: arg.slice(3) }); side.append(b); } return c; }
     const [site, shot] = await Promise.all([data('site'), images.maybe(images.photo('data/places/marseille.jpg'))]), map = shot && { tex: shot, mode: 'plan', half: site.size ? site.size.map(v => v * .005) : [20, 20] }, t = terrain(kit, site, { map }), { T, KIND, Links, box, cyl, group, at, weld, many, tube, circle, turn } = kit, { U, W, D, lift } = t, root = new T.Group(), F = Object.fromEntries(site.features.map(f => [f.id, f])), Y = m => m * U * lift;
     const city = new T.Group(), works = new T.Group(), sea = new T.Group(), sky = new T.Group(); root.add(sea, works, city, sky);

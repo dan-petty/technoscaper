@@ -1,0 +1,1532 @@
+{
+ "id": "seagate",
+ "name": "Seagate",
+ "ticker": "STX",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "Seagate head office",
+  "city": "Singapore",
+  "lat": 1.4338,
+  "lon": 103.8035,
+  "ref": 0,
+  "note": "The legal seat is in Ireland."
+ },
+ "summary": "Seagate makes hard drives and storage systems, and stands on its own plants for recording heads, disks and drive assembly.",
+ "quirk": {
+  "text": "In Seagate Mozaic drives, each write head carries a laser. It heats a tiny spot on the disk to more than 800 degrees Fahrenheit in less than two nanoseconds.",
+  "ref": 10
+ },
+ "figures": {
+  "revenue": {
+   "value": 12195000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-07-03",
+   "basis": "reported",
+   "ref": 2,
+   "note": "A year of 53 weeks."
+  },
+  "capex": {
+   "value": 569000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-07-03",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "property-net": {
+   "value": 2034000000,
+   "unit": "USD",
+   "period": "2026-07-03",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "research-development": {
+   "value": 755000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-07-03",
+   "basis": "reported",
+   "ref": 2,
+   "note": "The report calls this line product development."
+  },
+  "employees": {
+   "value": 30000,
+   "unit": "people",
+   "period": "2026-07-03",
+   "basis": "reported",
+   "ref": 2,
+   "note": "About 30,000 full-time employees, about 25,000 of them in Asia."
+  },
+  "electricity-total": {
+   "value": 1612032,
+   "unit": "MWh/year",
+   "period": "Calendar year 2025",
+   "basis": "reported",
+   "ref": 3,
+   "note": "Purchased electricity only. On-site solar and chilled water come on top."
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": {
+   "value": 9800000,
+   "unit": "square feet",
+   "period": "2026-07-03",
+   "basis": "reported",
+   "ref": 2,
+   "note": "About 9.8 million square feet, owned or leased."
+  }
+ },
+ "components": [
+  {
+   "id": "electricity",
+   "name": "Bought electricity",
+   "layer": "energy",
+   "what": "Electricity that Seagate buys for its factories, laboratories and offices.",
+   "how": "Seagate buys certificates that match a part of this use with renewable electricity. Projects in the plants save energy each year.",
+   "icon": "transformer",
+   "size": {
+    "value": 1612032,
+    "unit": "MWh/year",
+    "measure": "Electricity bought",
+    "asOf": "Calendar year 2025",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 17838,
+     "unit": "MWh/year",
+     "measure": "Energy saved by projects of the year (about)",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 4
+    },
+    {
+     "value": 1077556,
+     "unit": "MWh/year",
+     "measure": "Renewable electricity: certificates and own solar panels",
+     "asOf": "Calendar year 2025",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 3708,
+     "unit": "MWh/year",
+     "measure": "Chilled water bought",
+     "asOf": "Calendar year 2025",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 225359,
+     "unit": "GJ/year",
+     "measure": "Natural gas",
+     "asOf": "Calendar year 2025",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 1496469,
+     "unit": "MWh/year",
+     "measure": "Electricity bought, one year before",
+     "asOf": "Calendar year 2024",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    4,
+    3
+   ]
+  },
+  {
+   "id": "onsite-solar",
+   "name": "Solar panels on site",
+   "layer": "energy",
+   "what": "Electricity from solar panels at three Seagate sites.",
+   "how": "The panels are in Fremont, at the Shugart building in Singapore, and in Teparuk. They cover only a small part of the use.",
+   "icon": "solar",
+   "size": {
+    "value": 2802,
+    "unit": "MWh/year",
+    "measure": "Solar electricity made on site",
+    "asOf": "Calendar year 2025",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 2730,
+     "unit": "MWh/year",
+     "measure": "Solar electricity made on site, one year before",
+     "asOf": "Calendar year 2024",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [
+    {
+     "name": "Fremont, California",
+     "lat": 37.55,
+     "lon": -121.99,
+     "kind": "office"
+    },
+    {
+     "name": "Singapore",
+     "lat": 1.35,
+     "lon": 103.82,
+     "kind": "office"
+    },
+    {
+     "name": "Teparuk, Samut Prakan, Thailand",
+     "lat": 13.6,
+     "lon": 100.6,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    4,
+    3
+   ]
+  },
+  {
+   "id": "oem-sales",
+   "name": "Direct sales to large buyers",
+   "layer": "network",
+   "what": "The largest sales channel. Cloud companies and computer makers buy drives directly from Seagate.",
+   "how": "Many large buyers have master purchase agreements. Seagate plans the supply with their orders and forecasts. A sale of data center drives can take more than a year.",
+   "icon": "truck",
+   "size": {
+    "value": 9819000000,
+    "unit": "USD/year",
+    "measure": "Revenue from OEM customers",
+    "asOf": "FY2026, ended 2026-07-03",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 14,
+     "unit": "% of revenue",
+     "measure": "Share of the largest customer (about)",
+     "asOf": "FY2026, ended 2026-07-03",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "distributors",
+   "name": "Distributors",
+   "layer": "network",
+   "what": "Wholesalers that sell Seagate drives on to resellers and other companies.",
+   "how": "The agreements are not exclusive. They include limited rights of return and protection against price drops.",
+   "icon": "pallet",
+   "size": {
+    "value": 1638000000,
+    "unit": "USD/year",
+    "measure": "Revenue from distributors",
+    "asOf": "FY2026, ended 2026-07-03",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "retailers",
+   "name": "Shops",
+   "layer": "network",
+   "what": "Shops that sell drives to home users, gamers and creative people.",
+   "how": null,
+   "icon": "store",
+   "size": {
+    "value": 738000000,
+    "unit": "USD/year",
+    "measure": "Revenue from retailers",
+    "asOf": "FY2026, ended 2026-07-03",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "korat-plant",
+   "name": "Korat and Teparuk plants",
+   "layer": "sites",
+   "what": "The largest Seagate site is in Korat, Thailand. It builds complete drives and parts of drives. A smaller plant in Teparuk builds parts of drives.",
+   "how": "Parts from the other plants come together here. Both sites ran entirely on renewable energy in fiscal year 2025.",
+   "icon": "factory",
+   "size": {
+    "value": 2706000,
+    "unit": "square feet",
+    "measure": "Floor area in Korat",
+    "asOf": "2026-07-03",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 453000,
+     "unit": "square feet",
+     "measure": "Floor area in Teparuk",
+     "asOf": "2026-07-03",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [
+    {
+     "name": "Korat (Nakhon Ratchasima), Thailand",
+     "lat": 14.97,
+     "lon": 102.1,
+     "kind": "factory"
+    },
+    {
+     "name": "Teparuk, Samut Prakan, Thailand",
+     "lat": 13.6,
+     "lon": 100.6,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "hamr-head",
+     "why": "puts heads into drives"
+    },
+    {
+     "to": "electricity",
+     "why": "all renewable in fiscal year 2025"
+    },
+    {
+     "to": "onsite-solar",
+     "why": "solar panels in Teparuk"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "woodlands-plant",
+   "name": "Woodlands disk plant",
+   "layer": "sites",
+   "what": "The plant in Singapore that coats the magnetic disks. The head office of the company is at the same place.",
+   "how": "The report calls the disks media. Machines put many very thin layers on a blank disk.",
+   "icon": "factory",
+   "size": {
+    "value": 1543000,
+    "unit": "square feet",
+    "measure": "Floor area in Woodlands",
+    "asOf": "2026-07-03",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Singapore",
+     "lat": 1.35,
+     "lon": 103.82,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "johor-plant",
+     "why": "gets blank disks"
+    },
+    {
+     "to": "electricity",
+     "why": "uses bought electricity"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    10
+   ]
+  },
+  {
+   "id": "minnesota-plant",
+   "name": "Minnesota wafer plant",
+   "layer": "sites",
+   "what": "A plant that makes recording heads on wafers, much like a chip factory. Engineers also develop new heads here.",
+   "how": "In 2019, one 200 mm wafer held about 100,000 sliders. A slider is the small block that carries the recording head.",
+   "icon": "wafer",
+   "size": {
+    "value": 1157000,
+    "unit": "square feet",
+    "measure": "Floor area in Minnesota",
+    "asOf": "2026-07-03",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 100000,
+     "unit": "sliders per wafer",
+     "measure": "Recording heads on one 200 mm wafer",
+     "asOf": "2019-02",
+     "basis": "reported",
+     "ref": 5
+    }
+   ],
+   "places": [
+    {
+     "name": "Normandale, Minnesota",
+     "lat": 44.83,
+     "lon": -93.32,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "wafer-images",
+     "why": "cameras check the wafers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "springtown-plant",
+   "name": "Springtown head plant",
+   "layer": "sites",
+   "what": "A plant in Northern Ireland that makes recording heads. The press reports that it also develops and makes their lasers.",
+   "how": "Seagate plans to invest 115 million GBP there over five years. A regional agency pays 15 million GBP of that.",
+   "icon": "laser",
+   "size": {
+    "value": 479000,
+    "unit": "square feet",
+    "measure": "Floor area in Springtown",
+    "asOf": "2026-07-03",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 115000000,
+     "unit": "GBP",
+     "measure": "Planned investment over five years",
+     "asOf": "2025-09",
+     "basis": "estimate",
+     "ref": 6
+    }
+   ],
+   "places": [
+    {
+     "name": "Derry/Londonderry, Northern Ireland",
+     "lat": 55.0,
+     "lon": -7.32,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "all renewable in fiscal year 2025"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    6,
+    4
+   ]
+  },
+  {
+   "id": "wuxi-plant",
+   "name": "Wuxi drive plant",
+   "layer": "sites",
+   "what": "A plant in China that builds complete drives and parts of drives.",
+   "how": "The report says that the plant ran entirely on renewable energy in fiscal year 2025.",
+   "icon": "factory",
+   "size": {
+    "value": 707000,
+    "unit": "square feet",
+    "measure": "Floor area in Wuxi",
+    "asOf": "2026-07-03",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Wuxi, Jiangsu, China",
+     "lat": 31.49,
+     "lon": 120.31,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "all renewable in fiscal year 2025"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "johor-plant",
+   "name": "Johor blank disk plant",
+   "layer": "sites",
+   "what": "A plant in Malaysia that makes substrates. A substrate is the blank disk before it gets its magnetic layers.",
+   "how": null,
+   "icon": "factory",
+   "size": {
+    "value": 631000,
+    "unit": "square feet",
+    "measure": "Floor area in Johor",
+    "asOf": "2026-07-03",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Johor Bahru, Malaysia",
+     "lat": 1.49,
+     "lon": 103.74,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "design-centers",
+   "name": "Development centers",
+   "layer": "sites",
+   "what": "Offices and laboratories in California, Colorado and Singapore where Seagate develops its products.",
+   "how": "The annual report gives only the state for the two sites in the United States.",
+   "icon": "building",
+   "size": {
+    "value": 575000,
+    "unit": "square feet",
+    "measure": "Floor area in California",
+    "asOf": "2026-07-03",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 533000,
+     "unit": "square feet",
+     "measure": "Floor area in Colorado",
+     "asOf": "2026-07-03",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 440000,
+     "unit": "square feet",
+     "measure": "Floor area in Ayer Rajah, Singapore",
+     "asOf": "2026-07-03",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [
+    {
+     "name": "Fremont, California",
+     "lat": 37.55,
+     "lon": -121.99,
+     "kind": "office"
+    },
+    {
+     "name": "Singapore",
+     "lat": 1.35,
+     "lon": 103.82,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "onsite-solar",
+     "why": "panels in Fremont and Singapore"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "nearline-drives",
+   "name": "Data center drives",
+   "layer": "hardware",
+   "what": "Large hard drives for data centers. The industry calls them nearline drives. They hold most of the capacity that Seagate ships.",
+   "how": "The case holds helium, not air, so the disks turn with less drag. The largest drive has 10 disks and 44TB. The MACH.2 design has two sets of arms that work at the same time.",
+   "icon": "drive",
+   "size": {
+    "value": 695,
+    "unit": "EB/year",
+    "measure": "Capacity shipped in nearline drives",
+    "asOf": "FY2026, ended 2026-07-03",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 497,
+     "unit": "EB/year",
+     "measure": "Capacity shipped in nearline drives, one year before",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 44,
+     "unit": "TB",
+     "measure": "Capacity of the largest drive",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 7
+    },
+    {
+     "value": 6.9,
+     "unit": "W",
+     "measure": "Power of a 30TB drive in idle",
+     "asOf": "2025-06",
+     "basis": "reported",
+     "ref": 8
+    },
+    {
+     "value": 275,
+     "unit": "MB/s",
+     "measure": "Top steady speed of a 30TB drive",
+     "asOf": "2025-06",
+     "basis": "reported",
+     "ref": 8
+    },
+    {
+     "value": 480,
+     "unit": "MB/s",
+     "measure": "Steady speed of a drive with two actuators, in a demonstration (up to)",
+     "asOf": "2018-03",
+     "basis": "reported",
+     "ref": 9
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "mozaic",
+     "why": "new models use Mozaic"
+    },
+    {
+     "to": "hamr-head",
+     "why": "reads and writes"
+    },
+    {
+     "to": "media-disk",
+     "why": "stores the bits"
+    },
+    {
+     "to": "korat-plant",
+     "why": "one of two drive plants"
+    },
+    {
+     "to": "wuxi-plant",
+     "why": "one of two drive plants"
+    }
+   ],
+   "status": null,
+   "refs": [
+    8,
+    7,
+    2,
+    9,
+    27
+   ]
+  },
+  {
+   "id": "other-drives",
+   "name": "Other drives",
+   "layer": "hardware",
+   "what": "All other hard drives, for example for video recorders, network storage boxes, computers and external cases.",
+   "how": null,
+   "icon": "drive",
+   "size": {
+    "value": 94,
+    "unit": "EB/year",
+    "measure": "Capacity shipped outside the nearline class",
+    "asOf": "FY2026, ended 2026-07-03",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 98,
+     "unit": "EB/year",
+     "measure": "Capacity shipped outside the nearline class, one year before",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "korat-plant",
+     "why": "one of two drive plants"
+    },
+    {
+     "to": "wuxi-plant",
+     "why": "one of two drive plants"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "hamr-head",
+   "name": "Recording head with laser",
+   "layer": "hardware",
+   "what": "The part that writes and reads the bits. In Mozaic drives a small laser sits on each write head.",
+   "how": "Light goes through a thin guide to a tiny metal antenna near the disk. The antenna heats one spot, and the magnetic field writes it while it is hot.",
+   "icon": "laser",
+   "size": {
+    "value": 1000000000,
+    "unit": "heads/year",
+    "measure": "Recording heads made in all plants, with and without laser (more than)",
+    "asOf": "2019-02",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "minnesota-plant",
+     "why": "makes recording heads"
+    },
+    {
+     "to": "springtown-plant",
+     "why": "makes heads and lasers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    10,
+    11,
+    1,
+    5
+   ]
+  },
+  {
+   "id": "media-disk",
+   "name": "Disk with magnetic layers",
+   "layer": "hardware",
+   "what": "The disk that holds the data. In Mozaic drives it is glass with thin magnetic layers. The magnetic grains are only a few nanometers wide.",
+   "how": "The grains are an ordered alloy of iron and platinum. They keep a bit safely at room temperature. Heat makes them easy to write for a moment.",
+   "icon": "wafer",
+   "size": {
+    "value": 4,
+    "unit": "TB",
+    "measure": "Capacity of one disk (more than)",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "woodlands-plant",
+     "why": "comes from this plant"
+    }
+   ],
+   "status": null,
+   "refs": [
+    10,
+    7
+   ]
+  },
+  {
+   "id": "corvault",
+   "name": "Exos CORVAULT",
+   "layer": "hardware",
+   "what": "A storage box for data centers that repairs a part of its own failures. It fills four rack units.",
+   "how": "The software spreads the data over 106 drives. When a drive makes errors, the box can renew the drive in place and keep it.",
+   "icon": "rack",
+   "size": {
+    "value": 2.5,
+    "unit": "PB",
+    "measure": "Raw capacity of one box",
+    "asOf": "2023-09",
+    "basis": "reported",
+    "ref": 12
+   },
+   "more": [
+    {
+     "value": 106,
+     "unit": "drives",
+     "measure": "Drives in one box",
+     "asOf": "2023-09",
+     "basis": "reported",
+     "ref": 12
+    },
+    {
+     "value": 12,
+     "unit": "GB/s",
+     "measure": "Read speed of one box",
+     "asOf": "2023-09",
+     "basis": "reported",
+     "ref": 12
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "adapt",
+     "why": "protects the data"
+    },
+    {
+     "to": "nearline-drives",
+     "why": "holds 106 of them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12
+   ]
+  },
+  {
+   "id": "mozaic",
+   "name": "Mozaic and HAMR",
+   "layer": "platform",
+   "what": "The technology under the largest drives. HAMR means heat-assisted magnetic recording: heat makes a very stable disk writable for a moment.",
+   "how": "Seagate makes the laser, the head and the disk itself. The plan goes to 100TB for each drive. A generation of 50TB or more is due for customer tests at the end of 2027.",
+   "icon": "flask",
+   "size": null,
+   "more": [
+    {
+     "value": 0.35,
+     "unit": "W/TB",
+     "measure": "Power for each terabyte of a 30TB drive",
+     "asOf": "2024-01",
+     "basis": "reported",
+     "ref": 10
+    },
+    {
+     "value": 0.59,
+     "unit": "W/TB",
+     "measure": "Power for each terabyte of a 16TB drive, for comparison",
+     "asOf": "2024-01",
+     "basis": "reported",
+     "ref": 10
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "hamr-head",
+     "why": "needs the laser head"
+    },
+    {
+     "to": "media-disk",
+     "why": "needs iron-platinum grains"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    13,
+    10,
+    14,
+    11
+   ]
+  },
+  {
+   "id": "adapt",
+   "name": "ADAPT data protection",
+   "layer": "platform",
+   "what": "Software in Seagate storage boxes that keeps data safe when a drive fails.",
+   "how": "It spreads data and check codes over all drives of a pool. All drives help with a rebuild, so it ends in hours, not days.",
+   "icon": "shield",
+   "size": {
+    "value": 5.3,
+    "unit": "hours",
+    "measure": "Rebuild of one drive with 106 drives (modeled)",
+    "asOf": "2018-08",
+    "basis": "reported",
+    "ref": 15
+   },
+   "more": [
+    {
+     "value": 55.5,
+     "unit": "hours",
+     "measure": "Rebuild of one drive with RAID 6 on 10 drives (modeled)",
+     "asOf": "2018-08",
+     "basis": "reported",
+     "ref": 15
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    15,
+    12
+   ]
+  },
+  {
+   "id": "open-seachest",
+   "name": "openSeaChest",
+   "layer": "platform",
+   "what": "Free command-line tools that check, set up and erase drives. They work with SATA, SAS, NVMe and USB drives.",
+   "how": "Administrators use them to read the health of a drive and to change its settings.",
+   "icon": "code",
+   "size": {
+    "value": 932,
+    "unit": "stars",
+    "measure": "Stars on GitHub, not a measure of use",
+    "asOf": "2026-12-24",
+    "basis": "reported",
+    "ref": 16
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "drive-telemetry",
+     "why": "reads this log"
+    }
+   ],
+   "status": null,
+   "refs": [
+    16
+   ]
+  },
+  {
+   "id": "smr-support",
+   "name": "SMR drives on Broadcom cards",
+   "layer": "platform",
+   "what": "Seagate and Broadcom made sure that shingled HAMR drives work with a common server card.",
+   "how": "SMR writes tracks that overlap like roof tiles, so more data fits. Broadcom put the drives on its approved list, and Microsoft Azure Storage finished its own tests.",
+   "icon": "plug",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "nearline-drives",
+     "why": "adds capacity to them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    17
+   ]
+  },
+  {
+   "id": "drive-telemetry",
+   "name": "FARM drive health log",
+   "layer": "data",
+   "what": "A log inside Seagate drives. It records hours, workload, errors and reliability values.",
+   "how": "Software reads the log with number 0xA6. The open tool smartmontools can show it, so operators can compare it with the standard SMART values.",
+   "icon": "database",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    18,
+    19
+   ]
+  },
+  {
+   "id": "failure-model",
+   "name": "Drive failure prediction",
+   "layer": "data",
+   "what": "A model that Seagate and Google built and described in 2021. It warned of drives that fail, or that have three or more problems in 30 days.",
+   "how": "It learned from hourly drive data, repair logs and factory data. It found about one third of the bad drives, but it was almost always right when it warned.",
+   "icon": "model",
+   "size": {
+    "value": 98,
+    "unit": "%",
+    "measure": "Precision of the model on two drive types",
+    "asOf": "2021-05",
+    "basis": "reported",
+    "ref": 19
+   },
+   "more": [
+    {
+     "value": 35,
+     "unit": "%",
+     "measure": "Recall: share of the failing drives that the model found",
+     "asOf": "2021-05",
+     "basis": "reported",
+     "ref": 19
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "nearline-drives",
+     "why": "learned from drives in data centers"
+    },
+    {
+     "to": "drive-telemetry",
+     "why": "used these logs as input"
+    }
+   ],
+   "status": null,
+   "refs": [
+    19
+   ]
+  },
+  {
+   "id": "wafer-images",
+   "name": "Wafer image checks",
+   "layer": "data",
+   "what": "AI systems that look for defects in microscope images of recording heads. The first one, for wafers, has the project name Athena.",
+   "how": "In 2019, Athena used NVIDIA V100 and P4 GPUs in servers at the plant. A later system checks the finished sliders. All of its 34 machines used machine learning by November 2024.",
+   "icon": "camera",
+   "size": {
+    "value": 3000000,
+    "unit": "images/day",
+    "measure": "Microscope images of wafers in one plant",
+    "asOf": "2019-02",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 10,
+     "unit": "TB/day",
+     "measure": "Image data in one plant",
+     "asOf": "2019-02",
+     "basis": "reported",
+     "ref": 5
+    },
+    {
+     "value": 34,
+     "unit": "machines",
+     "measure": "Machines that check finished sliders with machine learning",
+     "asOf": "2024-11",
+     "basis": "reported",
+     "ref": 26
+    }
+   ],
+   "places": [
+    {
+     "name": "Normandale, Minnesota",
+     "lat": 44.83,
+     "lon": -93.32,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    5,
+    26
+   ]
+  },
+  {
+   "id": "data-center",
+   "name": "Data center products",
+   "layer": "product",
+   "what": "Exos drives and storage systems for cloud companies and other large data centers. They bring in most of the revenue.",
+   "how": "The range goes up to 44TB for a drive and 3.5PB for a storage system.",
+   "icon": "datahall",
+   "size": {
+    "value": 80,
+    "unit": "% of revenue",
+    "measure": "Share of the Data Center market",
+    "asOf": "FY2026, ended 2026-07-03",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 75,
+     "unit": "% of revenue",
+     "measure": "Share of the Data Center market, one year before",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "nearline-drives",
+     "why": "main product"
+    },
+    {
+     "to": "corvault",
+     "why": "storage system"
+    },
+    {
+     "to": "oem-sales",
+     "why": "sold directly to large buyers"
+    },
+    {
+     "to": "distributors",
+     "why": "one of the sales channels"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "edge-iot",
+   "name": "Edge and home products",
+   "layer": "product",
+   "what": "Drives outside the large data centers: IronWolf for network storage, SkyHawk for video cameras, and external Seagate and LaCie drives.",
+   "how": "One SkyHawk AI drive records up to 64 cameras and serves 32 AI streams at the same time.",
+   "icon": "camera",
+   "size": {
+    "value": 20,
+    "unit": "% of revenue",
+    "measure": "Share of the Edge IoT market",
+    "asOf": "FY2026, ended 2026-07-03",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 25,
+     "unit": "% of revenue",
+     "measure": "Share of the Edge IoT market, one year before",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 32,
+     "unit": "TB",
+     "measure": "Capacity of the largest IronWolf Pro drive",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 20
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "other-drives",
+     "why": "uses these drives"
+    },
+    {
+     "to": "retailers",
+     "why": "sells through shops"
+    },
+    {
+     "to": "distributors",
+     "why": "one of the sales channels"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    20,
+    21,
+    22
+   ]
+  },
+  {
+   "id": "second-life",
+   "name": "Drives with a second life",
+   "layer": "product",
+   "what": "Seagate takes back used drives, repairs them and returns them to service. It also recovers parts and materials.",
+   "how": null,
+   "icon": "gear",
+   "size": {
+    "value": 1522654,
+    "unit": "drives/year",
+    "measure": "Hard drives and SSDs returned to service",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 700,
+     "unit": "t",
+     "measure": "Electronic waste avoided (about)",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    4
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "microsoft",
+   "kind": "supplies",
+   "what": "HAMR drives qualified by Azure Storage",
+   "asOf": "2026-10",
+   "ref": 17
+  },
+  {
+   "to": "broadcom",
+   "kind": "buys",
+   "what": "Drive chip business sold, purchase agreements remain",
+   "asOf": "FY2026",
+   "ref": 2
+  },
+  {
+   "to": "broadcom",
+   "kind": "builds-with",
+   "what": "SMR drives tested with its server cards",
+   "asOf": "2026-10",
+   "ref": 17
+  },
+  {
+   "to": "nvidia",
+   "kind": "runs-on",
+   "what": "Wafer image checks used NVIDIA GPUs",
+   "asOf": "2019-02",
+   "ref": 5
+  },
+  {
+   "to": "alphabet",
+   "kind": "supplies",
+   "what": "Hard drives for Google data centers",
+   "asOf": "2021-05",
+   "ref": 19
+  },
+  {
+   "to": "accenture",
+   "kind": "builds-with",
+   "what": "Helped with the failure prediction model",
+   "asOf": "2021-05",
+   "ref": 19
+  },
+  {
+   "to": "marvell",
+   "kind": "buys",
+   "what": "Controller chips for hard drives",
+   "asOf": "2021-12",
+   "ref": 23
+  },
+  {
+   "to": "Resonac",
+   "kind": "builds-with",
+   "what": "Joint development of disks for HAMR",
+   "asOf": "2021-06",
+   "ref": 24
+  }
+ ],
+ "refs": [
+  {
+   "title": "Seagate head office building in Woodlands (way 154326924)",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/154326924",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the head office building in Singapore",
+   "opened": true
+  },
+  {
+   "title": "Technology paper TP707 on HAMR",
+   "publisher": "Seagate",
+   "url": "https://www.seagate.com/files/www-content/innovation/hamr/_shared/files/tp707-1-1712us-hamr.pdf",
+   "kind": "paper",
+   "date": "2017-12",
+   "supports": "Design of a HAMR head: laser, light guide and antenna",
+   "opened": true
+  },
+  {
+   "title": "Annual report on Form 10-K, fiscal year 2026",
+   "publisher": "Seagate",
+   "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001137789/8fae36bc-7371-4f57-ba79-7b8d90eb6d2d.pdf",
+   "kind": "filing",
+   "date": "2026-08",
+   "supports": "Revenue, exabytes, sites, employees, products, suppliers and the chip business sale",
+   "opened": true
+  },
+  {
+   "title": "Independent assurance statement, calendar year 2025",
+   "publisher": "Apex Companies, for Seagate",
+   "url": "https://www.seagate.com/content/dam/seagate/assets/esg/resources/files/seagate-cy2025-assurance-statement_08212026.pdf",
+   "kind": "report",
+   "date": "2026-08",
+   "supports": "Electricity, renewable electricity, on-site solar, gas and cooling for 2025",
+   "opened": true
+  },
+  {
+   "title": "FY2025 Sustainability Report",
+   "publisher": "Seagate",
+   "url": "https://www.seagate.com/content/dam/seagate/assets/sustainability/files/seagate-fy2025-sustainability-report.pdf",
+   "kind": "report",
+   "date": "2025",
+   "supports": "Sites with solar panels, renewable sites, saved energy and drives returned to service",
+   "opened": true
+  },
+  {
+   "title": "Case study CS595: Project Athena",
+   "publisher": "Seagate",
+   "url": "https://www.seagate.com/www-content/enterprise-storage/it-4-0/images/cs595-1-1901-seagate-athena.pdf",
+   "kind": "report",
+   "date": "2019-02",
+   "supports": "Wafer images, recording heads per wafer, GPUs in the Normandale plant",
+   "opened": true
+  },
+  {
+   "title": "Seagate bets small as it invests over £100m in Derry photonics plant",
+   "publisher": "Blocks & Files",
+   "url": "https://www.blocksandfiles.com/ai-ml/2025/09/11/seagate-bets-small-as-it-invests-over-100m-in-derry-photonics-plant/1604665",
+   "kind": "press",
+   "date": "2025-09",
+   "supports": "Lasers from the Derry site and the investment over five years",
+   "opened": true
+  },
+  {
+   "title": "Mozaic platform page",
+   "publisher": "Seagate",
+   "url": "https://www.seagate.com/innovation/mozaic/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Capacity per disk, media, writer, reader, controller and roadmap",
+   "opened": true
+  },
+  {
+   "title": "Exos M data sheet DS2045",
+   "publisher": "Seagate",
+   "url": "https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/exos-m-v2/exos-m-v2-DS2045-3-2506-en_US.pdf",
+   "kind": "docs",
+   "date": "2025-06",
+   "supports": "Speed, power, weight and helium of the 30TB drive",
+   "opened": true
+  },
+  {
+   "title": "MACH.2 multi-actuator hard drives",
+   "publisher": "Seagate",
+   "url": "https://www.seagate.com/innovation/multi-actuator-hard-drives/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Two independent actuators and up to 480 MB/s",
+   "opened": true
+  },
+  {
+   "title": "White paper: What is Mozaic 3+?",
+   "publisher": "Seagate",
+   "url": "https://www.seagate.com/content/dam/seagate/assets/resources/enterprise/white-paper/what-is-mozaic-3plus-how-does-it-work-and-what-can-it-do-for-me.pdf",
+   "kind": "paper",
+   "date": "2024-01",
+   "supports": "Heating in under two nanoseconds, iron-platinum grains, glass disk, light path, watts per terabyte",
+   "opened": true
+  },
+  {
+   "title": "Heat-assisted magnetic recording by a near-field transducer with efficient optical energy transfer",
+   "publisher": "Nature Photonics",
+   "url": "https://www.nature.com/articles/nphoton.2009.26",
+   "kind": "paper",
+   "date": "2009-03",
+   "supports": "Tests by Seagate researchers of the light antenna in a flying head",
+   "opened": true
+  },
+  {
+   "title": "Exos CORVAULT data sheet DS2058",
+   "publisher": "Seagate",
+   "url": "https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/exos-pods/corvault-self-healing-storage-DS2058-4-2309US-en_US.pdf",
+   "kind": "docs",
+   "date": "2023-09",
+   "supports": "Capacity, drives, speed and power of the CORVAULT system",
+   "opened": true
+  },
+  {
+   "title": "Seagate Delivers Industry’s Highest Capacity Hard Drives with Next-Generation Mozaic 4+",
+   "publisher": "Seagate",
+   "url": "https://investors.seagate.com/news/news-details/2026/Seagate-Delivers-Industrys-Highest-Capacity-Hard-Drives-with-Next-Generation-Mozaic-4/default.aspx",
+   "kind": "press",
+   "date": "2026-03",
+   "supports": "Drives of 44TB for two cloud providers, own laser",
+   "opened": true
+  },
+  {
+   "title": "Seagate Q1 fiscal 2027 earnings call transcript",
+   "publisher": "The Motley Fool",
+   "url": "https://www.fool.com/earnings/call-transcripts/2026/10/28/seagate-stx-q1-2027-earnings-call-transcript/",
+   "kind": "press",
+   "date": "2026-10",
+   "supports": "Next Mozaic generation and exabytes in the quarter",
+   "opened": true
+  },
+  {
+   "title": "ADAPT: Rapid-Rebuild Technology, SB505",
+   "publisher": "Seagate",
+   "url": "https://www.seagate.com/content/dam/seagate/migrated-assets/www-content/solutions/backup/backup-and-recovery/adapt-technology.pdf",
+   "kind": "paper",
+   "date": "2018-08",
+   "supports": "Modeled rebuild times of ADAPT and RAID 6",
+   "opened": true
+  },
+  {
+   "title": "openSeaChest",
+   "publisher": "Seagate on GitHub",
+   "url": "https://github.com/Seagate/openSeaChest",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Purpose, interfaces, FARM log option and number of stars",
+   "opened": true
+  },
+  {
+   "title": "Seagate Simplifies High-Capacity Storage Scaling for AI and Cloud Infrastructure",
+   "publisher": "Seagate",
+   "url": "https://investors.seagate.com/news/news-details/2026/Seagate-Simplifies-High-Capacity-Storage-Scaling-for-AI-and-Cloud-Infrastructure/default.aspx",
+   "kind": "press",
+   "date": "2026-10",
+   "supports": "Broadcom approved list and Azure Storage qualification of HAMR plus SMR",
+   "opened": true
+  },
+  {
+   "title": "Seagate FARM log structures in smartmontools",
+   "publisher": "smartmontools on GitHub",
+   "url": "https://github.com/smartmontools/smartmontools/blob/main/include/smartmon/farmcmds.h",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Number and pages of the FARM log",
+   "opened": true
+  },
+  {
+   "title": "Seagate and Google predict hard disk drive failures with ML",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/products/ai-machine-learning/seagate-and-google-predict-hard-disk-drive-failures-with-ml",
+   "kind": "blog",
+   "date": "2021-05",
+   "supports": "Failure model, its data, its precision and the role of Accenture",
+   "opened": true
+  },
+  {
+   "title": "IronWolf Pro hard drive",
+   "publisher": "Seagate",
+   "url": "https://www.seagate.com/products/nas-drives/ironwolf-pro-hard-drive/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Network storage drive with up to 32TB",
+   "opened": true
+  },
+  {
+   "title": "SkyHawk AI hard drive",
+   "publisher": "Seagate",
+   "url": "https://www.seagate.com/products/video-analytics/skyhawk-ai-hard-drive/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Video drive for up to 64 cameras and 32 AI streams",
+   "opened": true
+  },
+  {
+   "title": "External Drives for Creative Professionals",
+   "publisher": "Seagate",
+   "url": "https://www.seagate.com/products/creative-pro/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "External Seagate and LaCie drives and their capacities",
+   "opened": true
+  },
+  {
+   "title": "Marvell to Ship 5 Billionth HDD Controller",
+   "publisher": "Marvell",
+   "url": "https://www.marvell.com/company/newsroom/marvell-ship-5-billionth-hdd-controller.html",
+   "kind": "press",
+   "date": "2021-12",
+   "supports": "Seagate calls Marvell a supplier for more than 25 years",
+   "opened": true
+  },
+  {
+   "title": "Showa Denko Contracts with Seagate to Jointly Develop HAMR Technology-based HD Media",
+   "publisher": "Resonac (then Showa Denko)",
+   "url": "https://www.resonac.com/news/2021/06/10/1133.html",
+   "kind": "press",
+   "date": "2021-06",
+   "supports": "Joint development of disks for HAMR drives",
+   "opened": true
+  },
+  {
+   "title": "Wasabi relieves Seagate of Lyve Cloud business",
+   "publisher": "Blocks & Files",
+   "url": "https://www.blocksandfiles.com/public-cloud/2026/04/09/wasabi-relieves-seagate-of-lyve-cloud-business/5214940",
+   "kind": "press",
+   "date": "2026-04",
+   "supports": "Sale of the Lyve Cloud business to Wasabi",
+   "opened": true
+  },
+  {
+   "title": "Seagate boosts automated vision system with AI",
+   "publisher": "Seagate",
+   "url": "https://www.seagate.com/resources/seagate-boosts-automated-vision-system-with-ai/",
+   "kind": "report",
+   "date": "2025",
+   "supports": "Machine learning in all 34 inspection machines for finished sliders",
+   "opened": true
+  },
+  {
+   "title": "OCP Summit: Seagate MACH.2 Multi Actuator Technology With Throughput Record",
+   "publisher": "StorageNewsletter",
+   "url": "https://www.storagenewsletter.com/2018/03/27/ocp-summit-seagate-mach-2-multi-actuator-technology-with-throughput-record/",
+   "kind": "press",
+   "date": "2018-03",
+   "supports": "Date of the demonstration with up to 480 MB/s",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "Seagate does not name the two cloud providers that use Mozaic 4+ first, or the customer with about 14 % of the revenue.",
+  "The number of drives sold is not public. Seagate reports only exabytes.",
+  "Electricity use of each site is not public.",
+  "Revenue of each brand (Exos, IronWolf, SkyHawk, LaCie) is not public.",
+  "Seagate does not say who makes the controller chips of its current drives.",
+  "The annual report gives only the state for the sites in California and Colorado, so the Colorado site has no map point.",
+  "The share of HAMR drives in the shipments is given only as a target in an earnings call.",
+  "Seagate reports no own network. The network layer shows its sales channels.",
+  "Lyve Cloud is not in this file. The press reports that Wasabi took it over in April 2026.",
+  "No public status page of a current Seagate service was found.",
+  "The figures on head production and wafer images are from 2019, and the failure model is from 2021. No newer totals were found.",
+  "The report counts 1,522,654 drives returned to service in fiscal year 2025. A Seagate web page gives more than 1.8 million for the same year and does not explain the difference.",
+  "The annual report does not say which of the two drive plants builds which model."
+ ]
+}

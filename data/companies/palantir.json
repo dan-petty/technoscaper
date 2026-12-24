@@ -1,0 +1,1199 @@
+{
+ "id": "palantir",
+ "name": "Palantir",
+ "ticker": "PLTR",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "Palantir head office",
+  "city": "Aventura, Florida",
+  "lat": 25.9555,
+  "lon": -80.143,
+  "ref": 0,
+  "note": "A rented suite in The Abbey at Aventura."
+ },
+ "summary": "Palantir makes software that joins the data of an organization and helps people and AI act on it; it runs on rented cloud and on machines of its customers.",
+ "quirk": {
+  "text": "No machine in a Palantir cluster may live longer than 48 hours, so every service must survive the loss of its machine.",
+  "ref": 8
+ },
+ "figures": {
+  "revenue": {
+   "value": 4475446000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "capex": {
+   "value": 33882000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": "Cash paid for property and equipment. The cloud that Palantir rents is not in this figure."
+  },
+  "property-net": {
+   "value": 51960000,
+   "unit": "USD",
+   "period": "At 2025-12-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "research-development": {
+   "value": 557677000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "employees": {
+   "value": 4429,
+   "unit": "people",
+   "period": "At 2025-12-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": "Full-time employees."
+  },
+  "electricity-total": null,
+  "electricity-datacentres": null,
+  "floor-area-total": null
+ },
+ "components": [
+  {
+   "id": "office-electricity",
+   "name": "Office power and heat",
+   "layer": "energy",
+   "what": "Emissions from the electricity, heating and cooling that Palantir buys for its offices.",
+   "how": "Palantir publishes tonnes of CO2e and not the electricity itself. The figure takes green power contracts into account.",
+   "icon": "transformer",
+   "size": {
+    "value": 1834,
+    "unit": "t CO2e/year",
+    "measure": "Scope 2 emissions, market-based",
+    "asOf": "2024",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 1936,
+     "unit": "t CO2e/year",
+     "measure": "Scope 2 emissions, location-based",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 4
+    },
+    {
+     "value": 2796,
+     "unit": "t CO2e/year",
+     "measure": "Scope 2 emissions, market-based, one year before",
+     "asOf": "2023",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    4
+   ]
+  },
+  {
+   "id": "cloud-emissions",
+   "name": "Emissions of rented cloud",
+   "layer": "energy",
+   "what": "Emissions from the cloud computers that Palantir rents.",
+   "how": "The cloud suppliers calculate the figure. Cloud hosting in the UK has used renewable power since 2024. In five years, the figure fell by more than three quarters.",
+   "icon": "cloud",
+   "size": {
+    "value": 408,
+    "unit": "t CO2e/year",
+    "measure": "Scope 3 emissions of bought computing, from supplier data",
+    "asOf": "2024",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 2140,
+     "unit": "t CO2e/year",
+     "measure": "The same measure five years before",
+     "asOf": "2019",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "rented-cloud",
+     "why": "comes from this capacity"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "chain-reaction",
+   "name": "Chain Reaction",
+   "layer": "energy",
+   "what": "Software for power companies, grid operators and builders of AI data centers.",
+   "how": "It joins the plans for power, buildings and computers in one system. In December 2025, CenterPoint Energy in Texas began to install it. Sovereign AI plans to use it for data centers in Europe.",
+   "icon": "plug",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    6,
+    7
+   ]
+  },
+  {
+   "id": "egress-firewall",
+   "name": "Outgoing traffic firewall",
+   "layer": "network",
+   "what": "Rules that control which outside systems a job in Foundry can call. A person must approve each new rule.",
+   "how": "Cilium and eBPF apply the rules to each workload in the kernel. A second set of rules at the proxy belongs to the Palantir security team.",
+   "icon": "lock",
+   "size": {
+    "value": 5,
+    "unit": "policy types",
+    "measure": "Types of outgoing path: direct, agent proxy, private link, bucket endpoint and secure tunnel",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 16
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    16
+   ]
+  },
+  {
+   "id": "private-links",
+   "name": "Private cloud links",
+   "layer": "network",
+   "what": "Links between Foundry and the cloud network of a customer. The traffic does not use the public internet.",
+   "how": "Foundry supports the private link products of AWS, Azure and Google Cloud.",
+   "icon": "cable",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    17
+   ]
+  },
+  {
+   "id": "connection-agent",
+   "name": "Data connection agent",
+   "layer": "network",
+   "what": "A small program that runs in the network of the customer and reaches systems that the internet cannot reach.",
+   "how": "It connects to data sources inside that network and sends the data to Foundry. It can also act as a proxy for private systems.",
+   "icon": "router",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "customer-sites",
+     "why": "runs in their network"
+    }
+   ],
+   "status": null,
+   "refs": [
+    18
+   ]
+  },
+  {
+   "id": "cluster-network",
+   "name": "AI cluster network",
+   "layer": "network",
+   "what": "The network design for a private AI cluster. It uses NVIDIA Spectrum-X Ethernet between the GPUs.",
+   "how": "A leaf and spine design joins the servers, with remote memory access over Ethernet. Storage and management traffic share a second network.",
+   "icon": "cable",
+   "size": {
+    "value": 800,
+    "unit": "Gb/s",
+    "measure": "Network speed for each GPU in the design",
+    "asOf": "2026-03",
+    "basis": "reported",
+    "ref": 21
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    21
+   ]
+  },
+  {
+   "id": "rented-cloud",
+   "name": "Rented public cloud",
+   "layer": "sites",
+   "what": "Palantir owns no data centers. It rents computers from Amazon Web Services, Microsoft Azure and others.",
+   "how": "A contract from March 2026 fixes a minimum for each of ten years, from 268 million to 979 million USD. The filing does not name the supplier.",
+   "icon": "cloud",
+   "size": {
+    "value": 5600000000,
+    "unit": "USD over ten years",
+    "measure": "Smallest amount that Palantir must spend with one cloud supplier",
+    "asOf": "March 2026 to 2036-02-29",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 1758951000,
+     "unit": "USD",
+     "measure": "All fixed purchase commitments, mostly cloud hosting, before the new contract",
+     "asOf": "2025-12-31",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "private-links",
+     "why": "join two cloud networks"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "customer-sites",
+   "name": "Sites of customers",
+   "layer": "sites",
+   "what": "Palantir software also runs in places that Palantir does not control: customer data centers, mobile devices and small edge computers.",
+   "how": "Some of these sites have no live connection. Apollo can still carry new versions there.",
+   "icon": "building",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "apollo",
+     "why": "get their updates"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    11
+   ]
+  },
+  {
+   "id": "offices",
+   "name": "Main leased offices",
+   "layer": "sites",
+   "what": "The annual report names five main offices. The head office is now a rented suite in Aventura, Florida.",
+   "how": "Denver was the head office before.",
+   "icon": "building",
+   "size": {
+    "value": 5,
+    "unit": "offices",
+    "measure": "Main leased offices that the annual report names",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Aventura, Florida (head office)",
+     "lat": 25.9565,
+     "lon": -80.1392,
+     "kind": "office"
+    },
+    {
+     "name": "Denver, Colorado",
+     "lat": 39.7392,
+     "lon": -104.9903,
+     "kind": "office"
+    },
+    {
+     "name": "Palo Alto, California",
+     "lat": 37.4419,
+     "lon": -122.143,
+     "kind": "office"
+    },
+    {
+     "name": "New York City",
+     "lat": 40.7128,
+     "lon": -74.006,
+     "kind": "office"
+    },
+    {
+     "name": "Washington, D.C.",
+     "lat": 38.9072,
+     "lon": -77.0369,
+     "kind": "office"
+    },
+    {
+     "name": "London",
+     "lat": 51.5074,
+     "lon": -0.1278,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "office-electricity",
+     "why": "powers the offices"
+    },
+    {
+     "to": "own-computers",
+     "why": "are used there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "titan",
+   "name": "TITAN ground station",
+   "layer": "hardware",
+   "what": "A ground station on a truck for the US Army. It takes in data from many sensors and suggests targets.",
+   "how": "Palantir works with Anduril and other hardware makers. A small version fits on a light vehicle. The Army expects the next eight in 18 months.",
+   "icon": "truck",
+   "size": {
+    "value": 8,
+    "unit": "vehicles",
+    "measure": "Production systems in the order of September 2026",
+    "asOf": "2026-09",
+    "basis": "estimate",
+    "ref": 22
+   },
+   "more": [
+    {
+     "value": 192000000,
+     "unit": "USD",
+     "measure": "Orders for Palantir and Anduril together",
+     "asOf": "2026-09",
+     "basis": "estimate",
+     "ref": 22
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    22
+   ]
+  },
+  {
+   "id": "ai-cluster",
+   "name": "Private AI cluster design",
+   "layer": "hardware",
+   "what": "A tested plan from Palantir and NVIDIA for an AI cluster in the building of a customer.",
+   "how": "The largest plan has 3 control nodes, 45 worker nodes and up to 640 GPUs, 8 in each server. Ceph keeps the objects. Other pages of the same booklet speak of 1,024 GPUs.",
+   "icon": "rack",
+   "size": {
+    "value": 640,
+    "unit": "GPUs",
+    "measure": "Most GPUs in the \"Large\" plan",
+    "asOf": "2026-03",
+    "basis": "reported",
+    "ref": 21
+   },
+   "more": [
+    {
+     "value": 128,
+     "unit": "GPUs",
+     "measure": "Most GPUs in the \"Small\" plan",
+     "asOf": "2026-03",
+     "basis": "reported",
+     "ref": 21
+    },
+    {
+     "value": 320,
+     "unit": "GPUs",
+     "measure": "Most GPUs in the \"Medium\" plan",
+     "asOf": "2026-03",
+     "basis": "reported",
+     "ref": 21
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "cluster-network",
+     "why": "joins the GPUs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    21
+   ]
+  },
+  {
+   "id": "satellite-edge",
+   "name": "AI on a satellite",
+   "layer": "hardware",
+   "what": "Palantir put its Edge AI software on a small Satellogic satellite in April 2022.",
+   "how": "In a test in October 2022, the satellite took 44 images, made 6 color pictures from them and found buildings 210 times with a model of Palantir. The software then made small pictures and a map position for each building.",
+   "icon": "satellite",
+   "size": {
+    "value": 1,
+    "unit": "satellites",
+    "measure": "Satellites in the first test, NewSat-27",
+    "asOf": "2022-04",
+    "basis": "reported",
+    "ref": 19
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    19,
+    20
+   ]
+  },
+  {
+   "id": "own-computers",
+   "name": "Own computers",
+   "layer": "hardware",
+   "what": "The computers, software and small equipment that Palantir owns, at the price that it paid.",
+   "how": "The figure is small next to the cloud contract, because Palantir rents its servers and does not own data centers.",
+   "icon": "laptop",
+   "size": {
+    "value": 77315000,
+    "unit": "USD",
+    "measure": "Computer equipment, software and other, at cost",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 98302000,
+     "unit": "USD",
+     "measure": "Improvements to leased offices, at cost",
+     "asOf": "2025-12-31",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "rubix",
+   "name": "Rubix",
+   "layer": "platform",
+   "what": "The hardened Kubernetes system below AIP, Foundry and Apollo.",
+   "how": "It adds and removes machines on demand, and no machine lives longer than 48 hours. Each call between services needs a login and a log entry. It runs the same way on AWS, Azure, Google Cloud, Oracle Cloud and local servers.",
+   "icon": "container",
+   "size": {
+    "value": 48,
+    "unit": "hours",
+    "measure": "Longest life of a cluster node",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [
+    {
+     "value": 300,
+     "unit": "services",
+     "measure": "Services and assets in AIP and Foundry that run on it; printed as \"300+\"",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 9
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "egress-firewall",
+     "why": "guards each workload"
+    },
+    {
+     "to": "rented-cloud",
+     "why": "supplies the machines"
+    },
+    {
+     "to": "ai-cluster",
+     "why": "is the hardware below it"
+    },
+    {
+     "to": "apollo",
+     "why": "updates the clusters"
+    },
+    {
+     "to": "open-source",
+     "why": "shares an old Spark scheduler"
+    }
+   ],
+   "status": null,
+   "refs": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "apollo",
+   "name": "Apollo",
+   "layer": "platform",
+   "what": "The delivery system that installs and updates Palantir software everywhere.",
+   "how": "A central hub makes a plan for each environment and checks the rules, for example maintenance windows. An agent in the environment does the work and reports back. The documentation speaks of tens of thousands of releases each week.",
+   "icon": "gear",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    10,
+    9,
+    11,
+    8
+   ]
+  },
+  {
+   "id": "open-source",
+   "name": "Open source code",
+   "layer": "platform",
+   "what": "Public code of Palantir. Blueprint, a set of parts for data-heavy web pages, is the best known.",
+   "how": "Conjure describes APIs, and policy-bot checks who approved a change. The old Spark scheduler for Kubernetes shows how Palantir started all parts of a job together.",
+   "icon": "code",
+   "size": {
+    "value": 268,
+    "unit": "repositories",
+    "measure": "Public repositories of the GitHub organization",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 26
+   },
+   "more": [
+    {
+     "value": 22311,
+     "unit": "stars",
+     "measure": "GitHub stars of Blueprint",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 27
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    26,
+    27,
+    28
+   ]
+  },
+  {
+   "id": "ontology",
+   "name": "Ontology",
+   "layer": "data",
+   "what": "A map of the real things in an organization, such as aircraft, orders and customers, with their links and the allowed actions.",
+   "how": "One service keeps the definitions and another answers reads. A funnel writes data from tables and user edits into a fast object store, now in version 2.",
+   "icon": "globe",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "data-plane",
+     "why": "fills the objects"
+    }
+   ],
+   "status": null,
+   "refs": [
+    13,
+    15,
+    14
+   ]
+  },
+  {
+   "id": "data-plane",
+   "name": "Data plane",
+   "layer": "data",
+   "what": "The tables and the engines that change raw data into clean data.",
+   "how": "Apache Iceberg is the main table format. Spark runs large batch jobs and Flink runs streams. For small jobs, DataFusion, Polars or DuckDB on one machine is enough.",
+   "icon": "database",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "connection-agent",
+     "why": "brings in data"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12
+   ]
+  },
+  {
+   "id": "aip-models",
+   "name": "AI models of other makers",
+   "layer": "data",
+   "what": "Palantir does not depend on one model. Customers choose among GPT, Gemini, Claude, Grok, Llama and others.",
+   "how": "Calls go through Palantir systems. The model companies may not keep the data or train on it.",
+   "icon": "model",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "ai-cluster",
+     "why": "runs models on site"
+    }
+   ],
+   "status": null,
+   "refs": [
+    14
+   ]
+  },
+  {
+   "id": "foundry",
+   "name": "Foundry",
+   "layer": "product",
+   "what": "The data platform for companies: pipelines, analysis and work apps on one shared model.",
+   "how": "All commercial customers use Foundry, and many governments do too. The size is all revenue from commercial customers, also from AIP, because Palantir does not publish revenue for each platform.",
+   "icon": "factory",
+   "size": {
+    "value": 2073159000,
+    "unit": "USD/year",
+    "measure": "Revenue of the commercial segment, all platforms",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 2887476000,
+     "unit": "USD",
+     "measure": "Commercial revenue in nine months",
+     "asOf": "January to September 2026",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "ontology",
+     "why": "builds on the objects"
+    },
+    {
+     "to": "rubix",
+     "why": "runs the services"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    3,
+    15
+   ]
+  },
+  {
+   "id": "gotham",
+   "name": "Gotham",
+   "layer": "product",
+   "what": "The platform for defense and intelligence work. It joins data from many sensors into one live picture.",
+   "how": "The size is all revenue from governments, with every platform. The US Army can buy up to 10 billion USD of Palantir software in ten years. The US Navy buys ShipOS, software for shipyards.",
+   "icon": "map",
+   "size": {
+    "value": 2402287000,
+    "unit": "USD/year",
+    "measure": "Revenue of the government segment, all platforms",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 2993982000,
+     "unit": "USD",
+     "measure": "Government revenue in nine months",
+     "asOf": "January to September 2026",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 10000000000,
+     "unit": "USD",
+     "measure": "Most that the Army can spend under its ten-year agreement",
+     "asOf": "2025-08",
+     "basis": "estimate",
+     "ref": 24
+    },
+    {
+     "value": 448000000,
+     "unit": "USD",
+     "measure": "First ShipOS contract with the US Navy",
+     "asOf": "2025-12",
+     "basis": "estimate",
+     "ref": 25
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "ontology",
+     "why": "uses the same objects"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    3,
+    24,
+    25
+   ]
+  },
+  {
+   "id": "aip",
+   "name": "AIP",
+   "layer": "product",
+   "what": "The AI platform. It lets language models read the Ontology and take actions under set rules.",
+   "how": "The access rules for people also apply to agents, and each action goes into a log. A workflow can ask a person before it continues.",
+   "icon": "chat",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "foundry",
+     "why": "adds agents to it"
+    },
+    {
+     "to": "rubix",
+     "why": "runs the services"
+    },
+    {
+     "to": "ontology",
+     "why": "gives context to agents"
+    },
+    {
+     "to": "aip-models",
+     "why": "answer the calls"
+    }
+   ],
+   "status": null,
+   "refs": [
+    14,
+    1
+   ]
+  },
+  {
+   "id": "maven",
+   "name": "Maven Smart System",
+   "layer": "product",
+   "what": "A US military system that joins data from many systems for commanders and makes the choice of targets faster.",
+   "how": null,
+   "icon": "video",
+   "size": {
+    "value": 100000,
+    "unit": "people",
+    "measure": "Users, from a Pentagon official; \"over 100,000\"",
+    "asOf": "2026-09",
+    "basis": "estimate",
+    "ref": 23
+   },
+   "more": [
+    {
+     "value": 50000,
+     "unit": "people",
+     "measure": "Users eight months before, from the same official",
+     "asOf": "2026-01",
+     "basis": "estimate",
+     "ref": 23
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    23
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "amazon",
+   "kind": "runs-on",
+   "what": "AWS hosts part of the platforms",
+   "asOf": "2026",
+   "ref": 1
+  },
+  {
+   "to": "microsoft",
+   "kind": "runs-on",
+   "what": "Azure hosts part of the platforms",
+   "asOf": "2026",
+   "ref": 1
+  },
+  {
+   "to": "alphabet",
+   "kind": "runs-on",
+   "what": "Rubix also runs on Google Cloud",
+   "asOf": "2026",
+   "ref": 8
+  },
+  {
+   "to": "oracle",
+   "kind": "runs-on",
+   "what": "Rubix also runs on Oracle Cloud",
+   "asOf": "2026",
+   "ref": 8
+  },
+  {
+   "to": "nvidia",
+   "kind": "builds-with",
+   "what": "Shared design for private AI clusters",
+   "asOf": "2026",
+   "ref": 21
+  },
+  {
+   "to": "accenture",
+   "kind": "builds-with",
+   "what": "Over 2,000 Accenture people trained on Palantir",
+   "asOf": "2025",
+   "ref": 29
+  },
+  {
+   "to": "anthropic",
+   "kind": "builds-with",
+   "what": "AIP offers Claude among other models",
+   "asOf": "2026",
+   "ref": 14
+  },
+  {
+   "to": "Anduril",
+   "kind": "builds-with",
+   "what": "TITAN ground stations for the US Army",
+   "asOf": "2026",
+   "ref": 22
+  },
+  {
+   "to": "Satellogic",
+   "kind": "builds-with",
+   "what": "Palantir AI software on Satellogic satellites",
+   "asOf": "2022",
+   "ref": 20
+  },
+  {
+   "to": "US Army",
+   "kind": "supplies",
+   "what": "Ten-year agreement for data software",
+   "asOf": "2025",
+   "ref": 24
+  }
+ ],
+ "refs": [
+  {
+   "title": "The Abbey at Aventura, way 995768567",
+   "publisher": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/995768567",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the building; its last edit adds a Palantir office",
+   "opened": true
+  },
+  {
+   "title": "Annual report 2025, form 10-K",
+   "publisher": "Palantir",
+   "url": "https://investors.palantir.com/files/2025%20FY%20PLTR%2010-K.pdf",
+   "kind": "filing",
+   "date": "2026-02",
+   "supports": "Head office, offices, staff, segments, property, commitments and cloud suppliers",
+   "opened": true
+  },
+  {
+   "title": "Company facts from 10-K and 10-Q filings, Palantir Technologies",
+   "publisher": "US SEC",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001321655.json",
+   "kind": "filing",
+   "date": "2026-11",
+   "supports": "Revenue, capital spending, property and research cost",
+   "opened": true
+  },
+  {
+   "title": "Quarterly report, third quarter of 2026, form 10-Q",
+   "publisher": "Palantir",
+   "url": "https://investors.palantir.com/files/2026%20Q3%20PLTR%2010-Q.pdf",
+   "kind": "filing",
+   "date": "2026-11",
+   "supports": "Cloud contract of 5.6 billion dollars and segment revenue in 2026",
+   "opened": true
+  },
+  {
+   "title": "2024 Carbon Emissions Report",
+   "publisher": "Palantir",
+   "url": "https://www.palantir.com/assets/xrfr7uokpv1b/2atTIYqS6tm0LopBVpyLOH/e5e1f3977e04cca686fc5d554ea79cf5/FINAL_2024_Carbon_Emissions_Report.pdf",
+   "kind": "report",
+   "date": "2025",
+   "supports": "Emissions of offices and cloud; Palantir owns no data centers",
+   "opened": true
+  },
+  {
+   "title": "UK Carbon Reduction Plan",
+   "publisher": "Palantir",
+   "url": "https://www.palantir.com/assets/xrfr7uokpv1b/2LoG2KEdY8nnvgEHfF46hG/061658126cca87b7ed194104b92ecaa7/a4c3a992-6251-4955-bcbb-39f8ab57ae3d.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "UK cloud on renewable power; cloud emissions against the base year",
+   "opened": true
+  },
+  {
+   "title": "Palantir aims to help energy companies meet AI power demand",
+   "publisher": "The Register",
+   "url": "https://www.theregister.com/special-features/2025/12/04/palantir-aims-to-help-energy-companies-meet-ai-power-crunch/2369920",
+   "kind": "press",
+   "date": "2025-12",
+   "supports": "Launch of Chain Reaction and the partner CenterPoint",
+   "opened": true
+  },
+  {
+   "title": "Sovereign AI selects Accenture and Palantir",
+   "publisher": "Accenture",
+   "url": "https://newsroom.accenture.com/news/2026/sovereign-ai-selects-accenture-and-palantir-to-help-build-next-generation-ai-infrastructure-across-emea",
+   "kind": "press",
+   "date": "2026-01",
+   "supports": "Chain Reaction runs a data center program in Europe",
+   "opened": true
+  },
+  {
+   "title": "The Rubix substrate",
+   "publisher": "Palantir",
+   "url": "https://www.palantir.com/docs/foundry/architecture-center/rubix",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Kubernetes base, 48-hour node limit and supported clouds",
+   "opened": true
+  },
+  {
+   "title": "Architecture center: overview",
+   "publisher": "Palantir",
+   "url": "https://www.palantir.com/docs/foundry/architecture-center/overview",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "More than 300 services and assets in AIP and Foundry",
+   "opened": true
+  },
+  {
+   "title": "How Apollo works",
+   "publisher": "Palantir",
+   "url": "https://www.palantir.com/docs/apollo/core/how-apollo-works",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Hub, spokes, plans, constraints and agents",
+   "opened": true
+  },
+  {
+   "title": "Apollo white paper, first half of 2025",
+   "publisher": "Palantir",
+   "url": "https://www.palantir.com/assets/xrfr7uokpv1b/2gFvOhbnVSqDVQ0iMZDtLg/bdb6b7a6a02bfa9edd8f4d4716248dfb/Apollo_WP_H1_-25_VX.pdf",
+   "kind": "paper",
+   "date": "2025",
+   "supports": "Count of environments and upgrades; footer calls its data notional",
+   "opened": true
+  },
+  {
+   "title": "Multimodal data plane",
+   "publisher": "Palantir",
+   "url": "https://www.palantir.com/docs/foundry/architecture-center/multimodal-data-plane",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Iceberg tables and the Spark, Flink and single-node engines",
+   "opened": true
+  },
+  {
+   "title": "Ontology architecture: object backend",
+   "publisher": "Palantir",
+   "url": "https://www.palantir.com/docs/foundry/object-backend/overview",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Metadata service, object set service, data funnel and object storage",
+   "opened": true
+  },
+  {
+   "title": "AIP architecture",
+   "publisher": "Palantir",
+   "url": "https://www.palantir.com/docs/foundry/architecture-center/aip-architecture",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Model access rules and the size that the engine can query",
+   "opened": true
+  },
+  {
+   "title": "Foundry platform summary",
+   "publisher": "Palantir",
+   "url": "https://www.palantir.com/docs/foundry/getting-started/foundry-platform-summary-llm",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "What Foundry does and how the Ontology maps data",
+   "opened": true
+  },
+  {
+   "title": "Configure network egress",
+   "publisher": "Palantir",
+   "url": "https://www.palantir.com/docs/foundry/administration/configure-egress",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Cilium and eBPF firewall and the five policy types",
+   "opened": true
+  },
+  {
+   "title": "Private links: overview",
+   "publisher": "Palantir",
+   "url": "https://www.palantir.com/docs/foundry/private-link/overview",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Private links to the network of a customer",
+   "opened": true
+  },
+  {
+   "title": "Set up a data connection agent",
+   "publisher": "Palantir",
+   "url": "https://www.palantir.com/docs/foundry/data-connection/set-up-agent",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Agent program in the network of the customer",
+   "opened": true
+  },
+  {
+   "title": "Updates from Palantir Edge AI in space",
+   "publisher": "Palantir, on the Carahsoft site",
+   "url": "https://www.carahsoft.com/article/palantir-updates-from-edge-ai-in-space-blog-2023",
+   "kind": "blog",
+   "date": "2023",
+   "supports": "First test on a satellite: images and detections",
+   "opened": true
+  },
+  {
+   "title": "Satellogic and Palantir partnership release",
+   "publisher": "Satellogic",
+   "url": "https://investors.satellogic.com/node/6731/pdf",
+   "kind": "press",
+   "date": "2022-02",
+   "supports": "Five-year partnership and Edge AI on satellites",
+   "opened": true
+  },
+  {
+   "title": "Sovereign AI OS Reference Architecture booklet",
+   "publisher": "Palantir and NVIDIA",
+   "url": "https://assets.ctfassets.net/xrfr7uokpv1b/2fHd7wqQHlizKDiFnFHbQM/fc3d2fe6ba742a953d7bc714f3cc5e10/Palantir_NVIDIA_Operating_System_Reference_Architecture_Booklet__1_.pdf",
+   "kind": "docs",
+   "date": "2026-03",
+   "supports": "Sizes, servers, network and storage of the AI cluster design",
+   "opened": true
+  },
+  {
+   "title": "Army TITAN moves into production",
+   "publisher": "DefenseScoop",
+   "url": "https://defensescoop.com/2026/09/01/army-titan-platform-production-awards-palantir-anduril/",
+   "kind": "press",
+   "date": "2026-09",
+   "supports": "Eight TITAN systems and 192 million dollars",
+   "opened": true
+  },
+  {
+   "title": "Maven Smart System at DefenseTalks",
+   "publisher": "DefenseScoop",
+   "url": "https://defensescoop.com/2026/09/22/maven-smart-system-ai-james-mazol-cameron-stanley-defensetalks/",
+   "kind": "press",
+   "date": "2026-09",
+   "supports": "Number of Maven users, from a Pentagon official",
+   "opened": true
+  },
+  {
+   "title": "The giant data deal of the Army with Palantir",
+   "publisher": "Defense One",
+   "url": "https://www.defenseone.com/defense-systems/2025/08/armys-giant-data-deal-palantir-harbinger-service-cio/407174/",
+   "kind": "press",
+   "date": "2025-08",
+   "supports": "Army agreement: 10 years, up to 10 billion dollars",
+   "opened": true
+  },
+  {
+   "title": "Navy and Palantir unveil ShipOS",
+   "publisher": "Breaking Defense",
+   "url": "https://breakingdefense.com/2025/12/navy-palantir-unveil-shipos-in-a-bid-to-boost-nuclear-sub-production/",
+   "kind": "press",
+   "date": "2025-12",
+   "supports": "Navy contract of 448 million dollars for shipyard software",
+   "opened": true
+  },
+  {
+   "title": "Palantir organization on GitHub",
+   "publisher": "GitHub",
+   "url": "https://api.github.com/orgs/palantir",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Count of public repositories",
+   "opened": true
+  },
+  {
+   "title": "Palantir repositories by stars",
+   "publisher": "GitHub",
+   "url": "https://api.github.com/search/repositories?q=org:palantir&sort=stars&per_page=25",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Stars of Blueprint, policy-bot, Conjure and others",
+   "opened": true
+  },
+  {
+   "title": "k8s-spark-scheduler",
+   "publisher": "GitHub",
+   "url": "https://github.com/palantir/k8s-spark-scheduler",
+   "kind": "repository",
+   "date": "2023-04",
+   "supports": "Gang scheduling for Spark on Kubernetes; archived in 2023",
+   "opened": true
+  },
+  {
+   "title": "Accenture and Palantir expand their partnership",
+   "publisher": "Accenture",
+   "url": "https://newsroom.accenture.com/news/2025/accenture-and-palantir-expand-global-strategic-partnership-to-drive-ai-reinvention",
+   "kind": "press",
+   "date": "2025-12",
+   "supports": "Business group with more than 2,000 trained Accenture people",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "The electricity use in MWh is not public. The report gives only tonnes of CO2e.",
+  "The floor area of the offices is not public.",
+  "The supplier behind the cloud contract of 5.6 billion USD has no name in the filing.",
+  "The list of cloud regions and the number of servers or GPUs are not public.",
+  "Revenue for each platform (Gotham, Foundry, Apollo, AIP) is not public.",
+  "The size of Apollo is not public. A paper of 2025 prints more than 700 environments, but its footer calls all its data notional.",
+  "We found no public status page.",
+  "We found no document that says which platform is below TITAN and the Maven Smart System."
+ ]
+}

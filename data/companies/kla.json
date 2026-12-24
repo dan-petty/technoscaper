@@ -1,0 +1,1168 @@
+{
+ "id": "kla",
+ "name": "KLA",
+ "ticker": "KLAC",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "KLA head office",
+  "city": "Milpitas, California",
+  "lat": 37.4213,
+  "lon": -121.924,
+  "ref": 0,
+  "note": "One Technology Drive."
+ },
+ "summary": "KLA makes the machines that find tiny defects on wafers and measure whether a chip factory works correctly.",
+ "quirk": {
+  "text": "If a wafer were 600 kilometers wide, a 10-nanometer defect would be as big as a small coin. A KLA machine finds such coins in about an hour.",
+  "ref": 10
+ },
+ "figures": {
+  "revenue": {
+   "value": 13579476000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-06-30",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "capex": {
+   "value": 375945000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-06-30",
+   "basis": "reported",
+   "ref": 3,
+   "note": null
+  },
+  "property-net": {
+   "value": 1380550000,
+   "unit": "USD",
+   "period": "2026-06-30, end of FY2026",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "research-development": {
+   "value": 1532118000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-06-30",
+   "basis": "reported",
+   "ref": 3,
+   "note": null
+  },
+  "employees": {
+   "value": 17000,
+   "unit": "people",
+   "period": "2026-06-30",
+   "basis": "reported",
+   "ref": 1,
+   "note": "About 17,000 regular full-time employees. About 200 part-time and temporary workers are extra."
+  },
+  "electricity-total": {
+   "value": 277292,
+   "unit": "MWh/year",
+   "period": "2025",
+   "basis": "reported",
+   "ref": 4,
+   "note": "Electricity that KLA bought. Its own solar panels gave another 54.01 MWh."
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": {
+   "value": 7128618,
+   "unit": "square feet",
+   "period": "2025-06-30",
+   "basis": "reported",
+   "ref": 2,
+   "note": "Owned and leased space. The report for FY2026 does not print the floor area."
+  }
+ },
+ "components": [
+  {
+   "id": "electricity",
+   "name": "Bought electricity",
+   "layer": "energy",
+   "what": "All electricity that KLA bought in one year. More than half of it was used in the United States.",
+   "how": "The goal is 100% renewable electricity by 2030.",
+   "icon": "transformer",
+   "size": {
+    "value": 277292,
+    "unit": "MWh/year",
+    "measure": "Bought electricity, all sites",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 200820,
+     "unit": "MWh/year",
+     "measure": "Part from renewable sources",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 4
+    },
+    {
+     "value": 150236.66,
+     "unit": "MWh/year",
+     "measure": "Part used in the United States",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 4
+    },
+    {
+     "value": 47069.56,
+     "unit": "MWh/year",
+     "measure": "Part used in Singapore",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "texas-solar",
+     "why": "covers a part of it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "texas-solar",
+   "name": "Texas solar contract",
+   "layer": "energy",
+   "what": "A contract for the power of a solar project in Texas. KLA signed it in January 2025.",
+   "how": "It helps KLA to use more renewable electricity at its sites in the United States.",
+   "icon": "solar",
+   "size": {
+    "value": 128000,
+    "unit": "MWh/year",
+    "measure": "Expected electricity in one year",
+    "asOf": "2025-01",
+    "basis": "estimate",
+    "ref": 5
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    5
+   ]
+  },
+  {
+   "id": "onsite-solar",
+   "name": "Solar panels in Leuven",
+   "layer": "energy",
+   "what": "Solar panels on a KLA site in Belgium. The company planned more panels in Singapore and Newport.",
+   "how": null,
+   "icon": "solar",
+   "size": {
+    "value": 54.01,
+    "unit": "MWh/year",
+    "measure": "Electricity from own panels",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Leuven, Belgium",
+     "lat": 50.8792,
+     "lon": 4.7012,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "service-network",
+   "name": "Service network",
+   "layer": "network",
+   "what": "Teams that install, repair and tune KLA machines in chip factories. More than a quarter of all employees work in customer service.",
+   "how": "KLA has people in 18 main regions. Half of the employees are in Asia.",
+   "icon": "headset",
+   "size": {
+    "value": 57000,
+    "unit": "machines",
+    "measure": "KLA machines in use worldwide, more than",
+    "asOf": "2026-03",
+    "basis": "reported",
+    "ref": 20
+   },
+   "more": [
+    {
+     "value": 4000,
+     "unit": "sites",
+     "measure": "Customer facilities with KLA machines, more than",
+     "asOf": "2026-03",
+     "basis": "reported",
+     "ref": 20
+    },
+    {
+     "value": 3500,
+     "unit": "people",
+     "measure": "Service engineers, more than",
+     "asOf": "2026-03",
+     "basis": "reported",
+     "ref": 20
+    },
+    {
+     "value": 260000,
+     "unit": "parts",
+     "measure": "Different spare parts and assemblies, more than",
+     "asOf": "2026-03",
+     "basis": "reported",
+     "ref": 20
+    },
+    {
+     "value": 18,
+     "unit": "regions",
+     "measure": "Main regions with employees",
+     "asOf": "2026-06-30",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    20,
+    1
+   ]
+  },
+  {
+   "id": "supply-orders",
+   "name": "Orders to suppliers",
+   "layer": "network",
+   "what": "Orders for parts and services that KLA has promised to pay. They grew quickly in 2026.",
+   "how": "A few large makers stopped some types of DRAM memory chips that KLA machines need. The price went up, and KLA raised its orders to get enough of them.",
+   "icon": "pallet",
+   "size": {
+    "value": 5970000000,
+    "unit": "USD",
+    "measure": "Purchase commitments, about",
+    "asOf": "2026-06-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 8870000000,
+     "unit": "USD",
+     "measure": "Purchase commitments, about, one quarter later",
+     "asOf": "2026-09-30",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "milpitas-campus",
+   "name": "Milpitas head office",
+   "layer": "sites",
+   "what": "The head office in Silicon Valley. KLA also develops and builds machines there.",
+   "how": null,
+   "icon": "building",
+   "size": null,
+   "more": [
+    {
+     "value": 771331000,
+     "unit": "USD",
+     "measure": "Net value of land, buildings and machines in the whole United States, not only in Milpitas",
+     "asOf": "2026-06-30",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [
+    {
+     "name": "Milpitas, California",
+     "lat": 37.4213,
+     "lon": -121.924,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "ann-arbor-campus",
+   "name": "Ann Arbor campus",
+   "layer": "sites",
+   "what": "The second head office in the United States. It is home to the AI center of the company.",
+   "how": null,
+   "icon": "building",
+   "size": {
+    "value": 230000,
+    "unit": "square feet",
+    "measure": "Floor area",
+    "asOf": "2021-11",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [
+    {
+     "value": 51000,
+     "unit": "square feet",
+     "measure": "Cleanroom area",
+     "asOf": "2021-11",
+     "basis": "reported",
+     "ref": 8
+    },
+    {
+     "value": 200000000,
+     "unit": "USD",
+     "measure": "Cost",
+     "asOf": "2021-11",
+     "basis": "reported",
+     "ref": 8
+    }
+   ],
+   "places": [
+    {
+     "name": "Ann Arbor, Michigan",
+     "lat": 42.2814,
+     "lon": -83.7485,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    8
+   ]
+  },
+  {
+   "id": "singapore-factory",
+   "name": "Singapore factory",
+   "layer": "sites",
+   "what": "A factory for machines that inspect and measure wafers. The first building opened in 2024 and the second in November 2026.",
+   "how": "The first building was designed for low vibration and very clean air.",
+   "icon": "factory",
+   "size": {
+    "value": 420000,
+    "unit": "square feet",
+    "measure": "Floor area of both buildings, about",
+    "asOf": "2026-11",
+    "basis": "estimate",
+    "ref": 21
+   },
+   "more": [
+    {
+     "value": 200000,
+     "unit": "square feet",
+     "measure": "Floor area of the first building, about",
+     "asOf": "2024-10",
+     "basis": "reported",
+     "ref": 7
+    },
+    {
+     "value": 46000,
+     "unit": "square feet",
+     "measure": "Cleanroom with the cleanest air, first building",
+     "asOf": "2024-10",
+     "basis": "reported",
+     "ref": 7
+    }
+   ],
+   "places": [
+    {
+     "name": "Singapore",
+     "lat": 1.3571,
+     "lon": 103.8195,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    21,
+    7
+   ]
+  },
+  {
+   "id": "newport-factory",
+   "name": "Newport factory",
+   "layer": "sites",
+   "what": "A site in Wales for research and production. It makes the SPTS etch and coating machines.",
+   "how": null,
+   "icon": "factory",
+   "size": {
+    "value": 237000,
+    "unit": "square feet",
+    "measure": "Floor area",
+    "asOf": "2025-05",
+    "basis": "estimate",
+    "ref": 9
+   },
+   "more": [
+    {
+     "value": 138000000,
+     "unit": "USD",
+     "measure": "Cost",
+     "asOf": "2025-05",
+     "basis": "estimate",
+     "ref": 9
+    },
+    {
+     "value": 25000,
+     "unit": "square feet",
+     "measure": "Cleanroom for research",
+     "asOf": "2025-05",
+     "basis": "estimate",
+     "ref": 9
+    }
+   ],
+   "places": [
+    {
+     "name": "Newport, Wales",
+     "lat": 51.5719,
+     "lon": -2.9752,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    9,
+    1
+   ]
+  },
+  {
+   "id": "broadband-plasma",
+   "name": "Broadband plasma inspector",
+   "layer": "hardware",
+   "what": "A machine that takes pictures of a whole wafer with very bright ultraviolet light. It finds defects of less than 10 nanometers.",
+   "how": "The machine also reads the design of the chip. The design shows which places matter most.",
+   "icon": "search",
+   "size": {
+    "value": 1,
+    "unit": "hours/wafer",
+    "measure": "Time for one whole wafer, about",
+    "asOf": "2016-07",
+    "basis": "reported",
+    "ref": 11
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "plasma-light",
+     "why": "uses this light"
+    }
+   ],
+   "status": null,
+   "refs": [
+    11
+   ]
+  },
+  {
+   "id": "plasma-light",
+   "name": "Plasma light source",
+   "layer": "hardware",
+   "what": "The lamp of the inspector. A laser keeps a tiny ball of hot xenon gas bright in a glass bulb.",
+   "how": "An invisible infrared laser heats the gas. In a test, the ball was much smaller and brighter than the light of a normal arc lamp.",
+   "icon": "laser",
+   "size": {
+    "value": 6,
+    "unit": "kW",
+    "measure": "Laser power of a test lamp",
+    "asOf": "2017",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [
+    {
+     "value": 20,
+     "unit": "atm",
+     "measure": "Gas pressure in a test bulb",
+     "asOf": "2017",
+     "basis": "reported",
+     "ref": 10
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    10
+   ]
+  },
+  {
+   "id": "esl10",
+   "name": "eSL10 electron beam",
+   "layer": "hardware",
+   "what": "A machine that looks for defects with one strong electron beam. It sees defects that light cannot show.",
+   "how": "One sensor collects several types of signal in one scan. AI sorts the defects from the noise.",
+   "icon": "camera",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "broadband-plasma",
+     "why": "works together with it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12
+   ]
+  },
+  {
+   "id": "laser-scanners",
+   "name": "Puma and Surfscan",
+   "layer": "hardware",
+   "what": "Fast machines that move a laser over the wafer. Surfscan checks wafers without a pattern, and Puma checks wafers with a pattern.",
+   "how": "Factories use them in normal production, to see a problem early.",
+   "icon": "laser",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    11,
+    16
+   ]
+  },
+  {
+   "id": "mask-inspection",
+   "name": "Teron mask inspector",
+   "layer": "hardware",
+   "what": "A machine that checks the mask, the glass or mirror plate with the picture of a chip layer. A defect on the mask can spoil many chips.",
+   "how": null,
+   "icon": "search",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    13,
+    1
+   ]
+  },
+  {
+   "id": "axion-xray",
+   "name": "Axion X-ray system",
+   "layer": "hardware",
+   "what": "A machine that measures deep holes in memory chips with X-rays. The rays go through the full height of the memory layers.",
+   "how": "The machine takes pictures from many angles. Software then builds a 3D model of the hole.",
+   "icon": "camera",
+   "size": {
+    "value": 100,
+    "unit": "times deeper than wide",
+    "measure": "Shape of the holes that it can measure, or deeper",
+    "asOf": "2022-12",
+    "basis": "reported",
+    "ref": 14
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    14
+   ]
+  },
+  {
+   "id": "overlay-laser",
+   "name": "ATL overlay system",
+   "layer": "hardware",
+   "what": "A machine that measures if two chip layers lie exactly on top of each other.",
+   "how": "Its laser can change color in very small steps. This keeps the measurement exact when the layers vary.",
+   "icon": "laser",
+   "size": {
+    "value": 1,
+    "unit": "nanometers",
+    "measure": "Step size of the laser color",
+    "asOf": "2017-09",
+    "basis": "reported",
+    "ref": 13
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    13
+   ]
+  },
+  {
+   "id": "spts-tools",
+   "name": "SPTS etch and coating tools",
+   "layer": "product",
+   "what": "Machines that etch wafers or add layers. Makers of radio chips, sensors and power chips use them.",
+   "how": null,
+   "icon": "gear",
+   "size": {
+    "value": 502519000,
+    "unit": "USD/year",
+    "measure": "Revenue of these process machines, without service",
+    "asOf": "FY2026, ended 2026-06-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "newport-factory",
+     "why": "develops and builds these machines"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "analyzer-5d",
+   "name": "5D Analyzer",
+   "layer": "platform",
+   "what": "Software that collects measurements from many machines in a factory. It shows where a process starts to drift.",
+   "how": "It takes data from measuring machines and from process machines. The factory can then correct a problem at once.",
+   "icon": "chart",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "overlay-laser",
+     "why": "sends its measurements"
+    }
+   ],
+   "status": null,
+   "refs": [
+    13,
+    1
+   ]
+  },
+  {
+   "id": "klarity",
+   "name": "Klarity",
+   "layer": "platform",
+   "what": "A system that stores and compares the defects that inspection machines find. It helps a factory to see at once when defects increase.",
+   "how": null,
+   "icon": "database",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "defect-dna",
+     "why": "sends the predictions"
+    }
+   ],
+   "status": null,
+   "refs": [
+    16,
+    17,
+    1
+   ]
+  },
+  {
+   "id": "image-compare",
+   "name": "Image comparison on GPUs",
+   "layer": "platform",
+   "what": "A math function that compares two pictures very quickly. KLA helped NVIDIA to build it into the NPP library.",
+   "how": "A wafer inspector must compare a very large number of pictures. KLA also plans to use the RTX PRO 6000 processor of NVIDIA for AI.",
+   "icon": "function",
+   "size": {
+    "value": 50,
+    "unit": "times faster",
+    "measure": "Speed against older versions on normal processors",
+    "asOf": "2026-10",
+    "basis": "reported",
+    "ref": 18
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    18,
+    19
+   ]
+  },
+  {
+   "id": "wafer-pixels",
+   "name": "Pictures of a wafer",
+   "layer": "data",
+   "what": "All the picture points that an inspector makes of a wafer. The machine must check each of them for defects.",
+   "how": "It is too much data to store. KLA builds its own computers with CPUs and GPUs, and they check the pictures while the machine works.",
+   "icon": "camera",
+   "size": {
+    "value": 78000000000000,
+    "unit": "pixels/hour",
+    "measure": "Picture points that an average bright-field inspector takes",
+    "asOf": "2026-03",
+    "basis": "reported",
+    "ref": 20
+   },
+   "more": [
+    {
+     "value": 125,
+     "unit": "TB/hour",
+     "measure": "Picture data of one machine",
+     "asOf": "2026-03",
+     "basis": "reported",
+     "ref": 20
+    },
+    {
+     "value": 17000000000000,
+     "unit": "pixels/wafer",
+     "measure": "Points of 65 nanometers on one 300 mm wafer, about",
+     "asOf": "2017",
+     "basis": "reported",
+     "ref": 10
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "broadband-plasma",
+     "why": "makes these pictures"
+    }
+   ],
+   "status": null,
+   "refs": [
+    20,
+    10
+   ]
+  },
+  {
+   "id": "beam-scans",
+   "name": "Electron beam scans",
+   "layer": "data",
+   "what": "The pictures of the electron beam machine. It uses them to search a wide area or to look closely at a suspect place.",
+   "how": null,
+   "icon": "camera",
+   "size": {
+    "value": 10000000000,
+    "unit": "pixels/scan",
+    "measure": "Picture points in one scan",
+    "asOf": "2020-07",
+    "basis": "reported",
+    "ref": 12
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "esl10",
+     "why": "makes these pictures"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12
+   ]
+  },
+  {
+   "id": "defect-dna",
+   "name": "Defect DNA",
+   "layer": "data",
+   "what": "A digital fingerprint of each defect. Machine learning uses it to tell which chips may fail later in a car.",
+   "how": "The result is one risk number for each chip. The factory can then remove a risky chip before it is sold.",
+   "icon": "search",
+   "size": {
+    "value": 100,
+    "unit": "% of chips",
+    "measure": "Chips that are checked in the most important layers",
+    "asOf": "2021",
+    "basis": "reported",
+    "ref": 17
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "laser-scanners",
+     "why": "Puma sends its defect data"
+    }
+   ],
+   "status": null,
+   "refs": [
+    17,
+    16
+   ]
+  },
+  {
+   "id": "wafer-inspection",
+   "name": "Wafer inspection",
+   "layer": "product",
+   "what": "Machines that find defects on wafers. This is the largest business of KLA.",
+   "how": null,
+   "icon": "search",
+   "size": {
+    "value": 6630813000,
+    "unit": "USD/year",
+    "measure": "Revenue of wafer inspection",
+    "asOf": "FY2026, ended 2026-06-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "services",
+     "why": "machines need service later"
+    },
+    {
+     "to": "supply-orders",
+     "why": "brings parts for the machines"
+    },
+    {
+     "to": "singapore-factory",
+     "why": "builds machines"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "patterning",
+   "name": "Pattern control",
+   "layer": "product",
+   "what": "Machines that measure the size and place of the lines on a chip.",
+   "how": null,
+   "icon": "chip",
+   "size": {
+    "value": 2706763000,
+    "unit": "USD/year",
+    "measure": "Revenue of patterning",
+    "asOf": "FY2026, ended 2026-06-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "services",
+     "why": "machines need service later"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "services",
+   "name": "Services",
+   "layer": "product",
+   "what": "Repair, spare parts and support for machines at customers.",
+   "how": null,
+   "icon": "headset",
+   "size": {
+    "value": 3125939000,
+    "unit": "USD/year",
+    "measure": "Revenue of services",
+    "asOf": "FY2026, ended 2026-06-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "service-network",
+     "why": "does the work"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "board-inspection",
+   "name": "Circuit board machines",
+   "layer": "product",
+   "what": "Machines that print, check and repair circuit boards and chip packages.",
+   "how": "A laser draws the lines directly on the board, without a mask.",
+   "icon": "rack",
+   "size": {
+    "value": 460320000,
+    "unit": "USD/year",
+    "measure": "Revenue of board and component inspection, without service",
+    "asOf": "FY2026, ended 2026-06-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    15
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "TSMC",
+   "kind": "supplies",
+   "what": "Machines and service; about 19% of KLA revenue",
+   "asOf": "FY2026",
+   "ref": 1
+  },
+  {
+   "to": "nvidia",
+   "kind": "builds-with",
+   "what": "Fast image comparison and AI for inspection",
+   "asOf": "2026-10",
+   "ref": 18
+  },
+  {
+   "to": "University of Michigan",
+   "kind": "buys",
+   "what": "Engineering degrees made for KLA employees",
+   "asOf": "2026-08",
+   "ref": 1
+  },
+  {
+   "to": "Stanford University",
+   "kind": "buys",
+   "what": "Engineering degrees made for KLA employees",
+   "asOf": "2026-08",
+   "ref": 1
+  }
+ ],
+ "refs": [
+  {
+   "title": "1 Technology Drive, way 26448806",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/26448806",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the head office building",
+   "opened": true
+  },
+  {
+   "title": "Form 10-K, fiscal year 2026",
+   "publisher": "KLA",
+   "url": "https://ir.kla.com/sec-filings/annual-reports/content/0000319201-26-000027/0000319201-26-000027.pdf",
+   "kind": "filing",
+   "date": "2026-08",
+   "supports": "Revenue by product, employees, sites, property, software, customers and purchase commitments",
+   "opened": true
+  },
+  {
+   "title": "Form 10-K, fiscal year 2025",
+   "publisher": "KLA",
+   "url": "https://ir.kla.com/sec-filings/annual-reports/content/0000319201-25-000024/0000319201-25-000024.pdf",
+   "kind": "filing",
+   "date": "2025-08",
+   "supports": "Owned and leased floor area",
+   "opened": true
+  },
+  {
+   "title": "Company facts from 10-K and 10-Q filings, CIK 0000319201",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000319201.json",
+   "kind": "filing",
+   "date": "2026-10",
+   "supports": "Exact FY2026 totals; purchase commitments at the end of September 2026",
+   "opened": true
+  },
+  {
+   "title": "CDP 2026 climate answers",
+   "publisher": "KLA",
+   "url": "https://www.kla.com/wp-content/uploads/KLA-2026-CDP-Report.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Electricity, fuel and own solar power of 2025, by country",
+   "opened": true
+  },
+  {
+   "title": "Global Impact Report 2024",
+   "publisher": "KLA",
+   "url": "https://www.kla.com/wp-content/uploads/kla-global-impact-report-2024.pdf",
+   "kind": "report",
+   "date": "2025",
+   "supports": "Solar power contract in Texas and solar panels at KLA sites",
+   "opened": true
+  },
+  {
+   "title": "Goal of 100% renewable electricity",
+   "publisher": "KLA",
+   "url": "https://ir.kla.com/news-events/press-releases/detail/418/kla-announces-goal-to-use-100-renewable-electricity-across",
+   "kind": "press",
+   "date": "2021",
+   "supports": "Goal for 2030",
+   "opened": true
+  },
+  {
+   "title": "First phase of the new Singapore factory is complete",
+   "publisher": "KLA",
+   "url": "https://ir.kla.com/news-events/press-releases/detail/483/kla-completes-first-phase-of-us200-million-singapore",
+   "kind": "press",
+   "date": "2024-10",
+   "supports": "Floor area, cleanroom area and cost",
+   "opened": true
+  },
+  {
+   "title": "Second headquarters opens in Ann Arbor",
+   "publisher": "KLA",
+   "url": "https://ir.kla.com/news-events/press-releases/detail/415/kla-announces-grand-opening-of-200-million-second",
+   "kind": "press",
+   "date": "2021-11",
+   "supports": "Floor area, cleanroom, cost and AI center",
+   "opened": true
+  },
+  {
+   "title": "KLA opens a site in Newport, Wales",
+   "publisher": "Semiconductor Today",
+   "url": "https://www.semiconductor-today.com/news_items/2025/may/kla-220525.shtml",
+   "kind": "press",
+   "date": "2025-05",
+   "supports": "Floor area, cost and cleanrooms",
+   "opened": true
+  },
+  {
+   "title": "Laser-sustained plasma light sources, EUV and Soft X-Ray Source Workshop",
+   "publisher": "KLA-Tencor",
+   "url": "https://www.euvlitho.com/2017/S63.pdf",
+   "kind": "paper",
+   "date": "2017",
+   "supports": "How the light source works; pixels on a wafer; comparison with a coin",
+   "opened": true
+  },
+  {
+   "title": "Wafer inspection and review portfolio, 3900 Series",
+   "publisher": "KLA-Tencor",
+   "url": "https://ir.kla.com/news-events/press-releases/detail/121/kla-tencor-introduces-comprehensive-wafer-inspection-and",
+   "kind": "press",
+   "date": "2016-07",
+   "supports": "Defect size, scan time, Puma and Surfscan machines",
+   "opened": true
+  },
+  {
+   "title": "eSL10 electron beam inspection system",
+   "publisher": "KLA",
+   "url": "https://ir.kla.com/news-events/press-releases/detail/14/kla-introduces-breakthrough-electron-beam-defect-inspection",
+   "kind": "press",
+   "date": "2020-07",
+   "supports": "Pixels in one scan, sensor and AI",
+   "opened": true
+  },
+  {
+   "title": "Five patterning control systems",
+   "publisher": "KLA-Tencor",
+   "url": "https://ir.kla.com/news-events/press-releases/detail/95/kla-tencor-introduces-five-patterning-control-systems-for",
+   "kind": "press",
+   "date": "2017-09",
+   "supports": "Overlay laser, mask inspection and 5D Analyzer",
+   "opened": true
+  },
+  {
+   "title": "Axion T2000 X-ray metrology system",
+   "publisher": "KLA",
+   "url": "https://ir.kla.com/news-events/press-releases/detail/447/kla-launches-revolutionary-x-ray-metrology-system",
+   "kind": "press",
+   "date": "2022-12",
+   "supports": "How X-rays measure deep holes in memory chips",
+   "opened": true
+  },
+  {
+   "title": "Machines for chip package substrates",
+   "publisher": "KLA",
+   "url": "https://ir.kla.com/news-events/press-releases/detail/485/kla-unveils-comprehensive-ic-substrate-portfolio-for-a-new",
+   "kind": "press",
+   "date": "2024-10",
+   "supports": "Direct imaging, Lumina inspection and Frontline software",
+   "opened": true
+  },
+  {
+   "title": "Automotive chip inspection portfolio",
+   "publisher": "KLA",
+   "url": "https://ir.kla.com/news-events/press-releases/detail/404/kla-launches-new-portfolio-of-automotive-products-to",
+   "kind": "press",
+   "date": "2021-06",
+   "supports": "I-PAT, SPOT and Klarity",
+   "opened": true
+  },
+  {
+   "title": "I-PAT product fact sheet",
+   "publisher": "KLA",
+   "url": "https://www.kla.com/wp-content/uploads/KLA-Automotive-I-PAT-ProductFactSheet-1.pdf",
+   "kind": "docs",
+   "date": "2021",
+   "supports": "Defect DNA, machine learning and share of chips that are checked",
+   "opened": true
+  },
+  {
+   "title": "NVIDIA and semiconductor leaders advance AI across chip design and manufacturing",
+   "publisher": "NVIDIA",
+   "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-and-Semiconductor-Leaders-Advance-AI-Across-Chip-Design-and-Manufacturing-for-AI-Defined-Fabs/default.aspx",
+   "kind": "press",
+   "date": "2026-10",
+   "supports": "Image comparison function that KLA helped to make",
+   "opened": true
+  },
+  {
+   "title": "RTX PRO 6000 Blackwell Server Edition",
+   "publisher": "NVIDIA",
+   "url": "https://blogs.nvidia.com/blog/rtx-pro-6000-blackwell-server-edition/",
+   "kind": "blog",
+   "date": "2025-03",
+   "supports": "KLA plans to use this processor; joint work since 2008",
+   "opened": true
+  },
+  {
+   "title": "2026 Investor Day, transcript of all presentations",
+   "publisher": "KLA",
+   "url": "https://d1io3yog0oux5.cloudfront.net/_bad6af6a7e63229ced7915b56c3bd6e5/klatencor/db/1166/10654/file/KLA+Presentation+Transcripts+-+00+All+Presentations.pdf",
+   "kind": "report",
+   "date": "2026-03",
+   "supports": "Machines in use, service engineers, picture data and own computers",
+   "opened": true
+  },
+  {
+   "title": "KLA opens second phase of Singapore semiconductor facility",
+   "publisher": "TNGlobal",
+   "url": "https://technode.global/2026/11/20/kla-opens-second-phase-singapore-semiconductor-facility/",
+   "kind": "press",
+   "date": "2026-11",
+   "supports": "Floor area of both buildings and the opening date",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "Some machine facts come from releases of 2016, 2017 and 2020.",
+  "KLA does not publish the number or the size of its computer rooms, and it does not give their electricity use.",
+  "The filing for FY2026 does not print the floor area. The value is from June 2025.",
+  "The report does not name the solar project in Texas or its owner.",
+  "KLA names only one customer, TSMC, in its filing for FY2026."
+ ]
+}

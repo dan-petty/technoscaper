@@ -1,0 +1,2132 @@
+{
+ "id": "cisco",
+ "name": "Cisco",
+ "ticker": "CSCO",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "Cisco headquarters, Santana Row",
+  "city": "San Jose, California",
+  "lat": 37.3188,
+  "lon": -121.9494,
+  "ref": 0,
+  "note": "The legal mailing address is on West Tasman Drive."
+ },
+ "summary": "Cisco makes switches, routers, security products and meeting software; they stand on its own Silicon One chips, on contract factories and on several cloud services.",
+ "quirk": {
+  "text": "An optical plug in a port of a Cisco 8223 router can reach a data center up to 1,000 km away, at 800 gigabits per second.",
+  "ref": 21
+ },
+ "figures": {
+  "revenue": {
+   "value": 63325000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-07-25",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "capex": {
+   "value": 1410000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-07-25",
+   "basis": "reported",
+   "ref": 3,
+   "note": "Cash paid for property and equipment."
+  },
+  "property-net": {
+   "value": 2760000000,
+   "unit": "USD",
+   "period": "FY2026, ended 2026-07-25",
+   "basis": "reported",
+   "ref": 3,
+   "note": null
+  },
+  "research-development": {
+   "value": 9563000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-07-25",
+   "basis": "reported",
+   "ref": 3,
+   "note": null
+  },
+  "employees": {
+   "value": 82400,
+   "unit": "people",
+   "period": "2026-07-25",
+   "basis": "reported",
+   "ref": 2,
+   "note": "Approximate."
+  },
+  "electricity-total": {
+   "value": 1404000,
+   "unit": "MWh/year",
+   "period": "FY2025, ended 2025-07-26",
+   "basis": "reported",
+   "ref": 5,
+   "note": "Printed as 1,404 GWh. The report for fiscal 2026 is not out yet."
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": {
+   "value": 16000000,
+   "unit": "square feet",
+   "period": "2026, undated page",
+   "basis": "reported",
+   "ref": 6,
+   "note": "Approximate. Global real estate, owned and leased."
+  }
+ },
+ "components": [
+  {
+   "id": "electricity",
+   "name": "Electricity use",
+   "layer": "energy",
+   "what": "Electricity for offices, laboratories and data centers in the operations of Cisco. Cisco matches all of it with renewable supply.",
+   "how": "Most of the match comes from separate certificates, not from power contracts. The report does not split the use by laboratory, data center or office.",
+   "icon": "transformer",
+   "size": {
+    "value": 1404000,
+    "unit": "MWh/year",
+    "measure": "Electricity used in own operations (printed as 1,404 GWh)",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 967021,
+     "unit": "MWh/year",
+     "measure": "Renewable certificates bought without the power",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 5
+    },
+    {
+     "value": 1446000,
+     "unit": "MWh/year",
+     "measure": "Electricity used, one year before (printed as 1,446 GWh)",
+     "asOf": "FY2024",
+     "basis": "reported",
+     "ref": 5
+    },
+    {
+     "value": 107,
+     "unit": "GWh/year",
+     "measure": "Fuel for heat, generators, company cars and jets together",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 5
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    5
+   ]
+  },
+  {
+   "id": "power-contracts",
+   "name": "Solar and wind contracts",
+   "layer": "energy",
+   "what": "Long-term contracts for power from solar and wind parks outside Cisco sites. The campus in Bangalore gets power from a 92 MW solar and wind park.",
+   "how": "Two contracts in Texas cover 172 MW of new solar power. Cisco takes 100 MW of it, and the parks start in 2027.",
+   "icon": "solar",
+   "size": {
+    "value": 390601,
+    "unit": "MWh/year",
+    "measure": "Renewable power from off-site purchase agreements",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 181400,
+     "unit": "MWh/year",
+     "measure": "Expected yield of the park for Bangalore",
+     "asOf": "2026",
+     "basis": "estimate",
+     "ref": 7
+    },
+    {
+     "value": 92,
+     "unit": "MW",
+     "measure": "Power of the solar and wind park for Bangalore",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 7
+    },
+    {
+     "value": 100,
+     "unit": "MW",
+     "measure": "Cisco share of the new solar parks in Texas",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 7
+    }
+   ],
+   "places": [
+    {
+     "name": "Bangalore, India",
+     "lat": 12.97,
+     "lon": 77.59,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "renewable part of the use"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5,
+    7
+   ]
+  },
+  {
+   "id": "onsite-solar",
+   "name": "Solar panels on site",
+   "layer": "energy",
+   "what": "Solar panels on Cisco buildings in the United States, India and Poland.",
+   "how": null,
+   "icon": "solar",
+   "size": {
+    "value": 1219,
+    "unit": "MWh/year",
+    "measure": "Solar power made on site",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "small part of the use"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "cloudport",
+   "name": "CloudPort backbone",
+   "layer": "network",
+   "what": "The private backbone of Cisco IT. It connects the large sites of the company with each other and with public clouds.",
+   "how": "Cisco puts its own equipment in shared, carrier-neutral data centers and in its own sites. Los Angeles and New York are network hubs on the same map, not CloudPort places. Cisco runs the optical and Ethernet layers itself, with links of 1, 10 and 100 Gbps.",
+   "icon": "router",
+   "size": {
+    "value": 11,
+    "unit": "count",
+    "measure": "CloudPort places on the map (counted from the map)",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [
+    {
+     "value": 2,
+     "unit": "count",
+     "measure": "Regional network hubs on the same map (counted from the map)",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 8
+    }
+   ],
+   "places": [
+    {
+     "name": "San Jose, California",
+     "lat": 37.34,
+     "lon": -121.89,
+     "kind": "edge"
+    },
+    {
+     "name": "Los Angeles, California",
+     "lat": 34.05,
+     "lon": -118.24,
+     "kind": "edge"
+    },
+    {
+     "name": "Richardson, Texas",
+     "lat": 32.95,
+     "lon": -96.73,
+     "kind": "edge"
+    },
+    {
+     "name": "Research Triangle Park, North Carolina",
+     "lat": 35.9,
+     "lon": -78.86,
+     "kind": "edge"
+    },
+    {
+     "name": "New York City",
+     "lat": 40.71,
+     "lon": -74.01,
+     "kind": "edge"
+    },
+    {
+     "name": "London, UK",
+     "lat": 51.51,
+     "lon": -0.13,
+     "kind": "edge"
+    },
+    {
+     "name": "Amsterdam, Netherlands",
+     "lat": 52.37,
+     "lon": 4.89,
+     "kind": "edge"
+    },
+    {
+     "name": "Netanya, Israel",
+     "lat": 32.33,
+     "lon": 34.86,
+     "kind": "edge"
+    },
+    {
+     "name": "Bangalore, India",
+     "lat": 12.97,
+     "lon": 77.59,
+     "kind": "edge"
+    },
+    {
+     "name": "Singapore",
+     "lat": 1.29,
+     "lon": 103.85,
+     "kind": "edge"
+    },
+    {
+     "name": "Shanghai, China",
+     "lat": 31.23,
+     "lon": 121.47,
+     "kind": "edge"
+    },
+    {
+     "name": "Tokyo, Japan",
+     "lat": 35.68,
+     "lon": 139.69,
+     "kind": "edge"
+    },
+    {
+     "name": "Sydney, Australia",
+     "lat": -33.87,
+     "lon": 151.21,
+     "kind": "edge"
+    }
+   ],
+   "links": [
+    {
+     "to": "it-fleet",
+     "why": "reaches the private cloud"
+    }
+   ],
+   "status": null,
+   "refs": [
+    8
+   ]
+  },
+  {
+   "id": "secure-access-edge",
+   "name": "Secure Access edge",
+   "layer": "network",
+   "what": "Data centers of Cisco close to the users, for the service that checks the traffic of people outside the office. They answer DNS requests for all customers; only some customers also get the web and firewall checks there.",
+   "how": "The full set of checks runs in public cloud regions, where the documentation names AWS as the peering partner. A newer kind of edge site can do all the checks, but it is in private preview.",
+   "icon": "lock",
+   "size": {
+    "value": 47,
+    "unit": "count",
+    "measure": "Edge data centers in service, type v1 (counted from the region list)",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 9
+   },
+   "more": [
+    {
+     "value": 15,
+     "unit": "count",
+     "measure": "Newer edge data centers in private preview, type v2 (counted from the list)",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 9
+    },
+    {
+     "value": 49,
+     "unit": "count",
+     "measure": "Cities with an edge data center, previews included (counted from the list)",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 9
+    },
+    {
+     "value": 35,
+     "unit": "count",
+     "measure": "Public cloud entries in the same list (counted from the list)",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 9
+    }
+   ],
+   "places": [
+    {
+     "name": "Cape Town, South Africa",
+     "lat": -33.92,
+     "lon": 18.42,
+     "kind": "edge"
+    },
+    {
+     "name": "Johannesburg, South Africa",
+     "lat": -26.2,
+     "lon": 28.05,
+     "kind": "edge"
+    },
+    {
+     "name": "Hong Kong",
+     "lat": 22.32,
+     "lon": 114.17,
+     "kind": "edge"
+    },
+    {
+     "name": "Chennai, India",
+     "lat": 13.08,
+     "lon": 80.27,
+     "kind": "edge"
+    },
+    {
+     "name": "Mumbai, India",
+     "lat": 19.08,
+     "lon": 72.88,
+     "kind": "edge"
+    },
+    {
+     "name": "Osaka, Japan",
+     "lat": 34.69,
+     "lon": 135.5,
+     "kind": "edge"
+    },
+    {
+     "name": "Tokyo, Japan",
+     "lat": 35.68,
+     "lon": 139.69,
+     "kind": "edge"
+    },
+    {
+     "name": "Singapore",
+     "lat": 1.29,
+     "lon": 103.85,
+     "kind": "edge"
+    },
+    {
+     "name": "Seoul, South Korea",
+     "lat": 37.57,
+     "lon": 126.98,
+     "kind": "edge"
+    },
+    {
+     "name": "Prague, Czech Republic",
+     "lat": 50.08,
+     "lon": 14.44,
+     "kind": "edge"
+    },
+    {
+     "name": "Copenhagen, Denmark",
+     "lat": 55.68,
+     "lon": 12.57,
+     "kind": "edge"
+    },
+    {
+     "name": "Marseille, France",
+     "lat": 43.3,
+     "lon": 5.37,
+     "kind": "edge"
+    },
+    {
+     "name": "Paris, France",
+     "lat": 48.86,
+     "lon": 2.35,
+     "kind": "edge"
+    },
+    {
+     "name": "Dusseldorf, Germany",
+     "lat": 51.23,
+     "lon": 6.78,
+     "kind": "edge"
+    },
+    {
+     "name": "Frankfurt, Germany",
+     "lat": 50.11,
+     "lon": 8.68,
+     "kind": "edge"
+    },
+    {
+     "name": "Dublin, Ireland",
+     "lat": 53.35,
+     "lon": -6.26,
+     "kind": "edge"
+    },
+    {
+     "name": "Milan, Italy",
+     "lat": 45.46,
+     "lon": 9.19,
+     "kind": "edge"
+    },
+    {
+     "name": "Amsterdam, Netherlands",
+     "lat": 52.37,
+     "lon": 4.89,
+     "kind": "edge"
+    },
+    {
+     "name": "Warsaw, Poland",
+     "lat": 52.23,
+     "lon": 21.01,
+     "kind": "edge"
+    },
+    {
+     "name": "Bucharest, Romania",
+     "lat": 44.43,
+     "lon": 26.1,
+     "kind": "edge"
+    },
+    {
+     "name": "Madrid, Spain",
+     "lat": 40.42,
+     "lon": -3.7,
+     "kind": "edge"
+    },
+    {
+     "name": "Stockholm, Sweden",
+     "lat": 59.33,
+     "lon": 18.07,
+     "kind": "edge"
+    },
+    {
+     "name": "London, UK",
+     "lat": 51.51,
+     "lon": -0.13,
+     "kind": "edge"
+    },
+    {
+     "name": "Manchester, UK",
+     "lat": 53.48,
+     "lon": -2.24,
+     "kind": "edge"
+    },
+    {
+     "name": "Rio de Janeiro, Brazil",
+     "lat": -22.91,
+     "lon": -43.17,
+     "kind": "edge"
+    },
+    {
+     "name": "Sao Paulo, Brazil",
+     "lat": -23.55,
+     "lon": -46.63,
+     "kind": "edge"
+    },
+    {
+     "name": "Queretaro, Mexico",
+     "lat": 20.59,
+     "lon": -100.39,
+     "kind": "edge"
+    },
+    {
+     "name": "Tel Aviv, Israel",
+     "lat": 32.09,
+     "lon": 34.78,
+     "kind": "edge"
+    },
+    {
+     "name": "Jeddah, Saudi Arabia",
+     "lat": 21.49,
+     "lon": 39.19,
+     "kind": "edge"
+    },
+    {
+     "name": "Riyadh, Saudi Arabia",
+     "lat": 24.71,
+     "lon": 46.68,
+     "kind": "edge"
+    },
+    {
+     "name": "Dubai, UAE",
+     "lat": 25.2,
+     "lon": 55.27,
+     "kind": "edge"
+    },
+    {
+     "name": "Toronto, Canada",
+     "lat": 43.65,
+     "lon": -79.38,
+     "kind": "edge"
+    },
+    {
+     "name": "Vancouver, Canada",
+     "lat": 49.28,
+     "lon": -123.12,
+     "kind": "edge"
+    },
+    {
+     "name": "Ashburn, Virginia",
+     "lat": 39.04,
+     "lon": -77.49,
+     "kind": "edge"
+    },
+    {
+     "name": "Atlanta, Georgia",
+     "lat": 33.75,
+     "lon": -84.39,
+     "kind": "edge"
+    },
+    {
+     "name": "Boston, Massachusetts",
+     "lat": 42.36,
+     "lon": -71.06,
+     "kind": "edge"
+    },
+    {
+     "name": "Chicago, Illinois",
+     "lat": 41.88,
+     "lon": -87.63,
+     "kind": "edge"
+    },
+    {
+     "name": "Dallas, Texas",
+     "lat": 32.78,
+     "lon": -96.8,
+     "kind": "edge"
+    },
+    {
+     "name": "Denver, Colorado",
+     "lat": 39.74,
+     "lon": -104.99,
+     "kind": "edge"
+    },
+    {
+     "name": "Los Angeles, California",
+     "lat": 34.05,
+     "lon": -118.24,
+     "kind": "edge"
+    },
+    {
+     "name": "Miami, Florida",
+     "lat": 25.76,
+     "lon": -80.19,
+     "kind": "edge"
+    },
+    {
+     "name": "Minneapolis, Minnesota",
+     "lat": 44.98,
+     "lon": -93.27,
+     "kind": "edge"
+    },
+    {
+     "name": "New York City",
+     "lat": 40.71,
+     "lon": -74.01,
+     "kind": "edge"
+    },
+    {
+     "name": "Reston, Virginia",
+     "lat": 38.96,
+     "lon": -77.36,
+     "kind": "edge"
+    },
+    {
+     "name": "San Jose, California",
+     "lat": 37.34,
+     "lon": -121.89,
+     "kind": "edge"
+    },
+    {
+     "name": "Seattle, Washington",
+     "lat": 47.61,
+     "lon": -122.33,
+     "kind": "edge"
+    },
+    {
+     "name": "Melbourne, Australia",
+     "lat": -37.81,
+     "lon": 144.96,
+     "kind": "edge"
+    },
+    {
+     "name": "Sydney, Australia",
+     "lat": -33.87,
+     "lon": 151.21,
+     "kind": "edge"
+    },
+    {
+     "name": "Auckland, New Zealand",
+     "lat": -36.85,
+     "lon": 174.76,
+     "kind": "edge"
+    }
+   ],
+   "links": [],
+   "status": {
+    "url": "https://status.sse.cisco.com/api/v2/summary.json",
+    "format": "json",
+    "covers": "State of each cloud region of Secure Access",
+    "cors": true
+   },
+   "refs": [
+    9,
+    10
+   ]
+  },
+  {
+   "id": "thousandeyes-agents",
+   "name": "ThousandEyes cloud agents",
+   "layer": "network",
+   "what": "Test computers all over the world that measure how well the internet and cloud services work from their place.",
+   "how": "ThousandEyes maintains the agents. They connect to internet providers of all sizes and to regional data centers of large clouds.",
+   "icon": "globe",
+   "size": {
+    "value": 200,
+    "unit": "count",
+    "measure": "Cities with a cloud agent (more than)",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 11
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": {
+    "url": "https://status.thousandeyes.com/api/v2/summary.json",
+    "format": "json",
+    "covers": "State of the platform and of the agents by region",
+    "cors": true
+   },
+   "refs": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "real-estate",
+   "name": "Offices and laboratories",
+   "layer": "sites",
+   "what": "All offices, laboratories and data centers of Cisco. The company owns sites near San Jose, in North Carolina and in Texas, and leases many others.",
+   "how": "The main offices are in San Jose, Amsterdam and Singapore. The campus in Bangalore is the largest one outside the United States.",
+   "icon": "building",
+   "size": {
+    "value": 16000000,
+    "unit": "square feet",
+    "measure": "Global real estate (about)",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [
+    {
+     "value": 3300000,
+     "unit": "square feet",
+     "measure": "Floor area with a green building certificate",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 6
+    },
+    {
+     "value": 45,
+     "unit": "count",
+     "measure": "Sites with a green building certificate",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 6
+    }
+   ],
+   "places": [
+    {
+     "name": "San Jose, California",
+     "lat": 37.34,
+     "lon": -121.89,
+     "kind": "office"
+    },
+    {
+     "name": "Research Triangle Park, North Carolina",
+     "lat": 35.9,
+     "lon": -78.86,
+     "kind": "office"
+    },
+    {
+     "name": "Richardson, Texas",
+     "lat": 32.95,
+     "lon": -96.73,
+     "kind": "office"
+    },
+    {
+     "name": "Amsterdam, Netherlands",
+     "lat": 52.37,
+     "lon": 4.89,
+     "kind": "office"
+    },
+    {
+     "name": "Singapore",
+     "lat": 1.29,
+     "lon": 103.85,
+     "kind": "office"
+    },
+    {
+     "name": "Bangalore, India",
+     "lat": 12.97,
+     "lon": 77.59,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "power for the buildings"
+    },
+    {
+     "to": "onsite-solar",
+     "why": "panels on some buildings"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6,
+    2,
+    7,
+    1
+   ]
+  },
+  {
+   "id": "webex-data-centers",
+   "name": "Webex data centers",
+   "layer": "sites",
+   "what": "Data centers that carry the video and sound of Webex meetings.",
+   "how": "Most of the media runs in Cisco data centers. Messages run on AWS, and a bridge to Microsoft Teams runs on Azure. Webex also lists seven internet entry points, some of them in the same cities.",
+   "icon": "datahall",
+   "size": {
+    "value": 16,
+    "unit": "count",
+    "measure": "Data center places of Webex Meetings",
+    "asOf": "2026-02",
+    "basis": "reported",
+    "ref": 13
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Toronto, Canada",
+     "lat": 43.65,
+     "lon": -79.38,
+     "kind": "region"
+    },
+    {
+     "name": "Montreal, Canada",
+     "lat": 45.5,
+     "lon": -73.57,
+     "kind": "region"
+    },
+    {
+     "name": "Amsterdam, Netherlands",
+     "lat": 52.37,
+     "lon": 4.89,
+     "kind": "region"
+    },
+    {
+     "name": "London, UK",
+     "lat": 51.51,
+     "lon": -0.13,
+     "kind": "region"
+    },
+    {
+     "name": "Frankfurt, Germany",
+     "lat": 50.11,
+     "lon": 8.68,
+     "kind": "region"
+    },
+    {
+     "name": "Bangalore, India",
+     "lat": 12.97,
+     "lon": 77.59,
+     "kind": "region"
+    },
+    {
+     "name": "Singapore",
+     "lat": 1.29,
+     "lon": 103.85,
+     "kind": "region"
+    },
+    {
+     "name": "Sydney, Australia",
+     "lat": -33.87,
+     "lon": 151.21,
+     "kind": "region"
+    },
+    {
+     "name": "Melbourne, Australia",
+     "lat": -37.81,
+     "lon": 144.96,
+     "kind": "region"
+    },
+    {
+     "name": "Tokyo, Japan",
+     "lat": 35.68,
+     "lon": 139.69,
+     "kind": "region"
+    },
+    {
+     "name": "Jeddah, Saudi Arabia",
+     "lat": 21.49,
+     "lon": 39.19,
+     "kind": "region"
+    },
+    {
+     "name": "Riyadh, Saudi Arabia",
+     "lat": 24.71,
+     "lon": 46.68,
+     "kind": "region"
+    },
+    {
+     "name": "New York City",
+     "lat": 40.71,
+     "lon": -74.01,
+     "kind": "region"
+    },
+    {
+     "name": "California",
+     "lat": 36.78,
+     "lon": -119.42,
+     "kind": "region"
+    },
+    {
+     "name": "Texas",
+     "lat": 31.0,
+     "lon": -99.0,
+     "kind": "region"
+    },
+    {
+     "name": "Virginia",
+     "lat": 37.5,
+     "lon": -78.7,
+     "kind": "region"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    13,
+    14
+   ]
+  },
+  {
+   "id": "contract-factories",
+   "name": "Contract factories",
+   "layer": "sites",
+   "what": "Independent companies build the hardware of Cisco. They assemble circuit boards and products, test them and repair them.",
+   "how": "Cisco orders parts long before it needs them. The promised purchases more than doubled in one year. The annual report does not name the factories.",
+   "icon": "factory",
+   "size": {
+    "value": 17165000000,
+    "unit": "USD",
+    "measure": "Promised purchases of inventory",
+    "asOf": "2026-07-25",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 7599000000,
+     "unit": "USD",
+     "measure": "Promised purchases of inventory, one year before",
+     "asOf": "2025-07-26",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 5694000000,
+     "unit": "USD",
+     "measure": "Inventory",
+     "asOf": "2026-07-25",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "silicon-one",
+   "name": "Silicon One chips",
+   "layer": "hardware",
+   "what": "The network chips that Cisco designs. One basic design covers switches, routers and the fabric between line cards.",
+   "how": "The packet part of the chip runs P4 programs, so new functions do not need a new chip. The design started with the purchase of Leaba in 2016. The G200 is a 5 nm chip with serial links that Cisco developed itself. In 2021 Cisco said that Meta uses an older chip of the family in its own Wedge400C switch.",
+   "icon": "chip",
+   "size": {
+    "value": 102.4,
+    "unit": "Tbps",
+    "measure": "Switching capacity of the G300 chip, announced in February 2026",
+    "asOf": "2026-02",
+    "basis": "reported",
+    "ref": 17
+   },
+   "more": [
+    {
+     "value": 51.2,
+     "unit": "Tbps",
+     "measure": "Capacity of the G200 and of the P200 chip",
+     "asOf": "2026-02",
+     "basis": "reported",
+     "ref": 20
+    },
+    {
+     "value": 144,
+     "unit": "MB",
+     "measure": "Shared packet buffer on the P200 chip",
+     "asOf": "2026-02",
+     "basis": "reported",
+     "ref": 20
+    },
+    {
+     "value": 16,
+     "unit": "GB",
+     "measure": "Extra packet memory in the P200 package",
+     "asOf": "2026-02",
+     "basis": "reported",
+     "ref": 20
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    17,
+    18,
+    19,
+    20,
+    42
+   ]
+  },
+  {
+   "id": "nexus-9000",
+   "name": "Nexus 9000 switches",
+   "layer": "hardware",
+   "what": "Switches for data centers and AI clusters. A smart model can also inspect traffic like a firewall, inside the switch.",
+   "how": "In February 2026 Cisco announced models with the G300 chip, some of them fully liquid-cooled. One such system has the bandwidth of six older ones. The smart model has a 4.8 Tbps Silicon One chip and four AMD data processors.",
+   "icon": "rack",
+   "size": {
+    "value": 102.4,
+    "unit": "Tbps",
+    "measure": "Capacity of a system with the G300 chip",
+    "asOf": "2026-02",
+    "basis": "reported",
+    "ref": 17
+   },
+   "more": [
+    {
+     "value": 4.8,
+     "unit": "Tbps",
+     "measure": "Switching capacity of the smart switch",
+     "asOf": "2025-06",
+     "basis": "reported",
+     "ref": 22
+    },
+    {
+     "value": 800,
+     "unit": "Gbps",
+     "measure": "Traffic that the smart switch can inspect",
+     "asOf": "2025-06",
+     "basis": "reported",
+     "ref": 22
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "silicon-one",
+     "why": "switch chip"
+    }
+   ],
+   "status": null,
+   "refs": [
+    17,
+    20,
+    22,
+    39
+   ]
+  },
+  {
+   "id": "routers-8000",
+   "name": "8000 series routers",
+   "layer": "hardware",
+   "what": "Routers for telecom networks and for links between AI data centers. The 8223 connects clusters that are far apart.",
+   "how": "The 8223 is three rack units high and has 64 ports of 800 Gbps. The P200 chip holds back bursts of traffic in a deep buffer.",
+   "icon": "router",
+   "size": {
+    "value": 51.2,
+    "unit": "Tbps",
+    "measure": "Capacity of the 8223 router",
+    "asOf": "2025-10",
+    "basis": "reported",
+    "ref": 21
+   },
+   "more": [
+    {
+     "value": 64,
+     "unit": "count",
+     "measure": "Ports of 800 Gbps in one 8223",
+     "asOf": "2025-10",
+     "basis": "reported",
+     "ref": 21
+    },
+    {
+     "value": 1000,
+     "unit": "km",
+     "measure": "Reach with 800 Gbps coherent optics (up to)",
+     "asOf": "2025-10",
+     "basis": "reported",
+     "ref": 21
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "silicon-one",
+     "why": "P200 chip"
+    },
+    {
+     "to": "acacia-optics",
+     "why": "800G coherent modules"
+    }
+   ],
+   "status": null,
+   "refs": [
+    21,
+    17
+   ]
+  },
+  {
+   "id": "acacia-optics",
+   "name": "Acacia coherent optics",
+   "layer": "hardware",
+   "what": "Small plug-in modules that send light over long distances. They plug into a normal port of a switch or router.",
+   "how": "Acacia stacks silicon parts in the module (3D siliconization). The 800 Gbps modules use Delphi, its ninth generation of signal processors.",
+   "icon": "laser",
+   "size": {
+    "value": 500000,
+    "unit": "count",
+    "measure": "400G coherent ports shipped (about)",
+    "asOf": "2025-06",
+    "basis": "reported",
+    "ref": 23
+   },
+   "more": [
+    {
+     "value": 750000,
+     "unit": "count",
+     "measure": "400G coherent ports shipped (about)",
+     "asOf": "2026-03",
+     "basis": "estimate",
+     "ref": 24
+    },
+    {
+     "value": 25000,
+     "unit": "count",
+     "measure": "800G coherent ports shipped (about)",
+     "asOf": "2026-03",
+     "basis": "estimate",
+     "ref": 24
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    23,
+    25,
+    24
+   ]
+  },
+  {
+   "id": "it-fleet",
+   "name": "Cisco IT server fleet",
+   "layer": "hardware",
+   "what": "The servers, switches and storage that run the company itself.",
+   "how": "The servers are Cisco UCS machines. Cisco IT also counts about 56,500 virtual machines.",
+   "icon": "server",
+   "size": {
+    "value": 11351,
+    "unit": "count",
+    "measure": "UCS servers in Cisco IT",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 16
+   },
+   "more": [
+    {
+     "value": 56508,
+     "unit": "count",
+     "measure": "Virtual machines in Cisco IT",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 16
+    },
+    {
+     "value": 5631,
+     "unit": "count",
+     "measure": "Office network switches in Cisco IT",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 16
+    },
+    {
+     "value": 1890,
+     "unit": "count",
+     "measure": "Routers in Cisco IT",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 16
+    },
+    {
+     "value": 156.5,
+     "unit": "PB",
+     "measure": "Usable storage in Cisco IT",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 16
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    16
+   ]
+  },
+  {
+   "id": "ebpf-agents",
+   "name": "Cilium and Tetragon",
+   "layer": "platform",
+   "what": "Open-source software that connects and watches containers from inside the Linux kernel. Hypershield, a security product of Cisco, builds on it.",
+   "how": "Small checked programs (eBPF) run in the kernel, so applications do not change. Cisco got the makers with the purchase of Isovalent in 2024. The Hypershield agent, Tesseract, uses Tetragon.",
+   "icon": "code",
+   "size": null,
+   "more": [
+    {
+     "value": 26056,
+     "unit": "count",
+     "measure": "GitHub stars of Cilium",
+     "asOf": "2026-12-24",
+     "basis": "reported",
+     "ref": 27
+    },
+    {
+     "value": 5337,
+     "unit": "count",
+     "measure": "GitHub stars of Tetragon",
+     "asOf": "2026-12-24",
+     "basis": "reported",
+     "ref": 28
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    26,
+    27,
+    28,
+    22
+   ]
+  },
+  {
+   "id": "splunk-cloud",
+   "name": "Splunk Cloud Platform",
+   "layer": "platform",
+   "what": "A service that stores and searches the logs and metrics of customers.",
+   "how": "Splunk runs it in the public clouds of others: 19 AWS regions, 8 Google Cloud regions and 4 Azure regions. All indexes use SmartStore, the storage layer of Splunk for cloud storage.",
+   "icon": "search",
+   "size": {
+    "value": 31,
+    "unit": "count",
+    "measure": "Cloud regions for new customers, both service types (counted from the list)",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 29
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "London, UK",
+     "lat": 51.51,
+     "lon": -0.13,
+     "kind": "region"
+    },
+    {
+     "name": "Dublin, Ireland",
+     "lat": 53.35,
+     "lon": -6.26,
+     "kind": "region"
+    },
+    {
+     "name": "Frankfurt, Germany",
+     "lat": 50.11,
+     "lon": 8.68,
+     "kind": "region"
+    },
+    {
+     "name": "Milan, Italy",
+     "lat": 45.46,
+     "lon": 9.19,
+     "kind": "region"
+    },
+    {
+     "name": "Paris, France",
+     "lat": 48.86,
+     "lon": 2.35,
+     "kind": "region"
+    },
+    {
+     "name": "Mumbai, India",
+     "lat": 19.08,
+     "lon": 72.88,
+     "kind": "region"
+    },
+    {
+     "name": "Seoul, South Korea",
+     "lat": 37.57,
+     "lon": 126.98,
+     "kind": "region"
+    },
+    {
+     "name": "Singapore",
+     "lat": 1.29,
+     "lon": 103.85,
+     "kind": "region"
+    },
+    {
+     "name": "Sydney, Australia",
+     "lat": -33.87,
+     "lon": 151.21,
+     "kind": "region"
+    },
+    {
+     "name": "Tokyo, Japan",
+     "lat": 35.68,
+     "lon": 139.69,
+     "kind": "region"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    29
+   ]
+  },
+  {
+   "id": "meraki-cloud",
+   "name": "Meraki cloud",
+   "layer": "platform",
+   "what": "The cloud service that manages the network equipment of Meraki customers.",
+   "how": "Each region is a separate environment with at least two data centers in different places. Customers share the computers of a region, but their data stays apart.",
+   "icon": "cloud",
+   "size": {
+    "value": 7,
+    "unit": "count",
+    "measure": "Active cloud regions in the table (counted; North and South America are one)",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 30
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": {
+    "url": "https://status.meraki.net/api/v2/summary.json",
+    "format": "json",
+    "covers": "State of the dashboard and services in each region",
+    "cors": true
+   },
+   "refs": [
+    30,
+    31
+   ]
+  },
+  {
+   "id": "talos-telemetry",
+   "name": "Talos security events",
+   "layer": "data",
+   "what": "Talos is the threat research team of Cisco. It analyzes security events from Cisco products and finds new weak points in software.",
+   "how": "Models trained on the methods of the team sort the events. SnortML uses neural networks instead of fixed signatures. Its open-source tools include the ClamAV malware scanner; the Snort 3 engine is open source too.",
+   "icon": "shield",
+   "size": {
+    "value": 886000000000,
+    "unit": "events/day",
+    "measure": "Security events that Talos analyzes (up to)",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 32
+   },
+   "more": [
+    {
+     "value": 200,
+     "unit": "count",
+     "measure": "New weak points found and reported (more than)",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 32
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    32,
+    33,
+    34
+   ]
+  },
+  {
+   "id": "foundation-sec",
+   "name": "Foundation-Sec-8B",
+   "layer": "data",
+   "what": "An open language model for security work, for example for reports about weak points.",
+   "how": "Cisco took Llama 3.1 8B from Meta and trained it on about 5.1 billion tokens of public security text. The license is Apache 2.0.",
+   "icon": "model",
+   "size": {
+    "value": 8000000000,
+    "unit": "parameters",
+    "measure": "Size of the model",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 35
+   },
+   "more": [
+    {
+     "value": 5100000000,
+     "unit": "tokens",
+     "measure": "Security text used for training (about)",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 35
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    35
+   ]
+  },
+  {
+   "id": "time-series-model",
+   "name": "Time Series Model",
+   "layer": "data",
+   "what": "An open model that predicts how a metric will go on, for example the load of a server.",
+   "how": "Cisco trained it from zero. About 68% of the training data is metrics from inside Splunk Observability Cloud. Version 1.0 has 25 layers, half as many as the version before. A newer version, 1.5, is out.",
+   "icon": "chart",
+   "size": {
+    "value": 250000000,
+    "unit": "parameters",
+    "measure": "Size of version 1.0 of the model",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 36
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "observability",
+     "why": "learned from Splunk metrics"
+    }
+   ],
+   "status": null,
+   "refs": [
+    36
+   ]
+  },
+  {
+   "id": "networking",
+   "name": "Networking",
+   "layer": "product",
+   "what": "Switches, routers, wireless equipment and servers. This is more than half of the revenue.",
+   "how": "Large cloud companies buy more of it for AI. Cisco expects 9 billion USD from them for AI systems in fiscal 2027.",
+   "icon": "router",
+   "size": {
+    "value": 34668000000,
+    "unit": "USD/year",
+    "measure": "Revenue from networking products",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 28304000000,
+     "unit": "USD/year",
+     "measure": "Revenue from networking products, one year before",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 9000000000,
+     "unit": "USD/year",
+     "measure": "Expected AI revenue from large cloud companies",
+     "asOf": "FY2027",
+     "basis": "estimate",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "silicon-one",
+     "why": "own chips"
+    },
+    {
+     "to": "nexus-9000",
+     "why": "data center switches"
+    },
+    {
+     "to": "routers-8000",
+     "why": "routers"
+    },
+    {
+     "to": "acacia-optics",
+     "why": "optical modules"
+    },
+    {
+     "to": "meraki-cloud",
+     "why": "manages Meraki equipment"
+    },
+    {
+     "to": "contract-factories",
+     "why": "build the hardware"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "services",
+   "name": "Services",
+   "layer": "product",
+   "what": "Technical support, updates, advice and training for the products.",
+   "how": null,
+   "icon": "gear",
+   "size": {
+    "value": 15030000000,
+    "unit": "USD/year",
+    "measure": "Revenue from services",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "security",
+   "name": "Security",
+   "layer": "product",
+   "what": "Firewalls, access control and threat protection. Duo checks the identity of a user with a second factor.",
+   "how": "Duo runs as many separate deployments. The status page shows the state of each one.",
+   "icon": "lock",
+   "size": {
+    "value": 8232000000,
+    "unit": "USD/year",
+    "measure": "Revenue from security products",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 80,
+     "unit": "count",
+     "measure": "Numbered Duo deployments on the status page (counted)",
+     "asOf": "2026-12-24",
+     "basis": "reported",
+     "ref": 37
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "talos-telemetry",
+     "why": "threat information"
+    },
+    {
+     "to": "secure-access-edge",
+     "why": "checks remote traffic"
+    },
+    {
+     "to": "ebpf-agents",
+     "why": "Hypershield agent"
+    }
+   ],
+   "status": {
+    "url": "https://status.duo.com/api/v2/summary.json",
+    "format": "json",
+    "covers": "State of each Duo deployment",
+    "cors": true
+   },
+   "refs": [
+    2,
+    37,
+    26
+   ]
+  },
+  {
+   "id": "collaboration",
+   "name": "Webex collaboration",
+   "layer": "product",
+   "what": "Meetings, calls, messages and the devices for meeting rooms.",
+   "how": null,
+   "icon": "video",
+   "size": {
+    "value": 4300000000,
+    "unit": "USD/year",
+    "measure": "Revenue from collaboration products",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "webex-data-centers",
+     "why": "meetings run there"
+    }
+   ],
+   "status": {
+    "url": "https://status.webex.com/index.json",
+    "format": "json",
+    "covers": "State of the Webex services",
+    "cors": false
+   },
+   "refs": [
+    2,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "observability",
+   "name": "Observability",
+   "layer": "product",
+   "what": "Tools that show how applications, systems and networks behave. The main parts are Splunk and AppDynamics.",
+   "how": null,
+   "icon": "chart",
+   "size": {
+    "value": 1095000000,
+    "unit": "USD/year",
+    "measure": "Revenue from observability products",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "thousandeyes-agents",
+     "why": "network tests"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "nvidia",
+   "kind": "builds-with",
+   "what": "N9100 switches use NVIDIA Spectrum-X chips",
+   "asOf": "2026",
+   "ref": 38
+  },
+  {
+   "to": "amd",
+   "kind": "buys",
+   "what": "Data processors in the smart switches",
+   "asOf": "2025",
+   "ref": 22
+  },
+  {
+   "to": "HUMAIN",
+   "kind": "builds-with",
+   "what": "Planned joint venture for AI data centers",
+   "asOf": "2025",
+   "ref": 41
+  },
+  {
+   "to": "Supermicro",
+   "kind": "buys",
+   "what": "Rack-scale AI servers that Cisco sells",
+   "asOf": "2026",
+   "ref": 40
+  },
+  {
+   "to": "microsoft",
+   "kind": "supplies",
+   "what": "Silicon One chips in its network",
+   "asOf": "2025",
+   "ref": 21
+  },
+  {
+   "to": "meta",
+   "kind": "supplies",
+   "what": "Silicon One chips and the 8501 switch",
+   "asOf": "2024",
+   "ref": 43
+  },
+  {
+   "to": "Alibaba",
+   "kind": "supplies",
+   "what": "P200 chip, planned for data center links",
+   "asOf": "2025",
+   "ref": 21
+  },
+  {
+   "to": "amazon",
+   "kind": "runs-on",
+   "what": "Webex messages and Splunk Cloud",
+   "asOf": "2026",
+   "ref": 14
+  },
+  {
+   "to": "alphabet",
+   "kind": "runs-on",
+   "what": "Splunk Cloud regions on Google Cloud",
+   "asOf": "2026",
+   "ref": 29
+  }
+ ],
+ "refs": [
+  {
+   "title": "Cisco, San Jose (node 12121209447)",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/node/12121209447",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the head office",
+   "opened": true
+  },
+  {
+   "title": "Contact Cisco",
+   "publisher": "Cisco",
+   "url": "https://www.cisco.com/site/us/en/about/contact-cisco/index.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Corporate headquarters and separate legal mailing address",
+   "opened": true
+  },
+  {
+   "title": "Cisco Form 10-K for fiscal year 2026",
+   "publisher": "Cisco / SEC",
+   "url": "https://s21.q4cdn.com/812015656/files/doc_financials/2026/q4/028fbac9-c5ba-409b-83ce-dfee9c17fdbc.pdf",
+   "kind": "filing",
+   "date": "2026-09",
+   "supports": "Revenue by product, employees, purchase commitments, contract manufacturers, places",
+   "opened": true
+  },
+  {
+   "title": "Cisco company facts, XBRL data of the annual report",
+   "publisher": "SEC",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000858877.json",
+   "kind": "filing",
+   "date": "2026-09",
+   "supports": "Capital spending, property net, research cost for fiscal 2026",
+   "opened": true
+  },
+  {
+   "title": "Cisco reports first quarter earnings, fiscal 2027",
+   "publisher": "Cisco",
+   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m11/cisco-reports-first-quarter-earnings.html",
+   "kind": "press",
+   "date": "2026-11",
+   "supports": "Expected AI infrastructure revenue from hyperscalers in fiscal 2027",
+   "opened": true
+  },
+  {
+   "title": "Purpose Reporting Hub: data and assurance",
+   "publisher": "Cisco",
+   "url": "https://www.cisco.com/c/m/en_us/about/purpose/reporting-hub/governance/data-and-assurance.html",
+   "kind": "report",
+   "date": "2025",
+   "supports": "Electricity, fuel and renewable contracts, fiscal 2025",
+   "opened": true
+  },
+  {
+   "title": "Purpose Reporting Hub: clean energy",
+   "publisher": "Cisco",
+   "url": "https://www.cisco.com/c/m/en_us/about/purpose/reporting-hub/energy-and-sustainability/clean-energy.html",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Global real estate, on-site solar, certified buildings",
+   "opened": true
+  },
+  {
+   "title": "How we are building a cleaner, more efficient energy supply",
+   "publisher": "Cisco",
+   "url": "https://blogs.cisco.com/our-corporate-purpose/how-were-building-a-cleaner-more-efficient-energy-supply-fy25-purpose-report",
+   "kind": "blog",
+   "date": "2026-04",
+   "supports": "Solar and wind contracts in India and Texas",
+   "opened": true
+  },
+  {
+   "title": "Cisco IT and its network (session BRKCOC-2040)",
+   "publisher": "Cisco Live",
+   "url": "https://www.ciscolive.com/c/dam/r/ciscolive/emea/docs/2025/pdf/BRKCOC-2040.pdf",
+   "kind": "docs",
+   "date": "2025-02",
+   "supports": "CloudPort backbone, its places, links and cloud connections",
+   "opened": true
+  },
+  {
+   "title": "Secure Access regions",
+   "publisher": "Cisco",
+   "url": "https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/regions-intro/secure-access-regions.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Edge data centers and cloud regions of Secure Access",
+   "opened": true
+  },
+  {
+   "title": "Cisco Secure Access service status, feed",
+   "publisher": "Cisco",
+   "url": "https://status.sse.cisco.com/api/v2/summary.json",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "Live state of the Secure Access regions",
+   "opened": true
+  },
+  {
+   "title": "Cloud Agents",
+   "publisher": "Cisco ThousandEyes",
+   "url": "https://docs.thousandeyes.com/product-documentation/global-vantage-points/cloud-agents",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Agents in over 200 cities and the networks they use",
+   "opened": true
+  },
+  {
+   "title": "ThousandEyes status, feed",
+   "publisher": "Cisco ThousandEyes",
+   "url": "https://status.thousandeyes.com/api/v2/summary.json",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "Live state of the ThousandEyes platform and agents",
+   "opened": true
+  },
+  {
+   "title": "Where are the Webex data centers and iPOP locations?",
+   "publisher": "Cisco Webex",
+   "url": "https://help.webex.com/en-us/article/WBX28754/Where-are-the-Webex-Data-Centers-and-iPOP-Locations",
+   "kind": "docs",
+   "date": "2026-02",
+   "supports": "Places of the Webex Meetings data centers",
+   "opened": true
+  },
+  {
+   "title": "Network requirements for Webex services",
+   "publisher": "Cisco Webex",
+   "url": "https://help.webex.com/en-us/article/WBX000028782/Network-Requirements-for-Webex-Services",
+   "kind": "docs",
+   "date": "2026-11",
+   "supports": "Webex data centers, messaging on AWS, media on Azure",
+   "opened": true
+  },
+  {
+   "title": "Webex status, feed",
+   "publisher": "Cisco Webex",
+   "url": "https://status.webex.com/index.json",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "Live state of the Webex services",
+   "opened": true
+  },
+  {
+   "title": "Observability at Cisco IT (session BRKOBS-2004)",
+   "publisher": "Cisco Live",
+   "url": "https://www.ciscolive.com/c/dam/r/ciscolive/global-event/docs/2026/pdf/BRKOBS-2004.pdf",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Number of servers, virtual machines, switches and storage in Cisco IT",
+   "opened": true
+  },
+  {
+   "title": "Cisco announces new Silicon One G300",
+   "publisher": "Cisco",
+   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m02/cisco-announces-new-silicon-one-g300.html",
+   "kind": "press",
+   "date": "2026-02",
+   "supports": "G300 capacity, liquid-cooled systems, optics",
+   "opened": true
+  },
+  {
+   "title": "Cisco Silicon One breaks the 51.2 Tbps barrier",
+   "publisher": "Cisco",
+   "url": "https://blogs.cisco.com/sp/cisco-silicon-one-breaks-the-51-2-tbps-barrier",
+   "kind": "blog",
+   "date": "2023-06",
+   "supports": "G200 process, SerDes and packet processor",
+   "opened": true
+  },
+  {
+   "title": "Silicon One: the foundation for success, white paper",
+   "publisher": "Cisco",
+   "url": "https://www.cisco.com/c/en/us/solutions/collateral/silicon-one/silicon-one-foundation-success-wp.html",
+   "kind": "paper",
+   "date": "2022-05",
+   "supports": "One architecture, P4 programs, Leaba, operating systems",
+   "opened": true
+  },
+  {
+   "title": "Nexus 9000 architecture (session BRKDCN-2928)",
+   "publisher": "Cisco Live",
+   "url": "https://www.ciscolive.com/c/dam/r/ciscolive/emea/docs/2026/pdf/BRKDCN-2928.pdf",
+   "kind": "docs",
+   "date": "2026-02",
+   "supports": "P200 and G200 buffers, ports, Nexus 9000 design",
+   "opened": true
+  },
+  {
+   "title": "Cisco 8223 routing systems with the Silicon One P200",
+   "publisher": "Cisco",
+   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2025/m10/cisco-sets-benchmark-with-industry-most-scalable-efficient-51-2t-routing-systems-for-distributed-ai-workloads.html",
+   "kind": "press",
+   "date": "2025-10",
+   "supports": "8223 ports, height, 1,000 km optics, Microsoft and Alibaba",
+   "opened": true
+  },
+  {
+   "title": "Smart switches (session BRKOPS-2344)",
+   "publisher": "Cisco Live",
+   "url": "https://www.ciscolive.com/c/dam/r/ciscolive/global-event/docs/2025/pdf/BRKOPS-2344.pdf",
+   "kind": "docs",
+   "date": "2025-06",
+   "supports": "Smart switch with Silicon One and AMD DPUs, Tesseract agent",
+   "opened": true
+  },
+  {
+   "title": "The rise and expansion of coherent pluggable optics",
+   "publisher": "Acacia (Cisco)",
+   "url": "https://acacia-inc.com/blog/the-rise-and-expansion-of-coherent-pluggable-optics/",
+   "kind": "blog",
+   "date": "2025-06",
+   "supports": "Half a million 400G coherent ports shipped",
+   "opened": true
+  },
+  {
+   "title": "Cisco bets big on pluggables",
+   "publisher": "Light Reading",
+   "url": "https://www.lightreading.com/optical-networking/cisco-bets-big-on-pluggables-as-ai-rewrites-the-optical-networking-rulebook",
+   "kind": "press",
+   "date": "2026-03",
+   "supports": "Newer number of coherent ports shipped",
+   "opened": true
+  },
+  {
+   "title": "800ZR and 800G ZR+ with interoperable PCS",
+   "publisher": "Acacia (Cisco)",
+   "url": "https://acacia-inc.com/blog/800zr-and-800g-zr-with-interoperable-pcs-in-qsfp-dd-and-osfp/",
+   "kind": "blog",
+   "date": "2024",
+   "supports": "Delphi signal processor inside the 800G modules",
+   "opened": true
+  },
+  {
+   "title": "Cisco reimagines security for data centers and clouds",
+   "publisher": "Cisco",
+   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2024/m04/cisco-reimagines-security-for-data-centers-and-clouds-in-era-of-ai.html",
+   "kind": "press",
+   "date": "2024-04",
+   "supports": "Hypershield, eBPF and the purchase of Isovalent",
+   "opened": true
+  },
+  {
+   "title": "cilium/cilium, repository data",
+   "publisher": "GitHub",
+   "url": "https://api.github.com/repos/cilium/cilium",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Purpose, license and stars of Cilium",
+   "opened": true
+  },
+  {
+   "title": "cilium/tetragon, repository data",
+   "publisher": "GitHub",
+   "url": "https://api.github.com/repos/cilium/tetragon",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Purpose, license and stars of Tetragon",
+   "opened": true
+  },
+  {
+   "title": "Splunk Cloud Platform service details",
+   "publisher": "Splunk (Cisco)",
+   "url": "https://help.splunk.com/en/splunk-cloud-platform/get-started/service-terms-and-policies/10.9/information-about-the-service/splunk-cloud-platform-service-details",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Cloud regions on AWS, Google Cloud and Azure, SmartStore",
+   "opened": true
+  },
+  {
+   "title": "Meraki global cloud infrastructure",
+   "publisher": "Cisco Meraki",
+   "url": "https://documentation.meraki.com/Platform_Management/Product_Information/Overviews_and_Datasheets/Cisco_Meraki_Global_Cloud_Infrastructure",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Cloud regions and paired data centers of Meraki",
+   "opened": true
+  },
+  {
+   "title": "Meraki status, feed",
+   "publisher": "Cisco Meraki",
+   "url": "https://status.meraki.net/api/v2/summary.json",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "Live state of the Meraki cloud by region",
+   "opened": true
+  },
+  {
+   "title": "Security, privacy and trust in the AI era, fiscal 2025 report",
+   "publisher": "Cisco",
+   "url": "https://blogs.cisco.com/our-corporate-purpose/prioritizing-security-privacy-and-trust-in-the-ai-era-fy25-purpose-report",
+   "kind": "blog",
+   "date": "2026",
+   "supports": "Security events per day, zero-days, SnortML",
+   "opened": true
+  },
+  {
+   "title": "snort3/snort3, repository data",
+   "publisher": "GitHub",
+   "url": "https://api.github.com/repos/snort3/snort3",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Snort is open source",
+   "opened": true
+  },
+  {
+   "title": "Cisco-Talos/clamav, repository data",
+   "publisher": "GitHub",
+   "url": "https://api.github.com/repos/Cisco-Talos/clamav",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "ClamAV is open source and belongs to Talos",
+   "opened": true
+  },
+  {
+   "title": "Foundation-Sec-8B, model card",
+   "publisher": "Cisco Foundation AI / Hugging Face",
+   "url": "https://huggingface.co/fdtn-ai/Foundation-Sec-8B",
+   "kind": "repository",
+   "date": "2025",
+   "supports": "Model size, base model, training text, license",
+   "opened": true
+  },
+  {
+   "title": "Cisco Time Series Model 1.0, model card",
+   "publisher": "Cisco / Hugging Face",
+   "url": "https://huggingface.co/cisco-ai/cisco-time-series-model-1.0",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Model size, layers, training data, license",
+   "opened": true
+  },
+  {
+   "title": "Duo status, feed",
+   "publisher": "Cisco Duo",
+   "url": "https://status.duo.com/api/v2/summary.json",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "Live state of each Duo deployment",
+   "opened": true
+  },
+  {
+   "title": "Cisco delivers AI innovations with NVIDIA",
+   "publisher": "Cisco",
+   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2025/m10/cisco-delivers-ai-networking-innovations-across-neocloud-enterprise-and-telecom-with-nvidia.html",
+   "kind": "press",
+   "date": "2025-10",
+   "supports": "N9100 switch uses NVIDIA Spectrum-X silicon",
+   "opened": true
+  },
+  {
+   "title": "Cisco Secure AI Factory with NVIDIA, 2026",
+   "publisher": "Cisco",
+   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m03/cisco-secure-ai-factory-with-nvidia-GTC-2026.html",
+   "kind": "press",
+   "date": "2026-03",
+   "supports": "102.4 Tbps N9100 with Spectrum-6 silicon",
+   "opened": true
+  },
+  {
+   "title": "Cisco Secure AI Factory at rack scale",
+   "publisher": "Cisco",
+   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m08/cisco-secure-ai-factory-nvidia-rack-scale.html",
+   "kind": "press",
+   "date": "2026-08",
+   "supports": "Cisco sells Supermicro systems",
+   "opened": true
+  },
+  {
+   "title": "AMD, Cisco and HUMAIN to form a joint venture",
+   "publisher": "Cisco",
+   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2025/m11/amd-cisco-and-humain-to-form-joint-venture-to-deliver-world-leading-ai-infrastructure.html",
+   "kind": "press",
+   "date": "2025-11",
+   "supports": "Planned joint venture for AI data centers",
+   "opened": true
+  },
+  {
+   "title": "Cisco and Meta partner on the Wedge400C switch",
+   "publisher": "Cisco",
+   "url": "https://blogs.cisco.com/sp/cisco-and-meta-partner-on-wedge400c-data-center-switch",
+   "kind": "blog",
+   "date": "2021",
+   "supports": "Meta uses a Silicon One chip with its FBOSS software",
+   "opened": true
+  },
+  {
+   "title": "Meta open hardware for AI, OCP 2024",
+   "publisher": "Meta",
+   "url": "https://engineering.fb.com/2024/10/15/data-infrastructure/open-future-networking-hardware-ai-ocp-2024-meta/",
+   "kind": "blog",
+   "date": "2024-10",
+   "supports": "Cisco 8501 switch with the G200 chip at Meta",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "The split of electricity between laboratories, data centers and offices is not public.",
+  "Energy data for fiscal 2026 is not out yet; the newest year is fiscal 2025.",
+  "The number and size of the data centers of Cisco IT are not public.",
+  "Floor area by site is not public; only the total is public.",
+  "The number of Silicon One chips shipped is not public.",
+  "The annual report does not name the contract manufacturers or their plants.",
+  "The company that makes the Silicon One chips for Cisco is not named in the sources that we opened.",
+  "Revenue of Meraki, Webex, Duo or Splunk alone is not public.",
+  "The amount of data that Splunk Cloud takes in per day is not public.",
+  "The exact number of ThousandEyes agents is not given here."
+ ]
+}

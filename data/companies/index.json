@@ -1,0 +1,479 @@
+{
+ "asOf": "2026-12-22",
+ "rule": "The 25 largest companies of the Nasdaq-100 and the 25 largest companies of the technology sector of the S&P 500, by weight in the fund that follows each index. \"nasdaq\" and \"tech\" are the places in these two orders among the companies here.",
+ "groups": [
+  {
+   "id": "cloud",
+   "name": "Cloud, software and media"
+  },
+  {
+   "id": "chip",
+   "name": "Chips and parts"
+  },
+  {
+   "id": "tool",
+   "name": "Tools and gas for chip plants"
+  },
+  {
+   "id": "network",
+   "name": "Networks and security"
+  },
+  {
+   "id": "device",
+   "name": "Devices, cars and rockets"
+  },
+  {
+   "id": "shop",
+   "name": "Shops and medicine"
+  }
+ ],
+ "companies": [
+  {
+   "id": "apple",
+   "name": "Apple",
+   "ticker": "AAPL",
+   "group": "device",
+   "nasdaq": 1,
+   "tech": 1,
+   "lat": 37.3349,
+   "lon": -122.009,
+   "city": "Cupertino",
+   "home": "valley"
+  },
+  {
+   "id": "microsoft",
+   "name": "Microsoft",
+   "ticker": "MSFT",
+   "group": "cloud",
+   "nasdaq": 2,
+   "tech": 2,
+   "lat": 47.6419,
+   "lon": -122.1272,
+   "city": "Redmond",
+   "home": "seattle"
+  },
+  {
+   "id": "alphabet",
+   "name": "Alphabet",
+   "ticker": "GOOGL",
+   "group": "cloud",
+   "nasdaq": 3,
+   "tech": null,
+   "lat": 37.4208,
+   "lon": -122.0817,
+   "city": "Mountain View",
+   "home": "valley"
+  },
+  {
+   "id": "nvidia",
+   "name": "NVIDIA",
+   "ticker": "NVDA",
+   "group": "chip",
+   "nasdaq": 4,
+   "tech": 3,
+   "lat": 37.3705,
+   "lon": -121.9671,
+   "city": "Santa Clara",
+   "home": "valley"
+  },
+  {
+   "id": "amazon",
+   "name": "Amazon",
+   "ticker": "AMZN",
+   "group": "cloud",
+   "nasdaq": 5,
+   "tech": null,
+   "lat": 47.6159,
+   "lon": -122.3399,
+   "city": "Seattle",
+   "home": "seattle"
+  },
+  {
+   "id": "broadcom",
+   "name": "Broadcom",
+   "ticker": "AVGO",
+   "group": "chip",
+   "nasdaq": 6,
+   "tech": 4,
+   "lat": 37.3993,
+   "lon": -122.1427,
+   "city": "Palo Alto",
+   "home": "valley"
+  },
+  {
+   "id": "meta",
+   "name": "Meta",
+   "ticker": "META",
+   "group": "cloud",
+   "nasdaq": 7,
+   "tech": null,
+   "lat": 37.4848,
+   "lon": -122.1484,
+   "city": "Menlo Park",
+   "home": "valley"
+  },
+  {
+   "id": "micron",
+   "name": "Micron",
+   "ticker": "MU",
+   "group": "chip",
+   "nasdaq": 8,
+   "tech": 6,
+   "lat": 43.5275,
+   "lon": -116.1444,
+   "city": "Boise"
+  },
+  {
+   "id": "tesla",
+   "name": "Tesla",
+   "ticker": "TSLA",
+   "group": "device",
+   "nasdaq": 9,
+   "tech": null,
+   "lat": 30.2219,
+   "lon": -97.6188,
+   "city": "Austin",
+   "home": "austin"
+  },
+  {
+   "id": "spacex",
+   "name": "SpaceX",
+   "ticker": "SPCX",
+   "group": "device",
+   "nasdaq": 10,
+   "tech": null,
+   "lat": 25.9875,
+   "lon": -97.1864,
+   "city": "Starbase"
+  },
+  {
+   "id": "amd",
+   "name": "AMD",
+   "ticker": "AMD",
+   "group": "chip",
+   "nasdaq": 11,
+   "tech": 5,
+   "lat": 37.383,
+   "lon": -121.9704,
+   "city": "Santa Clara",
+   "home": "valley"
+  },
+  {
+   "id": "walmart",
+   "name": "Walmart",
+   "ticker": "WMT",
+   "group": "shop",
+   "nasdaq": 12,
+   "tech": null,
+   "lat": 36.3641,
+   "lon": -94.1911,
+   "city": "Bentonville"
+  },
+  {
+   "id": "anthropic",
+   "name": "Anthropic",
+   "ticker": "ANT",
+   "group": "cloud",
+   "nasdaq": 13,
+   "tech": null,
+   "lat": 37.7885,
+   "lon": -122.3967,
+   "city": "San Francisco",
+   "home": "valley"
+  },
+  {
+   "id": "cisco",
+   "name": "Cisco",
+   "ticker": "CSCO",
+   "group": "network",
+   "nasdaq": 14,
+   "tech": 7,
+   "lat": 37.3188,
+   "lon": -121.9494,
+   "city": "San Jose",
+   "home": "valley"
+  },
+  {
+   "id": "palantir",
+   "name": "Palantir",
+   "ticker": "PLTR",
+   "group": "cloud",
+   "nasdaq": 15,
+   "tech": 8,
+   "lat": 25.9555,
+   "lon": -80.143,
+   "city": "Aventura"
+  },
+  {
+   "id": "costco",
+   "name": "Costco",
+   "ticker": "COST",
+   "group": "shop",
+   "nasdaq": 16,
+   "tech": null,
+   "lat": 47.5486,
+   "lon": -122.0508,
+   "city": "Issaquah",
+   "home": "seattle"
+  },
+  {
+   "id": "paloalto",
+   "name": "Palo Alto Networks",
+   "ticker": "PANW",
+   "group": "network",
+   "nasdaq": 17,
+   "tech": 9,
+   "lat": 37.3834,
+   "lon": -121.9827,
+   "city": "Santa Clara",
+   "home": "valley"
+  },
+  {
+   "id": "intel",
+   "name": "Intel",
+   "ticker": "INTC",
+   "group": "chip",
+   "nasdaq": 18,
+   "tech": 10,
+   "lat": 37.3877,
+   "lon": -121.9635,
+   "city": "Santa Clara",
+   "home": "valley"
+  },
+  {
+   "id": "ti",
+   "name": "Texas Instruments",
+   "ticker": "TXN",
+   "group": "chip",
+   "nasdaq": 19,
+   "tech": 11,
+   "lat": 32.9116,
+   "lon": -96.7521,
+   "city": "Dallas"
+  },
+  {
+   "id": "crowdstrike",
+   "name": "CrowdStrike",
+   "ticker": "CRWD",
+   "group": "network",
+   "nasdaq": 20,
+   "tech": 13,
+   "lat": 30.2706,
+   "lon": -97.7397,
+   "city": "Austin",
+   "home": "austin"
+  },
+  {
+   "id": "netflix",
+   "name": "Netflix",
+   "ticker": "NFLX",
+   "group": "cloud",
+   "nasdaq": 21,
+   "tech": null,
+   "lat": 37.2569,
+   "lon": -121.9639,
+   "city": "Los Gatos",
+   "home": "valley"
+  },
+  {
+   "id": "amgen",
+   "name": "Amgen",
+   "ticker": "AMGN",
+   "group": "shop",
+   "nasdaq": 22,
+   "tech": null,
+   "lat": 34.1906,
+   "lon": -118.9199,
+   "city": "Thousand Oaks"
+  },
+  {
+   "id": "applied",
+   "name": "Applied Materials",
+   "ticker": "AMAT",
+   "group": "tool",
+   "nasdaq": 23,
+   "tech": 14,
+   "lat": 37.3775,
+   "lon": -121.9788,
+   "city": "Santa Clara",
+   "home": "valley"
+  },
+  {
+   "id": "linde",
+   "name": "Linde",
+   "ticker": "LIN",
+   "group": "tool",
+   "nasdaq": 24,
+   "tech": null,
+   "lat": 51.3186,
+   "lon": -0.5624,
+   "city": "Woking"
+  },
+  {
+   "id": "lam",
+   "name": "Lam Research",
+   "ticker": "LRCX",
+   "group": "tool",
+   "nasdaq": 25,
+   "tech": 17,
+   "lat": 37.4886,
+   "lon": -121.957,
+   "city": "Fremont",
+   "home": "valley"
+  },
+  {
+   "id": "kla",
+   "name": "KLA",
+   "ticker": "KLAC",
+   "group": "tool",
+   "nasdaq": 26,
+   "tech": 19,
+   "lat": 37.4213,
+   "lon": -121.924,
+   "city": "Milpitas",
+   "home": "valley"
+  },
+  {
+   "id": "qualcomm",
+   "name": "Qualcomm",
+   "ticker": "QCOM",
+   "group": "chip",
+   "nasdaq": 27,
+   "tech": 20,
+   "lat": 32.8959,
+   "lon": -117.1958,
+   "city": "San Diego"
+  },
+  {
+   "id": "adi",
+   "name": "Analog Devices",
+   "ticker": "ADI",
+   "group": "chip",
+   "nasdaq": 28,
+   "tech": 21,
+   "lat": 42.5318,
+   "lon": -71.1476,
+   "city": "Wilmington"
+  },
+  {
+   "id": "marvell",
+   "name": "Marvell",
+   "ticker": "MRVL",
+   "group": "chip",
+   "nasdaq": 29,
+   "tech": 22,
+   "lat": 37.4124,
+   "lon": -121.9819,
+   "city": "Santa Clara",
+   "home": "valley"
+  },
+  {
+   "id": "seagate",
+   "name": "Seagate",
+   "ticker": "STX",
+   "group": "chip",
+   "nasdaq": 30,
+   "tech": 23,
+   "lat": 1.4338,
+   "lon": 103.8035,
+   "city": "Singapore"
+  },
+  {
+   "id": "wdc",
+   "name": "Western Digital",
+   "ticker": "WDC",
+   "group": "chip",
+   "nasdaq": 31,
+   "tech": 25,
+   "lat": 37.2457,
+   "lon": -121.7942,
+   "city": "San Jose",
+   "home": "valley"
+  },
+  {
+   "id": "ibm",
+   "name": "IBM",
+   "ticker": "IBM",
+   "group": "cloud",
+   "nasdaq": null,
+   "tech": 12,
+   "lat": 41.1081,
+   "lon": -73.7203,
+   "city": "Armonk"
+  },
+  {
+   "id": "arista",
+   "name": "Arista",
+   "ticker": "ANET",
+   "group": "network",
+   "nasdaq": null,
+   "tech": 15,
+   "lat": 37.412,
+   "lon": -121.9759,
+   "city": "Santa Clara",
+   "home": "valley"
+  },
+  {
+   "id": "oracle",
+   "name": "Oracle",
+   "ticker": "ORCL",
+   "group": "cloud",
+   "nasdaq": null,
+   "tech": 16,
+   "lat": 30.242,
+   "lon": -97.7214,
+   "city": "Austin",
+   "home": "austin"
+  },
+  {
+   "id": "amphenol",
+   "name": "Amphenol",
+   "ticker": "APH",
+   "group": "chip",
+   "nasdaq": null,
+   "tech": 18,
+   "lat": 41.4604,
+   "lon": -72.8334,
+   "city": "Wallingford"
+  },
+  {
+   "id": "accenture",
+   "name": "Accenture",
+   "ticker": "ACN",
+   "group": "cloud",
+   "nasdaq": null,
+   "tech": 24,
+   "lat": 53.3434,
+   "lon": -6.2393,
+   "city": "Dublin"
+  }
+ ],
+ "refs": [
+  {
+   "title": "Invesco QQQ Trust: holdings of 22 December 2026",
+   "publisher": "Invesco",
+   "url": "https://www.invesco.com/qqq-etf/en/about.html",
+   "supports": "Weights in the Nasdaq-100"
+  },
+  {
+   "title": "State Street Technology Select Sector SPDR ETF: daily holdings of 22 December 2026",
+   "publisher": "State Street Investment Management",
+   "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlk.xlsx",
+   "supports": "Weights in the technology sector of the S&P 500"
+  }
+ ],
+ "homes": [
+  {
+   "id": "valley",
+   "name": "Silicon Valley"
+  },
+  {
+   "id": "seattle",
+   "name": "Seattle area"
+  },
+  {
+   "id": "austin",
+   "name": "Austin"
+  }
+ ]
+}

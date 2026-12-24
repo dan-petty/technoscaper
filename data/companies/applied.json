@@ -1,0 +1,1300 @@
+{
+ "id": "applied",
+ "name": "Applied Materials",
+ "ticker": "AMAT",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "Applied Materials Building 1",
+  "city": "Santa Clara, California",
+  "lat": 37.3775,
+  "lon": -121.9788,
+  "ref": 0
+ },
+ "summary": "Applied Materials makes the machines that add, remove and measure thin layers on silicon wafers in chip factories.",
+ "quirk": {
+  "text": "In 1993 the Precision 5000 became the first chip-making machine in the permanent collection of the Smithsonian Institution. The museum showed it in an exhibit about the information age.",
+  "ref": 24
+ },
+ "figures": {
+  "revenue": {
+   "value": 34446000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-10-25",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "capex": {
+   "value": 2672000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-10-25",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "property-net": {
+   "value": 5854000000,
+   "unit": "USD",
+   "period": "2026-10-25, end of FY2026",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "research-development": {
+   "value": 4184000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-10-25",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "employees": {
+   "value": 41500,
+   "unit": "people",
+   "period": "2026-10-25",
+   "basis": "reported",
+   "ref": 28,
+   "note": "About 41,500 regular full-time employees in 25 countries."
+  },
+  "electricity-total": null,
+  "electricity-datacentres": null,
+  "floor-area-total": {
+   "value": 17700000,
+   "unit": "square feet",
+   "period": "2026-10-25",
+   "basis": "reported",
+   "ref": 28,
+   "note": "About 11.2 million square feet owned plus about 6.5 million leased."
+  }
+ },
+ "components": [
+  {
+   "id": "wind-contract",
+   "name": "White Mesa wind contract",
+   "layer": "energy",
+   "what": "A contract for wind power from 2020. Applied agreed to buy 10% of the output of the White Mesa wind farm in Texas.",
+   "how": "Applied wanted only renewable electricity for its sites in the United States by 2022. This contract was a part of the plan.",
+   "icon": "globe",
+   "size": {
+    "value": 10,
+    "unit": "% of output",
+    "measure": "Share of the wind farm in the contract",
+    "asOf": "2020-07",
+    "basis": "reported",
+    "ref": 11
+   },
+   "more": [
+    {
+     "value": 500,
+     "unit": "MW",
+     "measure": "Planned power of the whole wind farm",
+     "asOf": "2020-07",
+     "basis": "reported",
+     "ref": 11
+    }
+   ],
+   "places": [
+    {
+     "name": "Crockett County, Texas",
+     "lat": 30.6517,
+     "lon": -101.3767,
+     "kind": "region"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    11
+   ]
+  },
+  {
+   "id": "sunnyvale-solar",
+   "name": "Solar panels in Sunnyvale",
+   "layer": "energy",
+   "what": "Solar panels that went into service in 2008 on the campus in Sunnyvale. At that time they gave about 5% of the electricity of that campus.",
+   "how": null,
+   "icon": "solar",
+   "size": {
+    "value": 2.1,
+    "unit": "MW",
+    "measure": "Power of the solar panels",
+    "asOf": "2008",
+    "basis": "estimate",
+    "ref": 12
+   },
+   "more": [
+    {
+     "value": 2330,
+     "unit": "MWh/year",
+     "measure": "Planned electricity in one year",
+     "asOf": "2007",
+     "basis": "estimate",
+     "ref": 13
+    }
+   ],
+   "places": [
+    {
+     "name": "Sunnyvale, California",
+     "lat": 37.3688,
+     "lon": -122.0363,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    12,
+    13
+   ]
+  },
+  {
+   "id": "parts-network",
+   "name": "Spare parts depots",
+   "layer": "network",
+   "what": "Stores with spare parts near chip factories. In 2010, three large centers in North America, Asia and Europe filled them.",
+   "how": "In 2010, some urgent orders had to arrive in four hours. A computer model helped to choose which depots to keep; five of them closed.",
+   "icon": "pallet",
+   "size": {
+    "value": 100,
+    "unit": "locations",
+    "measure": "Locations in the spare parts network, more than",
+    "asOf": "2010",
+    "basis": "reported",
+    "ref": 14
+   },
+   "more": [
+    {
+     "value": 50000,
+     "unit": "parts",
+     "measure": "Different parts in use, about",
+     "asOf": "2010",
+     "basis": "reported",
+     "ref": 14
+    },
+    {
+     "value": 4,
+     "unit": "hours",
+     "measure": "Delivery time for some urgent orders",
+     "asOf": "2010",
+     "basis": "reported",
+     "ref": 14
+    },
+    {
+     "value": 3,
+     "unit": "locations",
+     "measure": "Large distribution centers",
+     "asOf": "2010",
+     "basis": "reported",
+     "ref": 14
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    14
+   ]
+  },
+  {
+   "id": "gloucester-logistics",
+   "name": "Gloucester logistics center",
+   "layer": "network",
+   "what": "A plan for storage and shipping, near the ion implant plant. Building work in the area started in late October 2026.",
+   "how": "City records also show a 125,000 square foot engineering building with a cleanroom.",
+   "icon": "pallet",
+   "size": {
+    "value": 306400,
+    "unit": "square feet",
+    "measure": "Floor area, approved plan",
+    "asOf": "2026-11",
+    "basis": "estimate",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 125000,
+     "unit": "square feet",
+     "measure": "New engineering building, approved plan",
+     "asOf": "2026-11",
+     "basis": "estimate",
+     "ref": 7
+    }
+   ],
+   "places": [
+    {
+     "name": "Gloucester, Massachusetts",
+     "lat": 42.6154,
+     "lon": -70.6625,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    7
+   ]
+  },
+  {
+   "id": "epic-center",
+   "name": "EPIC Center",
+   "layer": "sites",
+   "what": "A research building in Sunnyvale. Chipmakers work there with engineers of Applied on machines for future chips.",
+   "how": "Rivals such as Intel, TSMC and Samsung each have a place in the program. The central building systems run on electricity, and the building will reuse about 40% of its water.",
+   "icon": "flask",
+   "size": {
+    "value": 600000,
+    "unit": "square feet",
+    "measure": "Floor area of the building",
+    "asOf": "2026-10",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 4,
+     "unit": "acres",
+     "measure": "Cleanroom area, nearly",
+     "asOf": "2026-10",
+     "basis": "reported",
+     "ref": 5
+    },
+    {
+     "value": 5000000000,
+     "unit": "USD",
+     "measure": "Planned spending; the company reaches it over time, about",
+     "asOf": "2026-10",
+     "basis": "reported",
+     "ref": 5
+    },
+    {
+     "value": 15,
+     "unit": "partnerships",
+     "measure": "Partnerships that Applied has announced",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [
+    {
+     "name": "Sunnyvale, California",
+     "lat": 37.3688,
+     "lon": -122.0363,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    5,
+    4,
+    2
+   ]
+  },
+  {
+   "id": "gloucester-campus",
+   "name": "Gloucester plant",
+   "layer": "sites",
+   "what": "Five buildings where Applied develops and makes ion implant machines. The site came with the purchase of Varian in 2011.",
+   "how": "City records give about 491,000 square feet. A fact sheet of the company gives about 570,000.",
+   "icon": "factory",
+   "size": {
+    "value": 491000,
+    "unit": "square feet",
+    "measure": "Floor area of five buildings, city records",
+    "asOf": "2026-11",
+    "basis": "estimate",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 1200,
+     "unit": "people",
+     "measure": "Employees at the site",
+     "asOf": "2026-11",
+     "basis": "estimate",
+     "ref": 7
+    }
+   ],
+   "places": [
+    {
+     "name": "Gloucester, Massachusetts",
+     "lat": 42.6154,
+     "lon": -70.6625,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "gloucester-logistics",
+     "why": "adds space for the plant"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7
+   ]
+  },
+  {
+   "id": "singapore-campus",
+   "name": "Tampines campus, Singapore",
+   "layer": "sites",
+   "what": "A new campus in Singapore that already builds machines in volume. It more than doubles the cleanroom space of Applied in the country.",
+   "how": null,
+   "icon": "factory",
+   "size": {
+    "value": 500000000,
+    "unit": "USD",
+    "measure": "Cost of the campus",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [
+    {
+     "value": 1000,
+     "unit": "people",
+     "measure": "New jobs planned over the next few years, about",
+     "asOf": "2026-06",
+     "basis": "reported",
+     "ref": 6
+    }
+   ],
+   "places": [
+    {
+     "name": "Tampines, Singapore",
+     "lat": 1.3541,
+     "lon": 103.9439,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    6
+   ]
+  },
+  {
+   "id": "austin-campus",
+   "name": "Austin campus",
+   "layer": "sites",
+   "what": "One of the largest factory sites in the Austin region. Applied has worked in the city since 1992.",
+   "how": null,
+   "icon": "factory",
+   "size": {
+    "value": 3300,
+    "unit": "people",
+    "measure": "Employees in the Austin area, about",
+    "asOf": "2023",
+    "basis": "estimate",
+    "ref": 8
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Austin, Texas",
+     "lat": 30.2649,
+     "lon": -97.7474,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    8
+   ]
+  },
+  {
+   "id": "rehovot-campus",
+   "name": "Israel development center",
+   "layer": "sites",
+   "what": "Teams in Israel develop and make the machines that measure wafers with electron beams.",
+   "how": null,
+   "icon": "building",
+   "size": {
+    "value": 2200,
+    "unit": "people",
+    "measure": "Employees in Israel, more than",
+    "asOf": "2026-02",
+    "basis": "estimate",
+    "ref": 9
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Rehovot, Israel",
+     "lat": 31.8953,
+     "lon": 34.8106,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    9
+   ]
+  },
+  {
+   "id": "materials-to-fab",
+   "name": "Materials-to-Fab Center",
+   "layer": "sites",
+   "what": "A research center at Arizona State University. Start-ups, companies and universities work there with machines that normally stand only in top chip factories.",
+   "how": null,
+   "icon": "flask",
+   "size": {
+    "value": 270000000,
+    "unit": "USD",
+    "measure": "Cost of the center",
+    "asOf": "2025-10",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Tempe, Arizona",
+     "lat": 33.3863,
+     "lon": -111.9264,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    10
+   ]
+  },
+  {
+   "id": "endura",
+   "name": "Endura",
+   "layer": "hardware",
+   "what": "A machine that puts very thin metal layers on wafers. The first one came in 1990.",
+   "how": "One machine holds several chambers. The wafer goes through many steps in a vacuum, without contact with air.",
+   "icon": "wafer",
+   "size": {
+    "value": 4500,
+    "unit": "machines",
+    "measure": "Systems shipped since 1990, more than",
+    "asOf": "2010",
+    "basis": "estimate",
+    "ref": 18
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    18,
+    21
+   ]
+  },
+  {
+   "id": "kinex",
+   "name": "Kinex hybrid bonder",
+   "layer": "hardware",
+   "what": "A machine that joins small chips to a wafer, copper on copper, with no solder. Applied builds it with the Dutch company Besi.",
+   "how": "It puts the bonding technology of Applied and the fast, exact placing of Besi in one system.",
+   "icon": "wafer",
+   "size": null,
+   "more": [
+    {
+     "value": 20,
+     "unit": "%",
+     "measure": "Besi shares that Applied owns, about",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 28
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    15,
+    25,
+    28
+   ]
+  },
+  {
+   "id": "viista-implant",
+   "name": "VIISta ion implanter",
+   "layer": "hardware",
+   "what": "A machine that shoots charged atoms into silicon. The atoms change how the silicon carries current.",
+   "how": "The machine gives the atoms an electric charge and speeds them up in a vacuum. Later, heat locks them in place.",
+   "icon": "gear",
+   "size": {
+    "value": 60,
+    "unit": "steps",
+    "measure": "Implant steps for one chip with built-in memory, up to",
+    "asOf": "2026-11",
+    "basis": "estimate",
+    "ref": 7
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "gloucester-campus",
+     "why": "makes these machines"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7
+   ]
+  },
+  {
+   "id": "provision-10",
+   "name": "PROVision 10",
+   "layer": "hardware",
+   "what": "An electron microscope that measures parts of a chip during production. It can look through several layers of a 3D chip.",
+   "how": "It uses a cold electron source. This makes the pictures sharper and the work faster.",
+   "icon": "camera",
+   "size": {
+    "value": 10,
+    "unit": "times faster",
+    "measure": "Imaging speed against older electron sources, up to",
+    "asOf": "2025-10",
+    "basis": "estimate",
+    "ref": 15
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "rehovot-campus",
+     "why": "develops this machine"
+    }
+   ],
+   "status": null,
+   "refs": [
+    15
+   ]
+  },
+  {
+   "id": "semvision",
+   "name": "SEMVision",
+   "layer": "hardware",
+   "what": "An electron microscope that takes close pictures of defects on a wafer. Another machine first tells it where to look.",
+   "how": "The H20 model sorts defects into dozens of types with deep learning. The company says that it gives results up to three times faster than other methods.",
+   "icon": "search",
+   "size": {
+    "value": 1500,
+    "unit": "machines",
+    "measure": "Systems installed, about",
+    "asOf": "2021-03",
+    "basis": "estimate",
+    "ref": 17
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    17,
+    16
+   ]
+  },
+  {
+   "id": "hbm-tools",
+   "name": "Machines for memory stacks",
+   "layer": "hardware",
+   "what": "Machines from 2026 for DRAM and for stacks of 12 or 16 memory chips. AI processors use such stacks.",
+   "how": "The set polishes, plates and coats wafers. One machine adds films that support the very thin memory chips.",
+   "icon": "container",
+   "size": {
+    "value": 16,
+    "unit": "chip layers",
+    "measure": "Highest memory stack that the release names",
+    "asOf": "2026-06",
+    "basis": "estimate",
+    "ref": 19
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    19
+   ]
+  },
+  {
+   "id": "max-oled",
+   "name": "MAX OLED",
+   "layer": "hardware",
+   "what": "A production line for OLED screens. It makes the color pixels without the usual thin metal mask.",
+   "how": "Without the mask, pixels can be smaller and glass sheets can be larger. Applied says that the screens are brighter and use less power.",
+   "icon": "factory",
+   "size": {
+    "value": 2000,
+    "unit": "pixels/inch",
+    "measure": "Pixel density, about",
+    "asOf": "2024-11",
+    "basis": "estimate",
+    "ref": 20
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    20
+   ]
+  },
+  {
+   "id": "smartfactory",
+   "name": "SmartFactory software",
+   "layer": "platform",
+   "what": "Software that runs a chip factory. It follows the wafers, the machines, the materials and the recipes from step to step.",
+   "how": "The product family has several systems for old and new factories, such as FAB300 and PROMIS. Other parts plan the work or look for faults.",
+   "icon": "gear",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    23,
+    28
+   ]
+  },
+  {
+   "id": "ginestra",
+   "name": "Ginestra",
+   "layer": "platform",
+   "what": "Software that simulates new materials in a chip part. It predicts how defects in the material change the way the part works.",
+   "how": null,
+   "icon": "chip",
+   "size": {
+    "value": 10,
+    "unit": "times faster",
+    "measure": "Speed with an NVIDIA math library, up to",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 21
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    21
+   ]
+  },
+  {
+   "id": "ace-plus",
+   "name": "ACE+ chamber model",
+   "layer": "platform",
+   "what": "Software that simulates gas, heat and plasma inside a machine. Engineers test a chamber design before they build it.",
+   "how": "An AI model learns from many exact calculations. It then gives an answer much faster.",
+   "icon": "flask",
+   "size": {
+    "value": 35,
+    "unit": "times faster",
+    "measure": "Speed with an AI physics model, up to",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 21
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    21
+   ]
+  },
+  {
+   "id": "data-platform",
+   "name": "Data and AI platform",
+   "layer": "platform",
+   "what": "One place for large data sets of the company. Teams use it to test AI and then to use it widely.",
+   "how": "It is Databricks software in the Microsoft Azure cloud.",
+   "icon": "cloud",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    27
+   ]
+  },
+  {
+   "id": "aix",
+   "name": "AIx chamber services",
+   "layer": "data",
+   "what": "AI services that are connected to process chambers at customers. A chamber is the closed box where one step of the work happens.",
+   "how": "The models predict when a machine needs maintenance. They also help to make many chambers work alike.",
+   "icon": "database",
+   "size": {
+    "value": 37000,
+    "unit": "chambers",
+    "measure": "Process chambers connected to AIx, more than",
+    "asOf": "2026-11",
+    "basis": "estimate",
+    "ref": 3
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "extractai",
+   "name": "ExtractAI defect data",
+   "layer": "data",
+   "what": "AI that sorts real defects from false alarms. A fast optical scanner can report a million suspect places on one wafer.",
+   "how": "The electron microscope looks at a very small sample. The AI learns from it and then sorts all the other places.",
+   "icon": "search",
+   "size": {
+    "value": 1000000,
+    "unit": "places/wafer",
+    "measure": "Suspect places before the AI sorts them, about",
+    "asOf": "2021-03",
+    "basis": "estimate",
+    "ref": 17
+   },
+   "more": [
+    {
+     "value": 1000,
+     "unit": "places/wafer",
+     "measure": "Places that are left after sorting, about",
+     "asOf": "2021-03",
+     "basis": "estimate",
+     "ref": 17
+    },
+    {
+     "value": 0.001,
+     "unit": "%",
+     "measure": "Share of places that the microscope must check",
+     "asOf": "2021-03",
+     "basis": "estimate",
+     "ref": 17
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "semvision",
+     "why": "learns from its pictures"
+    }
+   ],
+   "status": null,
+   "refs": [
+    17
+   ]
+  },
+  {
+   "id": "fab-twins",
+   "name": "Digital factory twins",
+   "layer": "data",
+   "what": "A virtual copy of a chip factory with its machines. Teams use it to plan before they change the real floor.",
+   "how": "Applied builds it with the Omniverse software of NVIDIA.",
+   "icon": "model",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    21
+   ]
+  },
+  {
+   "id": "semiconductor-systems",
+   "name": "Chip-making machines",
+   "layer": "product",
+   "what": "New machines for chip factories. This is by far the largest business of Applied.",
+   "how": "Memory (DRAM) gave 30% of these sales in FY2026.",
+   "icon": "wafer",
+   "size": {
+    "value": 26142000000,
+    "unit": "USD/year",
+    "measure": "Revenue of Semiconductor Systems",
+    "asOf": "FY2026, ended 2026-10-25",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 7996000000,
+     "unit": "USD/quarter",
+     "measure": "Revenue, newest quarter",
+     "asOf": "Quarter ended 2026-10-25",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 30,
+     "unit": "% of revenue",
+     "measure": "Share of DRAM in these sales",
+     "asOf": "FY2026, ended 2026-10-25",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "epic-center",
+     "why": "develops the next machines"
+    },
+    {
+     "to": "singapore-campus",
+     "why": "builds machines"
+    },
+    {
+     "to": "austin-campus",
+     "why": "builds machines"
+    },
+    {
+     "to": "endura",
+     "why": "is part of this business"
+    },
+    {
+     "to": "hbm-tools",
+     "why": "is part of this business"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    28
+   ]
+  },
+  {
+   "id": "global-services",
+   "name": "Services and spare parts",
+   "layer": "product",
+   "what": "Service, spare parts and factory software for machines at customers.",
+   "how": "Trained engineers near the customer sites do the work. Customers pay for each job or by subscription.",
+   "icon": "headset",
+   "size": {
+    "value": 6901000000,
+    "unit": "USD/year",
+    "measure": "Revenue of Applied Global Services",
+    "asOf": "FY2026, ended 2026-10-25",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 1896000000,
+     "unit": "USD/quarter",
+     "measure": "Revenue, newest quarter",
+     "asOf": "Quarter ended 2026-10-25",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "parts-network",
+     "why": "keeps customer machines running"
+    },
+    {
+     "to": "smartfactory",
+     "why": "is sold by this business"
+    },
+    {
+     "to": "aix",
+     "why": "supports the service teams"
+    },
+    {
+     "to": "semiconductor-systems",
+     "why": "brings new machines to service"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    28
+   ]
+  },
+  {
+   "id": "display-other",
+   "name": "Display and other",
+   "layer": "product",
+   "what": "Machines for screen factories, light guides for smart glasses and other smaller products.",
+   "how": null,
+   "icon": "phone",
+   "size": {
+    "value": 1403000000,
+    "unit": "USD/year",
+    "measure": "Revenue of all other businesses",
+    "asOf": "FY2026, ended 2026-10-25",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 517000000,
+     "unit": "USD/quarter",
+     "measure": "Revenue, newest quarter",
+     "asOf": "Quarter ended 2026-10-25",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "max-oled",
+     "why": "counts in this business"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    28
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "TSMC",
+   "kind": "supplies",
+   "what": "Machines and production support, supplier award",
+   "asOf": "2026-11",
+   "ref": 26
+  },
+  {
+   "to": "intel",
+   "kind": "builds-with",
+   "what": "Joint research at the EPIC Center",
+   "asOf": "2026-10",
+   "ref": 5
+  },
+  {
+   "to": "micron",
+   "kind": "builds-with",
+   "what": "Joint research at the EPIC Center",
+   "asOf": "2026-10",
+   "ref": 5
+  },
+  {
+   "to": "broadcom",
+   "kind": "builds-with",
+   "what": "Joint research at the EPIC Center",
+   "asOf": "2026-10",
+   "ref": 5
+  },
+  {
+   "to": "nvidia",
+   "kind": "builds-with",
+   "what": "Faster simulation and digital factory twins",
+   "asOf": "2026-10",
+   "ref": 22
+  },
+  {
+   "to": "microsoft",
+   "kind": "runs-on",
+   "what": "Databricks data platform on Azure",
+   "asOf": "2026",
+   "ref": 27
+  },
+  {
+   "to": "Samsung Electronics",
+   "kind": "builds-with",
+   "what": "Joint research at the EPIC Center",
+   "asOf": "2026-10",
+   "ref": 5
+  },
+  {
+   "to": "Besi",
+   "kind": "builds-with",
+   "what": "Kinex hybrid bonding machine",
+   "asOf": "2026-10",
+   "ref": 25
+  },
+  {
+   "to": "Arizona State University",
+   "kind": "builds-with",
+   "what": "Materials-to-Fab research center in Tempe",
+   "asOf": "2025-10",
+   "ref": 10
+  },
+  {
+   "to": "White Mesa Wind",
+   "kind": "buys",
+   "what": "10% of the output, contract of 2020",
+   "asOf": "2020-07",
+   "ref": 11
+  }
+ ],
+ "refs": [
+  {
+   "title": "Applied Materials Building 1, way 205830299",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/205830299",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position and name of the head office building",
+   "opened": true
+  },
+  {
+   "title": "Company facts from 10-K and 10-Q filings, CIK 0000006951",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json",
+   "kind": "filing",
+   "date": "2026-12",
+   "supports": "Revenue, capital spending, property and research cost of FY2026",
+   "opened": true
+  },
+  {
+   "title": "Applied Materials announces fourth quarter and fiscal year 2026 results",
+   "publisher": "Applied Materials, GlobeNewswire",
+   "url": "https://www.globenewswire.com/news-release/2026/11/12/3402149/0/en/applied-materials-announces-fourth-quarter-and-fiscal-year-2026-results.html",
+   "kind": "report",
+   "date": "2026-11",
+   "supports": "Revenue of each segment, share of DRAM, partners of EPIC",
+   "opened": true
+  },
+  {
+   "title": "Applied Materials Q4 2026 earnings call transcript",
+   "publisher": "The Motley Fool",
+   "url": "https://www.fool.com/earnings/call-transcripts/2026/11/13/applied-amat-q4-2026-earnings-call-transcript/",
+   "kind": "press",
+   "date": "2026-11",
+   "supports": "Connected chambers and what the AIx services do",
+   "opened": true
+  },
+  {
+   "title": "Applied Materials unveils EPIC Center",
+   "publisher": "Tradeline",
+   "url": "https://www.tradelineinc.com/news/2026-11/applied-materials-unveils-epic-center-accelerate-semiconductor-innovation",
+   "kind": "press",
+   "date": "2026-11",
+   "supports": "Energy and water design of the EPIC Center",
+   "opened": true
+  },
+  {
+   "title": "Applied Materials unveils $5 billion EPIC Center in Silicon Valley",
+   "publisher": "Applied Materials, GlobeNewswire",
+   "url": "https://www.globenewswire.com/news-release/2026/10/12/3379252/0/en/applied-materials-unveils-5-billion-epic-center-in-silicon-valley-to-accelerate-semiconductor-innovation-for-the-ai-era.html",
+   "kind": "press",
+   "date": "2026-10",
+   "supports": "Floor area, cleanroom area, cost and partners of the EPIC Center",
+   "opened": true
+  },
+  {
+   "title": "Applied Materials expands Singapore manufacturing",
+   "publisher": "JTC Corporation, Government of Singapore",
+   "url": "https://www.jtc.gov.sg/about-jtc/news-and-stories/industry-news/applied-materials-expands-singapore-manufacturing-to-support-ai-chip-demand",
+   "kind": "press",
+   "date": "2026-06",
+   "supports": "Cost, jobs and cleanroom growth of the Tampines campus",
+   "opened": true
+  },
+  {
+   "title": "Applied Materials Dory Road groundbreaking",
+   "publisher": "Cape Ann Current",
+   "url": "https://capeanncurrent.com/2026/11/02/applied-materials-dory-road-groundbreaking/",
+   "kind": "press",
+   "date": "2026-11",
+   "supports": "Gloucester floor area, staff, new buildings and ion implant machines",
+   "opened": true
+  },
+  {
+   "title": "Company profile, Applied Materials",
+   "publisher": "Pflugerville Community Development Corporation",
+   "url": "https://www.pfdevelopment.com/community/company-profiles/p/item/2467/applied-materials",
+   "kind": "press",
+   "date": "2023",
+   "supports": "Austin staff and the leased warehouse in Pflugerville",
+   "opened": true
+  },
+  {
+   "title": "Applied Materials in Israel",
+   "publisher": "Calcalist",
+   "url": "https://www.calcalistech.com/ctechnews/article/s10hnjbu11g",
+   "kind": "press",
+   "date": "2026-02",
+   "supports": "Staff in Israel and work on measuring machines",
+   "opened": true
+  },
+  {
+   "title": "Opening of the Materials-to-Fab Center",
+   "publisher": "Arizona State University",
+   "url": "https://news.asu.edu/20251009-science-and-technology-applied-materials-asu-celebrate-opening-materialstofab-center-fuel",
+   "kind": "press",
+   "date": "2025-10",
+   "supports": "Cost, place and purpose of the center",
+   "opened": true
+  },
+  {
+   "title": "Applied Materials commits to renewable energy worldwide",
+   "publisher": "Apex Clean Energy",
+   "url": "https://www.apexcleanenergy.com/news/applied-materials-commits-to-100-percent-renewable-energy-sourcing-worldwide/",
+   "kind": "press",
+   "date": "2020-07",
+   "supports": "Purchase of 10% of the output of White Mesa Wind; energy goals",
+   "opened": true
+  },
+  {
+   "title": "Solar power at Applied Materials in Sunnyvale",
+   "publisher": "ABC7 News",
+   "url": "https://abc7news.com/archive/6441938/",
+   "kind": "press",
+   "date": "2008",
+   "supports": "Power of the solar panels and share of campus electricity",
+   "opened": true
+  },
+  {
+   "title": "Applied Materials goes with solar power at California facility",
+   "publisher": "Reliable Plant",
+   "url": "https://www.reliableplant.com/Read/5308/applied-materials-goes-with-solar-power-at-calif-facility",
+   "kind": "press",
+   "date": "2007",
+   "supports": "Planned yearly electricity of the solar panels",
+   "opened": true
+  },
+  {
+   "title": "Spare parts network of Applied Materials, Interfaces 40(4)",
+   "publisher": "Bilkent University repository",
+   "url": "https://repository.bilkent.edu.tr/server/api/core/bitstreams/5638415f-94d4-49d8-adec-ee4484fd9131/content",
+   "kind": "paper",
+   "date": "2010",
+   "supports": "Depots, distribution centers, number of parts and delivery times",
+   "opened": true
+  },
+  {
+   "title": "Applied Materials tackles AI chipmaking on three fronts",
+   "publisher": "Electronics Weekly",
+   "url": "https://www.electronicsweekly.com/news/business/manufacturing/applied-materials-tackles-ai-chipmaking-on-three-fronts-2025-10/",
+   "kind": "press",
+   "date": "2025-10",
+   "supports": "Functions of Kinex, Xtera and PROVision 10",
+   "opened": true
+  },
+  {
+   "title": "Applied Materials accelerates chip defect review",
+   "publisher": "ASM International, EDFAS",
+   "url": "https://www.asminternational.org/edfas/applied-materials-accelerates-chip-defect-review-with-next-gen-ebeam-system/",
+   "kind": "press",
+   "date": "2026-03",
+   "supports": "How SEMVision H20 works and how fast it is",
+   "opened": true
+  },
+  {
+   "title": "Applied Materials brings AI and big data into inspection machines",
+   "publisher": "VentureBeat",
+   "url": "https://venturebeat.com/business/applied-materials-brings-ai-and-big-data-into-semiconductor-inspection-machines/",
+   "kind": "press",
+   "date": "2021-03",
+   "supports": "ExtractAI, Enlight and number of SEMVision machines",
+   "opened": true
+  },
+  {
+   "title": "Applied Materials Endura 5500 PVD",
+   "publisher": "Chip History Center",
+   "url": "https://www.chiphistory.org/147-applied-materials-endura-5500-pvd",
+   "kind": "docs",
+   "date": "2010",
+   "supports": "Year of the first Endura and number of systems shipped",
+   "opened": true
+  },
+  {
+   "title": "Applied Materials introduces new systems for DRAM and advanced packaging",
+   "publisher": "Semiconductor Digest",
+   "url": "https://www.semiconductor-digest.com/applied-materials-introduces-new-systems-to-accelerate-dram-and-advanced-packaging-for-ai-chips/",
+   "kind": "press",
+   "date": "2026-06",
+   "supports": "New machines for memory stacks",
+   "opened": true
+  },
+  {
+   "title": "Applied Materials presents MAX OLED",
+   "publisher": "FlatpanelsHD",
+   "url": "https://www.flatpanelshd.com/news.php?subaction=showfull&id=1732261280",
+   "kind": "press",
+   "date": "2024-11",
+   "supports": "How MAX OLED works, pixel density and factory generations",
+   "opened": true
+  },
+  {
+   "title": "Advancing semiconductor innovation across materials engineering and manufacturing",
+   "publisher": "NVIDIA",
+   "url": "https://developer.nvidia.com/blog/advancing-semiconductor-innovation-across-materials-engineering-and-manufacturing/",
+   "kind": "blog",
+   "date": "2026-07",
+   "supports": "Ginestra, ACE+, digital twins, Endura and calculation speeds",
+   "opened": true
+  },
+  {
+   "title": "NVIDIA and semiconductor leaders advance AI across chip design and manufacturing",
+   "publisher": "NVIDIA",
+   "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-and-Semiconductor-Leaders-Advance-AI-Across-Chip-Design-and-Manufacturing-for-AI-Defined-Fabs/default.aspx",
+   "kind": "press",
+   "date": "2026-10",
+   "supports": "Joint work of NVIDIA and Applied Materials",
+   "opened": true
+  },
+  {
+   "title": "Manufacturing execution solutions",
+   "publisher": "Applied Materials SmartFactory",
+   "url": "https://appliedsmartfactory.com/manufacturing-execution-solutions/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Names and functions of the factory software",
+   "opened": true
+  },
+  {
+   "title": "Dr. Sass Somekh",
+   "publisher": "Silicon Valley Engineering Council",
+   "url": "https://www.svec.is/portfolio-item/dr-sass-somekh/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Precision 5000 in the Smithsonian collection",
+   "opened": true
+  },
+  {
+   "title": "Applied Materials to raise its Besi stake to 20%",
+   "publisher": "TrendForce",
+   "url": "https://www.trendforce.com/news/2026/10/27/news-applied-materials-to-double-besi-stake-to-20-on-hybrid-bonding-demand-pending-u-s-antitrust-review/",
+   "kind": "press",
+   "date": "2026-10",
+   "supports": "Work with Besi on hybrid bonding since 2020; joint Kinex machine",
+   "opened": true
+  },
+  {
+   "title": "2026 TSMC Excellent Performance Awards",
+   "publisher": "TSMC",
+   "url": "https://pr.tsmc.com/english/news/3355",
+   "kind": "press",
+   "date": "2026-11",
+   "supports": "Supplier awards for Applied Materials, KLA and Lam Research",
+   "opened": true
+  },
+  {
+   "title": "Applied Materials customer story",
+   "publisher": "Databricks",
+   "url": "https://www.databricks.com/customers/applied-materials",
+   "kind": "docs",
+   "date": "2025-12",
+   "supports": "Data and AI platform of Applied Materials runs on Azure",
+   "opened": true
+  },
+  {
+   "title": "Form 10-K, fiscal year 2026 (copy)",
+   "publisher": "Applied Materials, copy at StockTitan",
+   "url": "https://www.stocktitan.net/sec-filings/AMAT/10-k-applied-materials-inc-de-files-annual-report-984c656f098d.html",
+   "kind": "filing",
+   "date": "2026-12",
+   "supports": "Employees, owned and leased floor area, segments, stake in Besi",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "The impact report of Applied prints its electricity use, but the file could not be opened. The figure stays empty.",
+  "No page that opened says if the White Mesa wind farm runs as planned.",
+  "The number of depots, parts and distribution centers is from 2010. No newer number was found.",
+  "Applied does not publish how many machines of each type are in use now. The numbers for Endura and SEMVision are from 2010 and 2021.",
+  "No source gives the number or the size of the computer rooms of Applied."
+ ]
+}

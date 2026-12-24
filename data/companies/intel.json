@@ -1,0 +1,1617 @@
+{
+ "id": "intel",
+ "name": "Intel",
+ "ticker": "INTC",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "Robert Noyce Building",
+  "city": "Santa Clara, California",
+  "lat": 37.3877,
+  "lon": -121.9635,
+  "ref": 0,
+  "note": "The headquarters of Intel."
+ },
+ "summary": "Intel designs processors for PCs and servers and makes wafers in its own plants, which it now also opens to other chip companies.",
+ "quirk": {
+  "text": "Intel turned two empty halls of an old chip plant into data centers. Their buildings and cooling add only 6 percent to the energy of the computers.",
+  "ref": 25
+ },
+ "figures": {
+  "revenue": {
+   "value": 52853000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-27",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "capex": {
+   "value": 14646000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-27",
+   "basis": "reported",
+   "ref": 1,
+   "note": "Additions to property, plant and equipment, before 1,577 million dollars of government money for buildings and machines."
+  },
+  "property-net": {
+   "value": 105414000000,
+   "unit": "USD",
+   "period": "At 2025-12-27",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "research-development": {
+   "value": 13774000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-27",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "employees": {
+   "value": 85100,
+   "unit": "people",
+   "period": "At 2025-12-27",
+   "basis": "reported",
+   "ref": 1,
+   "note": "With the companies that Intel controls, such as Mobileye."
+  },
+  "electricity-total": {
+   "value": 10159824,
+   "unit": "MWh/year",
+   "period": "Calendar 2025",
+   "basis": "reported",
+   "ref": 3,
+   "note": "Printed as 10,159,823,820 kWh."
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": {
+   "value": 65000000,
+   "unit": "square feet",
+   "period": "At 2025-12-27",
+   "basis": "reported",
+   "ref": 1,
+   "note": "Major facilities, printed in millions: 60 owned and 5 leased."
+  }
+ },
+ "components": [
+  {
+   "id": "electricity",
+   "name": "Electricity",
+   "layer": "energy",
+   "what": "Power for the wafer plants, the test plants, the offices and the data centers.",
+   "how": "Intel buys renewable power and certificates for it. With them, it counts 99 percent of its electricity as renewable.",
+   "icon": "transformer",
+   "size": {
+    "value": 10159823820,
+    "unit": "kWh/year",
+    "measure": "Electricity used by all Intel sites",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 99,
+     "unit": "percent",
+     "measure": "Share that counts as renewable",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    4,
+    3
+   ]
+  },
+  {
+   "id": "natural-gas",
+   "name": "Natural gas",
+   "layer": "energy",
+   "what": "Gas that Intel burns at its own sites. It is the second largest energy source after electricity.",
+   "how": "Documents of 2023 and 2024 show two uses in Ireland and Oregon: heaters that make hot water, and burners that destroy fumes in the exhaust air.",
+   "icon": "generator",
+   "size": {
+    "value": 1697071474,
+    "unit": "kWh/year",
+    "measure": "Energy of the natural gas used by all Intel sites",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 78576249,
+     "unit": "kWh/year",
+     "measure": "Energy of the LPG used",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 15882467,
+     "unit": "kWh/year",
+     "measure": "Energy of the diesel used",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    3,
+    27,
+    28
+   ]
+  },
+  {
+   "id": "it-network",
+   "name": "Internal data center network",
+   "layer": "network",
+   "what": "The network that joins the servers of Intel, inside each data center and between the sites.",
+   "how": "It uses a leaf-and-spine design, and software controls it. New links between switches run at 400 Gbit/s.",
+   "icon": "router",
+   "size": {
+    "value": 104884,
+    "unit": "ports",
+    "measure": "Ports of 100 Gbit/s in the data centers",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 2000,
+     "unit": "ports",
+     "measure": "Ports of 400 Gbit/s",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 5
+    },
+    {
+     "value": 247641,
+     "unit": "ports",
+     "measure": "Slower ports, of 1 or 10 Gbit/s, about",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 5
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    5
+   ]
+  },
+  {
+   "id": "ethernet-adapters",
+   "name": "Ethernet adapters",
+   "layer": "network",
+   "what": "Network cards and chips for servers. The E830 family is the fast one, and the E610 family is for 10 Gbit/s links.",
+   "how": "One card can work as one fast port or as several slower ports.",
+   "icon": "plug",
+   "size": {
+    "value": 200,
+    "unit": "Gbit/s",
+    "measure": "Speed of an E830 adapter, at most",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 19
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    19
+   ]
+  },
+  {
+   "id": "infrastructure-chips",
+   "name": "Infrastructure processors",
+   "layer": "network",
+   "what": "Cards that take network, storage and security work away from the main processor of a server. Intel calls them IPUs.",
+   "how": "Intel and Google develop custom chips of this kind together. The product page still shows the E2200 as announced, not yet available, but gives a launch date in the first quarter of 2026.",
+   "icon": "router",
+   "size": {
+    "value": 400,
+    "unit": "Gbit/s",
+    "measure": "Speed of the IPU Adapter E2200, at most",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 18
+   },
+   "more": [
+    {
+     "value": 85,
+     "unit": "W",
+     "measure": "Design power of the E2200",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 18
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    18,
+    24
+   ]
+  },
+  {
+   "id": "oregon",
+   "name": "Oregon plants",
+   "layer": "sites",
+   "what": "The place where Intel develops each new process. The same plants now also make 18A wafers in volume.",
+   "how": "A new process starts here. When it works in volume, other plants copy it.",
+   "icon": "factory",
+   "size": {
+    "value": 10050,
+    "unit": "megaliters/year",
+    "measure": "Water taken in at Ronler Acres, the main plant site in Oregon, all sources",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 957,
+     "unit": "megaliters/year",
+     "measure": "Water taken in at the Aloha site, all sources",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [
+    {
+     "name": "Hillsboro, Oregon",
+     "lat": 45.5229,
+     "lon": -122.9898,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "powers the plant"
+    },
+    {
+     "to": "natural-gas",
+     "why": "heats water, burns off fumes"
+    },
+    {
+     "to": "it-datacentres",
+     "why": "computers that run the plant"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    6,
+    4,
+    28
+   ]
+  },
+  {
+   "id": "arizona",
+   "name": "Arizona plants",
+   "layer": "sites",
+   "what": "The Ocotillo campus in Chandler. Its newest plant, Fab 52, makes 18A wafers, and Fab 62 is under construction.",
+   "how": "Brookfield pays for a part of the new plants and owns a part of them. Intel runs them.",
+   "icon": "factory",
+   "size": {
+    "value": 10320,
+    "unit": "megaliters/year",
+    "measure": "Water taken in at the Ocotillo campus, all sources",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 1292,
+     "unit": "megaliters/year",
+     "measure": "Part of the water at Ocotillo that is reclaimed",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 4
+    },
+    {
+     "value": 14700000000,
+     "unit": "USD",
+     "measure": "Assets in use in the joint venture with Brookfield",
+     "asOf": "At 2026-09-26",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [
+    {
+     "name": "Chandler, Arizona",
+     "lat": 33.3062,
+     "lon": -111.8413,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "powers the plant"
+    },
+    {
+     "to": "it-datacentres",
+     "why": "computers that run the plant"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4,
+    2,
+    6,
+    9
+   ]
+  },
+  {
+   "id": "ireland",
+   "name": "Ireland plants",
+   "layer": "sites",
+   "what": "The Leixlip campus makes wafers in the Intel 4 and Intel 3 processes, for example for Xeon 6. About 4,900 people work there.",
+   "how": "An automated track moves work through the plant. Intel makes it longer so that it joins the separate parts of the campus.",
+   "icon": "factory",
+   "size": {
+    "value": 10911,
+    "unit": "megaliters/year",
+    "measure": "Water taken in at Leixlip, all sources",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 17120000000,
+     "unit": "USD",
+     "measure": "Property, plant and equipment in Ireland, after depreciation",
+     "asOf": "At 2025-12-27",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 4900,
+     "unit": "people",
+     "measure": "People who work at the site",
+     "asOf": "2026-07",
+     "basis": "reported",
+     "ref": 8
+    }
+   ],
+   "places": [
+    {
+     "name": "Leixlip, Ireland",
+     "lat": 53.3643,
+     "lon": -6.495,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "powers the plant"
+    },
+    {
+     "to": "natural-gas",
+     "why": "boilers and exhaust air cleaning"
+    },
+    {
+     "to": "it-datacentres",
+     "why": "computers that run the plant"
+    }
+   ],
+   "status": null,
+   "refs": [
+    8,
+    1,
+    4,
+    27
+   ]
+  },
+  {
+   "id": "israel",
+   "name": "Israel plant",
+   "layer": "sites",
+   "what": "The plant in Qiryat Gat makes wafers in the Intel 7 process.",
+   "how": "Four fifths of its water comes from the sea.",
+   "icon": "factory",
+   "size": {
+    "value": 3785,
+    "unit": "megaliters/year",
+    "measure": "Water taken in at Qiryat Gat, all sources",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 3028,
+     "unit": "megaliters/year",
+     "measure": "Part of the water that comes from the sea",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 4
+    },
+    {
+     "value": 10620000000,
+     "unit": "USD",
+     "measure": "Property, plant and equipment in Israel, after depreciation",
+     "asOf": "At 2025-12-27",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [
+    {
+     "name": "Qiryat Gat, Israel",
+     "lat": 31.61,
+     "lon": 34.7642,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "powers the plant"
+    },
+    {
+     "to": "it-datacentres",
+     "why": "computers that run the plant"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "new-mexico",
+   "name": "New Mexico packaging plant",
+   "layer": "sites",
+   "what": "The plant in Rio Rancho joins small dies into large chips. It does this for Intel and for other companies.",
+   "how": "All of its water is ground water. More than half of it comes from wells on the site.",
+   "icon": "factory",
+   "size": {
+    "value": 4229,
+    "unit": "megaliters/year",
+    "measure": "Water taken in at Rio Rancho, all sources",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 2700,
+     "unit": "people",
+     "measure": "People who work at the site",
+     "asOf": "2026-07",
+     "basis": "reported",
+     "ref": 10
+    }
+   ],
+   "places": [
+    {
+     "name": "Rio Rancho, New Mexico",
+     "lat": 35.2328,
+     "lon": -106.663,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "powers the plant"
+    }
+   ],
+   "status": null,
+   "refs": [
+    10,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "test-plants",
+   "name": "Assembly and test plants",
+   "layer": "sites",
+   "what": "Plants that cut the wafers, put the dies into packages and test them. They are in Malaysia, Vietnam and China.",
+   "how": "The plant in Costa Rica closes its assembly work by the end of 2026, and Vietnam and Malaysia take it over.",
+   "icon": "factory",
+   "size": {
+    "value": 1143,
+    "unit": "megaliters/year",
+    "measure": "Water taken in at Kulim, Malaysia, all sources",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 732,
+     "unit": "megaliters/year",
+     "measure": "Water taken in at Penang, all sources",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 4
+    },
+    {
+     "value": 463,
+     "unit": "megaliters/year",
+     "measure": "Water taken in at Chengdu, all sources",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 4
+    },
+    {
+     "value": 388,
+     "unit": "megaliters/year",
+     "measure": "Water taken in at Ho Chi Minh City, all sources",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [
+    {
+     "name": "Kulim, Malaysia",
+     "lat": 5.365,
+     "lon": 100.5618,
+     "kind": "factory"
+    },
+    {
+     "name": "Penang, Malaysia",
+     "lat": 5.4141,
+     "lon": 100.3288,
+     "kind": "factory"
+    },
+    {
+     "name": "Ho Chi Minh City, Vietnam",
+     "lat": 10.8231,
+     "lon": 106.6297,
+     "kind": "factory"
+    },
+    {
+     "name": "Chengdu, China",
+     "lat": 30.5728,
+     "lon": 104.0668,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "oregon",
+     "why": "gets finished wafers"
+    },
+    {
+     "to": "arizona",
+     "why": "gets finished wafers"
+    },
+    {
+     "to": "ireland",
+     "why": "gets finished wafers"
+    },
+    {
+     "to": "israel",
+     "why": "gets finished wafers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "ohio",
+   "name": "Ohio plants, not finished",
+   "layer": "sites",
+   "what": "Two wafer plants under construction in New Albany. Intel slowed the work in 2025. Workers put up the first large truss of the building frame in October 2026.",
+   "how": "The plan says that the first plant starts between 2030 and 2031, and the second one in 2032.",
+   "icon": "factory",
+   "size": null,
+   "more": [
+    {
+     "value": 28000000000,
+     "unit": "USD",
+     "measure": "Planned spending on the two plants, more than",
+     "asOf": "2025-02",
+     "basis": "reported",
+     "ref": 7
+    }
+   ],
+   "places": [
+    {
+     "name": "New Albany, Ohio",
+     "lat": 40.0812,
+     "lon": -82.8088,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    7,
+    6,
+    1,
+    26
+   ]
+  },
+  {
+   "id": "it-datacentres",
+   "name": "Own data centers",
+   "layer": "sites",
+   "what": "The computers that design chips, run the plants and serve the offices. There are 55 data center modules at 15 sites.",
+   "how": "Some stand in old wafer plants. In Santa Clara, the building and the cooling add only 6 percent to the energy of the computers.",
+   "icon": "datahall",
+   "size": {
+    "value": 160,
+    "unit": "MW",
+    "measure": "Power capacity of the 15 data center sites",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 457000,
+     "unit": "servers",
+     "measure": "Servers in them, more than",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 5
+    },
+    {
+     "value": 1.06,
+     "unit": "PUE",
+     "measure": "Total energy divided by the energy of the computers, Santa Clara",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 5
+    }
+   ],
+   "places": [
+    {
+     "name": "Santa Clara, California",
+     "lat": 37.3541,
+     "lon": -121.9552,
+     "kind": "cluster"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "servers and cooling"
+    },
+    {
+     "to": "it-network",
+     "why": "joins the servers"
+    },
+    {
+     "to": "xeon",
+     "why": "processors in the servers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5,
+    25
+   ]
+  },
+  {
+   "id": "xeon",
+   "name": "Xeon processors",
+   "layer": "hardware",
+   "what": "Processors for servers. Xeon 6+ is the first server chip in the 18A process.",
+   "how": "Xeon 6 has computing dies in the Intel 3 process and input/output dies in the older Intel 7 process. Small silicon bridges join them.",
+   "icon": "chip",
+   "size": {
+    "value": 288,
+    "unit": "cores",
+    "measure": "Cores in one Xeon 6+ processor, at most",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 15
+   },
+   "more": [
+    {
+     "value": 576,
+     "unit": "MB",
+     "measure": "Cache of the largest Xeon 6+",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 15
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "intel-18a",
+     "why": "process of Xeon 6+"
+    },
+    {
+     "to": "chip-packaging",
+     "why": "bridges join the dies"
+    },
+    {
+     "to": "ireland",
+     "why": "makes Intel 3 wafers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    15,
+    1,
+    8
+   ]
+  },
+  {
+   "id": "core-ultra",
+   "name": "Core Ultra processors",
+   "layer": "hardware",
+   "what": "Processors for laptops and desktop computers. Series 3, with the code name Panther Lake, is the first product in the 18A process.",
+   "how": "One package holds processor cores, graphics and an engine for AI. Fab 52 in Arizona makes the 18A part.",
+   "icon": "chip",
+   "size": {
+    "value": 16,
+    "unit": "cores",
+    "measure": "Cores in one Core Ultra Series 3 processor, at most",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 17
+   },
+   "more": [
+    {
+     "value": 50,
+     "unit": "TOPS",
+     "measure": "Speed of the AI engine, at most",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 17
+    },
+    {
+     "value": 200,
+     "unit": "designs",
+     "measure": "PC models with this chip, more than",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 17
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "intel-18a",
+     "why": "process of the computing die"
+    },
+    {
+     "to": "chip-packaging",
+     "why": "joins the dies"
+    },
+    {
+     "to": "arizona",
+     "why": "makes the 18A wafers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    17,
+    16,
+    1
+   ]
+  },
+  {
+   "id": "high-na-scanners",
+   "name": "High NA scanners",
+   "layer": "hardware",
+   "what": "Machines from ASML that print very fine lines on a wafer with extreme ultraviolet light. Intel installed the first commercial one in 2024.",
+   "how": "A wider lens opening gives finer lines, but the machine prints a smaller field. Intel stitches two fields together for a large chip.",
+   "icon": "laser",
+   "size": null,
+   "more": [
+    {
+     "value": 1000000,
+     "unit": "wafers",
+     "measure": "Wafers processed so far, tests and research included, more than",
+     "asOf": "2026-09",
+     "basis": "reported",
+     "ref": 11
+    }
+   ],
+   "places": [
+    {
+     "name": "Hillsboro, Oregon",
+     "lat": 45.5229,
+     "lon": -122.9898,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "oregon",
+     "why": "the machines stand here"
+    }
+   ],
+   "status": null,
+   "refs": [
+    11
+   ]
+  },
+  {
+   "id": "hala-point",
+   "name": "Hala Point",
+   "layer": "hardware",
+   "what": "A research computer that copies ideas from the brain: its chips work as a net of artificial neurons. Sandia National Laboratories got it first.",
+   "how": "It has the size of a microwave oven and uses 2,600 watts at most.",
+   "icon": "server",
+   "size": {
+    "value": 1152,
+    "unit": "chips",
+    "measure": "Loihi 2 chips in the system",
+    "asOf": "2024",
+    "basis": "reported",
+    "ref": 20
+   },
+   "more": [
+    {
+     "value": 1150000000,
+     "unit": "neurons",
+     "measure": "Artificial neurons, at most",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 20
+    }
+   ],
+   "places": [
+    {
+     "name": "Albuquerque, New Mexico",
+     "lat": 35.0844,
+     "lon": -106.6504,
+     "kind": "cluster"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    20
+   ]
+  },
+  {
+   "id": "intel-18a",
+   "name": "Intel 18A process",
+   "layer": "platform",
+   "what": "The newest process in production. The gate goes all the way around each transistor channel, and the power lines are on the back of the wafer.",
+   "how": "The power lines on the back leave more room for signals on the front. High NA scanners print a few layers for some chips.",
+   "icon": "wafer",
+   "size": null,
+   "more": [
+    {
+     "value": 30,
+     "unit": "percent",
+     "measure": "Higher chip density than Intel 3",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 12
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "oregon",
+     "why": "developed and made here"
+    },
+    {
+     "to": "arizona",
+     "why": "made in volume here"
+    },
+    {
+     "to": "high-na-scanners",
+     "why": "print a few layers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12,
+    13,
+    11,
+    1
+   ]
+  },
+  {
+   "id": "intel-14a",
+   "name": "Intel 14A process",
+   "layer": "platform",
+   "what": "The next process. Intel designs it from the start for other chip companies too.",
+   "how": "Intel may use High NA scanners to make it in volume. Version 0.9 of the design kit is out. In 2025 Intel said that it might stop the work without a large customer. In the second quarter of 2026 it committed to finish it.",
+   "icon": "wafer",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "intel-18a",
+     "why": "builds on its transistors"
+    },
+    {
+     "to": "high-na-scanners",
+     "why": "may use them in production"
+    },
+    {
+     "to": "oregon",
+     "why": "developed here"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "chip-packaging",
+   "name": "EMIB and Foveros packaging",
+   "layer": "platform",
+   "what": "Two ways to build one chip from several dies. EMIB puts them side by side, and Foveros puts them on top of each other.",
+   "how": "EMIB uses a small piece of silicon as a bridge in the package, only where two dies meet. A full silicon base is not necessary.",
+   "icon": "chip",
+   "size": null,
+   "more": [
+    {
+     "value": 8,
+     "unit": "times",
+     "measure": "Package size against the largest field that a scanner prints",
+     "asOf": "2026-07",
+     "basis": "reported",
+     "ref": 10
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "new-mexico",
+     "why": "main packaging plant"
+    },
+    {
+     "to": "test-plants",
+     "why": "more packaging plants"
+    }
+   ],
+   "status": null,
+   "refs": [
+    14,
+    10,
+    1
+   ]
+  },
+  {
+   "id": "ai-software",
+   "name": "oneDNN and OpenVINO",
+   "layer": "platform",
+   "what": "Open software for AI. oneDNN has the fast math for neural networks, and OpenVINO runs finished models on processors, graphics and AI engines.",
+   "how": "PyTorch, TensorFlow and OpenVINO use oneDNN. A foundation now runs the oneDNN project, and it also works on Arm and RISC-V.",
+   "icon": "code",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "xeon",
+     "why": "uses its AI instructions"
+    },
+    {
+     "to": "core-ultra",
+     "why": "uses its AI engine"
+    }
+   ],
+   "status": null,
+   "refs": [
+    21,
+    22
+   ]
+  },
+  {
+   "id": "design-jobs",
+   "name": "Chip design jobs",
+   "layer": "data",
+   "what": "Programs that simulate and check new chips before Intel makes them. Some take seconds, others take days.",
+   "how": "Software with machine learning places the jobs on the servers. This cut the demand by more than half a million processor cores.",
+   "icon": "queue",
+   "size": {
+    "value": 308000000,
+    "unit": "jobs/week",
+    "measure": "Batch jobs of the design engineers, more than",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 500000,
+     "unit": "cores",
+     "measure": "Demand that machine learning removed, more than",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 5
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "it-datacentres",
+     "why": "runs on these servers"
+    },
+    {
+     "to": "it-network",
+     "why": "moves the design files"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5
+   ]
+  },
+  {
+   "id": "aurora",
+   "name": "Aurora",
+   "layer": "data",
+   "what": "A supercomputer of the Argonne National Laboratory. It is number 4 in the world in the list of November 2026.",
+   "how": "Intel is the maker in the list; the machine is of the HPE Cray EX type. It uses Xeon Max processors and Intel data center GPUs.",
+   "icon": "rack",
+   "size": {
+    "value": 1012,
+    "unit": "PFlop/s",
+    "measure": "Measured speed in the Linpack test (Rmax)",
+    "asOf": "2026-11",
+    "basis": "reported",
+    "ref": 23
+   },
+   "more": [
+    {
+     "value": 38698,
+     "unit": "kW",
+     "measure": "Power during the test",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 23
+    },
+    {
+     "value": 9264128,
+     "unit": "cores",
+     "measure": "Processor and GPU cores",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 23
+    }
+   ],
+   "places": [
+    {
+     "name": "Lemont, Illinois",
+     "lat": 41.6736,
+     "lon": -88.0017,
+     "kind": "cluster"
+    }
+   ],
+   "links": [
+    {
+     "to": "xeon",
+     "why": "Xeon Max processors"
+    }
+   ],
+   "status": null,
+   "refs": [
+    23
+   ]
+  },
+  {
+   "id": "client-computing",
+   "name": "PC processors",
+   "layer": "product",
+   "what": "The largest business: processors and other chips for laptops, desktop computers and systems outside data centers.",
+   "how": "In 2026 Intel gave the group the new name Client Computing and Physical AI Group.",
+   "icon": "laptop",
+   "size": {
+    "value": 32228000000,
+    "unit": "USD/year",
+    "measure": "Revenue of the Client Computing Group",
+    "asOf": "FY2025, ended 2025-12-27",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "core-ultra",
+     "why": "sells these processors"
+    },
+    {
+     "to": "ai-software",
+     "why": "runs AI on the PC"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "data-center-ai",
+   "name": "Server and AI products",
+   "layer": "product",
+   "what": "Xeon processors, network chips and custom chips for cloud companies, firms and telephone networks.",
+   "how": null,
+   "icon": "server",
+   "size": {
+    "value": 16919000000,
+    "unit": "USD/year",
+    "measure": "Revenue of the Data Center and AI group",
+    "asOf": "FY2025, ended 2025-12-27",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "xeon",
+     "why": "sells these processors"
+    },
+    {
+     "to": "ethernet-adapters",
+     "why": "sells network cards"
+    },
+    {
+     "to": "infrastructure-chips",
+     "why": "sells infrastructure cards"
+    },
+    {
+     "to": "ai-software",
+     "why": "runs AI on servers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "foundry",
+   "name": "Intel Foundry",
+   "layer": "product",
+   "what": "The plants as a business. They make chips for the product groups of Intel and for other companies.",
+   "how": "Almost all of the revenue comes from Intel itself, so the total revenue of the company does not count it twice.",
+   "icon": "factory",
+   "size": {
+    "value": 17826000000,
+    "unit": "USD/year",
+    "measure": "Revenue of Intel Foundry, Intel itself included",
+    "asOf": "FY2025, ended 2025-12-27",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 307000000,
+     "unit": "USD/year",
+     "measure": "Part of it from other companies",
+     "asOf": "FY2025, ended 2025-12-27",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 10318000000,
+     "unit": "USD/year",
+     "measure": "Operating loss",
+     "asOf": "FY2025, ended 2025-12-27",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "intel-18a",
+     "why": "process that it sells"
+    },
+    {
+     "to": "intel-14a",
+     "why": "next process to sell"
+    },
+    {
+     "to": "chip-packaging",
+     "why": "packages chips for others"
+    },
+    {
+     "to": "arizona",
+     "why": "makes the wafers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "mobileye",
+   "name": "Mobileye driver assistance",
+   "layer": "product",
+   "what": "Chips and software that let a car see the road. Intel controls the company, which has its own listing on the stock market.",
+   "how": "Its main product is the EyeQ chip.",
+   "icon": "car",
+   "size": {
+    "value": 1900000000,
+    "unit": "USD/year",
+    "measure": "Revenue of Mobileye, printed as 1.9 billion",
+    "asOf": "FY2025, ended 2025-12-27",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "alphabet",
+   "kind": "supplies",
+   "what": "Xeon processors for Google Cloud",
+   "asOf": "2026-04",
+   "ref": 24
+  },
+  {
+   "to": "nvidia",
+   "kind": "builds-with",
+   "what": "custom x86 chips for PCs and servers",
+   "asOf": "2025",
+   "ref": 1
+  },
+  {
+   "to": "microsoft",
+   "kind": "supplies",
+   "what": "EMIB packaging for Azure chips",
+   "asOf": "2026-12",
+   "ref": 6
+  },
+  {
+   "to": "tesla",
+   "kind": "builds-with",
+   "what": "Terafab chip plant project",
+   "asOf": "2026-04",
+   "ref": 24
+  },
+  {
+   "to": "spacex",
+   "kind": "builds-with",
+   "what": "Terafab chip plant project",
+   "asOf": "2026-04",
+   "ref": 24
+  },
+  {
+   "to": "ASML",
+   "kind": "buys",
+   "what": "High NA scanners for chip making",
+   "asOf": "2026-09",
+   "ref": 11
+  },
+  {
+   "to": "TSMC",
+   "kind": "buys",
+   "what": "dies for some of its newest products",
+   "asOf": "2025",
+   "ref": 1
+  },
+  {
+   "to": "UMC",
+   "kind": "builds-with",
+   "what": "a 12 nm process",
+   "asOf": "2025",
+   "ref": 1
+  },
+  {
+   "to": "Brookfield",
+   "kind": "builds-with",
+   "what": "shared ownership of new Arizona plants",
+   "asOf": "2026-09",
+   "ref": 2
+  }
+ ],
+ "refs": [
+  {
+   "title": "Way: Robert Noyce Building (37947213)",
+   "publisher": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/37947213",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the head office building in Santa Clara",
+   "opened": true
+  },
+  {
+   "title": "Form 10-K for fiscal year 2025",
+   "publisher": "Intel",
+   "url": "https://www.intc.com/filings-reports/annual-reports/content/0000050863-26-000011/0000050863-26-000011.pdf",
+   "kind": "filing",
+   "date": "2026-01",
+   "supports": "Revenue, spending, people, floor area, plants, process technology, partners",
+   "opened": true
+  },
+  {
+   "title": "Form 10-Q for the third quarter of 2026",
+   "publisher": "Intel",
+   "url": "https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-26-000191/0000050863-26-000191.pdf",
+   "kind": "filing",
+   "date": "2026-10",
+   "supports": "Arizona joint venture with Brookfield, and the repurchase in Ireland",
+   "opened": true
+  },
+  {
+   "title": "Independent assurance statement for 2025",
+   "publisher": "Apex Companies for Intel",
+   "url": "https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2026-06/assurance-statement-2025.pdf",
+   "kind": "report",
+   "date": "2026-06",
+   "supports": "Electricity, natural gas, LPG and diesel in 2025, in kWh",
+   "opened": true
+  },
+  {
+   "title": "Corporate Responsibility Report 2025-26",
+   "publisher": "Intel",
+   "url": "https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2026-08/csr-2025-26-full-report.pdf",
+   "kind": "report",
+   "date": "2026-08",
+   "supports": "Water by site in 2025, renewable electricity, Fab 52",
+   "opened": true
+  },
+  {
+   "title": "Data center strategy white paper",
+   "publisher": "Intel IT",
+   "url": "https://cdrdv2-public.intel.com/922947/intel-it-data-center-strategy-2026-public.pdf",
+   "kind": "paper",
+   "date": "2026",
+   "supports": "55 modules, 160 MW, 457,000 servers, network ports, design jobs",
+   "opened": true
+  },
+  {
+   "title": "Inventing the Next Semiconductors in America",
+   "publisher": "Intel Newsroom",
+   "url": "https://www.intel.com/content/www/us/en/newsroom/opinion/inventing-next-semiconductors-america.html",
+   "kind": "blog",
+   "date": "2026-12",
+   "supports": "Ohio trusses, 14A design kit 0.9, role of each site, Microsoft and EMIB",
+   "opened": true
+  },
+  {
+   "title": "Ohio One construction timeline update",
+   "publisher": "Intel Newsroom",
+   "url": "https://www.intel.com/content/www/us/en/newsroom/news/corporate/ohio-one-construction-timeline-update.html",
+   "kind": "press",
+   "date": "2025-02",
+   "supports": "Two plants in New Albany, more than 28 billion dollars, dates",
+   "opened": true
+  },
+  {
+   "title": "Intel invests 5 billion euros to expand manufacturing in Europe",
+   "publisher": "Intel Newsroom",
+   "url": "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/intel-invests-5-billion-euro-to-expand-manufacturing-in-europe.html",
+   "kind": "press",
+   "date": "2026-07",
+   "supports": "Leixlip: 4,900 people, Intel 3, longer automated track",
+   "opened": true
+  },
+  {
+   "title": "Intel Arizona: the Silicon Desert",
+   "publisher": "Intel",
+   "url": "https://download.intel.com/newsroom/2024/corporate/Intel-Arizona-The-Silicon-desert.pdf",
+   "kind": "docs",
+   "date": "2024-11",
+   "supports": "Plan for two new plants in Chandler",
+   "opened": true
+  },
+  {
+   "title": "Advanced packaging in New Mexico",
+   "publisher": "Intel Newsroom",
+   "url": "https://www.intel.com/content/www/us/en/newsroom/news/intel-foundry/intels-us-advanced-packaging-enables-next-generation-ai-semiconductors.html",
+   "kind": "press",
+   "date": "2026-07",
+   "supports": "Rio Rancho: 2,700 people, packages eight times the normal limit",
+   "opened": true
+  },
+  {
+   "title": "Intel Foundry and ASML collaborate on High NA EUV",
+   "publisher": "Intel Newsroom",
+   "url": "https://www.intel.com/content/www/us/en/newsroom/news/intel-foundry/intel-foundry-asml-accelerate-industry-readiness-for-high-na-euv.html",
+   "kind": "press",
+   "date": "2026-09",
+   "supports": "One million wafers with High NA; use in some Panther Lake layers",
+   "opened": true
+  },
+  {
+   "title": "Intel 18A process",
+   "publisher": "Intel Foundry",
+   "url": "https://www.intel.com/content/www/us/en/foundry/process/18a.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "18A compared with Intel 3: density, speed and power",
+   "opened": true
+  },
+  {
+   "title": "Intel 18A technology brief",
+   "publisher": "Intel Foundry",
+   "url": "https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2026-06/foundry-18a-technology-brief.pdf",
+   "kind": "paper",
+   "date": "2026-06",
+   "supports": "RibbonFET transistors and power lines on the back of the chip",
+   "opened": true
+  },
+  {
+   "title": "EMIB product brief",
+   "publisher": "Intel Foundry",
+   "url": "https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2025-07/emib-product-brief.pdf",
+   "kind": "docs",
+   "date": "2025-07",
+   "supports": "How the silicon bridge sits in the package",
+   "opened": true
+  },
+  {
+   "title": "Intel Xeon 6+ processors",
+   "publisher": "Intel",
+   "url": "https://www.intel.com/content/www/us/en/products/details/processors/xeon/6-plus-series.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Up to 288 cores, first server processor on Intel 18A",
+   "opened": true
+  },
+  {
+   "title": "Intel unveils Panther Lake architecture",
+   "publisher": "Intel Newsroom",
+   "url": "https://www.intel.com/content/www/us/en/newsroom/news/client-computing/intel-unveils-panther-lake-architecture-first-ai-pc-platform-built-on-18a.html",
+   "kind": "press",
+   "date": "2025-10",
+   "supports": "Panther Lake is made at Fab 52 in Arizona",
+   "opened": true
+  },
+  {
+   "title": "Intel Core Ultra Series 3 debuts at CES 2026",
+   "publisher": "Intel",
+   "url": "https://www.intc.com/news-events/press-releases/detail/1757/ces-2026-intel-core-ultra-series-3-debuts-as-first-built",
+   "kind": "press",
+   "date": "2026-01",
+   "supports": "Up to 16 cores, 50 TOPS, more than 200 PC designs",
+   "opened": true
+  },
+  {
+   "title": "Intel IPU Adapter E2200 specifications",
+   "publisher": "Intel",
+   "url": "https://www.intel.com/content/www/us/en/products/sku/246030/intel-ipu-adapter-e2200/specifications.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Adapter with up to 400 Gbit/s and 85 W",
+   "opened": true
+  },
+  {
+   "title": "Intel unveils Ethernet E830 and E610",
+   "publisher": "Intel Newsroom",
+   "url": "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/intel-unveils-high-performance-power-efficient-ethernet-solutions.html",
+   "kind": "press",
+   "date": "2025-02",
+   "supports": "E830: up to 200 Gbit/s on PCIe 5.0",
+   "opened": true
+  },
+  {
+   "title": "Intel builds world's largest neuromorphic system",
+   "publisher": "Intel Newsroom",
+   "url": "https://download.intel.com/newsroom/archive/2025/en-us-2024-04-17-intel-builds-worlds-largest-neuromorphic-system-to-enable-more-sustainable-ai.pdf",
+   "kind": "press",
+   "date": "2024-04",
+   "supports": "Hala Point: 1,152 chips, 1.15 billion neurons, 2,600 watts",
+   "opened": true
+  },
+  {
+   "title": "uxlfoundation/oneDNN",
+   "publisher": "UXL Foundation on GitHub",
+   "url": "https://github.com/uxlfoundation/oneDNN",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Open library for AI math, used by PyTorch and TensorFlow",
+   "opened": true
+  },
+  {
+   "title": "openvinotoolkit/openvino",
+   "publisher": "OpenVINO on GitHub",
+   "url": "https://github.com/openvinotoolkit/openvino",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Open tool set that runs AI models on Intel chips",
+   "opened": true
+  },
+  {
+   "title": "TOP500 list, November 2026",
+   "publisher": "TOP500",
+   "url": "https://www.top500.org/lists/top500/list/2026/11/",
+   "kind": "report",
+   "date": "2026-11",
+   "supports": "Speed, cores and power of Aurora",
+   "opened": true
+  },
+  {
+   "title": "First quarter 2026 earnings release",
+   "publisher": "Intel",
+   "url": "https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-26-000077/q126earningsrelease.htm",
+   "kind": "filing",
+   "date": "2026-04",
+   "supports": "Google agreement, Terafab project, Xeon in NVIDIA DGX Rubin",
+   "opened": true
+  },
+  {
+   "title": "Intel IT: Extremely Energy-Efficient, High-Density Data Centers",
+   "publisher": "Intel IT",
+   "url": "https://www.intel.com/content/dam/www/public/us/en/documents/best-practices/intel-it-extremely-energy-efficient-high-density-data-centers-paper.pdf",
+   "kind": "paper",
+   "date": "2015-12",
+   "supports": "Two vacant wafer plant modules became data centers with a PUE of 1.06",
+   "opened": true
+  },
+  {
+   "title": "Intel hits construction milestone at delayed Ohio chip fab",
+   "publisher": "CNBC",
+   "url": "https://www.cnbc.com/2026/10/21/intel-hits-construction-milestone-at-delayed-ohio-chip-fab-.html",
+   "kind": "press",
+   "date": "2026-10",
+   "supports": "First major structural truss of the Ohio plant is in place",
+   "opened": true
+  },
+  {
+   "title": "Intel Ireland Climate Action Plan 2023",
+   "publisher": "Intel",
+   "url": "https://download.intel.com/newsroom/2023/manufacturing/Intel_Ireland_Climate_Action_Plan.pdf",
+   "kind": "report",
+   "date": "2023",
+   "supports": "Natural gas for boilers and for cleaning of exhaust air in Leixlip",
+   "opened": true
+  },
+  {
+   "title": "Intel air permit: response to comments",
+   "publisher": "Oregon Department of Environmental Quality",
+   "url": "https://www.oregon.gov/deq/Programs/Documents/intelRTC041624.pdf",
+   "kind": "report",
+   "date": "2024-04",
+   "supports": "Natural gas for hot water heaters and for burning off fumes in Oregon",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "Intel does not publish how many wafers a plant makes in a month.",
+  "Electricity by site and electricity of the data centers are not public; only the total is.",
+  "Floor area by plant is not public; only the total for all major facilities is.",
+  "The number of High NA scanners in use is not public.",
+  "Intel does not publish the share of good chips per wafer (yield) of 18A.",
+  "The filings read here name no large outside customer for 14A; press reports name Tesla.",
+  "The power use of the Ohio plants is not public.",
+  "Intel does not publish how much of its products TSMC makes.",
+  "No current primary source gives the number of people at the Oregon and Arizona sites.",
+  "No primary source with a count of the Linux work of Intel was found.",
+  "Gas by site is not public; this file links gas only to the sites where a document shows it."
+ ]
+}

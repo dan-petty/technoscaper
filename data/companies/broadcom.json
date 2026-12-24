@@ -1,0 +1,1305 @@
+{
+ "id": "broadcom",
+ "name": "Broadcom",
+ "ticker": "AVGO",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "Broadcom head office",
+  "city": "Palo Alto, California",
+  "lat": 37.3993,
+  "lon": -122.1427,
+  "ref": 0,
+  "note": "3421 Hillview Avenue."
+ },
+ "summary": "Broadcom designs network, AI and radio chips and sells VMware and mainframe software; it stands on outside chip factories and a few special plants of its own.",
+ "quirk": {
+  "text": "Its FBAR phone filter is a tiny drum: a thin film over an air pocket turns a radio signal into sound and back. Early films rolled up and cracked.",
+  "ref": 13
+ },
+ "figures": {
+  "revenue": {
+   "value": 106531000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-11-01",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "capex": {
+   "value": 1958000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-11-01",
+   "basis": "reported",
+   "ref": 1,
+   "note": "Cash paid for property, plant and equipment."
+  },
+  "property-net": {
+   "value": 3908000000,
+   "unit": "USD",
+   "period": "At 2026-11-01",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "research-development": {
+   "value": 11826000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-11-01",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "employees": {
+   "value": 31000,
+   "unit": "people",
+   "period": "At 2026-11-01",
+   "basis": "reported",
+   "ref": 2,
+   "note": "The filing prints \"approximately 31,000\"."
+  },
+  "electricity-total": {
+   "value": 507830.959,
+   "unit": "MWh/year",
+   "period": "Fiscal year 2025",
+   "basis": "reported",
+   "ref": 5,
+   "note": "Printed as 507,830,959 kWh. It includes the rented space in data centers of other companies. The report for 2026 is not out."
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": {
+   "value": 6465985,
+   "unit": "square feet",
+   "period": "At 2025-11-02",
+   "basis": "reported",
+   "ref": 3,
+   "note": "Only sites above 100,000 square feet: 3,848,594 owned and 2,617,391 leased. The filing for FY2026 no longer prints this table."
+  }
+ },
+ "components": [
+  {
+   "id": "electricity",
+   "name": "Electricity",
+   "layer": "energy",
+   "what": "Power for the plants, the offices and the rented data center space. It is 79% of all the energy that the company uses.",
+   "how": "In 2025, 42% of the electricity came from renewable sources. The head office buys carbon neutral power from the city utility of Palo Alto.",
+   "icon": "transformer",
+   "size": {
+    "value": 507830959,
+    "unit": "kWh/year",
+    "measure": "Electricity used, with rented data center space",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Palo Alto, California",
+     "lat": 37.4443,
+     "lon": -122.1598,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    5
+   ]
+  },
+  {
+   "id": "natural-gas",
+   "name": "Natural gas",
+   "layer": "energy",
+   "what": "Gas that the plants and buildings burn, for example in the boilers of Fort Collins.",
+   "how": "Fort Collins builds an industrial heat pump in one main plant building. The company expects it to use less gas and water than boilers.",
+   "icon": "tank",
+   "size": {
+    "value": 120231448,
+    "unit": "kWh/year",
+    "measure": "Natural gas used, given in kWh",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 12452685,
+     "unit": "kWh/year",
+     "measure": "Other fuels used",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 5
+    }
+   ],
+   "places": [
+    {
+     "name": "Fort Collins, Colorado",
+     "lat": 40.5872,
+     "lon": -105.077,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    5
+   ]
+  },
+  {
+   "id": "chip-shipments",
+   "name": "Shipments to customers",
+   "layer": "network",
+   "what": "Most chips go to factories in Asia that build phones, servers and switches.",
+   "how": "For most products, the ownership passes to the buyer in Penang, Malaysia. One distributor stands for 49% of the revenue.",
+   "icon": "pallet",
+   "size": {
+    "value": 71124000000,
+    "unit": "USD/year",
+    "measure": "Product revenue from Asia Pacific",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 9310000000,
+     "unit": "USD/year",
+     "measure": "Product revenue from the Americas",
+     "asOf": "FY2026",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 5049000000,
+     "unit": "USD/year",
+     "measure": "Product revenue from Europe, the Middle East and Africa",
+     "asOf": "FY2026",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [
+    {
+     "name": "Penang, Malaysia",
+     "lat": 5.4142,
+     "lon": 100.3287,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "malaysia-warehouse",
+     "why": "goods leave from here"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "malaysia-warehouse",
+   "name": "Malaysia warehouse",
+   "layer": "network",
+   "what": "The main warehouse of the company. Finished chips wait here for shipment.",
+   "how": "The land belongs to the state. The two leases run for 60 years, to 2051 and to 2077. Broadcom can renew them.",
+   "icon": "truck",
+   "size": {
+    "value": 318000,
+    "unit": "square feet",
+    "measure": "First property of the main warehouse",
+    "asOf": "2026-11",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 153000,
+     "unit": "square feet",
+     "measure": "Second property of the main warehouse",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "outside-factories",
+     "why": "stores their finished chips"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "symantec-backbones",
+   "name": "Symantec networks",
+   "layer": "network",
+   "what": "Networks that came with the purchase of Symantec. The records name one each for North America, Europe and Asia. Only the North American one still announces addresses.",
+   "how": "The public register PeeringDB lists them as AS26282, AS21345 and AS7583, but the records last changed in 2022. A note on a fourth network, AS27471, says that its web security service moved to Google Cloud.",
+   "icon": "globe",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    26,
+    27,
+    29
+   ]
+  },
+  {
+   "id": "hq-campus",
+   "name": "Palo Alto campus",
+   "layer": "sites",
+   "what": "The head office. Broadcom owns the buildings but not the land.",
+   "how": "The land belongs to Stanford University. The 40-year lease ends in May 2046 and has no option to renew.",
+   "icon": "building",
+   "size": {
+    "value": 561000,
+    "unit": "square feet",
+    "measure": "Office and building space of the head office",
+    "asOf": "2026-11",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Palo Alto, California",
+     "lat": 37.4443,
+     "lon": -122.1598,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "carbon neutral city power"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    0
+   ]
+  },
+  {
+   "id": "fort-collins",
+   "name": "Fort Collins plant",
+   "layer": "sites",
+   "what": "The largest plant of the company. It is the only place that makes the FBAR filters.",
+   "how": "Apple expects 1.5 billion USD of investment here for its orders. Units that destroy process gases cut direct emissions by 91% between 2016 and 2025.",
+   "icon": "factory",
+   "size": null,
+   "more": [
+    {
+     "value": 1500000000,
+     "unit": "USD",
+     "measure": "Investment in the plant linked to Apple orders",
+     "asOf": "2026-07",
+     "basis": "reported",
+     "ref": 14
+    }
+   ],
+   "places": [
+    {
+     "name": "Fort Collins, Colorado",
+     "lat": 40.5872,
+     "lon": -105.077,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "natural-gas",
+     "why": "heat for the plant"
+    },
+    {
+     "to": "electricity",
+     "why": "power for the clean rooms"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    5,
+    14
+   ]
+  },
+  {
+   "id": "breinigsville",
+   "name": "Breinigsville laser plant",
+   "layer": "sites",
+   "what": "The only place that makes the indium phosphide wafers for the fiber optic products.",
+   "how": "Lasers on these wafers send data through glass fiber. Broadcom keeps such special steps in its own plants and buys standard chip processes from others.",
+   "icon": "laser",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "Breinigsville, Pennsylvania",
+     "lat": 40.5367,
+     "lon": -75.6303,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "power for the plant"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "singapore-plant",
+   "name": "Singapore plant",
+   "layer": "sites",
+   "what": "An own chip plant. Most of the special wafers of Broadcom come from the United States and Singapore.",
+   "how": "The property and other long-lived assets in Singapore rose from 50 million to 542 million USD in one year.",
+   "icon": "wafer",
+   "size": null,
+   "more": [
+    {
+     "value": 542000000,
+     "unit": "USD",
+     "measure": "Long-lived assets in Singapore",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 2212000000,
+     "unit": "USD",
+     "measure": "Long-lived assets in the United States",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 830000000,
+     "unit": "USD",
+     "measure": "Long-lived assets in Taiwan",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [
+    {
+     "name": "Singapore",
+     "lat": 1.2899,
+     "lon": 103.8519,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "power for the plant"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "las-vegas-datacentre",
+   "name": "Las Vegas data center",
+   "layer": "sites",
+   "what": "The main data center of the company. Broadcom rents the space from the operator Switch.",
+   "how": "The site runs on 100% renewable electricity. Broadcom moved most of the rented VMware halls in the United States here.",
+   "icon": "datahall",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "Las Vegas, Nevada",
+     "lat": 36.1674,
+     "lon": -115.1484,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "counted in the total"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "outside-factories",
+   "name": "Outside factories",
+   "layer": "sites",
+   "what": "TSMC in Taiwan makes most of the wafers. Other companies, such as ASE, Foxconn, Amkor and SPIL, pack and test the chips.",
+   "how": "In FY2025, TSMC made about 95% of the wafers that Broadcom bought. The commitments also cover memory chips.",
+   "icon": "factory",
+   "size": {
+    "value": 130471000000,
+    "unit": "USD",
+    "measure": "Firm purchase commitments, mostly inventory; without those that end within one year",
+    "asOf": "2026-11",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "tomahawk-6",
+   "name": "Tomahawk 6",
+   "layer": "hardware",
+   "what": "A switch chip for the network of an AI cluster. One chip can join 512 accelerators in a single step.",
+   "how": "It has 512 lanes of 200G or 1,024 lanes of 100G. Two layers of these switches connect 128,000 accelerators.",
+   "icon": "router",
+   "size": {
+    "value": 102.4,
+    "unit": "Tbps",
+    "measure": "Switching speed of one chip",
+    "asOf": "2026-03",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "outside-factories",
+     "why": "made there"
+    },
+    {
+     "to": "openbcm-sonic",
+     "why": "SONiC has settings for it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6
+   ]
+  },
+  {
+   "id": "jericho4",
+   "name": "Jericho4",
+   "layer": "hardware",
+   "what": "A router chip that joins data centers into one AI cluster. It keeps traffic free of loss over more than 100 km.",
+   "how": "It groups four 800G links into one port of 3.2 Tbps. Each port can encrypt its traffic. The chip uses a 3 nm process.",
+   "icon": "router",
+   "size": {
+    "value": 36000,
+    "unit": "ports",
+    "measure": "Most 3.2 Tbps ports that one system can have",
+    "asOf": "2025-08",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "outside-factories",
+     "why": "made there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    8
+   ]
+  },
+  {
+   "id": "custom-accelerators",
+   "name": "Custom AI accelerators",
+   "layer": "hardware",
+   "what": "AI chips that Broadcom designs with one customer. Google, Meta and OpenAI have public agreements.",
+   "how": "The 3.5D XDSiP method stacks dies face to face and joins compute, memory and network parts in one package. The first chip that shipped is a 2 nm part for Fujitsu.",
+   "icon": "chip",
+   "size": null,
+   "more": [
+    {
+     "value": 3.5,
+     "unit": "GW",
+     "measure": "Google TPU capacity that Anthropic may use from 2027 (about)",
+     "asOf": "2026-04",
+     "basis": "reported",
+     "ref": 15
+    },
+    {
+     "value": 10,
+     "unit": "GW",
+     "measure": "Accelerators in the plan with OpenAI, to the end of 2029",
+     "asOf": "2025-10",
+     "basis": "reported",
+     "ref": 18
+    },
+    {
+     "value": 1,
+     "unit": "GW",
+     "measure": "First phase of the Meta agreement (more than)",
+     "asOf": "2026-04",
+     "basis": "reported",
+     "ref": 17
+    },
+    {
+     "value": 22300000000,
+     "unit": "USD/quarter",
+     "measure": "AI chip revenue, with network chips",
+     "asOf": "Q4 FY2026",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "outside-factories",
+     "why": "wafers and packages"
+    },
+    {
+     "to": "tomahawk-6",
+     "why": "Ethernet between the racks"
+    }
+   ],
+   "status": null,
+   "refs": [
+    15,
+    16,
+    17,
+    18,
+    9,
+    7,
+    4
+   ]
+  },
+  {
+   "id": "lasers",
+   "name": "Data center lasers",
+   "layer": "hardware",
+   "what": "Small lasers that send data over glass fiber. The main types are VCSEL for short links and EML for longer links.",
+   "how": "Broadcom makes them in its own plants from gallium arsenide and indium phosphide. The newest EML sends 400G in one lane.",
+   "icon": "laser",
+   "size": {
+    "value": 50000000,
+    "unit": "lasers/year",
+    "measure": "High-speed lasers shipped each year (more than)",
+    "asOf": "2025-05",
+    "basis": "reported",
+    "ref": 12
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "breinigsville",
+     "why": "indium phosphide wafers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12,
+    7,
+    2
+   ]
+  },
+  {
+   "id": "copackaged-optics",
+   "name": "Co-packaged optics",
+   "layer": "hardware",
+   "what": "A switch with the optical parts in the same package as the chip. The plug-in optical modules go away.",
+   "how": "The generations are Humboldt on Tomahawk 4, Bailly on Tomahawk 5 and Davisson on Tomahawk 6.",
+   "icon": "cable",
+   "size": {
+    "value": 102.4,
+    "unit": "Tbps",
+    "measure": "Optical speed of Tomahawk 6 Davisson",
+    "asOf": "2026-03",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "tomahawk-6",
+     "why": "the chip in the package"
+    },
+    {
+     "to": "lasers",
+     "why": "source of the light"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12,
+    7
+   ]
+  },
+  {
+   "id": "fbar-filters",
+   "name": "FBAR radio filters",
+   "layer": "hardware",
+   "what": "A phone part that lets one radio band pass and stops the bands next to it.",
+   "how": "A thin film of aluminum nitride sits over an air pocket. The radio signal makes the film vibrate at one exact frequency. Research started at Hewlett-Packard in 1993.",
+   "icon": "phone",
+   "size": null,
+   "more": [
+    {
+     "value": 15000000000,
+     "unit": "chips",
+     "measure": "US-made chips of all types in the Apple agreement (more than)",
+     "asOf": "2026-07",
+     "basis": "reported",
+     "ref": 14
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "fort-collins",
+     "why": "only place that makes them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    13,
+    2,
+    14
+   ]
+  },
+  {
+   "id": "cloud-foundation",
+   "name": "VMware Cloud Foundation",
+   "layer": "platform",
+   "what": "Software that turns the servers of a company into a private cloud with virtual machines and Kubernetes.",
+   "how": "It joins vSphere for compute, vSAN for storage, NSX for the network and one set of operations tools.",
+   "icon": "cloud",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": {
+    "url": "https://status.broadcom.com/api/v1/status",
+    "format": "json",
+    "covers": "Overall state of all Broadcom cloud services; \"VMware Cloud Services\" is one entry",
+    "cors": true
+   },
+   "refs": [
+    19,
+    2,
+    25
+   ]
+  },
+  {
+   "id": "scale-up-ethernet",
+   "name": "Scale-Up Ethernet",
+   "layer": "platform",
+   "what": "A public specification that lets accelerators read and write the memory of each other over Ethernet.",
+   "how": "The switch chip Tomahawk Ultra carries it. The link repeats a lost packet itself, and credits stop a sender before a buffer is full.",
+   "icon": "code",
+   "size": null,
+   "more": [
+    {
+     "value": 250,
+     "unit": "ns",
+     "measure": "Delay through Tomahawk Ultra",
+     "asOf": "2025-08",
+     "basis": "reported",
+     "ref": 10
+    },
+    {
+     "value": 77000000000,
+     "unit": "packets/s",
+     "measure": "Packet rate of Tomahawk Ultra",
+     "asOf": "2025-08",
+     "basis": "reported",
+     "ref": 10
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "tomahawk-6",
+     "why": "Ethernet switch for the cluster"
+    }
+   ],
+   "status": null,
+   "refs": [
+    11,
+    10
+   ]
+  },
+  {
+   "id": "openbcm-sonic",
+   "name": "OpenBCM and SONiC",
+   "layer": "platform",
+   "what": "Open source software for Broadcom switch chips. OpenBCM is the kit of the chip maker. SONiC is a Linux-based system for the whole switch.",
+   "how": "The SONiC project publishes the state of its builds for Broadcom chips. Broadcom archived the public OpenBCM code in January 2026; it last changed in 2023.",
+   "icon": "code",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "tomahawk-6",
+     "why": "SONiC runs on its switches"
+    }
+   ],
+   "status": null,
+   "refs": [
+    21,
+    20
+   ]
+  },
+  {
+   "id": "threat-data",
+   "name": "Symantec threat data",
+   "layer": "data",
+   "what": "Reports about files, web addresses and attacks from security products in the field.",
+   "how": "The data comes from 175 million endpoints, 80 million web proxies and more than 126 million attack sensors. The page has no date, so the numbers may be old.",
+   "icon": "database",
+   "size": {
+    "value": 9,
+    "unit": "PB",
+    "measure": "Security data that Symantec analyzes (more than)",
+    "asOf": "page without a date, read 2026-12",
+    "basis": "reported",
+    "ref": 23
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    23
+   ]
+  },
+  {
+   "id": "patents",
+   "name": "Patents",
+   "layer": "data",
+   "what": "The rights to the designs of the company. 58% of the employees work in research and development.",
+   "how": null,
+   "icon": "lock",
+   "size": {
+    "value": 17000,
+    "unit": "patents",
+    "measure": "U.S. and foreign patents held (about)",
+    "asOf": "2026-11",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 19000,
+     "unit": "patents",
+     "measure": "One year before (about)",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 24
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    24,
+    2
+   ]
+  },
+  {
+   "id": "semiconductors",
+   "name": "Semiconductor solutions",
+   "layer": "product",
+   "what": "All chips: AI, network, broadband, storage, radio and industrial parts. The revenue doubled in one year.",
+   "how": "The top five end customers stand for about half of the total revenue of the company.",
+   "icon": "chip",
+   "size": {
+    "value": 74897000000,
+    "unit": "USD/year",
+    "measure": "Revenue of the segment",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "tomahawk-6",
+     "why": "network chips"
+    },
+    {
+     "to": "custom-accelerators",
+     "why": "AI chips"
+    },
+    {
+     "to": "fbar-filters",
+     "why": "radio parts"
+    },
+    {
+     "to": "chip-shipments",
+     "why": "how the chips travel"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "infrastructure-software",
+   "name": "Infrastructure software",
+   "layer": "product",
+   "what": "VMware, mainframe tools, Symantec and Carbon Black security, and software for storage networks.",
+   "how": "TrueSource is one more part: secured builds of open source software such as Spring, MySQL and Valkey.",
+   "icon": "code",
+   "size": {
+    "value": 31634000000,
+    "unit": "USD/year",
+    "measure": "Revenue of the segment",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "cloud-foundation",
+     "why": "the private cloud product"
+    },
+    {
+     "to": "zowe-mainframe",
+     "why": "the mainframe products"
+    },
+    {
+     "to": "symantec",
+     "why": "the security products"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "zowe-mainframe",
+   "name": "Mainframe software, Zowe",
+   "layer": "product",
+   "what": "Tools for databases, job control and security on IBM mainframes.",
+   "how": "Broadcom started the open source project Zowe with IBM and Rocket Software and still adds code to it. Its API layer is one safe entry point for the services on the mainframe.",
+   "icon": "server",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2,
+    22,
+    28
+   ]
+  },
+  {
+   "id": "symantec",
+   "name": "Symantec cloud security",
+   "layer": "product",
+   "what": "Services that check the web traffic, the email and the computers of a company for attacks.",
+   "how": "The status page lists each service, for example Cloud Secure Web Gateway and Email Security.cloud.",
+   "icon": "shield",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "threat-data",
+     "why": "knows files and addresses"
+    }
+   ],
+   "status": {
+    "url": "https://status.broadcom.com/api/v1/status",
+    "format": "json",
+    "covers": "Overall state of all Broadcom cloud services, with the Symantec and Carbon Black entries",
+    "cors": true
+   },
+   "refs": [
+    25,
+    23,
+    27
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "TSMC",
+   "kind": "buys",
+   "what": "Makes most of the wafers",
+   "asOf": "2026",
+   "ref": 2
+  },
+  {
+   "to": "alphabet",
+   "kind": "supplies",
+   "what": "Google TPU chips and rack network parts",
+   "asOf": "2026",
+   "ref": 15
+  },
+  {
+   "to": "alphabet",
+   "kind": "runs-on",
+   "what": "Symantec web security service on Google Cloud",
+   "asOf": "2022",
+   "ref": 27
+  },
+  {
+   "to": "anthropic",
+   "kind": "supplies",
+   "what": "About 3.5 GW of TPU compute from 2027",
+   "asOf": "2026",
+   "ref": 15
+  },
+  {
+   "to": "meta",
+   "kind": "builds-with",
+   "what": "Several generations of MTIA chips",
+   "asOf": "2026",
+   "ref": 17
+  },
+  {
+   "to": "apple",
+   "kind": "supplies",
+   "what": "FBAR filters and wireless parts",
+   "asOf": "2026",
+   "ref": 14
+  },
+  {
+   "to": "OpenAI",
+   "kind": "builds-with",
+   "what": "10 GW of accelerators that OpenAI designs",
+   "asOf": "2025",
+   "ref": 18
+  },
+  {
+   "to": "Fujitsu",
+   "kind": "supplies",
+   "what": "First 2 nm chip in 3.5D package",
+   "asOf": "2026",
+   "ref": 9
+  },
+  {
+   "to": "Switch",
+   "kind": "runs-on",
+   "what": "Main data center in Las Vegas",
+   "asOf": "2025",
+   "ref": 5
+  },
+  {
+   "to": "Amkor",
+   "kind": "buys",
+   "what": "Packs and tests chips",
+   "asOf": "2026",
+   "ref": 2
+  }
+ ],
+ "refs": [
+  {
+   "title": "3421 Hillview Avenue, node 2407451392",
+   "publisher": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2407451392",
+   "kind": "docs",
+   "date": "2013",
+   "supports": "Position of the head office address",
+   "opened": true
+  },
+  {
+   "title": "Company facts from 10-K and 10-Q filings, Broadcom Inc.",
+   "publisher": "US SEC",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001730168.json",
+   "kind": "filing",
+   "date": "2026-12",
+   "supports": "Revenue, capital spending, property, research cost and purchase commitments of FY2026",
+   "opened": true
+  },
+  {
+   "title": "Form 10-K, fiscal year 2026 (copy)",
+   "publisher": "Broadcom, copy on StockTitan",
+   "url": "https://www.stocktitan.net/sec-filings/AVGO/10-k-broadcom-inc-files-annual-report-b5d8a51b57b5.html",
+   "kind": "filing",
+   "date": "2026-12",
+   "supports": "Segments, plants, suppliers, head office, warehouse, employees, commitments",
+   "opened": true
+  },
+  {
+   "title": "Form 10-K, fiscal year 2025 (copy)",
+   "publisher": "Broadcom, copy in the lobby register of the German parliament",
+   "url": "https://www.lobbyregister.bundestag.de/media/b1/46/726802/form-10k.pdf",
+   "kind": "filing",
+   "date": "2025-12",
+   "supports": "Floor area of large sites; TSMC share of wafers",
+   "opened": true
+  },
+  {
+   "title": "Fourth quarter and fiscal year 2026 results",
+   "publisher": "Broadcom, PR Newswire",
+   "url": "https://www.prnewswire.com/news-releases/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026-financial-results-and-quarterly-dividend-302962491.html",
+   "kind": "report",
+   "date": "2026-12",
+   "supports": "Revenue of the segments; AI chip revenue of the fourth quarter",
+   "opened": true
+  },
+  {
+   "title": "2025 Corporate Responsibility Report",
+   "publisher": "Broadcom",
+   "url": "https://docs.broadcom.com/doc/corporate-responsibility-report",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Electricity, gas, plants, data centers and power of the head office",
+   "opened": true
+  },
+  {
+   "title": "Broadcom ships the 102.4 Tbps Tomahawk 6 in volume",
+   "publisher": "Broadcom, GlobeNewswire",
+   "url": "https://www.globenewswire.com/news-release/2026/03/12/3255072/19933/en/Broadcom-Now-Shipping-World-s-First-102-4-Tbps-Switch-in-Production-Volume.html",
+   "kind": "press",
+   "date": "2026-03",
+   "supports": "Speed, ports and production state of Tomahawk 6",
+   "opened": true
+  },
+  {
+   "title": "Broadcom at OFC 2026",
+   "publisher": "Broadcom, GlobeNewswire",
+   "url": "https://www.globenewswire.com/news-release/2026/03/12/3255145/19933/en/Broadcom-Showcases-Industry-Leading-Solutions-for-Scaling-AI-Infrastructure-at-OFC-2026.html",
+   "kind": "press",
+   "date": "2026-03",
+   "supports": "Optical parts, Davisson switch, Thor Ultra and 3.5D XDSiP",
+   "opened": true
+  },
+  {
+   "title": "Broadcom ships Jericho4",
+   "publisher": "Broadcom, GlobeNewswire",
+   "url": "https://www.globenewswire.com/news-release/2025/08/04/3126949/19933/en/Broadcom-Ships-Jericho4-Enabling-Distributed-AI-Computing-Across-Data-Centers.html",
+   "kind": "press",
+   "date": "2025-08",
+   "supports": "Ports, distance, encryption and process of Jericho4",
+   "opened": true
+  },
+  {
+   "title": "Broadcom ships its 3.5D face-to-face compute chip",
+   "publisher": "Broadcom",
+   "url": "https://www.broadcom.com/company/news/product-releases/63946",
+   "kind": "press",
+   "date": "2026-02",
+   "supports": "First 2 nm chip on 3.5D XDSiP, made for Fujitsu",
+   "opened": true
+  },
+  {
+   "title": "Tomahawk Ultra, Hot Chips 2025 slides",
+   "publisher": "Broadcom, Hot Chips",
+   "url": "https://hc2025.hotchips.org/assets/program/conference/day1/TU-HotChips-2025-Final-2025-08-25-v1.pdf",
+   "kind": "paper",
+   "date": "2025-08",
+   "supports": "Delay, packet rate, credits and retry of Tomahawk Ultra",
+   "opened": true
+  },
+  {
+   "title": "Scale-Up Ethernet Framework Specification, RM104",
+   "publisher": "Broadcom",
+   "url": "https://docs.broadcom.com/doc/scale-up-ethernet-framework",
+   "kind": "docs",
+   "date": "2025-09",
+   "supports": "Interfaces, headers and flow control of Scale-Up Ethernet",
+   "opened": true
+  },
+  {
+   "title": "Optical interconnects for AI",
+   "publisher": "Broadcom",
+   "url": "https://docs.broadcom.com/doc/optical-interconnects-for-ai",
+   "kind": "docs",
+   "date": "2025-05",
+   "supports": "Lasers shipped, failure rate and generations of co-packaged optics",
+   "opened": true
+  },
+  {
+   "title": "FBAR gets excellent reception",
+   "publisher": "The Linley Group, hosted by Broadcom",
+   "url": "https://docs.broadcom.com/doc/fbar-gets-excellent-reception",
+   "kind": "paper",
+   "date": "2015",
+   "supports": "How the FBAR filter works and its history since 1993",
+   "opened": true
+  },
+  {
+   "title": "Apple to increase spend with Broadcom",
+   "publisher": "Apple",
+   "url": "https://www.apple.com/newsroom/2026/07/apple-to-increase-spend-with-broadcom-to-produce-billions-more-us-chips/",
+   "kind": "press",
+   "date": "2026-07",
+   "supports": "Apple orders, number of chips and money for Fort Collins",
+   "opened": true
+  },
+  {
+   "title": "Form 8-K, April 2026 (copy)",
+   "publisher": "Broadcom, copy on StockTitan",
+   "url": "https://www.stocktitan.net/sec-filings/AVGO/8-k-broadcom-inc-reports-material-event-35aab0650b17.html",
+   "kind": "filing",
+   "date": "2026-04",
+   "supports": "Agreements with Google and Anthropic on TPU chips and power",
+   "opened": true
+  },
+  {
+   "title": "Anthropic expands partnership with Google and Broadcom",
+   "publisher": "Anthropic",
+   "url": "https://www.anthropic.com/news/google-broadcom-partnership-compute",
+   "kind": "press",
+   "date": "2026-04",
+   "supports": "Several gigawatts of TPU capacity from 2027",
+   "opened": true
+  },
+  {
+   "title": "Meta partners with Broadcom to co-develop custom AI silicon",
+   "publisher": "Meta",
+   "url": "https://about.fb.com/news/2026/04/meta-partners-with-broadcom-to-co-develop-custom-ai-silicon/",
+   "kind": "press",
+   "date": "2026-04",
+   "supports": "MTIA chips, more than 1 GW in the first phase",
+   "opened": true
+  },
+  {
+   "title": "OpenAI and Broadcom announce strategic collaboration",
+   "publisher": "OpenAI",
+   "url": "https://openai.com/index/openai-and-broadcom-announce-strategic-collaboration/",
+   "kind": "press",
+   "date": "2025-10",
+   "supports": "10 gigawatts of accelerators that OpenAI designs",
+   "opened": true
+  },
+  {
+   "title": "VMware Cloud Foundation 9.1 documentation",
+   "publisher": "Broadcom",
+   "url": "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Parts of the platform: vSphere, vSAN, NSX, Supervisor",
+   "opened": true
+  },
+  {
+   "title": "sonic-buildimage",
+   "publisher": "SONiC project, Linux Foundation",
+   "url": "https://github.com/sonic-net/sonic-buildimage",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Public SONiC builds for Broadcom switch chips",
+   "opened": true
+  },
+  {
+   "title": "OpenBCM",
+   "publisher": "Broadcom",
+   "url": "https://github.com/Broadcom-Network-Switching-Software/OpenBCM",
+   "kind": "repository",
+   "date": "2026-01",
+   "supports": "Open source kit for switch chips, archived in January 2026",
+   "opened": true
+  },
+  {
+   "title": "Zowe overview",
+   "publisher": "Zowe, Open Mainframe Project",
+   "url": "https://docs.zowe.org/stable/getting-started/overview/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "What Zowe and its API layer do",
+   "opened": true
+  },
+  {
+   "title": "Symantec Global Intelligence Network",
+   "publisher": "Broadcom",
+   "url": "https://www.broadcom.com/info/symantec/global-intelligence-network",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Threat data, endpoints, proxies and sensors; the page has no date",
+   "opened": true
+  },
+  {
+   "title": "Who is Broadcom?",
+   "publisher": "Broadcom",
+   "url": "https://docs.broadcom.com/doc/who-is-broadcom",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Patents, divisions and history",
+   "opened": true
+  },
+  {
+   "title": "Broadcom Service Status API",
+   "publisher": "Broadcom",
+   "url": "https://status.broadcom.com/api",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "Open status interface for Broadcom cloud services",
+   "opened": true
+  },
+  {
+   "title": "Networks with Broadcom in the name",
+   "publisher": "PeeringDB",
+   "url": "https://www.peeringdb.com/api/net?name__contains=broadcom",
+   "kind": "docs",
+   "date": "2022-07",
+   "supports": "Three regional networks and their traffic range",
+   "opened": true
+  },
+  {
+   "title": "Networks with Symantec in the name",
+   "publisher": "PeeringDB",
+   "url": "https://www.peeringdb.com/api/net?name__contains=symantec",
+   "kind": "docs",
+   "date": "2022",
+   "supports": "Note that the web security service moved to Google Cloud",
+   "opened": true
+  },
+  {
+   "title": "Zowe open source interface for z/OS",
+   "publisher": "Broadcom",
+   "url": "https://www.broadcom.com/products/mainframe/foundational-and-open-mainframe/open-source-mainframe-zowe",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Broadcom founded Zowe with IBM and Rocket and adds code",
+   "opened": true
+  },
+  {
+   "title": "Routing status of AS21345",
+   "publisher": "RIPE NCC, RIPEstat",
+   "url": "https://stat.ripe.net/data/routing-status/data.json?resource=AS21345",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Last seen in May 2024; the same service shows AS7583 and AS26282",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "The floor area and the wafer output of each plant are not public.",
+  "The electricity use of each plant and of the data centers is not public.",
+  "The revenue for each AI customer and each switch chip is not public.",
+  "Broadcom does not name the city of its warehouse in Malaysia in the filing.",
+  "The FY2026 filing no longer prints the total floor area; the figure here is from FY2025.",
+  "The number of VMware customers and processor cores under license is not public in the documents that we read.",
+  "The page on Symantec threat data has no date.",
+  "OpenStreetMap has only the address point of the head office and no building outline with that address. The point can be some tens of meters from the building."
+ ]
+}

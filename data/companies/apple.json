@@ -11,6 +11,20 @@
   "ref": 0
  },
  "summary": "Apple designs its own chips, devices and software, and runs its services from eight owned data centers, rented space and public clouds.",
+ "quirk": {
+  "text": "FoundationDB runs in Apple's cloud. Its team built a simulator of failing machines before the database itself. A whole simulated cluster fits inside one process.",
+  "ref": 20
+ },
+ "figures": {
+  "revenue": {
+   "value": 478834000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-09-26",
+   "basis": "reported",
+   "ref": 51,
+   "note": null
+  }
+ },
  "components": [
   {
    "id": "electricity",
@@ -1359,6 +1373,78 @@
    ]
   }
  ],
+ "partners": [
+  {
+   "to": "TSMC",
+   "kind": "buys",
+   "what": "Chips that Apple designs, partly from Arizona",
+   "asOf": "2026",
+   "ref": 52
+  },
+  {
+   "to": "broadcom",
+   "kind": "buys",
+   "what": "Radio parts and custom chips",
+   "asOf": "2026",
+   "ref": 53
+  },
+  {
+   "to": "micron",
+   "kind": "buys",
+   "what": "Memory for Apple cellular modems, from 2028",
+   "asOf": "2026",
+   "ref": 54
+  },
+  {
+   "to": "ti",
+   "kind": "buys",
+   "what": "Chips for iPhone and iPad",
+   "asOf": "2025",
+   "ref": 9
+  },
+  {
+   "to": "Corning",
+   "kind": "buys",
+   "what": "Cover glass for iPhone and Apple Watch",
+   "asOf": "2026",
+   "ref": 52
+  },
+  {
+   "to": "qualcomm",
+   "kind": "buys",
+   "what": "Cellular modems, until Apple uses its own",
+   "asOf": "2026",
+   "ref": 55
+  },
+  {
+   "to": "alphabet",
+   "kind": "builds-with",
+   "what": "Apple Foundation Models, based on Gemini",
+   "asOf": "2026",
+   "ref": 56
+  },
+  {
+   "to": "nvidia",
+   "kind": "runs-on",
+   "what": "GPUs in Google Cloud for one model",
+   "asOf": "2026",
+   "ref": 41
+  },
+  {
+   "to": "Globalstar",
+   "kind": "runs-on",
+   "what": "Satellite messages of iPhone and Apple Watch",
+   "asOf": "2026",
+   "ref": 57
+  },
+  {
+   "to": "amazon",
+   "kind": "runs-on",
+   "what": "Future satellite service through Amazon Leo",
+   "asOf": "2026",
+   "ref": 57
+  }
+ ],
  "refs": [
   {
    "title": "Apple Inc. Form 10-K for fiscal year 2026",
@@ -1447,7 +1533,7 @@
    "url": "https://www.apple.com/newsroom/2025/08/apple-increases-us-commitment-to-600-billion-usd-announces-ambitious-program/",
    "kind": "press",
    "date": "2025-08",
-   "supports": "Houston server factory, services that Maiden supports, chips from TSMC",
+   "supports": "Houston server factory, services that Maiden supports, chips from TSMC and Texas Instruments",
    "opened": true
   },
   {
@@ -1546,7 +1632,7 @@
    "url": "https://www.foundationdb.org/files/fdb-paper.pdf",
    "kind": "paper",
    "date": "2021",
-   "supports": "Size and load of one production cluster at Apple",
+   "supports": "Simulator built before the database; size and load of one cluster at Apple",
    "opened": true
   },
   {
@@ -1735,7 +1821,7 @@
    "url": "https://machinelearning.apple.com/research/introducing-third-generation-of-apple-foundation-models",
    "kind": "paper",
    "date": "2026-06",
-   "supports": "Five models, parameter counts on device, Google Cloud for one model",
+   "supports": "Five models, parameter counts on device, NVIDIA GPUs in Google Cloud for one model",
    "opened": true
   },
   {
@@ -1817,6 +1903,69 @@
    "kind": "docs",
    "date": "2026",
    "supports": "Find My uses public key cryptography",
+   "opened": true
+  },
+  {
+   "title": "Apple Form 10-K for fiscal year 2026, copy on the investor site",
+   "publisher": "Apple / SEC",
+   "url": "https://s2.q4cdn.com/470004039/files/doc_earnings/2026/q4/filing/10K-Q4-2026-as-filed.pdf",
+   "kind": "filing",
+   "date": "2026-11",
+   "supports": "Net sales of fiscal year 2026",
+   "opened": true
+  },
+  {
+   "title": "American Manufacturing Program partners for the latest iPhone lineup",
+   "publisher": "Apple",
+   "url": "https://www.apple.com/newsroom/2026/10/apple-announces-american-manufacturing-program-partners-for-latest-iphone-lineup/",
+   "kind": "press",
+   "date": "2026-10",
+   "supports": "TSMC chips from Arizona and Corning cover glass for Apple",
+   "opened": true
+  },
+  {
+   "title": "Apple to increase spend with Broadcom to produce billions more U.S. chips",
+   "publisher": "Apple",
+   "url": "https://www.apple.com/newsroom/2026/07/apple-to-increase-spend-with-broadcom-to-produce-billions-more-us-chips/",
+   "kind": "press",
+   "date": "2026-07",
+   "supports": "Agreement of more than 30 billion USD with Broadcom",
+   "opened": true
+  },
+  {
+   "title": "Micron and Apple expand partnership with American-made memory",
+   "publisher": "Apple and Micron",
+   "url": "https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/",
+   "kind": "press",
+   "date": "2026-12",
+   "supports": "Memory from Micron for Apple cellular modems, production from 2028",
+   "opened": true
+  },
+  {
+   "title": "Qualcomm Form 10-K for fiscal year 2026",
+   "publisher": "Qualcomm / SEC",
+   "url": "https://s204.q4cdn.com/645488518/files/content_files/QCOM-09-27-26-10-K_Final-v2-IR.pdf",
+   "kind": "filing",
+   "date": "2026-11",
+   "supports": "Apple buys modems but moves to its own modems",
+   "opened": true
+  },
+  {
+   "title": "Joint statement from Google and Apple",
+   "publisher": "Google and Apple",
+   "url": "https://blog.google/company-news/inside-google/company-announcements/joint-statement-google-apple/",
+   "kind": "press",
+   "date": "2026-01",
+   "supports": "Apple Foundation Models use Gemini models and Google cloud technology",
+   "opened": true
+  },
+  {
+   "title": "Amazon to acquire Globalstar and expand Amazon Leo satellite network",
+   "publisher": "Amazon and Globalstar",
+   "url": "https://press.aboutamazon.com/2026/4/amazon-to-acquire-globalstar-and-expand-amazon-leo-satellite-network",
+   "kind": "press",
+   "date": "2026-04",
+   "supports": "Satellite services of Globalstar and Amazon Leo for Apple devices",
    "opened": true
   }
  ],

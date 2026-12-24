@@ -1,0 +1,1045 @@
+{
+ "id": "amphenol",
+ "name": "Amphenol",
+ "ticker": "APH",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "Amphenol headquarters",
+  "city": "Wallingford, Connecticut",
+  "lat": 41.4604,
+  "lon": -72.8334,
+  "ref": 18,
+  "note": "Hall Avenue."
+ },
+ "summary": "Amphenol makes connectors, cables, antennas and sensors in about 350 factories in about 40 countries.",
+ "quirk": {
+  "text": "Floods hit an Amphenol factory in Sidney, New York, in 2006 and 2011. The company moved it up the hill and put 18,000 solar modules on the old land.",
+  "ref": 6
+ },
+ "figures": {
+  "revenue": {
+   "value": 23094700000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "capex": {
+   "value": 996600000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "property-net": {
+   "value": 2305600000,
+   "unit": "USD",
+   "period": "2025-12-31, end of FY2025",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "research-development": {
+   "value": 647000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": "The report prints 647.0 million for the development of new products and processes."
+  },
+  "employees": {
+   "value": 170000,
+   "unit": "people",
+   "period": "2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": "The report says approximately 170,000. The CommScope business is not included."
+  },
+  "electricity-total": {
+   "value": 1117542,
+   "unit": "MWh/year",
+   "period": "2025",
+   "basis": "reported",
+   "ref": 2,
+   "note": "Electricity that Amphenol bought for 321 sites. The sites also made 6,290 MWh themselves."
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": {
+   "value": 35000000,
+   "unit": "square feet",
+   "period": "2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": "Factories only; the report says approximately 35 million."
+  }
+ },
+ "components": [
+  {
+   "id": "electricity",
+   "name": "Electricity use",
+   "layer": "energy",
+   "what": "All electricity that the factories and larger offices of Amphenol bought in one year.",
+   "how": "About 50 sites have contracts for 100% renewable electricity. The goal is 50% renewable energy by 2030; it was 35% in 2025.",
+   "icon": "transformer",
+   "size": {
+    "value": 1117542,
+    "unit": "MWh/year",
+    "measure": "Electricity that Amphenol bought, 321 sites",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 463714,
+     "unit": "MWh/year",
+     "measure": "Part that is renewable",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "site-solar",
+     "why": "replaces bought power"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "site-solar",
+   "name": "Solar panels on sites",
+   "layer": "energy",
+   "what": "Solar panels on the roofs and land of 25 sites. This figure counts only the electricity that the sites use themselves.",
+   "how": "A site in Spain also has a battery. It keeps solar electricity for the hours with less sun.",
+   "icon": "solar",
+   "size": {
+    "value": 6290,
+    "unit": "MWh/year",
+    "measure": "Renewable electricity made and used on the sites",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "sidney-solar",
+   "name": "Sidney solar farm",
+   "layer": "energy",
+   "what": "A solar farm of almost 23 acres on the land of the old factory in Sidney, New York.",
+   "how": "Floods hit the old factory in 2006 and 2011. Amphenol built a new one up the hill and put more than 18,000 solar modules on the empty land. The electricity goes to the public grid.",
+   "icon": "solar",
+   "size": {
+    "value": 7540,
+    "unit": "MWh/year",
+    "measure": "Expected output of the solar farm",
+    "asOf": "2026",
+    "basis": "estimate",
+    "ref": 6
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Sidney, New York, USA",
+     "lat": 42.3158,
+     "lon": -75.3928,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "sidney",
+     "why": "stands on its old land"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6
+   ]
+  },
+  {
+   "id": "direct-sales",
+   "name": "Direct sales",
+   "layer": "network",
+   "what": "Sales straight to equipment makers and to the companies that build equipment for them.",
+   "how": "More than 140 general managers run their units almost like separate companies. Many factories stand near the customers.",
+   "icon": "truck",
+   "size": {
+    "value": 18797500000,
+    "unit": "USD/year",
+    "measure": "Sales to end customers and contract manufacturers",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "communications-plants",
+     "why": "ships from there"
+    },
+    {
+     "to": "harsh-plants",
+     "why": "ships from there"
+    },
+    {
+     "to": "sensor-plants",
+     "why": "ships from there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "distributors",
+   "name": "Distributors",
+   "layer": "network",
+   "what": "Dealers that keep connectors in stock and sell them in small quantities.",
+   "how": null,
+   "icon": "pallet",
+   "size": {
+    "value": 4297200000,
+    "unit": "USD/year",
+    "measure": "Sales to distributors and resellers",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "communications-plants",
+     "why": "ships from there"
+    },
+    {
+     "to": "harsh-plants",
+     "why": "ships from there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "communications-plants",
+   "name": "Communications factories",
+   "layer": "sites",
+   "what": "Factories for data center, network and phone parts. They have the most floor space of the three groups.",
+   "how": "Amphenol had about 350 factories in about 40 countries at the end of 2025. It does not publish a list of them.",
+   "icon": "factory",
+   "size": {
+    "value": 15000000,
+    "unit": "square feet",
+    "measure": "Factory space of the segment, approximately",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "powers the machines"
+    },
+    {
+     "to": "factory-processes",
+     "why": "uses these methods"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "harsh-plants",
+   "name": "Harsh-environment factories",
+   "layer": "sites",
+   "what": "Factories for connectors that must survive vibration, pressure, humidity, radiation and fast changes of temperature.",
+   "how": null,
+   "icon": "factory",
+   "size": {
+    "value": 10000000,
+    "unit": "square feet",
+    "measure": "Factory space of the segment, approximately",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "powers the machines"
+    },
+    {
+     "to": "factory-processes",
+     "why": "uses these methods"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "sensor-plants",
+   "name": "Sensor and cable factories",
+   "layer": "sites",
+   "what": "Factories for sensors, cable sets and other assembled parts.",
+   "how": null,
+   "icon": "factory",
+   "size": {
+    "value": 10000000,
+    "unit": "square feet",
+    "measure": "Factory space of the segment, approximately",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "powers the machines"
+    },
+    {
+     "to": "factory-processes",
+     "why": "uses these methods"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "sidney",
+   "name": "Sidney aerospace plant",
+   "layer": "sites",
+   "what": "The factory for aircraft and military connectors in New York State. About 1,000 people work there.",
+   "how": "The site shapes, molds and plates the metal and plastic parts itself, and tests them in its own laboratory.",
+   "icon": "factory",
+   "size": {
+    "value": 307000,
+    "unit": "square feet",
+    "measure": "Floor area of the plant",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Sidney, New York, USA",
+     "lat": 42.3158,
+     "lon": -75.3928,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "factory-processes",
+     "why": "uses these methods"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    6
+   ]
+  },
+  {
+   "id": "commscope-plants",
+   "name": "CommScope fiber factories",
+   "layer": "sites",
+   "what": "Factories for fiber and network cable that came to Amphenol with the CommScope business in January 2026.",
+   "how": null,
+   "icon": "factory",
+   "size": {
+    "value": 3300000,
+    "unit": "square feet",
+    "measure": "Factory space under the former owner, approximately",
+    "asOf": "2024-12-31",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    5,
+    3
+   ]
+  },
+  {
+   "id": "paladin",
+   "name": "Paladin backplane connector",
+   "layer": "hardware",
+   "what": "A connector for very fast copper links inside a server rack.",
+   "how": "Analysts say that NVIDIA chose it for the NVLink cables in the GB200 rack. Each GPU has one connector, and more than 5,000 copper cables join the GPUs of a rack.",
+   "icon": "plug",
+   "size": {
+    "value": 72,
+    "unit": "signal pairs",
+    "measure": "Signal pairs on the connector of one GPU, by analysts",
+    "asOf": "2024-07",
+    "basis": "estimate",
+    "ref": 14
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "communications-plants",
+     "why": "is a data center part"
+    }
+   ],
+   "status": null,
+   "refs": [
+    14,
+    15
+   ]
+  },
+  {
+   "id": "busbar-clip",
+   "name": "BarKlip rack power cable",
+   "layer": "hardware",
+   "what": "A cable with a clip that takes power from the 48-volt bar at the back of a server rack.",
+   "how": "The connector of the standard can move 3 millimeters to each side, so it finds the bar when a person pushes the server in. TE and Amphenol presented this design together at the Open Compute Project.",
+   "icon": "cable",
+   "size": {
+    "value": 100,
+    "unit": "amperes",
+    "measure": "Highest current of one power contact in Open Rack V3",
+    "asOf": "2021-10",
+    "basis": "reported",
+    "ref": 19
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "open-rack",
+     "why": "follows this standard"
+    }
+   ],
+   "status": null,
+   "refs": [
+    19,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "amphe-gtr",
+   "name": "Amphe-GTR power plug",
+   "layer": "hardware",
+   "what": "A strong power plug for the electricity supply of server racks and machines.",
+   "how": "Its round contacts are called RADSOK and carry a high current in a small space. The worker hears, feels and sees when the plug is closed.",
+   "icon": "plug",
+   "size": {
+    "value": 120,
+    "unit": "amperes",
+    "measure": "Highest current of some versions, at up to 600 volts",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "harsh-plants",
+     "why": "is an industrial connector"
+    }
+   ],
+   "status": null,
+   "refs": [
+    10
+   ]
+  },
+  {
+   "id": "series-five",
+   "name": "Series Five connector",
+   "layer": "hardware",
+   "what": "A round metal connector for aircraft, spacecraft and military equipment.",
+   "how": "It does the same work as the well-known 38999 type from the 1960s, but it is smaller.",
+   "icon": "gear",
+   "size": {
+    "value": 50,
+    "unit": "percent",
+    "measure": "Lower weight than the 38999 Series III, up to",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "part-models",
+     "why": "has 3D models"
+    },
+    {
+     "to": "sidney",
+     "why": "is an aerospace connector"
+    }
+   ],
+   "status": null,
+   "refs": [
+    8
+   ]
+  },
+  {
+   "id": "heliax",
+   "name": "HELIAX tower cable",
+   "layer": "hardware",
+   "what": "Copper cable that carries radio signals between the equipment and the antenna of a mobile network tower.",
+   "how": "The outer tube is copper with waves in it, and the inside is foam. The ANDREW brand has been part of Amphenol since 2025.",
+   "icon": "mast",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "communications-plants",
+     "why": "is a network part"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12,
+    0
+   ]
+  },
+  {
+   "id": "factory-processes",
+   "name": "Factory processes",
+   "layer": "platform",
+   "what": "The methods that make a connector: molding, stamping, plating, cutting and 3D printing.",
+   "how": "Amphenol also develops its own methods for cable, antennas and sensors. Many factories have a certificate for the ISO 9001 quality standard.",
+   "icon": "gear",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "open-rack",
+   "name": "Open Rack V3 standard",
+   "layer": "platform",
+   "what": "An open design for server racks from the Open Compute Project. Many companies can make parts that fit.",
+   "how": "In version 3, a power contact of the server connector carries up to 100 amperes; it was 75 in version 2. A new contact connects the case of the server to ground.",
+   "icon": "rack",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    19,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "cei-448g",
+   "name": "448G link tests",
+   "layer": "platform",
+   "what": "Public tests of the next generation of electrical links, at the industry group OIF. Amphenol takes part.",
+   "how": "At a show in 2026, one transmitter sent signals through connectors and cables of several makers. A measuring device showed the quality live.",
+   "icon": "chart",
+   "size": {
+    "value": 448,
+    "unit": "Gbit/s",
+    "measure": "Speed class of one electrical lane",
+    "asOf": "2026-09",
+    "basis": "reported",
+    "ref": 17
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    17
+   ]
+  },
+  {
+   "id": "part-models",
+   "name": "3D part models",
+   "layer": "data",
+   "what": "A web tool of Amphenol Aerospace that gives a drawing and a 3D model for each part number.",
+   "how": "The engineer selects the shape, size and metal layer. The tool builds the part number and the files.",
+   "icon": "database",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "series-five",
+     "why": "describes these parts"
+    }
+   ],
+   "status": null,
+   "refs": [
+    9
+   ]
+  },
+  {
+   "id": "energy-data",
+   "name": "Energy and emission data",
+   "layer": "data",
+   "what": "A yearly data set with the energy, water, waste and emissions of the Amphenol sites.",
+   "how": "In 2025, Amphenol also added the sites of bought companies to the emission data of earlier years.",
+   "icon": "chart",
+   "size": {
+    "value": 321,
+    "unit": "sites",
+    "measure": "Sites in the data set",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "measures the use"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "communications",
+   "name": "Communications Solutions",
+   "layer": "product",
+   "what": "Fast, fiber and power connections for AI servers, networks and phones. This is the largest group, with 52% of the sales.",
+   "how": "Data center and computer customers brought about 36% of all Amphenol sales in 2025.",
+   "icon": "server",
+   "size": {
+    "value": 12056000000,
+    "unit": "USD/year",
+    "measure": "Sales of the segment",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "communications-plants",
+     "why": "made there"
+    },
+    {
+     "to": "paladin",
+     "why": "sells this connector"
+    },
+    {
+     "to": "busbar-clip",
+     "why": "sells this cable"
+    },
+    {
+     "to": "cei-448g",
+     "why": "takes part in the tests"
+    },
+    {
+     "to": "onecell",
+     "why": "is a network product"
+    },
+    {
+     "to": "commscope",
+     "why": "is part of this segment"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "harsh-environment",
+   "name": "Harsh Environment Solutions",
+   "layer": "product",
+   "what": "Strong connectors for aircraft, defense, factories, trains and electric cars.",
+   "how": null,
+   "icon": "rocket",
+   "size": {
+    "value": 5881700000,
+    "unit": "USD/year",
+    "measure": "Sales of the segment",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "harsh-plants",
+     "why": "made there"
+    },
+    {
+     "to": "series-five",
+     "why": "sells this connector"
+    },
+    {
+     "to": "amphe-gtr",
+     "why": "sells this plug"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "sensor-systems",
+   "name": "Interconnect and Sensors",
+   "layer": "product",
+   "what": "Sensors and complete cable sets for cars, machines, hospitals and data centers.",
+   "how": "Amphenol has 25 sensor brands. They measure pressure, temperature, gas, position and more.",
+   "icon": "gear",
+   "size": {
+    "value": 5157000000,
+    "unit": "USD/year",
+    "measure": "Sales of the segment",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "sensor-plants",
+     "why": "made there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    11
+   ]
+  },
+  {
+   "id": "commscope",
+   "name": "CommScope fiber products",
+   "layer": "product",
+   "what": "Fiber cables and connectors for data centers, networks and buildings. Amphenol bought this business in January 2026.",
+   "how": "About 20,000 people came with it. Amphenol now offers both copper and fiber for AI data centers.",
+   "icon": "cable",
+   "size": {
+    "value": 5100000000,
+    "unit": "USD/year",
+    "measure": "Expected sales in 2026, forecast of October 2026",
+    "asOf": "2026",
+    "basis": "estimate",
+    "ref": 4
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "commscope-plants",
+     "why": "makes its products"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "onecell",
+   "name": "ONECELL indoor network",
+   "layer": "product",
+   "what": "A mobile phone network for the inside of a building. It uses normal network cables and switches.",
+   "how": "Many radio units act as one cell, so a phone does not change cells when a person walks through the building.",
+   "icon": "mast",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    13
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "nvidia",
+   "kind": "supplies",
+   "what": "Connectors for NVLink racks, according to analysts",
+   "asOf": "2024",
+   "ref": 14
+  },
+  {
+   "to": "qualcomm",
+   "kind": "builds-with",
+   "what": "Joint demo of fast links at OIF",
+   "asOf": "2026",
+   "ref": 17
+  },
+  {
+   "to": "Vistance Networks",
+   "kind": "buys",
+   "what": "The CommScope fiber and cable business",
+   "asOf": "2026",
+   "ref": 3
+  },
+  {
+   "to": "Enel X",
+   "kind": "buys",
+   "what": "Energy services for more renewable power",
+   "asOf": "2025",
+   "ref": 2
+  },
+  {
+   "to": "TE Connectivity",
+   "kind": "builds-with",
+   "what": "Joint design talk on the rack power connector",
+   "asOf": "2021",
+   "ref": 19
+  }
+ ],
+ "refs": [
+  {
+   "title": "2025 Annual Report with Form 10-K",
+   "publisher": "Amphenol",
+   "url": "https://s21.q4cdn.com/564806605/files/doc_financials/2025/ar/3950aaf3-4fb4-4eb3-9f36-fa1294b5197e.pdf",
+   "kind": "filing",
+   "date": "2026-02",
+   "supports": "Revenue, segments, floor space, employees, sales channels, processes",
+   "opened": true
+  },
+  {
+   "title": "Company facts, CIK 0000820313",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000820313.json",
+   "kind": "filing",
+   "date": "2026-02",
+   "supports": "Exact figures of the 2025 annual report",
+   "opened": true
+  },
+  {
+   "title": "2025 Sustainability Report",
+   "publisher": "Amphenol",
+   "url": "https://amphenol.com/docs/sustainability-report",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Electricity, solar sites, facilities in the data set",
+   "opened": true
+  },
+  {
+   "title": "Amphenol completes acquisition of the CommScope CCS business",
+   "publisher": "Amphenol",
+   "url": "https://investors.amphenol.com/news-and-events/news-details/2026/Amphenol-Completes-Acquisition-of-CCS-Business-From-CommScope/default.aspx",
+   "kind": "press",
+   "date": "2026-01",
+   "supports": "Purchase of the CommScope fiber business",
+   "opened": true
+  },
+  {
+   "title": "Amphenol reports record third quarter 2026 results",
+   "publisher": "Amphenol",
+   "url": "https://investors.amphenol.com/news-and-events/news-details/2026/Amphenol-Reports-Record-Third-Quarter-2026-Results-and-Announces-Dividend-Increase-and-New-Stock-Repurchase-Program/default.aspx",
+   "kind": "press",
+   "date": "2026-10",
+   "supports": "Expected 2026 sales of the CommScope business",
+   "opened": true
+  },
+  {
+   "title": "CommScope 2024 Annual Report",
+   "publisher": "CommScope (now Vistance Networks)",
+   "url": "https://ir.vistancenetworks.com/static-files/028f92cc-9a23-435a-b910-7089494e1bea",
+   "kind": "filing",
+   "date": "2025",
+   "supports": "Factory space of the fiber business before the sale",
+   "opened": true
+  },
+  {
+   "title": "Solar farm in Sidney",
+   "publisher": "Amphenol Aerospace",
+   "url": "https://www.amphenol-aerospace.com/about/solarfarm",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Floods, new plant on the hill and solar farm",
+   "opened": true
+  },
+  {
+   "title": "About Amphenol Aerospace",
+   "publisher": "Amphenol Aerospace",
+   "url": "https://www.amphenol-aerospace.com/about",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Sidney plant, employees and production methods",
+   "opened": true
+  },
+  {
+   "title": "Series Five circular connectors",
+   "publisher": "Amphenol Aerospace",
+   "url": "https://www.amphenol-aerospace.com/products/circular-connectors/series-five-connectors",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Weight against the older military connector",
+   "opened": true
+  },
+  {
+   "title": "Part Configurator",
+   "publisher": "Amphenol Aerospace",
+   "url": "https://www.amphenol-aerospace.com/configurator",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Drawings and 3D models for a part number",
+   "opened": true
+  },
+  {
+   "title": "Amphe-GTR Power Connector for AI Data Centers",
+   "publisher": "Amphenol Industrial",
+   "url": "https://amphenol-industrial.com/amphe-gtr-power-connector-news/",
+   "kind": "press",
+   "date": "2026-12",
+   "supports": "Highest current and voltage, contacts and use in rack power",
+   "opened": true
+  },
+  {
+   "title": "Amphenol Sensors",
+   "publisher": "Amphenol",
+   "url": "https://amphenolsensors.com/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Number of sensor brands and their uses",
+   "opened": true
+  },
+  {
+   "title": "HELIAX coaxial cables",
+   "publisher": "ANDREW, an Amphenol company",
+   "url": "https://www.andrew.com/products/fiber-power-rf-connectivity-accessories/rf-connectivity/coaxial-cables/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Copper cable for radio towers",
+   "opened": true
+  },
+  {
+   "title": "ONECELL small cell platform",
+   "publisher": "ANDREW, an Amphenol company",
+   "url": "https://www.andrew.com/onecell/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Mobile network inside a building over Ethernet",
+   "opened": true
+  },
+  {
+   "title": "GB200 hardware architecture and component supply chain",
+   "publisher": "SemiAnalysis",
+   "url": "https://newsletter.semianalysis.com/p/gb200-hardware-architecture-and-component",
+   "kind": "press",
+   "date": "2024-07",
+   "supports": "Analyst: Amphenol connectors in the NVIDIA NVLink backplane",
+   "opened": true
+  },
+  {
+   "title": "NVIDIA contributes GB200 NVL72 designs to OCP",
+   "publisher": "NVIDIA",
+   "url": "https://developer.nvidia.com/blog/nvidia-contributes-nvidia-gb200-nvl72-designs-to-open-compute-project/",
+   "kind": "blog",
+   "date": "2024-10",
+   "supports": "Copper cables in the rack; Amphenol among the partners",
+   "opened": true
+  },
+  {
+   "title": "Open Rack V3 48V input connector specification",
+   "publisher": "Open Compute Project",
+   "url": "https://www.opencompute.org/documents/ocp-open-rack-v3-it-gear-input-connector-rev01-6-220929-pdf/",
+   "kind": "docs",
+   "date": "2022-09",
+   "supports": "Full standard of the connector; the server cuts off the file",
+   "opened": false
+  },
+  {
+   "title": "CEI-448G and CEI-224G interoperability demo, ECOC 2026",
+   "publisher": "OIF",
+   "url": "https://www.oiforum.com/wp-content/uploads/OIF_CEI-448G_and_CEI-224G_Demo_ECOC2026.pdf",
+   "kind": "docs",
+   "date": "2026-09",
+   "supports": "Live 448G tests and the list of companies",
+   "opened": true
+  },
+  {
+   "title": "Way 959965936, Amphenol Corporation",
+   "publisher": "OpenStreetMap",
+   "url": "https://api.openstreetmap.org/api/0.6/way/959965936/full.json",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the headquarters building in Wallingford",
+   "opened": true
+  },
+  {
+   "title": "ORv3 48V Busbar and Connector Update",
+   "publisher": "Open Compute Project; TE Connectivity and Amphenol",
+   "url": "https://www.opencompute.org/wp-content/uploads/2026/07/d7ece3d72755c3d9178a9ba6e7ff7542c27ba677.pdf",
+   "kind": "docs",
+   "date": "2021-10",
+   "supports": "100 amperes per contact, sideways play of the connector, joint talk",
+   "opened": true
+  },
+  {
+   "title": "Rack and Power project documents",
+   "publisher": "Open Compute Project",
+   "url": "https://www.opencompute.org/projects/rack-and-power/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Lists the BarKlip connector of Amphenol and the Open Rack V3 documents",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "Amphenol does not publish a list of its 350 factories or their output.",
+  "Amphenol does not publish electricity use for each site or for computer rooms.",
+  "Neither Amphenol nor NVIDIA says on a page that we could open who makes the NVLink cables; the source is an analyst report.",
+  "The data on fast connectors, active cables and fiber products is thin.",
+  "The factory space of the CommScope business dates from 2024, before Amphenol owned it.",
+  "The real yearly output of the solar farm in Sidney is not public; the page gives an expected value.",
+  "The number of connectors that Amphenol makes per year is not public.",
+  "The number of 3D models and part numbers in the web tool is not public.",
+  "The full Open Rack V3 connector standard could not be read, because the server of the Open Compute Project cuts off the file."
+ ]
+}

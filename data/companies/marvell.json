@@ -1,0 +1,1265 @@
+{
+ "id": "marvell",
+ "name": "Marvell",
+ "ticker": "MRVL",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "Marvell head office",
+  "city": "Santa Clara, California",
+  "lat": 37.4124,
+  "lon": -121.9819,
+  "ref": 0,
+  "note": "The legal address is in Wilmington, Delaware."
+ },
+ "summary": "Marvell designs chips that move, store and protect data in data centers; it owns no chip plant and stands on outside factories, mostly in Taiwan.",
+ "quirk": {
+  "text": "A Structera A memory card is also a computer: 16 Arm server cores sit next to the memory and do part of the work there.",
+  "ref": 18
+ },
+ "figures": {
+  "revenue": {
+   "value": 8194600000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-01-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "capex": {
+   "value": 354100000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-01-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": "Cash paid for property and equipment."
+  },
+  "property-net": {
+   "value": 935000000,
+   "unit": "USD",
+   "period": "At 2026-01-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": "It rose to 1,264.3 million USD at 2026-10-31."
+  },
+  "research-development": {
+   "value": 2075200000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-01-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "employees": {
+   "value": 7480,
+   "unit": "people",
+   "period": "At 2026-01-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "electricity-total": {
+   "value": 76567,
+   "unit": "MWh/year",
+   "period": "FY2026, ended 2026-01-31",
+   "basis": "reported",
+   "ref": 5,
+   "note": null
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": null
+ },
+ "components": [
+  {
+   "id": "electricity",
+   "name": "Electricity",
+   "layer": "energy",
+   "what": "Power for the offices, the laboratories and the rented data centers. Marvell has no chip plant, so the number is small for a chip company.",
+   "how": "Electricity is most of the energy that the company uses. The rest is mainly natural gas and fuel.",
+   "icon": "transformer",
+   "size": {
+    "value": 76567,
+    "unit": "MWh/year",
+    "measure": "All electricity used",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 86962,
+     "unit": "MWh/year",
+     "measure": "All energy used",
+     "asOf": "FY2026",
+     "basis": "reported",
+     "ref": 5
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    5
+   ]
+  },
+  {
+   "id": "renewable-power",
+   "name": "Renewable electricity",
+   "layer": "energy",
+   "what": "The part of the electricity that counts as renewable: 92% in FY2026.",
+   "how": "It comes from solar panels on the sites, green tariffs of utilities and certificates that come with the power.",
+   "icon": "solar",
+   "size": {
+    "value": 70356,
+    "unit": "MWh/year",
+    "measure": "Renewable electricity used",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "part of the total"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5
+   ]
+  },
+  {
+   "id": "chip-shipments",
+   "name": "Shipments to customers",
+   "layer": "network",
+   "what": "Most chips go to factories in Asia. China and Taiwan together receive more than half by revenue.",
+   "how": "One distributor stands for 37% of the revenue. Logistics companies run warehouses close to the customers.",
+   "icon": "pallet",
+   "size": {
+    "value": 2969900000,
+    "unit": "USD/year",
+    "measure": "Revenue from products shipped to China",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 1657300000,
+     "unit": "USD/year",
+     "measure": "Revenue from products shipped to Taiwan",
+     "asOf": "FY2026",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 1174100000,
+     "unit": "USD/year",
+     "measure": "Revenue from products shipped to the United States",
+     "asOf": "FY2026",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "copper-cables",
+   "name": "Active copper cables",
+   "layer": "network",
+   "what": "Copper cables with a signal chip in the plugs. They join servers and switches in and between racks.",
+   "how": "The chip cleans the signal, so a thin cable can be longer. Amphenol, Infraeo and Molex help to make the cables. Marvell sends samples now and expects general sale in early 2027.",
+   "icon": "cable",
+   "size": {
+    "value": 9,
+    "unit": "meters",
+    "measure": "Reach at 800G with 25 AWG wire (up to)",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [
+    {
+     "value": 6,
+     "unit": "meters",
+     "measure": "Reach at 1.6T with 25 AWG wire (up to)",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 6
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    6,
+    2
+   ]
+  },
+  {
+   "id": "colorz-modules",
+   "name": "COLORZ links between sites",
+   "layer": "network",
+   "what": "Plug-in optical modules that join data centers in one city or region over glass fiber.",
+   "how": "COLORZ 800 plugs directly into a switch. It uses the Orion signal chip and optics made of silicon.",
+   "icon": "cable",
+   "size": {
+    "value": 1000,
+    "unit": "km",
+    "measure": "Longest reach of COLORZ 800 at 800 Gbps",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 2000,
+     "unit": "km",
+     "measure": "Longest reach of COLORZ 800 at 600 Gbps",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 7
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "reliant",
+     "why": "reports the health of links"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7
+   ]
+  },
+  {
+   "id": "us-offices",
+   "name": "Santa Clara and US offices",
+   "layer": "sites",
+   "what": "The head office in Santa Clara and other offices in the United States. This is the only floor area that Marvell owns.",
+   "how": "Seven offices of the company have a LEED certificate for good energy use.",
+   "icon": "building",
+   "size": {
+    "value": 983000,
+    "unit": "square feet",
+    "measure": "Owned floor area in the United States",
+    "asOf": "2026-01",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 482000,
+     "unit": "square feet",
+     "measure": "Leased floor area in the United States",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [
+    {
+     "name": "Santa Clara, California",
+     "lat": 37.3541,
+     "lon": -121.9552,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "power for the buildings"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "india-offices",
+   "name": "Offices in India",
+   "layer": "sites",
+   "what": "The largest group of leased offices outside the United States. The people here do research and chip design.",
+   "how": null,
+   "icon": "building",
+   "size": {
+    "value": 418000,
+    "unit": "square feet",
+    "measure": "Leased floor area in India",
+    "asOf": "2026-01",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "israel-offices",
+   "name": "Offices in Israel",
+   "layer": "sites",
+   "what": "Leased offices for research and chip design.",
+   "how": null,
+   "icon": "building",
+   "size": {
+    "value": 171000,
+    "unit": "square feet",
+    "measure": "Leased floor area in Israel",
+    "asOf": "2026-01",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "singapore-offices",
+   "name": "Offices in Singapore",
+   "layer": "sites",
+   "what": "Leased offices for operations, research and chip design.",
+   "how": null,
+   "icon": "building",
+   "size": {
+    "value": 142000,
+    "unit": "square feet",
+    "measure": "Leased floor area in Singapore",
+    "asOf": "2026-01",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 99000,
+     "unit": "square feet",
+     "measure": "Leased floor area in Vietnam",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 90000,
+     "unit": "square feet",
+     "measure": "Leased floor area in Canada",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 63000,
+     "unit": "square feet",
+     "measure": "Leased floor area in Taiwan",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [
+    {
+     "name": "Singapore",
+     "lat": 1.2899,
+     "lon": 103.8519,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "switch-datacentres",
+   "name": "Reno and Atlanta halls",
+   "layer": "sites",
+   "what": "The data centers of Marvell in the United States. The company Switch operates them.",
+   "how": "Both run on renewable energy.",
+   "icon": "datahall",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "Reno, Nevada",
+     "lat": 39.5262,
+     "lon": -119.8127,
+     "kind": "region"
+    },
+    {
+     "name": "Atlanta, Georgia",
+     "lat": 33.7545,
+     "lon": -84.3898,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "renewable-power",
+     "why": "power of the halls"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5
+   ]
+  },
+  {
+   "id": "outside-factories",
+   "name": "Outside chip factories",
+   "layer": "sites",
+   "what": "Other companies make, pack and test all chips. Most of the chip factories are in Taiwan.",
+   "how": "Other sources are in China, Germany, South Korea, Singapore and the United States. The commitments were 2,665.8 million USD only nine months earlier.",
+   "icon": "factory",
+   "size": {
+    "value": 12091200000,
+    "unit": "USD",
+    "measure": "Firm purchase commitments to chip factories and test partners",
+    "asOf": "2026-10",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 742500000,
+     "unit": "USD",
+     "measure": "Paid in advance to reserve capacity",
+     "asOf": "2026-10",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 2665800000,
+     "unit": "USD",
+     "measure": "The same commitments nine months earlier",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    3,
+    2
+   ]
+  },
+  {
+   "id": "teralynx",
+   "name": "Teralynx T100",
+   "layer": "hardware",
+   "what": "A switch chip for AI clusters with up to 512 ports.",
+   "how": "It is one piece of 3 nm silicon, not several dies. That keeps the delay near 400 ns and the typical power below 1,000 watts. Marvell planned the first samples for mid-2026.",
+   "icon": "router",
+   "size": {
+    "value": 102.4,
+    "unit": "Tbps",
+    "measure": "Switching speed of one chip",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [
+    {
+     "value": 400,
+     "unit": "ns",
+     "measure": "Delay under normal load (about)",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 9
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "outside-factories",
+     "why": "made there"
+    },
+    {
+     "to": "switch-software",
+     "why": "the system that controls it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "custom-chips",
+   "name": "Custom AI chips",
+   "layer": "hardware",
+   "what": "Chips that Marvell designs with one customer: AI accelerators and the parts next to them.",
+   "how": "The agreement with Google covers chips that attach to the TPU, such as accelerators for inference and controllers for storage, network and memory.",
+   "icon": "chip",
+   "size": null,
+   "more": [
+    {
+     "value": 500000000,
+     "unit": "USD",
+     "measure": "Google purchases that release each of the 240 share steps",
+     "asOf": "2026-08",
+     "basis": "reported",
+     "ref": 12
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "outside-factories",
+     "why": "made there"
+    },
+    {
+     "to": "custom-platform",
+     "why": "uses these design blocks"
+    }
+   ],
+   "status": null,
+   "refs": [
+    10,
+    12,
+    2
+   ]
+  },
+  {
+   "id": "optical-dsp",
+   "name": "Ara optical signal chip",
+   "layer": "hardware",
+   "what": "The chip inside an optical module. It turns the signal of a switch into a clean signal for glass fiber, and back.",
+   "how": "Nova came in 2023 on a 5 nm process. Ara followed in 2024 on 3 nm. Both carry 200G in each lane.",
+   "icon": "cable",
+   "size": {
+    "value": 1.6,
+    "unit": "Tbps",
+    "measure": "Speed of one module with Ara",
+    "asOf": "2026-03",
+    "basis": "reported",
+    "ref": 15
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "outside-factories",
+     "why": "made there"
+    },
+    {
+     "to": "reliant",
+     "why": "sends data on link health"
+    }
+   ],
+   "status": null,
+   "refs": [
+    15,
+    16
+   ]
+  },
+  {
+   "id": "photonic-fabric",
+   "name": "Photonic Fabric",
+   "layer": "hardware",
+   "what": "An optical chiplet that brings light directly to an AI chip. It joins many racks into one fast group.",
+   "how": "It came with the purchase of Celestial AI in February 2026. One small part holds the drivers, light switches, light sensors and light paths. In December 2025, Marvell expected the first meaningful revenue from it in the second half of fiscal year 2028.",
+   "icon": "laser",
+   "size": null,
+   "more": [
+    {
+     "value": 3500000000,
+     "unit": "USD",
+     "measure": "Price paid for Celestial AI (about)",
+     "asOf": "2026-02",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "custom-chips",
+     "why": "planned for custom AI chips"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    3,
+    17
+   ]
+  },
+  {
+   "id": "structera",
+   "name": "Structera memory chips",
+   "layer": "hardware",
+   "what": "Chips that add memory to a server through the CXL standard, or share memory between servers.",
+   "how": "Structera X can use old DDR4 memory again. Structera A has 16 Arm Neoverse V2 cores. Structera S is a switch that joins 16 or 32 processors to one memory pool.",
+   "icon": "server",
+   "size": {
+    "value": 48,
+    "unit": "TB",
+    "measure": "Most shared memory with Structera S 30260",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 18
+   },
+   "more": [
+    {
+     "value": 4,
+     "unit": "TB",
+     "measure": "Most memory with Structera A",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 18
+    },
+    {
+     "value": 200,
+     "unit": "GB/s",
+     "measure": "Memory speed of Structera A",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 18
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "outside-factories",
+     "why": "made there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    18,
+    3
+   ]
+  },
+  {
+   "id": "liquidsecurity",
+   "name": "LiquidSecurity card",
+   "layer": "hardware",
+   "what": "A card that keeps encryption keys safe and never shows them to the server. Azure Key Vault, Managed HSM and Cloud HSM use it.",
+   "how": "An OCTEON processor does the work: more than one million operations each second. A second NIST certificate covers methods that resist quantum computers.",
+   "icon": "lock",
+   "size": {
+    "value": 100000,
+    "unit": "key pairs",
+    "measure": "Keys that one card can manage",
+    "asOf": "2025-08",
+    "basis": "reported",
+    "ref": 19
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "octeon",
+     "why": "the processor on the card"
+    }
+   ],
+   "status": null,
+   "refs": [
+    19,
+    20
+   ]
+  },
+  {
+   "id": "octeon",
+   "name": "OCTEON processor",
+   "layer": "hardware",
+   "what": "A processor that takes network, storage and security work away from the main processor of a server.",
+   "how": "OCTEON 10 uses a 5 nm process and Arm Neoverse N2 cores. A related chip runs the radio software of 5G base stations.",
+   "icon": "chip",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "outside-factories",
+     "why": "made there"
+    },
+    {
+     "to": "dpdk-drivers",
+     "why": "open drivers for it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    21,
+    22
+   ]
+  },
+  {
+   "id": "bravera",
+   "name": "Bravera drive controllers",
+   "layer": "hardware",
+   "what": "The main chip of a hard disk or solid-state drive. It reads, writes, checks and encrypts the data.",
+   "how": "The 10-K says that all present makers of hard disks use these controllers.",
+   "icon": "drive",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "outside-factories",
+     "why": "made there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    25
+   ]
+  },
+  {
+   "id": "custom-platform",
+   "name": "Custom chip design kit",
+   "layer": "platform",
+   "what": "The design blocks that Marvell reuses in custom chips: fast links, Arm processors, memory, security and optics.",
+   "how": "Its dense memory block gives back up to 15% of the area of a 2 nm chip. Custom HBM memory is one more block.",
+   "icon": "gear",
+   "size": {
+    "value": 15,
+    "unit": "percent",
+    "measure": "Chip area saved with dense SRAM on 2 nm (up to)",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "cloud-design",
+     "why": "design tools run there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    10,
+    11,
+    2
+   ]
+  },
+  {
+   "id": "cloud-design",
+   "name": "Chip design in AWS",
+   "layer": "platform",
+   "what": "Marvell runs part of its chip design software in the Amazon cloud.",
+   "how": "Design work comes in peaks. The cloud gives many servers for a short time.",
+   "icon": "cloud",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    14
+   ]
+  },
+  {
+   "id": "switch-software",
+   "name": "SONiC and switch kit",
+   "layer": "platform",
+   "what": "Open network software for switches with Teralynx and Prestera chips. Marvell adds its own developer kit.",
+   "how": "The SONiC project shows the build state for Teralynx and Prestera in public. The common interface SAI hides the chip from the software.",
+   "icon": "code",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "teralynx",
+     "why": "controls the switch chip"
+    }
+   ],
+   "status": null,
+   "refs": [
+    24,
+    8
+   ]
+  },
+  {
+   "id": "dpdk-drivers",
+   "name": "DPDK drivers and DAO",
+   "layer": "platform",
+   "what": "Open source software for OCTEON. DPDK moves network packets fast. DAO is a library that gives server work to the chip.",
+   "how": "The hardware shares its blocks between virtual devices. The DPDK guide explains each block.",
+   "icon": "code",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "octeon",
+     "why": "runs on this processor"
+    }
+   ],
+   "status": null,
+   "refs": [
+    22,
+    23
+   ]
+  },
+  {
+   "id": "reliant",
+   "name": "RELIANT link telemetry",
+   "layer": "data",
+   "what": "Software that collects health data from optical links, cables, switches and servers.",
+   "how": "It looks for links that will fail soon and tunes them.",
+   "icon": "chart",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "optical-dsp",
+     "why": "reads data from the chips"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    15
+   ]
+  },
+  {
+   "id": "patents",
+   "name": "Patents",
+   "layer": "data",
+   "what": "Patents and applications in the United States and other countries. They end between 2026 and 2046.",
+   "how": null,
+   "icon": "lock",
+   "size": {
+    "value": 10000,
+    "unit": "patents",
+    "measure": "Patents and pending applications (more than)",
+    "asOf": "2026-01",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "data-center",
+   "name": "Data center market",
+   "layer": "product",
+   "what": "Chips for AI clusters and clouds: custom chips, optical parts, switches and drive controllers. They are 74% of the revenue.",
+   "how": "Ten customers stand for 82% of the revenue of the company. The sales grow fast: see the newest quarter.",
+   "icon": "datahall",
+   "size": {
+    "value": 6100300000,
+    "unit": "USD/year",
+    "measure": "Revenue from the data center market",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 2650000000,
+     "unit": "USD/quarter",
+     "measure": "Revenue from the data center market",
+     "asOf": "Q3 FY2027, ended 2026-10-31",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "custom-chips",
+     "why": "part of the sales"
+    },
+    {
+     "to": "optical-dsp",
+     "why": "part of the sales"
+    },
+    {
+     "to": "teralynx",
+     "why": "part of the sales"
+    },
+    {
+     "to": "chip-shipments",
+     "why": "how the chips travel"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "communications",
+   "name": "Communications and other",
+   "layer": "product",
+   "what": "Chips for company networks, telephone networks and consumer devices.",
+   "how": "Marvell sold its business with network chips for cars on 2025-08-14.",
+   "icon": "mast",
+   "size": {
+    "value": 2094300000,
+    "unit": "USD/year",
+    "measure": "Revenue from communications and other markets",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "octeon",
+     "why": "part of the sales"
+    },
+    {
+     "to": "chip-shipments",
+     "why": "how the chips travel"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "alphabet",
+   "kind": "supplies",
+   "what": "Custom chips that attach to the TPU",
+   "asOf": "2026",
+   "ref": 12
+  },
+  {
+   "to": "amazon",
+   "kind": "supplies",
+   "what": "Custom AI, optical and switch chips, five years",
+   "asOf": "2024",
+   "ref": 14
+  },
+  {
+   "to": "amazon",
+   "kind": "runs-on",
+   "what": "Chip design software in the AWS cloud",
+   "asOf": "2024",
+   "ref": 14
+  },
+  {
+   "to": "nvidia",
+   "kind": "builds-with",
+   "what": "Chips that connect to NVLink Fusion",
+   "asOf": "2026",
+   "ref": 13
+  },
+  {
+   "to": "microsoft",
+   "kind": "supplies",
+   "what": "Key security cards for Azure",
+   "asOf": "2025",
+   "ref": 19
+  },
+  {
+   "to": "amphenol",
+   "kind": "builds-with",
+   "what": "Active copper cables",
+   "asOf": "2026",
+   "ref": 6
+  },
+  {
+   "to": "Molex",
+   "kind": "builds-with",
+   "what": "Active copper cables",
+   "asOf": "2026",
+   "ref": 6
+  },
+  {
+   "to": "Switch",
+   "kind": "runs-on",
+   "what": "Data centers in Reno and Atlanta",
+   "asOf": "2026",
+   "ref": 5
+  },
+  {
+   "to": "Lumentum",
+   "kind": "builds-with",
+   "what": "Agreed purchase, not closed: lasers and optics",
+   "asOf": "2026",
+   "ref": 26
+  }
+ ],
+ "refs": [
+  {
+   "title": "Marvell, way 54122809",
+   "publisher": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/54122809",
+   "kind": "docs",
+   "date": "2026-07",
+   "supports": "Position of the head office building",
+   "opened": true
+  },
+  {
+   "title": "Company facts from 10-K and 10-Q filings, Marvell Technology, Inc.",
+   "publisher": "US SEC",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001835632.json",
+   "kind": "filing",
+   "date": "2026-12",
+   "supports": "Revenue, capital spending, property and research cost of FY2026",
+   "opened": true
+  },
+  {
+   "title": "Form 10-K, fiscal year 2026",
+   "publisher": "Marvell",
+   "url": "https://investor.marvell.com/sec-filings/all-sec-filings/content/0001835632-26-000011/0001835632-26-000011.pdf",
+   "kind": "filing",
+   "date": "2026-03",
+   "supports": "Floor area by country, employees, markets, shipments, suppliers and products",
+   "opened": true
+  },
+  {
+   "title": "Form 10-Q, third quarter of fiscal year 2027",
+   "publisher": "Marvell",
+   "url": "https://investor.marvell.com/sec-filings/all-sec-filings/content/0001835632-26-000034/0001835632-26-000034.pdf",
+   "kind": "filing",
+   "date": "2026-12",
+   "supports": "Purchase commitments, prepayments, Celestial AI, XConn and the NVIDIA investment",
+   "opened": true
+  },
+  {
+   "title": "Third quarter of fiscal year 2027, results slides",
+   "publisher": "Marvell",
+   "url": "https://investor.marvell.com/_assets/_eccc86a68cac729f7246cfd00b9fee0c/marvell/db/3734/35446/presentation/2026_12_01_Marvell_Q3_FY27_financial_business_results_FINAL.pdf",
+   "kind": "report",
+   "date": "2026-12",
+   "supports": "Quarterly revenue of the data center market",
+   "opened": true
+  },
+  {
+   "title": "FY26 Sustainability Report",
+   "publisher": "Marvell",
+   "url": "https://www.marvell.com/content/dam/marvell/en/company/assets/marvell-sustainability-report-fy26.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Electricity, renewable share, data centers with Switch",
+   "opened": true
+  },
+  {
+   "title": "Marvell introduces active electrical cables",
+   "publisher": "Marvell",
+   "url": "https://investor.marvell.com/news-events/press-releases/detail/1046/marvell-introduces-industry-leading-active-electrical-cable-product-line-to-extend-copper-reach-for-ai-infrastructure",
+   "kind": "press",
+   "date": "2026-12",
+   "supports": "Reach of the cables and the cable makers",
+   "opened": true
+  },
+  {
+   "title": "Optical modules for data center interconnect",
+   "publisher": "Marvell",
+   "url": "https://www.marvell.com/products/optical-modules.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "COLORZ 800 reach and speed; RELIANT telemetry",
+   "opened": true
+  },
+  {
+   "title": "Marvell announces the 102.4 Tbps Teralynx T100",
+   "publisher": "Marvell",
+   "url": "https://investor.marvell.com/news-events/press-releases/detail/1024/marvell-announces-availability-of-industrys-first-102-4-tbps-switch-purpose-built-for-ai-and-cloud-data-center-infrastructure",
+   "kind": "press",
+   "date": "2026-06",
+   "supports": "Speed, power, ports and software of Teralynx T100",
+   "opened": true
+  },
+  {
+   "title": "Teralynx T100: performance and connectivity",
+   "publisher": "Marvell",
+   "url": "https://www.marvell.com/blogs/teralynx-t100-performance-connectivity.html",
+   "kind": "blog",
+   "date": "2026",
+   "supports": "One piece of silicon, delay and package types",
+   "opened": true
+  },
+  {
+   "title": "Custom AI accelerators",
+   "publisher": "Marvell",
+   "url": "https://www.marvell.com/products/custom-ai-accelerators.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Building blocks: dense SRAM, die-to-die links, process steps",
+   "opened": true
+  },
+  {
+   "title": "Custom memory solutions",
+   "publisher": "Marvell",
+   "url": "https://www.marvell.com/products/custom-memory-solutions.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Custom HBM for accelerators",
+   "opened": true
+  },
+  {
+   "title": "Form 8-K, agreement with Google",
+   "publisher": "Marvell",
+   "url": "https://investor.marvell.com/sec-filings/all-sec-filings/content/0001193125-26-356217/d412696d8k.htm",
+   "kind": "filing",
+   "date": "2026-08",
+   "supports": "Custom chips for Google and the share warrant",
+   "opened": true
+  },
+  {
+   "title": "NVIDIA and Marvell on NVLink Fusion",
+   "publisher": "Marvell and NVIDIA",
+   "url": "https://investor.marvell.com/sec-filings/all-sec-filings/content/0001193125-26-134462/d113606dex991.htm",
+   "kind": "press",
+   "date": "2026-03",
+   "supports": "NVLink Fusion partnership and 2 billion USD investment",
+   "opened": true
+  },
+  {
+   "title": "Marvell expands collaboration with AWS",
+   "publisher": "Marvell",
+   "url": "https://investor.marvell.com/news-events/press-releases/detail/121/marvell-expands-strategic-collaboration-with-aws-to-enable-accelerated-infrastructure-for-ai-in-the-cloud",
+   "kind": "press",
+   "date": "2024-12",
+   "supports": "Five-year supply agreement and chip design in the AWS cloud",
+   "opened": true
+  },
+  {
+   "title": "Expanded 1.6T optical DSP platform",
+   "publisher": "Marvell",
+   "url": "https://investor.marvell.com/news-events/press-releases/detail/1013/marvell-ushers-in-the-1-6t-era-with-expanded-optical-dsp-platform-portfolio-redefining-ai-data-center-end-to-end-connectivity",
+   "kind": "press",
+   "date": "2026-03",
+   "supports": "Nova, Ara and their process steps",
+   "opened": true
+  },
+  {
+   "title": "PAM4 optical DSPs",
+   "publisher": "Marvell",
+   "url": "https://www.marvell.com/products/pam-dsp.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Families of optical DSPs and their use",
+   "opened": true
+  },
+  {
+   "title": "Marvell to acquire Celestial AI",
+   "publisher": "Marvell",
+   "url": "https://investor.marvell.com/news-events/press-releases/detail/1000/marvell-to-acquire-celestial-ai-accelerating-scale-up-connectivity-for-next-generation-data-centers",
+   "kind": "press",
+   "date": "2025-12",
+   "supports": "Purpose of the Photonic Fabric",
+   "opened": true
+  },
+  {
+   "title": "Marvell Structera CXL portfolio",
+   "publisher": "Marvell",
+   "url": "https://www.marvell.com/blogs/marvell-structera-cxl-portfolio.html",
+   "kind": "blog",
+   "date": "2026",
+   "supports": "Structera A, X and S: cores, memory size and delay",
+   "opened": true
+  },
+  {
+   "title": "LiquidSecurity for Microsoft Azure Cloud HSM",
+   "publisher": "Marvell, PR Newswire",
+   "url": "https://www.prnewswire.com/news-releases/marvell-liquidsecurity-selected-for-microsoft-azure-cloud-hsm-302531502.html",
+   "kind": "press",
+   "date": "2025-08",
+   "supports": "Azure use; keys and operations of one card",
+   "opened": true
+  },
+  {
+   "title": "LiquidSecurity 2 receives post-quantum certification",
+   "publisher": "Marvell",
+   "url": "https://investor.marvell.com/news-events/press-releases/detail/1048/marvell-liquidsecurity-2-hardware-security-module-receives-nist-certification-for-post-quantum-cryptography-algorithms",
+   "kind": "press",
+   "date": "2026-12",
+   "supports": "NIST certificate for post-quantum methods",
+   "opened": true
+  },
+  {
+   "title": "OCTEON data processing units",
+   "publisher": "Marvell",
+   "url": "https://www.marvell.com/products/data-processing-units.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Process, Arm cores and use of OCTEON 10",
+   "opened": true
+  },
+  {
+   "title": "DPDK platform guide for Marvell cnxk",
+   "publisher": "DPDK project, Linux Foundation",
+   "url": "https://doc.dpdk.org/guides/platform/cnxk.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Hardware blocks and open drivers of OCTEON",
+   "opened": true
+  },
+  {
+   "title": "Data Accelerator Offload (DAO)",
+   "publisher": "Marvell",
+   "url": "https://github.com/MarvellEmbeddedProcessors/dao",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Open source library for OCTEON offload",
+   "opened": true
+  },
+  {
+   "title": "sonic-buildimage",
+   "publisher": "SONiC project, Linux Foundation",
+   "url": "https://github.com/sonic-net/sonic-buildimage",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Public SONiC builds for Teralynx and Prestera",
+   "opened": true
+  },
+  {
+   "title": "Hard disk controllers and preamplifiers",
+   "publisher": "Marvell",
+   "url": "https://www.marvell.com/products/hdd.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "What the hard disk controller does",
+   "opened": true
+  },
+  {
+   "title": "Marvell and Lumentum to combine",
+   "publisher": "Marvell",
+   "url": "https://investor.marvell.com/news-events/press-releases/detail/1040/marvell-and-lumentum-to-combine-creating-a-category-leader-in-ai-connectivity",
+   "kind": "press",
+   "date": "2026-11",
+   "supports": "Agreement to buy Lumentum",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "The electricity use of the data centers in Reno and Atlanta is not public.",
+  "The filing prints owned and leased floor area apart (983,000 and 1,515,000 square feet) and gives no total, so the total is empty.",
+  "The revenue for each product family and each custom chip customer is not public.",
+  "The filing gives the floor area by country, not by city, so India and Israel have no point on the map.",
+  "The filing does not split the purchase commitments by chip factory.",
+  "We found no public status page."
+ ]
+}

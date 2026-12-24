@@ -1,0 +1,1028 @@
+{
+ "id": "costco",
+ "name": "Costco",
+ "ticker": "COST",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "Costco Corporate Building 1",
+  "city": "Issaquah, Washington",
+  "lat": 47.5486,
+  "lon": -122.0508,
+  "ref": 0
+ },
+ "summary": "Costco sells a small range of goods in large packs to members who pay a yearly fee; it stands on 939 warehouses, depots that pass goods on fast, and its own brand.",
+ "quirk": {
+  "text": "Costco owns a chicken company. Its plant in Fremont, Nebraska, opened in 2019 and makes about two million chickens each week for Costco.",
+  "ref": 9
+ },
+ "figures": {
+  "revenue": {
+   "value": 303154000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-08-30",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "capex": {
+   "value": 6435000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-08-30",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "property-net": {
+   "value": 35633000000,
+   "unit": "USD",
+   "period": "At 2026-08-30",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "research-development": null,
+  "employees": {
+   "value": 355000,
+   "unit": "people",
+   "period": "At 2026-08-30",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "electricity-total": null,
+  "electricity-datacentres": null,
+  "floor-area-total": {
+   "value": 138700000,
+   "unit": "square feet",
+   "period": "At 2026-08-30",
+   "basis": "reported",
+   "ref": 1,
+   "note": "Operating floor space of the 939 warehouses. The 33.6 million square feet of distribution and logistics facilities are not included."
+  }
+ },
+ "components": [
+  {
+   "id": "site-energy",
+   "name": "Energy for operations",
+   "layer": "energy",
+   "what": "Electricity, gas and other fuel that Costco uses to run its business.",
+   "how": "The report counts all energy together, in gigajoules. About 63% of it was electricity from the grid. The total fell in fiscal 2024, partly because Costco stopped using charter ships.",
+   "icon": "transformer",
+   "size": {
+    "value": 24443000,
+    "unit": "GJ/year",
+    "measure": "Operational energy, all types",
+    "asOf": "FY2024",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 62.8,
+     "unit": "percent",
+     "measure": "Share of electricity from the grid in this energy",
+     "asOf": "FY2024",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 28,
+     "unit": "percent",
+     "measure": "Share of clean sources in the bought electricity",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "solar-roofs",
+     "why": "Solar systems add clean power"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "solar-roofs",
+   "name": "Solar roofs and microgrids",
+   "layer": "energy",
+   "what": "Solar panels on roofs and over parking lots make electricity for the site.",
+   "how": "Some systems have batteries and no connection to the grid. One location runs only on its own microgrid. The goal is 100% clean electricity by 2035.",
+   "icon": "solar",
+   "size": {
+    "value": 126,
+    "unit": "count",
+    "measure": "Solar systems on Costco sites",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 123,
+     "unit": "count",
+     "measure": "Solar systems one year before",
+     "asOf": "FY2024",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2,
+    4,
+    3
+   ]
+  },
+  {
+   "id": "truck-fleet",
+   "name": "Trucks and yard tractors",
+   "layer": "network",
+   "what": "Trucks take goods from the depots to the warehouses and to business customers. Electric tractors move trailers in some depot yards.",
+   "how": "Trucks bring goods back on the return trip. In fiscal 2025, this avoided more than 8 million miles. Some tractors pull two or more trailers.",
+   "icon": "truck",
+   "size": {
+    "value": 3079600,
+    "unit": "GJ/year",
+    "measure": "Fuel that the fleet used",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 32,
+     "unit": "percent",
+     "measure": "Share of renewable fuel",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 8000000,
+     "unit": "miles/year",
+     "measure": "Miles avoided with loads on the return trip (over)",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "depots",
+     "why": "Loads start here"
+    },
+    {
+     "to": "solar-roofs",
+     "why": "Microgrids charge yard tractors"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "parcel-network",
+   "name": "Parcel network",
+   "layer": "network",
+   "what": "Sends online orders to homes. Special centers send large goods such as televisions, furniture and appliances.",
+   "how": "A program called Smart Shipping puts orders together and picks the cheapest way that still meets the date. It moved parcels from air to ground.",
+   "icon": "pallet",
+   "size": {
+    "value": 19200000,
+    "unit": "parcels/year",
+    "measure": "Parcels moved from air to ground (over)",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 2100000,
+     "unit": "parcels/year",
+     "measure": "Parcels saved because orders went together (over)",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "depots",
+     "why": "Online orders pass through"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "same-day",
+   "name": "Same-day delivery",
+   "layer": "network",
+   "what": "Drivers of partner companies bring goods from a warehouse on the same day.",
+   "how": "Instacart, Uber Eats and DoorDash do the deliveries in the United States.",
+   "icon": "car",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "us-warehouses",
+     "why": "Goods come from the warehouse"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5
+   ]
+  },
+  {
+   "id": "us-warehouses",
+   "name": "Warehouses in the U.S.",
+   "layer": "sites",
+   "what": "Warehouses in the United States and Puerto Rico where members shop. Goods stand on pallets and racks, not on small shelves.",
+   "how": "An average warehouse has about 148,000 square feet and less than 4,000 different items. Other large stores have many more items. Costco owns the land and the building of most of them.",
+   "icon": "store",
+   "size": {
+    "value": 96600000,
+    "unit": "square feet",
+    "measure": "Operating floor space in the United States",
+    "asOf": "2026-08-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 647,
+     "unit": "count",
+     "measure": "Warehouses in the United States and Puerto Rico",
+     "asOf": "2026-08-30",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "depots",
+     "why": "Goods come from here"
+    },
+    {
+     "to": "truck-fleet",
+     "why": "Brings the goods"
+    },
+    {
+     "to": "site-energy",
+     "why": "Uses electricity and gas"
+    },
+    {
+     "to": "checkout",
+     "why": "Members pay here"
+    },
+    {
+     "to": "building-monitor",
+     "why": "Watches cold rooms and alarms"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "canada-warehouses",
+   "name": "Warehouses in Canada",
+   "layer": "sites",
+   "what": "Warehouses in Canada, the largest market after the United States.",
+   "how": null,
+   "icon": "store",
+   "size": {
+    "value": 16600000,
+    "unit": "square feet",
+    "measure": "Operating floor space in Canada",
+    "asOf": "2026-08-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 115,
+     "unit": "count",
+     "measure": "Warehouses in Canada",
+     "asOf": "2026-08-30",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "depots",
+     "why": "Goods come from here"
+    },
+    {
+     "to": "building-monitor",
+     "why": "Watches cold rooms and alarms"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "other-warehouses",
+   "name": "Warehouses elsewhere",
+   "layer": "sites",
+   "what": "Warehouses in Mexico, Japan, the United Kingdom and other countries.",
+   "how": null,
+   "icon": "globe",
+   "size": {
+    "value": 25500000,
+    "unit": "square feet",
+    "measure": "Operating floor space in other countries",
+    "asOf": "2026-08-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 177,
+     "unit": "count",
+     "measure": "Warehouses in other countries",
+     "asOf": "2026-08-30",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "depots",
+   "name": "Cross-dock depots",
+   "layer": "sites",
+   "what": "Suppliers send full loads to the depots. The depots send the goods on to the warehouses quickly and store little.",
+   "how": "Workers move full pallets from one truck to the next. Returned goods go the other way, in a few full trucks.",
+   "icon": "pallet",
+   "size": {
+    "value": 33600000,
+    "unit": "square feet",
+    "measure": "Space of distribution and logistics facilities",
+    "asOf": "2026-08-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 103,
+     "unit": "count",
+     "measure": "Distribution and logistics centers",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "truck-fleet",
+     "why": "Trucks bring and take pallets"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "gas-stations",
+   "name": "Gas stations",
+   "layer": "sites",
+   "what": "Fuel stations for members, next to or near the warehouses.",
+   "how": "Workers stay at the station during opening hours. Some sites also have car chargers, from 7 to 350 kW.",
+   "icon": "tank",
+   "size": {
+    "value": 774,
+    "unit": "count",
+    "measure": "Gas stations",
+    "asOf": "2026-08-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 11,
+     "unit": "percent",
+     "measure": "Share of gasoline in total net sales",
+     "asOf": "FY2026, ended 2026-08-30",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 1700,
+     "unit": "count",
+     "measure": "Plugs for electric cars, in eight markets (over)",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "fuel-tanks",
+     "why": "Fuel is stored here"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "poultry-plant",
+   "name": "Chicken plant",
+   "layer": "sites",
+   "what": "A subsidiary, Lincoln Premium Poultry, supplies many of the rotisserie chickens. It has a feed mill and a plant.",
+   "how": "Farmers raise the birds under contract. Most of the feed grows within 100 miles. The plant cools the birds with air, which saves water.",
+   "icon": "factory",
+   "size": {
+    "value": 2000000,
+    "unit": "chickens/week",
+    "measure": "Chickens that the plant makes, from a chamber of commerce (about)",
+    "asOf": "2025-11",
+    "basis": "estimate",
+    "ref": 9
+   },
+   "more": [
+    {
+     "value": 1200,
+     "unit": "people",
+     "measure": "Workers at the plant (about)",
+     "asOf": "2025-11",
+     "basis": "estimate",
+     "ref": 9
+    }
+   ],
+   "places": [
+    {
+     "name": "Fremont, Nebraska",
+     "lat": 41.43,
+     "lon": -96.5,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    9,
+    2,
+    10
+   ]
+  },
+  {
+   "id": "checkout",
+   "name": "Checkout and pre-scan",
+   "layer": "hardware",
+   "what": "The place where members pay. Workers scan small and medium baskets while the member waits in line, so only the payment is left.",
+   "how": "The member shows a card or an app at the register. Costco also tests prepaid kiosks. It says that these changes raised the number of members for each register hour by a double-digit percentage.",
+   "icon": "cart",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "member-records",
+     "why": "Checks the membership"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "fuel-tanks",
+   "name": "Fuel tanks and vapor traps",
+   "layer": "hardware",
+   "what": "Tanks at the gas stations hold the fuel. Extra systems control the pressure and keep gasoline vapor in the tank.",
+   "how": "The nozzles are made not to drip, which cuts spills by 90%. Costco estimates that the vapor systems saved about 1 million gallons of gasoline in fiscal 2025.",
+   "icon": "tank",
+   "size": {
+    "value": 539,
+    "unit": "count",
+    "measure": "Vapor management systems installed so far",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "cold-equipment",
+   "name": "Refrigeration",
+   "layer": "hardware",
+   "what": "Cold rooms, freezers and display cases keep food cold in warehouses and depots.",
+   "how": "New warehouses use carbon dioxide as the main refrigerant where trained workers and machines are available. Costco also tests new technology that finds leaks and sends alerts.",
+   "icon": "gear",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "building-monitor",
+     "why": "Sends alarms"
+    },
+    {
+     "to": "site-energy",
+     "why": "Uses electricity"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "building-monitor",
+   "name": "Central Station",
+   "layer": "platform",
+   "what": "One monitoring system watches the refrigeration, burglar alarms and fire alarms of all buildings in the United States and Canada.",
+   "how": "Costco built it and put it in warehouses, depots and other sites. The report does not name the software.",
+   "icon": "chart",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "cold-equipment",
+     "why": "Watches the cold machines"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "container-platform",
+   "name": "Container platforms",
+   "layer": "platform",
+   "what": "Teams run software in containers on platforms that Costco IT manages, in public clouds and in its own data centers.",
+   "how": "A job advertisement of August 2024 names Google GKE, Azure AKS and Red Hat OpenShift. It also names Terraform, Ansible, Prometheus and Grafana.",
+   "icon": "container",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": {
+    "url": "https://status.cloud.google.com/incidents.json",
+    "format": "json",
+    "covers": "Incidents of Google Cloud, a supplier; not the systems of Costco",
+    "cors": true
+   },
+   "refs": [
+    7
+   ]
+  },
+  {
+   "id": "member-records",
+   "name": "Member records",
+   "layer": "data",
+   "what": "Records of the people who hold a Costco card. The card is valid in all warehouses and on the websites.",
+   "how": "Each paid member can give a second card to a person in the same home.",
+   "icon": "database",
+   "size": {
+    "value": 150400000,
+    "unit": "count",
+    "measure": "People with a card: paid members and household cards, with some that expired in the last year",
+    "asOf": "2026-08-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 84100000,
+     "unit": "count",
+     "measure": "Paid members, with some that expired in the last year",
+     "asOf": "2026-08-30",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "cloud-data",
+   "name": "Cloud data platform",
+   "layer": "data",
+   "what": "Collects and prepares data for reports and analysis.",
+   "how": "A job advertisement of November 2026 names Google BigQuery, Dataflow, Pub/Sub, Airflow and dbt, with Power BI for the reports. The team works with service level targets, as an SRE team does.",
+   "icon": "cloud",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": {
+    "url": "https://status.cloud.google.com/incidents.json",
+    "format": "json",
+    "covers": "Incidents of Google Cloud, a supplier; not the systems of Costco",
+    "cors": true
+   },
+   "refs": [
+    8
+   ]
+  },
+  {
+   "id": "foods-sundries",
+   "name": "Foods and sundries",
+   "layer": "product",
+   "what": "Dry food, drinks, frozen food, candy, liquor and tobacco. This is the largest group of goods.",
+   "how": null,
+   "icon": "cart",
+   "size": {
+    "value": 116788000000,
+    "unit": "USD/year",
+    "measure": "Net sales of foods and sundries",
+    "asOf": "FY2026, ended 2026-08-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "us-warehouses",
+     "why": "Sold here"
+    },
+    {
+     "to": "depots",
+     "why": "Goods pass through"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "non-foods",
+   "name": "Non-foods",
+   "layer": "product",
+   "what": "Electronics, appliances, furniture, clothes, tires, toys and garden goods.",
+   "how": "Costco has 9,000 to 11,000 items online, more than in a warehouse.",
+   "icon": "pallet",
+   "size": {
+    "value": 77375000000,
+    "unit": "USD/year",
+    "measure": "Net sales of non-foods",
+    "asOf": "FY2026, ended 2026-08-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "parcel-network",
+     "why": "Large goods go to homes"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "fresh-foods",
+   "name": "Fresh foods",
+   "layer": "product",
+   "what": "Meat, fruit, vegetables, bread and ready meals such as the rotisserie chicken.",
+   "how": "Costco has its own plants for some goods of its brand.",
+   "icon": "store",
+   "size": {
+    "value": 41715000000,
+    "unit": "USD/year",
+    "measure": "Net sales of fresh foods",
+    "asOf": "FY2026, ended 2026-08-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "poultry-plant",
+     "why": "Many chickens come from here"
+    },
+    {
+     "to": "cold-equipment",
+     "why": "Keeps the food cold"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "kirkland",
+   "name": "Kirkland Signature",
+   "layer": "product",
+   "what": "The own brand of Costco. The goal is a price at least 15% to 20% below the national brands, with the same or better quality.",
+   "how": "Costco makes some of these goods in its own plants and buys the others from suppliers.",
+   "icon": "cart",
+   "size": {
+    "value": 100000000000,
+    "unit": "USD/year",
+    "measure": "Sales of the brand (about); the other groups also count them",
+    "asOf": "FY2026, ended 2026-08-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 90000000000,
+     "unit": "USD/year",
+     "measure": "Sales of the brand one year before",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "poultry-plant",
+     "why": "Supplies many rotisserie chickens"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "ancillary",
+   "name": "Fuel, pharmacy, online",
+   "layer": "product",
+   "what": "Gasoline, pharmacies, food courts, glasses, hearing aids, tire service, travel and the online shop.",
+   "how": "The online shop uses AI to improve the search and to sum up product reviews. An app shows the stock of a warehouse.",
+   "icon": "browser",
+   "size": {
+    "value": 61369000000,
+    "unit": "USD/year",
+    "measure": "Net sales of warehouse ancillary and other businesses; the goods of the online shop count in the other groups",
+    "asOf": "FY2026, ended 2026-08-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 11,
+     "unit": "percent",
+     "measure": "Share of digitally enabled sales in total net sales, travel included",
+     "asOf": "FY2026, ended 2026-08-30",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "gas-stations",
+     "why": "Sells the gasoline"
+    },
+    {
+     "to": "same-day",
+     "why": "Delivers from the warehouse"
+    },
+    {
+     "to": "parcel-network",
+     "why": "Sends online orders"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "memberships",
+   "name": "Memberships",
+   "layer": "product",
+   "what": "Members pay a yearly fee to shop. The basic fee in the United States is $65.",
+   "how": "Members with the higher Executive level pay more and get a yearly reward.",
+   "icon": "lock",
+   "size": {
+    "value": 5907000000,
+    "unit": "USD/year",
+    "measure": "Membership fees",
+    "asOf": "FY2026, ended 2026-08-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "member-records",
+     "why": "Each fee has a record"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "Instacart",
+   "kind": "runs-on",
+   "what": "Same-day delivery in the United States",
+   "asOf": "2026",
+   "ref": 5
+  },
+  {
+   "to": "Uber",
+   "kind": "runs-on",
+   "what": "Same-day delivery with Uber Eats",
+   "asOf": "2026",
+   "ref": 5
+  },
+  {
+   "to": "DoorDash",
+   "kind": "runs-on",
+   "what": "Same-day delivery in the United States",
+   "asOf": "2026",
+   "ref": 5
+  },
+  {
+   "to": "alphabet",
+   "kind": "runs-on",
+   "what": "Google Cloud data services, says job advertisement",
+   "asOf": "2026",
+   "ref": 8
+  },
+  {
+   "to": "microsoft",
+   "kind": "runs-on",
+   "what": "Azure Kubernetes Service, says job advertisement",
+   "asOf": "2024",
+   "ref": 7
+  },
+  {
+   "to": "Citibank",
+   "kind": "builds-with",
+   "what": "Costco credit card in the United States",
+   "asOf": "2026",
+   "ref": 1
+  }
+ ],
+ "gaps": [
+  "Costco publishes energy in gigajoules for all types together, but no total use of electricity in MWh.",
+  "The number, the places and the size of its data centers are not public.",
+  "Costco does not describe its software platforms in its own documents; the names here come from copies of job advertisements.",
+  "The report does not say which software runs Central Station.",
+  "The number of trucks and trailers is not public.",
+  "The electricity that the solar roofs make is not in the report, only the number of systems.",
+  "The number of registers, scanners and kiosks is not public.",
+  "The floor space and the energy use of the chicken plant are not in the reports.",
+  "The sustainability report for fiscal 2026 is not out yet, so the energy figures are older than the sales figures.",
+  "Research and development cost is not a line in the annual report.",
+  "We found no public status page for Costco.com or the app."
+ ],
+ "refs": [
+  {
+   "title": "Costco Corporate Building 1 (way 164652756)",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/164652756",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the main building of the headquarters",
+   "opened": true
+  },
+  {
+   "title": "2026 Annual Report, with Form 10-K",
+   "publisher": "Costco Wholesale Corporation",
+   "url": "https://s201.q4cdn.com/287523651/files/doc_financials/2026/ar/COST-2026-Annual-Report-Final.pdf",
+   "kind": "filing",
+   "date": "2026-12",
+   "supports": "Sales, capital spending, floor space, depots, gas stations, members and the Kirkland brand",
+   "opened": true
+  },
+  {
+   "title": "2025 Sustainability Report",
+   "publisher": "Costco Wholesale Corporation",
+   "url": "https://gdx-assets.costco.com/adobe/assets/urn:aaid:aem:6df027a5-f17a-463d-83d7-221313ee3a8d/original/as/costco-sustainability-report-2025.pdf",
+   "kind": "report",
+   "date": "2025-12",
+   "supports": "Energy, solar, refrigeration, fuel, logistics, Central Station, poultry complex",
+   "opened": true
+  },
+  {
+   "title": "Climate and Energy",
+   "publisher": "Costco Wholesale Corporation",
+   "url": "https://www.costco.com/f/-/climate-energy",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Goal of 100% clean electricity by 2035",
+   "opened": true
+  },
+  {
+   "title": "Doing The Right Thing",
+   "publisher": "Costco Wholesale Corporation",
+   "url": "https://www.costco.com/f/-/sustainability-doing-the-right-thing",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "First location that runs only on its own microgrid",
+   "opened": true
+  },
+  {
+   "title": "Costco Q1 fiscal 2027 earnings call, transcript",
+   "publisher": "The Motley Fool",
+   "url": "https://www.fool.com/earnings/call-transcripts/2026/12/11/costco-cost-q1-2027-earnings-call-transcript/",
+   "kind": "press",
+   "date": "2026-12",
+   "supports": "Pre-scan, kiosks, AI search and reviews, same-day delivery partners, 952 warehouses",
+   "opened": true
+  },
+  {
+   "title": "Costco expands IT capabilities to meet rising digital demand",
+   "publisher": "National CIO Review",
+   "url": "https://nationalcioreview.com/articles-insights/cio-field-notes/costco-expands-it-capabilities-to-meet-rising-digital-demand/",
+   "kind": "press",
+   "date": "2025-09",
+   "supports": "Pre-scan in U.S. warehouses and login without a password",
+   "opened": true
+  },
+  {
+   "title": "Platform Engineer at Costco IT (copy of a job advertisement)",
+   "publisher": "Golang Projects",
+   "url": "https://www.golangprojects.com/golang-go-job-gqp-Platform-Engineer-Dallas-Costco-IT.html",
+   "kind": "press",
+   "date": "2024-08",
+   "supports": "Container platforms on GKE, AKS and OpenShift, with the tools",
+   "opened": true
+  },
+  {
+   "title": "Data Reliability Engineer, Costco (copy of a job advertisement)",
+   "publisher": "Freehire",
+   "url": "https://freehire.me/jobs/data-reliability-engineer-costco-oe4bsyoo",
+   "kind": "press",
+   "date": "2026-11",
+   "supports": "BigQuery, Dataflow, Pub/Sub, dbt, Airflow, Power BI, service levels",
+   "opened": true
+  },
+  {
+   "title": "Lincoln Premium Poultry: building a generational success story in Nebraska",
+   "publisher": "Greater Omaha Chamber",
+   "url": "https://www.omahachamber.org/lincoln-premium-poultry-building-a-generational-success-story-in-nebraska/",
+   "kind": "press",
+   "date": "2025-11",
+   "supports": "Opening in 2019, about 1,200 workers, 2 million chickens each week",
+   "opened": true
+  },
+  {
+   "title": "Lincoln Premium Poultry marks 10 years",
+   "publisher": "American Ag Network",
+   "url": "https://www.americanagnetwork.com/2026/11/09/lincoln-premium-poultry-marks-10-years-of-growth-and-opportunity-for-nebraska-farm-families/",
+   "kind": "press",
+   "date": "2026-11",
+   "supports": "Why Costco built its own supply; farmers raise the birds under contract",
+   "opened": true
+  }
+ ]
+}

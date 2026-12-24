@@ -1,0 +1,1814 @@
+{
+ "id": "oracle",
+ "name": "Oracle",
+ "ticker": "ORCL",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "Oracle headquarters",
+  "city": "Austin, Texas",
+  "lat": 30.242,
+  "lon": -97.7214,
+  "ref": 0,
+  "note": "Waterfront Campus."
+ },
+ "summary": "Oracle makes databases, business applications and a public cloud; the cloud stands on rented data centers that Oracle fills with its own servers, networks and GPUs.",
+ "quirk": {
+  "text": "In the Zettascale10 AI cluster of Oracle, each GPU network card also works as a small switch. It joins several separate networks, so traffic moves on when one fails.",
+  "ref": 10
+ },
+ "figures": {
+  "revenue": {
+   "value": 67357000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-05-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "capex": {
+   "value": 55663000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-05-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": "Most of it is chips, memory and network equipment. Oracle does not purchase data center land or buildings."
+  },
+  "property-net": {
+   "value": 99957000000,
+   "unit": "USD",
+   "period": "2026-05-31, end of FY2026",
+   "basis": "reported",
+   "ref": 1,
+   "note": "The balance was 152,787 million USD on 2026-11-30."
+  },
+  "research-development": {
+   "value": 10272000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-05-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "employees": {
+   "value": 141000,
+   "unit": "people",
+   "period": "2026-05-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": "Approximate count of full-time employees."
+  },
+  "electricity-total": {
+   "value": 8707819,
+   "unit": "MWh/year",
+   "period": "FY2026",
+   "basis": "reported",
+   "ref": 7,
+   "note": "The report gives this figure as renewable electricity and says that it covers 100% of the use."
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": null
+ },
+ "components": [
+  {
+   "id": "electricity",
+   "name": "Bought electricity",
+   "layer": "energy",
+   "what": "Electricity for offices and for the public cloud. Oracle counts all of it as renewable.",
+   "how": "Total energy use grew by more than two thirds in one year. The count of renewable electricity covers offices and the public cloud.",
+   "icon": "transformer",
+   "size": {
+    "value": 8707819,
+    "unit": "MWh/year",
+    "measure": "Renewable electricity, equal to 100% of the electricity",
+    "asOf": "FY2026",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 4645576,
+     "unit": "MWh/year",
+     "measure": "Renewable electricity, one year before",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 7
+    },
+    {
+     "value": 8789499,
+     "unit": "MWh/year",
+     "measure": "Total energy use",
+     "asOf": "FY2026",
+     "basis": "reported",
+     "ref": 7
+    },
+    {
+     "value": 5155385,
+     "unit": "MWh/year",
+     "measure": "Total energy use, one year before",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 7
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    7
+   ]
+  },
+  {
+   "id": "power-contracts",
+   "name": "Data center power contracts",
+   "layer": "energy",
+   "what": "Long contracts that Oracle must pay, used or not. Most of them pay for power for data centers.",
+   "how": "By the end of November 2026 the total grew to 62.2 billion USD. That newer total also includes computer parts.",
+   "icon": "plug",
+   "size": {
+    "value": 13309000000,
+    "unit": "USD",
+    "measure": "Fixed purchase obligations, mostly data center power",
+    "asOf": "2026-05-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 62196000000,
+     "unit": "USD",
+     "measure": "Fixed purchase obligations, parts and power together",
+     "asOf": "2026-11-30",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "onsite-power",
+   "name": "Power plants at the site",
+   "layer": "energy",
+   "what": "Machines that make electricity next to a data center, so the site does not wait for the grid.",
+   "how": "Oracle began to design sites with turbines in 2024, added piston engines in 2025 and planned fuel cells in 2026. The site in New Mexico is planned with on-site power and grid power.",
+   "icon": "generator",
+   "size": null,
+   "more": [
+    {
+     "value": 100,
+     "unit": "%",
+     "measure": "Goal for carbon-free electricity in custom AI data centers by 2035",
+     "asOf": "2026-10",
+     "basis": "reported",
+     "ref": 7
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    6,
+    3,
+    7
+   ]
+  },
+  {
+   "id": "acceleron",
+   "name": "Acceleron GPU network",
+   "layer": "network",
+   "what": "The network that joins the GPUs of a cluster. It runs RDMA over Ethernet, so one GPU server can read the memory of another.",
+   "how": "Each network card connects to several switches, and each switch belongs to a separate plane. When one plane has a problem, traffic moves to the others. The design needs one layer of switches less than a common three-layer network.",
+   "icon": "router",
+   "size": {
+    "value": 3200,
+    "unit": "Gb/s",
+    "measure": "RDMA bandwidth of one GPU server in OCI (up to)",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 11
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "zettascale10",
+     "why": "joins its GPUs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "fastconnect",
+   "name": "FastConnect",
+   "layer": "network",
+   "what": "A private line between the network of a customer and the Oracle cloud.",
+   "how": "A customer connects a cable in the same data center or uses a network partner. Oracle charges for the port by the hour, not for the data.",
+   "icon": "cable",
+   "size": {
+    "value": 400,
+    "unit": "Gb/s",
+    "measure": "Fastest port",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 12
+   },
+   "more": [
+    {
+     "value": 90,
+     "unit": "count",
+     "measure": "Network partners (more than)",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 12
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "cloud-regions",
+     "why": "ends in a region"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12
+   ]
+  },
+  {
+   "id": "azure-link",
+   "name": "Link to Microsoft Azure",
+   "layer": "network",
+   "what": "A private link between the Oracle cloud and Microsoft Azure in some regions. The traffic does not use the internet.",
+   "how": "One side uses Oracle FastConnect. The other side uses Azure ExpressRoute.",
+   "icon": "cable",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "fastconnect",
+     "why": "uses this service"
+    }
+   ],
+   "status": null,
+   "refs": [
+    13,
+    12
+   ]
+  },
+  {
+   "id": "smartnic",
+   "name": "Network isolation card",
+   "layer": "network",
+   "what": "A network card with a custom design. It keeps the cloud network apart from the server of the customer.",
+   "how": "The card controls the virtual network, not the hypervisor. This should keep an attacker who breaks out of a virtual machine away from the network.",
+   "icon": "shield",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "oci-services",
+     "why": "protects the servers of OCI"
+    }
+   ],
+   "status": null,
+   "refs": [
+    14
+   ]
+  },
+  {
+   "id": "austin-campus",
+   "name": "Austin campus",
+   "layer": "sites",
+   "what": "The headquarters of Oracle today. Oracle owns the buildings.",
+   "how": "Oracle started to build a new headquarters in Nashville in November 2026. The first buildings should open in 2030.",
+   "icon": "building",
+   "size": {
+    "value": 900000,
+    "unit": "sq ft",
+    "measure": "Floor area of the headquarters (about)",
+    "asOf": "2026-05-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Austin, Texas",
+     "lat": 30.242,
+     "lon": -97.7214,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    0,
+    30
+   ]
+  },
+  {
+   "id": "other-offices",
+   "name": "Other offices",
+   "layer": "sites",
+   "what": "All other office space that Oracle owns or rents in the world.",
+   "how": "Oracle rents out, or tries to give up, 11.9 million square feet. That is 45% of all its office space.",
+   "icon": "building",
+   "size": {
+    "value": 25400000,
+    "unit": "sq ft",
+    "measure": "Office space outside the headquarters (about)",
+    "asOf": "2026-05-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 11900000,
+     "unit": "sq ft",
+     "measure": "Office space that Oracle rents out or wants to give up (about)",
+     "asOf": "2026-05-31",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "datacenters",
+   "name": "Data center locations",
+   "layer": "sites",
+   "what": "The places where the Oracle cloud runs. Oracle rents almost all of them.",
+   "how": "Oracle does not purchase land or buildings for data centers. It spends its money on chips, memory and networks inside. New leases run for 15 to 19 years.",
+   "icon": "datahall",
+   "size": {
+    "value": 181,
+    "unit": "count",
+    "measure": "Data center locations (about)",
+    "asOf": "2026-05-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 3,
+     "unit": "GW",
+     "measure": "Total capacity (about)",
+     "asOf": "FY2026",
+     "basis": "reported",
+     "ref": 5
+    },
+    {
+     "value": 1,
+     "unit": "GW",
+     "measure": "Total capacity, one year before (about)",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 5
+    },
+    {
+     "value": 263000000000,
+     "unit": "USD",
+     "measure": "Rent for leases that have not started, almost all for data centers",
+     "asOf": "2026-11-30",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "uses this electricity"
+    },
+    {
+     "to": "power-contracts",
+     "why": "gets power through contracts"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    5,
+    2
+   ]
+  },
+  {
+   "id": "cloud-regions",
+   "name": "Commercial cloud regions",
+   "layer": "sites",
+   "what": "Regions that any customer can use. The large ones in Ashburn, Chicago, Phoenix, Frankfurt and London have three availability domains; the others have one.",
+   "how": "An availability domain is one or more data centers. It has three fault domains, so copies of a program can run on separate hardware.",
+   "icon": "globe",
+   "size": {
+    "value": 44,
+    "unit": "regions",
+    "measure": "Regions of the main realm in the table of the documentation",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [
+    {
+     "value": 50,
+     "unit": "regions",
+     "measure": "All public regions, with government and sovereign regions (more than)",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 9
+    }
+   ],
+   "places": [
+    {
+     "name": "Sydney",
+     "lat": -33.87,
+     "lon": 151.21,
+     "kind": "region"
+    },
+    {
+     "name": "Melbourne",
+     "lat": -37.81,
+     "lon": 144.96,
+     "kind": "region"
+    },
+    {
+     "name": "Sao Paulo",
+     "lat": -23.55,
+     "lon": -46.63,
+     "kind": "region"
+    },
+    {
+     "name": "Vinhedo, Brazil",
+     "lat": -23.03,
+     "lon": -46.98,
+     "kind": "region"
+    },
+    {
+     "name": "Montreal",
+     "lat": 45.5,
+     "lon": -73.57,
+     "kind": "region"
+    },
+    {
+     "name": "Toronto",
+     "lat": 43.65,
+     "lon": -79.38,
+     "kind": "region"
+    },
+    {
+     "name": "Santiago",
+     "lat": -33.45,
+     "lon": -70.67,
+     "kind": "region"
+    },
+    {
+     "name": "Valparaiso, Chile",
+     "lat": -33.05,
+     "lon": -71.62,
+     "kind": "region"
+    },
+    {
+     "name": "Bogota",
+     "lat": 4.71,
+     "lon": -74.07,
+     "kind": "region"
+    },
+    {
+     "name": "Paris",
+     "lat": 48.86,
+     "lon": 2.35,
+     "kind": "region"
+    },
+    {
+     "name": "Marseille",
+     "lat": 43.3,
+     "lon": 5.37,
+     "kind": "region"
+    },
+    {
+     "name": "Frankfurt",
+     "lat": 50.11,
+     "lon": 8.68,
+     "kind": "region"
+    },
+    {
+     "name": "Hyderabad",
+     "lat": 17.39,
+     "lon": 78.49,
+     "kind": "region"
+    },
+    {
+     "name": "Mumbai",
+     "lat": 19.08,
+     "lon": 72.88,
+     "kind": "region"
+    },
+    {
+     "name": "Batam, Indonesia",
+     "lat": 1.13,
+     "lon": 104.05,
+     "kind": "region"
+    },
+    {
+     "name": "Jerusalem",
+     "lat": 31.77,
+     "lon": 35.21,
+     "kind": "region"
+    },
+    {
+     "name": "Milan",
+     "lat": 45.46,
+     "lon": 9.19,
+     "kind": "region"
+    },
+    {
+     "name": "Turin",
+     "lat": 45.07,
+     "lon": 7.69,
+     "kind": "region"
+    },
+    {
+     "name": "Osaka",
+     "lat": 34.69,
+     "lon": 135.5,
+     "kind": "region"
+    },
+    {
+     "name": "Tokyo",
+     "lat": 35.68,
+     "lon": 139.69,
+     "kind": "region"
+    },
+    {
+     "name": "Kulai, Malaysia",
+     "lat": 1.66,
+     "lon": 103.6,
+     "kind": "region"
+    },
+    {
+     "name": "Queretaro, Mexico",
+     "lat": 20.59,
+     "lon": -100.39,
+     "kind": "region"
+    },
+    {
+     "name": "Monterrey, Mexico",
+     "lat": 25.69,
+     "lon": -100.32,
+     "kind": "region"
+    },
+    {
+     "name": "Casablanca",
+     "lat": 33.57,
+     "lon": -7.59,
+     "kind": "region"
+    },
+    {
+     "name": "Amsterdam",
+     "lat": 52.37,
+     "lon": 4.9,
+     "kind": "region"
+    },
+    {
+     "name": "Riyadh",
+     "lat": 24.71,
+     "lon": 46.68,
+     "kind": "region"
+    },
+    {
+     "name": "Jeddah",
+     "lat": 21.49,
+     "lon": 39.19,
+     "kind": "region"
+    },
+    {
+     "name": "Jovanovac, Serbia (separate realm)",
+     "lat": 44.09,
+     "lon": 20.95,
+     "kind": "region"
+    },
+    {
+     "name": "Singapore (two regions)",
+     "lat": 1.35,
+     "lon": 103.82,
+     "kind": "region"
+    },
+    {
+     "name": "Johannesburg",
+     "lat": -26.2,
+     "lon": 28.05,
+     "kind": "region"
+    },
+    {
+     "name": "Seoul",
+     "lat": 37.57,
+     "lon": 126.98,
+     "kind": "region"
+    },
+    {
+     "name": "Chuncheon, South Korea",
+     "lat": 37.88,
+     "lon": 127.73,
+     "kind": "region"
+    },
+    {
+     "name": "Madrid (two regions)",
+     "lat": 40.42,
+     "lon": -3.7,
+     "kind": "region"
+    },
+    {
+     "name": "Stockholm",
+     "lat": 59.33,
+     "lon": 18.07,
+     "kind": "region"
+    },
+    {
+     "name": "Zurich",
+     "lat": 47.38,
+     "lon": 8.54,
+     "kind": "region"
+    },
+    {
+     "name": "Abu Dhabi",
+     "lat": 24.45,
+     "lon": 54.38,
+     "kind": "region"
+    },
+    {
+     "name": "Dubai",
+     "lat": 25.2,
+     "lon": 55.27,
+     "kind": "region"
+    },
+    {
+     "name": "London",
+     "lat": 51.51,
+     "lon": -0.13,
+     "kind": "region"
+    },
+    {
+     "name": "Newport, Wales",
+     "lat": 51.58,
+     "lon": -2.99,
+     "kind": "region"
+    },
+    {
+     "name": "Ashburn, Virginia",
+     "lat": 39.04,
+     "lon": -77.49,
+     "kind": "region"
+    },
+    {
+     "name": "Chicago",
+     "lat": 41.88,
+     "lon": -87.63,
+     "kind": "region"
+    },
+    {
+     "name": "Phoenix",
+     "lat": 33.45,
+     "lon": -112.07,
+     "kind": "region"
+    },
+    {
+     "name": "San Jose, California",
+     "lat": 37.34,
+     "lon": -121.89,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "datacenters",
+     "why": "stands in these buildings"
+    }
+   ],
+   "status": {
+    "url": "https://ocistatus.oraclecloud.com/api/v2/components.json",
+    "format": "json",
+    "covers": "All OCI services in each commercial region",
+    "cors": true
+   },
+   "refs": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "multicloud-regions",
+   "name": "Regions in other clouds",
+   "layer": "sites",
+   "what": "Places where Oracle database machines stand inside AWS, Microsoft Azure or Google Cloud data centers.",
+   "how": "Exadata machines stand inside the data centers of the other cloud, so the delay stays low. The customer uses the database next to the services of that cloud.",
+   "icon": "cloud",
+   "size": {
+    "value": 71,
+    "unit": "regions",
+    "measure": "Live multicloud regions",
+    "asOf": "2026-10",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [
+    {
+     "value": 23,
+     "unit": "regions",
+     "measure": "Live multicloud regions at the end of FY2025",
+     "asOf": "2025-05-31",
+     "basis": "reported",
+     "ref": 6
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "exadata",
+     "why": "runs on Exadata"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6,
+    17,
+    31,
+    32
+   ]
+  },
+  {
+   "id": "abilene",
+   "name": "Abilene AI campus",
+   "layer": "sites",
+   "what": "A data center campus in Texas for OpenAI. Oracle finished the delivery in the autumn of 2026.",
+   "how": "The GPU network of the Zettascale10 design started here.",
+   "icon": "datahall",
+   "size": {
+    "value": 832,
+    "unit": "MW",
+    "measure": "Power of the computers on the site",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 455000,
+     "unit": "GPUs",
+     "measure": "NVIDIA GB200 GPUs on the site",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [
+    {
+     "name": "Abilene, Texas",
+     "lat": 32.45,
+     "lon": -99.73,
+     "kind": "cluster"
+    }
+   ],
+   "links": [
+    {
+     "to": "zettascale10",
+     "why": "first site of this design"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    10
+   ]
+  },
+  {
+   "id": "large-sites",
+   "name": "Next large AI sites",
+   "layer": "sites",
+   "what": "Four more large sites: Shackelford County in Texas, Dona Ana County in New Mexico, Saline in Michigan, and Port Washington in Wisconsin.",
+   "how": "Shackelford starts in January 2027 with Vera Rubin machines. Saline starts in the summer of 2027. The sites in Wisconsin and New Mexico still need permits.",
+   "icon": "datahall",
+   "size": {
+    "value": 5,
+    "unit": "GW",
+    "measure": "Planned capacity of the five large sites, with Abilene (about)",
+    "asOf": "2026-10",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Shackelford County, Texas",
+     "lat": 32.74,
+     "lon": -99.35,
+     "kind": "cluster"
+    },
+    {
+     "name": "Dona Ana County, New Mexico",
+     "lat": 32.35,
+     "lon": -106.83,
+     "kind": "cluster"
+    },
+    {
+     "name": "Saline, Michigan",
+     "lat": 42.17,
+     "lon": -83.78,
+     "kind": "cluster"
+    },
+    {
+     "name": "Port Washington, Wisconsin",
+     "lat": 43.39,
+     "lon": -87.88,
+     "kind": "cluster"
+    }
+   ],
+   "links": [
+    {
+     "to": "onsite-power",
+     "why": "planned for New Mexico"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5,
+    3,
+    29,
+    4
+   ]
+  },
+  {
+   "id": "exadata",
+   "name": "Exadata X11M",
+   "layer": "hardware",
+   "what": "A rack that Oracle builds only for databases. It has database servers, storage servers and a fast network between them.",
+   "how": "The storage servers filter the rows, so less data crosses the network. A database server can read memory in a storage server directly, in as little as 14 microseconds.",
+   "icon": "database",
+   "size": {
+    "value": 2880,
+    "unit": "cores",
+    "measure": "Processor cores for databases in one rack (up to)",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 15
+   },
+   "more": [
+    {
+     "value": 42,
+     "unit": "TB",
+     "measure": "Memory for databases in one rack (up to)",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 15
+    },
+    {
+     "value": 21.25,
+     "unit": "TB",
+     "measure": "Shared RDMA memory in one rack (up to)",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 15
+    },
+    {
+     "value": 100,
+     "unit": "GB/s",
+     "measure": "Scan speed of one storage server",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 15
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    15,
+    16
+   ]
+  },
+  {
+   "id": "zettascale10",
+   "name": "Zettascale10 GPU cluster",
+   "layer": "hardware",
+   "what": "The largest GPU cluster design that Oracle offers. One cluster can cross several data centers of a campus.",
+   "how": "All buildings stand within a circle of two kilometers radius, because distance adds delay between GPUs.",
+   "icon": "rack",
+   "size": {
+    "value": 800000,
+    "unit": "GPUs",
+    "measure": "NVIDIA GPUs in one cluster (up to)",
+    "asOf": "2025-10",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [
+    {
+     "value": 131072,
+     "unit": "GPUs",
+     "measure": "NVIDIA GPUs in the cluster size before it (up to)",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 11
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "hardware-sales",
+   "name": "Hardware sales",
+   "layer": "hardware",
+   "what": "Exadata, servers, storage and support that Oracle sells to customers for their own buildings.",
+   "how": "Partners make most of the machines. Oracle also runs a rented factory in Hillsboro, Oregon.",
+   "icon": "server",
+   "size": {
+    "value": 3084000000,
+    "unit": "USD/year",
+    "measure": "Revenue from hardware",
+    "asOf": "FY2026, ended 2026-05-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 172,
+     "unit": "count",
+     "measure": "Hardware suppliers of the cloud",
+     "asOf": "2026-10",
+     "basis": "reported",
+     "ref": 6
+    }
+   ],
+   "places": [
+    {
+     "name": "Hillsboro, Oregon",
+     "lat": 45.52,
+     "lon": -122.99,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "exadata",
+     "why": "sells this machine"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "oci-services",
+   "name": "Oracle Cloud Infrastructure",
+   "layer": "platform",
+   "what": "The public cloud: compute, storage, networks, databases and AI services. Oracle says that each region has a consistent set, but some AI models run only in some regions.",
+   "how": "A customer can also get a full region in its own building. Such a region starts at three racks, and Oracle runs it.",
+   "icon": "cloud",
+   "size": {
+    "value": 200,
+    "unit": "count",
+    "measure": "Cloud services in each region (more than)",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 9
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "cloud-regions",
+     "why": "runs in these regions"
+    },
+    {
+     "to": "oracle-linux",
+     "why": "runs on this system"
+    }
+   ],
+   "status": {
+    "url": "https://ocistatus.oraclecloud.com/api/v2/status.json",
+    "format": "json",
+    "covers": "Overall state of Oracle Cloud Infrastructure",
+    "cors": true
+   },
+   "refs": [
+    9,
+    18,
+    33
+   ]
+  },
+  {
+   "id": "autonomous-database",
+   "name": "Autonomous AI Database",
+   "layer": "platform",
+   "what": "A managed Oracle database that scales up and down with the load.",
+   "how": "It runs in the Oracle cloud, in other clouds or in the data center of a customer.",
+   "icon": "gear",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "exadata",
+     "why": "runs on Exadata"
+    },
+    {
+     "to": "ai-database",
+     "why": "managed form of it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    19,
+    17
+   ]
+  },
+  {
+   "id": "kubernetes-engine",
+   "name": "Kubernetes Engine (OKE)",
+   "layer": "platform",
+   "what": "Managed Kubernetes in the Oracle cloud.",
+   "how": "A customer picks the type of node. Virtual nodes need no server care, managed nodes share the work, and self-managed nodes fit GPUs and fast networks.",
+   "icon": "container",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "oci-services",
+     "why": "runs on OCI compute"
+    }
+   ],
+   "status": null,
+   "refs": [
+    20
+   ]
+  },
+  {
+   "id": "java",
+   "name": "Java and OpenJDK",
+   "layer": "platform",
+   "what": "The Java language and its runtime. Oracle builds it in the OpenJDK project, and the code is open source.",
+   "how": "Some versions get support for many years; Java 25 is one of them. JDK 27 came out in September 2026 and can protect TLS connections against later attacks by quantum computers.",
+   "icon": "code",
+   "size": {
+    "value": 23600,
+    "unit": "stars",
+    "measure": "GitHub stars of openjdk/jdk (about)",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 21
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    21,
+    22,
+    23
+   ]
+  },
+  {
+   "id": "graalvm",
+   "name": "GraalVM",
+   "layer": "platform",
+   "what": "A compiler that turns programs, mostly Java, into native files. These files start fast and need fewer resources.",
+   "how": null,
+   "icon": "function",
+   "size": {
+    "value": 21800,
+    "unit": "stars",
+    "measure": "GitHub stars of oracle/graal (about)",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 26
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "java",
+     "why": "compiles Java programs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    26
+   ]
+  },
+  {
+   "id": "oracle-linux",
+   "name": "Oracle Linux",
+   "layer": "platform",
+   "what": "A Linux system for servers with x86 and Arm chips. The Oracle public cloud runs on it.",
+   "how": null,
+   "icon": "server",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    27
+   ]
+  },
+  {
+   "id": "ai-database",
+   "name": "Oracle AI Database",
+   "layer": "data",
+   "what": "The main database product of Oracle. It keeps tables, documents, graphs and vectors in one place.",
+   "how": "Vector search finds rows with a similar meaning. On Exadata, the storage servers do a part of this search.",
+   "icon": "database",
+   "size": {
+    "value": 900000000,
+    "unit": "USD/quarter",
+    "measure": "Revenue from cloud databases (about)",
+    "asOf": "Q2 FY2027, ended 2026-11-30",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "exadata",
+     "why": "can run on Exadata"
+    },
+    {
+     "to": "multicloud-regions",
+     "why": "also in other clouds"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4,
+    16,
+    17,
+    19
+   ]
+  },
+  {
+   "id": "exascale",
+   "name": "Exascale storage",
+   "layer": "data",
+   "what": "Software that turns the storage servers of Exadata into one shared pool.",
+   "how": "It can copy a database in a moment and with little extra space. New data goes to a new place, so the copy and the original can share old blocks.",
+   "icon": "drive",
+   "size": {
+    "value": 462.4,
+    "unit": "TB",
+    "measure": "Fast flash storage in one rack, raw (up to)",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 15
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "exadata",
+     "why": "runs on its storage servers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    15,
+    16
+   ]
+  },
+  {
+   "id": "mysql",
+   "name": "MySQL and HeatWave",
+   "layer": "data",
+   "what": "MySQL is an open source database. HeatWave is the cloud version, with a query engine that keeps data in memory.",
+   "how": "HeatWave runs reports on live data without a second database. Oracle offers it in its own cloud, on AWS and on Azure.",
+   "icon": "database",
+   "size": {
+    "value": 12600,
+    "unit": "stars",
+    "measure": "GitHub stars of mysql-server (about)",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 24
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    24,
+    25
+   ]
+  },
+  {
+   "id": "generative-ai",
+   "name": "Generative AI service",
+   "layer": "data",
+   "what": "A service that runs AI models from several makers for customers of the cloud.",
+   "how": "Customers can use ready models or bring their own. The service also has agents, search in company data and closed sandboxes.",
+   "icon": "model",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "oci-services",
+     "why": "part of OCI"
+    }
+   ],
+   "status": null,
+   "refs": [
+    28
+   ]
+  },
+  {
+   "id": "cloud-infrastructure",
+   "name": "Cloud infrastructure sales",
+   "layer": "product",
+   "what": "Rent for compute, storage, GPUs and databases in the cloud. This is the part that grows fastest.",
+   "how": null,
+   "icon": "cloud",
+   "size": {
+    "value": 18101000000,
+    "unit": "USD/year",
+    "measure": "Revenue from cloud infrastructure",
+    "asOf": "FY2026, ended 2026-05-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 10234000000,
+     "unit": "USD/year",
+     "measure": "Revenue from cloud infrastructure, one year before",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 10000000000,
+     "unit": "USD/quarter",
+     "measure": "Revenue from cloud infrastructure (about)",
+     "asOf": "Q2 FY2027, ended 2026-11-30",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "oci-services",
+     "why": "sells these services"
+    },
+    {
+     "to": "abilene",
+     "why": "rents out this capacity"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "cloud-applications",
+   "name": "Cloud applications",
+   "layer": "product",
+   "what": "Programs for finance, staff, sales, supply chains and hospitals. The main names are Fusion, NetSuite and Oracle Health.",
+   "how": null,
+   "icon": "cart",
+   "size": {
+    "value": 15888000000,
+    "unit": "USD/year",
+    "measure": "Revenue from cloud applications",
+    "asOf": "FY2026, ended 2026-05-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 1600000000,
+     "unit": "USD/quarter",
+     "measure": "Revenue from Fusion back-office programs (about)",
+     "asOf": "Q2 FY2027, ended 2026-11-30",
+     "basis": "reported",
+     "ref": 4
+    },
+    {
+     "value": 1100000000,
+     "unit": "USD/quarter",
+     "measure": "Revenue from NetSuite (about)",
+     "asOf": "Q2 FY2027, ended 2026-11-30",
+     "basis": "reported",
+     "ref": 4
+    },
+    {
+     "value": 1200000000,
+     "unit": "USD/quarter",
+     "measure": "Revenue from industry programs, with Oracle Health (about)",
+     "asOf": "Q2 FY2027, ended 2026-11-30",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "oci-services",
+     "why": "uses this cloud"
+    }
+   ],
+   "status": {
+    "url": "https://status.netsuite.com/api/v2/summary.json",
+    "format": "json",
+    "covers": "NetSuite only",
+    "cors": true
+   },
+   "refs": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "software-support",
+   "name": "Software support",
+   "layer": "product",
+   "what": "Yearly fees for updates and help. Customers pay them for software that they run themselves.",
+   "how": null,
+   "icon": "gear",
+   "size": {
+    "value": 19804000000,
+    "unit": "USD/year",
+    "measure": "Revenue from software support",
+    "asOf": "FY2026, ended 2026-05-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "ai-database",
+     "why": "supports this product"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "software-licenses",
+   "name": "Software licenses",
+   "layer": "product",
+   "what": "Rights to run Oracle programs on own machines, such as the database and Java.",
+   "how": null,
+   "icon": "code",
+   "size": {
+    "value": 4737000000,
+    "unit": "USD/year",
+    "measure": "Revenue from software licenses",
+    "asOf": "FY2026, ended 2026-05-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "ai-database",
+     "why": "sells rights to use it"
+    },
+    {
+     "to": "java",
+     "why": "sells rights to use it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "services",
+   "name": "Consulting and services",
+   "layer": "product",
+   "what": "People who set up and tune Oracle products for customers.",
+   "how": null,
+   "icon": "headset",
+   "size": {
+    "value": 5743000000,
+    "unit": "USD/year",
+    "measure": "Revenue from services",
+    "asOf": "FY2026, ended 2026-05-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "OpenAI",
+   "kind": "supplies",
+   "what": "AI data centers in the Stargate program",
+   "asOf": "2025",
+   "ref": 29
+  },
+  {
+   "to": "nvidia",
+   "kind": "buys",
+   "what": "GPUs and networks for AI clusters",
+   "asOf": "2026",
+   "ref": 3
+  },
+  {
+   "to": "amd",
+   "kind": "buys",
+   "what": "Instinct GPUs for the cloud",
+   "asOf": "2026",
+   "ref": 11
+  },
+  {
+   "to": "broadcom",
+   "kind": "builds-with",
+   "what": "brings Broadcom accelerators to the cloud",
+   "asOf": "2026",
+   "ref": 3
+  },
+  {
+   "to": "microsoft",
+   "kind": "builds-with",
+   "what": "Oracle database service inside Azure",
+   "asOf": "2026",
+   "ref": 6
+  },
+  {
+   "to": "amazon",
+   "kind": "builds-with",
+   "what": "Oracle database service inside AWS",
+   "asOf": "2026",
+   "ref": 6
+  },
+  {
+   "to": "alphabet",
+   "kind": "builds-with",
+   "what": "database in Google Cloud; Gemini; planned TPUs",
+   "asOf": "2026",
+   "ref": 3
+  },
+  {
+   "to": "meta",
+   "kind": "supplies",
+   "what": "more than 100,000 GPUs in the cloud",
+   "asOf": "2026",
+   "ref": 3
+  }
+ ],
+ "gaps": [
+  "Oracle does not split its electricity between offices and data centers.",
+  "The floor area of the data centers is not published; the annual report counts locations only.",
+  "The power of the other cloud regions is not published; only totals and the largest sites have a figure.",
+  "The 44 regions are a count of the rows of the main realm in a table of the documentation. The map also shows Jovanovac, which is in another realm. Other Oracle pages count in other ways.",
+  "The amount and the makers of the on-site power plants are not in the filings.",
+  "Oracle publishes no sales figure for Java, MySQL or the Autonomous Database.",
+  "The number of employees differs between the annual report (about 141,000) and the impact datasheet (142,153)."
+ ],
+ "refs": [
+  {
+   "title": "Way: Oracle Waterfront Campus (585706608)",
+   "publisher": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/585706608",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position and name of the campus in Austin",
+   "opened": true
+  },
+  {
+   "title": "Annual report on Form 10-K for fiscal 2026",
+   "publisher": "Oracle",
+   "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001341439/0723dfa7-be5f-4227-9da6-eff3cce376a8.pdf",
+   "kind": "filing",
+   "date": "2026-06",
+   "supports": "Revenue, capex, property, employees, floor area, data center count, power contracts",
+   "opened": true
+  },
+  {
+   "title": "Quarterly report on Form 10-Q, second quarter of fiscal 2027",
+   "publisher": "Oracle",
+   "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001341439/30186761-f0f5-442e-b6b3-7e669aafefa2.pdf",
+   "kind": "filing",
+   "date": "2026-12",
+   "supports": "Data center leases that have not started; contract obligations",
+   "opened": true
+  },
+  {
+   "title": "Earnings call transcript, second quarter of fiscal 2027",
+   "publisher": "Oracle",
+   "url": "https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf",
+   "kind": "filing",
+   "date": "2026-12",
+   "supports": "Abilene GPUs and megawatts, other large sites, Google, Meta, Microsoft",
+   "opened": true
+  },
+  {
+   "title": "Earnings slides, second quarter of fiscal 2027",
+   "publisher": "Oracle",
+   "url": "https://s23.q4cdn.com/440135859/files/content_files/Q227-Earnings-Presentation-Final-Updated.pdf",
+   "kind": "filing",
+   "date": "2026-12",
+   "supports": "Quarterly revenue of cloud products; list of the large sites",
+   "opened": true
+  },
+  {
+   "title": "Investor Day 2026, finance presentation",
+   "publisher": "Oracle",
+   "url": "https://s23.q4cdn.com/440135859/files/doc_downloads/2026/10/Oracle-Investor-Day-Meeting/vFinal/2026-Investor-Day-CFO-presentation.pdf",
+   "kind": "report",
+   "date": "2026-10",
+   "supports": "Total capacity in GW; Oracle does not purchase data center buildings",
+   "opened": true
+  },
+  {
+   "title": "Investor Day 2026, cloud infrastructure presentation",
+   "publisher": "Oracle",
+   "url": "https://s23.q4cdn.com/440135859/files/doc_downloads/2026/10/Oracle-Investor-Day-Meeting/2-Mahesh_Wednesday-AM.pdf",
+   "kind": "report",
+   "date": "2026-10",
+   "supports": "On-site power types, 71 multicloud regions, 172 hardware suppliers",
+   "opened": true
+  },
+  {
+   "title": "Environmental and Social Impact FY26 Datasheet",
+   "publisher": "Oracle",
+   "url": "https://www.oracle.com/a/ocom/docs/social-impact-datasheet.pdf",
+   "kind": "report",
+   "date": "2026-10",
+   "supports": "Energy use and renewable electricity in MWh; 2035 goal",
+   "opened": true
+  },
+  {
+   "title": "Regions and Availability Domains",
+   "publisher": "Oracle",
+   "url": "https://docs.oracle.com/en-us/iaas/Content/General/Concepts/regions.htm",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Table of commercial regions with city and availability domains",
+   "opened": true
+  },
+  {
+   "title": "Public Cloud Regions and Data Centers",
+   "publisher": "Oracle",
+   "url": "https://www.oracle.com/cloud/public-cloud-regions/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "More than 50 public regions and 200 services",
+   "opened": true
+  },
+  {
+   "title": "Oracle Unveils Next-Generation OCI Zettascale10 Cluster for AI",
+   "publisher": "Oracle",
+   "url": "https://www.prnewswire.com/news-releases/oracle-unveils-next-generation-oracle-cloud-infrastructure-zettascale10-cluster-for-ai-302583054.html",
+   "kind": "blog",
+   "date": "2025-10",
+   "supports": "Up to 800,000 GPUs; network planes; two-kilometer radius",
+   "opened": true
+  },
+  {
+   "title": "GPU instances",
+   "publisher": "Oracle",
+   "url": "https://www.oracle.com/cloud/compute/gpu/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "131,072 GPUs in one cluster; 3,200 Gb/s of RDMA bandwidth",
+   "opened": true
+  },
+  {
+   "title": "Dedicated Networking with FastConnect",
+   "publisher": "Oracle",
+   "url": "https://www.oracle.com/cloud/networking/fastconnect/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Port speeds up to 400 Gb/s and more than 90 partners",
+   "opened": true
+  },
+  {
+   "title": "Interconnect for Azure",
+   "publisher": "Oracle",
+   "url": "https://docs.oracle.com/en-us/iaas/Content/multicloud/interconnect-azure.htm",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Private link between OCI and Azure in some regions",
+   "opened": true
+  },
+  {
+   "title": "Isolated Network Virtualization",
+   "publisher": "Oracle",
+   "url": "https://www.oracle.com/security/cloud-security/isolated-network-virtualization/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "A custom SmartNIC isolates the network from the server",
+   "opened": true
+  },
+  {
+   "title": "Oracle Exadata Database Machine X11M data sheet",
+   "publisher": "Oracle",
+   "url": "https://www.oracle.com/a/ocom/docs/engineered-systems/exadata/exadata-x11m-ds.pdf",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Cores, memory, network and storage limits of one rack",
+   "opened": true
+  },
+  {
+   "title": "Exadata",
+   "publisher": "Oracle",
+   "url": "https://www.oracle.com/engineered-systems/exadata/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Smart Scan and vector search in the storage servers",
+   "opened": true
+  },
+  {
+   "title": "Multicloud AI Database",
+   "publisher": "Oracle",
+   "url": "https://www.oracle.com/cloud/multicloud/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Oracle database services inside AWS, Azure and Google Cloud",
+   "opened": true
+  },
+  {
+   "title": "Dedicated Region",
+   "publisher": "Oracle",
+   "url": "https://www.oracle.com/cloud/cloud-at-customer/dedicated-region/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "A full cloud region at a customer site, from three racks",
+   "opened": true
+  },
+  {
+   "title": "Autonomous AI Database",
+   "publisher": "Oracle",
+   "url": "https://www.oracle.com/autonomous-database/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Database service that scales with use and runs in several clouds",
+   "opened": true
+  },
+  {
+   "title": "Overview of Kubernetes Engine (OKE)",
+   "publisher": "Oracle",
+   "url": "https://docs.oracle.com/en-us/iaas/Content/ContEng/Concepts/contengoverview.htm",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Managed Kubernetes with virtual, managed and self-managed nodes",
+   "opened": true
+  },
+  {
+   "title": "openjdk/jdk",
+   "publisher": "GitHub",
+   "url": "https://github.com/openjdk/jdk",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Source code of the JDK; number of stars",
+   "opened": true
+  },
+  {
+   "title": "JDK 27",
+   "publisher": "OpenJDK",
+   "url": "https://openjdk.org/projects/jdk/27/",
+   "kind": "docs",
+   "date": "2026-09",
+   "supports": "Release date and features of JDK 27",
+   "opened": true
+  },
+  {
+   "title": "Oracle Java SE Support Roadmap",
+   "publisher": "Oracle",
+   "url": "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Which Java versions get long-term support",
+   "opened": true
+  },
+  {
+   "title": "mysql/mysql-server",
+   "publisher": "GitHub",
+   "url": "https://github.com/mysql/mysql-server",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Source code of MySQL; number of stars",
+   "opened": true
+  },
+  {
+   "title": "MySQL HeatWave",
+   "publisher": "Oracle",
+   "url": "https://www.oracle.com/mysql/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "In-memory query engine for MySQL on OCI, AWS and Azure",
+   "opened": true
+  },
+  {
+   "title": "oracle/graal",
+   "publisher": "GitHub",
+   "url": "https://github.com/oracle/graal",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Source code of GraalVM; number of stars",
+   "opened": true
+  },
+  {
+   "title": "Oracle Linux",
+   "publisher": "Oracle",
+   "url": "https://www.oracle.com/linux/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Oracle Linux runs the Oracle public cloud; x86 and Arm",
+   "opened": true
+  },
+  {
+   "title": "Generative AI",
+   "publisher": "Oracle",
+   "url": "https://docs.oracle.com/en-us/iaas/Content/generative-ai/home.htm",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Models, agents, retrieval and sandboxes as a service",
+   "opened": true
+  },
+  {
+   "title": "OpenAI, Oracle, and SoftBank expand Stargate with five new AI data center sites",
+   "publisher": "OpenAI",
+   "url": "https://openai.com/index/five-new-stargate-sites/",
+   "kind": "blog",
+   "date": "2025-09",
+   "supports": "Agreement for up to 4.5 GW; sites in Texas, New Mexico, Wisconsin",
+   "opened": true
+  },
+  {
+   "title": "Oracle Celebrates Groundbreaking on Future Global Headquarters in Nashville",
+   "publisher": "Oracle",
+   "url": "https://www.oracle.com/news/announcement/oracle-celebrates-groundbreaking-on-future-global-headquarters-in-nashville-2026-11-10/",
+   "kind": "blog",
+   "date": "2026-11",
+   "supports": "Work on a future headquarters in Nashville; first buildings expected in 2030",
+   "opened": true
+  },
+  {
+   "title": "Overview for Oracle AI Database@Azure",
+   "publisher": "Oracle",
+   "url": "https://docs.oracle.com/en-us/iaas/Content/database-at-azure/overview.htm",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Exadata machines stand in selected Azure data centers",
+   "opened": true
+  },
+  {
+   "title": "Oracle AI Database@AWS",
+   "publisher": "Oracle",
+   "url": "https://www.oracle.com/cloud/aws/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "The database runs on Exadata and OCI inside AWS data centers",
+   "opened": true
+  },
+  {
+   "title": "Generative AI models by region",
+   "publisher": "Oracle",
+   "url": "https://docs.oracle.com/en-us/iaas/Content/generative-ai/model-endpoint-regions.htm",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Which AI models each region offers; availability varies by region",
+   "opened": true
+  }
+ ]
+}

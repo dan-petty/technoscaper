@@ -1,0 +1,1614 @@
+{
+ "id": "spacex",
+ "name": "SpaceX",
+ "ticker": "SPCX",
+ "asOf": "2026-12-24",
+ "hq": {
+  "name": "SpaceX Starfactory",
+  "city": "Starbase, Texas",
+  "lat": 25.9875,
+  "lon": -97.1864,
+  "ref": 18,
+  "note": "The head office is at this site."
+ },
+ "summary": "SpaceX launches rockets, sells Starlink internet access and runs the Grok AI models, and it stands on its own factories, launch pads, satellites and GPU data centers.",
+ "quirk": {
+  "text": "Starlink's own paper on delay lists the causes: the speed of light, ground routes, radio scheduling and \"Dumb stuff\", such as buffers of the wrong size.",
+  "ref": 5
+ },
+ "figures": {
+  "revenue": {
+   "value": 18674000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": "Includes xAI and X for the full year, because the accounts were recast after the merger of February 2026."
+  },
+  "capex": {
+   "value": 20737000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": "Cash paid for property, plant and equipment. Includes xAI (recast accounts)."
+  },
+  "property-net": {
+   "value": 42602000000,
+   "unit": "USD",
+   "period": "2025-12-31",
+   "basis": "reported",
+   "ref": 19,
+   "note": null
+  },
+  "research-development": {
+   "value": 8643000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": null
+  },
+  "employees": {
+   "value": 22000,
+   "unit": "people",
+   "period": "2026-03-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": "The prospectus says \"over 22,000\"."
+  },
+  "electricity-total": null,
+  "electricity-datacentres": null,
+  "floor-area-total": null
+ },
+ "components": [
+  {
+   "id": "gas-turbines",
+   "name": "Colossus gas power plant",
+   "layer": "energy",
+   "what": "Gas turbines that SpaceX runs next to its data centers in Southaven. Portable units carry the load until the permanent plant is ready.",
+   "how": "A permit of March 2026 allows a plant with 41 turbines. Supply problems delayed it, so the state let 13 portable turbines run until the end of 2026.",
+   "icon": "generator",
+   "size": {
+    "value": 41,
+    "unit": "count",
+    "measure": "Permanent gas turbines permitted for Southaven, still under construction",
+    "asOf": "2026-03",
+    "basis": "reported",
+    "ref": 9
+   },
+   "more": [
+    {
+     "value": 69,
+     "unit": "count",
+     "measure": "Portable temporary turbines operated at the site since mid-2025, at most",
+     "asOf": "2026-08",
+     "basis": "reported",
+     "ref": 9
+    }
+   ],
+   "places": [
+    {
+     "name": "Southaven, Mississippi",
+     "lat": 34.95,
+     "lon": -89.98,
+     "kind": "cluster"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    0,
+    9
+   ]
+  },
+  {
+   "id": "megapacks",
+   "name": "Megapack batteries",
+   "layer": "energy",
+   "what": "Tesla battery containers that stand beside the data centers. SpaceX calls this the largest Megapack installation in the world.",
+   "how": "The batteries and the gas plant take over when the grid operator cuts the supply.",
+   "icon": "plug",
+   "size": {
+    "value": 506000000,
+    "unit": "USD/year",
+    "measure": "Megapack products bought from Tesla",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 480000000,
+     "unit": "USD",
+     "measure": "Megapack products bought from Tesla in nine months",
+     "asOf": "2026-01 to 2026-09",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [
+    {
+     "name": "Memphis, Tennessee",
+     "lat": 35.15,
+     "lon": -90.05,
+     "kind": "cluster"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "propellant",
+   "name": "Methane and liquid oxygen",
+   "layer": "energy",
+   "what": "The propellants of Starship. Falcon burns kerosene with liquid oxygen instead.",
+   "how": "SpaceX plans its own air separation and methane liquefaction plants next to its launch sites. It does not publish the volumes.",
+   "icon": "tank",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "laser-links",
+   "name": "Laser links in space",
+   "layer": "network",
+   "what": "Laser terminals that join the Starlink satellites into a mesh. Traffic can cross an ocean without a ground station.",
+   "how": "Each V2 Mini satellite has three lasers. SpaceX also sells a Mini Laser that other companies put on their own satellites.",
+   "icon": "laser",
+   "size": {
+    "value": 24000,
+    "unit": "count",
+    "measure": "Laser links in the Starlink mesh, more than",
+    "asOf": "2025-12",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "ground-stations",
+     "why": "traffic lands at a gateway"
+    },
+    {
+     "to": "redmond",
+     "why": "makes the lasers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4
+   ]
+  },
+  {
+   "id": "ground-stations",
+   "name": "Starlink ground stations",
+   "layer": "network",
+   "what": "Radio sites that pass traffic between the satellites and the internet on the ground.",
+   "how": "A site is also called a gateway. The planning software picks the place where traffic lands, to keep the ground path short.",
+   "icon": "dish",
+   "size": {
+    "value": 400,
+    "unit": "count",
+    "measure": "Ground station sites in the world, more than",
+    "asOf": "2026-03",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 1500,
+     "unit": "count",
+     "measure": "Gateway antennas in the United States, more than",
+     "asOf": "2025-12",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "starlink-peering",
+     "why": "hands traffic to the internet"
+    },
+    {
+     "to": "software-releases",
+     "why": "updates the gateways"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "starlink-peering",
+   "name": "Starlink network, AS14593",
+   "layer": "network",
+   "what": "The network with which Starlink meets other networks at internet exchanges.",
+   "how": "The record shows an open peering policy, so other networks can connect directly.",
+   "icon": "router",
+   "size": {
+    "value": 81,
+    "unit": "count",
+    "measure": "Internet exchanges where AS14593 has a port",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [
+    {
+     "value": 65,
+     "unit": "count",
+     "measure": "Data center facilities where the network is present",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 10
+    }
+   ],
+   "places": [
+    {
+     "name": "Ashburn, Virginia",
+     "lat": 39.04,
+     "lon": -77.49,
+     "kind": "edge"
+    },
+    {
+     "name": "Dallas, Texas",
+     "lat": 32.78,
+     "lon": -96.81,
+     "kind": "edge"
+    },
+    {
+     "name": "Seattle, Washington",
+     "lat": 47.6,
+     "lon": -122.33,
+     "kind": "edge"
+    },
+    {
+     "name": "Frankfurt, Germany",
+     "lat": 50.11,
+     "lon": 8.68,
+     "kind": "edge"
+    },
+    {
+     "name": "London, United Kingdom",
+     "lat": 51.51,
+     "lon": -0.13,
+     "kind": "edge"
+    },
+    {
+     "name": "Johannesburg, South Africa",
+     "lat": -26.2,
+     "lon": 28.05,
+     "kind": "edge"
+    },
+    {
+     "name": "Singapore",
+     "lat": 1.28,
+     "lon": 103.83,
+     "kind": "edge"
+    },
+    {
+     "name": "Tokyo, Japan",
+     "lat": 35.69,
+     "lon": 139.69,
+     "kind": "edge"
+    },
+    {
+     "name": "Sydney, Australia",
+     "lat": -33.87,
+     "lon": 151.21,
+     "kind": "edge"
+    },
+    {
+     "name": "Santiago, Chile",
+     "lat": -33.44,
+     "lon": -70.65,
+     "kind": "edge"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    10
+   ]
+  },
+  {
+   "id": "colossus-fabric",
+   "name": "Colossus Ethernet fabric",
+   "layer": "network",
+   "what": "The Ethernet network that joins the GPUs of the first Colossus cluster. It uses NVIDIA Spectrum-X switches and BlueField-3 network cards.",
+   "how": "NVIDIA reports no packet loss from flow collisions across the three tiers of the fabric.",
+   "icon": "cable",
+   "size": {
+    "value": 95,
+    "unit": "%",
+    "measure": "Data throughput that the fabric keeps under load",
+    "asOf": "2024-10",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [
+    {
+     "value": 100000,
+     "unit": "count",
+     "measure": "GPUs in the cluster that shares the fabric",
+     "asOf": "2024-10",
+     "basis": "reported",
+     "ref": 8
+    }
+   ],
+   "places": [
+    {
+     "name": "Memphis, Tennessee",
+     "lat": 35.15,
+     "lon": -90.05,
+     "kind": "cluster"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    8
+   ]
+  },
+  {
+   "id": "starbase",
+   "name": "Starbase factory",
+   "layer": "sites",
+   "what": "The place where SpaceX builds, tests and launches Starship. The head office of the company is here.",
+   "how": "Starfactory makes the vehicle sections. A taller hall, Gigabay, will hold vehicles up to 85 meters high in 24 work cells.",
+   "icon": "factory",
+   "size": {
+    "value": 24,
+    "unit": "count",
+    "measure": "Work cells planned in the Gigabay hall",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Cameron County, Texas",
+     "lat": 26.15,
+     "lon": -97.45,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "launch-pads",
+   "name": "Falcon launch pads",
+   "layer": "sites",
+   "what": "Two active pads in Florida and one in California launch the Falcon rockets.",
+   "how": "Florida serves the space station and high orbits. California serves polar orbits and many Starlink flights.",
+   "icon": "mast",
+   "size": {
+    "value": 165,
+    "unit": "launches/year",
+    "measure": "Falcon launches from all pads",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Cape Canaveral, Florida",
+     "lat": 28.39,
+     "lon": -80.6,
+     "kind": "region"
+    },
+    {
+     "name": "Santa Barbara County, California",
+     "lat": 34.54,
+     "lon": -120.03,
+     "kind": "region"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "hawthorne",
+   "name": "Hawthorne factory",
+   "layer": "sites",
+   "what": "The first large factory of SpaceX. It makes Falcon stages, Dragon spacecraft, Merlin and Raptor engines and some user terminals.",
+   "how": null,
+   "icon": "factory",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "Hawthorne, California",
+     "lat": 33.92,
+     "lon": -118.35,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "mcgregor",
+   "name": "McGregor test site",
+   "layer": "sites",
+   "what": "The site where SpaceX fires each Merlin and Raptor engine before flight.",
+   "how": "Vertical stands hold Raptor engines in the position that they have in flight. Other stands test tanks and pressure vessels.",
+   "icon": "factory",
+   "size": {
+    "value": 15,
+    "unit": "count",
+    "measure": "Specialized test stands",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "McGregor, Texas",
+     "lat": 31.43,
+     "lon": -97.42,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "redmond",
+   "name": "Satellite factories, Redmond",
+   "layer": "sites",
+   "what": "Two sites in Washington state that make the Starlink satellites, with their antennas, thrusters, solar arrays and lasers.",
+   "how": "The factories made about 70 satellites a week from December 2025 to April 2026.",
+   "icon": "factory",
+   "size": {
+    "value": 700000,
+    "unit": "sq ft",
+    "measure": "Floor area of the Redmond and Woodinville sites, more than",
+    "asOf": "2025-12",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 70,
+     "unit": "satellites/week",
+     "measure": "Average output from December 2025 to April 2026, about",
+     "asOf": "2026-04",
+     "basis": "reported",
+     "ref": 0
+    }
+   ],
+   "places": [
+    {
+     "name": "Redmond, Washington",
+     "lat": 47.68,
+     "lon": -122.12,
+     "kind": "factory"
+    },
+    {
+     "name": "Woodinville, Washington",
+     "lat": 47.75,
+     "lon": -122.14,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "bastrop",
+   "name": "Starlink factory, Bastrop",
+   "layer": "sites",
+   "what": "The factory that makes most Starlink kits: the dish, the router and their circuit boards.",
+   "how": "It opened in 2023. SpaceX plans to add gateway antennas, solar cells and AI satellites.",
+   "icon": "factory",
+   "size": {
+    "value": 1000000,
+    "unit": "sq ft",
+    "measure": "Floor area added in one year",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Bastrop, Texas",
+     "lat": 30.11,
+     "lon": -97.32,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "colossus",
+   "name": "Colossus data centers",
+   "layer": "sites",
+   "what": "GPU data centers in Memphis and Southaven that train and run Grok. SpaceX also rents out part of the capacity.",
+   "how": "The first cluster went into an old factory and was online in 122 days. Liquid cools the chips directly.",
+   "icon": "datahall",
+   "size": {
+    "value": 1.7,
+    "unit": "GW",
+    "measure": "Nameplate compute: installed GPUs times their all-in power, without cooling",
+    "asOf": "2026-09-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 0.6,
+     "unit": "GW",
+     "measure": "Nameplate compute one year before",
+     "asOf": "2025-09-30",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 100000,
+     "unit": "count",
+     "measure": "H100 processors in the first cluster, about",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 0
+    }
+   ],
+   "places": [
+    {
+     "name": "Memphis, Tennessee",
+     "lat": 35.15,
+     "lon": -90.05,
+     "kind": "cluster"
+    },
+    {
+     "name": "Southaven, Mississippi",
+     "lat": 34.95,
+     "lon": -89.98,
+     "kind": "cluster"
+    }
+   ],
+   "links": [
+    {
+     "to": "gpu-servers",
+     "why": "houses the servers"
+    },
+    {
+     "to": "colossus-fabric",
+     "why": "joins the GPUs"
+    },
+    {
+     "to": "gas-turbines",
+     "why": "power from natural gas"
+    },
+    {
+     "to": "megapacks",
+     "why": "backs up the grid supply"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    1,
+    2,
+    7
+   ]
+  },
+  {
+   "id": "gpu-servers",
+   "name": "GPU servers",
+   "layer": "hardware",
+   "what": "Servers with NVIDIA GPUs that do the training and the answers of Grok.",
+   "how": "The first Colossus II cluster has GB200 processors, and the second has GB300 processors.",
+   "icon": "server",
+   "size": {
+    "value": 110000,
+    "unit": "count",
+    "measure": "GB200 processors in the first Colossus II cluster, about",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 110000,
+     "unit": "count",
+     "measure": "GB300 processors in the second Colossus II cluster",
+     "asOf": "2026-06",
+     "basis": "reported",
+     "ref": 0
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "falcon",
+   "name": "Falcon 9 and Falcon Heavy",
+   "layer": "hardware",
+   "what": "Rockets with a first stage that lands and flies again. Falcon Heavy joins three such stages.",
+   "how": "Nine Merlin engines lift Falcon 9. One first stage had been flown again 34 times by the end of March 2026.",
+   "icon": "rocket",
+   "size": {
+    "value": 23,
+    "unit": "metric tons",
+    "measure": "Payload of an expended Falcon 9 to low Earth orbit, about",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 64,
+     "unit": "metric tons",
+     "measure": "Payload of Falcon Heavy to low Earth orbit, about",
+     "asOf": "2026-06",
+     "basis": "reported",
+     "ref": 0
+    },
+    {
+     "value": 34,
+     "unit": "reflights",
+     "measure": "Times that one first stage was flown again, the most so far",
+     "asOf": "2026-03-31",
+     "basis": "reported",
+     "ref": 0
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "launch-pads",
+     "why": "start of each flight"
+    },
+    {
+     "to": "propellant",
+     "why": "liquid oxygen for the engines"
+    },
+    {
+     "to": "hawthorne",
+     "why": "makes both stages"
+    },
+    {
+     "to": "mcgregor",
+     "why": "tests the Merlin engines"
+    },
+    {
+     "to": "drone-ships",
+     "why": "boosters land on them"
+    },
+    {
+     "to": "flight-linux",
+     "why": "runs the flight computers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "starship",
+   "name": "Starship",
+   "layer": "hardware",
+   "what": "A rocket with two stages that are both made to fly again. It now carries the large V3 Starlink satellites.",
+   "how": "Arms on the launch tower catch the booster and the ship. In December 2026 the tower caught both on one flight for the first time.",
+   "icon": "rocket",
+   "size": {
+    "value": 39,
+    "unit": "count",
+    "measure": "Raptor engines on the booster and the ship",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 26,
+     "unit": "count",
+     "measure": "Starlink V3 satellites on the first orbital flight",
+     "asOf": "2026-09",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [
+    {
+     "name": "Cameron County, Texas",
+     "lat": 26.15,
+     "lon": -97.45,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "raptor",
+     "why": "lifts both stages"
+    },
+    {
+     "to": "starbase",
+     "why": "builds and launches it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    1,
+    6
+   ]
+  },
+  {
+   "id": "raptor",
+   "name": "Raptor engine",
+   "layer": "hardware",
+   "what": "The engine of Starship. It burns liquid methane with liquid oxygen in a full-flow staged combustion cycle.",
+   "how": "Version 3 needs no separate heat shield, which saves almost a ton of vehicle mass for each engine.",
+   "icon": "gear",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "propellant",
+     "why": "burns methane and oxygen"
+    },
+    {
+     "to": "hawthorne",
+     "why": "makes the engines"
+    },
+    {
+     "to": "mcgregor",
+     "why": "tests each engine"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "dragon",
+   "name": "Dragon spacecraft",
+   "layer": "hardware",
+   "what": "A capsule that takes crews and cargo to the space station and comes back to sea.",
+   "how": "Small Draco thrusters steer it. Eight SuperDraco engines can pull the crew away from a failed rocket.",
+   "icon": "shield",
+   "size": {
+    "value": 7,
+    "unit": "people",
+    "measure": "Largest crew that the capsule can carry",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "falcon",
+     "why": "carries it to orbit"
+    },
+    {
+     "to": "launch-pads",
+     "why": "start of each flight"
+    },
+    {
+     "to": "hawthorne",
+     "why": "makes the spacecraft"
+    },
+    {
+     "to": "flight-linux",
+     "why": "runs the flight computers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "drone-ships",
+   "name": "Landing ships",
+   "layer": "hardware",
+   "what": "Three ships without a crew on which Falcon boosters land at sea.",
+   "how": "Thrusters hold the ship in position. Two ships have their home port in Florida and one in California.",
+   "icon": "robot",
+   "size": {
+    "value": 3,
+    "unit": "count",
+    "measure": "Autonomous landing ships in operation",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Port Canaveral, Florida",
+     "lat": 28.41,
+     "lon": -80.61,
+     "kind": "region"
+    },
+    {
+     "name": "Long Beach, California",
+     "lat": 33.77,
+     "lon": -118.2,
+     "kind": "region"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "starlink-satellites",
+   "name": "Starlink satellites",
+   "layer": "hardware",
+   "what": "Satellites in low Earth orbit that send internet traffic to user terminals and to phones.",
+   "how": "SpaceX expects a life of three to five years. It often brings satellites down earlier, to keep its collision avoidance reliable.",
+   "icon": "satellite",
+   "size": {
+    "value": 11100,
+    "unit": "count",
+    "measure": "Satellites in orbit, with about 400 that are approved to come down, more than",
+    "asOf": "2026-09-30",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 600,
+     "unit": "Tb/s",
+     "measure": "Total capacity of the satellites launched, read from a chart, more than",
+     "asOf": "2025-12",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "laser-links",
+     "why": "join them into a mesh"
+    },
+    {
+     "to": "ground-stations",
+     "why": "radio link to the ground"
+    },
+    {
+     "to": "redmond",
+     "why": "makes them"
+    },
+    {
+     "to": "falcon",
+     "why": "puts them in orbit"
+    },
+    {
+     "to": "starship",
+     "why": "puts V3 satellites in orbit"
+    },
+    {
+     "to": "collision-avoidance",
+     "why": "steers them"
+    },
+    {
+     "to": "software-releases",
+     "why": "updates them in orbit"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "starlink-kit",
+   "name": "Starlink kit",
+   "layer": "hardware",
+   "what": "The dish and WiFi router at the home, ship or aircraft of the user.",
+   "how": "The router uses the fq_codel queue method, so a large download does not slow a game. The terminal has a gRPC interface on the local network.",
+   "icon": "dish",
+   "size": {
+    "value": 170000,
+    "unit": "kits/week",
+    "measure": "Starlink kits made in the United States, more than",
+    "asOf": "2025-12",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "starlink-satellites",
+     "why": "radio link to space"
+    },
+    {
+     "to": "bastrop",
+     "why": "makes the kits"
+    },
+    {
+     "to": "software-releases",
+     "why": "updates the router"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4,
+    5,
+    13
+   ]
+  },
+  {
+   "id": "software-releases",
+   "name": "Starlink software releases",
+   "layer": "platform",
+   "what": "The stream of software versions for satellites, gateways, terminals and routers. Teams test and deploy them all through the year.",
+   "how": "The count covers the first months of 2024, up to the date of the paper.",
+   "icon": "container",
+   "size": {
+    "value": 193,
+    "unit": "builds",
+    "measure": "Satellite software builds deployed and tested since the start of 2024",
+    "asOf": "2024",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 222,
+     "unit": "builds",
+     "measure": "Starlink software builds in the same months",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 5
+    },
+    {
+     "value": 75,
+     "unit": "builds",
+     "measure": "Gateway software builds in the same months",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 5
+    },
+    {
+     "value": 57,
+     "unit": "builds",
+     "measure": "WiFi software builds in the same months",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 5
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "starlink-telemetry",
+     "why": "shows which builds help"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5
+   ]
+  },
+  {
+   "id": "flight-linux",
+   "name": "Linux flight software",
+   "layer": "platform",
+   "what": "SpaceX uses Linux on rockets, spacecraft and ground systems, as its engineers said in 2013. It publishes kernel source on GitHub.",
+   "how": "The engineers said in 2013 that the vehicles share software. They test each change and collect metrics on everything.",
+   "icon": "gear",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "collision-avoidance",
+   "name": "Collision avoidance system",
+   "layer": "platform",
+   "what": "Software that moves satellites away from other objects without a human order.",
+   "how": "The satellites decide on the moves themselves and coordinate with other operators.",
+   "icon": "shield",
+   "size": {
+    "value": 1000,
+    "unit": "maneuvers/day",
+    "measure": "Automated avoidance maneuvers, more than",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "grok",
+   "name": "Grok models",
+   "layer": "data",
+   "what": "The family of language models that SpaceX got with xAI. Grok 4.7 is the current main model.",
+   "how": "Grok-1 is open: a mixture of 8 experts with 64 layers. The sizes of the later models are not public.",
+   "icon": "model",
+   "size": {
+    "value": 500000,
+    "unit": "tokens",
+    "measure": "Context window of Grok 4.7",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 14
+   },
+   "more": [
+    {
+     "value": 314000000000,
+     "unit": "parameters",
+     "measure": "Weights in the open model Grok-1",
+     "asOf": "2024-03",
+     "basis": "reported",
+     "ref": 15
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "colossus",
+     "why": "trained there"
+    },
+    {
+     "to": "gpu-servers",
+     "why": "train and run the model"
+    }
+   ],
+   "status": null,
+   "refs": [
+    14,
+    15
+   ]
+  },
+  {
+   "id": "x-feed",
+   "name": "X feed ranking",
+   "layer": "data",
+   "what": "The system that picks the posts in the For You feed of X. Its code is on GitHub.",
+   "how": "Thunder keeps recent posts of followed accounts in memory. Phoenix, a transformer, finds posts of other accounts and ranks them all.",
+   "icon": "queue",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    16
+   ]
+  },
+  {
+   "id": "starlink-telemetry",
+   "name": "Starlink delay measurements",
+   "layer": "data",
+   "what": "Delay data from the routers of the users, without names.",
+   "how": "Engineers watch the median and the slowest 1 percent in the evening hours.",
+   "icon": "chart",
+   "size": {
+    "value": 15,
+    "unit": "seconds",
+    "measure": "Time between two measurements of a router",
+    "asOf": "2024",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 33,
+     "unit": "ms",
+     "measure": "Median delay in the United States at peak hours",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 5
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "starlink-kit",
+     "why": "routers send the measurements"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5
+   ]
+  },
+  {
+   "id": "starlink-service",
+   "name": "Starlink internet service",
+   "layer": "product",
+   "what": "Internet access for homes, companies, ships, aircraft and governments.",
+   "how": "Phone companies also use it to reach normal phones where there is no mast.",
+   "icon": "globe",
+   "size": {
+    "value": 11387000000,
+    "unit": "USD/year",
+    "measure": "Revenue of the Connectivity segment",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 13600000,
+     "unit": "subscribers",
+     "measure": "Starlink consumer subscribers",
+     "asOf": "2026-09-30",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "starlink-satellites",
+     "why": "carry the traffic"
+    },
+    {
+     "to": "starlink-kit",
+     "why": "connects the user"
+    },
+    {
+     "to": "starlink-peering",
+     "why": "connects users to other networks"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "launch-service",
+   "name": "Launch service",
+   "layer": "product",
+   "what": "Launches for companies, NASA and national security customers.",
+   "how": "Most Falcon flights of 2025 carried Starlink satellites, not customer payloads.",
+   "icon": "rocket",
+   "size": {
+    "value": 4086000000,
+    "unit": "USD/year",
+    "measure": "Revenue of the Space segment",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 43,
+     "unit": "launches/year",
+     "measure": "Falcon launches for customers",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 0
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "falcon",
+     "why": "flies the customer payloads"
+    },
+    {
+     "to": "dragon",
+     "why": "carries crews and cargo"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "ai-service",
+   "name": "Grok and X",
+   "layer": "product",
+   "what": "The Grok assistant, its API for developers, and the social network X with its ads.",
+   "how": null,
+   "icon": "chat",
+   "size": {
+    "value": 3201000000,
+    "unit": "USD/year",
+    "measure": "Revenue of the AI segment, with X ads",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "grok",
+     "why": "answers the users"
+    },
+    {
+     "to": "x-feed",
+     "why": "fills the X feed"
+    }
+   ],
+   "status": {
+    "url": "https://status.x.ai/feed.xml",
+    "format": "rss",
+    "covers": "Grok on the web, in apps and through the API",
+    "cors": true
+   },
+   "refs": [
+    0,
+    17
+   ]
+  },
+  {
+   "id": "compute-rental",
+   "name": "Compute for other AI firms",
+   "layer": "product",
+   "what": "SpaceX sells GPU capacity to other AI developers. Anthropic and Google signed contracts in 2026.",
+   "how": null,
+   "icon": "cloud",
+   "size": {
+    "value": 7022000000,
+    "unit": "USD/quarter",
+    "measure": "AI solutions and infrastructure revenue in one quarter, with Grok, X and Cursor subscriptions and data licenses",
+    "asOf": "2026-07 to 2026-09",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "gpu-servers",
+     "why": "customers rent the capacity"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "starshield",
+   "name": "Starshield",
+   "layer": "product",
+   "what": "A separate satellite network for governments, with encrypted links. It uses the technology of Starlink.",
+   "how": null,
+   "icon": "lock",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "starlink-satellites",
+     "why": "builds on the same design"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "tesla",
+   "kind": "buys",
+   "what": "Megapack batteries for the data centers",
+   "asOf": "2026",
+   "ref": 2
+  },
+  {
+   "to": "nvidia",
+   "kind": "buys",
+   "what": "GPUs and Ethernet switches for Colossus",
+   "asOf": "2024",
+   "ref": 8
+  },
+  {
+   "to": "anthropic",
+   "kind": "supplies",
+   "what": "GPU capacity under cloud service agreements",
+   "asOf": "2026",
+   "ref": 3
+  },
+  {
+   "to": "alphabet",
+   "kind": "supplies",
+   "what": "GPU capacity for Google, from October 2026",
+   "asOf": "2026",
+   "ref": 3
+  },
+  {
+   "to": "intel",
+   "kind": "builds-with",
+   "what": "Terafab chip plant project, with Tesla",
+   "asOf": "2026",
+   "ref": 0
+  },
+  {
+   "to": "NASA",
+   "kind": "supplies",
+   "what": "Crew flights and science launches",
+   "asOf": "2026",
+   "ref": 1
+  },
+  {
+   "to": "T-Mobile",
+   "kind": "builds-with",
+   "what": "Starlink Mobile service for normal phones",
+   "asOf": "2026",
+   "ref": 0
+  },
+  {
+   "to": "EchoStar",
+   "kind": "buys",
+   "what": "Radio spectrum licenses, planned to close in 2027",
+   "asOf": "2026",
+   "ref": 3
+  },
+  {
+   "to": "American Airlines",
+   "kind": "supplies",
+   "what": "Starlink internet for its aircraft",
+   "asOf": "2026",
+   "ref": 0
+  }
+ ],
+ "refs": [
+  {
+   "title": "Preliminary prospectus (Form S-1/A)",
+   "publisher": "Space Exploration Technologies Corp.",
+   "url": "https://www.fidelity.com/bin-public/600_Fidelity_Institutional/fidelityinstitutional/Application/AP154833/documents/clients/SPCXLV/SPCXLVred.pdf",
+   "kind": "filing",
+   "date": "2026-06",
+   "supports": "Fiscal 2025 figures, vehicles, sites, data centers and segments",
+   "opened": true
+  },
+  {
+   "title": "SpaceX Reports Third Quarter 2026 Results",
+   "publisher": "Space Exploration Technologies Corp.",
+   "url": "https://s21.q4cdn.com/184289198/files/content_files/SpaceX-Reports-Third-Quarter-2026-Results.pdf",
+   "kind": "report",
+   "date": "2026-10",
+   "supports": "Subscribers, launches, nameplate compute and segment revenue",
+   "opened": true
+  },
+  {
+   "title": "Form 10-Q for the quarter ended September 30, 2026",
+   "publisher": "Space Exploration Technologies Corp.",
+   "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001181412/b47786db-efbf-4d78-a475-cf153ee82f29.pdf",
+   "kind": "filing",
+   "date": "2026-10",
+   "supports": "Satellites in orbit, Megapack purchases, definition of nameplate compute",
+   "opened": true
+  },
+  {
+   "title": "SpaceX IPO roadshow presentation",
+   "publisher": "Space Exploration Technologies Corp.",
+   "url": "https://content.spacex.com/cms-assets/FINAL_Documents%20and%20Updates/SpaceX_IPO_Roadshow_Final.pdf",
+   "kind": "report",
+   "date": "2026-06",
+   "supports": "Compute contracts with Anthropic and Google, Terafab",
+   "opened": true
+  },
+  {
+   "title": "Starlink Progress Report 2025",
+   "publisher": "Starlink",
+   "url": "https://starlink.com/public-files/starlinkProgressReport_2025.pdf",
+   "kind": "report",
+   "date": "2025-12",
+   "supports": "Lasers, gateways, factories, kits and network capacity",
+   "opened": true
+  },
+  {
+   "title": "Improving Starlink's Latency",
+   "publisher": "Starlink",
+   "url": "https://starlink.com/public-files/StarlinkLatency.pdf",
+   "kind": "paper",
+   "date": "2024",
+   "supports": "Causes of delay, software builds and router measurements",
+   "opened": true
+  },
+  {
+   "title": "Starship Flight 16 mission record",
+   "publisher": "Space Exploration Technologies Corp.",
+   "url": "https://content.spacex.com/api/spacex-website/missions/starship-flight-16",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Booster and ship both caught at the tower",
+   "opened": true
+  },
+  {
+   "title": "Colossus",
+   "publisher": "SpaceX",
+   "url": "https://spacexsi.com/colossus",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Build time and growth of the first Colossus cluster",
+   "opened": true
+  },
+  {
+   "title": "NVIDIA Ethernet Networking Accelerates World's Largest AI Supercomputer, Built by xAI",
+   "publisher": "NVIDIA",
+   "url": "https://nvidianews.nvidia.com/news/spectrum-x-ethernet-networking-xai-colossus",
+   "kind": "press",
+   "date": "2024-10",
+   "supports": "Ethernet fabric, switches, network cards and throughput of Colossus",
+   "opened": true
+  },
+  {
+   "title": "Environmental quality commission agenda, Order 7739 26",
+   "publisher": "State of Mississippi",
+   "url": "https://www.ms.gov/dfa/pmn/Home/DownloadAttachmentFile/608360f3-084a-4f1a-a529-341ebd81eea9",
+   "kind": "docs",
+   "date": "2026-08",
+   "supports": "Temporary turbines and the permitted power plant at Southaven",
+   "opened": true
+  },
+  {
+   "title": "PeeringDB record for AS14593",
+   "publisher": "PeeringDB",
+   "url": "https://www.peeringdb.com/api/net?asn=14593&depth=2",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Internet exchanges, ports, facilities and open peering policy",
+   "opened": true
+  },
+  {
+   "title": "ELC: SpaceX lessons learned",
+   "publisher": "LWN.net",
+   "url": "https://lwn.net/Articles/540368/",
+   "kind": "press",
+   "date": "2013-03",
+   "supports": "Linux use, shared flight code, tests and metrics",
+   "opened": true
+  },
+  {
+   "title": "SpaceExplorationTechnologies/linux",
+   "publisher": "GitHub",
+   "url": "https://github.com/SpaceExplorationTechnologies/linux",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Public Linux kernel source of SpaceX",
+   "opened": true
+  },
+  {
+   "title": "SpaceExplorationTechnologies/enterprise-api",
+   "publisher": "GitHub",
+   "url": "https://github.com/SpaceExplorationTechnologies/enterprise-api",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Documents of the device interface of Starlink terminals",
+   "opened": true
+  },
+  {
+   "title": "Grok API models",
+   "publisher": "SpaceX (xAI)",
+   "url": "https://docs.grok.com/developers/models",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Current flagship model and its context window",
+   "opened": true
+  },
+  {
+   "title": "xai-org/grok-1",
+   "publisher": "GitHub",
+   "url": "https://github.com/xai-org/grok-1",
+   "kind": "repository",
+   "date": "2024-03",
+   "supports": "Open weights: 314B parameters, 8 experts, 64 layers",
+   "opened": true
+  },
+  {
+   "title": "xai-org/x-algorithm",
+   "publisher": "GitHub",
+   "url": "https://github.com/xai-org/x-algorithm",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Parts of the For You feed system of X",
+   "opened": true
+  },
+  {
+   "title": "Service status",
+   "publisher": "SpaceX (xAI)",
+   "url": "https://status.x.ai/",
+   "kind": "status",
+   "date": "2026-12",
+   "supports": "Status of the Grok services",
+   "opened": true
+  },
+  {
+   "title": "SpaceX Starfactory building (relation 20322867)",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/relation/20322867",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Coordinates of the Starfactory at Starbase",
+   "opened": true
+  },
+  {
+   "title": "SEC company facts for CIK 1181412",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001181412.json",
+   "kind": "filing",
+   "date": "2026",
+   "supports": "Property, plant and equipment, net, at the end of 2025",
+   "opened": true
+  }
+ ],
+ "gaps": [
+  "Electricity use in MWh is not public. Nameplate compute is installed power, not consumption.",
+  "Total floor area is not public. Only parts of it are published.",
+  "The final prospectus PDF has no text that can be read by machine, so these facts come from the preliminary prospectus of June 2026.",
+  "The volumes of methane, oxygen and kerosene that SpaceX uses are not public.",
+  "The thrust and price of Raptor 3 are not in the filings that were read.",
+  "The number of Starshield satellites and the customers are not public.",
+  "The size of Grok 4 and later models is not public.",
+  "The ground station list has no official map with places. The edge places come from PeeringDB."
+ ]
+}
