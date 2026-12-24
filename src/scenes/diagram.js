@@ -5,7 +5,7 @@ import { names } from '../parts/icons.js';
 import { all as icons } from '../parts/icons-tech.js';
 import { parse } from '../graph/parse.js';
 import { layout } from '../graph/layout.js';
-import { height, trace, beside } from '../graph/cables.js';
+import { heights, hidden, trace, beside } from '../graph/cables.js';
 import { choose } from '../graph/choose.js';
 import { letter, letterable, wrap } from '../graph/letters.js';
 import { samples } from '../graph/samples.js';
@@ -65,6 +65,8 @@ function draw(k, g, eng, ref) {
   }
 
   for (const e of g.edges) if (e.spot && e.text) e.spot = beside(e.spot, nodes.filter(n => n.kind !== 'junction'), TILE, e.path, [...nodes.map(n => ({ x: n.x - half, z: n.z - half, w: TILE, h: TILE })), ...g.edges.filter(o => o !== e).flatMap(o => [...(o.spot && o.text ? [o.spot] : []), ...o.path.slice(1).map((b, i) => { const a = o.path[i]; return { x: Math.min(a[0], b[0]) - .05, z: Math.min(a[1], b[1]) - .05, w: Math.abs(a[0] - b[0]) + .1, h: Math.abs(a[1] - b[1]) + .1 }; })])]);
+  /** How far along a line the place next to a point is. */
+  const way = (pts, x, z) => { let n = 0, best = 0, near = Infinity; for (let i = 1; i < pts.length; i++) { const [a, b] = [pts[i - 1], pts[i]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), t = l ? Math.max(0, Math.min(1, ((x - a[0]) * (b[0] - a[0]) + (z - a[1]) * (b[1] - a[1])) / l / l)) : 0, d = Math.hypot(a[0] + (b[0] - a[0]) * t - x, a[1] + (b[1] - a[1]) * t - z); if (d < near - 1e-9) { near = d; best = n + l * t; } n += l; } return best; };
   // Cables. Each path is cut where it crosses the border of a slab; a crossing of two cables gets a small bridge.
   const runs = g.edges.filter(e => e.line !== 'invisible').map(e => {
     const list = []; for (let i = 1; i < e.path.length; i++) {
@@ -74,12 +76,12 @@ function draw(k, g, eng, ref) {
       for (let j = 1; j < ts.length; j++) { const p = P(ts[j - 1]), q = P(ts[j]), on = area((p[0] + q[0]) / 2, (p[1] + q[1]) / 2), old = list.at(-1); if (old && old.on === on) old.pts.push(q); else list.push({ on, pts: [p, q] }); }
     }
     // Between two layers there is only air: the cable leaves its layer, goes straight to the level of the next one and arrives flat.
-    const own = id => byId.get(id) || nodes.find(n => n.id === id)?.on; list.forEach((s, i) => { const to = list[i + 1]?.on || own(e.to); s.floor = () => topOf(s.on || to); s.y = () => s.level; s.level = 0; });
+    const own = id => byId.get(id) || nodes.find(n => n.id === id)?.on; list.forEach((s, i) => { const to = list[i + 1]?.on || own(e.to); s.floor = () => topOf(s.on || to); s.level = s.low = s.wait = 0; s.y = (x, z) => (s.wait && way(s.pts, x, z) < s.wait ? s.low : s.level); });
     return { e, list, from: own(e.from) };
   });
   const bars = runs.flatMap((r, i) => r.list.flatMap(s => s.pts.slice(1).map((q, j) => ({ i, s, on: s.on, a: s.pts[j], b: q })))).filter(s => Math.abs(s.a[0] - s.b[0]) < 1e-4);
   const HOP = .1, bridge = (i, s) => { // bars run along z; a cable along x steps over them
-    const out = [[...s.pts[0], 0]]; for (let j = 1; j < s.pts.length; j++) { const a = s.pts[j - 1], b = s.pts[j]; if (Math.abs(a[1] - b[1]) < 1e-4) { const dir = Math.sign(b[0] - a[0]), hit = bars.filter(q => q.i !== i && q.on === s.on && Math.abs(q.s.level - s.level) < .01 && (q.a[0] - a[0]) * dir > HOP * 1.3 && (b[0] - q.a[0]) * dir > HOP * 1.3 && a[1] > Math.min(q.a[1], q.b[1]) + .02 && a[1] < Math.max(q.a[1], q.b[1]) - .02).map(q => q.a[0]).sort((p, q) => (p - q) * dir); for (const x of hit) for (let m = 0; m <= 6; m++) { const t = Math.PI * m / 6; out.push([x - Math.cos(t) * HOP * dir, a[1], Math.sin(t) * HOP]); } } out.push([...b, 0]); } return out; };
+    const out = [[...s.pts[0], 0]]; for (let j = 1; j < s.pts.length; j++) { const a = s.pts[j - 1], b = s.pts[j]; if (Math.abs(a[1] - b[1]) < 1e-4) { const dir = Math.sign(b[0] - a[0]), hit = bars.filter(q => q.i !== i && q.on === s.on && Math.abs(q.s.y(q.a[0], a[1]) - s.y(q.a[0], a[1])) < .01 && (q.a[0] - a[0]) * dir > HOP * 1.3 && (b[0] - q.a[0]) * dir > HOP * 1.3 && a[1] > Math.min(q.a[1], q.b[1]) + .02 && a[1] < Math.max(q.a[1], q.b[1]) - .02).map(q => q.a[0]).sort((p, q) => (p - q) * dir); for (const x of hit) for (let m = 0; m <= 6; m++) { const t = Math.PI * m / 6; out.push([x - Math.cos(t) * HOP * dir, a[1], Math.sin(t) * HOP]); } } out.push([...b, 0]); } return out; };
   const wires = Object.fromEntries(['fibre', 'signal', 'radio'].map(q => [q, new Links([], q, { hidden: .4 }) /* faint where a layer hides it, so that a reader can follow it */])), drops = new Links([], 'guide'), foot = new Links([], 'guide', { alpha: .3 }); root.add(...Object.values(wires), drops, foot);
 
   // Ends: a flat arrowhead that touches the plinth, a disc or a cross.
@@ -99,23 +101,24 @@ function draw(k, g, eng, ref) {
     }
     if (!seen.length) return null; const l = seen.sort((a, b) => a - b)[seen.length >> 1]; return Math.abs(ink - l) >= Math.abs(paper - l) ? c.ink : c.paper;
   };
-  const say = (text, size, x, z, y, flip, on) => /* on: the surface under the letters */ { const t = letter(text, size), o = new Links([], 'ink', { hidden: 0 }); plates.add(o); o.onBeforeRender = () => { const c = tint.get(eng.style) || stands(), u = o.material.uniforms; if (c) { tint.set(eng.style, c); u.uColor.value.set(c); } u.uAlpha.value = 1; o.material.uniformsNeedUpdate = true; }; rise.push([o, () => y() + EPS]); texts.push({ o, t, x, z, flip, on, tag: size === NOTE }); };
+  const say = (text, size, x, z, y, flip, on) => /* on: the surface under the letters */ { const t = letter(text, size), o = new Links([], 'letter', { hidden: 0 }); plates.add(o); o.onBeforeRender = () => { const c = tint.get(eng.style) || stands(), u = o.material.uniforms; if (c) { tint.set(eng.style, c); u.uColor.value.set(c); } u.uAlpha.value = 1; o.material.uniformsNeedUpdate = true; }; rise.push([o, () => y() + EPS]); texts.push({ o, t, x, z, flip, on, tag: size === NOTE }); };
   for (const a of areas) if (!a.loose && a.label && letterable(a.label)) say(a.title, NAME, a.x0 + .3, a.z1 - .22, () => a.top, [a.x1 - .3, a.z0 + .24], [a.x0, a.z0, a.x1, a.z1]);
   for (const { e, list } of runs) if (e.spot && e.text) { // on the same level as the nearest piece of its cable
     const s = e.spot, x = s.x + s.w / 2, z = s.z + s.h / 2, off = r => Math.min(...r.pts.slice(1).map((q, i) => { const p = r.pts[i]; return Math.hypot(x - Math.min(Math.max(x, Math.min(p[0], q[0])), Math.max(p[0], q[0])), z - Math.min(Math.max(z, Math.min(p[1], q[1])), Math.max(p[1], q[1]))); }));
-    const run = list.reduce((a, b) => (off(b) < off(a) ? b : a)), tag = box(s.w, TAG, s.h, { tone: .6, cast: false, plain: true }); tag.position.set(x, 0, z); plates.add(tag); rise.push([tag, () => run.y() + .02]);
-    say(e.text, NOTE, s.x + RIM, s.z + s.h - RIM, () => run.y() + .02 + TAG, [s.x + s.w - RIM, s.z + RIM], [s.x, s.z, s.x + s.w, s.z + s.h]);
+    const run = list.reduce((a, b) => (off(b) < off(a) ? b : a)), ends = [[s.x, s.z], [s.x + s.w, s.z + s.h]].map(([u, v]) => way(run.pts, u, v)), tag = box(s.w, TAG, s.h, { tone: .6, cast: false, plain: true }); tag.position.set(x, 0, z); plates.add(tag); run.tag = { ...s, at: Math.min(...ends) - .25 }; /* a tag that a model would hide goes up with its cable */ rise.push([tag, () => run.y(x, z) + .02]);
+    say(e.text, NOTE, s.x + RIM, s.z + s.h - RIM, () => run.y(x, z) + .02 + TAG, [s.x + s.w - RIM, s.z + RIM], [s.x, s.z, s.x + s.w, s.z + s.h]);
   }
   const words = () => texts.map(({ o, t, x, z, tag, on: [x0, z0, x1, z1] }) => (tag ? [[x0 - .1, z0 - .1], [x1 + .1, z0 - .1], [x1 + .1, z1 + .1], [x0 - .1, z1 + .1]] : [[x, z], [x + t.width, z], [x + t.width, z - t.height], [x, z - t.height]]).map(([u, v]) => new T.Vector3(u, o.position.y, v)));
   let side = 0; const face = s => { if (s === side) return; side = s; for (const { o, t, x, z, flip } of texts) o.set(t.strokes.map(p => p.map(([u, v]) => (s > 0 ? [x + u, 0, z - v] : [flip[0] - u, 0, flip[1] + v])))); };
   face(1);
 
   let view = [1, 1]; /** The corner that the viewer looks from. Cables take the heights that are in view from there. */ const look = az => { const v = [Math.sin(az), Math.cos(az)].map((q, i) => (Math.abs(q) < 1e-3 ? view[i] : Math.sign(q))); if (v.every((q, i) => q === view[i])) return false; view = v; return true; };
+  const begin = ({ list, from }) => (from?.loose || !list.length ? from?.top ?? 0 : list[0].floor());
   const lay = t => {
-    for (const a of order) a.top = topOf(a.up) + (a.loose ? 0 : SLAB) + a.lift * t; for (const { list } of runs) for (const s of list) s.level = height(s.pts, s.floor(), areas, SLAB, view); for (const [i, r] of runs.entries()) for (const s of r.list) s.line = bridge(i, s); for (const [o, y] of rise) o.position.y = y();
+    for (const a of order) a.top = topOf(a.up) + (a.loose ? 0 : SLAB) + a.lift * t; const tall = nodes.filter(n => n.kind !== 'junction').map(n => ({ x: n.x, z: n.z, top: topOf(n.on) })); heights(runs.map(r => ({ start: begin(r), pieces: r.list.map(s => ({ pts: s.pts, on: s.on, floor: s.floor(), by: s.tag && ((low, y) => (hidden(s.tag, low, tall, TILE, view) && !hidden(s.tag, y, tall, TILE, view) ? s.tag.at : null)) })) })), areas, SLAB, view).forEach((row, i) => row.forEach((h, k) => Object.assign(runs[i].list[k], { level: h.y, low: h.low, wait: h.wait }))); for (const [i, r] of runs.entries()) for (const s of r.list) s.line = bridge(i, s); for (const [o, y] of rise) o.position.y = y();
     const paths = { fibre: [], signal: [], radio: [] }, falls = [], prints = [];
-    for (const { e, list, from } of runs) {
-      if (!list.length) continue; paths[role(e)].push(trace(list.map(s => ({ line: s.line, y: s.level + EPS })), (from?.loose ? from.top : list[0].floor()) + EPS, list.at(-1).floor() + EPS));
+    for (const r of runs) {
+      const { e, list } = r; if (!list.length) continue; paths[role(e)].push(trace(list.map(s => ({ line: s.line, y: s.level + EPS, low: s.low + EPS, wait: s.wait })), begin(r) + EPS, list.at(-1).floor() + EPS));
     }
     for (const [q, w] of Object.entries(wires)) w.set(paths[q]);
     if (t > .02) for (const a of areas) { const y0 = topOf(a.up) + EPS, q = [[a.x0, a.z0], [a.x1, a.z0], [a.x1, a.z1], [a.x0, a.z1]]; for (const [x, z] of q) falls.push([[x, a.top - (a.loose ? 0 : SLAB), z], [x, y0, z]]); prints.push([...q, q[0]].map(([x, z]) => [x, y0, z])); }
@@ -130,7 +133,7 @@ function frame({ nodes, areas, runs, lay, flat }, g, ref) {
   const S = document.getElementById('stage').getBoundingClientRect(), P = document.getElementById('side'), wide = S.width > 620, m = wide ? { l: 70, r: 70, t: 84, b: 50 } : { l: 26, r: 26, t: 120, b: 26 };
   const panel = Math.min(innerWidth * .42, Math.max(320, Math.min(innerWidth * .3, 400))), W = ref && wide ? S.width - panel : S.width; if (ref) Object.assign(m, wide ? { t: 64, b: 64 } : { t: 26 }); else if (P.style.display !== 'none') wide ? (m.r = panel + 40) : (m.b = 190); // the panel is not on the page yet at the first call, so its size comes from app.css
   const pts = [], add = (x, y, z) => pts.push([x, y, z]);
-  for (const t of [0, 1]) { lay(t); for (const a of areas) for (const x of [a.x0, a.x1]) for (const z of [a.z0, a.z1]) add(x, a.top, z), add(x, a.top - SLAB, z); for (const { list } of runs) for (const s of list) for (const [x, z] of s.pts) add(x, s.y(), z);
+  for (const t of [0, 1]) { lay(t); for (const a of areas) for (const x of [a.x0, a.x1]) for (const z of [a.z0, a.z1]) add(x, a.top, z), add(x, a.top - SLAB, z); for (const { list } of runs) for (const s of list) for (const [x, z] of s.pts) add(x, s.y(x, z), z);
     for (const n of nodes) for (const s of [-1, 1]) for (const r of [-1, 1]) add(n.x + s * .6, n.o.position.y, n.z + r * .6), add(n.x + s * .4, n.o.position.y + 1.2 + (flat ? .55 * t : 0), n.z + r * .4); }
   const span = az => { const c = Math.cos(az), n = Math.sin(az), axes = [[c, 0, -n], [-n * UP_XZ, UP_Y, -c * UP_XZ]]; return { axes, box: axes.map(a => { const v = pts.map(p => dot(a, p)); return [Math.min(...v), Math.max(...v)]; }) }; };
   const { box: [[l, r], [b, t]] } = span(Math.PI / 4), px = Math.min(150, Math.max(40, W - m.l - m.r) / (r - l), Math.max(40, S.height - m.t - m.b) / (t - b));
@@ -189,7 +192,7 @@ export default {
       const calls = d.nodes.filter(n => n.label).map(n => { const [text, ...more] = wrap(n.label, 26).split('\n'); return { text, sub: more.length ? clip(more.join(' '), 40) : '', node: n.model, at: () => n.model.localToWorld(n.aim.clone().setY(n.aim.y - FOOT)) }; });
       const own = shelf ? rows(d, calls) : new Map(); shelf?.replaceChildren(...[...own.values()].map(r => r.row)); /** A finger opens the row of a box first; the next tap goes through its door. */ const choose = (x, touch) => { const r = own.get(x.node)?.row; if (!r || (x.enter && (!touch || r.open))) return false; r.open = !r.open; if (r.open) r.scrollIntoView({ block: 'nearest' }); return true; };
       // Names that the plotter letters cannot show: other scripts, and every name when the style draws in big pixels.
-      const spare = every => [...d.areas.filter(a => !a.loose && a.label && (every || !a.title)).map(a => ({ text: a.label, at: () => V(a.x0 + .4, a.top, a.z1 - .2) })), ...d.runs.filter(({ e, list }) => e.label && list.length && (every || !e.text)).map(({ e, list }) => { const [run, a, b] = list.flatMap(r => r.pts.slice(1).map((q, i) => [r, r.pts[i], q])).reduce((p, q) => (Math.hypot(q[2][0] - q[1][0], q[2][1] - q[1][1]) > Math.hypot(p[2][0] - p[1][0], p[2][1] - p[1][1]) ? q : p)); return { text: e.label, at: () => V((a[0] + b[0]) / 2, run.y(), (a[1] + b[1]) / 2) }; })]; // at the middle of the longest straight piece
+      const spare = every => [...d.areas.filter(a => !a.loose && a.label && (every || !a.title)).map(a => ({ text: a.label, at: () => V(a.x0 + .4, a.top, a.z1 - .2) })), ...d.runs.filter(({ e, list }) => e.label && list.length && (every || !e.text)).map(({ e, list }) => { const [run, a, b] = list.flatMap(r => r.pts.slice(1).map((q, i) => [r, r.pts[i], q])).reduce((p, q) => (Math.hypot(q[2][0] - q[1][0], q[2][1] - q[1][1]) > Math.hypot(p[2][0] - p[1][0], p[2][1] - p[1][1]) ? q : p)); return { text: e.label, at: () => { const x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2; return V(x, run.y(x, z), z); } }; })]; // at the middle of the longest straight piece
       let seen = null, az = null; const tick = () => {
         const now = eng.ctl.getAzimuthalAngle(); d.face(Math.cos(now) > -1e-3 ? 1 : -1); if (d.look(now)) { d.lay(amount); eng.touch(); }
         if (seen !== eng.style) { const first = !seen; seen = eng.style; d.plates.visible = !(seen.pixel > 1); if (!first) refresh(); }
