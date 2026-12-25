@@ -35,17 +35,19 @@ const SHIFT = { valley: [-21, -5], seattle: [-12, 5], austin: [7, -7], amgen: [-
 
 export default {
   async build({ calls, kit, data, eng, geo, still, shot, refresh, side, open, setArg, arg = '' }) {
+    library(data); for (const f of ['earth/index', 'hubs', 'places/index', 'status', 'companies/index', 'backbones']) data(f).catch(() => {}); // all at the same time, and not one after the other
+    const small = eng.w < 900 ? '-s' : '', { photo, heights, heightTexture, maybe } = geo, photos = ['color', 'night'].map(f => maybe(photo(`data/earth/${f}${small}.jpg`, true)));
     const { T, KIND, Links, box, cyl, group, at, weld, many, mesh } = kit, d = await data('world'), root = new T.Group();
     const globe = [mesh(new T.SphereGeometry(1, 128, 64), { kind: KIND.water, tone: .7 }), shell(kit, d.land, LAND, .998, { kind: KIND.ground, tone: .9, plain: true })]; root.add(...globe, shell(kit, d.water || [], LAND + .0012, 0, { kind: KIND.water, tone: .7, cast: false }));
 
     // Photos and relief arrive after the first picture: the drawn globe is complete without them.
-    let content; const small = eng.w < 900 ? '-s' : '', { photo, heights, heightTexture, maybe } = geo, about = await maybe(data('earth/index')), credits = [...d.attribution, ...Object.values(about?.sources || {}).map(s => ({ text: [s.name, s.attribution, s.notice].filter(Boolean).map(t => t.replace(/\.$/, '')).join('. '), licence: s.licence, licenceUrl: s.licenceUrl, url: s.url }))];
+    let content; const about = await maybe(data('earth/index')), credits = [...d.attribution, ...Object.values(about?.sources || {}).map(s => ({ text: [s.name, s.attribution, s.notice].filter(Boolean).map(t => t.replace(/\.$/, '')).join('. '), licence: s.licence, licenceUrl: s.licenceUrl, url: s.url }))];
     const relief = async size => { const high = await maybe(heights(`data/earth/height${size}.png`)); if (high) for (const m of globe) if (m.userData.map) m.userData.map.high = { tex: (high.tex ??= heightTexture(high, true)), strength: high.w / (2 * Math.PI) / (d.earthRadiusKm * 1000) * 9, step: 1 / high.w }; if (content && eng.content === content) eng.touch(); };
+    const dress = Promise.all(photos).then(([day, night]) => { if (day && about) for (const m of globe) m.userData.map = { tex: day, night, mode: 'globe' }; });
     const skin = (async () => {
-      if (!about) return; const [day, night] = await Promise.all([maybe(photo(`data/earth/color${small}.jpg`, true)), maybe(photo(`data/earth/night${small}.jpg`, true))]);
-      if (day) for (const m of globe) m.userData.map = { tex: day, night, mode: 'globe' }; await relief(still ? small : '-s'); // the large height map comes when the view goes closer
-      if (content && eng.content === content) { eng.index(); refresh(); } // the photos can arrive before the rest of the scene
-    })(); let fine = !!small || still;
+      await dress; if (!about) return; await relief(shot ? small : '-s'); // the large height map comes when the view goes closer
+      if (content && eng.content === content) { eng.index(); eng.touch(); } // photos that come late change the globe and leave the labels where they are
+    })(); let fine = !!small || shot;
 
     // Cables follow the sea routes of the data file, just above the water. At the coast they go up on the land, and they end at a landing station.
     const land = landmass(d.land), ports = d.cables.flatMap(c => c.landings).map(([, lon, lat]) => ({ lon, lat })), dry = (lon, lat) => land(lon, lat) || ports.some(p => Math.abs(p.lat - lat) < .1 && km(p, { lon, lat }) < 9), /* the simple coast leaves some landing places in the water */ arcs = new Map(), arc = p => { if (!arcs.has(p)) arcs.set(p, drape(p, dry).map(v => new T.Vector3(...v))); return arcs.get(p); }; // each line is worked out once
@@ -133,6 +135,6 @@ export default {
       for (const p of spots) { const m = mesh(flag, { kind: KIND.signal, tone: .5, label: { name: p.name, note: p.why, enter: { scene: 'tech', arg: tech.id } } }); m.position.set(...on(p.lon, p.lat, LAND)); m.quaternion.setFromUnitVectors(up, m.position.clone().normalize()); root.add(m); }
       Object.assign(content, { title: `${tech.name}: places`, caption: `${tech.name}, ${years(tech)}. ${spots.length === 1 ? 'One place' : `${spots.length} places`} in its story.`, credits: [...tech.refs.map(r => ({ text: r.title, url: r.url, what: r.publisher })), ...content.credits], callouts: () => spots.map((p, i) => ({ n: i + 1, text: p.name, enter: { scene: 'tech', arg: tech.id }, at: () => near(top(p)) })) }); content.view.az = spots[0].lon * RAD; content.view.pol = tip(spots[0].lat);
     }
-    const start_ = { ...content.view }; nets.set(layer === 'land', arg); if (nets.on) { slot.append(...nets.panel); content.caption = words(); era(); Object.assign(content.view, sight(nets.home())); } else if (layer) { content.caption = words(); const h = sites.best()[0]; if (h) Object.assign(content.view, { az: h.lon * RAD, pol: tip(h.lat) }); } if (still) await skin; const { az, pol } = nets.on ? start_ : content.view; content.home = () => { delete content.view.pol; Object.assign(content.view, nets.on ? sight(nets.home()) : { az, zoom: 1, ...(pol != null && { pol }) }); }; return content;
+    const start_ = { ...content.view }; nets.set(layer === 'land', arg); if (nets.on) { slot.append(...nets.panel); content.caption = words(); era(); Object.assign(content.view, sight(nets.home())); } else if (layer) { content.caption = words(); const h = sites.best()[0]; if (h) Object.assign(content.view, { az: h.lon * RAD, pol: tip(h.lat) }); } await (shot ? skin : Promise.race([dress, new Promise(r => setTimeout(r, 1500))])); /* the drawn globe is complete too: slow photos come later */ const { az, pol } = nets.on ? start_ : content.view; content.home = () => { delete content.view.pol; Object.assign(content.view, nets.on ? sight(nets.home()) : { az, zoom: 1, ...(pol != null && { pol }) }); }; return content;
   },
 };

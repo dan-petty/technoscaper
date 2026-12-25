@@ -17,7 +17,7 @@ export function low(site, elev) {
 }
 /** A slab as a model, without a page: the Section scene and the Company scene use it. */
 export async function slab({ kit, data, geo }, id, { lift = 1.5, icons = true } = {}) {
-  const raw = await data(`places/${id}`), [high, shot] = await Promise.all([geo.heights(`data/${raw.grid.file}`), geo.maybe(geo.photo(`data/places/${id}.jpg`))]), { site, elev } = low(raw, high.data), { T, KIND, Links, box, at, many, group } = kit;
+  const photo = geo.maybe(geo.photo(`data/places/${id}.jpg`)), raw = await data(`places/${id}`), [high, shot] = await Promise.all([geo.heights(`data/${raw.grid.file}`), photo]), { site, elev } = low(raw, high.data), { T, KIND, Links, box, at, many, group } = kit;
   const U = .01, half = site.size.map(v => v * U / 2), map = shot && { tex: shot, mode: 'plan', half }, t = terrain(kit, { ...site, grid: { ...site.grid, elev } }, { lift, map }), { W, D } = t, top = group(), base = group(), home = site.campus && campus(site), own = site.buildings.filter(b => b.o), near = home ? Math.min(1, home.high / (W * 2.15)) : 1; // near: how much closer the view starts
   const roads = k => site.roads.filter(r => k.includes(r.k) && !r.t).map(r => t.drape(r.p));
   top.add(t.sheet(t.land, .5), t.city(site.buildings.filter(b => !b.o), { plain: true }), new Links(roads(['motorway', 'primary']), 'ink', { width: 1.1, alpha: .5, hidden: 0 }), new Links(roads(['rail']), 'ghost', { width: .9, alpha: .6, dash: [3, 2], hidden: 0 }));

@@ -75,6 +75,8 @@ node --test "src/**/*.test.mjs" "tools/**/*.test.mjs"
 
 `tools/shot.sh` makes pictures of any scene. The comments at its top explain the options.
 
+`node tools/preload.mjs` writes the list of files that the browser gets at once into `index.html`. Run it after you add or remove an `import`; a test fails when the list is old.
+
 ## What the data can and cannot tell you
 
 - Company sizes come from public filings and reports. If we found no public size, the block has a dashed outline and no size. If a source calls its number an estimate, or the number comes from the press, the text says so.

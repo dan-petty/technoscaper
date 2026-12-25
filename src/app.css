@@ -1,4 +1,4 @@
-:root{--paper:#0c0c0d;--ink:#f4f4f1;--soft:#9a9a96;--signal:#ff5a36;--font:Archivo,system-ui,sans-serif;--label:var(--font);--label-size:13px;color-scheme:dark}
+:root{--paper:#10141a;--ink:#f6f7f8;--soft:#a9b2bd;--signal:#ffd23f;--font:Archivo,system-ui,sans-serif;--label:var(--font);--label-size:13px;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;overflow:hidden}
 body{background:var(--paper);color:var(--ink);font:var(--size,15px)/1.4 var(--font);display:grid;grid-template-rows:minmax(0,1fr) auto}
@@ -61,3 +61,13 @@ input[type=range]{flex:1;accent-color:var(--ink);height:24px;min-width:120px}
 #side label{display:flex;gap:10px;align-items:center;margin:8px 0}#side label select{flex:1;width:0;padding:0 6px}@media(min-width:621px){#side select{font-size:15px}}#side label:first-child{margin-top:0}
 .short .end:not(.ring){r:2.3px}
 input::placeholder{color:var(--soft);opacity:1}
+/* The first picture comes up when it is complete. */
+:root:not([data-ready],[data-failed],[data-still]) :is(#stage,#side,#sources){opacity:0}:root[data-ready]:not([data-still]) :is(#stage,#side,#sources){transition:opacity .45s,scale .3s ease}
+/* From one page to the next. While the next one loads, the stage comes a little closer to the thing that was clicked. Then the browser holds the old picture until the new one is complete. */
+#stage{transform-origin:var(--at,50% 50%)}#stage.in{scale:1.1;transition:scale 1.4s cubic-bezier(.15,.6,.3,1)!important}
+#stage{view-transition-name:stage}#head{view-transition-name:head}#side{view-transition-name:side}#sources{view-transition-name:sources}#block{view-transition-name:block}
+::view-transition-group(*){animation-duration:.3s;animation-timing-function:ease}::view-transition-group(stage){animation:none;overflow:clip}
+::view-transition-old(stage),::view-transition-new(stage){mix-blend-mode:normal;transform-origin:var(--at,50% 50%);animation:.3s ease both}::view-transition-new(stage){animation-name:show}::view-transition-old(stage){animation-name:none}
+:root[data-go=in]::view-transition-old(stage){animation:closer .26s cubic-bezier(.4,0,.9,.6) both}:root[data-go=in]::view-transition-new(stage){animation:show .26s .14s ease-out both,grow .5s .14s cubic-bezier(.1,.7,.2,1) both}
+:root[data-go=out]::view-transition-old(stage){animation:farther .26s cubic-bezier(.4,0,.9,.6) both}:root[data-go=out]::view-transition-new(stage){animation:show .26s .14s ease-out both,shrink .5s .14s cubic-bezier(.1,.7,.2,1) both}
+@keyframes show{from{opacity:0}}@keyframes closer{from{scale:var(--near,1)}to{scale:1.5;opacity:0}}@keyframes farther{to{scale:.8;opacity:0}}@keyframes grow{from{scale:.93}}@keyframes shrink{from{scale:1.08}}
