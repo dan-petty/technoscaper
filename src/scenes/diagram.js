@@ -5,7 +5,7 @@ import { names } from '../parts/icons.js';
 import { all as icons } from '../parts/icons-tech.js';
 import { parse } from '../graph/parse.js';
 import { layout } from '../graph/layout.js';
-import { heights, hidden, trace, beside } from '../graph/cables.js';
+import { cuts, heights, hidden, trace, beside } from '../graph/cables.js';
 import { choose } from '../graph/choose.js';
 import { turn, against } from '../graph/face.js';
 import { letter, letterable, wrap } from '../graph/letters.js';
@@ -78,16 +78,11 @@ function draw(k, g, eng, ref) {
   for (const e of g.edges) if (e.spot && e.text) e.spot = beside(e.spot, nodes.filter(n => n.kind !== 'junction').map(n => ({ x: n.x, z: n.z, top: topOf(n.on) - under(e.spot, e) })), TILE, e.path, [...rims, ...nodes.map(n => ({ x: n.x - half, z: n.z - half, w: TILE, h: TILE })), ...g.edges.filter(o => o !== e).flatMap(o => [...(o.spot && o.text ? [o.spot] : []), ...o.path.slice(1).map((b, i) => { const a = o.path[i]; return { x: Math.min(a[0], b[0]) - .05, z: Math.min(a[1], b[1]) - .05, w: Math.abs(a[0] - b[0]) + .1, h: Math.abs(a[1] - b[1]) + .1 }; })])]);
   /** How far along a line the place next to a point is. */
   const way = (pts, x, z) => { let n = 0, best = 0, near = Infinity; for (let i = 1; i < pts.length; i++) { const [a, b] = [pts[i - 1], pts[i]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), t = l ? Math.max(0, Math.min(1, ((x - a[0]) * (b[0] - a[0]) + (z - a[1]) * (b[1] - a[1])) / l / l)) : 0, d = Math.hypot(a[0] + (b[0] - a[0]) * t - x, a[1] + (b[1] - a[1]) * t - z); if (d < near - 1e-9) { near = d; best = n + l * t; } n += l; } return best; };
-  // Cables. Each path is cut where it crosses the border of a slab; a crossing of two cables gets a small bridge.
+  // Cables. Each path is cut where it crosses the border of a slab (see cuts); a crossing of two cables gets a small bridge.
   const runs = drawn.map(e => {
-    const list = []; for (let i = 1; i < e.path.length; i++) {
-      const [a, b] = [e.path[i - 1], e.path[i]], len = Math.hypot(b[0] - a[0], b[1] - a[1]), cut = new Set([0, 1]); if (len < 1e-6) continue;
-      for (const r of areas) if (!r.loose) for (const [v0, v1, q] of [[a[0], b[0], [r.x0, r.x1]], [a[1], b[1], [r.z0, r.z1]]]) for (const v of q) { const t = (v - v0) / (v1 - v0); if (t > 1e-6 && t < 1 - 1e-6) cut.add(t); }
-      const ts = [...cut].sort((p, q) => p - q), P = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-      for (let j = 1; j < ts.length; j++) { const p = P(ts[j - 1]), q = P(ts[j]), on = area((p[0] + q[0]) / 2, (p[1] + q[1]) / 2), old = list.at(-1); if (old && old.on === on) old.pts.push(q); else list.push({ on, pts: [p, q] }); }
-    }
+    const list = cuts(e.path, areas.filter(a => !a.loose), area, e.joint >= 0 ? drawn.filter(o => o !== e && o.joint === e.joint).map(o => o.path) : []);
     // Between two layers there is only air: the cable leaves its layer, goes straight to the level of the next one and arrives flat.
-    const own = id => byId.get(id) || nodes.find(n => n.id === id)?.on; list.forEach((s, i) => { const to = list[i + 1]?.on || own(e.to); s.floor = () => topOf(s.on || to); s.level = s.low = s.wait = 0; s.y = (x, z) => (s.wait && way(s.pts, x, z) < s.wait ? s.low : s.level); });
+    const own = id => byId.get(id) || nodes.find(n => n.id === id)?.on; list.forEach((s, i) => { const to = list.slice(i + 1).find(o => o.on)?.on || own(e.to); s.floor = () => topOf(s.on || to); s.level = s.low = s.wait = 0; s.y = (x, z) => (s.wait && way(s.pts, x, z) < s.wait ? s.low : s.level); });
     return { e, list, from: own(e.from) };
   });
   const bars = runs.flatMap((r, i) => r.list.flatMap(s => s.pts.slice(1).map((q, j) => ({ i, s, on: s.on, a: s.pts[j], b: q })))).filter(s => Math.abs(s.a[0] - s.b[0]) < 1e-4);
@@ -113,7 +108,7 @@ function draw(k, g, eng, ref) {
     if (!seen.length) return null; const l = seen.sort((a, b) => a - b)[seen.length >> 1]; return Math.abs(ink - l) >= Math.abs(paper - l) ? c.ink : c.paper;
   };
   const say = (text, size, x, z, y, flip, on) => /* on: the surface under the letters */ { const t = letter(text, size), o = new Links([], 'letter', { hidden: 0 }); plates.add(o); o.onBeforeRender = () => { const c = tint.get(eng.style) || stands(), u = o.material.uniforms; if (c) { tint.set(eng.style, c); u.uColor.value.set(c); } u.uAlpha.value = 1; o.material.uniformsNeedUpdate = true; }; rise.push([o, () => y() + EPS]); texts.push({ o, t, x, z, flip, on, tag: size === NOTE }); };
-  for (const a of areas) if (!a.loose && a.label && letterable(a.label)) say(a.title, NAME, a.word, a.z1 - .22, () => a.top, [a.x1 - .3, a.z0 + .24], [a.x0, a.z0, a.x1, a.z1]);
+  for (const a of areas) if (!a.loose && a.label && letterable(a.label)) say(a.title, NAME, a.word, a.z1 - .22, () => a.top, [a.turned, a.z0 + .24], [a.x0, a.z0, a.x1, a.z1]);
   for (const { e, list } of runs) if (e.spot && e.text) { // on the same level as the nearest piece of its cable
     const s = e.spot, x = s.x + s.w / 2, z = s.z + s.h / 2, off = r => Math.min(...r.pts.slice(1).map((q, i) => { const p = r.pts[i]; return Math.hypot(x - Math.min(Math.max(x, Math.min(p[0], q[0])), Math.max(p[0], q[0])), z - Math.min(Math.max(z, Math.min(p[1], q[1])), Math.max(p[1], q[1]))); }));
     const run = list.reduce((a, b) => (off(b) < off(a) ? b : a)), ends = [[s.x, s.z], [s.x + s.w, s.z + s.h]].map(([u, v]) => way(run.pts, u, v)), tag = box(s.w, TAG, s.h, { tone: .6, cast: false, plain: true }); tag.position.set(x, 0, z); plates.add(tag); run.tag = { ...s, at: Math.min(...ends) - .25 }; /* a tag that a model would hide goes up with its cable */ rise.push([tag, () => run.y(x, z) + .02]);
@@ -127,10 +122,11 @@ function draw(k, g, eng, ref) {
   const begin = ({ list, from }) => (from?.loose || !list.length ? from?.top ?? 0 : list[0].floor());
   const lay = t => {
     const steep = Math.tan(eng.style?.pol ?? Math.acos(UP_XZ)) / Math.SQRT2, corner = view.map(q => q * steep); // some styles look from a little lower, and then a height moves a point farther on the screen
-    for (const a of order) a.top = topOf(a.up) + (a.loose ? 0 : SLAB) + a.lift * t; const tall = nodes.filter(n => n.kind !== 'junction').map(n => ({ x: n.x, z: n.z, top: topOf(n.on) })); heights(runs.map(r => ({ start: begin(r), pieces: r.list.map(s => ({ pts: s.pts, on: s.on, floor: s.floor(), by: s.tag && ((low, y) => (hidden(s.tag, low, tall, TILE, corner) && !hidden(s.tag, y, tall, TILE, corner) ? s.tag.at : null)) })) })), areas, SLAB, corner).forEach((row, i) => row.forEach((h, k) => Object.assign(runs[i].list[k], { level: h.y, low: h.low, wait: h.wait }))); for (const [i, r] of runs.entries()) for (const s of r.list) s.line = bridge(i, s); for (const [o, y] of rise) o.position.y = y();
+    for (const a of order) a.top = topOf(a.up) + (a.loose ? 0 : SLAB) + a.lift * t; const tall = nodes.filter(n => n.kind !== 'junction').map(n => ({ x: n.x, z: n.z, top: topOf(n.on) })); heights(runs.map(r => ({ start: begin(r), pieces: r.list.map(s => ({ pts: s.pts, on: s.on, soon: s.soon, floor: s.floor(), by: s.tag && ((low, y) => (hidden(s.tag, low, tall, TILE, corner) && !hidden(s.tag, y, tall, TILE, corner) ? s.tag.at : null)) })) })), areas, SLAB, corner).forEach((row, i) => row.forEach((h, k) => Object.assign(runs[i].list[k], { level: h.y, low: h.low, wait: h.wait }))); for (const [i, r] of runs.entries()) for (const s of r.list) s.line = bridge(i, s); for (const [o, y] of rise) o.position.y = y();
     const paths = { fibre: [], signal: [], radio: [] }, falls = [], prints = [];
     for (const r of runs) {
       const { e, list } = r; if (!list.length) continue; paths[role(e)].push(r.path = trace(list.map(s => ({ line: s.line, y: s.level + EPS, low: s.low + EPS, wait: s.wait })), begin(r) + EPS, list.at(-1).floor() + EPS));
+      if (e.joint >= 0) r.path.from = -r.path.reduce((n, q, i, p) => n + (i && Math.hypot(...q.map((v, k) => v - p[i - 1][k]))), 0); // the dashes of joined cables count from their common end, so that they lie on each other
     }
     for (const [q, w] of Object.entries(wires)) w.set(paths[q]);
     if (t > .02) for (const a of areas) { const y0 = topOf(a.up) + EPS, q = [[a.x0, a.z0], [a.x1, a.z0], [a.x1, a.z1], [a.x0, a.z1]]; for (const [x, z] of q) falls.push([[x, a.top - (a.loose ? 0 : SLAB), z], [x, y0, z]]); prints.push([...q, q[0]].map(([x, z]) => [x, y0, z])); }

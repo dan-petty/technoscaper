@@ -1,12 +1,24 @@
 // The way of a cable through a diagram with raised slabs: straight where it can be, and at a height where no slab covers it.
-const STEP = .12, DROP = .5; // DROP: a cable that arrives from above comes down this far before its end, so that the arrow lies flat
-/** The viewer looks from above and from one corner, equally steep along all three axes. So a slab that is d higher covers what lies d behind it. thick: height of the side of a slab. from: the corner of the viewer, [1, 1] is the front right. */
-export const covers = (a, x, z, y, thick, [u, v] = [1, 1]) => [0, thick / 2, thick].some(t => { const d = a.top - t - y, X = x + d * u, Z = z + d * v; return d > .01 && X > a.x0 + .01 && X < a.x1 - .01 && Z > a.z0 + .01 && Z < a.z1 - .01; });
+const STEP = .12, ROOM = .25, DROP = .5; // DROP: a cable that arrives from above comes down this far before its end, so that the arrow lies flat. ROOM: a line that runs so close to a slab for 1 unit or more looks like its edge
+/** The viewer looks from above and from one corner, equally steep along all three axes. So a slab that is d higher covers what lies d behind it: the look goes up from the point, and a part of it is over the slab, between its bottom and its top. thick: height of the side of a slab. from: the corner of the viewer, [1, 1] is the front right. */
+export const covers = (a, x, z, y, thick, [u, v] = [1, 1]) => { const p = (a.x0 + .01 - x) / u, q = (a.x1 - .01 - x) / u, r = (a.z0 + .01 - z) / v, s = (a.z1 - .01 - z) / v; return Math.max(.01, a.top - thick - y, Math.min(p, q), Math.min(r, s)) < Math.min(a.top - y, Math.max(p, q), Math.max(r, s)); };
 const along = pts => pts.slice(1).flatMap((b, i) => { const a = pts[i], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / STEP)); return Array.from({ length: n + 1 }, (_, k) => [a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); });
-/** The lowest height from floor up at which no slab covers a piece of a cable. slabs: [{ x0, z0, x1, z1, top }]. */
+/** The pieces of a path: it is cut at the borders of the slabs and, in the air, at each corner, because there a cable can go down. over(x, z): the slab at this place, or null. mates: the paths of the cables that are joined with this one.
+ * A piece that lies on one of them has soon: such pieces have the same ends, so they go to the same height at once. Returns [{ on, pts, soon }]. */
+export function cuts(path, slabs, over, mates = []) {
+  const list = [], touch = (p, [a, b]) => Math.abs((p[0] - a[0]) * (b[1] - a[1]) - (p[1] - a[1]) * (b[0] - a[0])) < 1e-6 && [0, 1].every(k => p[k] > Math.min(a[k], b[k]) - 1e-6 && p[k] < Math.max(a[k], b[k]) + 1e-6), pairs = m => m.slice(1).map((b, i) => [m[i], b]);
+  for (const [a, b] of pairs(path)) {
+    const n = Math.hypot(b[0] - a[0], b[1] - a[1]), ends = mates.flat().filter(q => touch(q, [a, b])), cut = new Set([0, 1, ...ends.map(q => Math.hypot(q[0] - a[0], q[1] - a[1]) / n)]); if (n < 1e-6) continue;
+    for (const r of slabs) for (const [v0, v1, q] of [[a[0], b[0], [r.x0, r.x1]], [a[1], b[1], [r.z0, r.z1]]]) for (const v of q) cut.add((v - v0) / (v1 - v0));
+    const ts = [...cut].filter(t => t >= 0 && t <= 1).sort((p, q) => p - q).filter((t, i, l) => !i || t - l[i - 1] > 1e-6), P = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+    for (let j = 1; j < ts.length; j++) { const p = P(ts[j - 1]), q = P(ts[j]), m = P((ts[j - 1] + ts[j]) / 2), on = over(...m), joined = mates.filter(o => pairs(o).some(s => touch(m, s))).length, old = list.at(-1); if (old && old.on === on && old.with === joined && (on || j > 1)) old.pts.push(q); else list.push({ on, pts: [p, q], with: joined, soon: joined > 0 }); }
+  }
+  return list;
+}
+/** The lowest height from floor up at which no slab covers a piece of a cable, and at which it does not run along an edge of one. slabs: [{ x0, z0, x1, z1, top }]. */
 export function height(pts, floor, slabs, thick, from) {
-  const all = along(pts); let y = floor;
-  for (let k = 0; k <= slabs.length; k++) { let up = Infinity; for (const a of slabs) if (a.top > y + .01 && a.top < up && all.some(([x, z]) => covers(a, x, z, y, thick, from))) up = a.top; if (up === Infinity) return y; y = up; }
+  const all = along(pts), wide = new Map(slabs.map(a => [a, a.loose ? a : { ...a, x0: a.x0 - ROOM, z0: a.z0 - ROOM, x1: a.x1 + ROOM, z1: a.z1 + ROOM }])), under = (a, y) => all.filter(([x, z]) => covers(a, x, z, y, thick, from)).length; let y = floor;
+  for (let k = 0; k <= slabs.length; k++) { let up = Infinity; for (const a of slabs) if (a.top > y + .01 && a.top < up && (under(a, y) || under(wide.get(a), y) > 1 / STEP)) up = a.top; if (up === Infinity) return y; y = up; }
   return y;
 }
 /** Where the viewer sees a point of height y, given as a point of height 0: he looks along the diagonal of a cube. */
@@ -21,15 +33,17 @@ const free = (pts, y, slabs, thick, from) => { let n = 0; for (let i = 1; i < pt
 /**
  * The heights of all cables. cables: [{ start: the height of the first box, pieces: [{ pts, floor, on: the surface below, by: (low, y) => the distance at which the cable must be up, or nothing }] }]. Gives { low, y, wait } for each piece:
  * it goes on at the height that it has (low) for the distance wait, and then it is at y, the lowest height at which it can be seen. So a cable climbs just before the slab that would cover it.
- * Two pieces over the same surface that do not cross in plan must not cross on the screen: if they do, they get one height.
+ * Two pieces over the same surface that do not cross in plan must not cross on the screen: if they do, they get one height. The common end of joined cables (soon, see cuts) has one height from the start.
  */
 export function heights(cables, slabs, thick, from = [1, 1]) {
-  const all = cables.flatMap((c, id) => c.pieces.map((p, k) => ({ ...p, id, k, start: c.start, y: height(p.pts, p.floor, slabs, thick, from), team: {}, soon: false }))), row = cables.map((_, id) => all.filter(p => p.id === id)), plan = new Map();
+  const ends = {}, all = cables.flatMap((c, id) => c.pieces.map((p, k) => ({ ...p, id, k, start: c.start, team: p.soon ? (ends[p.pts.map(q => q.map(v => v.toFixed(3)))] ??= {}) : {}, soon: !!p.soon }))), row = cables.map((_, id) => all.filter(p => p.id === id)), plan = new Map();
+  // In the air a cable goes down at the first corner after which nothing covers it any more, and not on the border of its slab. So it never goes down to climb again. falls: where the line comes up to the corner and goes down after it, a step there would look like a spike, so it is a little later.
+  const near = ([a, b]) => (b[0] - a[0]) * from[0] + (b[1] - a[1]) * from[1] > 0; for (const p of all.toReversed()) { const next = row[p.id][p.k + 1], last = row[p.id][p.k - 1]; p.falls = last && !p.on && !last.on && near(p.pts) && !near(last.pts.slice(-2)); p.y = height(p.pts, p.on || !next || next.on ? p.floor : Math.max(p.floor, Math.min(p.start, next.y)), slabs, thick, from); }
   let turn = 0; const met = new Map(); all.forEach((p, n) => { p.n = n; });
   /** Work out where a piece climbs and how it looks from the corner of the reader. */
   const run = p => {
     const low = p.k ? row[p.id][p.k - 1].up : p.start; p.low = p.on ? Math.max(low, p.floor) : low; const key = `${p.low} ${p.y} ${p.soon}`; if (p.key === key) return; p.key = key; p.turn = ++turn;
-    p.wait = p.soon || p.low > p.y - .01 ? 0 : Math.max(0, Math.min(p.by?.(p.low, p.y) ?? Infinity, free(p.pts, p.low, slabs, thick, from)));
+    p.wait = p.soon ? 0 : p.low > p.y - .01 ? (p.falls && p.low > p.y + .01 ? Math.min(.5, size(p.pts) / 2) : 0) : Math.max(0, Math.min(p.by?.(p.low, p.y) ?? Infinity, free(p.pts, p.low, slabs, thick, from)));
     // Nothing covers it up to its end, or up to the place where it comes down to its arrow: then it does not climb at all.
     const stays = p.wait > 0 && p.wait > size(p.pts) - (p.k === row[p.id].length - 1 ? DROP : 1e-6); p.up = stays ? p.low : p.y; if (stays) p.wait = 0;
     const [a, b] = split(p.pts, p.wait), v = (p.view = [...seen(a, p.low, from), ...seen(b, p.up, from)]), x = v.map(q => q[0]), z = v.map(q => q[1]); p.box = [Math.min(...x), Math.max(...x), Math.min(...z), Math.max(...z)];
