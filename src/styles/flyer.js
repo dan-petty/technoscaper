@@ -30,6 +30,7 @@ export default {
     if (g.kind == CUT) return g.tone < .3 ? uInk : g.tone < .5 ? uBlue : g.tone < .75 ? uShade : uGrey;
     if (g.kind == SCREEN) return uInk;
     if (g.kind == GLASS) return s == 2 || g.tone < .5 ? uBlue : uGrey;
+    if (g.kind == SIGNAL && g.accent == 3) return s == 2 ? uInk : uHotC; // the frame around a box with a problem
     if (g.kind == SIGNAL) return s == 2 || g.accent == 1 ? uInk : uWhite; // accent 1: an arrowhead, dark on a light plate
     if (shade) s = 2; // one flat shadow for each material
     if (g.mark) return s == 1 ? uBlue : uInk; // orange would vanish on the orange land

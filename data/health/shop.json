@@ -1,0 +1,284 @@
+{
+ "what": "One hour of a web shop, made up as an example. No real system is behind these numbers.",
+ "start": "2026-12-01T10:00:00Z",
+ "minutes": 60,
+ "show": 24,
+ "alerts": [
+  {
+   "labels": {
+    "alertname": "DatabaseConnectionsHigh",
+    "severity": "warning",
+    "job": "database"
+   },
+   "annotations": {
+    "summary": "95 % of the connections are in use"
+   },
+   "from": 15,
+   "to": 39
+  },
+  {
+   "labels": {
+    "alertname": "DatabaseConnectionsGone",
+    "severity": "critical",
+    "job": "database"
+   },
+   "annotations": {
+    "summary": "No connection is free"
+   },
+   "from": 19,
+   "to": 37
+  },
+  {
+   "labels": {
+    "alertname": "OrderErrorsHigh",
+    "severity": "critical",
+    "job": "orders"
+   },
+   "annotations": {
+    "summary": "18 % of the orders fail"
+   },
+   "from": 19,
+   "to": 40
+  },
+  {
+   "labels": {
+    "alertname": "CatalogSlow",
+    "severity": "warning",
+    "job": "catalog"
+   },
+   "annotations": {
+    "summary": "1 page in 20 needs more than 2 s"
+   },
+   "from": 21,
+   "to": 41
+  },
+  {
+   "labels": {
+    "alertname": "GatewaySlow",
+    "severity": "warning",
+    "job": "gateway"
+   },
+   "annotations": {
+    "summary": "1 answer in 20 needs more than 3 s"
+   },
+   "from": 21,
+   "to": 42
+  }
+ ],
+ "targets": [
+  {
+   "labels": {
+    "job": "gateway",
+    "instance": "gateway-0.example.com:9100"
+   },
+   "up": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "labels": {
+    "job": "gateway",
+    "instance": "gateway-1.example.com:9100"
+   },
+   "up": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "labels": {
+    "job": "catalog",
+    "instance": "catalog-0.example.com:9100"
+   },
+   "up": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "labels": {
+    "job": "catalog",
+    "instance": "catalog-1.example.com:9100"
+   },
+   "up": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "labels": {
+    "job": "catalog",
+    "instance": "catalog-2.example.com:9100"
+   },
+   "up": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "labels": {
+    "job": "orders",
+    "instance": "orders-0.example.com:9100"
+   },
+   "up": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "labels": {
+    "job": "orders",
+    "instance": "orders-1.example.com:9100"
+   },
+   "up": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "labels": {
+    "job": "orders",
+    "instance": "orders-2.example.com:9100"
+   },
+   "up": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "labels": {
+    "job": "payments",
+    "instance": "payments-0.example.com:9100"
+   },
+   "up": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "labels": {
+    "job": "payments",
+    "instance": "payments-1.example.com:9100"
+   },
+   "up": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "labels": {
+    "job": "cache",
+    "instance": "cache-0.example.com:9100"
+   },
+   "up": [
+    [
+     0,
+     1
+    ],
+    [
+     26,
+     null
+    ],
+    [
+     34,
+     1
+    ]
+   ]
+  },
+  {
+   "labels": {
+    "job": "database",
+    "instance": "database-0.example.com:9100"
+   },
+   "up": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "labels": {
+    "job": "queue",
+    "instance": "queue-0.example.com:9100"
+   },
+   "up": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "labels": {
+    "job": "mail",
+    "instance": "mail-0.example.com:9100"
+   },
+   "up": [
+    [
+     0,
+     1
+    ]
+   ]
+  }
+ ],
+ "story": [
+  {
+   "minute": 0,
+   "text": "All is quiet."
+  },
+  {
+   "minute": 12,
+   "text": "A new version of the order service starts."
+  },
+  {
+   "minute": 15,
+   "text": "The database reports first: almost all connections are in use."
+  },
+  {
+   "minute": 19,
+   "text": "No connection is free. Orders fail."
+  },
+  {
+   "minute": 21,
+   "text": "The catalog and the gateway wait for the database and get slow."
+  },
+  {
+   "minute": 26,
+   "text": "The numbers of the cache are missing. Nobody knows its health."
+  },
+  {
+   "minute": 33,
+   "text": "The team goes back to the old version of the order service."
+  },
+  {
+   "minute": 37,
+   "text": "The database has free connections again. The other alerts end after it."
+  },
+  {
+   "minute": 42,
+   "text": "All is quiet again."
+  }
+ ]
+}
