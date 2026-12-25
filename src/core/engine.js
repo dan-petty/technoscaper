@@ -186,10 +186,10 @@ export class Links extends T.Mesh {
       uniforms: { tDepth: { value: null }, uRes: { value: new T.Vector2() }, uDash: { value: new T.Vector2() }, uColor: { value: new T.Color() }, uPulseColor: { value: new T.Color() }, uPulse: { value: new T.Vector4() }, uWidth: { value: 1 }, uAlpha: { value: 1 }, uHidden: { value: 0 }, uPxW: { value: 1 }, uTime: { value: 0 }, uBias: { value: 0 }, uForm: { value: new T.Vector4() }, uCode: { value: [0, 0, 0, 0] }, uExtra: { value: 0 }, uRound: { value: 0 }, uHard: { value: 0 }, uEdgeW: { value: 0 }, uEdgeColor: { value: new T.Color() } } });
     this.set(paths);
   }
-  /** paths: array of polylines; a polyline is an array of Vector3 or [x,y,z]. */
+  /** paths: array of polylines; a polyline is an array of Vector3 or [x,y,z]. Its `from` is the length at its start, for the dashes. */
   set(paths) {
     const A = [], B = [], D = [], v = p => (p.isVector3 ? [p.x, p.y, p.z] : p);
-    for (const path of paths) { let d = 0; for (let i = 1; i < path.length; i++) { const a = v(path[i - 1]), b = v(path[i]), l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); A.push(...a); B.push(...b); D.push(d, d + l); d += l; } }
+    for (const path of paths) { let d = path.from || 0; for (let i = 1; i < path.length; i++) { const a = v(path[i - 1]), b = v(path[i]), l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); A.push(...a); B.push(...b); D.push(d, d + l); d += l; } }
     const g = this.geometry, put = (n, arr, k) => { const at = g.getAttribute(n); if (at && at.array.length === arr.length) { at.array.set(arr); at.needsUpdate = true; } else g.setAttribute(n, new T.InstancedBufferAttribute(new Float32Array(arr), k)); };
     if (g.instanceCount !== D.length / 2 && g.getAttribute('aA')) { g.dispose(); }
     put('aA', A, 3); put('aB', B, 3); put('aD', D, 2); g.instanceCount = D.length / 2; this.visible = D.length > 0;

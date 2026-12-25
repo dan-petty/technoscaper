@@ -1,0 +1,8 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { turn, against } from './face.js';
+const E = [1, 0], W = [-1, 0], S = [0, 1], N = [0, -1], CORNERS = [[1, 1], [1, -1], [-1, -1], [-1, 1]];
+/** Where a side of a model points to after its turn. */
+const goes = (q, [x, z]) => { const a = q * Math.PI / 2; return [x * Math.cos(a) + z * Math.sin(a), z * Math.cos(a) - x * Math.sin(a)].map(v => Math.round(v) + 0); }, seen = ([x, z], [u, v]) => x * u + z * v > 0;
+test('the front looks along the first way that the viewer sees', () => { assert.deepEqual(goes(turn('server', E, [E], [1, 1]), S), E); assert.deepEqual(goes(turn('server', S, [S, E], [1, 1]), S), S); assert.deepEqual(goes(turn('server', N, [N, E], [1, 1]), S), E); assert.deepEqual(goes(turn('server', W, [W, N], [1, 1]), S), S); });
+test('no model shows its back, from any corner', () => { for (const v of CORNERS) for (const w of [E, W, S, N]) { assert.ok(seen(goes(turn('server', w, [w], v), S), v)); assert.ok(seen(goes(turn('truck', w, [w], v), E), v)); assert.ok(seen(goes(turn('queue', w, [w], v), S), v)); for (const side of [E, S]) assert.ok(seen(goes(turn('container', w, [w], v), side), v)); } });
+test('an arrow follows its cable, also away from the viewer, and a queue lies along it', () => { for (const w of [E, W, S, N]) { assert.deepEqual(goes(turn('gateway', w, [w], [1, 1]), E), w); assert.equal(goes(turn('queue', w, [w], [1, 1]), E)[0] !== 0, w[0] !== 0); } });
+test('the exit of a queue is at the end where its cable leaves', () => { for (const v of CORNERS) for (const w of [E, W, S, N]) { const q = turn('queue', w, [w], v), end = goes(q, E); assert.deepEqual(against(q, w) ? end.map(x => 0 - x) : end, w); } });
