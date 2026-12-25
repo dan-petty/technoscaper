@@ -44,7 +44,7 @@ const words = {
   flask: 'tests?|experiments?|sandbox|staging|lab',
   wrench: 'tools?|wrench|repair|fix|maintenance|settings|admin tools|toolbox',
   flag: 'flag|start|end|stop|finish(ed)?|done|goal|begin|ready|success|exit|quit', warning: 'fail(ed|ure)?|errors?|dead letters?|rejected|incident|warning', pause: 'paused?|standby', off: 'switched off|shut ?down|power off',
-  card: 'pay(ment)?s?|cards?|checkout|billing|stripe|purchase',
+  card: 'pay(ment)?s?|cards?|checkout|billing|stripe|purchase', badge: '(rfid|key|chip|smart|access|id) ?cards?|rfid|badges?',
   parcel: 'orders?|parcels?|ship(ping|ment)|delivery|packages?|box|items?|products?|inventory|stock', cart: 'cart|basket', store: 'shops?|storefront|market ?place', truck: 'courier|carrier|trucks?|logistics',
   camera: 'snapshots?|cameras?|photos?|pictures?',
 };
