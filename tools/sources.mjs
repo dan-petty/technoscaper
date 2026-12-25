@@ -8,15 +8,19 @@ for (const a of read('world.json').attribution) add('The Earth: coasts, satellit
 for (const f of ['site.json', ...files('places').filter(f => !f.endsWith('/index.json'))]) for (const a of read(f).attribution) if (a.layer !== 'this file') add('Places', a.text.replace(/ data (\d{4}(, \d{4})*) \(median of \d Sentinel-2/, ' data 2023 to 2026 (median of up to 5 Sentinel-2'), a);
 for (const s of read('hubs.json').sources) if (!/^No open licence/.test(s.licence || '')) add('Technology sites', s.name, s);
 for (const a of read('backbones.json').attribution) add('Backbones over land', a.text, a);
+const heat = files('heat').map(read).flatMap(f => Object.values(f.refs || {})), map = read('earth/countries.json');
+for (const r of heat) if (r.use === 'data') add('Heat maps of the globe', [r.name, r.notice].filter(Boolean).map(t => t.replace(/\.$/, '')).join('. '), { url: r.url, licence: r.license, licenceUrl: r.licenseUrl });
+add('Heat maps of the globe', map.source, map);
+const alike = files('heat').flatMap(f => Object.values(read(f).refs || {}).filter(r => r.use === 'data' && /BY-SA/.test(r.license)).map(r => ` The file \`data/${f}\` is adapted from data of the ${link(r.name.replace(/^Adapted from (the )?|[,(].*$/g, '').trim(), r.url)}. It is under the license of that data, ${link(r.license, r.licenseUrl)}.`)).join(''); // such data asks for the same license for each changed version
 for (const a of read('status.json').attribution) add('Provider status', a.text, a);
-const table = [...rows.values()].map(r => `| ${[...r.parts].join(', ')} | ${link(r.text, r.url)} | ${r.licence ? link(r.licence, r.licenceUrl) : 'See the source'} |`), facts = read('hubs.json').sources.filter(s => /^No open licence/.test(s.licence || '')).length, tech = files('tech').reduce((n, f) => n + read(f).refs.length, 0), firms = files('companies').reduce((n, f) => n + (read(f).refs || []).length, 0), lines = read('backbones.json').refs.length, waves = files('signals').reduce((n, f) => n + read(f).refs.length, 0), plans = files('diagrams').reduce((n, f) => n + (read(f).refs || []).length, 0);
+const table = [...rows.values()].map(r => `| ${[...r.parts].join(', ')} | ${link(r.text, r.url)} | ${r.licence ? link(r.licence, r.licenceUrl) : 'See the source'} |`), facts = read('hubs.json').sources.filter(s => /^No open licence/.test(s.licence || '')).length, tech = files('tech').reduce((n, f) => n + read(f).refs.length, 0), firms = files('companies').reduce((n, f) => n + (read(f).refs || []).length, 0), lines = read('backbones.json').refs.length, waves = files('signals').reduce((n, f) => n + read(f).refs.length, 0), plans = files('diagrams').reduce((n, f) => n + (read(f).refs || []).length, 0), quoted = heat.filter(r => r.use !== 'data').length;
 fs.writeFileSync(path.join(root, 'SOURCES.md'), `# Sources
 
 \`node tools/sources.mjs\` writes this file from the credits in \`data/\`. Do not edit it by hand.
 
 The code has the [MIT license](LICENSE). That license does not apply to this data: each data set keeps its own license.
 
-All data sets were changed for this project: cut to the area, resampled, simplified, merged and rounded. The files \`data/site.json\` and \`data/places/*.json\` hold data of OpenStreetMap and Overture Maps. They are under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+All data sets were changed for this project: cut to the area, resampled, simplified, merged and rounded. The files \`data/site.json\` and \`data/places/*.json\` hold data of OpenStreetMap and Overture Maps. They are under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).${alike}
 
 | Used for | Source | License |
 | --- | --- | --- |
@@ -31,6 +35,7 @@ These records quote single facts, each with a link to its source. No text or tab
 - Companies: ${firms} references, in \`data/companies/\`.
 - Backbones over land: ${lines} references, in \`data/backbones.json\`. The lines join the cities that the operators name; no map picture is copied.
 - Network cables and wireless protocols: ${waves} references, in \`data/signals/\`.
+- Heat maps of the globe: ${quoted} references, in \`data/heat/\`. Each number of the maps comes from a data set in the table.
 - Reference diagrams: ${plans} references, in \`data/diagrams/\`.
 - Diagrams at real companies: drawn for this project from the [end user architectures of the CNCF](https://endusers.cncf.io/architectures/), which the companies wrote ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The words are new, and each diagram shows only a part of its source. No picture is copied.
 - Diagrams on AWS: drawn for this project from the [AWS Reference Architecture Diagrams](https://docs.aws.amazon.com/reference-architecture-diagrams/) and the [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). They are changed: the words are new, and each diagram shows only a part of its source. The files \`data/diagrams/aws-*.json\` are under the same license. No picture and no AWS icon is copied.
@@ -38,4 +43,4 @@ These records quote single facts, each with a link to its source. No text or tab
 - Dimensions of the models: in \`data/parts.json\`.
 - Provider status: the public status page of each provider, named in \`src/live/\`.
 `);
-console.log(`SOURCES.md: ${table.length} data sources, ${facts + tech + firms + lines + waves + plans} references to single facts`);
+console.log(`SOURCES.md: ${table.length} data sources, ${facts + tech + firms + lines + waves + plans + quoted} references to single facts`);

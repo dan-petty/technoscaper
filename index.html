@@ -41,6 +41,7 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/hershey@2.1.7/src/rowmans.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/hershey@2.1.7/src/characterNumbers.js">
 <link rel="modulepreload" href="src/styles/index.js">
+<link rel="modulepreload" href="src/core/heat.js">
 <link rel="modulepreload" href="src/scenes/index.js">
 <link rel="modulepreload" href="src/core/doors.js">
 <link rel="modulepreload" href="src/core/tech.js">
@@ -55,7 +56,7 @@
 <link rel="modulepreload" href="src/styles/sixteen.js">
 <script>/* the first page is the globe: ask for its files too */
 if (/^(#world.*)?$/.test(location.hash) && !/[?&]scene=(?!world)/.test(location.search)) {
-  for (const href of ["src/scenes/world.js","src/live/status.js","src/board.js","src/scenes/hubs.js","src/scenes/offices.js","src/parts/icons-tech.js","src/parts/icons.js","src/core/spread.js","src/core/signs.js","src/scenes/lamps.js","src/legend.js","src/core/sun.js","src/core/routes.js","src/scenes/backbones.js","src/core/nets.js","src/core/media.js"]) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href }));
+  for (const href of ["src/scenes/world.js","src/live/status.js","src/board.js","src/scenes/hubs.js","src/scenes/offices.js","src/parts/icons-tech.js","src/parts/icons.js","src/core/spread.js","src/core/signs.js","src/scenes/lamps.js","src/legend.js","src/core/sun.js","src/core/routes.js","src/scenes/backbones.js","src/core/nets.js","src/core/media.js","src/scenes/heat.js"]) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href }));
   window.early = {}; /* geo.ask takes the answers from here: Safari would load a file twice for <link rel="preload" as="fetch"> */
   for (const f of ['world.json', 'hubs.json', 'backbones.json', 'status.json', 'earth/index.json', 'places/index.json', 'companies/index.json', ...['wireless', 'wired', 'computing', 'software', 'basics'].map(f => `tech/${f}.json`), ...['color', 'night'].map(f => `earth/${f}${innerWidth < 900 ? '-s' : ''}.jpg`)]) (early['data/' + f] = fetch('data/' + f)).catch(() => {});
 }
