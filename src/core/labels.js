@@ -36,7 +36,7 @@ export function solve({ items, ink, bounds, avoid = [], shelf = SHELF, least = 0
   const N = items.length, all = items.flatMap((it, i) => it.targets.slice(0, 1).map(t => ({ i, x: t.x, y: t.y }))), mx = all.reduce((s, t) => s + t.x, 0) / (N || 1), my = all.reduce((s, t) => s + t.y, 0) / (N || 1);
   function make(i, t, x, y, right, most = Infinity) { // most: a dearer place is of no use
     const it = items[i], k = right ? 1 : -1, e = { x, y }, s = { x: x + k * shelf, y }, box = { x: right ? s.x + GAP : s.x - GAP - it.w, y: y - Math.min(10, it.h / 2), w: it.w, h: it.h }, dx = x - t.x, dy = y - t.y, len = Math.hypot(dx, dy); let c = len * .3 + (len / 100) ** 2 * 11;
-    const over = Math.max(bounds.l - box.x, bounds.t - box.y, box.x + box.w - bounds.r, box.y + box.h - bounds.b); if (over > 0) c += 2500 + over * 5; for (const q of avoid) if (hits(box, q, 18, 8)) c += 2500; else if (through(t, e, q)) c += 300;
+    const over = Math.max(bounds.l - box.x, bounds.t - box.y, box.x + box.w - bounds.r, box.y + box.h - bounds.b); if (over > 0) c += 2500 + over * 5; for (const q of avoid) if (hits(box, q, 18, 8)) c += 2500; else if (through(t, e, q)) c += 900; /* its end would be out of sight */
     const a = Math.atan2(dy, dx), out = it.dir ?? Math.atan2(t.y - my, t.x - mx), slant = Math.abs(((a * 180 / Math.PI % 180) + 180) % 180), iso = Math.min(Math.abs(slant - 30), Math.abs(slant - 150)); // a line along an edge of the drawing gets lost in it
     c += Math.abs(Math.atan2(Math.sin(a - out), Math.cos(a - out))) * (it.dir == null ? 5 : 16) + (iso < 6 ? 7 : 0) + (dx * k < 0 ? 26 : 0); // the shelf does not turn back over its line
     if (it.last) c += Math.min(14, Math.hypot(it.last.dx - dx, it.last.dy - dy) * .1) + (it.last.right === right ? 0 : 6);

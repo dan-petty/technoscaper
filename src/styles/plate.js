@@ -1,7 +1,7 @@
 // Architecture plate: hairlines on pale paper, black cut faces, and a black band under every free edge.
 export default {
   id: 'plate', name: 'Axonometric plate', scheme: 'light', note: 'Hairlines, black cuts and black undersides on pale paper, from architecture school plates',
-  css: { edge: '24px', paper: '#f1f1f3', ink: '#111214', soft: '#5a5c64', signal: '#0068c9', font: 'Archivo, "Helvetica Neue", Arial, sans-serif', label: 'Archivo, "Helvetica Neue", Arial, sans-serif', 'label-size': '13px' },
+  css: { edge: '24px', paper: '#f1f1f3', ink: '#111214', soft: '#5a5c64', signal: '#0068c9', bad: '#c8202f', font: 'Archivo, "Helvetica Neue", Arial, sans-serif', label: 'Archivo, "Helvetica Neue", Arial, sans-serif', 'label-size': '13px' },
   ss: 2, ao: 1, aoRadius: .13, glow: 0, edge: { sil: 1.1, part: .5, crease: .5, creaseCos: .85, jump: 6 }, light: [-.45, .8, .35],
   roles: {
     ink: { color: '#111214', width: .9 }, ghost: { color: '#111214', width: .6, alpha: .38, hidden: .25 },

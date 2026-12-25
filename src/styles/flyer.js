@@ -4,7 +4,7 @@
 export default {
   id: 'flyer', name: 'Flat vector', scheme: 'light', note: 'Six flat colours and hard edges, from techno record sleeves and club flyers of the mid 1990s',
   ownEdges: true,
-  css: { paper: '#e6ddd8', ink: '#0c0b1c', soft: '#4f433e', signal: '#1b1f9e', font: 'Archivo, system-ui, sans-serif', label: 'Archivo, system-ui, sans-serif', 'label-size': '14px', display: 'Michroma, Archivo, sans-serif', 'head-weight': 400 },
+  css: { paper: '#e6ddd8', ink: '#0c0b1c', soft: '#4f433e', signal: '#1b1f9e', bad: '#ff5000', font: 'Archivo, system-ui, sans-serif', label: 'Archivo, system-ui, sans-serif', 'label-size': '14px', display: 'Michroma, Archivo, sans-serif', 'head-weight': 400 },
   // aoRadius sets the length of the drop shadow here: it is a world size that fits each scene.
   ss: 2, ao: 0, aoRadius: .013, glow: 0, edge: { sil: 1.6, part: 1.5, crease: 1.5, creaseCos: .82, jump: 6 }, light: [-.45, .8, .35],
   roles: {
@@ -19,7 +19,7 @@ export default {
   float turned(vec3 n){ return dot(n, normalize(-.5 * uRight + vec3(0., .8, 0.) + .25 * normalize(vec3(uView.x, 0., uView.z) + 1e-5))); }
   int side(vec3 n){ float v = turned(n); return v > .68 ? 0 : v > .18 ? 1 : 2; }
   vec3 ramp(int i){ return i <= 0 ? uWhite : i == 1 ? uGrey : i == 2 ? uBlue : uInk; }
-  G peek(vec2 px){ ivec2 p = clamp(ivec2(px), ivec2(0), ivec2(uRes) - 1); vec4 a = texelFetch(t0, p, 0); G g; g.id = idAt(p); g.bg = g.id < .5; g.tone = a.r; g.ndl = a.g * 2. - 1.; g.sun = a.b; int k = int(a.a * 255. + .5); g.kind = k >> 4; g.accent = k & 15; g.mark = g.accent == 4; if (g.mark) g.accent = 1; g.n = nAt(p); g.z = zAt(p); return g; }
+  G peek(vec2 px){ ivec2 p = clamp(ivec2(px), ivec2(0), ivec2(uRes) - 1); vec4 a = texelFetch(t0, p, 0); G g; g.id = idAt(p); g.bg = g.id < .5; g.tone = a.r; g.ndl = a.g * 2. - 1.; g.sun = a.b; int k = int(a.a * 255. + .5); g.kind = k >> 4; g.accent = k & 15; g.mark = g.accent == 4; if (g.mark) g.accent = 1; g.n = signAt(p) ? uLevel * nAt(p) : nAt(p); g.z = zAt(p); return g; }
   // The flat colour of a surface, before any pattern.
   vec3 field(G g){
     if (g.bg) return uPaper;

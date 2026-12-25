@@ -105,7 +105,7 @@ export function pack(o) {
   return group(o, [...sets.values()].map(s => mesh(mergeGeometries(s.list), { ...s.hint, idSpan: s.ids })));
 }
 /** Middle of an object in world space: the point a callout aims at. */
-export function centre(o) { const b = new T.Box3().setFromObject(o); return b.getCenter(new T.Vector3()); }
+export function centre(o) { if (o.mesh?.isInstancedMesh) { const m = new T.Matrix4(); o.mesh.getMatrixAt(o.at, m); return new T.Vector3().setFromMatrixPosition(m.premultiply(o.mesh.matrixWorld)); } const b = new T.Box3().setFromObject(o); return b.isEmpty() ? o.getWorldPosition(new T.Vector3()) : b.getCenter(new T.Vector3()); }
 /** The view that shows all boxes (Box3 in world space) from an azimuth and polar angle: { target, height, aspect }. pad: free space around them, [sides, top, bottom] in units. */
 export function framing(boxes, az, pol, [side, over, under] = [0, 0, 0]) {
   const r = [Math.cos(az), 0, -Math.sin(az)], u = [-Math.sin(az) * Math.cos(pol), Math.sin(pol), -Math.cos(az) * Math.cos(pol)], X = [1e9, -1e9], Y = [1e9, -1e9], dot = (a, x, y, z) => a[0] * x + a[1] * y + a[2] * z;

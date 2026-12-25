@@ -22,7 +22,7 @@ export default {
     c = base * shade; if (g.night > 0.) c = mix(c, (g.kind == WATER ? vec3(.030, .050, .095) : vec3(.085, .100, .140)) * (.8 + .5 * clamp(g.n.y + g.ndl, 0., 1.)) + pow(g.rgb, vec3(.9)) * vec3(1.25, 1.05, .74), g.night);
     if (g.kind == CUT) c = mix(vec3(.17, .15, .14), vec3(.33, .28, .24), .5 + .5 * sin(g.w.y * 5.)) * (.75 + .25 * g.ndl);
     if (g.kind == SIGNAL) c = uHotC;
-    if (hot(g)) c = mix(c, uHotC, .5);
+    if (hot(g)) c = mix(c, g.kind == SIGNAL ? vec3(1) : uHotC, .5); // a signal has the highlight color already
     float line = max(e.sil, max(e.part * .75, e.crease * .5)); bool ground = g.kind == GROUND || g.kind == WATER;
     return mix(c, uInk, line * (ground ? .35 : .8));
   }`,

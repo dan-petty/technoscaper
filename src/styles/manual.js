@@ -23,7 +23,7 @@ export default {
       if (g.kind == SIGNAL) c = uHotC;
       if (busy > 0.) c = mix(c, uInk, busy * (.14 + .5 * max(0., g.n.y) + .22 * max(0., dot(g.n, -uRight))) * (.5 + .5 * g.tone));
       if (g.mark) c = uHotC * (.5 + .5 * max(0., g.n.y)) * (.75 + .25 * max(0., g.ndl)); // the buildings of a company on its map
-      if (hot(g)) c = mix(c, uHotC, .55);
+      if (hot(g)) c = mix(c, g.kind == SIGNAL ? uInk : uHotC, .55); // a signal has the highlight color already
     }
     return mix(c, uInk, line);
   }`,
