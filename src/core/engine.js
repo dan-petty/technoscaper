@@ -85,6 +85,13 @@ layout(location=0) out vec4 o;
 uniform sampler2D tDepth; uniform vec2 uRes, uDash; uniform vec3 uColor, uPulseColor; uniform vec4 uPulse, uForm; uniform uvec4 uCode;
 uniform float uAlpha, uHidden, uPxW, uTime, uBias, uRound, uHard, uEdgeW; uniform vec3 uEdgeColor;
 in float vD; in float vY; in float vHw;
+// A line code: 32 symbols of four bits each in uCode, p pixels long. 6: heights 0 to 15. 7: the two parts of a point of 16-QAM, 0 to 3 each, on a carrier.
+int sym(float i){ int k = int(mod(i, 32.)); return int((uCode[k >> 3] >> uint((k & 7) * 4)) & 15u); }
+float wave(float t, float p, bool carrier){
+  float i = floor(t / p), e = clamp(4. / p, .2, .5), m = smoothstep(0., e, t / p - i); int a = sym(i - 1.), b = sym(i);
+  if (!carrier) return mix(float(a), float(b), m) / 7.5 - 1.;
+  vec2 q = mix(vec2(a & 3, a >> 2), vec2(b & 3, b >> 2), m) / 1.5 - 1.; float k = t * 12.5663706 / p; return (q.x * cos(k) - q.y * sin(k)) * .7071;
+}
 // Distance in pixels from the ink of the line form. s: along the line, y: across, h: half width, p: length of one repeat, w: stroke.
 float form(float s, float y, float h, float p, float w){
   int f = int(uForm.x + .5); float k = 6.2831853 / max(p, 1.), a = (h - w * .5);
@@ -93,6 +100,7 @@ float form(float s, float y, float h, float p, float w){
   if (f == 3) { float t = s - uTime * uForm.w, u = sin(t * k) * a, d = sqrt(1. + pow(cos(t * k) * a * k, 2.)); return abs(y - u) / d - w * .5; } // a travelling wave
   if (f == 4) { float t = mod(s - uTime * uForm.w, p) - p * .5, R = h * 1.25; return max(abs(length(vec2(t + R * .8, y)) - R) - w * .5, abs(y) - h); } // wavefronts, as from a dish
   if (f == 5) return min(abs(y) - w * .5, abs(abs(y) - a) - w * .5);                                         // three conductors
+  if (f > 5) { float t = s - uTime * uForm.w, u = wave(t, p, f == 7) * a, g = (wave(t + .5, p, f == 7) - wave(t - .5, p, f == 7)) * a; return abs(y - u) / sqrt(1. + g * g) - w * .5; } // a line code
   return abs(y) - h;
 }
 void main(){
@@ -106,7 +114,7 @@ void main(){
     float p = mod(s - uTime * uPulse.z, uPulse.x);
     if (p < uPulse.y) { float k = uPulse.w > 0. ? pow(p / uPulse.y, uPulse.w) : 1.; if (uForm.x > .5) a = max(a, clamp(uForm.z + .5 - abs(vY), 0., 1.) * uAlpha); c = mix(c, uPulseColor, k); gap = gap && k < .1; a = min(1., a * (1. + k)); }
   }
-  if (uCode.z > 0u) {                                    // a message in cells: uCode.xy bits, z count, w cell size in pixels
+  if (uForm.x < 5.5 && uCode.z > 0u) {                   // a message in cells: uCode.xy bits, z count, w cell size in pixels
     int n = int(uCode.z), i = int(mod(floor((s - uTime * uForm.w) / float(uCode.w)), float(n))); uint word = i < 32 ? uCode.x : uCode.y; if (((word >> uint(i & 31)) & 1u) == 1u) { c = uPulseColor; a = max(a, clamp(h * (uForm.x > .5 ? .5 : 1.6) + .5 - abs(vY), 0., 1.)); gap = false; }
   }
   if (uRound > 0. && uDash.y > 0. && !hid) { float per = uDash.x + uDash.y, along = (mod(s, per) - per * .5) / max(length(vec2(dFdx(s), dFdy(s))), 1e-3); a = clamp(vHw + .5 - length(vec2(along, vY)), 0., 1.) * uAlpha; gap = false; }
@@ -339,7 +347,7 @@ export class Engine {
       u.tAO.value = this.aoT.texture; r.setRenderTarget(this.ink); r.render(this.paint.s, cam0); if (this.layers) this.paintAges(px);
     }
     u.uTime.value = this.time; r.setRenderTarget(this.out); this.copy.u.t.value = this.ink.texture; r.render(this.copy.s, cam0);
-    let letters = false; const lines = o => { if (!o.isLinks) return; const own = this.style.pixel && o.role === 'letter', px = own ? this.dpr : this.ss * this.dpr, pxW = this.bh * c.zoom / (c.top - c.bottom) * (own ? 1 : this.H / this.bh); /* letters in big pixels cannot be read */ if (own) letters = true; o.layers.set(own ? LAYER.letter : LAYER.line); const s = { color: '#888', width: 1, alpha: 1, dash: [0, 0], hidden: 0, ...(this.style.roles[o.role] || (o.role === 'guide' ? { ...this.style.roles.assembly, width: 1, dash: [1.5, 5], alpha: .55, hidden: 0 } : this.style.roles.ink)), ...o.opt }, q = o.material.uniforms, p = s.pulse || [0, 0, 0]; q.tDepth.value = this.gb.depthTexture; q.uRes.value.set(own ? this.bw : this.W, own ? this.bh : this.H); q.uDash.value.set(s.dash[0] * px, s.dash[1] * px); q.uColor.value.set(s.color); q.uPulseColor.value.set(s.pulseColor || s.color); const few = Math.min(1, Math.max(.5, Math.min(this.w, this.h) / 700)); /* a small picture has short lines */ q.uPulse.value.set(p[0] * px * few, p[1] * px * few, p[2] * px * few, p[3] || 0); const f = s.form || [0, 0, 0, 0], k = s.code; q.uForm.value.set(f[0], f[1] * px * few, f[2] * px * few, (k ? k.speed : f[3] || 0) * px * few); q.uCode.value = k ? [k.bits[0] >>> 0, k.bits[1] >>> 0, k.n, Math.max(1, Math.round(k.cell * px * few))] : [0, 0, 0, 0]; const wide = s.width > 2 ? Math.max(2, s.width * few) : s.width; q.uExtra.value = k ? wide * px : 0; q.uRound.value = s.round ? 1 : 0; q.uHard.value = this.style.pixel && !own ? 1 : 0; q.uEdgeW.value = (s.form || s.width < 4 || (this.style.pixel && wide - 2 * s.edgeWidth < 1) ? 0 : s.edgeWidth || 0) * px; if (s.edge) q.uEdgeColor.value.set(s.edge); q.uWidth.value = Math.max(1, wide * px); q.uAlpha.value = this.style.pixel && s.alpha >= .4 ? Math.max(s.alpha, .6) : s.alpha; /* a pixel has a line or not: keep the weak lines that carry a meaning */ q.uHidden.value = s.hidden; q.uPxW.value = pxW; q.uTime.value = this.time; q.uBias.value = this.radius * .0012 / (c.far - c.near); }; this.root.traverseVisible(lines);
+    let letters = false; const lines = o => { if (!o.isLinks) return; const own = this.style.pixel && o.role === 'letter', px = own ? this.dpr : this.ss * this.dpr, pxW = this.bh * c.zoom / (c.top - c.bottom) * (own ? 1 : this.H / this.bh); /* letters in big pixels cannot be read */ if (own) letters = true; o.layers.set(own ? LAYER.letter : LAYER.line); const s = { color: '#888', width: 1, alpha: 1, dash: [0, 0], hidden: 0, ...(this.style.roles[o.role] || (o.role === 'guide' ? { ...this.style.roles.assembly, width: 1, dash: [1.5, 5], alpha: .55, hidden: 0 } : this.style.roles.ink)), ...o.opt }, q = o.material.uniforms, p = s.pulse || [0, 0, 0]; q.tDepth.value = this.gb.depthTexture; q.uRes.value.set(own ? this.bw : this.W, own ? this.bh : this.H); q.uDash.value.set(s.dash[0] * px, s.dash[1] * px); q.uColor.value.set(s.color); q.uPulseColor.value.set(s.pulseColor || s.color); const few = Math.min(1, Math.max(.5, Math.min(this.w, this.h) / 700)); /* a small picture has short lines */ q.uPulse.value.set(p[0] * px * few, p[1] * px * few, p[2] * px * few, p[3] || 0); const w = s.wave, f = w ? [w.carrier ? 7 : 6, w.cell, w.stroke || 1.4, w.speed] : s.form || [0, 0, 0, 0], k = s.code; q.uForm.value.set(f[0], f[1] * px * few, f[2] * px * few, (k ? k.speed : f[3] || 0) * px * few); q.uCode.value = k ? [k.bits[0] >>> 0, k.bits[1] >>> 0, k.n, Math.max(1, Math.round(k.cell * px * few))] : w ? w.bits : [0, 0, 0, 0]; const wide = s.width > 2 ? Math.max(2, s.width * few) : s.width; q.uExtra.value = k ? wide * px : 0; q.uRound.value = s.round ? 1 : 0; q.uHard.value = this.style.pixel && !own ? 1 : 0; q.uEdgeW.value = (w || s.form || s.width < 4 || (this.style.pixel && wide - 2 * s.edgeWidth < 1) ? 0 : s.edgeWidth || 0) * px; if (s.edge) q.uEdgeColor.value.set(s.edge); q.uWidth.value = Math.max(1, wide * px); q.uAlpha.value = this.style.pixel && s.alpha >= .4 ? Math.max(s.alpha, .6) : s.alpha; /* a pixel has a line or not: keep the weak lines that carry a meaning */ q.uHidden.value = s.hidden; q.uPxW.value = pxW; q.uTime.value = this.time; q.uBias.value = this.radius * .0012 / (c.far - c.near); }; this.root.traverseVisible(lines);
     c.layers.set(LAYER.line); r.render(this.scene, c); c.layers.set(LAYER.solid);
     r.setRenderTarget(null); this.final.u.tInk.value = this.out.texture; r.render(this.final.s, cam0); if (letters) { c.layers.set(LAYER.letter); r.render(this.scene, c); c.layers.set(LAYER.solid); }
   }

@@ -1,7 +1,7 @@
 // How each way to carry a signal looks as a line. The color comes from the style; the form belongs to the medium.
 // Pulses move at the real relative speed: PX css pixels a second is the speed of light in empty space.
 import { Links } from './engine.js';
-const PX = 150, MORSE = { E: '.', H: '....', L: '.-..', O: '---' };
+export const PX = 150; const MORSE = { E: '.', H: '....', L: '.-..', O: '---' };
 /** A word as bits: a dot is one cell, a dash three, with one, three and seven cells of silence between marks, letters and words. */
 export function morse(word) { const on = []; for (const c of word) { for (const m of MORSE[c]) { on.push(...(m === '.' ? [1] : [1, 1, 1]), 0); } on.push(0, 0); } on.push(0, 0, 0, 0); const bits = [0, 0]; on.forEach((b, i) => { if (b) bits[i >> 5] |= 1 << (i & 31); }); return { bits, n: on.length }; }
 const data = (seed, n = 61) => { const bits = [0, 0]; let x = seed; for (let i = 0; i < n; i++) { x = (x * 1103515245 + 12345) & 0x7fffffff; if (x >> 16 & 1) bits[i >> 5] |= 1 << (i & 31); } return { bits, n }; };

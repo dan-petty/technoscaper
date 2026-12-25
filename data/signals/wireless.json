@@ -1,0 +1,2054 @@
+{
+  "id": "wireless",
+  "title": "Wireless: how protocols use the air",
+  "asOf": "2026-12-24",
+  "items": [
+    {
+      "id": "nfc",
+      "name": "NFC",
+      "short": "NFC",
+      "tech": null,
+      "since": 2002,
+      "sinceRef": 6,
+      "until": null,
+      "standard": "ISO/IEC 18092 and 14443, ECMA-340",
+      "what": "A chat between two coils that almost touch. You meet it when you pay with a card or a phone, open a door or pair a headset.",
+      "use": "Payment terminals, door locks, tickets and car keys",
+      "speed": {
+        "bps": 1700000,
+        "text": "Up to 1.7 Mbit/s in the fastest mode. The basic speed is 106 kbit/s.",
+        "ref": 0
+      },
+      "reach": {
+        "kind": "typical",
+        "m": 0.02,
+        "text": "Typical range, up to 2 cm.",
+        "ref": 0
+      },
+      "band": {
+        "lowHz": 13553000,
+        "highHz": 13567000,
+        "text": "13.56 MHz, free for everybody",
+        "licensed": false,
+        "ref": 1
+      },
+      "channel": {
+        "hz": 14000,
+        "count": 1,
+        "text": "One channel that all share. US rules allow the strongest field only in these 14 kHz. The weaker answer of the card lies beside it.",
+        "ref": 1
+      },
+      "air": {
+        "pattern": "carrier",
+        "numbers": {
+          "carrier": {
+            "value": 13.56,
+            "unit": "MHz",
+            "says": "the steady tone of the reader, always on while a card is near",
+            "ref": 2
+          },
+          "subcarrier": {
+            "value": 847.5,
+            "unit": "kHz",
+            "says": "how fast the card switches its load; one sixteenth of the carrier",
+            "ref": 3
+          },
+          "lowerSideLine": {
+            "value": 12.712,
+            "unit": "MHz",
+            "says": "weak line below the carrier when the card answers",
+            "ref": 4
+          },
+          "upperSideLine": {
+            "value": 14.408,
+            "unit": "MHz",
+            "says": "weak line above the carrier when the card answers",
+            "ref": 4
+          },
+          "bitLength": {
+            "value": 9.44,
+            "unit": "µs",
+            "says": "one bit at 106 kbit/s: 128 swings of the carrier",
+            "ref": 3
+          },
+          "bitRate": {
+            "value": 106,
+            "unit": "kbit/s",
+            "says": "basic speed in each direction; the two sides take turns",
+            "ref": 3
+          }
+        },
+        "says": "One strong steady line. When the card answers, two faint lines blink beside it, one above and one below.",
+        "ref": 4
+      },
+      "power": null,
+      "turns": "The reader speaks first and powers the card; the card answers by loading its field.",
+      "check": [
+        "13.56 MHz / 16 = 847.5 kHz",
+        "13.56 MHz - 0.8475 MHz = 12.7125 MHz and 13.56 MHz + 0.8475 MHz = 14.4075 MHz",
+        "128 / 13.56 MHz = 9.44 µs for one bit = 8 swings of the subcarrier = 106 kbit/s",
+        "13.56 MHz / 8 = 1.695 MHz: one bit for 8 swings of the carrier gives the 1.7 Mbit/s of the fastest mode"
+      ],
+      "quirks": [
+        {
+          "text": "A card needs no battery and sends no wave of its own. It only changes the load on its coil. The antenna of the reader feels this change, and the reader reads the bits from it.",
+          "ref": 3
+        },
+        {
+          "text": "A digital car key in a phone can still work when the phone battery is empty. A representative of the car key group ICCE says that no other technology can do this.",
+          "ref": 5
+        }
+      ]
+    },
+    {
+      "id": "wifi-7",
+      "name": "Wi-Fi 7",
+      "short": "Wi-Fi 7",
+      "tech": "wifi-7",
+      "since": 2024,
+      "sinceRef": 14,
+      "until": null,
+      "standard": "IEEE 802.11be",
+      "what": "The Wi-Fi standard of 2024, in new phones, laptops and access points. It uses 2.4, 5 and 6 GHz. The widest channels exist only at 6 GHz.",
+      "use": "New homes and offices with many fast devices",
+      "speed": {
+        "bps": 23000000000,
+        "text": "Up to 23 Gbit/s in theory, with a 320 MHz channel and eight antenna streams. Each stream has an eighth of that.",
+        "ref": 11
+      },
+      "reach": {
+        "kind": "measured",
+        "m": 6,
+        "text": "In a home test of 2025, more than 3 Gbit/s up to 6 m from the access point. This is not the longest possible link.",
+        "ref": 7
+      },
+      "band": {
+        "lowHz": 5925000000,
+        "highHz": 7125000000,
+        "text": "6 GHz, free for everybody within power rules (United States)",
+        "licensed": false,
+        "ref": 8
+      },
+      "channel": {
+        "hz": 320000000,
+        "count": 3,
+        "text": "Three channels of 320 MHz fit side by side. Narrower channels of 20 to 160 MHz are also allowed.",
+        "ref": 9
+      },
+      "air": {
+        "pattern": "ofdm",
+        "numbers": {
+          "carrierSpacing": {
+            "value": 78.125,
+            "unit": "kHz",
+            "says": "distance between two neighboring carriers",
+            "ref": 10
+          },
+          "carriers": {
+            "value": 4096,
+            "unit": "carriers",
+            "says": "places for carriers in 320 MHz (calculated)",
+            "ref": 10
+          },
+          "dataCarriers": {
+            "value": 3920,
+            "unit": "carriers",
+            "says": "carriers that hold data in a 320 MHz channel",
+            "ref": 11
+          },
+          "symbolLength": {
+            "value": 13.6,
+            "unit": "µs",
+            "says": "12.8 µs of signal plus the shortest pause of 0.8 µs",
+            "ref": 11
+          },
+          "longestBurst": {
+            "value": 5.484,
+            "unit": "ms",
+            "says": "longest single burst; value from Wi-Fi 6 (802.11ax)",
+            "ref": 12
+          },
+          "quietBefore": {
+            "value": 34,
+            "unit": "µs",
+            "says": "basic time that the air must be silent before the random wait starts",
+            "ref": 13
+          },
+          "waitStep": {
+            "value": 9,
+            "unit": "µs",
+            "says": "one step of the random wait after the silence",
+            "ref": 13
+          },
+          "holeWidth": {
+            "value": 20,
+            "unit": "MHz",
+            "says": "smallest piece that a sender can cut out of a wide channel",
+            "ref": 9
+          }
+        },
+        "says": "Wide blocks of thousands of carriers, then silence. Every sender waits, listens and adds a random pause. A block can have holes where somebody else is sending.",
+        "ref": 14
+      },
+      "power": {
+        "dbm": 30,
+        "text": "30 dBm (1 W), the US limit for an indoor access point at 6 GHz, antenna gain included. Types that ask a frequency database may use 36 dBm.",
+        "ref": 8
+      },
+      "turns": "Everybody listens first, waits a random time, then sends if the air is still quiet.",
+      "check": [
+        "320 MHz / 78.125 kHz = 4096 carriers",
+        "1 / 78.125 kHz = 12.8 µs, plus 0.8 µs = 13.6 µs",
+        "3920 carriers x 12 bits x 5/6 / 13.6 µs = 2.88 Gbit/s for one stream, x 8 streams = 23.06 Gbit/s",
+        "34 µs = 16 µs + 2 x 9 µs"
+      ],
+      "quirks": [
+        {
+          "text": "A strong 6 GHz access point in the US must phone home. At least once a day it asks a database which frequencies are free at its place, and how much power it may use on each.",
+          "ref": 8
+        },
+        {
+          "text": "A very wide channel is almost never clean everywhere. If somebody else uses a part of it, Wi-Fi 7 cuts that part out in pieces of 20 MHz and sends around the hole. Engineers call this preamble puncturing.",
+          "ref": 9
+        }
+      ]
+    },
+    {
+      "id": "rfid-gen2",
+      "name": "UHF RFID (RAIN, EPC Gen2)",
+      "short": "UHF RFID",
+      "tech": null,
+      "since": 2004,
+      "sinceRef": 19,
+      "until": null,
+      "standard": "GS1 EPC Gen2, ISO/IEC 18000-63",
+      "what": "Paper-thin tags without a battery that a reader finds from meters away. You meet them in clothes, on parcels and in race bibs.",
+      "use": "Shops, warehouses and airport baggage",
+      "speed": {
+        "bps": 640000,
+        "text": "Up to 640 kbit/s from tag to reader in the fastest mode (FM0). The reader talks to the tag with up to 128 kbit/s.",
+        "ref": 15
+      },
+      "reach": {
+        "kind": "typical",
+        "m": 10,
+        "text": "Up to 10 m, also through most materials such as cardboard and wood.",
+        "ref": 16
+      },
+      "band": {
+        "lowHz": 902000000,
+        "highHz": 928000000,
+        "text": "902 to 928 MHz, free for everybody (United States)",
+        "licensed": false,
+        "ref": 17
+      },
+      "channel": {
+        "hz": 500000,
+        "count": 50,
+        "text": "50 channels of 500 kHz in the US. The reader hops through them.",
+        "ref": 18
+      },
+      "air": {
+        "pattern": "backscatter",
+        "numbers": {
+          "channels": {
+            "value": 50,
+            "unit": "channels",
+            "says": "the reader hops over all of them",
+            "ref": 18
+          },
+          "channelWidth": {
+            "value": 500,
+            "unit": "kHz",
+            "says": "width of one channel in the US",
+            "ref": 18
+          },
+          "longestStay": {
+            "value": 400,
+            "unit": "ms",
+            "says": "longest time on one channel within ten seconds",
+            "ref": 18
+          },
+          "answerOffsetLow": {
+            "value": 40,
+            "unit": "kHz",
+            "says": "slowest switching of a tag; the answer lies this far beside the carrier",
+            "ref": 15
+          },
+          "answerOffsetHigh": {
+            "value": 640,
+            "unit": "kHz",
+            "says": "fastest switching of a tag",
+            "ref": 15
+          },
+          "shortSymbol": {
+            "value": 6.25,
+            "unit": "µs",
+            "says": "shortest zero that a reader sends",
+            "ref": 15
+          },
+          "longSymbol": {
+            "value": 25,
+            "unit": "µs",
+            "says": "longest zero that a reader sends",
+            "ref": 15
+          },
+          "mostSlots": {
+            "value": 32768,
+            "unit": "slots",
+            "says": "largest number of slots in one round (2 to the power of 15)",
+            "ref": 15
+          }
+        },
+        "says": "A strong line that jumps to a new channel about every 0.4 seconds. Beside it, faint echoes: tags that reflect the reader's own wave in a rhythm.",
+        "ref": 18
+      },
+      "power": {
+        "dbm": 30,
+        "text": "US limit: 1 W into the antenna when the reader hops over at least 50 channels.",
+        "ref": 17
+      },
+      "turns": "The reader asks. Each tag draws a slot number and answers when its turn comes.",
+      "check": [
+        "50 channels x 0.5 MHz = 25 MHz, which fits into 928 - 902 = 26 MHz",
+        "50 channels x 0.4 s = 20 s for one trip through all channels",
+        "2^15 = 32768 slots at most"
+      ],
+      "quirks": [
+        {
+          "text": "Hundreds of tags must not answer at once, so they play a lottery. Each tag draws a random number and counts down when the reader says so. At zero it answers.",
+          "ref": 15
+        },
+        {
+          "text": "The standard has a kill command, protected by a password. After it, a tag must never answer again, even after a new power-up. The text says plainly: \"Killing a Tag is irreversible.\"",
+          "ref": 15
+        }
+      ]
+    },
+    {
+      "id": "zigbee-thread",
+      "name": "Zigbee and Thread",
+      "short": "Zigbee, Thread",
+      "tech": null,
+      "since": 2003,
+      "sinceRef": 32,
+      "until": null,
+      "standard": "IEEE 802.15.4, O-QPSK at 2.4 GHz",
+      "what": "Two home networks on the same radio. Lamps, switches and sensors pass messages on for each other, so the network reaches farther than one radio.",
+      "use": "Smart lamps, door sensors and thermostats",
+      "speed": {
+        "bps": 250000,
+        "text": "250 kbit/s at 2.4 GHz, shared by all devices on the channel.",
+        "ref": 32
+      },
+      "reach": {
+        "kind": "product",
+        "m": 30,
+        "text": "30 m inside buildings, for a module with 1 mW. In the open up to 90 m. Both are for one hop.",
+        "ref": 83
+      },
+      "band": {
+        "lowHz": 2400000000,
+        "highHz": 2483500000,
+        "text": "2.4 GHz, free for everybody",
+        "licensed": false,
+        "ref": 17
+      },
+      "channel": {
+        "hz": 2000000,
+        "count": 16,
+        "text": "16 channels, numbers 11 to 26. Each is 2 MHz wide and they are 5 MHz apart.",
+        "ref": 30
+      },
+      "air": {
+        "pattern": "spread",
+        "numbers": {
+          "chipRate": {
+            "value": 2,
+            "unit": "Mchip/s",
+            "says": "speed of the fast pattern",
+            "ref": 32
+          },
+          "chipsPerSymbol": {
+            "value": 32,
+            "unit": "chips",
+            "says": "each symbol is one of 16 patterns of 32 chips",
+            "ref": 32
+          },
+          "bitsPerSymbol": {
+            "value": 4,
+            "unit": "bits",
+            "says": "one symbol carries half a byte",
+            "ref": 32
+          },
+          "symbolLength": {
+            "value": 16,
+            "unit": "µs",
+            "says": "32 chips at 2 million chips per second (calculated)",
+            "ref": 32
+          },
+          "listenTime": {
+            "value": 128,
+            "unit": "µs",
+            "says": "time over which the radio measures the air, 8 symbols",
+            "ref": 32
+          },
+          "firstChannel": {
+            "value": 2405,
+            "unit": "MHz",
+            "says": "middle of channel 11",
+            "ref": 32
+          },
+          "lastChannel": {
+            "value": 2480,
+            "unit": "MHz",
+            "says": "middle of channel 26",
+            "ref": 32
+          },
+          "channelStep": {
+            "value": 5,
+            "unit": "MHz",
+            "says": "distance between two channels",
+            "ref": 32
+          }
+        },
+        "says": "Thin short stripes, 2 MHz wide, with empty air between the channels. A device listens for a moment and then sends one short packet.",
+        "ref": 32
+      },
+      "power": {
+        "dbm": 0,
+        "text": "Nominal power of a common chip, 1 mW.",
+        "ref": 32
+      },
+      "turns": "A device listens first and sends only when the channel is free.",
+      "check": [
+        "2 Mchip/s / 32 chips = 62500 symbols per second x 4 bits = 250 kbit/s",
+        "32 chips / 2 Mchip/s = 16 µs, and 8 symbols = 128 µs",
+        "2405 MHz + 15 x 5 MHz = 2480 MHz, the last channel"
+      ],
+      "quirks": [
+        {
+          "text": "The first helicopter on Mars talked over a radio of this family. NASA took a ready-made Zigbee chipset for 900 MHz, one in the helicopter and one in the rover.",
+          "ref": 33
+        },
+        {
+          "text": "In the same band, Wi-Fi may send a hundred times stronger. But between the usual Wi-Fi channels small gaps stay open. In the US, the Zigbee channels 15, 20, 25 and 26 fit into them.",
+          "ref": 30
+        }
+      ]
+    },
+    {
+      "id": "wifi-1999",
+      "name": "Wi-Fi of 1999 (802.11b)",
+      "short": "Wi-Fi 1999",
+      "tech": "wifi",
+      "since": 1999,
+      "sinceRef": 31,
+      "until": null,
+      "standard": "IEEE 802.11b",
+      "what": "The Wi-Fi that made laptops wireless. Apple sold it as AirPort, and cafes, hotels and homes followed.",
+      "use": "Old devices; newer 2.4 GHz gear can still talk to it",
+      "speed": {
+        "bps": 11000000,
+        "text": "11 Mbit/s in the fastest mode. With a weak signal it falls back to 5.5, 2 or 1 Mbit/s.",
+        "ref": 27
+      },
+      "reach": {
+        "kind": "product",
+        "m": 50,
+        "text": "50 m at 11 Mbit/s in half open rooms. In closed rooms 25 m, in the open 160 m. Values of a laptop card of 2003.",
+        "ref": 84
+      },
+      "band": {
+        "lowHz": 2400000000,
+        "highHz": 2483500000,
+        "text": "2.4 GHz, free for everybody",
+        "licensed": false,
+        "ref": 17
+      },
+      "channel": {
+        "hz": 22000000,
+        "count": 11,
+        "text": "11 channels in the US, but only 5 MHz apart. Each is 22 MHz wide, so only three fit side by side: 1, 6 and 11.",
+        "ref": 27
+      },
+      "air": {
+        "pattern": "spread",
+        "numbers": {
+          "chipRate": {
+            "value": 11,
+            "unit": "Mchip/s",
+            "says": "speed of the fast pattern that every bit is spread with",
+            "ref": 27
+          },
+          "chipsPerSymbolSlow": {
+            "value": 11,
+            "unit": "chips",
+            "says": "Barker code at 1 and 2 Mbit/s, one symbol each 1 µs",
+            "ref": 27
+          },
+          "chipsPerSymbolFast": {
+            "value": 8,
+            "unit": "chips",
+            "says": "CCK code word at 11 Mbit/s, it carries 8 bits",
+            "ref": 27
+          },
+          "width": {
+            "value": 22,
+            "unit": "MHz",
+            "says": "width of the main hump of the signal",
+            "ref": 27
+          },
+          "channelStep": {
+            "value": 5,
+            "unit": "MHz",
+            "says": "distance between two channel numbers",
+            "ref": 27
+          },
+          "preamble": {
+            "value": 192,
+            "unit": "µs",
+            "says": "slow start of every packet in the long form; 96 µs in the short form",
+            "ref": 29
+          },
+          "quietBefore": {
+            "value": 50,
+            "unit": "µs",
+            "says": "the air must be silent this long before a normal packet",
+            "ref": 29
+          },
+          "waitStep": {
+            "value": 20,
+            "unit": "µs",
+            "says": "one step of the random wait; the first wait has up to 31 steps",
+            "ref": 29
+          }
+        },
+        "says": "Broad smooth humps, 22 MHz wide, one at a time on each channel. Each bit is smeared over the whole width by a much faster pattern.",
+        "ref": 27
+      },
+      "power": {
+        "dbm": 15,
+        "text": "Nominal power of a laptop card of 2003, about 32 mW.",
+        "ref": 84
+      },
+      "turns": "Everybody listens first, waits a random time, then sends if the air is still quiet.",
+      "check": [
+        "11 Mchip/s / 11 chips = 1 million symbols per second, so 1 or 2 Mbit/s",
+        "11 Mchip/s / 8 chips = 1.375 million code words per second x 8 bits = 11 Mbit/s",
+        "channel 1 to channel 6 = 5 x 5 MHz = 25 MHz, more than the 22 MHz of one signal",
+        "10^(15 / 10) = 31.6 mW"
+      ],
+      "quirks": [
+        {
+          "text": "One slow laptop slowed the whole room. Everybody gets the same number of turns, and a device with 1 Mbit/s needs very long for its turn. Researchers saw 11 Mbit/s users fall below 1 Mbit/s.",
+          "ref": 29
+        },
+        {
+          "text": "At the launch in 1999, Steve Jobs said that the reach of 150 feet was bigger than any house he knew, except the house of Bill Gates. \"And he can afford to buy two base stations.\"",
+          "ref": 28
+        }
+      ]
+    },
+    {
+      "id": "bluetooth-le",
+      "name": "Bluetooth Low Energy",
+      "short": "Bluetooth LE",
+      "tech": "bluetooth",
+      "since": 2010,
+      "sinceRef": 26,
+      "until": null,
+      "standard": "Bluetooth Core, LE (since 4.0)",
+      "what": "The thrifty Bluetooth. Watches, tire sensors, tags for lost keys and medical patches use it, and run for months on a small battery.",
+      "use": "Watches, trackers, beacons, sensors and earbuds",
+      "speed": {
+        "bps": 2000000,
+        "text": "2 Mbit/s in the mode LE 2M. High Data Throughput, a new option of Core 7.0 (November 2026), goes up to 7.5 Mbit/s.",
+        "ref": 20
+      },
+      "reach": {
+        "kind": "measured",
+        "m": 51,
+        "text": "51 m, measured inside a company building with 1 mW. In an open field the same chip reached 405 m.",
+        "ref": 82
+      },
+      "band": {
+        "lowHz": 2400000000,
+        "highHz": 2483500000,
+        "text": "2.4 GHz, free for everybody",
+        "licensed": false,
+        "ref": 22
+      },
+      "channel": {
+        "hz": 2000000,
+        "count": 40,
+        "text": "40 channels, 2 MHz apart: 37 for data and 3 for advertising",
+        "ref": 23
+      },
+      "air": {
+        "pattern": "hop",
+        "numbers": {
+          "channels": {
+            "value": 40,
+            "unit": "channels",
+            "says": "all channels, 2 MHz apart",
+            "ref": 22
+          },
+          "dataChannels": {
+            "value": 37,
+            "unit": "channels",
+            "says": "a connection hops over these and skips the bad ones",
+            "ref": 24
+          },
+          "advertisingLow": {
+            "value": 2402,
+            "unit": "MHz",
+            "says": "first advertising channel (37)",
+            "ref": 25
+          },
+          "advertisingMiddle": {
+            "value": 2426,
+            "unit": "MHz",
+            "says": "second advertising channel (38)",
+            "ref": 25
+          },
+          "advertisingHigh": {
+            "value": 2480,
+            "unit": "MHz",
+            "says": "third advertising channel (39)",
+            "ref": 25
+          },
+          "shortestHopTime": {
+            "value": 7.5,
+            "unit": "ms",
+            "says": "shortest time between two meetings in the basic set, each on a new channel; new devices can go down to 0.375 ms",
+            "ref": 25
+          },
+          "longestHopTime": {
+            "value": 4,
+            "unit": "s",
+            "says": "longest time between two meetings of a connection",
+            "ref": 25
+          },
+          "hopsPerSecond": {
+            "value": 133,
+            "unit": "hops/s",
+            "says": "most hops with the basic set (calculated)",
+            "ref": 25
+          },
+          "longestPacket": {
+            "value": 2.12,
+            "unit": "ms",
+            "says": "longest data packet at 1 Mbit/s",
+            "ref": 25
+          },
+          "gap": {
+            "value": 150,
+            "unit": "µs",
+            "says": "usual silence between a packet and the answer",
+            "ref": 25
+          }
+        },
+        "says": "Short dots that jump to another channel at every meeting. Advertising dots always sit on the same three channels.",
+        "ref": 24
+      },
+      "power": {
+        "dbm": 20,
+        "text": "Highest allowed by the standard, 100 mW. The lowest is 0.01 mW.",
+        "ref": 22
+      },
+      "turns": "Two devices agree on a rhythm; one speaks first at each meeting, the other answers.",
+      "check": [
+        "37 data channels + 3 advertising channels = 40",
+        "2402 MHz + 39 x 2 MHz = 2480 MHz, the last channel",
+        "1 / 7.5 ms = 133 hops per second"
+      ],
+      "quirks": [
+        {
+          "text": "The Parkes radio telescope in Australia hears the phones of its own visitors. The strongest Bluetooth signals follow the opening hours of the visitor center. People are asked to switch Bluetooth off, but many do not.",
+          "ref": 21
+        },
+        {
+          "text": "Every advertising round waits an extra random time of 0 to 10 ms. Without it, two devices with the same rhythm could collide again and again. Server engineers know the same trick as jitter.",
+          "ref": 24
+        }
+      ]
+    },
+    {
+      "id": "uwb",
+      "name": "Ultra-wideband (802.15.4z)",
+      "short": "UWB",
+      "tech": null,
+      "since": 2020,
+      "sinceRef": 37,
+      "until": null,
+      "standard": "IEEE 802.15.4z, HRP",
+      "what": "Very short radio pulses that measure distance by travel time. Phones use them to find a tag, and cars use them to check that the key is really near.",
+      "use": "Item finders, digital car keys and indoor positioning",
+      "speed": {
+        "bps": 31200000,
+        "text": "Up to 31.2 Mbit/s in the mode with a high pulse rate. The base mode has 6.81 Mbit/s.",
+        "ref": 34
+      },
+      "reach": {
+        "kind": "product",
+        "m": 100,
+        "text": "Products reach up to 100 m when nothing stands between the two sides.",
+        "ref": 35
+      },
+      "band": {
+        "lowHz": 3100000000,
+        "highHz": 10600000000,
+        "text": "3.1 to 10.6 GHz, free for everybody at very low power (United States)",
+        "licensed": false,
+        "ref": 36
+      },
+      "channel": {
+        "hz": 499200000,
+        "count": 15,
+        "text": "15 channels in this range, most of them 499.2 MHz wide; some overlap. Most chips use channel 5 (6489.6 MHz) and channel 9 (7987.2 MHz).",
+        "ref": 37
+      },
+      "air": {
+        "pattern": "impulse",
+        "numbers": {
+          "bandwidth": {
+            "value": 499.2,
+            "unit": "MHz",
+            "says": "width of channel 5 and channel 9",
+            "ref": 38
+          },
+          "pulseLength": {
+            "value": 2,
+            "unit": "ns",
+            "says": "length of one pulse",
+            "ref": 39
+          },
+          "pulsesPerBurst": {
+            "value": 8,
+            "unit": "pulses",
+            "says": "pulses in one burst at 6.81 Mbit/s",
+            "ref": 39
+          },
+          "symbolLength": {
+            "value": 128.21,
+            "unit": "ns",
+            "says": "one data symbol at 6.81 Mbit/s",
+            "ref": 39
+          },
+          "burstPlaces": {
+            "value": 8,
+            "unit": "places",
+            "says": "burst lengths that fit into one symbol; only one is used, the rest stays silent",
+            "ref": 39
+          },
+          "allowedPlaces": {
+            "value": 4,
+            "unit": "places",
+            "says": "places where the burst may sit: the first two in each half of the symbol (calculated)",
+            "ref": 39
+          },
+          "meanPulseRate": {
+            "value": 62.4,
+            "unit": "MHz",
+            "says": "average number of pulses per second, in millions",
+            "ref": 39
+          },
+          "fastPulseRate": {
+            "value": 249.6,
+            "unit": "MHz",
+            "says": "average pulse rate in the fastest mode",
+            "ref": 39
+          }
+        },
+        "says": "Needles. Each burst is only 16 billionths of a second long but fills 500 MHz at once. Then the air is empty, and the next burst jumps in time.",
+        "ref": 39
+      },
+      "power": {
+        "dbm": -14.3,
+        "text": "The US limit is -41.3 dBm in each megahertz. Over 499.2 MHz this makes about -14.3 dBm, less than a twentieth of a milliwatt (calculated).",
+        "ref": 36
+      },
+      "turns": "The two sides take turns: one sends a packet, the other answers after a known time.",
+      "check": [
+        "1 / 499.2 MHz = 2.0 ns for one pulse",
+        "64 pulse places / 499.2 MHz = 128.2 ns for one symbol",
+        "8 pulses / 128.21 ns = 62.4 million pulses per second",
+        "8 pulses / 499.2 MHz = 16 ns for one burst",
+        "2 halves x 2 places = 4 allowed places out of 64 / 8 = 8",
+        "-41.3 dBm + 10 x log10(499.2) = -14.3 dBm = 0.037 mW"
+      ],
+      "quirks": [
+        {
+          "text": "UWB whispers. At the frequencies of GPS, the US limit is so strict that the digital chips around the radio could hardly keep it. So their stray noise got a looser limit than the signal itself.",
+          "ref": 40
+        },
+        {
+          "text": "In 2021, researchers fooled the distance check of phones with a device for 65 dollars. Something that was 12 m away looked as if it was at 0 m. It worked in up to 4 percent of the tries.",
+          "ref": 41
+        }
+      ]
+    },
+    {
+      "id": "5g-mmwave",
+      "name": "5G on millimeter waves",
+      "short": "5G mmWave",
+      "tech": "cellular-5g",
+      "since": 2019,
+      "sinceRef": 50,
+      "until": null,
+      "standard": "3GPP Release 15, band n257",
+      "what": "5G at 28 GHz with waves about one centimeter long. Very fast, but walls and even a hand weaken it, so it lives in small places.",
+      "use": "Stadiums, busy streets and internet for homes without fiber",
+      "speed": {
+        "bps": 4300000000,
+        "text": "4.3 Gbit/s over the air in a test of 2020, with 800 MHz of air to one test device.",
+        "ref": 42
+      },
+      "reach": {
+        "kind": "measured",
+        "m": 200,
+        "text": "Signal found up to 200 m from the sender in Manhattan. 16 percent of the places within 200 m had none.",
+        "ref": 43
+      },
+      "band": {
+        "lowHz": 26500000000,
+        "highHz": 29500000000,
+        "text": "28 GHz band (n257), licensed to phone companies",
+        "licensed": true,
+        "ref": 44
+      },
+      "channel": {
+        "hz": 400000000,
+        "count": null,
+        "text": "400 MHz is the widest single channel in this band; 50, 100 and 200 MHz also exist. The country decides who gets how much.",
+        "ref": 44
+      },
+      "air": {
+        "pattern": "beam",
+        "numbers": {
+          "carrierSpacing": {
+            "value": 120,
+            "unit": "kHz",
+            "says": "distance between two neighboring carriers",
+            "ref": 45
+          },
+          "resourceBlocks": {
+            "value": 264,
+            "unit": "blocks",
+            "says": "blocks across a 400 MHz channel",
+            "ref": 44
+          },
+          "carriersPerBlock": {
+            "value": 12,
+            "unit": "carriers",
+            "says": "width of one block",
+            "ref": 45
+          },
+          "carriers": {
+            "value": 3168,
+            "unit": "carriers",
+            "says": "264 blocks of 12 (calculated)",
+            "ref": 44
+          },
+          "slotLength": {
+            "value": 0.125,
+            "unit": "ms",
+            "says": "80 slots in a frame of 10 ms",
+            "ref": 45
+          },
+          "symbolsPerSlot": {
+            "value": 14,
+            "unit": "symbols",
+            "says": "pieces of time in one slot",
+            "ref": 45
+          },
+          "symbolLength": {
+            "value": 8.93,
+            "unit": "µs",
+            "says": "average length with its guard time (calculated)",
+            "ref": 45
+          },
+          "beams": {
+            "value": 64,
+            "unit": "beams",
+            "says": "most beams that one cell can sweep, one after another",
+            "ref": 46
+          },
+          "sweepLength": {
+            "value": 5,
+            "unit": "ms",
+            "says": "all beams are sent within half a frame",
+            "ref": 46
+          },
+          "sweepPeriod": {
+            "value": 20,
+            "unit": "ms",
+            "says": "a phone that searches expects a new sweep after this time",
+            "ref": 46
+          },
+          "beamSymbols": {
+            "value": 4,
+            "unit": "symbols",
+            "says": "length of the sync signal in one beam",
+            "ref": 45
+          },
+          "beamCarriers": {
+            "value": 240,
+            "unit": "carriers",
+            "says": "width of the sync signal, 28.8 MHz",
+            "ref": 45
+          }
+        },
+        "says": "A lighthouse on top of a grid. The cell sweeps up to 64 narrow beams in 5 ms, then sends data blocks only along the beam that a phone reported.",
+        "ref": 46
+      },
+      "power": {
+        "dbm": 23,
+        "text": "23 dBm (200 mW), the most total power of a normal phone. Its antennas may focus this to the effect of up to 43 dBm in one direction.",
+        "ref": 47
+      },
+      "turns": "The base station sweeps beams, the phone reports the best, the base station gives slots.",
+      "check": [
+        "264 blocks x 12 = 3168 carriers x 120 kHz = 380.16 MHz of the 400 MHz",
+        "1 ms / 8 = 0.125 ms, / 14 symbols = 8.93 µs",
+        "4 beams x 16 groups = 64 beams; the last one ends after 528 symbols = 4.71 ms, inside the 5 ms",
+        "240 carriers x 120 kHz = 28.8 MHz",
+        "8 channels of 100 MHz = 800 MHz in the speed test"
+      ],
+      "quirks": [
+        {
+          "text": "Your hand is a wall. In a test at 28 GHz, a hard grip around the phone took away 8.5 to 17 dB. In the worst case only about one fiftieth of the signal was left.",
+          "ref": 48
+        },
+        {
+          "text": "Millimeter waves do not have to be short range. In a field trial in Australia, a fixed receiver at 10 km still got 1.75 Gbit/s on average. The trial used 800 MHz of air at 28 GHz.",
+          "ref": 49
+        }
+      ]
+    },
+    {
+      "id": "5g-mid",
+      "name": "5G mid band",
+      "short": "5G mid band",
+      "tech": "cellular-5g",
+      "since": 2019,
+      "sinceRef": 56,
+      "until": null,
+      "standard": "3GPP Release 15, band n78",
+      "what": "The 5G that most phones show in a city. It has wider channels than LTE and antennas that aim at the phone, on frequencies around 3.5 GHz.",
+      "use": "Phones and home internet in cities",
+      "speed": {
+        "bps": 2337000000,
+        "text": "About 2.3 Gbit/s for one 100 MHz channel with four antenna layers, if all the time went to the way down. With the usual rhythm about 1.6 Gbit/s. Calculated peaks.",
+        "ref": 51
+      },
+      "reach": {
+        "kind": "calculated",
+        "m": 960,
+        "text": "960 m, the cell radius in one planning study, for a city at 3.5 GHz without line of sight.",
+        "ref": 52
+      },
+      "band": {
+        "lowHz": 3300000000,
+        "highHz": 3800000000,
+        "text": "3.5 GHz band (n78), licensed to phone companies",
+        "licensed": true,
+        "ref": 44
+      },
+      "channel": {
+        "hz": 100000000,
+        "count": null,
+        "text": "100 MHz is the widest single channel; narrower ones exist. The country decides who gets how much.",
+        "ref": 53
+      },
+      "air": {
+        "pattern": "grid",
+        "numbers": {
+          "carrierSpacing": {
+            "value": 30,
+            "unit": "kHz",
+            "says": "distance between two neighboring carriers",
+            "ref": 45
+          },
+          "resourceBlocks": {
+            "value": 273,
+            "unit": "blocks",
+            "says": "blocks across a 100 MHz channel",
+            "ref": 53
+          },
+          "carriersPerBlock": {
+            "value": 12,
+            "unit": "carriers",
+            "says": "width of one block",
+            "ref": 45
+          },
+          "carriers": {
+            "value": 3276,
+            "unit": "carriers",
+            "says": "273 blocks of 12 (calculated)",
+            "ref": 53
+          },
+          "slotLength": {
+            "value": 0.5,
+            "unit": "ms",
+            "says": "20 slots in a frame of 10 ms",
+            "ref": 45
+          },
+          "symbolsPerSlot": {
+            "value": 14,
+            "unit": "symbols",
+            "says": "pieces of time in one slot",
+            "ref": 45
+          },
+          "symbolLength": {
+            "value": 35.7,
+            "unit": "µs",
+            "says": "average length with its guard time (calculated)",
+            "ref": 45
+          },
+          "patternSlots": {
+            "value": 5,
+            "unit": "slots",
+            "says": "one usual rhythm: three slots down, one mixed, one up",
+            "ref": 51
+          },
+          "downShare": {
+            "value": 70,
+            "unit": "percent",
+            "says": "share of the time for the way down in this rhythm",
+            "ref": 51
+          },
+          "beams": {
+            "value": 8,
+            "unit": "beams",
+            "says": "most sync beams of one cell in this band",
+            "ref": 46
+          },
+          "syncPeriod": {
+            "value": 20,
+            "unit": "ms",
+            "says": "a phone that searches expects the sync signal after this time",
+            "ref": 46
+          }
+        },
+        "says": "A chessboard of small blocks, full for some slots, then a short gap and a turn of the phones. Down and up share the same frequency.",
+        "ref": 45
+      },
+      "power": {
+        "dbm": 23,
+        "text": "Normal phone, 200 mW. The table also has stronger classes.",
+        "ref": 53
+      },
+      "turns": "The base station gives every phone its blocks; down and up take turns on one frequency.",
+      "check": [
+        "273 blocks x 12 = 3276 carriers x 30 kHz = 98.28 MHz of the 100 MHz",
+        "0.5 ms / 14 symbols = 35.7 µs",
+        "4 layers x 8 bits x 0.926 x 3276 carriers / 35.7 µs x 0.86 = 2337 Mbit/s",
+        "5 slots x 0.5 ms = 2.5 ms for one rhythm",
+        "2337 Mbit/s x 0.70 = 1636 Mbit/s"
+      ],
+      "quirks": [
+        {
+          "text": "Down and up share one frequency, so all cells must change direction together. Neighbor cells on the same frequency must start their frames within 3 microseconds of each other. One bad clock breaks this order.",
+          "ref": 54
+        },
+        {
+          "text": "In the US, mid-band 5G met aircraft. Airlines had until July 1, 2023 to upgrade their radio altimeters. Without the upgrade, certain landings in poor visibility were no longer allowed.",
+          "ref": 55
+        }
+      ]
+    },
+    {
+      "id": "lte",
+      "name": "LTE (4G)",
+      "short": "LTE",
+      "tech": "cellular-4g",
+      "since": 2009,
+      "sinceRef": 61,
+      "until": null,
+      "standard": "3GPP Release 8",
+      "what": "The phone network that made video on the go normal. Phones still fall back to it when 5G is weak, and many carry their calls over it.",
+      "use": "Phones, cars and routers almost everywhere",
+      "speed": {
+        "bps": 299552000,
+        "text": "300 Mbit/s: phone category 5, with four antenna layers. Later categories are faster.",
+        "ref": 57
+      },
+      "reach": {
+        "kind": "design",
+        "m": 5000,
+        "text": "Full performance was the goal for cells up to 5 km. Slightly less up to 30 km, and up to 100 km is possible.",
+        "ref": 58
+      },
+      "band": {
+        "lowHz": 1805000000,
+        "highHz": 1880000000,
+        "text": "1.8 GHz (band 3, way down), licensed to phone companies; one of many LTE bands",
+        "licensed": true,
+        "ref": 59
+      },
+      "channel": {
+        "hz": 20000000,
+        "count": null,
+        "text": "20 MHz is the widest single channel. Smaller ones start at 1.4 MHz. The country decides who gets how much.",
+        "ref": 59
+      },
+      "air": {
+        "pattern": "grid",
+        "numbers": {
+          "carrierSpacing": {
+            "value": 15,
+            "unit": "kHz",
+            "says": "distance between two neighboring carriers",
+            "ref": 60
+          },
+          "resourceBlocks": {
+            "value": 100,
+            "unit": "blocks",
+            "says": "blocks across a 20 MHz channel",
+            "ref": 59
+          },
+          "carriersPerBlock": {
+            "value": 12,
+            "unit": "carriers",
+            "says": "width of one block",
+            "ref": 60
+          },
+          "carriers": {
+            "value": 1200,
+            "unit": "carriers",
+            "says": "100 blocks of 12 (calculated)",
+            "ref": 59
+          },
+          "slotLength": {
+            "value": 0.5,
+            "unit": "ms",
+            "says": "length of one block; two of them make one turn of 1 ms",
+            "ref": 60
+          },
+          "symbolsPerSlot": {
+            "value": 7,
+            "unit": "symbols",
+            "says": "pieces of time in one slot",
+            "ref": 60
+          },
+          "symbolLength": {
+            "value": 71.4,
+            "unit": "µs",
+            "says": "average length with its guard time (calculated)",
+            "ref": 60
+          },
+          "frameLength": {
+            "value": 10,
+            "unit": "ms",
+            "says": "20 slots",
+            "ref": 60
+          },
+          "syncPeriod": {
+            "value": 5,
+            "unit": "ms",
+            "says": "the first sync signal comes back after this time",
+            "ref": 60
+          },
+          "syncCarriers": {
+            "value": 62,
+            "unit": "carriers",
+            "says": "width of the first sync signal, in the middle of the channel",
+            "ref": 60
+          }
+        },
+        "says": "A chessboard. Each block is 180 kHz wide and half a millisecond long, and every millisecond the base station deals the blocks out again.",
+        "ref": 60
+      },
+      "power": {
+        "dbm": 23,
+        "text": "Normal phone, 200 mW.",
+        "ref": 59
+      },
+      "turns": "The base station gives every phone its blocks; down and up use two separate frequencies.",
+      "check": [
+        "100 blocks x 12 = 1200 carriers x 15 kHz = 18 MHz of the 20 MHz",
+        "12 carriers x 15 kHz = 180 kHz",
+        "0.5 ms / 7 symbols = 71.4 µs = 66.7 µs of signal (1 / 15 kHz) plus guard time",
+        "299552 bits each millisecond = 299.552 Mbit/s",
+        "20512 / (15000 x 2048) s = 0.668 ms, the time of light for 100 km and back"
+      ],
+      "quirks": [
+        {
+          "text": "Radio waves need time, so a far phone must start early. The base station tells it how much, up to 0.67 ms. That is the time of light for 100 km and back.",
+          "ref": 60
+        },
+        {
+          "text": "Every LTE cell has a heartbeat. Each 5 ms it sends the same kind of short sync signal on 62 carriers in the middle. The place does not depend on how wide the channel is.",
+          "ref": 60
+        }
+      ]
+    },
+    {
+      "id": "lorawan",
+      "name": "LoRaWAN",
+      "short": "LoRaWAN",
+      "tech": "lora",
+      "since": 2015,
+      "sinceRef": 68,
+      "until": null,
+      "standard": "LoRaWAN, region EU868",
+      "what": "A slow radio for things that say little: water meters, parking spots, cow collars. One battery can last for years.",
+      "use": "Meters, farms and city sensors",
+      "speed": {
+        "bps": 11000,
+        "text": "11 kbit/s with chirps in a channel of 250 kHz. The usual channel of 125 kHz has 0.25 to 5.5 kbit/s. The European plan also has 50 kbit/s, but without chirps.",
+        "ref": 62
+      },
+      "reach": {
+        "kind": "typical",
+        "m": 15000,
+        "text": "15 km or more in the country with free line of sight. About 5 km in a city.",
+        "ref": 63
+      },
+      "band": {
+        "lowHz": 863000000,
+        "highHz": 870000000,
+        "text": "868 MHz in Europe, free for everybody within limits; other regions use other bands",
+        "licensed": false,
+        "ref": 62
+      },
+      "channel": {
+        "hz": 125000,
+        "count": 3,
+        "text": "125 kHz wide. Every device must know three of them: 868.1, 868.3 and 868.5 MHz. The operator can add more.",
+        "ref": 62
+      },
+      "air": {
+        "pattern": "chirp",
+        "numbers": {
+          "bandwidth": {
+            "value": 125,
+            "unit": "kHz",
+            "says": "every chirp sweeps over this whole width",
+            "ref": 62
+          },
+          "fastSpreadingFactor": {
+            "value": 7,
+            "unit": "SF",
+            "says": "fastest usual setting: 128 steps in one chirp",
+            "ref": 64
+          },
+          "slowSpreadingFactor": {
+            "value": 12,
+            "unit": "SF",
+            "says": "slowest setting: 4096 steps in one chirp",
+            "ref": 64
+          },
+          "fastSymbol": {
+            "value": 1.024,
+            "unit": "ms",
+            "says": "one chirp at SF 7 (calculated)",
+            "ref": 64
+          },
+          "slowSymbol": {
+            "value": 32.768,
+            "unit": "ms",
+            "says": "one chirp at SF 12 (calculated)",
+            "ref": 64
+          },
+          "preambleChirps": {
+            "value": 8,
+            "unit": "chirps",
+            "says": "equal chirps at the start of every packet",
+            "ref": 62
+          },
+          "syncSymbols": {
+            "value": 4.25,
+            "unit": "symbols",
+            "says": "extra symbols after the preamble; the radio adds them",
+            "ref": 64
+          },
+          "startPoints": {
+            "value": 128,
+            "unit": "places",
+            "says": "places where a chirp can start at SF 7; each stands for 7 bits",
+            "ref": 65
+          },
+          "airtimeLimit": {
+            "value": 1,
+            "unit": "percent",
+            "says": "most time that a device may send in the main European sub-bands",
+            "ref": 66
+          }
+        },
+        "says": "Diagonal lines. A tone slides across the channel again and again. Where the slide starts tells the data. At the upper edge it jumps back to the bottom.",
+        "ref": 65
+      },
+      "power": {
+        "dbm": 16,
+        "text": "Highest power in the European plan, antenna gain included, 40 mW.",
+        "ref": 62
+      },
+      "turns": "A sensor sends when it has news, without asking, but only 1 percent of the time.",
+      "check": [
+        "2^7 / 125 kHz = 1.024 ms",
+        "2^12 / 125 kHz = 32.768 ms",
+        "SF 7: 7 bits / 1.024 ms x 4/5 = 5469 bit/s",
+        "(8 + 4.25) x 1.024 ms = 12.5 ms for the start of a packet at SF 7",
+        "1 percent of an hour = 36 s"
+      ],
+      "quirks": [
+        {
+          "text": "LoRa can be read below the noise. At the slowest setting the signal may be 20 dB weaker than the noise around it. That is a hundred times less power than the hiss.",
+          "ref": 64
+        },
+        {
+          "text": "The record of 2023 is 1,336 km, from a fishing boat near Portugal to the Canary Islands. Yet most devices on The Things Stack sit only 25 to 100 m from their gateway.",
+          "ref": 67
+        }
+      ]
+    },
+    {
+      "id": "starlink",
+      "name": "Starlink (Ku band, down)",
+      "short": "Starlink",
+      "tech": "starlink-leo",
+      "since": 2020,
+      "sinceRef": 75,
+      "until": null,
+      "standard": "Private design, Ku band",
+      "what": "Internet from thousands of satellites in low orbit to a flat dish. The satellites move fast, so the dish changes to a new one all the time.",
+      "use": "Homes, ships, aircraft and places without fiber",
+      "speed": {
+        "bps": 646500000,
+        "text": "646.5 Mbit/s, the highest rate that researchers saw in one channel. The simplest full frame gives 430.5 Mbit/s.",
+        "ref": 69
+      },
+      "reach": {
+        "kind": "height",
+        "m": 550000,
+        "text": "550 km, the height above the ground of about 4,400 satellites at the start of 2026. The plan was to lower them to 480 km during the year.",
+        "ref": 70
+      },
+      "band": {
+        "lowHz": 10700000000,
+        "highHz": 12700000000,
+        "text": "10.7 to 12.7 GHz, way down; nobody may simply send here",
+        "licensed": true,
+        "ref": 71,
+        "licensedRef": 72
+      },
+      "channel": {
+        "hz": 240000000,
+        "count": 8,
+        "text": "8 channels of 240 MHz, 250 MHz apart",
+        "ref": 71
+      },
+      "air": {
+        "pattern": "ofdm",
+        "numbers": {
+          "carrierSpacing": {
+            "value": 234.375,
+            "unit": "kHz",
+            "says": "distance between two neighboring carriers",
+            "ref": 71
+          },
+          "carriers": {
+            "value": 1024,
+            "unit": "carriers",
+            "says": "carriers in one channel",
+            "ref": 71
+          },
+          "emptyMiddle": {
+            "value": 4,
+            "unit": "carriers",
+            "says": "silent in the middle of the channel, except in the first symbol of a frame",
+            "ref": 71
+          },
+          "symbolLength": {
+            "value": 4.4,
+            "unit": "µs",
+            "says": "one symbol with its guard time of 0.133 µs",
+            "ref": 71
+          },
+          "symbolsPerFrame": {
+            "value": 302,
+            "unit": "symbols",
+            "says": "symbols in one frame; the first two and the last ones are for sync",
+            "ref": 71
+          },
+          "frameLength": {
+            "value": 1.3333,
+            "unit": "ms",
+            "says": "750 frames in a second",
+            "ref": 71
+          },
+          "gap": {
+            "value": 4.533,
+            "unit": "µs",
+            "says": "silence between two frames",
+            "ref": 71
+          },
+          "fewestFrames": {
+            "value": 25,
+            "unit": "frames/s",
+            "says": "one in 30 is sent even when nobody loads anything (calculated)",
+            "ref": 71
+          },
+          "satelliteChange": {
+            "value": 15,
+            "unit": "s",
+            "says": "all dishes can get a new satellite at this beat",
+            "ref": 73
+          }
+        },
+        "says": "Full blocks of 1024 carriers, 750 in a second, with a hairline gap between them. When nobody loads anything, most blocks are missing.",
+        "ref": 71
+      },
+      "power": null,
+      "turns": "The satellite sends frames when there is data; a central plan gives each dish its satellite.",
+      "check": [
+        "1024 carriers x 234.375 kHz = 240 MHz",
+        "302 x 4.4 µs + 4.533 µs = 1333.3 µs = 1 / 750 s",
+        "8 channels x 250 MHz = 2 GHz = 12.7 - 10.7 GHz",
+        "1000 carriers x 287 symbols x 2 bits x 750 = 430.5 Mbit/s",
+        "750 frames / 30 = 25 frames per second, one every 40 ms"
+      ],
+      "quirks": [
+        {
+          "text": "SpaceX did not reveal the signal, so a team in Texas decoded it from outside. To get a steady signal, they let a dish stream tennis videos of Rafael Nadal and listened with a second antenna.",
+          "ref": 74
+        },
+        {
+          "text": "When researchers mapped the eight channels, the two lowest were empty. The likely reason is polite: right below them, at 10.6 to 10.7 GHz, radio telescopes listen to the sky.",
+          "ref": 71
+        }
+      ]
+    },
+    {
+      "id": "gps",
+      "name": "GPS (L1 C/A)",
+      "short": "GPS",
+      "tech": "gps",
+      "since": 1978,
+      "sinceRef": 81,
+      "until": null,
+      "standard": "IS-GPS-200, L1 C/A",
+      "what": "Satellites that send only their time and place. A receiver compares four or more of them and knows where it is and what time it is.",
+      "use": "Navigation, and exact time for networks and servers",
+      "speed": {
+        "bps": 50,
+        "text": "50 bit/s for the message about orbit and clock. The code itself runs at 1.023 million steps per second.",
+        "ref": 76
+      },
+      "reach": {
+        "kind": "height",
+        "m": 20200000,
+        "text": "Height of the satellites above the ground, about 20,200 km.",
+        "ref": 77
+      },
+      "band": {
+        "lowHz": 1565190000,
+        "highHz": 1585650000,
+        "text": "20.46 MHz around 1575.42 MHz (L1). Everybody may listen; nobody may simply send here.",
+        "licensed": true,
+        "ref": 76,
+        "licensedRef": 72
+      },
+      "channel": {
+        "hz": 2000000,
+        "count": 1,
+        "text": "All satellites use the same frequency at the same time. 90 percent of the power is within 2 MHz.",
+        "ref": 78
+      },
+      "air": {
+        "pattern": "spread",
+        "numbers": {
+          "carrier": {
+            "value": 1575.42,
+            "unit": "MHz",
+            "says": "the middle of the signal, called L1",
+            "ref": 76
+          },
+          "chipRate": {
+            "value": 1.023,
+            "unit": "Mchip/s",
+            "says": "speed of the fast pattern",
+            "ref": 76
+          },
+          "chipsPerCode": {
+            "value": 1023,
+            "unit": "chips",
+            "says": "every satellite has its own pattern of this length",
+            "ref": 76
+          },
+          "codeLength": {
+            "value": 1,
+            "unit": "ms",
+            "says": "the pattern repeats after this time",
+            "ref": 76
+          },
+          "bitLength": {
+            "value": 20,
+            "unit": "ms",
+            "says": "one bit of the message, 20 repeats of the pattern (calculated)",
+            "ref": 76
+          },
+          "mainWidth": {
+            "value": 2,
+            "unit": "MHz",
+            "says": "width of the main hump of the signal",
+            "ref": 78
+          },
+          "signal": {
+            "value": -130,
+            "unit": "dBm",
+            "says": "power at the antenna on the ground",
+            "ref": 78
+          },
+          "noise": {
+            "value": -111,
+            "unit": "dBm",
+            "says": "natural noise in the same 2 MHz",
+            "ref": 78
+          }
+        },
+        "says": "You see nothing but noise. The signal is always there, under it. Only a receiver that knows the code of a satellite can pull it out.",
+        "ref": 78
+      },
+      "power": {
+        "dbm": 53.8,
+        "text": "240 W, the total of one Block IIF satellite over all its signals. Other types have 50 to 300 W.",
+        "ref": 79
+      },
+      "turns": "Nobody waits. All satellites send all the time, and each has its own code.",
+      "check": [
+        "1023 chips / 1.023 Mchip/s = 1 ms",
+        "1 bit / 50 bit/s = 20 ms = 20 repeats of the code",
+        "-130 dBm - (-111 dBm) = -19 dB, about 80 times weaker than the noise",
+        "1575.42 MHz - 10.23 MHz = 1565.19 MHz and + 10.23 MHz = 1585.65 MHz",
+        "20,200 km / speed of light = 67 ms to the point right below",
+        "10 x log10(240,000 mW) = 53.8 dBm"
+      ],
+      "quirks": [
+        {
+          "text": "The signal arrives about 80 times weaker than the natural noise in the same band. The receiver finds it only because it knows the pattern of the satellite in advance and adds up many repeats.",
+          "ref": 78
+        },
+        {
+          "text": "GPS counts weeks with only 10 bits. After week 1,023 the counter falls back to zero, every 19.7 years. This happened in August 1999 and on April 6, 2019, and on that day many devices that were not prepared had problems.",
+          "ref": 80
+        }
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "title": "NFC Technology",
+      "publisher": "NFC Forum",
+      "url": "https://nfc-forum.org/learn/nfc-technology/",
+      "licence": null
+    },
+    {
+      "title": "47 CFR 15.225: Operation within the band 13.110-14.010 MHz",
+      "publisher": "US Code of Federal Regulations, copy of Cornell Legal Information Institute",
+      "url": "https://www.law.cornell.edu/cfr/text/47/15.225",
+      "licence": null
+    },
+    {
+      "title": "Standard ECMA-340: Near Field Communication Interface and Protocol (NFCIP-1), 3rd edition",
+      "publisher": "Ecma International",
+      "url": "https://ecma-international.org/wp-content/uploads/ECMA-340_3rd_edition_june_2013.pdf",
+      "licence": null
+    },
+    {
+      "title": "Understanding the Requirements of ISO/IEC 14443 for Type B Proximity Contactless Identification Cards (application note 2056)",
+      "publisher": "Atmel, now Microchip",
+      "url": "https://ww1.microchip.com/downloads/en/devicedoc/doc2056.pdf",
+      "licence": null
+    },
+    {
+      "title": "Battery powered tags for ISO/IEC 14443, actively emulating load modulation (Klaus Finkenzeller, 2011)",
+      "publisher": "RFID Handbook",
+      "url": "http://www.rfid-handbook.de/downloads/Active-load-modulation_Finkenzeller_20110413_final.pdf",
+      "licence": null
+    },
+    {
+      "title": "Inside NFC Release 15: Why Extended Range Is So Significant",
+      "publisher": "NFC Forum",
+      "url": "https://nfc-forum.org/news/2025-09-inside-nfc-release-15-why-extended-range-is-so-significant-from-those-that-developed-it/",
+      "licence": null
+    },
+    {
+      "title": "ECMA-340 (standard page with the archive of editions)",
+      "publisher": "Ecma International",
+      "url": "https://ecma-international.org/publications-and-standards/standards/ecma-340/",
+      "licence": null
+    },
+    {
+      "title": "Wireless Broadband Alliance Wi-Fi 7 Trials Showcase 2.5x Performance Leap for Cloud Gaming and Connected Homes (press release, September 18, 2025)",
+      "publisher": "Wireless Broadband Alliance",
+      "url": "https://wballiance.com/wireless-broadband-alliance-wi-fi-7-trials-showcase-2-5x-performance-leap-for-cloud-gaming-and-connected-homes-with-4-2-gbps-bi-directional-throughput/",
+      "licence": null
+    },
+    {
+      "title": "47 CFR 15.407: General technical requirements for U-NII devices",
+      "publisher": "US Code of Federal Regulations, copy of Cornell Legal Information Institute",
+      "url": "https://www.law.cornell.edu/cfr/text/47/15.407",
+      "licence": null
+    },
+    {
+      "title": "Wi-Fi 7 and Beyond: From High Throughput Connectivity to Ultra-Reliable Wi-Fi 8 (e-book)",
+      "publisher": "everything RF, with Rohde & Schwarz and others",
+      "url": "https://cdn.everythingrf.com/wpfiles/wi_fi_7_and_beyond_from_high_throughput_connectivity_to_ultra_reliable_wi_fi_8_639045675002972458.pdf",
+      "licence": null
+    },
+    {
+      "title": "Hints for IEEE 802.11be EVM Measurements (application note 1EF114)",
+      "publisher": "Rohde & Schwarz",
+      "url": "https://cdn.rohde-schwarz.com.cn/pws/dl_downloads/dl_application/application_notes/1ef114/1EF114_1e_802_11be_EVM.pdf",
+      "licence": null
+    },
+    {
+      "title": "WLAN 802.11be",
+      "publisher": "ShareTechnote",
+      "url": "https://www.sharetechnote.com/html/WLAN_802_11be.html",
+      "licence": null
+    },
+    {
+      "title": "Spatial Reuse in IEEE 802.11ax WLANs",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/pdf/1907.04141",
+      "licence": null
+    },
+    {
+      "title": "IEEE 802.11be Network Throughput Optimization with Multi-Link Operation and AP Controller",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/pdf/2312.00345",
+      "licence": null
+    },
+    {
+      "title": "Wi-Fi: Twenty-Five Years and Counting (arXiv 2507.09613)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/pdf/2507.09613",
+      "licence": null
+    },
+    {
+      "title": "EPC Radio-Frequency Identity Generation-2 UHF RFID Standard, release 3.0.1",
+      "publisher": "GS1",
+      "url": "https://ref.gs1.org/standards/gen2/3.0.1/",
+      "licence": null
+    },
+    {
+      "title": "FAQs",
+      "publisher": "RAIN Alliance",
+      "url": "https://therainalliance.org/faqs/",
+      "licence": null
+    },
+    {
+      "title": "47 CFR 15.247: Operation within the bands 902-928 MHz, 2400-2483.5 MHz, and 5725-5850 MHz",
+      "publisher": "US Code of Federal Regulations, copy of Cornell Legal Information Institute",
+      "url": "https://www.law.cornell.edu/cfr/text/47/15.247",
+      "licence": null
+    },
+    {
+      "title": "An Empirical Study of UHF RFID Performance (Buettner and Wetherall, MobiCom 2008)",
+      "publisher": "University of Washington, copy at Worcester Polytechnic Institute",
+      "url": "http://web.cs.wpi.edu/~rek/Adv_Nets/Fall2011/Papers/RFID-MobiCom08.pdf",
+      "licence": null
+    },
+    {
+      "title": "RFID Systems: Types and How They Work",
+      "publisher": "Impinj",
+      "url": "https://www.impinj.com/products/technology/how-can-rfid-systems-be-categorized",
+      "licence": null
+    },
+    {
+      "title": "Bluetooth High Data Throughput technical overview (November 3, 2026)",
+      "publisher": "Bluetooth SIG",
+      "url": "https://www.bluetooth.com/bluetooth-high-data-throughput-technical-overview/",
+      "licence": null
+    },
+    {
+      "title": "Characterising and mitigating Bluetooth and WiFi radio frequency interference at the Parkes Observatory",
+      "publisher": "Publications of the Astronomical Society of Australia, arXiv",
+      "url": "https://arxiv.org/pdf/2605.30761",
+      "licence": null
+    },
+    {
+      "title": "Bluetooth Core Specification 6.2, Low Energy Controller: Radio Physical Layer Specification",
+      "publisher": "Bluetooth SIG",
+      "url": "https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-62/out/en/low-energy-controller/radio-physical-layer-specification.html",
+      "licence": null
+    },
+    {
+      "title": "Bluetooth Technology Overview",
+      "publisher": "Bluetooth SIG",
+      "url": "https://www.bluetooth.com/learn-about-bluetooth/tech-overview/",
+      "licence": null
+    },
+    {
+      "title": "The Bluetooth Low Energy Primer, version 1.2.0",
+      "publisher": "Bluetooth SIG",
+      "url": "https://www.bluetooth.com/wp-content/uploads/2022/05/the-bluetooth-le-primer-v1.2.0.pdf",
+      "licence": null
+    },
+    {
+      "title": "Bluetooth Core Specification 6.2, Low Energy Controller: Link Layer Specification",
+      "publisher": "Bluetooth SIG",
+      "url": "https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-62/out/en/low-energy-controller/link-layer-specification.html",
+      "licence": null
+    },
+    {
+      "title": "Bluetooth formally adopts low power standard (July 7, 2010)",
+      "publisher": "The Register",
+      "url": "https://www.theregister.co.uk/2010/07/07/bluetooth_standard",
+      "licence": null
+    },
+    {
+      "title": "WLAN, part 3 (course S-72.3240, Wireless Personal, Local, Metropolitan, and Wide Area Networks)",
+      "publisher": "Helsinki University of Technology",
+      "url": "http://www.comlab.hut.fi/studies/3240/luentokalvot/5_wlan3.pdf",
+      "licence": null
+    },
+    {
+      "title": "Apple introduces a portable iMac (July 21, 1999)",
+      "publisher": "Forbes",
+      "url": "https://www.forbes.com/1999/07/21/mu4.html",
+      "licence": null
+    },
+    {
+      "title": "Performance Anomaly of 802.11b (Heusse and others, INFOCOM 2003)",
+      "publisher": "IEEE INFOCOM",
+      "url": "https://infocom2003.ieee-infocom.org/papers/21_01.PDF",
+      "licence": null
+    },
+    {
+      "title": "Channel selection in 2.4 GHz ISM band for IEEE 802.15.4 networks (Đurašević and Pešović, ICEST 2019)",
+      "publisher": "University of Kragujevac",
+      "url": "https://scidar.kg.ac.rs/bitstream/123456789/17560/1/ICEST2019_5.pdf",
+      "licence": null
+    },
+    {
+      "title": "The Evolution of Wi-Fi Technology and Standards",
+      "publisher": "IEEE Standards Association",
+      "url": "https://standards.ieee.org/beyond-standards/the-evolution-of-wi-fi-technology-and-standards/",
+      "licence": null
+    },
+    {
+      "title": "CC2420: 2.4 GHz IEEE 802.15.4 / ZigBee-ready RF Transceiver, data sheet",
+      "publisher": "Texas Instruments",
+      "url": "https://www.ti.com/lit/ds/symlink/cc2420.pdf",
+      "licence": null
+    },
+    {
+      "title": "Mars Helicopter Technology Demonstrator (Balaram and others, AIAA 2018)",
+      "publisher": "NASA Ames Research Center",
+      "url": "https://rotorcraft.arc.nasa.gov/Publications/files/Balaram_AIAA2018_0023.pdf",
+      "licence": null
+    },
+    {
+      "title": "802.15.4 HRP UWB Setup (N7610 help)",
+      "publisher": "Keysight",
+      "url": "https://helpfiles.keysight.com/csg/n7610/Content/Main/Setup%20802.15.4%20HRP%20UWB.htm",
+      "licence": null
+    },
+    {
+      "title": "FiRa UWB Technical FAQ",
+      "publisher": "FiRa Consortium",
+      "url": "https://www.firaconsortium.org/resource-hub/technical-faq",
+      "licence": null
+    },
+    {
+      "title": "47 CFR 15.519: Technical requirements for hand held UWB systems",
+      "publisher": "US Code of Federal Regulations, copy of Cornell Legal Information Institute",
+      "url": "https://www.law.cornell.edu/cfr/text/47/15.519",
+      "licence": null
+    },
+    {
+      "title": "An Overview of UWB Standards and Organizations (IEEE 802.15.4, FiRa, Apple): Interoperability Aspects and Future Research Directions",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/pdf/2202.02190",
+      "licence": null
+    },
+    {
+      "title": "DW3000 data sheet",
+      "publisher": "Qorvo, copy at Farnell",
+      "url": "https://www.farnell.com/datasheets/4509031.pdf",
+      "licence": null
+    },
+    {
+      "title": "High rate pulse ultrawideband physical layer testing and certification (white paper)",
+      "publisher": "Rohde & Schwarz, copy at everything RF",
+      "url": "https://cdn.everythingrf.com/live/High_rate_pulse_UWB_physical_layer_testing_and_certification_wp_en_3609_6841_52_v0100_637768106125596000.pdf",
+      "licence": null
+    },
+    {
+      "title": "Memorandum Opinion and Order FCC 03-28: Certification of a Time Domain UWB Transmitter (2003)",
+      "publisher": "US Federal Communications Commission",
+      "url": "https://docs.fcc.gov/public/attachments/FCC-03-28A1.pdf",
+      "licence": null
+    },
+    {
+      "title": "Ghost Peak: Practical Distance Reduction Attacks Against HRP UWB Ranging (arXiv 2111.05313)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/pdf/2111.05313",
+      "licence": null
+    },
+    {
+      "title": "Ericsson researchers top 4.3Gbps downlink on 5G millimeter wave (press release, February 12, 2020)",
+      "publisher": "Ericsson, copy at Telecom Ramblings",
+      "url": "https://newswire.telecomramblings.com/2020/02/ericsson-researchers-top-4-3gbps-downlink-on-5g-millimeter-wave/",
+      "licence": null
+    },
+    {
+      "title": "Millimeter Wave Cellular: A road to 5G (T. S. Rappaport, ICC 2013 plenary)",
+      "publisher": "NYU Wireless and IEEE ICC",
+      "url": "https://icc2013.ieee-icc.org/Rappaport_icc%202013%20mmwave%20plenary%20presentation.pdf",
+      "licence": null
+    },
+    {
+      "title": "TS 138 104: 5G NR base station radio transmission and reception",
+      "publisher": "ETSI and 3GPP",
+      "url": "https://www.etsi.org/deliver/etsi_ts/138100_138199/138104/19.06.00_60/ts_138104v190600p.pdf",
+      "licence": null
+    },
+    {
+      "title": "TS 138 211: 5G NR physical channels and modulation",
+      "publisher": "ETSI and 3GPP",
+      "url": "https://www.etsi.org/deliver/etsi_ts/138200_138299/138211/19.05.00_60/ts_138211v190500p.pdf",
+      "licence": null
+    },
+    {
+      "title": "TS 138 213: 5G NR physical layer procedures for control",
+      "publisher": "ETSI and 3GPP",
+      "url": "https://www.etsi.org/deliver/etsi_ts/138200_138299/138213/19.05.00_60/ts_138213v190500p.pdf",
+      "licence": null
+    },
+    {
+      "title": "TS 138 101-2: 5G NR phones, frequency range 2",
+      "publisher": "ETSI and 3GPP",
+      "url": "https://www.etsi.org/deliver/etsi_ts/138100_138199/13810102/19.05.00_60/ts_13810102v190500p.pdf",
+      "licence": null
+    },
+    {
+      "title": "Hand and Body Blockage Measurements with Form-Factor User Equipment at 28 GHz (arXiv 1912.03717)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/pdf/1912.03717",
+      "licence": null
+    },
+    {
+      "title": "Samsung Electronics Reaches Top Speeds Over 10km Distance for 5G mmWave in Australia",
+      "publisher": "Samsung",
+      "url": "https://www.samsung.com/global/business/networks/insights/press-release/1104-samsung-electronics-reaches-top-speeds-over-10km-distance-for-5g-mmwave-in-australia/",
+      "licence": null
+    },
+    {
+      "title": "Verizon switches on 5G network in two cities (April 3, 2019)",
+      "publisher": "Android Police",
+      "url": "https://www.androidpolice.com/2019/04/03/verizon-switches-on-5g-network-in-two-cities-makes-dubious-first-5g-smartphone-claim/",
+      "licence": null
+    },
+    {
+      "title": "5G NR throughput calculation",
+      "publisher": "CafeTele",
+      "url": "https://www.cafetele.com/articles/article-5g-nr-throughput-calculation.html",
+      "licence": null
+    },
+    {
+      "title": "5G Network Planning Using Macrocell and Piccocell Technology",
+      "publisher": "Jurnal Nasional Teknik Elektro dan Teknologi Informasi, Universitas Gadjah Mada",
+      "url": "https://journal.ugm.ac.id/v3/JNTETI/article/download/16830/5764/",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "title": "TS 138 101-1: 5G NR phones, frequency range 1",
+      "publisher": "ETSI and 3GPP",
+      "url": "https://www.etsi.org/deliver/etsi_ts/138100_138199/13810101/19.05.00_60/ts_13810101v190500p.pdf",
+      "licence": null
+    },
+    {
+      "title": "TS 138 133: 5G NR requirements for support of radio resource management",
+      "publisher": "ETSI and 3GPP",
+      "url": "https://www.etsi.org/deliver/etsi_ts/138100_138199/138133/19.05.00_60/ts_138133v190500p.pdf",
+      "licence": null
+    },
+    {
+      "title": "5G and Aviation Safety",
+      "publisher": "US Federal Aviation Administration",
+      "url": "https://www.faa.gov/5g",
+      "licence": null
+    },
+    {
+      "title": "Samsung Electronics supplies 53,000 5G base stations for Korean carriers (April 10, 2019)",
+      "publisher": "RCR Wireless News",
+      "url": "https://rcrwireless.com/20190410/5g/samsung-electronics-supplies-53000-5g-base-stations-korean-carriers",
+      "licence": null
+    },
+    {
+      "title": "TS 136 306: LTE radio access capabilities of phones",
+      "publisher": "ETSI and 3GPP",
+      "url": "https://www.etsi.org/deliver/etsi_ts/136300_136399/136306/19.03.00_60/ts_136306v190300p.pdf",
+      "licence": null
+    },
+    {
+      "title": "LTE Tutorial: Requirements for LTE",
+      "publisher": "Artiza Networks",
+      "url": "https://www.artizanetworks.com/resources/tutorials/req_lte.html",
+      "licence": null
+    },
+    {
+      "title": "TS 136 101: LTE radio transmission and reception of phones",
+      "publisher": "ETSI and 3GPP",
+      "url": "https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/18.05.00_60/ts_136101v180500p.pdf",
+      "licence": null
+    },
+    {
+      "title": "TS 136 211: LTE physical channels and modulation",
+      "publisher": "ETSI and 3GPP",
+      "url": "https://www.etsi.org/deliver/etsi_ts/136200_136299/136211/19.03.00_60/ts_136211v190300p.pdf",
+      "licence": null
+    },
+    {
+      "title": "TeliaSonera launches first commercial LTE services (December 14, 2009)",
+      "publisher": "Computerworld",
+      "url": "https://www.computerworld.com/article/1462053/teliasonera-launches-first-commercial-lte-services.html",
+      "licence": null
+    },
+    {
+      "title": "RP002-1.0.3 LoRaWAN Regional Parameters",
+      "publisher": "LoRa Alliance",
+      "url": "https://lora-alliance.org/wp-content/uploads/2021/05/RP002-1.0.3-FINAL-1.pdf",
+      "licence": null
+    },
+    {
+      "title": "LoRa and LoRaWAN (application note AN1200.86)",
+      "publisher": "Semtech",
+      "url": "https://www.semtech.com/uploads/technology/LoRa/lora-and-lorawan.pdf",
+      "licence": null
+    },
+    {
+      "title": "SX1276/77/78/79 data sheet",
+      "publisher": "Semtech, copy at Adafruit",
+      "url": "https://cdn-shop.adafruit.com/product-files/3179/sx1276_77_78_79.pdf",
+      "licence": null
+    },
+    {
+      "title": "Data-driven classification of low-power communication signals by an unauthenticated user using a software-defined radio",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/pdf/2309.04088",
+      "licence": null
+    },
+    {
+      "title": "Duty Cycle",
+      "publisher": "The Things Network",
+      "url": "https://www.thethingsnetwork.org/docs/lorawan/duty-cycle/",
+      "licence": null
+    },
+    {
+      "title": "New LoRa world record: 1336 km / 830 mi",
+      "publisher": "The Things Network",
+      "url": "https://www.thethingsnetwork.org/article/new-lora-world-record-1336-km-830-mi",
+      "licence": null
+    },
+    {
+      "title": "What are LoRa and LoRaWAN?",
+      "publisher": "The Things Network",
+      "url": "https://www.thethingsnetwork.org/docs/lorawan/what-is-lorawan/",
+      "licence": null
+    },
+    {
+      "title": "Inferring Starlink Physical Layer Transmission Rates Through Receiver Packet Timestamps",
+      "publisher": "Karlstad University",
+      "url": "https://kau.diva-portal.org/smash/get/diva2:1829570/FULLTEXT02.pdf",
+      "licence": null
+    },
+    {
+      "title": "Starlink to descend satellites for space safety (January 6, 2026)",
+      "publisher": "RCR Wireless News",
+      "url": "https://www.rcrwireless.com/20260106/networks/starlink-to-descend-satellites-for-space-safety",
+      "licence": null
+    },
+    {
+      "title": "Signal Structure of the Starlink Ku-Band Downlink (Humphreys and others, arXiv 2210.11578)",
+      "publisher": "University of Texas at Austin, arXiv",
+      "url": "https://arxiv.org/pdf/2210.11578",
+      "licence": null
+    },
+    {
+      "title": "47 CFR 15.205: Restricted bands of operation",
+      "publisher": "US Code of Federal Regulations, copy of Cornell Legal Information Institute",
+      "url": "https://www.law.cornell.edu/cfr/text/47/15.205",
+      "licence": null
+    },
+    {
+      "title": "Making Sense of Constellations: Methodologies for Understanding Starlink's Scheduling Algorithms",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/pdf/2307.00402",
+      "licence": null
+    },
+    {
+      "title": "Starlink signals can be reverse-engineered to work like GPS, whether SpaceX likes it or not",
+      "publisher": "MIT Technology Review",
+      "url": "https://www.technologyreview.com/2022/10/21/1062001/spacex-starlink-signals-reverse-engineered-gps/",
+      "licence": null
+    },
+    {
+      "title": "Starlink Progress Report 2025",
+      "publisher": "Starlink",
+      "url": "https://starlink.com/public-files/starlinkProgressReport_2025.pdf",
+      "licence": null
+    },
+    {
+      "title": "IS-GPS-200N: NAVSTAR GPS Space Segment and Navigation User Interfaces",
+      "publisher": "GPS.gov",
+      "url": "https://www.gps.gov/sites/default/files/2025-07/IS-GPS-200N.pdf",
+      "licence": null
+    },
+    {
+      "title": "Space Segment",
+      "publisher": "GPS.gov",
+      "url": "https://www.gps.gov/space-segment",
+      "licence": null
+    },
+    {
+      "title": "Low Power Global Navigation Satellite System (GNSS) Signal Detection and Processing (ION GPS 2000)",
+      "publisher": "Stanford University",
+      "url": "https://web.stanford.edu/group/scpnt/gpslab/pubs/papers/Akos_IONGPS_2000_LowPowerGNSS.pdf",
+      "licence": null
+    },
+    {
+      "title": "GPS and GLONASS Satellite Transmit Power: Update for IGS repro3",
+      "publisher": "German Aerospace Center (DLR)",
+      "url": "https://elib.dlr.de/129734/1/TX_Power_20191021.pdf",
+      "licence": null
+    },
+    {
+      "title": "GPS Week Number Rollover, April 2019",
+      "publisher": "GPS.gov",
+      "url": "https://archive.gps.gov/support/user/rollover/",
+      "licence": null
+    },
+    {
+      "title": "Global Positioning System History",
+      "publisher": "NASA",
+      "url": "https://www.nasa.gov/general/global-positioning-system-history/",
+      "licence": null
+    },
+    {
+      "title": "Determination of practical extremes of Bluetooth Low Energy: throughput, energy consumption and maximum range (white paper)",
+      "publisher": "Rutronik",
+      "url": "https://www.rutronik.com/fileadmin/Rutronik/Downloads/printmedia/products/06_wireless/bluetooth5.pdf",
+      "licence": null
+    },
+    {
+      "title": "XBee and XBee-PRO 802.15.4 OEM RF Modules, product manual",
+      "publisher": "Digi International, copy at SparkFun",
+      "url": "https://cdn.sparkfun.com/assets/4/9/0/0/f/XBee-Datasheet.pdf",
+      "licence": null
+    },
+    {
+      "title": "ORiNOCO Classic Gold PC Card, 802.11b (data sheet, 2003)",
+      "publisher": "Proxim, copy at Anixter",
+      "url": "https://objects.eanixter.com/PD010004.PDF",
+      "licence": null
+    }
+  ]
+}

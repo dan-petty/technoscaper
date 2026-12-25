@@ -1,0 +1,1313 @@
+{
+  "id": "cables",
+  "title": "Network cables",
+  "asOf": "2026-12-24",
+  "items": [
+    {
+      "id": "thick-coax",
+      "name": "Thick coax (10BASE5)",
+      "short": "Thick coax",
+      "tech": "ethernet",
+      "since": 1980,
+      "until": 2003,
+      "standard": "Ethernet 1.0 (1980), then IEEE 802.3 as 10BASE5",
+      "sinceRef": 0,
+      "untilRef": 1,
+      "what": "The cable of the first standard Ethernet, stiff and about 1 cm thick. One long cable passed through the building and all computers shared it.",
+      "use": "Obsolete. One maker still lists it; IEEE upkeep ended in 2003.",
+      "quirks": [
+        {
+          "text": "Installers called it the \"frozen yellow garden hose\". To add a computer, they closed a \"vampire\" clamp around it. A copper spike went through the thick jacket until it touched the copper core.",
+          "ref": 0
+        },
+        {
+          "text": "The jacket has a mark every 2.5 m, and computers may join only there. Each connection sends back a small echo. This spacing keeps the echoes from adding up to a big one.",
+          "ref": 2
+        }
+      ],
+      "speed": {
+        "bps": 10000000,
+        "text": "10 Mbit/s",
+        "ref": 3
+      },
+      "reach": {
+        "m": 500,
+        "text": "500 m",
+        "ref": 3
+      },
+      "build": {
+        "kind": "coax",
+        "count": 1,
+        "used": 1,
+        "shield": "foil and braid",
+        "outerMm": 10.3,
+        "layers": [
+          {
+            "name": "Copper wire",
+            "mm": 2.18
+          },
+          {
+            "name": "White plastic foam",
+            "mm": 6.17
+          },
+          {
+            "name": "Foil and braid, two of each",
+            "mm": null
+          },
+          {
+            "name": "Yellow PVC jacket",
+            "mm": 10.3
+          }
+        ],
+        "ref": 4
+      },
+      "plug": {
+        "id": "tap-n",
+        "name": "Vampire tap",
+        "note": "Clamp around the cable with a spike to the core. The cable ends have round N connectors with terminators.",
+        "ref": 0,
+        "endRef": 2
+      },
+      "code": {
+        "id": "manchester",
+        "name": "Manchester",
+        "levels": 2,
+        "baud": 20000000,
+        "lanes": 1,
+        "says": "Each bit has a jump in the middle: up for a 1, down for a 0. The jumps also keep both ends in step.",
+        "check": "20 MBd x 1 bit = 20 Mbit/s of half bits; two halves make one bit = 10 Mbit/s",
+        "ref": 2
+      },
+      "velocity": {
+        "c": 0.78,
+        "ref": 4
+      },
+      "untilNote": "This is the year in which IEEE stopped its upkeep, not the last day of use."
+    },
+    {
+      "id": "thin-coax",
+      "name": "Thin coax (10BASE2)",
+      "short": "Thin coax",
+      "tech": "ethernet",
+      "since": 1985,
+      "until": 2011,
+      "standard": "IEEE 802.3a, 10BASE2 (approved 1985)",
+      "sinceRef": 5,
+      "untilRef": 6,
+      "what": "A thinner, cheaper coax that ran from computer to computer. People could build a small network with it on their own.",
+      "use": "Obsolete. One maker still lists it; IEEE upkeep ended in 2011.",
+      "quirks": [
+        {
+          "text": "One poor end cap, one bad T piece or one fault in the wire stops the whole network, not only one computer. A university course calls it a \"troubleshooting nightmare\".",
+          "ref": 0
+        },
+        {
+          "text": "It was called \"Cheapernet\", because it was the low-cost version of Ethernet. The name is even in the title of a chip maker's guide from 1986.",
+          "ref": 7
+        }
+      ],
+      "speed": {
+        "bps": 10000000,
+        "text": "10 Mbit/s",
+        "ref": 3
+      },
+      "reach": {
+        "m": 185,
+        "text": "185 m",
+        "ref": 3
+      },
+      "build": {
+        "kind": "coax",
+        "count": 1,
+        "used": 1,
+        "shield": "foil and braid",
+        "outerMm": 4.7,
+        "layers": [
+          {
+            "name": "Tinned copper strands",
+            "mm": 0.94
+          },
+          {
+            "name": "White plastic foam",
+            "mm": 2.59
+          },
+          {
+            "name": "Foil and braid",
+            "mm": null
+          },
+          {
+            "name": "PVC jacket",
+            "mm": 4.7
+          }
+        ],
+        "ref": 8
+      },
+      "plug": {
+        "id": "bnc",
+        "name": "BNC plug with T piece",
+        "note": "Round metal plug on a T-shaped adapter at each computer. A 50 ohm cap closes each cable end.",
+        "ref": 9
+      },
+      "code": {
+        "id": "manchester",
+        "name": "Manchester",
+        "levels": 2,
+        "baud": 20000000,
+        "lanes": 1,
+        "says": "Each bit has a jump in the middle: up for a 1, down for a 0. The jumps also keep both ends in step.",
+        "check": "20 MBd x 1 bit = 20 Mbit/s of half bits; two halves make one bit = 10 Mbit/s",
+        "ref": 7
+      },
+      "velocity": {
+        "c": 0.8,
+        "ref": 8
+      },
+      "untilNote": "This is the year in which IEEE stopped its upkeep, not the last day of use."
+    },
+    {
+      "id": "cat-3",
+      "name": "Category 3 (10BASE-T)",
+      "short": "Cat 3",
+      "tech": "twisted-pair-ethernet",
+      "since": 1990,
+      "until": null,
+      "standard": "IEEE 802.3i, 10BASE-T (1990)",
+      "sinceRef": 5,
+      "what": "Four twisted pairs, close to telephone wire. Each computer got its own cable to a box in the middle, so one bad cable no longer stopped everybody.",
+      "use": "Old office walls and telephone lines.",
+      "quirks": [
+        {
+          "text": "A quiet 10BASE-T link still ticks. When there is no data, each end sends a pulse of about 100 ns every 16 ms. The other end uses the pulses to check that the cable is still connected.",
+          "ref": 10
+        },
+        {
+          "text": "A chip maker's guide says that Category 3 wire and copper telephone wire can take each other's place. So the office network could run on the kind of wire made for telephones.",
+          "ref": 11
+        }
+      ],
+      "speed": {
+        "bps": 10000000,
+        "text": "10 Mbit/s",
+        "ref": 3
+      },
+      "reach": {
+        "m": 100,
+        "text": "100 m",
+        "ref": 3
+      },
+      "build": {
+        "kind": "pairs",
+        "count": 4,
+        "used": 2,
+        "shield": "none",
+        "outerMm": 4.29,
+        "layers": [
+          {
+            "name": "Copper wire, 24 AWG",
+            "mm": null
+          },
+          {
+            "name": "PVC insulation",
+            "mm": null
+          },
+          {
+            "name": "PVC jacket",
+            "mm": 4.29
+          }
+        ],
+        "ref": 12
+      },
+      "plug": {
+        "id": "rj45",
+        "name": "Clear RJ45 plug",
+        "note": "Small clear plastic block with eight gold contacts side by side at the tip and one springy locking tab.",
+        "ref": 13
+      },
+      "code": {
+        "id": "manchester",
+        "name": "Manchester",
+        "levels": 2,
+        "baud": 20000000,
+        "lanes": 1,
+        "says": "The same code as on coax. One pair sends and another pair receives, so the two directions do not share a wire.",
+        "check": "20 MBd x 1 bit = 20 Mbit/s of half bits; two halves make one bit = 10 Mbit/s",
+        "ref": 11
+      },
+      "velocity": {
+        "c": 0.68,
+        "ref": 12
+      }
+    },
+    {
+      "id": "cat-5",
+      "name": "Category 5 (100BASE-TX)",
+      "short": "Cat 5",
+      "tech": "twisted-pair-ethernet",
+      "since": 1995,
+      "until": null,
+      "standard": "IEEE 802.3u, 100BASE-TX (1995)",
+      "sinceRef": 5,
+      "what": "The cable of Fast Ethernet. It carries ten times more than 10BASE-T and still uses only two of its four pairs.",
+      "use": "Older offices and homes; simple devices with 100 Mbit/s ports.",
+      "quirks": [
+        {
+          "text": "The signal walks through three voltages in a loop: minus, zero, plus, zero. A full loop takes four steps, so its fastest wave is 31.25 MHz, a quarter of 125 MHz. Rules allow little power above about 30 MHz.",
+          "ref": 11
+        },
+        {
+          "text": "Two computers once needed a special crossover cable to talk directly. Newer ports try both ways around until a link appears. Only one of the two ends must know this trick.",
+          "ref": 11
+        }
+      ],
+      "speed": {
+        "bps": 100000000,
+        "text": "100 Mbit/s",
+        "ref": 3
+      },
+      "reach": {
+        "m": 100,
+        "text": "100 m",
+        "ref": 3
+      },
+      "build": {
+        "kind": "pairs",
+        "count": 4,
+        "used": 2,
+        "shield": "foil",
+        "outerMm": 6.6,
+        "layers": [
+          {
+            "name": "Copper wire, 24 AWG",
+            "mm": null
+          },
+          {
+            "name": "Polyolefin insulation",
+            "mm": null
+          },
+          {
+            "name": "Foil around all pairs",
+            "mm": null
+          },
+          {
+            "name": "PVC jacket",
+            "mm": 6.6
+          }
+        ],
+        "ref": 14,
+        "note": "This sample is a type with foil. Category 5 without a shield exists too.",
+        "noteRef": 11
+      },
+      "plug": {
+        "id": "rj45",
+        "name": "Clear RJ45 plug",
+        "note": "Small clear plastic block with eight gold contacts side by side at the tip and one springy locking tab.",
+        "ref": 13
+      },
+      "code": {
+        "id": "mlt3",
+        "name": "MLT-3",
+        "levels": 3,
+        "baud": 125000000,
+        "lanes": 1,
+        "says": "A 1 moves the voltage one step in the loop. A 0 leaves it where it is. Every 4 data bits travel as 5.",
+        "check": "1 pair x 125 MBd x 1 bit x 4/5 (4B/5B code) = 100 Mbit/s",
+        "ref": 11
+      },
+      "velocity": {
+        "c": 0.67,
+        "ref": 14
+      }
+    },
+    {
+      "id": "cat-5e",
+      "name": "Category 5e (1000BASE-T)",
+      "short": "Cat 5e",
+      "tech": "twisted-pair-ethernet",
+      "since": 1999,
+      "until": null,
+      "standard": "IEEE 802.3ab, 1000BASE-T (1999)",
+      "sinceRef": 5,
+      "what": "The common cable of homes and offices for gigabit Ethernet. All four pairs work, and each pair sends and receives at the same time.",
+      "use": "Homes and offices.",
+      "quirks": [
+        {
+          "text": "Many installers had connected only two of the four pairs, which was enough for 100 Mbit/s. Gigabit Ethernet needs all four, so all those plugs had to be done again.",
+          "ref": 0
+        },
+        {
+          "text": "The title of the gigabit standard from 1999 names plain Category 5, not 5e: \"1000 Mb/s Operation Over 4 Pair of Category 5 Balanced Copper Cabling\".",
+          "ref": 5
+        }
+      ],
+      "speed": {
+        "bps": 1000000000,
+        "text": "1 Gbit/s",
+        "ref": 15
+      },
+      "reach": {
+        "m": 100,
+        "text": "100 m",
+        "ref": 15
+      },
+      "build": {
+        "kind": "pairs",
+        "count": 4,
+        "used": 4,
+        "shield": "none",
+        "outerMm": 4.83,
+        "layers": [
+          {
+            "name": "Copper wire, 24 AWG",
+            "mm": null
+          },
+          {
+            "name": "Polyolefin insulation",
+            "mm": null
+          },
+          {
+            "name": "PVC jacket",
+            "mm": 4.83
+          }
+        ],
+        "ref": 16
+      },
+      "plug": {
+        "id": "rj45",
+        "name": "Clear RJ45 plug",
+        "note": "Small clear plastic block with eight gold contacts side by side at the tip and one springy locking tab.",
+        "ref": 13
+      },
+      "code": {
+        "id": "pam5",
+        "name": "PAM-5",
+        "levels": 5,
+        "baud": 125000000,
+        "lanes": 4,
+        "says": "Each pair shows one of five voltages. Four pairs together carry 8 bits per step, and the spare patterns help to repair errors.",
+        "check": "4 pairs x 125 MBd x 2 bit = 1 Gbit/s",
+        "ref": 15
+      },
+      "velocity": {
+        "c": 0.7,
+        "ref": 16
+      }
+    },
+    {
+      "id": "cat-6a",
+      "name": "Category 6A (10GBASE-T)",
+      "short": "Cat 6A",
+      "tech": "twisted-pair-ethernet",
+      "since": 2006,
+      "until": null,
+      "standard": "IEEE 802.3an, 10GBASE-T (2006)",
+      "sinceRef": 5,
+      "what": "A thicker cable that carries 10 gigabits per second over the full 100 m. In this one, a plastic cross holds the four pairs apart.",
+      "use": "New office buildings, Wi-Fi access points and server rooms.",
+      "quirks": [
+        {
+          "text": "The worst noise comes from the cables next to it, called alien crosstalk. The chip can cancel the noise of its own four pairs, but not this. So the cable itself had to get better.",
+          "ref": 17
+        },
+        {
+          "text": "Early chips for this speed needed a lot of power: close to 10 watts for one port. A gigabit chip of the same time used much less than 1 watt.",
+          "ref": 17
+        }
+      ],
+      "speed": {
+        "bps": 10000000000,
+        "text": "10 Gbit/s",
+        "ref": 17
+      },
+      "reach": {
+        "m": 100,
+        "text": "100 m",
+        "ref": 18
+      },
+      "build": {
+        "kind": "pairs",
+        "count": 4,
+        "used": 4,
+        "shield": "foil",
+        "outerMm": 7.62,
+        "layers": [
+          {
+            "name": "Copper wire, 23 AWG",
+            "mm": null
+          },
+          {
+            "name": "Polyolefin insulation",
+            "mm": null
+          },
+          {
+            "name": "Inner jacket around pairs and plastic cross",
+            "mm": 6.6
+          },
+          {
+            "name": "Foil around all pairs",
+            "mm": null
+          },
+          {
+            "name": "PVC jacket",
+            "mm": 7.62
+          }
+        ],
+        "ref": 19
+      },
+      "plug": {
+        "id": "rj45-shielded",
+        "name": "Shielded RJ45 plug",
+        "note": "Same shape as the clear plug, but in a full metal housing of zinc alloy, with gold-plated contacts.",
+        "ref": 20
+      },
+      "code": {
+        "id": "pam16",
+        "name": "PAM-16",
+        "levels": 16,
+        "baud": 800000000,
+        "lanes": 4,
+        "says": "Each pair shows one of 16 voltages, 800 million times a second. Part of the bits is only there to repair errors.",
+        "check": "4 pairs x 800 MBd x 3.125 data bit = 10 Gbit/s (3.5 bit with error correction)",
+        "ref": 17
+      },
+      "velocity": {
+        "c": 0.64,
+        "ref": 19
+      }
+    },
+    {
+      "id": "cat-8",
+      "name": "Category 8 (40GBASE-T)",
+      "short": "Cat 8",
+      "tech": "twisted-pair-ethernet",
+      "since": 2016,
+      "until": null,
+      "standard": "IEEE 802.3bq, 40GBASE-T (2016)",
+      "sinceRef": 21,
+      "what": "Twisted pairs with a lot of metal. Here each pair has its own foil and a copper braid covers all four. Made for short links between servers and switches.",
+      "use": "Short links in data centers.",
+      "quirks": [
+        {
+          "text": "This cable prints its own signal speed on the jacket. The text on one maker's Category 8 cable includes \"NVP=73%\": signals in it travel at 73% of the speed of light.",
+          "ref": 22
+        },
+        {
+          "text": "The test tools came long before the machines. In February 2017 a trade magazine reported testers that had been on sale for years, but no 40GBASE-T network equipment yet.",
+          "ref": 23
+        }
+      ],
+      "speed": {
+        "bps": 40000000000,
+        "text": "40 Gbit/s",
+        "ref": 24
+      },
+      "reach": {
+        "m": 30,
+        "text": "30 m",
+        "ref": 24
+      },
+      "build": {
+        "kind": "pairs",
+        "count": 4,
+        "used": 4,
+        "shield": "foil per pair and braid",
+        "outerMm": 8.5,
+        "layers": [
+          {
+            "name": "Copper wire, 22 AWG (at least)",
+            "mm": 0.64
+          },
+          {
+            "name": "Polyethylene insulation (at most)",
+            "mm": 1.7
+          },
+          {
+            "name": "Foil around each pair",
+            "mm": null
+          },
+          {
+            "name": "Copper braid around all pairs",
+            "mm": null
+          },
+          {
+            "name": "Halogen-free sheath",
+            "mm": 8.5
+          }
+        ],
+        "ref": 22
+      },
+      "plug": {
+        "id": "rj45-shielded",
+        "name": "Shielded RJ45 plug",
+        "note": "Same shape as an office plug, with a metal shield. The screen of the cable joins it at each end.",
+        "ref": 25
+      },
+      "code": {
+        "id": "pam16",
+        "name": "PAM-16",
+        "levels": 16,
+        "baud": 3200000000,
+        "lanes": 4,
+        "says": "The same 16 voltages as 10GBASE-T, but four times as fast. That is why the cable must be so short.",
+        "check": "4 pairs x 3,200 MBd x 3.125 data bit = 40 Gbit/s",
+        "ref": 26
+      },
+      "velocity": {
+        "c": 0.73,
+        "ref": 22
+      }
+    },
+    {
+      "id": "single-pair",
+      "name": "Single pair (10BASE-T1L)",
+      "short": "Single pair",
+      "tech": "twisted-pair-ethernet",
+      "since": 2019,
+      "until": null,
+      "standard": "IEEE 802.3cg, 10BASE-T1L (2019)",
+      "sinceRef": 27,
+      "what": "Ethernet on only two wires, made for sensors and machines and not for offices. Slow, but it reaches ten times as far as an office cable.",
+      "use": "Factories, elevators and building controls.",
+      "quirks": [
+        {
+          "text": "Two wires do everything. The same pair sends, receives and feeds the device at the far end, with up to 52 watts in the highest power class.",
+          "ref": 28
+        },
+        {
+          "text": "It runs at only 10 Mbit/s, although it is from 2019. It uses the low speed to go far: 1,000 m on one pair. Elevators are one of the uses that its makers named.",
+          "ref": 29
+        }
+      ],
+      "speed": {
+        "bps": 10000000,
+        "text": "10 Mbit/s",
+        "ref": 29
+      },
+      "reach": {
+        "m": 1000,
+        "text": "1,000 m",
+        "ref": 29
+      },
+      "build": {
+        "kind": "pair",
+        "count": 1,
+        "used": 1,
+        "shield": "foil and braid",
+        "outerMm": 8.0,
+        "layers": [
+          {
+            "name": "Copper wire, 18 AWG",
+            "mm": null
+          },
+          {
+            "name": "Foam insulation (at most)",
+            "mm": 2.6
+          },
+          {
+            "name": "Inner sheath around the pair",
+            "mm": 5.6
+          },
+          {
+            "name": "Foil, then copper braid",
+            "mm": null
+          },
+          {
+            "name": "Blue PVC sheath",
+            "mm": 8.0
+          }
+        ],
+        "ref": 30
+      },
+      "plug": {
+        "id": "spe",
+        "name": "IEC 63171-6 plug",
+        "note": "Small metal housing, about half an RJ45 in size, with two thin contacts side by side and a metal latch.",
+        "ref": 31
+      },
+      "code": {
+        "id": "pam3",
+        "name": "PAM-3",
+        "levels": 3,
+        "baud": 7500000,
+        "lanes": 1,
+        "says": "Three voltages. Every 4 bits become 3 steps. Both ends send at once on the same pair and cancel their own echo.",
+        "check": "1 pair x 7.5 MBd x 4/3 bit (4B3T code) = 10 Mbit/s",
+        "ref": 29
+      },
+      "velocity": {
+        "c": 0.68,
+        "ref": 30
+      }
+    },
+    {
+      "id": "twinax",
+      "name": "Copper twinax (1.6T DAC)",
+      "short": "Twinax",
+      "tech": null,
+      "since": 2026,
+      "until": null,
+      "standard": "IEEE 802.3dj, 1.6TBASE-CR8 (2026)",
+      "sinceRef": 32,
+      "what": "A bundle of 16 copper pairs with a plug fixed at each end. Eight pairs send and eight receive. Links a server to the switch in the same rack.",
+      "use": "Inside one rack of a data center, often for AI.",
+      "quirks": [
+        {
+          "text": "At this speed plain copper is almost too short to use. The standard aims at 1 m, but NVIDIA gives a maximum below 0.7 m. So all its copper cables of this generation contain active chips and reach 2.5 to 3 m.",
+          "ref": 33
+        },
+        {
+          "text": "Cable and plugs are one piece. The factory joins them and tests every one. A plain copper version without active chips uses almost no power.",
+          "ref": 34
+        }
+      ],
+      "speed": {
+        "bps": 1600000000000,
+        "text": "1.6 Tbit/s",
+        "ref": 32
+      },
+      "reach": {
+        "m": 1,
+        "text": "1 m",
+        "ref": 35,
+        "goalRef": 53
+      },
+      "build": {
+        "kind": "twinax",
+        "count": 16,
+        "used": 16,
+        "shield": "foil and braid",
+        "outerMm": 11.9,
+        "layers": [
+          {
+            "name": "Copper wire, 25 AWG",
+            "mm": null
+          },
+          {
+            "name": "Foam insulation",
+            "mm": null
+          },
+          {
+            "name": "Foil and braid",
+            "mm": null,
+            "ref": 36
+          },
+          {
+            "name": "Black plastic mesh jacket",
+            "mm": 11.9
+          }
+        ],
+        "ref": 34,
+        "shieldRef": 36
+      },
+      "plug": {
+        "id": "osfp",
+        "name": "OSFP plug",
+        "note": "Flat metal box, about 23 mm wide and 13 mm high, with a heat sink and a black pull tab.",
+        "ref": 37
+      },
+      "code": {
+        "id": "pam4",
+        "name": "PAM-4",
+        "levels": 4,
+        "baud": 106250000000,
+        "lanes": 8,
+        "says": "Four voltages carry 2 bits per step. Eight pairs work side by side in each direction, and some bits only repair errors.",
+        "check": "8 pairs x 106.25 GBd x 2 bit = 1.7 Tbit/s; x 514/544 x 256/257 (coding) = 1.6 Tbit/s",
+        "ref": 38
+      },
+      "velocity": null
+    },
+    {
+      "id": "multimode-fiber",
+      "name": "Multimode fiber (SR4)",
+      "short": "Multimode fiber",
+      "tech": "fiber-ethernet",
+      "since": 2015,
+      "until": null,
+      "standard": "IEEE 802.3bm, 100GBASE-SR4 (2015)",
+      "sinceRef": 39,
+      "what": "Glass with a wide core, for short links. This one sends on four fibers at the same time and receives on four others.",
+      "use": "Between the switches of one data center hall.",
+      "quirks": [
+        {
+          "text": "The common plug holds a row of 12 fibers, but this link needs only 8: four to send and four to receive. The four fibers in the middle stay dark.",
+          "ref": 54
+        },
+        {
+          "text": "Light takes many ways through this wide core, and some are longer. So the glass is made in layers that let light go faster near the edge. All rays then arrive almost together.",
+          "ref": 41
+        }
+      ],
+      "speed": {
+        "bps": 100000000000,
+        "text": "100 Gbit/s",
+        "ref": 39
+      },
+      "reach": {
+        "m": 100,
+        "text": "100 m on OM4",
+        "ref": 39
+      },
+      "build": {
+        "kind": "fiber",
+        "count": 12,
+        "used": 8,
+        "shield": "none",
+        "outerMm": 3.0,
+        "layers": [
+          {
+            "name": "Glass core",
+            "mm": 0.05
+          },
+          {
+            "name": "Glass cladding",
+            "mm": 0.125,
+            "ref": 42
+          },
+          {
+            "name": "Plastic coating",
+            "mm": 0.242,
+            "ref": 42
+          },
+          {
+            "name": "Aqua jacket around 12 fibers",
+            "mm": 3.0
+          }
+        ],
+        "ref": 43
+      },
+      "plug": {
+        "id": "mpo",
+        "name": "MPO plug",
+        "note": "Flat rectangular push-in plug. A row of 12 fiber ends in one block, with pins or holes beside them.",
+        "ref": 40
+      },
+      "code": {
+        "id": "nrz",
+        "name": "NRZ (bright or dim)",
+        "levels": 2,
+        "baud": 25781250000,
+        "lanes": 4,
+        "says": "Bright is 1, dim is 0. Four fibers each carry a quarter of the data at the same time.",
+        "check": "4 fibers x 25.78125 GBd x 1 bit = 103.125 Gbit/s; x 64/66 (coding) = 100 Gbit/s",
+        "ref": 54,
+        "nameRef": 55
+      },
+      "velocity": {
+        "c": 0.676,
+        "ref": 42,
+        "note": "1 / 1.480, the group index at 850 nm"
+      }
+    },
+    {
+      "id": "single-mode-fiber",
+      "name": "Single-mode fiber (LR4-6)",
+      "short": "Single-mode",
+      "tech": "fiber-ethernet",
+      "since": 2021,
+      "until": null,
+      "standard": "IEEE 802.3cu, 400GBASE-LR4-6 (2021)",
+      "sinceRef": 44,
+      "what": "Glass with a core so thin that light has only one way through it. One fiber sends and one receives, over kilometers.",
+      "use": "Between data center buildings and across a campus.",
+      "quirks": [
+        {
+          "text": "Four colors of laser light share one glass fiber, at 1271, 1291, 1311 and 1331 nm. Each color carries a quarter of the 400 Gbit/s.",
+          "ref": 44
+        },
+        {
+          "text": "The goal was 10 km. Then engineers proposed 6 km, because a shorter fiber blurs the light pulses less. The final name still shows it: the 6 in LR4-6.",
+          "ref": 45
+        }
+      ],
+      "speed": {
+        "bps": 400000000000,
+        "text": "400 Gbit/s",
+        "ref": 44
+      },
+      "reach": {
+        "m": 6000,
+        "text": "6 km",
+        "ref": 44
+      },
+      "build": {
+        "kind": "fiber",
+        "count": 2,
+        "used": 2,
+        "shield": "none",
+        "outerMm": 2.0,
+        "layers": [
+          {
+            "name": "Glass core",
+            "mm": 0.0082,
+            "ref": 46
+          },
+          {
+            "name": "Glass cladding",
+            "mm": 0.125,
+            "ref": 47
+          },
+          {
+            "name": "Plastic coating",
+            "mm": 0.242,
+            "ref": 47
+          },
+          {
+            "name": "Plastic buffer, blue or white",
+            "mm": null
+          },
+          {
+            "name": "Yellow jacket around each fiber",
+            "mm": 2.0
+          }
+        ],
+        "ref": 48,
+        "note": "Two round legs side by side, 2 mm x 4.45 mm together"
+      },
+      "plug": {
+        "id": "lc",
+        "name": "LC plug, pair",
+        "note": "Two small square plugs side by side. Each holds one ceramic pin, 1.25 mm thick, with the fiber inside.",
+        "ref": 49
+      },
+      "code": {
+        "id": "pam4",
+        "name": "PAM-4",
+        "levels": 4,
+        "baud": 53125000000,
+        "lanes": 4,
+        "says": "Four levels of brightness carry 2 bits per step. The four lanes are four colors in the same fiber.",
+        "check": "4 colors x 53.125 GBd x 2 bit = 425 Gbit/s; x 514/544 x 256/257 (coding) = 400 Gbit/s",
+        "ref": 44
+      },
+      "velocity": {
+        "c": 0.681,
+        "ref": 47,
+        "note": "1 / 1.4676, the group index at 1310 nm"
+      }
+    },
+    {
+      "id": "coherent",
+      "name": "Coherent optics (800ZR)",
+      "short": "Coherent",
+      "tech": "coherent-optics",
+      "since": 2024,
+      "until": null,
+      "standard": "OIF 800ZR (2024)",
+      "sinceRef": 50,
+      "what": "The same thin glass as single-mode fiber, but the receiver measures the light wave itself. One color carries 800 gigabits per second between two data centers.",
+      "use": "Links between data centers of one region.",
+      "quirks": [
+        {
+          "text": "The receiver may read about 2 of every 100 bits wrong, and the error correction can still repair them all. That is the limit in theory.",
+          "ref": 50
+        },
+        {
+          "text": "In a test in 2025, modules of eight makers were connected with each other. All eight could carry 800 Gbit/s, but three of the combinations still needed more work.",
+          "ref": 51
+        }
+      ],
+      "speed": {
+        "bps": 800000000000,
+        "text": "800 Gbit/s",
+        "ref": 50
+      },
+      "reach": {
+        "m": 120000,
+        "text": "120 km, amplified",
+        "ref": 50
+      },
+      "build": {
+        "kind": "fiber",
+        "count": 144,
+        "used": 2,
+        "shield": "none",
+        "outerMm": 15.8,
+        "layers": [
+          {
+            "name": "Glass core",
+            "mm": 0.0082,
+            "ref": 46
+          },
+          {
+            "name": "Glass cladding",
+            "mm": 0.125,
+            "ref": 47
+          },
+          {
+            "name": "Plastic coating",
+            "mm": 0.242,
+            "ref": 47
+          },
+          {
+            "name": "Tube with 12 fibers",
+            "mm": 2.5
+          },
+          {
+            "name": "Black outdoor jacket around 12 tubes",
+            "mm": 15.8
+          }
+        ],
+        "ref": 52
+      },
+      "plug": {
+        "id": "osfp",
+        "name": "OSFP module with LC sockets",
+        "note": "Flat metal box, about 23 mm wide and 13 mm high, with heat sink and two LC sockets in front.",
+        "ref": 37
+      },
+      "code": {
+        "id": "qam16-dp",
+        "name": "DP-16QAM",
+        "levels": 16,
+        "baud": 118203350603,
+        "lanes": 1,
+        "says": "Strength and phase of the light form 16 points. Two polarizations do this at the same time, so each step carries 8 bits.",
+        "check": "1 color x 118.2 GBd x 2 polarizations x 4 bit = 945.6 Gbit/s on the line, of which 800 are data",
+        "ref": 50
+      },
+      "velocity": {
+        "c": 0.681,
+        "ref": 47,
+        "note": "1 / 1.4682, the group index at 1550 nm"
+      }
+    }
+  ],
+  "refs": [
+    {
+      "title": "Lesson 12 (data communications course, Ethernet)",
+      "publisher": "Fort Hays State University",
+      "url": "https://kashaffer.infprojects.fhsu.edu/courses/datacom1/html/lesson_12.html",
+      "licence": null
+    },
+    {
+      "title": "IEEE 802.3 Revision Requests History (requests 1066 and 1098)",
+      "publisher": "IEEE 802.3 Working Group",
+      "url": "https://www.ieee802.org/3/maint/requests/revision_history.html",
+      "licence": null
+    },
+    {
+      "title": "The Ethernet: A Local Area Network, Data Link Layer and Physical Layer Specifications, Version 2.0 (1982)",
+      "publisher": "Digital Equipment Corporation, Intel and Xerox",
+      "url": "http://decnet.ipv7.net/docs/dundas/aa-k759b-tk.pdf",
+      "licence": null
+    },
+    {
+      "title": "IEEE 802.3 Ethernet (overview, January 2010)",
+      "publisher": "IEEE 802.3 Working Group",
+      "url": "https://www.ieee802.org/misc-docs/GlobeCom2009/IEEE_802d3_Law.pdf",
+      "licence": null
+    },
+    {
+      "title": "9880 Thicknet 10BASE5 cable, technical data",
+      "publisher": "Belden",
+      "url": "https://catalog.belden.com/techdata/EN/9880_techdata.pdf",
+      "licence": null
+    },
+    {
+      "title": "ISO/IEC/IEEE FDIS 8802-3:2020, Standard for Ethernet (sample pages with the list of amendments)",
+      "publisher": "ISO, IEC and IEEE, through iTeh Standards",
+      "url": "https://cdn.standards.iteh.ai/samples/78299/db8dbde7831148e5b207a4c61d34ad22/ISO-IEC-IEEE-FDIS-8802-3.pdf",
+      "licence": null
+    },
+    {
+      "title": "Lessons from Existing Multi-drop Networks (March 2017)",
+      "publisher": "IEEE 802.3, meeting documents",
+      "url": "https://www.ieee802.org/3/cg/public/Mar2017/carlson_3NGAUTO_02_0317.pdf",
+      "licence": null
+    },
+    {
+      "title": "AN-442: Ethernet/Cheapernet Physical Layer Made Easy with DP8391/92 (June 1986)",
+      "publisher": "National Semiconductor, copy at Bitsavers",
+      "url": "http://bitsavers.trailing-edge.com/components/national/_appNotes/AN-0442.pdf",
+      "licence": null
+    },
+    {
+      "title": "9907 Thinnet 10BASE2 cable, technical data",
+      "publisher": "Belden",
+      "url": "https://catalog.belden.com/techdata/EN/9907_techdata.pdf",
+      "licence": null
+    },
+    {
+      "title": "Thin Ethernet Basics (2001 school lab page)",
+      "publisher": "International Centre for Theoretical Physics (ICTP)",
+      "url": "http://wireless.ictp.it/school_2001/labo/cabling/THIN.HTM",
+      "licence": null
+    },
+    {
+      "title": "DP83848 PHYTER 10/100 Mb/s Ethernet transceiver, data sheet",
+      "publisher": "Texas Instruments",
+      "url": "https://www.ti.com/lit/ds/symlink/dp83848k.pdf",
+      "licence": null
+    },
+    {
+      "title": "AN1120: Ethernet Theory of Operation (2008)",
+      "publisher": "Microchip Technology",
+      "url": "https://ww1.microchip.com/downloads/en/Appnotes/01120a.pdf",
+      "licence": null
+    },
+    {
+      "title": "DIW4 Category 3 cable, technical data",
+      "publisher": "Belden",
+      "url": "https://catalog.belden.com/techdata/EN/DIW4_techdata.pdf",
+      "licence": null
+    },
+    {
+      "title": "Cat5e Unshielded RJ45 Connector",
+      "publisher": "HXPlug",
+      "url": "https://www.hxplug.com/cat5e-unshielded-rj45-connector-1/",
+      "licence": null
+    },
+    {
+      "title": "1624R Category 5 cable, technical data",
+      "publisher": "Belden",
+      "url": "https://catalog.belden.com/techdata/EN/1624R_techdata.pdf",
+      "licence": null
+    },
+    {
+      "title": "1000BASE-T: Duffer's Guide to Basics and Startup (July 1998)",
+      "publisher": "IEEE 802.3, meeting documents",
+      "url": "https://grouper.ieee.org/groups/802/3/minutes/july98/E2_0798.pdf",
+      "licence": null
+    },
+    {
+      "title": "1583A Category 5e cable, technical data",
+      "publisher": "Belden",
+      "url": "https://catalog.belden.com/techdata/EN/1583A_techdata.pdf",
+      "licence": null
+    },
+    {
+      "title": "10GBASE-T: 10 Gigabit Ethernet over Twisted-pair Copper (August 2007)",
+      "publisher": "Ethernet Alliance",
+      "url": "http://www.ethernetalliance.org/wp-content/uploads/2011/10/static_page_files_127_10GBASE_T2.pdf",
+      "licence": null
+    },
+    {
+      "title": "An Overview of 10GBASE-T (February 2006)",
+      "publisher": "Aquantia, at the Ethernet Alliance",
+      "url": "http://www.ethernetalliance.org/wp-content/uploads/2011/10/AN_OVERVIEW_OF_10GBASET.pdf",
+      "licence": null
+    },
+    {
+      "title": "10GX62F Category 6A cable, technical data",
+      "publisher": "Belden",
+      "url": "https://catalog.belden.com/techdata/EN/10GX62F_techdata.pdf",
+      "licence": null
+    },
+    {
+      "title": "CAT 6A Shielded Field Terminable Plug (90000006)",
+      "publisher": "Belden",
+      "url": "https://www.belden.com/products/connectors/copper-rj45-connectors/copper-rj45-plugs/90000006",
+      "licence": null
+    },
+    {
+      "title": "IEEE P802.3bq 25G/40GBASE-T Task Force (home page)",
+      "publisher": "IEEE 802.3 Working Group",
+      "url": "https://www.ieee802.org/3/bq/index.html",
+      "licence": null
+    },
+    {
+      "title": "R&Mfreenet S/FTP Cat.8.2/8.1 2000 MHz, data sheet",
+      "publisher": "Reichle & De-Massari (R&M)",
+      "url": "https://www.rdm.com/wp-content/uploads/2020/10/DATA_SH-C8-2-S-FTP-2000MHz-LSFRZH-GY-R833682-B.pdf",
+      "licence": null
+    },
+    {
+      "title": "The high-data-rate wait for Category 8 (February 1, 2017)",
+      "publisher": "Cabling Installation & Maintenance",
+      "url": "https://www.cablinginstall.com/connectivity/article/16467731/the-high-data-rate-wait-for-category-8",
+      "licence": null
+    },
+    {
+      "title": "Fact sheet: New networks need new categories (Category 8)",
+      "publisher": "Telegärtner",
+      "url": "https://www.telegaertner.com/fileadmin/user_upload/Wissensdatenbank/Fakten_zu_25_40GBase-T_und_Kategorie_8/FactSheet_Category8.pdf",
+      "licence": null
+    },
+    {
+      "title": "Overview Category 8 Cable Testing",
+      "publisher": "Fluke Networks",
+      "url": "https://www.flukenetworks.com/expertise/learn-about/category-8-cable-testing",
+      "licence": null
+    },
+    {
+      "title": "IEEE P802.3bq D3.0 25G/40GBASE-T Ethernet, initial sponsor ballot comments",
+      "publisher": "IEEE 802.3 Working Group",
+      "url": "https://www.ieee802.org/3/bq/comments/8023bq_d3p0_Clause_proposed.pdf",
+      "licence": null
+    },
+    {
+      "title": "IEEE P802.3cg 10 Mb/s Single Pair Ethernet Task Force (home page)",
+      "publisher": "IEEE 802.3 Working Group",
+      "url": "https://www.ieee802.org/3/cg/index.html",
+      "licence": null
+    },
+    {
+      "title": "Leveraging Single-Pair Ethernet in Building Automation (SNLA360, October 2020)",
+      "publisher": "Texas Instruments",
+      "url": "https://www.ti.com/lit/pdf/snla360",
+      "licence": null
+    },
+    {
+      "title": "IEEE P802.3cg 10 Mb/s Single Pair Ethernet: A guide (January 2019)",
+      "publisher": "IEEE 802.3, meeting documents",
+      "url": "https://www.ieee802.org/3/cg/public/Jan2019/Tutorial_cg_0119_final.pdf",
+      "licence": null
+    },
+    {
+      "title": "ETHERLINE T1L FC Y 1x2x18/1AWG, data sheet",
+      "publisher": "LAPP",
+      "url": "https://imager.lapp.com/e/lapp/dfux1RFMw3RFr3b8EFHMcQ~~/DB2170918EN.pdf",
+      "licence": null
+    },
+    {
+      "title": "Application note: Single Pair Ethernet, T1 Industrial Connectivity (July 2024)",
+      "publisher": "SPE Industrial Partner Network",
+      "url": "https://www.single-pair-ethernet.com/sites/default/files/2024-07/2024-07_SPE-AppNote_Connectivity_V11-EN.pdf",
+      "licence": null
+    },
+    {
+      "title": "IEEE 802.3dj-2026 Std Approved! (December 2026)",
+      "publisher": "IEEE 802.3 Working Group, mail archive",
+      "url": "https://www.ieee802.org/3/B400G/email/msg02026.html",
+      "licence": null
+    },
+    {
+      "title": "Optical Transceivers and Cables for AI Networking (LinkX)",
+      "publisher": "NVIDIA",
+      "url": "https://www.nvidia.com/en-us/networking/interconnect/",
+      "licence": null
+    },
+    {
+      "title": "Volex 1.6T OSFP1600 Passive DAC Cable, data sheet",
+      "publisher": "Volex",
+      "url": "https://www.volex.com/media/fyop0pca/volex-16t-osfp1600-passive-dac-data-sheet.pdf",
+      "licence": null
+    },
+    {
+      "title": "IEEE Approves 200G-per-Lane Signaling and 1.6 Terabit Ethernet (December 10, 2026)",
+      "publisher": "Converge Digest",
+      "url": "https://convergedigest.com/ieee-approves-802-3dj-2026-standard-for-200g-per-lane-signaling-and-1-6-terabit-ethernet/",
+      "licence": null
+    },
+    {
+      "title": "1.6T OSFP(FIN) to OSFP(FIN) Passive DAC",
+      "publisher": "Philisun",
+      "url": "https://www.philisun.com/products/1600g-osfp-fin-dac/",
+      "licence": null
+    },
+    {
+      "title": "OSFP Octal Small Form Factor Pluggable Module, specification Rev 5.22 (August 2025)",
+      "publisher": "OSFP MSA",
+      "url": "https://osfpmsa.org/assets/pdf/OSFP_Module_Specification_Rev5_22.pdf",
+      "licence": null
+    },
+    {
+      "title": "Baseline proposals for electrical interfaces at 200 Gb/s per lane (January 2024)",
+      "publisher": "IEEE P802.3dj, meeting documents",
+      "url": "https://www.ieee802.org/3/dj/public/24_01/ran_3dj_01a_2401.pdf",
+      "licence": null
+    },
+    {
+      "title": "100GBASE-SR4 Application Overview",
+      "publisher": "TIA Fiber Optics Tech Consortium",
+      "url": "https://www.tiafotc.org/ieee-802-3-ethernet-standards-update/multimode-standards-update/100gbase-sr4/",
+      "licence": null
+    },
+    {
+      "title": "MPO vs MTP Fiber Connectors Explained",
+      "publisher": "Fluke Networks",
+      "url": "https://www.flukenetworks.com/expertise/learn-about/multi-fiber-push-mpo-connectors",
+      "licence": null
+    },
+    {
+      "title": "The FOA Reference For Fiber Optics: Optical Fiber",
+      "publisher": "Fiber Optic Association",
+      "url": "https://www.thefoa.org/tech/ref/basic/fiber.html",
+      "licence": null
+    },
+    {
+      "title": "ClearCurve OM3/OM4 multimode optical fiber, product information (April 2009)",
+      "publisher": "Corning, copy at nex1.com.tw",
+      "url": "https://www.nex1.com.tw/databank/download/07/OM3_OM4.pdf",
+      "licence": null
+    },
+    {
+      "title": "MIC 250 Interconnect Cable, 3.0 mm, 12 fibers, OM4 (012TD8-31290-20)",
+      "publisher": "Corning",
+      "url": "https://ecatalog.corning.com/optical-communications/US/en/Fiber-Optic-Cables/Indoor/Indoor-Plenum-Cables/MIC%C2%AE-250-Interconnect-Cable,-3-0-mm,-Plenum/p/012TD8-31290-20",
+      "licence": null
+    },
+    {
+      "title": "400GBASE-LR4-6 Application Overview",
+      "publisher": "TIA Fiber Optics Tech Consortium",
+      "url": "https://www.tiafotc.org/ieee-802-3-ethernet-standards-update/singlemode-standards-update/400gbase-lr4-6/",
+      "licence": null
+    },
+    {
+      "title": "400GBASE-LR4 (6 km) Baseline Proposal (September 2019)",
+      "publisher": "IEEE P802.3cu, meeting documents",
+      "url": "https://www.ieee802.org/3/cu/public/Sept19/lewis_3cu_02a_0919.pdf",
+      "licence": null
+    },
+    {
+      "title": "SMF-28 Ultra 200 Optical Fiber, product information PI-1450 (September 2019)",
+      "publisher": "Corning, copy at Incab America",
+      "url": "https://incabamerica.com/wp-content/uploads/2020/08/Corning_Ultra_200.pdf",
+      "licence": null
+    },
+    {
+      "title": "SMF-28 Ultra Optical Fiber, product information PI-1424 (July 2025)",
+      "publisher": "Corning",
+      "url": "https://www.corning.com/media/worldwide/coc/documents/Fiber/product-information-sheets/PI-1424-AEN.pdf",
+      "licence": null
+    },
+    {
+      "title": "Zipcord Tight-Buffered Cable, Riser, 2 fibers, SMF-28 Ultra (002Z51-31331-24)",
+      "publisher": "Corning",
+      "url": "https://ecatalog.corning.com/optical-communications/US/en/Fiber-Optic-Cables/Indoor/Indoor-Riser-Cables/Zipcord-Tight-Buffered-Cable,-Riser/p/002Z51-31331-24?clear=true",
+      "licence": null
+    },
+    {
+      "title": "Fiber Optic Connector Identifier",
+      "publisher": "Fiber Optic Association",
+      "url": "https://www.thefoa.org/tech/connID.htm",
+      "licence": null
+    },
+    {
+      "title": "OIF-800ZR-01.0 Implementation Agreement (October 2024)",
+      "publisher": "OIF",
+      "url": "https://www.oiforum.com/wp-content/uploads/OIF-800ZR-01.0.pdf",
+      "licence": null
+    },
+    {
+      "title": "OIF 800ZR Interoperability White Paper, OFC 2025 Plugfest (April 2025)",
+      "publisher": "OIF",
+      "url": "https://www.oiforum.com/wp-content/uploads/OFC-2025-800ZR-Interop-White-Paper-4_17.pdf",
+      "licence": null
+    },
+    {
+      "title": "ALTOS Loose Tube, Gel-Free Cable, 144 fibers, SMF-28 Ultra (144ZU4-T4122D20)",
+      "publisher": "Corning",
+      "url": "https://ecatalog.corning.com/optical-communications/CALA/en/Fiber-Optic-Cables/Outdoor/Outdoor-Duct-Cables/ALTOS%C2%AE-Loose-Tube,-Gel-Free-Cable/p/144ZU4-T4122D20",
+      "licence": null
+    },
+    {
+      "title": "IEEE P802.3dj objectives (March 2024)",
+      "publisher": "IEEE 802.3 Working Group",
+      "url": "https://www.ieee802.org/3/dj/projdoc/objectives_P802d3dj_240314.pdf",
+      "licence": null
+    },
+    {
+      "title": "IEEE Draft P802.3bm/D3.2, Clause 95, 100GBASE-SR4 (August 2014)",
+      "publisher": "IEEE 802.3, meeting documents",
+      "url": "https://www.ieee802.org/3/bm/public/mmfadhoc/meetings/aug28_14/8023-95-SRS-revh-post.pdf",
+      "licence": null
+    },
+    {
+      "title": "Next-gen 200 and 400 Gb/s PHYs over Fewer MMF Pairs (September 2017)",
+      "publisher": "IEEE 802.3, meeting documents",
+      "url": "https://ieee802.org/3/ad_hoc/ngrates/public/calls/17_0907/lingle_nea_01_170907.pdf",
+      "licence": null
+    }
+  ]
+}

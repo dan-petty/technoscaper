@@ -28,7 +28,7 @@ export class Callouts {
   replan() { this.plan = true; }
   draw(area, still) {
     const E = this.eng, W = this.host.clientWidth, H = this.host.clientHeight, now = performance.now(); this.svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    const on = this.level !== 'off', full = this.level === 'full' && W > 620; this.svg.classList.toggle('short', !full); this.svg.style.display = on ? '' : 'none'; if (!on) return;
+    const on = this.level !== 'off', full = this.level === 'full' && W > 620 && (H > 260 || !this.items?.some(i => i.listed)); /* a row of names needs height; numbers do where a list beside the picture has the names */ this.svg.classList.toggle('short', !full); this.svg.style.display = on ? '' : 'none'; if (!on) return;
     for (const s of this.signs || []) lay(s, E);
     const P = []; for (const i of this.items) { const v = i.at(), p = v && (full || i.n != null) ? E.project(i.lead && !this.plan ? v.clone().add(i.lead) : v) : null; if (p && p.x > 0 && p.y > 0 && p.x < W && p.y < H) P.push({ i, p, v }); else i.g.style.display = i.halo.style.display = 'none'; }
     if (this.plan) { this.plan = false; this.since = now; this.place(P, area, W, H, full); } // the picture of this frame is on the canvas
@@ -80,7 +80,7 @@ function clearest(rgb, colors) {
 }
 /** A name that lies on the ground of the drawing, in the type of the page: sharp in every style. { text, at: () => Vector3 of the middle of its upper edge, right, down: directions in the world, w, h: the space it may fill, big: largest letter height }. */
 function sign(s, g) {
-  const t = el('text', { 'text-anchor': 'middle' }, g); let best;
+  const t = el('text', { 'text-anchor': 'middle', ...(s.bare && { class: 'bare' }) }, g); let best; // bare: beside the models, on the ground of the page
   for (const max of [30, 20, 15, 12, 9]) { const lines = wrap(s.text, max).split('\n'); t.replaceChildren(); lines.forEach((l, i) => { el('tspan', { x: 0, y: 14 + i * 18 }, t).textContent = l; }); const k = Math.min(s.big / 16, s.w / Math.max(1, t.getBBox().width), s.h / (lines.length * 18)); if (!best || k > best.k * 1.06) best = { k, lines }; }
   t.replaceChildren(); best.lines.forEach((l, i) => { el('tspan', { x: 0, y: 14 + i * 18 }, t).textContent = l; }); return { ...s, t, k: best.k, high: best.lines.length * 18, wide: t.getBBox().width };
 }
