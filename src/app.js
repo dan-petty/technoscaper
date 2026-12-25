@@ -77,7 +77,7 @@ const draw = (dt, now) => { app.content.tick?.(dt, eng.time); /* first: it can c
 /** Draw a new page to its end, labels included, so that nothing moves after it appears. */
 const settle = () => { for (let i = 0; i < 3; i++) { eng.inset = room(); eng.fit(); eng.touch(); calls.replan(); draw(0, true); if (!behind()) break; } eng.touch(); };
 /** Parts of the page that lie on the stage: labels keep clear of them. */
-const boxes = () => [...$('head').children, ...$('side').children, $('sources')].filter(e => e.offsetWidth).map(area).map(b => ({ x: b.x - 6, y: b.y - 4, w: b.w + 12, h: b.h + 8 }));
+const boxes = () => [...$('head').children, ...$('side').children, ...$('foot').children].filter(e => e.offsetWidth).map(area).map(b => ({ x: b.x - 6, y: b.y - 4, w: b.w + 12, h: b.h + 8 }));
 function refresh() {
   const items = app.content.callouts?.(app) || []; calls.set(items, app.content.signs?.(app), app.content.calm, app.content.words); eng.touch(); $('explode').disabled = !app.content.explode || !!app.content.whole;
   calls.list();
