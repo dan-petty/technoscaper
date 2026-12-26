@@ -1,0 +1,66 @@
+{
+ "id": "how-call",
+ "name": "A call from phone to phone",
+ "group": "protocols",
+ "asOf": "2026-12-26",
+ "what": "In a 4G or 5G network, a phone call is data like everything else. One system sets up the call and another one carries the voice. The picture shows two phones of the same operator in a 5G network.",
+ "text": [
+  "flowchart LR",
+  "  subgraph here [Where you are]",
+  "    pa[Your phone] <-->|radio| ma[Cell site]",
+  "  end",
+  "  subgraph core [Core network of the operator]",
+  "    upf[Voice and data gateway]",
+  "    amf[Phone locator]",
+  "  end",
+  "  subgraph ims [Call service, IMS]",
+  "    cscf[Call server] --> reg[Subscriber data]",
+  "  end",
+  "  subgraph there [Where your friend is]",
+  "    mb[Cell site] <-->|radio| pb[Phone of your friend]",
+  "  end",
+  "  ma <-->|voice| upf",
+  "  upf <-->|voice| mb",
+  "  upf -.->|call setup, SIP| cscf",
+  "  amf -.->|paging| mb"
+ ],
+ "draw": {"pa": "phone", "ma": "mast", "upf": "gateway", "amf": "map", "cscf": "switch", "reg": "database", "mb": "mast", "pb": "phone"},
+ "notes": {
+  "here": { "text": "Only the last part of the way is radio.", "ref": 0 },
+  "pa": { "text": "It turns speech into numbers. The method AMR, for example, works on pieces of 20 milliseconds.", "ref": 1 },
+  "ma": { "text": "In 5G, the radio station is called a gNB. It connects the phones around it to the core network.", "ref": 0 },
+  "core": { "text": "The middle of the network. One part carries the data, and other parts control it.", "ref": 0 },
+  "upf": { "text": "The User Plane Function (UPF). All packets of a phone go through it, for calls and for the web.", "ref": 2 },
+  "amf": { "text": "The Access and Mobility Management Function (AMF). It registers phones and calls them when they sleep.", "ref": 3 },
+  "ims": { "text": "The IP Multimedia Subsystem (IMS) makes calls out of data. It uses the Session Initiation Protocol (SIP), a standard of the Internet.", "ref": 4 },
+  "cscf": { "text": "It controls the calls of its users and sends each call request to the right place.", "ref": 4 },
+  "reg": { "text": "The database of all customers. It knows which call server is in charge of a phone.", "ref": 4 },
+  "there": { "text": "The same steps in the other direction.", "ref": 4 },
+  "mb": { "text": "It calls out for a sleeping phone and gives it a radio connection.", "ref": 5 },
+  "pb": { "text": "It rings, and it tells the other side so.", "ref": 6 }
+ },
+ "doors": { "pa": "assembly:phone", "ma": "assembly:cellmast", "upf": "diagram:aws-5g", "amf": "diagram:run-swisscom-5g", "mb": "tech:cellular-5g", "pb": "tech:smartphone", "cscf": "tech:digital-exchange" },
+ "how": [
+  { "text": "Your phone sends an invitation to the call server. It goes as normal data through the cell site and the gateway.", "ref": 4, "on": ["pa", "pa>ma", "ma", "ma>upf", "upf", "upf>cscf", "cscf"] },
+  { "text": "The call server asks the subscriber data where the other phone is registered.", "ref": 4, "on": ["cscf", "cscf>reg", "reg"] },
+  { "text": "The other phone sleeps to save power. The network sends a short radio call, which is named paging, and the phone wakes up.", "ref": 5, "on": ["amf", "amf>mb", "mb", "mb>pb", "pb"] },
+  { "text": "Both phones agree how to turn speech into numbers. The network reserves capacity for the call, and the other phone rings.", "ref": 4, "on": ["pb", "mb>pb", "upf>mb", "upf", "ma>upf", "pa>ma", "pa"] },
+  { "text": "Your friend answers. Now the voice packets go through the gateway. They take another way than the call setup and do not pass the call server.", "ref": 6, "on": ["pa", "pa>ma", "ma", "ma>upf", "upf", "upf>mb", "mb", "mb>pb", "pb"] },
+  { "text": "The network guarantees capacity for the voice. It plans at most about 100 milliseconds between the phone and the gateway.", "ref": 2, "on": ["ma>upf", "upf", "upf>mb"] }
+ ],
+ "quirks": [
+  { "text": "Your 5G phone may change to 4G when you make a call. If the 5G radio network does not support voice, it refuses the call and moves the phone to 4G. The name of this is EPS fallback.", "ref": 3 },
+  { "text": "A waiting phone is deaf most of the time. It listens only for a short moment in each cycle, and the network knows when. So the battery lasts longer, and a call still finds the phone.", "ref": 5 }
+ ],
+ "see": ["aws-5g", "run-swisscom-5g", "how-gps", "how-tcp"],
+ "tech": ["cellular-5g", "cellular-4g"],
+ "refs": [
+  { "title": "5G System Overview", "publisher": "3GPP", "url": "https://www.3gpp.org/technologies/5g-system-overview", "read": "2026-12-26" },
+  { "title": "RFC 4867: RTP Payload Format for the AMR and AMR-WB Audio Codecs", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc4867", "read": "2026-12-26" },
+  { "title": "TS 23.501: System architecture for the 5G System", "publisher": "3GPP, published by ETSI", "url": "https://www.etsi.org/deliver/etsi_ts/123500_123599/123501/18.05.00_60/ts_123501v180500p.pdf", "read": "2026-12-26" },
+  { "title": "TS 23.502: Procedures for the 5G System", "publisher": "3GPP, published by ETSI", "url": "https://www.etsi.org/deliver/etsi_ts/123500_123599/123502/18.05.00_60/ts_123502v180500p.pdf", "read": "2026-12-26" },
+  { "title": "TS 23.228: IP Multimedia Subsystem (IMS), Stage 2", "publisher": "3GPP, published by ETSI", "url": "https://www.etsi.org/deliver/etsi_ts/123200_123299/123228/18.05.00_60/ts_123228v180500p.pdf", "read": "2026-12-26" },
+  { "title": "TS 38.300: NR and NG-RAN Overall description, Stage 2", "publisher": "3GPP, published by ETSI", "url": "https://www.etsi.org/deliver/etsi_ts/138300_138399/138300/18.01.00_60/ts_138300v180100p.pdf", "read": "2026-12-26" },
+  { "title": "RFC 3261: SIP: Session Initiation Protocol", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc3261", "read": "2026-12-26" }
+ ]
+}

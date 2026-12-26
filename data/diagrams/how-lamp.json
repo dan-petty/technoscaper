@@ -1,0 +1,66 @@
+{
+ "id": "how-lamp",
+ "name": "A page from a LAMP server",
+ "group": "protocols",
+ "asOf": "2026-12-26",
+ "what": "LAMP stands for Linux, Apache, MySQL and PHP. Together, these four free programs make a web page at the moment when somebody asks for it. The picture follows one visit to a shop page on one server.",
+ "text": [
+  "flowchart LR",
+  "  subgraph visitor [Visitor]",
+  "    browser[Browser]",
+  "  end",
+  "  subgraph web [Linux server: web part]",
+  "    apache[Apache] -->|picture| files[Files on the disk]",
+  "    apache -->|name ends in .php| php[PHP script]",
+  "    php --> opc[Compiled scripts]",
+  "  end",
+  "  browser <-->|HTTP| apache",
+  "  subgraph data [Linux server: data part]",
+  "    db[MySQL or MariaDB] --> pool[Pages in memory]",
+  "    pool -->|if missing| tables[Tables on the disk]",
+  "  end",
+  "  php -->|SQL question| db"
+ ],
+ "draw": {"browser": "computer", "apache": "server", "files": "bucket", "php": "code", "opc": "cache", "db": "database", "pool": "chip", "tables": "drive"},
+ "notes": {
+  "visitor": { "text": "Anybody with a browser. The visitor cannot see which programs work on the server.", "ref": 0 },
+  "browser": { "text": "It asks for an address and gets HTML, the language of web pages.", "ref": 1 },
+  "web": { "text": "Linux is the operating system, the L in the name. PHP works on other systems, too, such as Windows and macOS.", "ref": 0 },
+  "apache": { "text": "The web server. It takes the request and turns the path of the address into a file on the disk.", "ref": 2 },
+  "files": { "text": "Pictures and style sheets. Apache sends them as they are, without PHP.", "ref": 3 },
+  "php": { "text": "HTML with small programs in it. PHP runs the programs and replaces them with their results.", "ref": 0 },
+  "opc": { "text": "OPcache keeps the scripts in memory in a form that is ready to run. PHP need not read them each time.", "ref": 4 },
+  "data": { "text": "A relational database: all data is in tables, and programs ask for it in the language SQL.", "ref": 5 },
+  "db": { "text": "It keeps products, users and texts in tables. MariaDB comes from the original developers of MySQL.", "ref": 5 },
+  "pool": { "text": "The parts of the tables that somebody used lately. An answer from memory is faster than one from the disk.", "ref": 6 },
+  "tables": { "text": "All the data. The database reads from here only what is not in memory.", "ref": 6 }
+ },
+ "doors": { "browser": "tech:world-wide-web", "apache": "tech:lamp-stack", "files": "diagram:cloud-cdn", "db": "diagram:how-database", "pool": "tech:relational-database", "tables": "assembly:harddisk", "php": "diagram:cloud-serverless" },
+ "how": [
+  { "text": "The browser asks for /shop.php. The request says all that the server must know, because HTTP itself has no memory of earlier requests.", "ref": 1, "on": ["browser", "browser>apache", "apache"] },
+  { "text": "Apache finds the file. The ending .php tells it that this is not a file to send, but a script for PHP.", "ref": 7, "on": ["apache", "apache>php", "php"] },
+  { "text": "PHP takes the compiled script from memory and runs it.", "ref": 4, "on": ["php", "php>opc", "opc"] },
+  { "text": "The script asks the database for the products, in the language SQL.", "ref": 5, "on": ["php", "php>db", "db"] },
+  { "text": "The database answers from memory if it can. If not, it reads the disk.", "ref": 6, "on": ["db", "db>pool", "pool", "pool>tables", "tables"] },
+  { "text": "PHP puts the products into the page. The visitor gets only the finished HTML.", "ref": 0, "on": ["php", "apache>php", "apache", "browser>apache", "browser"] },
+  { "text": "The page names pictures. The browser asks for each of them, and Apache sends the files without PHP.", "ref": 3, "on": ["browser", "browser>apache", "apache", "apache>files", "files"] }
+ ],
+ "quirks": [
+  { "text": "A visitor can write database commands into a form field. If the script pastes this text into its SQL question, the database carries them out. This attack is called SQL injection. The recommended protection is a prepared statement, in which the text can never become a command.", "ref": 8 },
+  { "text": "You change a script, but the page stays the same for a moment. With its default settings, OPcache looks for a new version only every two seconds.", "ref": 9 }
+ ],
+ "see": ["how-database", "how-dns", "cloud-cdn", "cloud-web-aws"],
+ "tech": ["lamp-stack", "world-wide-web", "relational-database"],
+ "refs": [
+  { "title": "Introduction", "publisher": "PHP Manual", "url": "https://www.php.net/manual/en/introduction.php", "read": "2026-12-26" },
+  { "title": "RFC 9110: HTTP Semantics", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc9110", "read": "2026-12-26" },
+  { "title": "Mapping URLs to Filesystem Locations", "publisher": "Apache HTTP Server", "url": "https://httpd.apache.org/docs/2.4/urlmapping.html", "read": "2026-12-26" },
+  { "title": "Apache's Handler Use", "publisher": "Apache HTTP Server", "url": "https://httpd.apache.org/docs/2.4/handler.html", "read": "2026-12-26" },
+  { "title": "OPcache", "publisher": "PHP", "url": "https://www.php.net/manual/en/book.opcache.php", "read": "2026-12-26" },
+  { "title": "About MariaDB Server", "publisher": "MariaDB Foundation", "url": "https://mariadb.org/about/", "read": "2026-12-26" },
+  { "title": "InnoDB Buffer Pool", "publisher": "MariaDB", "url": "https://mariadb.com/docs/server/server-usage/storage-engines/innodb/innodb-buffer-pool", "read": "2026-12-26" },
+  { "title": "Your first PHP-enabled page", "publisher": "PHP", "url": "https://www.php.net/manual/en/tutorial.firstpage.php", "read": "2026-12-26" },
+  { "title": "SQL Injection", "publisher": "PHP", "url": "https://www.php.net/manual/en/security.database.sql-injection.php", "read": "2026-12-26" },
+  { "title": "Runtime Configuration of OPcache", "publisher": "PHP", "url": "https://www.php.net/manual/en/opcache.configuration.php", "read": "2026-12-26" }
+ ]
+}

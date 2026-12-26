@@ -1,0 +1,65 @@
+{
+ "id": "how-tcp",
+ "name": "How TCP repairs a lossy network",
+ "group": "protocols",
+ "asOf": "2026-12-26",
+ "what": "The Internet Protocol may lose packets, double them or change their order. The Transmission Control Protocol (TCP) hides this. It numbers all data, asks for receipts and sends lost parts again, so that a program sees one clean stream. The picture shows one lost packet.",
+ "text": [
+  "flowchart LR",
+  "  subgraph sender [Your computer]",
+  "    app[Sending program] --> tcp1[TCP, sending side]",
+  "    tcp1 --> copy[Copies without a receipt]",
+  "    tcp1 --> timer[Timer]",
+  "    tcp1 --> cwnd[Congestion window]",
+  "  end",
+  "  subgraph net [The network]",
+  "    r1[Router] <--> r2[Router]",
+  "    r1 -.->|no room| lost[Lost packet]",
+  "  end",
+  "  tcp1 <-->|data and receipts| r1",
+  "  subgraph receiver [The server]",
+  "    tcp2[TCP, receiving side] --> gap[Data after the gap]",
+  "    tcp2 -->|in order| prog[Receiving program]",
+  "  end",
+  "  r2 <-->|data and receipts| tcp2"
+ ],
+ "draw": {"app": "computer", "tcp1": "chip", "copy": "layers", "timer": "clock", "cwnd": "gauge", "r1": "router", "r2": "router", "lost": "warning", "tcp2": "server", "gap": "puzzle", "prog": "document"},
+ "notes": {
+  "sender": { "text": "The side with the data. All the intelligence is in the two end points.", "ref": 0 },
+  "app": { "text": "It writes a stream of bytes and does not know about packets.", "ref": 0 },
+  "tcp1": { "text": "It cuts the stream into segments. Each byte has a sequence number.", "ref": 0 },
+  "copy": { "text": "Sent data stays here until its receipt arrives, because it may have to go again.", "ref": 0 },
+  "timer": { "text": "If no receipt comes in time, TCP sends the oldest segment again. The time follows the measured round trip.", "ref": 1 },
+  "cwnd": { "text": "A limit on data under way. It grows with each receipt and shrinks after a loss.", "ref": 2 },
+  "net": { "text": "The Internet Protocol gives no receipts and sends nothing again. It handles each packet alone.", "ref": 3 },
+  "r1": { "text": "It sends each packet one step closer to its destination address.", "ref": 3 },
+  "r2": { "text": "Another router on the way. The next packet can take a different way.", "ref": 3 },
+  "lost": { "text": "Packets vanish because of transmission errors or a full network. No router sends them again.", "ref": 0 },
+  "receiver": { "text": "The side that puts the stream together again.", "ref": 0 },
+  "tcp2": { "text": "Its receipt, called an ACK, names the next byte that it expects.", "ref": 0 },
+  "gap": { "text": "Segments that came after the lost one. They wait for the missing piece.", "ref": 2 },
+  "prog": { "text": "It reads all bytes once and in the right order. It never sees the loss.", "ref": 0 }
+ },
+ "doors": { "app": "assembly:towerpc", "tcp1": "tech:tcp-ip", "r1": "assembly:router", "r2": "tech:router", "tcp2": "assembly:server", "prog": "diagram:how-tls" },
+ "how": [
+  { "text": "The two sides open the connection with three messages. Each side tells the number at which its bytes start.", "ref": 0, "on": ["tcp1", "tcp1>r1", "r1>r2", "r2>tcp2", "tcp2"] },
+  { "text": "The sender sends several segments without a pause and keeps a copy of each. Its congestion window limits how many.", "ref": 2, "on": ["app", "app>tcp1", "tcp1", "tcp1>copy", "copy", "tcp1>cwnd", "cwnd", "tcp1>r1"] },
+  { "text": "One segment gets lost. The segments behind it arrive, and the receiver keeps them.", "ref": 2, "on": ["r1", "r1>lost", "lost", "r1>r2", "r2>tcp2", "tcp2>gap", "gap"] },
+  { "text": "For each of them, the receiver sends the same receipt again: \"I still wait for this byte.\"", "ref": 2, "on": ["tcp2", "r2>tcp2", "r1>r2", "tcp1>r1"] },
+  { "text": "After three of these repeated receipts, the sender does not wait for its timer. It sends the missing segment at once.", "ref": 2, "on": ["tcp1", "copy", "tcp1>r1", "r1>r2", "r2>tcp2"] },
+  { "text": "The gap closes, and the receiving program gets all the data in order. The sender goes on at a lower speed.", "ref": 2, "on": ["tcp2", "gap", "tcp2>prog", "prog", "cwnd"] }
+ ],
+ "quirks": [
+  { "text": "For TCP, a lost packet is a message: the network is full. The sender answers with less data at a time. The network never says this in words.", "ref": 2 },
+  { "text": "TCP does not know at the start how much the network can carry. So it begins with a few segments and sends more with each receipt. The name of this phase is slow start.", "ref": 2 },
+  { "text": "When the timer runs out, TCP doubles the waiting time. If the network stays broken, the attempts come further and further apart. This keeps a full network from getting even fuller.", "ref": 1 }
+ ],
+ "see": ["how-tls", "how-bgp", "how-dns"],
+ "tech": ["tcp-ip", "router"],
+ "refs": [
+  { "title": "RFC 9293: Transmission Control Protocol (TCP)", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc9293", "read": "2026-12-26" },
+  { "title": "RFC 6298: Computing TCP's Retransmission Timer", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc6298", "read": "2026-12-26" },
+  { "title": "RFC 5681: TCP Congestion Control", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc5681", "read": "2026-12-26" },
+  { "title": "RFC 791: Internet Protocol", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc791", "read": "2026-12-26" }
+ ]
+}

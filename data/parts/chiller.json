@@ -1,0 +1,20 @@
+{ "id": "chiller", "asOf": "2026-12-26",
+  "parts": {
+    "Frame": {"why": "An air-cooled chiller stands outdoors and needs no separate cooling tower, so one frame can carry the complete machine.", "ref": 0, "fact": {"text": "The Carrier 30XA comes in lengths from 3.6 m to 8.4 m, but the width is always 2.25 m.", "ref": 1}},
+    "Condenser coils": {"why": "The coils are all aluminum, because two different metals in contact cause small currents that corrode them.", "ref": 1, "fact": {"text": "In the Carrier 30XA, coils with these thin channels reduce the amount of refrigerant by 30%.", "ref": 1}},
+    "Fan deck": {"why": "The space above the deck must stay open, because any resistance at the outlet means less air through the coils.", "ref": 1, "fact": {"text": "In the Carrier 30XA, ducts with a pressure drop of 60 Pa cut the air flow by about 12%.", "ref": 1}},
+    "Fans": {"why": "Slow fans save much energy, because the power of a fan rises with the third power of its speed.", "ref": 2, "fact": {"text": "The eight fans of one Carrier chiller move 36 cubic meters of air per second.", "ref": 1}},
+    "Evaporator": {"why": "The liquid refrigerant covers the tubes, because this gives a better exchange of heat with the water inside.", "ref": 1, "fact": {"text": "The refrigerant R-134a boils at -26 °C at normal air pressure, far below the temperature at which water freezes.", "ref": 3}},
+    "Screw compressors": {"why": "Two screws turn into each other, and the space between them gets smaller along the way. This presses the gas together.", "ref": 4, "fact": {"text": "Heinrich Krigar got the first patent for a screw compressor in 1878, but nobody built a working machine at that time.", "ref": 4}},
+    "Oil separators": {"why": "The compressor needs oil between its screws as a seal, so some oil always leaves with the gas and must come back.", "ref": 4, "fact": {"text": "In the Carrier 30XA, the oil separator also contains a silencer that calms the pulses of the gas.", "ref": 1}},
+    "Economizer": {"why": "Cooler liquid takes up more heat in the evaporator, so the chiller gives more cooling or needs less power.", "ref": 5, "fact": {"text": "Some screw compressors have an extra gas inlet in the middle, so one machine does the work of two in a row.", "ref": 5}},
+    "Control box": {"why": "The need for cold water changes during the day, so the controller must match the power of the compressors to the load.", "ref": 1, "fact": {"text": "The Carrier 30XA can go down to 15% of its full cooling power.", "ref": 1}}
+  },
+  "refs": [
+    {"title": "Chiller", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Chiller", "read": "2026-12-26"},
+    {"title": "30XA 252-1702 air-cooled screw chillers: product selection data", "publisher": "Carrier", "url": "https://www.shareddocs.com/hvac/docs/1001/Public/09/30XA-13450-PSD-10-2016.pdf", "read": "2026-12-26"},
+    {"title": "Affinity laws", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Affinity_laws", "read": "2026-12-26"},
+    {"title": "1,1,1,2-Tetrafluoroethane", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/1,1,1,2-Tetrafluoroethane", "read": "2026-12-26"},
+    {"title": "Rotary-screw compressor", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Rotary-screw_compressor", "read": "2026-12-26"},
+    {"title": "Economizer", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Economizer", "read": "2026-12-26"}
+  ] }

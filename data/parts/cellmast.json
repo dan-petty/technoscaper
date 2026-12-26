@@ -1,0 +1,33 @@
+{ "id": "cellmast", "asOf": "2026-12-26",
+  "parts": {
+    "Lightning rod": {"why": "The rod gives lightning an easy path to the ground, so the current does not have to find its way through the equipment.", "ref": 0, "fact": {"text": "The current in a lightning strike can be more than 150,000 A.", "ref": 0}},
+    "Panel antenna": {"why": "The panel is tall and narrow, because this shape makes a beam that is wide from side to side and thin from top to bottom.", "ref": 1, "fact": {"text": "The beam points slightly down, so that it covers the near area and does not disturb cells far away.", "ref": 1}},
+    "Radome": {"why": "Ice and wind load a bare antenna much more than one with a smooth cover, so the cover also helps the tower.", "ref": 2, "fact": {"text": "One type of panel antenna has a fiberglass cover and survives winds of 241 km/h.", "ref": 3}},
+    "Antenna elements": {"why": "The elements stand in a row above each other, because together they send more power to the horizon and less to the sky.", "ref": 4, "fact": {"text": "Twice as many elements in the row give almost twice the gain.", "ref": 4}},
+    "Radio unit": {"why": "The radio sits next to the antenna, so the link down to the base station can be a thin glass fiber.", "ref": 5, "fact": {"text": "The computer at the other end of the fiber can be an ordinary x86 server.", "ref": 5}},
+    "Head frame": {"why": "The mast often stands where three cells meet, so its antennas look out in three directions, 120 degrees apart.", "ref": 6, "fact": {"text": "The same radio channel can serve again on a mast only a few kilometers away.", "ref": 6}},
+    "Microwave dish": {"why": "Microwaves have short wavelengths, so a small dish is enough for a narrow beam. Links near each other can then use the same frequency.", "ref": 7, "fact": {"text": "One dish of 0.6 m has a beam only 4.7 degrees wide and still works in winds of 180 km/h.", "ref": 8}},
+    "Lattice tower": {"why": "An open frame of thin bars is strong with little steel, and the wind blows through it.", "ref": 9, "fact": {"text": "Towers with three sides are most common in North America, and towers with four sides in Europe and Asia.", "ref": 9}},
+    "Cable ladder": {"why": "The radio units on top need both direct current and data, so power wires and glass fibers go up the tower together.", "ref": 5, "fact": {"text": "At one American site, a single cable contains nine power wires and 18 fibers.", "ref": 3}, "tech": "optical-fiber"},
+    "Equipment cabinet": {"why": "The cabinet uses sealed lead batteries, because they do not spill and need little care.", "ref": 10, "fact": {"text": "In the 1980s, British Telecom asked for backup batteries for its new digital exchanges, and makers answered with a type that lasts ten years.", "ref": 10}},
+    "Cabinet door": {"why": "The door must let heat out, but it must also protect people from electric shock and the electronics from the weather.", "ref": 11, "fact": {"text": "The IP code on a cabinet tells how well it keeps things out. The standard IEC 60529 defines this code.", "ref": 11}},
+    "Fence": {"why": "Wire mesh is a common choice for fences, because it costs little and does not block the light.", "ref": 12, "fact": {"text": "Machines for this mesh date from 1844. Charles Barnard built them in Norwich after the model of looms for cloth.", "ref": 12}},
+    "Foundation": {"why": "Wind pulls some legs of the tower up while it pushes others down, so the foundation must also hold the tower down.", "ref": 13, "fact": {"text": "A contractor in Kenya gives 8 to 20 cubic meters of concrete for the foundation of one lattice tower.", "ref": 14}}
+  },
+  "refs": [
+    {"title": "Lightning rod", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Lightning_rod", "read": "2026-12-26"},
+    {"title": "Sector antenna", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Sector_antenna", "read": "2026-12-26"},
+    {"title": "Radome", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Radome", "read": "2026-12-26"},
+    {"title": "Tower application MC2019050829", "publisher": "Montgomery County Tower Committee", "url": "https://montgomerycountytfcg.s3.amazonaws.com/Applications/MC2019050829+Application.pdf", "read": "2026-12-26"},
+    {"title": "Collinear antenna array", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Collinear_antenna_array", "read": "2026-12-26"},
+    {"title": "Remote radio head", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Remote_radio_head", "read": "2026-12-26"},
+    {"title": "Cell site", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Cell_site", "read": "2026-12-26"},
+    {"title": "Microwave transmission", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Microwave_transmission", "read": "2026-12-26"},
+    {"title": "VHLP2-7W-6WH/D microwave antenna", "publisher": "Andrew", "url": "https://www.andrew.com/products/microwave/antennas/itemvhlp2-7w-6wh-d/", "read": "2026-12-26"},
+    {"title": "Lattice tower", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Lattice_tower", "read": "2026-12-26"},
+    {"title": "VRLA battery", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/VRLA_battery", "read": "2026-12-26"},
+    {"title": "Electrical enclosure", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Electrical_enclosure", "read": "2026-12-26"},
+    {"title": "Chain-link fencing", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Chain-link_fencing", "read": "2026-12-26"},
+    {"title": "Choosing foundations for telecom tower installations", "publisher": "Flacc", "url": "https://www.flacc.co.uk/92-choosing-foundations-telecom-towers/", "read": "2026-12-26"},
+    {"title": "Telecommunication Tower Foundation Excavation", "publisher": "Trust Partner Geogroup", "url": "https://www.trustpartnergeogroupltd.org/blog/excavation-services-by-location-37/telecommunication-tower-foundation-excavation-gayed-monopole-and-lattice-tower-bases-113", "read": "2026-12-26"}
+  ] }

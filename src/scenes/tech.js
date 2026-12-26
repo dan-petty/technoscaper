@@ -9,6 +9,7 @@ import { models } from '../parts/tech/index.js';
 import { AGES } from '../styles/ages.js';
 import { APART, NET } from '../core/doors.js';
 import { catalogue } from '../parts/index.js';
+import { waysOf } from '../core/ways.js';
 import { inside } from '../core/callouts.js';
 const PX = 1.8, PZ = 2.45, PAD = 1.42, SKEW = .55 /* each row in front stands a little to the right, so that a tall machine does not hide the name behind it */, el = (tag, text, attrs = {}) => { const e = document.createElement(tag); if (text != null) e.textContent = text; for (const [k, v] of Object.entries(attrs)) if (v != null) (k in e ? (e[k] = v) : e.setAttribute(k, v)); return e; };
 const SIDES = [['earlier', 'Before it'], ['later', 'After it'], ['madeOf', 'Uses'], ['usedBy', 'Used by'], ['instead', 'Instead of it']];
@@ -21,14 +22,14 @@ const name = (x, cx, y, z) => { if (!letterable(x.name)) return []; const t = si
 const inkOf = (eng, era) => { const s = eng.style?.ages?.[era] || eng.style; return s?.letters || s?.css.ink || '#000'; };
 
 /** The page beside a deep drawing. */
-function panel(x, { open, close }) {
+function panel(x, { open, close, ways }) {
   const box = el('section', null, { id: 'part-panel' }), add = (...n) => box.append(...n.filter(Boolean)), link = (t, r) => r && el('a', t, { href: /^https?:/.test(r.url) ? r.url : null, target: '_blank', rel: 'noopener', title: r.title }), go = (t, to) => { const b = el('button', t, { type: 'button' }); b.onclick = () => open(to); return b; };
   const shut = el('button', 'All', { type: 'button', className: 'close' }); shut.onclick = close; add(shut, el('h2', x.name), el('p', `${AGES[x.generation - 1].name}, ${years(x)}`, { className: 'when' }), el('p', x.what));
   if (x.quirks.length) { const ul = el('ul', null, { className: 'quirks' }); for (const q of x.quirks) { const li = el('li', `${q.text} `); li.append(link(q.ref?.publisher || 'source', q.ref) || ''); ul.append(li); } add(el('h3', 'Good to know'), ul); }
   add(el('h3', 'How it works'), el('p', x.how));
   const n = new Intl.NumberFormat('en', { maximumSignificantDigits: 4 }), row = (k, v) => { const li = el('li', `${k}: `); li.append(el('b', v)); return li; }, ul = el('ul'), s = x.specs || {};
   if (s.bitrate) ul.append(row('Speed', `${rate(s.bitrate.value)}`), el('li', `${s.bitrate.counts}, ${s.bitrate.year}`, { className: 'when' })); if (s.speedOfLight) ul.append(row('Signal speed', `${+(s.speedOfLight * 100).toFixed(1)}% of light speed`)); if (s.hopKm) ul.append(row('One hop', `${n.format(s.hopKm)} km`)); for (const o of s.other || []) ul.append(row(o.name, `${typeof o.value === 'number' ? n.format(o.value) : o.value} ${o.unit || ''}`)); if (ul.childNodes.length) add(el('h3', 'Numbers'), ul);
-  if (APART[x.id]) add(go(`Take apart: ${catalogue.find(c => c.id === APART[x.id]).name}`, { scene: 'assembly', arg: APART[x.id] })); if (NET[x.id]) add(go('See its network on the globe', { scene: 'world', arg: `net-${NET[x.id]}` })); if (x.places?.length) { const ul = el('ul'); for (const p of x.places) ul.append(el('li', `${p.name}: ${p.why}`)); add(el('h3', 'Places'), ul, go('Show on the globe', { scene: 'world', arg: `tech-${x.id}` })); }
+  if (APART[x.id]) add(go(`Take apart: ${catalogue.find(c => c.id === APART[x.id]).name}`, { scene: 'assembly', arg: APART[x.id] })); if (NET[x.id]) add(go('See its network on the globe', { scene: 'world', arg: `net-${NET[x.id]}` })); add(...waysOf(ways.tech[x.id], open)); if (x.places?.length) { const ul = el('ul'); for (const p of x.places) ul.append(el('li', `${p.name}: ${p.why}`)); add(el('h3', 'Places'), ul, go('Show on the globe', { scene: 'world', arg: `tech-${x.id}` })); }
   for (const [k, t] of SIDES) if (x.rel[k].length) { const ul = el('ul'); for (const y of x.rel[k]) { const li = el('li'); li.append(go(y.name, { scene: 'tech', arg: y.id }), ` ${y.from}`); ul.append(li); } add(el('h3', t), ul); }
   return box;
 }
@@ -36,7 +37,7 @@ const rate = b => { const i = Math.max(0, Math.min(5, Math.floor(Math.log10(b) /
 
 export default {
   async build(app) {
-    const { kit, eng, data, side, arg, open, refresh, still } = app, phone = eng.w <= 620, ISO = Math.acos(1 / Math.sqrt(3)), { T, box, at, group, Links, weld } = kit, [lib, make] = await Promise.all([library(data), models()]), all = [...lib.values()].sort((a, b) => a.from - b.from), root = new T.Group();
+    const { kit, eng, data, side, arg, open, refresh, still } = app, phone = eng.w <= 620, ISO = Math.acos(1 / Math.sqrt(3)), { T, box, at, group, Links, weld } = kit, [lib, make, ways] = await Promise.all([library(data), models(), data('ways').catch(() => ({ tech: {} }))]), all = [...lib.values()].sort((a, b) => a.from - b.from), root = new T.Group();
     const find = el('input', null, { type: 'search', placeholder: `Find one of ${all.length} technologies`, 'aria-label': 'Find a technology' }), names = el('datalist', null, { id: 'tech-names' }); names.append(...all.map(x => el('option', null, { value: x.name }))); find.setAttribute('list', 'tech-names'); find.onchange = () => { const v = find.value.trim().toLowerCase(), x = v && (all.find(x => x.name.toLowerCase() === v) || all.find(x => x.name.toLowerCase().includes(v))); if (x) open({ scene: 'tech', arg: x.id }); };
     const dice = el('button', 'Surprise me', { type: 'button', className: 'line' }); dice.onclick = () => open({ scene: 'tech', arg: all[Math.floor(Math.random() * all.length)].id }); const bar = el('div', null, { className: 'find' }); bar.append(find, names, dice); side.append(bar);
     /** One technology on its plinth. A technology that is still in use stands on a solid block; a retired one on a flat sheet with a dashed edge. */
@@ -87,7 +88,7 @@ export default {
         callouts: () => [{ text: x.name, sub: years(x), ...(apart && { enter: apart }), at: () => new T.Vector3(HALF, -.15, HALF), also: () => [new T.Vector3(HALF, -.15, .6), new T.Vector3(-.6, -.15, HALF), new T.Vector3(-HALF, -.15, HALF)] }, ...all.map((p, i) => { const q = phone ? .2 : 0, /* without names on the plates the dot stands on the plate */ on = (e, z = D / 2) => p.g.position.clone().add(new T.Vector3(e * (p.w / 2 - q), q ? .01 : -.08, z - Math.sign(z) * q)); return { n: i + 1, text: p.title, sub: p.more ? `and ${p.more} more in the list` : null, at: () => on(-1), also: () => [on(1), on(1, -D / 2), on(-1, -D / 2)] }; }), ...(m ? [{ n: all.length + 1, text: m.name || 'Signal path', enter: { scene: 'links' }, sub: m.sub || `${+(m.c * 100).toFixed(1)}% of light speed`, at: () => end.position.clone().add(new T.Vector3(.75, .08, .75)), also: () => [new T.Vector3(-.75, .08, .75).add(end.position), new T.Vector3(.75, .08, -.75).add(end.position)] }] : [])],
         credits: x.refs.map(r => ({ text: r.title, url: r.url, what: r.publisher })),
       };
-      side.append(panel(x, { open, close: () => open({ scene: 'tech', arg: '' }) })); return c;
+      side.append(panel(x, { open, ways, close: () => open({ scene: 'tech', arg: '' }) })); return c;
     }
   },
 };

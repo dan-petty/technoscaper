@@ -1,0 +1,90 @@
+{
+ "id": "processor",
+ "asOf": "2026-12-26",
+ "parts": {
+  "Heat spreader": {
+   "why": "The chip is small and very hot. The lid spreads the heat over a larger area, where a cooler can take it.",
+   "ref": 0,
+   "fact": {
+    "text": "A bead of sealant fixes the lid to the board and keeps moisture out.",
+    "ref": 0
+   }
+  },
+  "Thermal layer": {
+   "why": "Two metal surfaces touch only in a few points, and the air between them blocks heat. The soft metal fills these gaps.",
+   "ref": 0,
+   "fact": {
+    "text": "It is a thin sheet of indium or solder that lies on the back of the chip.",
+    "ref": 0
+   }
+  },
+  "Silicon chip": {
+   "why": "It lies face down. So its contacts reach the board directly, and its bare back can give heat to the lid.",
+   "ref": 0,
+   "fact": {
+    "text": "IBM brought face-down chips to market in the 1960s, for its mainframes.",
+    "ref": 1
+   }
+  },
+  "Solder bumps": {
+   "why": "Bumps can cover the whole face of the chip, and their way to the board is much shorter than that of wires.",
+   "ref": 1,
+   "fact": {
+    "text": "Glue fills the space between the bumps. Chip and board grow differently when they get warm, and the glue spreads the stress.",
+    "ref": 1
+   }
+  },
+  "Capacitors": {
+   "why": "The need for current jumps within billionths of a second. Only a store close to the chip can answer that fast.",
+   "ref": 0,
+   "fact": {
+    "text": "A processor that uses 100 watts at about 1 volt needs a current of roughly 100 amperes.",
+    "ref": 0
+   }
+  },
+  "Package board": {
+   "why": "The contacts of a chip are far too fine for a socket. This board leads them apart to pads that a socket can reach.",
+   "ref": 0,
+   "fact": {
+    "text": "The board of this size measures 45 by 37.5 millimeters.",
+    "ref": 2
+   }
+  },
+  "Contact pads": {
+   "why": "The springs are in the socket and not on the processor. So the processor has no thin pins that can bend.",
+   "ref": 0,
+   "fact": {
+    "text": "This size, called LGA 1700, has 1,700 contacts.",
+    "ref": 2
+   }
+  },
+  "Socket": {
+   "why": "Most contacts carry power and ground, because the cores draw a very high current at only about 1 volt.",
+   "ref": 0,
+   "fact": {
+    "text": "A steel plate presses the processor down, so that every spring makes contact.",
+    "ref": 0
+   }
+  }
+ },
+ "refs": [
+  {
+   "title": "CPU in its socket teardown",
+   "publisher": "Hardware Theory",
+   "url": "https://hardwaretheory.net/explore/cpu-socket",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Flip chip",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Flip_chip",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "LGA 1700",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/LGA_1700",
+   "read": "2026-12-26"
+  }
+ ]
+}

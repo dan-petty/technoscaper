@@ -1,0 +1,21 @@
+{ "id": "gpssat", "asOf": "2026-12-26",
+  "parts": {
+    "L-band antenna": {"why": "A helix sends a wave that turns like a corkscrew. Satellite links often use such waves, and the beam leaves along the axis of the helix.", "ref": 0, "fact": {"text": "The physicist John D. Kraus discovered this way to use a helix as an antenna.", "ref": 0}},
+    "Payload module": {"why": "The satellite must send its signals all the time, because a receiver needs at least four satellites in view at every place on Earth.", "ref": 1, "fact": {"text": "The United States promises at least 24 working satellites for 95% of the time, and flies about 31.", "ref": 2}},
+    "Atomic clocks": {"why": "The clocks fly on the satellite itself, because they control the moment at which each signal leaves the antenna.", "ref": 1, "fact": {"text": "Each GPS III satellite carries three rubidium clocks. The generation before it had two rubidium clocks and one cesium clock.", "ref": 3}},
+    "Radiator panel": {"why": "Liquid in a heat pipe boils at the hot end and flows back through a wick, so the pipe moves heat without a pump.", "ref": 4, "fact": {"text": "A long heat pipe can carry heat about 250 times better than solid copper.", "ref": 5}},
+    "Transmitters": {"why": "Each generation of GPS satellites sends with more power, so receivers get a stronger signal.", "ref": 3, "fact": {"text": "The first operational GPS satellites sent with about 50 W. The Block IIF satellites of 2010 send with 240 W.", "ref": 3}},
+    "Bus module": {"why": "Wheels turn the satellite by a change of their own speed, so it does not need fuel for each small turn.", "ref": 6, "fact": {"text": "The electric power of a GPS satellite grew from 400 W in the first generation to 4,480 W in GPS III.", "ref": 3}},
+    "Propulsion deck": {"why": "Wheels can only turn the satellite. To move it to another place in its orbit, it needs thrusters.", "ref": 6, "fact": {"text": "In 2011, operators moved six GPS satellites to new positions to improve the coverage of the world.", "ref": 2}},
+    "Main engine": {"why": "The rocket releases the satellite in a transfer orbit, so the satellite must climb the rest of the way with its own engine.", "ref": 3, "fact": {"text": "A GPS III satellite weighs 3,681 kg at launch and 2,161 kg in its final orbit. Most of the difference is fuel for the climb.", "ref": 3}},
+    "Solar wing": {"why": "The satellite turns slowly for most of the year, because its wings must face the Sun while its antennas stay on Earth.", "ref": 3, "fact": {"text": "The wings of a GPS III satellite span 15 m, almost three times the span of the first GPS satellites.", "ref": 3}}
+  },
+  "refs": [
+    {"title": "Helical antenna", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Helical_antenna", "read": "2026-12-26"},
+    {"title": "GPS Space Segment", "publisher": "ESA Navipedia", "url": "https://gssc.esa.int/navipedia/index.php/GPS_Space_Segment", "read": "2026-12-26"},
+    {"title": "Space Segment", "publisher": "GPS.gov", "url": "https://www.gps.gov/space-segment", "read": "2026-12-26"},
+    {"title": "GPS III Vespucci: Results of half a year in orbit", "publisher": "German Aerospace Center (DLR)", "url": "https://elib.dlr.de/134969/1/1-s2.0-S0273117720301988-main%5B1%5D.pdf", "read": "2026-12-26"},
+    {"title": "State of the Art: Thermal Control", "publisher": "NASA", "url": "https://www.nasa.gov/smallsat-institute/sst-soa/thermal-control/", "read": "2026-12-26"},
+    {"title": "Heat pipe", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Heat_pipe", "read": "2026-12-26"},
+    {"title": "Reaction wheel", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Reaction_wheel", "read": "2026-12-26"}
+  ] }

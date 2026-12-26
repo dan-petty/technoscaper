@@ -1,0 +1,72 @@
+{
+ "id": "how-database",
+ "name": "A safe write in a database",
+ "group": "protocols",
+ "asOf": "2026-12-26",
+ "what": "You transfer money and the database says \"done\". One second later the power fails. The transfer must still be there. A database keeps this promise with a write-ahead log (WAL): it writes down each change before it touches the tables. The picture shows PostgreSQL.",
+ "text": [
+  "flowchart LR",
+  "  subgraph client [Program]",
+  "    app[Bank application]",
+  "  end",
+  "  subgraph mem [Memory, lost without power]",
+  "    worker[Server process] -->|change| pages[Table pages]",
+  "    worker -->|description| buf[Log buffer]",
+  "  end",
+  "  app <-->|COMMIT and OK| worker",
+  "  subgraph later [Work in the background]",
+  "    ckpt[Checkpointer]",
+  "    redo[Recovery after a crash]",
+  "  end",
+  "  pages -->|some minutes later| ckpt",
+  "  subgraph disk [Disk, stays without power]",
+  "    wal[Write-ahead log]",
+  "    data[Data files]",
+  "  end",
+  "  buf -->|before the OK| wal",
+  "  ckpt --> data",
+  "  wal -.->|replay| redo",
+  "  redo -.-> data"
+ ],
+ "draw": {"app": "card", "worker": "server", "pages": "table", "buf": "chip", "ckpt": "clock", "redo": "wrench", "wal": "document", "data": "drive"},
+ "notes": {
+  "client": { "text": "It groups its steps into one transaction: all of them happen, or none.", "ref": 0 },
+  "app": { "text": "It takes money from one account and adds it to another. Then it sends COMMIT and waits for the answer.", "ref": 0 },
+  "mem": { "text": "All work happens here first. A crash deletes what is not on the disk yet.", "ref": 1 },
+  "worker": { "text": "PostgreSQL starts one process for each connection. It does the work for this one client.", "ref": 2 },
+  "pages": { "text": "A shared cache of the tables. A changed page that is not on disk yet is called dirty.", "ref": 3 },
+  "buf": { "text": "Each change gets a log record: a short description that is good enough to do the change again.", "ref": 4 },
+  "later": { "text": "Helper processes of the database. They do not work for one single client.", "ref": 4 },
+  "ckpt": { "text": "Every five minutes, or earlier when there is much log, it writes all dirty pages to the data files.", "ref": 5 },
+  "redo": { "text": "After a crash, it reads the log from the last checkpoint and repeats each change that is missing in the tables.", "ref": 5 },
+  "disk": { "text": "Only what is here survives a power failure.", "ref": 6 },
+  "wal": { "text": "One file after the other, written from front to back. This is much cheaper than writing to many places in the tables.", "ref": 7 },
+  "data": { "text": "The tables and indexes. They may be older than the log, because the log can bring them up to date.", "ref": 7 }
+ },
+ "doors": { "app": "tech:atm-cash-machine", "worker": "tech:relational-database", "pages": "assembly:server", "wal": "tech:nvme-ssd", "data": "assembly:harddisk", "redo": "diagram:cloud-recovery" },
+ "how": [
+  { "text": "The program changes two accounts in one transaction. The server process changes the pages in memory only.", "ref": 5, "on": ["app", "app>worker", "worker", "worker>pages", "pages"] },
+  { "text": "For each change, it also puts a log record into the log buffer.", "ref": 5, "on": ["worker", "worker>buf", "buf"] },
+  { "text": "The program sends COMMIT. The database writes the log to the disk and waits until it is really there.", "ref": 1, "on": ["app", "app>worker", "buf", "buf>wal", "wal"] },
+  { "text": "Only now does the program get its OK. The tables on the disk are still old, and that is fine.", "ref": 7, "on": ["worker", "app>worker", "app", "data"] },
+  { "text": "Later, the checkpointer writes the changed pages to the data files. The log before this point is no longer needed.", "ref": 5, "on": ["pages", "pages>ckpt", "ckpt", "ckpt>data", "data"] },
+  { "text": "If the power fails before that, recovery reads the log at the next start and makes the changes again.", "ref": 5, "on": ["wal", "wal>redo", "redo", "redo>data", "data"] }
+ ],
+ "quirks": [
+  { "text": "Many customers can share one disk write. When many small transactions run at the same time, one write of the log can commit them all.", "ref": 7 },
+  { "text": "The disk itself can break the promise. Many drives say \"written\" while the data is still in their own memory, and a power failure deletes it.", "ref": 6 },
+  { "text": "A power failure can leave half a page: PostgreSQL writes 8,192 bytes, but the disk works in sectors, often of 512 bytes. So the log gets a full copy of each page at its first change after a checkpoint.", "ref": 6 }
+ ],
+ "see": ["how-raft", "how-lamp", "cloud-recovery", "k8s-storage"],
+ "tech": ["relational-database"],
+ "refs": [
+  { "title": "Transactions", "publisher": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html", "read": "2026-12-26" },
+  { "title": "Asynchronous Commit", "publisher": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/wal-async-commit.html", "read": "2026-12-26" },
+  { "title": "Architectural Fundamentals", "publisher": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/tutorial-arch.html", "read": "2026-12-26" },
+  { "title": "Resource Consumption", "publisher": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/runtime-config-resource.html", "read": "2026-12-26" },
+  { "title": "Glossary", "publisher": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/glossary.html", "read": "2026-12-26" },
+  { "title": "WAL Configuration", "publisher": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/wal-configuration.html", "read": "2026-12-26" },
+  { "title": "Reliability", "publisher": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/wal-reliability.html", "read": "2026-12-26" },
+  { "title": "Write-Ahead Logging (WAL)", "publisher": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/wal-intro.html", "read": "2026-12-26" }
+ ]
+}

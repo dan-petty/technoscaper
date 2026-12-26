@@ -79,7 +79,7 @@ export default k => {
   const aside = [0, 0, 40], lift = [[0, 6, 0], [0, 6, -30]], down = [0, -16, 0];
   return assembly({ id: 'cableship', name: 'Cable ship', dims: [147, 48, 27], parts: [
     { name: 'Hull', note: 'Carries the tanks low and in the middle, where the ship moves least.', node: hull },
-    part('Cable tanks', 'The cable is coiled round a cone. The three main tanks hold up to 9,600 tonnes.', tanks, [0, 3, 0], aside),
+    part('Cable tanks', 'The cable is coiled round a cone. The three main tanks hold about 8,500 tonnes.', tanks, [0, 3, 0], aside),
     part('Upper hull', 'A long hangar that keeps the cable machinery out of the weather.', upper, [0, 14, 0], lift),
     part('Deck cranes', 'Lift buoys, repeaters and stores.', cranes, [0, 14, 0], null, 'Upper hull'),
     part('Superstructure', 'Cabins for the crew, with the bridge on top.', house, [-38, 19, 0], [0, 26, 0], 'Upper hull'),

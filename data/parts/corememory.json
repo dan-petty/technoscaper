@@ -1,0 +1,70 @@
+{
+ "id": "corememory",
+ "asOf": "2026-12-26",
+ "parts": {
+  "Sense wire": {
+   "why": "A ring that flips from 1 to 0 makes a short pulse in this wire. No pulse means that the ring already held a 0.",
+   "ref": 0,
+   "fact": {
+    "text": "Reading erases the bit, so the computer must write it back at once.",
+    "ref": 0
+   }
+  },
+  "X wires": {
+   "why": "Half the current is too weak to flip a ring. So a few wires can choose one ring among thousands without a wire for each ring.",
+   "ref": 0,
+   "fact": {
+    "text": "A machine with hollow needles cut the threading of the X and Y wires from 25 hours to 12 minutes for 128 by 128 rings.",
+    "ref": 0
+   }
+  },
+  "Magnetic rings": {
+   "why": "The material changes its magnetism only above a certain current. That is why half a current leaves a bit as it is.",
+   "ref": 0,
+   "fact": {
+    "text": "The word \"core\" comes from transformers, where wires are wound around a magnetic core. Here each wire passes just once.",
+    "ref": 0
+   }
+  },
+  "Y wires": {
+   "why": "The currents of one X wire and one Y wire add up only where they cross, and that crossing is the address of the bit.",
+   "ref": 0,
+   "fact": {
+    "text": "The needed current changes with temperature. A sensor in the memory unit adjusts it.",
+    "ref": 0
+   }
+  },
+  "Inhibit wire": {
+   "why": "A write would set the ring to 1 in every plane of the stack. This wire works against the current where a 0 must stay.",
+   "ref": 0,
+   "fact": {
+    "text": "Later designs joined the inhibit wire and the sense wire into one, so that the rings could stand closer.",
+    "ref": 0
+   }
+  },
+  "Frame": {
+   "why": "The rings hang only on their wires, so the frame must keep the whole mat stretched.",
+   "ref": 0,
+   "fact": {
+    "text": "A plane of the CDC 6600 supercomputer was 10.8 centimeters wide and held 4,096 bits.",
+    "ref": 0
+   }
+  },
+  "Next plane": {
+   "why": "All planes share the same address, so one read brings one bit from each plane, and together they make a word.",
+   "ref": 0,
+   "fact": {
+    "text": "In the 1960s nearly every computer had core as its main memory, until chips replaced it.",
+    "ref": 0
+   }
+  }
+ },
+ "refs": [
+  {
+   "title": "Magnetic-core memory",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Magnetic-core_memory",
+   "read": "2026-12-26"
+  }
+ ]
+}

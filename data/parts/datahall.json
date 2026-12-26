@@ -1,0 +1,134 @@
+{
+  "id": "datahall",
+  "asOf": "2026-12-26",
+  "parts": {
+    "Raised floor": {
+      "why": "The space under the tiles is one large air duct, so the cooling units can feed every cold aisle without pipes to each rack.",
+      "ref": 0,
+      "fact": {
+        "text": "The removable panels are usually 61 cm square, and pedestals of adjustable height carry them.",
+        "ref": 1
+      }
+    },
+    "Rack row A": {
+      "why": "The fronts of the two rows face each other. If all rows faced the same way, the second row would breathe the hot air of the first.",
+      "ref": 0,
+      "fact": {
+        "text": "IBM introduced this layout of cold and hot aisles in 1992.",
+        "ref": 0
+      }
+    },
+    "Rack row B": {
+      "why": "The backs of the racks blow into a separate hot aisle, because cold air that mixes with warm air loses part of its cooling effect.",
+      "ref": 2,
+      "fact": {
+        "text": "One rack with 84 blade servers at a film effects studio used 28 kW and gave off as much heat as four barbecue grills.",
+        "ref": 3
+      }
+    },
+    "Aisle containment": {
+      "why": "Without a roof and doors, warm air flows over the tops and around the ends of the racks, and the fans and coolers must work harder.",
+      "ref": 2,
+      "fact": {
+        "text": "Google used plastic strip curtains, like those of a meat locker, as a cheap way to separate cold and warm air.",
+        "ref": 2
+      }
+    },
+    "Cooling units": {
+      "why": "The units take in air near the top because warm air rises, and they push cool air down because the space under the floor spreads it.",
+      "ref": 0,
+      "fact": {
+        "text": "With containment and fans of variable speed, the fans can use 20 to 25 percent less energy, by an estimate of the US Department of Energy.",
+        "ref": 0
+      }
+    },
+    "Cable trays": {
+      "why": "Bundles of cable under a raised floor can block the cooling air. Trays above the racks leave that space free.",
+      "ref": 4,
+      "fact": {
+        "text": "Cable standards limit a copper network link to 100 m, so the route of the trays matters in a long hall.",
+        "ref": 5
+      }
+    },
+    "Left wall": {
+      "why": "The warm air needs its own way back. Cooling works best when returning air reaches the units without mixing with the cold supply.",
+      "ref": 4,
+      "fact": {
+        "text": "Some cooling units get a chimney that reaches into the ceiling space, so that they take in only the hottest air.",
+        "ref": 4
+      }
+    },
+    "Back wall": {
+      "why": "The room needs a tight vapor seal on all sides, because moisture moves through walls and the cooling units then lose control of the humidity.",
+      "ref": 6,
+      "fact": {
+        "text": "Data centers long kept the relative humidity between 45 and 50 percent, for fear of static sparks and of water drops.",
+        "ref": 7
+      }
+    },
+    "Roof": {
+      "why": "The steel spans the full width of the hall, because a column in the middle would fix the layout of the racks for good.",
+      "ref": 8,
+      "fact": {
+        "text": "Steel frames and trusses can cross more than 20 m without a column.",
+        "ref": 8
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Move to a Hot Aisle/Cold Aisle Layout",
+      "publisher": "ENERGY STAR",
+      "url": "https://www.energystar.gov/products/data_center_equipment/16-more-ways-cut-energy-waste-data-center/move-hot-aislecold-aisle-layout",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Raised floor",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Raised_floor",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Containment/Enclosures",
+      "publisher": "ENERGY STAR",
+      "url": "https://www.energystar.gov/products/data_center_equipment/16-more-ways-cut-energy-waste-data-center/containmentenclosures",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Install In-rack or In-row Cooling",
+      "publisher": "ENERGY STAR",
+      "url": "https://www.energystar.gov/products/data_center_equipment/16-more-ways-cut-energy-waste-data-center/install-rack-or-row-cooling",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Manage Airflow for Cooling Efficiency",
+      "publisher": "ENERGY STAR",
+      "url": "https://www.energystar.gov/products/data_center_equipment/16-more-ways-cut-energy-waste-data-center/manage-airflow-cooling-efficiency",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "ToR vs EoR vs MoR: Data Centre Cabling Layouts",
+      "publisher": "Hermesys",
+      "url": "https://hermesys.com/tor-vs-eor-vs-mor-data-centre-cabling/",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Humidity Control in a Data Center",
+      "publisher": "Contracting Business",
+      "url": "https://www.contractingbusiness.com/commercial-hvac/article/20866713/humidity-control-in-a-data-center",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Make Humidification Adjustments",
+      "publisher": "ENERGY STAR",
+      "url": "https://www.energystar.gov/products/data_center_equipment/16-more-ways-cut-energy-waste-data-center/make-humidification-adjustments",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Steel for AI Data Centers: The Structure Behind the Compute",
+      "publisher": "CalcSteel",
+      "url": "https://calcsteel.com/blog/data-center-steel",
+      "read": "2026-12-26"
+    }
+  ]
+}

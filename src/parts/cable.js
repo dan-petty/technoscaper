@@ -40,20 +40,26 @@ function curl(turn, from = .045, to = .305, n = 160) {
   return s => { if (s <= from) return [s, 0, 1, 0]; const q = (s - from) / h, i = Math.min(n, Math.floor(q)), [x, z, c, v] = all[i], d = (q - i) * h; return [x + c * d, z + v * d, c, v]; };
 }
 
-export default k => {
-  const { group, turn, tube, KIND, assembly, pack, revolve, mesh, T } = k, TURN = 3.5, NEST = 3; // TURN: the angle of the whole curve, NEST: how far a layer stays inside the one before it, in mm
+/** What a cable of layers needs, in mm: W: a layer of wires, P: a wall that can bend, layer: a part that lies along the curve. turn: the angle of the whole curve, nest: how far a layer stays inside the one before it. */
+export function layers(k, TURN = 3.5, NEST = 3) {
+  const { group, KIND, pack, revolve, mesh, T } = k;
   const W = (R, r, n, lay, y0, y1, hint, more) => wires(k, { R: R * mm, r: r * mm, n, lay: lay * mm, y0: y0 * mm, y1: y1 * mm, ...more }, hint);
   const P = (R, r, y0, y1, hint, seg = 64) => { const n = Math.ceil((y1 - y0) / 3), y = Array.from({ length: n + 1 }, (_, i) => (y0 + (y1 - y0) * i / n) * mm); return group(revolve([...y.map(v => [R * mm, v]), ...y.reverse().map(v => [r * mm, v])], {}, hint, seg), mesh(new T.RingGeometry(r * mm, R * mm, seg).rotateX(-Math.PI / 2).translate(0, y1 * mm + (R - r) * mm * .004, 0), { kind: KIND.cut, tone: 0 })); }; // rings along the wall, so that it can bend
-  // The yarns lie on a plain sleeve, so that no gap shows between them. One yarn in ten is a colored marker.
-  const yarn = (R0, R1, n, y0, y1, turns) => { const r = (R1 - R0) / 2 - .04, R = R1 - r, more = { hand: 1, seg: 18, sides: 10, rt: Math.PI * R / n * mm }; return [P(R + r * .4, R0, y0, y1, { tone: .05 }), W(R, r, n, turns, y0, y1, { tone: .16 }, { ...more, skip: i => i % 10 === 0 }), W(R, r, n / 10, turns, y0, y1, { tone: .8, accent: 1 }, more)]; };
-  // Second vault layer: large and small wires in turn, so that they pack round eight inner wires.
-  const v2 = group(W(3.08, .66, 8, 150, 152, 177, { tone: .65 }), turn(W(3.2, .5, 8, 150, 152, 177, { tone: .65 }), 0, Math.PI / 8, 0));
-  const fib = group(Array.from({ length: 8 }, (_, i) => { const a = i * 2.4, r = .2 + .5 * Math.sqrt((i + .5) / 8), s = Math.sin(a), c = Math.cos(a), f = (y, q) => [s * q * mm, y * mm, c * q * mm]; return tube([f(201, r), f(211, r), f(221, r * 3.5), f(232, r * 10), f(243 + (i * 5 % 7), r * 18)], .14 * mm, { tone: .9, accent: 1 + i % 3 }, 18, 6); }));
   // Each layer: name, note, body, and where it begins and ends when the cable is whole. Taken apart, each layer begins at the end of the one before it.
   let end = null; const layer = (name, note, o, y0, y1) => {
     const out = end === null ? 0 : end - NEST - y0, node = pack(o), sets = []; end = y1 + out; node.traverse(m => { if (m.isMesh) sets.push([m.geometry, m.geometry.attributes.position.array.slice(), m.geometry.attributes.normal.array.slice()]); });
     return { name, note, node, bend: t => { const way = curl(TURN * t), go = out * t * mm; for (const [g, p, n] of sets) { const P = g.attributes.position, N = g.attributes.normal; for (let i = 0; i < p.length; i += 3) { const [x, z, c, s] = way(p[i + 1] + go), v = p[i + 2], a = n[i + 1], b = n[i + 2]; P.array[i] = x - s * v; P.array[i + 1] = -p[i]; P.array[i + 2] = z + c * v; N.array[i] = c * a - s * b; N.array[i + 1] = -n[i]; N.array[i + 2] = s * a + c * b; } P.needsUpdate = N.needsUpdate = true; g.computeBoundingBox(); g.computeBoundingSphere(); } } };
   };
+  return { W, P, layer };
+}
+
+export default k => {
+  const { group, turn, tube, assembly } = k, { W, P, layer } = layers(k);
+  // The yarns lie on a plain sleeve, so that no gap shows between them. One yarn in ten is a colored marker.
+  const yarn = (R0, R1, n, y0, y1, turns) => { const r = (R1 - R0) / 2 - .04, R = R1 - r, more = { hand: 1, seg: 18, sides: 10, rt: Math.PI * R / n * mm }; return [P(R + r * .4, R0, y0, y1, { tone: .05 }), W(R, r, n, turns, y0, y1, { tone: .16 }, { ...more, skip: i => i % 10 === 0 }), W(R, r, n / 10, turns, y0, y1, { tone: .8, accent: 1 }, more)]; };
+  // Second vault layer: large and small wires in turn, so that they pack round eight inner wires.
+  const v2 = group(W(3.08, .66, 8, 150, 152, 177, { tone: .65 }), turn(W(3.2, .5, 8, 150, 152, 177, { tone: .65 }), 0, Math.PI / 8, 0));
+  const fib = group(Array.from({ length: 8 }, (_, i) => { const a = i * 2.4, r = .2 + .5 * Math.sqrt((i + .5) / 8), s = Math.sin(a), c = Math.cos(a), f = (y, q) => [s * q * mm, y * mm, c * q * mm]; return tube([f(201, r), f(211, r), f(221, r * 3.5), f(232, r * 10), f(243 + (i * 5 % 7), r * 18)], .14 * mm, { tone: .9, accent: 1 + i % 3 }, 18, 6); }));
   return assembly({ id: 'cable', name: 'Submarine cable', dims: [.25, .0375, .0375], parts: [
     layer('Outer serving', 'Polypropylene yarn and bitumen hold the armor together and slow down corrosion.', group(yarn(16.85, 18.75, 30, 0, 62, 210)), 0, 62),
     layer('Outer armor', '24 galvanized steel wires protect the cable from anchors, fishing gear and rocks.', W(15.1, 1.7, 24, 510, 48, 84, { tone: .7 }), 48, 84),

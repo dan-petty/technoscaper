@@ -1,16 +1,17 @@
 // Where a click leads, in one table for all scenes. A door is 'scene:arg'. A thing without an entry has no page of its own.
 export const go = door => { if (!door) return undefined; const i = door.indexOf(':'); return i < 0 ? { scene: door, arg: '' } : { scene: door.slice(0, i), arg: door.slice(i + 1) }; };
 /** What a click does, in words. title: the name of the page that opens, or 'it' for the thing itself. */
-export const says = ({ scene, arg }, title) => (/^age-/.test(arg) ? 'Click to see all its technologies.' : /^all-/.test(arg) ? 'Click to compare its companies.' : title ? { tech: title === 'it' ? 'Click to read about it.' : `Click to read about: ${title}.`, assembly: title === 'it' ? 'Click to take it apart.' : `Click to take apart: ${title}.`, section: title === 'it' ? 'Click to go there.' : `Click to go to ${title}.` }[scene] : null) || { tech: 'Click to read about the technology.', assembly: 'Click to take one apart.', section: 'Click to go to the place.', stack: 'Click to open the company.', links: 'Click to compare the ways to carry a signal.', world: 'Click to go to the globe.', diagram: 'Click to go in.' }[scene];
+export const says = ({ scene, arg }, title) => (/^age-/.test(arg) ? 'Click to see all its technologies.' : /^all-/.test(arg) ? 'Click to compare its companies.' : title ? { tech: title === 'it' ? 'Click to read about it.' : `Click to read about: ${title}.`, assembly: /-/.test(arg) ? `Click to see it inside: ${title}.` : title === 'it' ? 'Click to take it apart.' : `Click to take apart: ${title}.`, section: title === 'it' ? 'Click to go there.' : `Click to go to ${title}.` }[scene] : null) || { tech: 'Click to read about the technology.', assembly: 'Click to take one apart.', section: 'Click to go to the place.', stack: 'Click to open the company.', links: 'Click to compare the ways to carry a signal.', world: 'Click to go to the globe.', diagram: 'Click to go in.' }[scene];
 const all = (names, door) => Object.fromEntries(names.map(n => [n, door]));
 
 /** The technology page of each machine. */
 export const ABOUT = {
   geosat: 'geostationary-relay', gpssat: 'gps', leosat: 'starlink-leo', cellmast: 'cellular-4g', earthstation: 'geostationary-relay', cableship: 'submarine-fiber-cable', datahall: 'raised-floor-room', rack: 'rack-server', server: 'rack-server',
   router: 'passive-optical-network', phone: 'smartphone', towerpc: 'ibm-pc', harddisk: 'winchester-disk', modem: 'modem', manhole: 'submarine-fiber-cable', streetduct: 'optical-fiber', repeater: 'erbium-amplifier', cable: 'submarine-fiber-cable', branch: 'branching-unit',
+  processor: 'microprocessor', ssd: 'nvme-ssd', optic: 'fiber-ethernet', tape: 'lto-tape', floppy: 'floppy-disk', corememory: 'core-memory', tube: 'vacuum-tube', oldcable: 'submarine-telegraph-cable',
 };
 /** The machine to take apart for a technology. */
-export const APART = { 'submarine-fiber-cable': 'cable', gps: 'gpssat', 'starlink-leo': 'leosat', 'geostationary-relay': 'geosat', modem: 'modem', 'helium-disk': 'harddisk', 'rack-server': 'server', 'cellular-4g': 'cellmast', smartphone: 'phone', 'hyperscale-hall': 'datahall', 'raised-floor-room': 'datahall', 'passive-optical-network': 'router', 'erbium-amplifier': 'repeater', 'branching-unit': 'branch', 'ibm-pc': 'towerpc', 'winchester-disk': 'harddisk', 'optical-fiber': 'streetduct' };
+export const APART = { 'submarine-fiber-cable': 'cable', gps: 'gpssat', 'starlink-leo': 'leosat', 'geostationary-relay': 'geosat', modem: 'modem', 'helium-disk': 'harddisk', 'rack-server': 'server', 'cellular-4g': 'cellmast', smartphone: 'phone', 'hyperscale-hall': 'datahall', 'raised-floor-room': 'datahall', 'passive-optical-network': 'router', 'erbium-amplifier': 'repeater', 'branching-unit': 'branch', 'ibm-pc': 'towerpc', 'winchester-disk': 'harddisk', 'optical-fiber': 'streetduct', microprocessor: 'processor', 'nvme-ssd': 'ssd', 'fiber-ethernet': 'optic', 'lto-tape': 'tape', 'floppy-disk': 'floppy', 'core-memory': 'corememory', 'vacuum-tube': 'tube', 'submarine-telegraph-cable': 'oldcable' };
 /** Parts of the machines, by their names. */
 export const PARTS = {
   geosat: { 'Solar wing': 'tech:solar-cell' },
@@ -20,19 +21,39 @@ export const PARTS = {
   cellmast: { ...all(['Panel antenna', 'Radio unit'], 'tech:cellular-4g'), 'Antenna elements': 'tech:cellular-5g', 'Microwave dish': 'tech:microwave-relay' },
   cableship: { ...all(['Cable tanks', 'Linear cable engine', 'Drum engine'], 'assembly:cable'), 'Sea plough': 'tech:submarine-fiber-cable' },
   datahall: { ...all(['Rack row A', 'Rack row B'], 'assembly:rack'), 'Raised floor': 'tech:raised-floor-room', 'Cooling units': 'assembly:chiller', 'Cable trays': 'tech:fiber-ethernet' },
-  rack: { ...all(['1U servers', '2U servers'], 'assembly:server'), 'Network switches': 'tech:fiber-ethernet', UPS: 'tech:battery-ups', 'Cable bundle': 'tech:twisted-pair-ethernet' },
-  server: { ...all(['Drive cage', 'Hot-swap drive'], 'assembly:harddisk'), Mainboard: 'diagram', Processors: 'tech:microprocessor', 'Network cards': 'tech:fiber-ethernet' },
+  rack: { ...all(['1U servers', '2U servers'], 'assembly:server'), 'Network switches': 'assembly:optic', UPS: 'tech:battery-ups', 'Cable bundle': 'tech:twisted-pair-ethernet' },
+  server: { ...all(['Drive cage', 'Hot-swap drive'], 'assembly:harddisk'), Mainboard: 'diagram', Processors: 'assembly:processor', 'Network cards': 'assembly:optic' },
   router: { Antennas: 'tech:wifi', 'Router board': 'tech:router', 'Network cable': 'tech:twisted-pair-ethernet', ...all(['Optical module', 'Terminal board'], 'tech:passive-optical-network'), 'Fiber plug': 'tech:optical-fiber' },
   phone: { 'Main board': 'tech:microprocessor' },
-  towerpc: { 'CD-ROM drive': 'tech:optical-disc', 'Floppy drive': 'tech:floppy-disk', Mainboard: 'tech:microprocessor', 'Picture tube': 'tech:vacuum-tube' },
+  towerpc: { 'CD-ROM drive': 'tech:optical-disc', 'Floppy drive': 'assembly:floppy', Mainboard: 'assembly:processor', 'Picture tube': 'assembly:tube' },
   harddisk: all(['Top platter', 'Middle platter', 'Bottom platter', 'Head stack'], 'tech:winchester-disk'),
   modem: { 'Signal processor': 'tech:modem', ...all(['Phone jacks', 'Phone cord'], 'tech:copper-telephone-line') },
   manhole: { ...all(['Sea cable', 'Sea ducts'], 'assembly:cable'), ...all(['Land cable', 'Splice closure'], 'assembly:streetduct') },
   streetduct: all(['Splice closure', 'Slack coil', 'Ducts'], 'tech:optical-fiber'),
   repeater: { 'Amplifier section': 'tech:erbium-amplifier', 'Sea cable': 'assembly:cable' },
   cable: { 'Copper conductor': 'assembly:repeater', ...all(['Fiber tube', 'Optical fibers'], 'tech:optical-fiber') },
+  processor: { 'Silicon chip': 'tech:microprocessor' },
+  ssd: { Controller: 'tech:nvme-ssd', Slot: 'assembly:towerpc' },
+  optic: { 'Photonic chip': 'tech:coherent-optics', 'Fiber ribbon': 'tech:optical-fiber', 'Circuit board': 'tech:router' },
+  tape: { Tape: 'tech:lto-tape' },
+  floppy: { 'Magnetic disk': 'tech:floppy-disk' },
+  corememory: { 'Magnetic rings': 'tech:core-memory' },
+  tube: { Grid: 'tech:vacuum-tube' },
+  oldcable: { 'Gutta-percha': 'assembly:cable', 'Copper strand': 'tech:electric-telegraph' },
   branch: { ...all(['Trunk leg', 'Main leg', 'Branch leg'], 'assembly:cable'), 'Relay unit': 'tech:branching-unit' },
 };
+/** What a click on a site in a real place opens: a typical machine of that kind. */
+export const SITE = { datacentre: 'assembly:datahall', exchange: 'assembly:router', substation: 'assembly:transformer', mast: 'assembly:cellmast', cell_mast: 'assembly:cellmast', cable_landing: 'assembly:cable', dish: 'assembly:earthstation', earth_station: 'assembly:earthstation', fab: 'tech:microprocessor', power_plant: 'assembly:generator' };
+/** The machine that the sign of a company part shows, by the sign. A list has the words that must be in the text of the part, because one sign stands for several things: the first match counts, and no match means no machine. */
+export const INSIDE = {
+  datahall: 'datahall', rack: 'rack', server: 'server', router: 'rack-network-switches', transformer: 'transformer', satellite: 'leosat', chip: 'processor', phone: 'phone', mast: 'cellmast',
+  cable: [[/subsea|submarine|sea floor|\bPacific\b/i, 'cable'], [/optical/i, 'optic'], [/\bfiber/i, 'streetduct']], drive: [[/flash drive|solid-state/i, 'ssd'], [/./, 'harddisk']], generator: [[/\bma(ke|de)s? .*electricity|\bturbines?\b/i, 'generator']], dish: [[/\bsites\b/i, 'earthstation']],
+  laser: [[/laser terminals/i, 'leosat-laser-terminal'], [/fiber|optic/i, 'optic'], [/recording head|\bdisk\b/i, 'harddisk']],
+};
+/** The machine to take apart for a part of a company, or null. part: { name, what, icon }. */
+export const machine = ({ name, what, icon }) => { const to = Object.hasOwn(INSIDE, icon) ? INSIDE[icon] : null; return Array.isArray(to) ? to.find(([words]) => words.test(`${name} ${what}`))?.[1] || null : to; };
+/** The name of a machine part in an address: assembly:rack-ups. */
+export const slug = name => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 /** Ways to carry a signal: ids of core/media.js. */
 export const MEDIUM = {
   'telegraph-wire': 'tech:electric-telegraph', 'copper-pair': 'tech:copper-telephone-line', coax: 'tech:coaxial-cable', fiber: 'tech:optical-fiber', 'hollow-fiber': 'tech:hollow-core-fiber', 'radio-hf': 'tech:hf-shortwave', microwave: 'tech:microwave-relay',

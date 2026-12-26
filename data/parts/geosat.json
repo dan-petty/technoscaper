@@ -1,0 +1,33 @@
+{ "id": "geosat", "asOf": "2026-12-26",
+  "parts": {
+    "Feed horns": {"why": "The mouth of a horn widens slowly, because a sudden end of the waveguide reflects part of the signal back and spreads the rest in all directions.", "ref": 0, "fact": {"text": "The grooved horn that many satellite dishes use today dates from 1962.", "ref": 0}},
+    "Earth deck": {"why": "The sensors need a view of Earth, because they find the direction of the planet from its warm edge against the cold of space.", "ref": 1, "fact": {"text": "A geostationary satellite looks down on Earth from a height of 35,786 km.", "ref": 2}},
+    "Core tube": {"why": "A stiff tube in the middle replaces a heavy base plate, so the structure is lighter and the satellite can carry more payload.", "ref": 3, "fact": {"text": "A patent for such a structure says that it must also stand temperature changes of at least 100 °C in orbit.", "ref": 4}},
+    "Propellant tanks": {"why": "The two liquids stay apart until they reach the engine, because they catch fire as soon as they touch. This makes a spark unnecessary.", "ref": 5, "fact": {"text": "A satellite often retires with working electronics, because the fuel to hold its position runs out first.", "ref": 2}},
+    "Propulsion deck": {"why": "The Sun and the Moon slowly tilt the orbit, so the thrusters must push the satellite back again and again.", "ref": 2, "fact": {"text": "This correction needs a change of speed of about 50 m/s each year.", "ref": 2}},
+    "Main engine": {"why": "The rocket leaves the satellite in a long oval orbit. The engine fires at the highest point, because a push there makes the orbit round.", "ref": 6, "fact": {"text": "The main engine of the satellite BSAT-3b pushes with only 460 N, about the weight of a 47 kg person on Earth.", "ref": 7}},
+    "Radiator panel": {"why": "The radiators are on the north and south sides, because these sides face cold space all day and get little sunlight.", "ref": 8, "fact": {"text": "The space that takes up this heat has a temperature of about -270 °C.", "ref": 9}},
+    "Payload panel": {"why": "The transmitting equipment gives off much heat, so it sits on the panels that also work as radiators.", "ref": 8, "fact": {"text": "Many satellites still use vacuum tubes as amplifiers. These tubes often live longer than their planned 15 to 20 years.", "ref": 10}, "tech": "geostationary-relay"},
+    "Insulated panel": {"why": "The blanket has many thin layers, because in a vacuum heat travels mostly as radiation and each layer sends part of it back.", "ref": 11, "fact": {"text": "The gold color of many satellites is not gold. It is an amber plastic film over a layer of silver-colored metal.", "ref": 11}},
+    "Equipment panel": {"why": "Wheels turn the satellite without fuel: when a wheel spins faster one way, the body turns the other way.", "ref": 12, "fact": {"text": "On the GOES weather satellites, the longest pass through the shadow of Earth takes 72 minutes, in two seasons of about 45 days a year.", "ref": 13}},
+    "Reflector": {"why": "The reflector is much larger than the feed horns, because only a dish many wavelengths wide can form a narrow beam.", "ref": 14, "fact": {"text": "A metal mesh reflects radio waves as well as a solid plate if its holes are smaller than one tenth of the wavelength.", "ref": 14}},
+    "Solar wing": {"why": "The wing turns on its own axis, because the body must keep its antennas on Earth while the cells must face the Sun.", "ref": 15, "fact": {"text": "The two wings of BSAT-3b span 14.65 m and still give 3 kW at the end of its planned life.", "ref": 7}}
+  },
+  "refs": [
+    {"title": "Horn antenna", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Horn_antenna", "read": "2026-12-26"},
+    {"title": "Attitude control (spacecraft)", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Attitude_control_(spacecraft)", "read": "2026-12-26"},
+    {"title": "Geostationary orbit", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Geostationary_orbit", "read": "2026-12-26"},
+    {"title": "US4009851A: Spacecraft structure", "publisher": "Google Patents", "url": "https://patents.google.com/patent/US4009851A/en", "read": "2026-12-26"},
+    {"title": "US4682744A: Spacecraft structure", "publisher": "Google Patents", "url": "https://patents.google.com/patent/US4682744A/en", "read": "2026-12-26"},
+    {"title": "Hypergolic propellant", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Hypergolic_propellant", "read": "2026-12-26"},
+    {"title": "Liquid apogee engine", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Liquid_apogee_engine", "read": "2026-12-26"},
+    {"title": "BSAT-3b", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/BSAT-3b", "read": "2026-12-26"},
+    {"title": "US5372183A: Thermal control arrangements for a geosynchronous spacecraft", "publisher": "Google Patents", "url": "https://patents.google.com/patent/US5372183A/en", "read": "2026-12-26"},
+    {"title": "Thermal Control", "publisher": "European Space Agency", "url": "https://www.esa.int/articles/thermal-control", "read": "2026-12-26"},
+    {"title": "Traveling-wave tube", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Traveling-wave_tube", "read": "2026-12-26"},
+    {"title": "Multi-layer insulation", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Multi-layer_insulation", "read": "2026-12-26"},
+    {"title": "Reaction wheel", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Reaction_wheel", "read": "2026-12-26"},
+    {"title": "Performance of Nickel-Cadmium Batteries on the GOES I-K Series of Weather Satellites", "publisher": "NASA", "url": "https://ntrs.nasa.gov/api/citations/19990004147/downloads/19990004147.pdf", "read": "2026-12-26"},
+    {"title": "Parabolic antenna", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Parabolic_antenna", "read": "2026-12-26"},
+    {"title": "Solar panels on spacecraft", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Solar_panels_on_spacecraft", "read": "2026-12-26"}
+  ] }

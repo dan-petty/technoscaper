@@ -1,0 +1,143 @@
+{
+  "id": "harddisk",
+  "asOf": "2026-12-26",
+  "parts": {
+    "Cover screws": {
+      "why": "The screws sit around the edge, because the rubber gasket below them must keep dust out on every side.",
+      "ref": 0,
+      "fact": {
+        "text": "Most drives hide one more screw under the label.",
+        "ref": 0
+      }
+    },
+    "Cover": {
+      "why": "The heads fly so low that one dust grain is like a boulder on a runway. The seal under the cover keeps such grains out.",
+      "ref": 0,
+      "fact": {
+        "text": "A grain of house dust is 5,000 to 10,000 nm wide. The gap between head and platter is about 5 nm.",
+        "ref": 0
+      }
+    },
+    "Disk clamp": {
+      "why": "The platters have no teeth or screws of their own. The clamp presses them together, and friction makes them turn with the hub.",
+      "ref": 1,
+      "tech": "winchester-disk"
+    },
+    "Top platter": {
+      "why": "The surface must be extremely smooth, because the head flies only a few nanometers above it.",
+      "ref": 2,
+      "fact": {
+        "text": "The magnetic layer is only 10 to 20 nm thick. Copy paper is thousands of times thicker.",
+        "ref": 3
+      }
+    },
+    "Middle platter": {
+      "why": "Spacer rings hold the platters apart, because the heads need room to move between them.",
+      "ref": 1,
+      "fact": {
+        "text": "The first hard disk drive, the IBM 350 of 1956, had 52 disks and stored 3.75 megabytes.",
+        "ref": 3
+      }
+    },
+    "Bottom platter": {
+      "why": "Each surface has its own head on a common arm, so a stack of platters stores more in the same box.",
+      "ref": 3,
+      "fact": {
+        "text": "At 7,200 turns per minute, the edge of a 3.5-inch platter moves at more than 120 km/h.",
+        "ref": 4
+      }
+    },
+    "Spindle motor": {
+      "why": "The motion of the platters drags air along, and this thin film of air carries the heads. If the platters stopped, the heads would lose their lift.",
+      "ref": 4,
+      "fact": {
+        "text": "Drives with fluid bearings are quiet, at about 20 to 24 dB. Drives with ball bearings are at least 4 dB louder.",
+        "ref": 5
+      }
+    },
+    "Magnet plate": {
+      "why": "The magnet is very strong, because its field must push the coil that moves the arm. A stop on it keeps the heads from running off the platters.",
+      "ref": 1,
+      "fact": {
+        "text": "A neodymium magnet of this kind can lift up to 1,300 times its own weight.",
+        "ref": 1
+      }
+    },
+    "Head stack": {
+      "why": "The arm is light but stiff, so it can jump to another track and stop there almost at once.",
+      "ref": 3,
+      "fact": {
+        "text": "The heads speed up with as much as 550 times the force of gravity.",
+        "ref": 3
+      }
+    },
+    "Lower magnet": {
+      "why": "The coil lies between two magnets. Current in one direction swings the arm inward, and current in the other direction swings it outward.",
+      "ref": 0,
+      "fact": {
+        "text": "A loudspeaker moves its cone in the same way, so engineers call this part a voice coil. Some drives need only one magnet.",
+        "ref": 3
+      }
+    },
+    "Base casting": {
+      "why": "The platters, the motor and the arm all sit in one recess of this metal part, because this makes the drive small and thin.",
+      "ref": 6,
+      "fact": {
+        "text": "A hole about 0.5 mm wide, with a filter behind it, lets the air pressure inside follow the pressure outside.",
+        "ref": 3
+      }
+    },
+    "Circuit board": {
+      "why": "One chip turns the weak analog signal of the heads into digital data, and another one drives the motor and the arm.",
+      "ref": 1,
+      "fact": {
+        "text": "The chip that drives the motor and the arm uses most of the power on the board and can stand 100 °C.",
+        "ref": 1
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Inside a Hard Drive: Components Explained",
+      "publisher": "SouthBit Data Recovery",
+      "url": "https://www.southbit.co.za/inside-a-hard-drive/",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "HDD from Inside: Hard Drive Main Parts",
+      "publisher": "HDDScan",
+      "url": "https://hddscan.com/doc/HDD_from_inside.html",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Hard disk drive platter",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hard_disk_drive_platter",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Hard disk drive",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hard_disk_drive",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Head crash",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Head_crash",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Fluid bearing",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Fluid_bearing",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "US20080020185A1: Manufacturing method for base plate for use in disk drive",
+      "publisher": "Google Patents",
+      "url": "https://patents.google.com/patent/US20080020185A1/en",
+      "read": "2026-12-26"
+    }
+  ]
+}

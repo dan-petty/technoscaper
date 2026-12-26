@@ -1,0 +1,71 @@
+{
+ "id": "how-gps",
+ "name": "How a receiver finds its place",
+ "group": "protocols",
+ "asOf": "2026-12-26",
+ "what": "A satellite of the Global Positioning System (GPS) says only two things: where it is, and what time it is. A receiver measures how long this message took. With four satellites, it knows its place and also the exact time.",
+ "text": [
+  "flowchart LR",
+  "  subgraph ground [Ground control]",
+  "    mon[Monitor station] --> mcs[Master control station]",
+  "    mcs --> ant[Ground antenna]",
+  "  end",
+  "  subgraph sky [Orbit, 20,200 km up]",
+  "    s1[Satellite 1]",
+  "    s2[Satellite 2]",
+  "    s3[Satellite 3]",
+  "    s4[Satellite 4]",
+  "  end",
+  "  ant -->|orbit and clock data| s2",
+  "  subgraph you [Your phone]",
+  "    rx[GPS receiver] --> calc[Place and time]",
+  "    calc --> map[Map]",
+  "  end",
+  "  s1 -->|time and orbit| rx",
+  "  s2 -->|time and orbit| rx",
+  "  s3 -->|time and orbit| rx",
+  "  s4 -->|removes clock error| rx"
+ ],
+ "draw": {"mon": "gauge", "mcs": "building", "ant": "dish", "s1": "satellite", "s2": "satellite", "s3": "satellite", "s4": "satellite", "rx": "phone", "calc": "clock", "map": "map"},
+ "notes": {
+  "ground": { "text": "Stations on Earth that follow the satellites and send them data and commands.", "ref": 0 },
+  "mon": { "text": "Sixteen stations around the world listen to the satellites that pass over them.", "ref": 0 },
+  "mcs": { "text": "It calculates the exact orbit and the clock error of each satellite.", "ref": 1 },
+  "ant": { "text": "It sends the new data up, in normal times about every two hours.", "ref": 1 },
+  "sky": { "text": "Six orbital planes. From almost any place on Earth, at least four satellites are in view.", "ref": 2 },
+  "s1": { "text": "It circles the Earth twice a day. There are 31 working satellites, more than the 24 that are necessary.", "ref": 2 },
+  "s2": { "text": "It has several atomic clocks, because a small error in time is a large error in distance.", "ref": 3 },
+  "s3": { "text": "With the distances to three known points, a receiver can find its place.", "ref": 4 },
+  "s4": { "text": "The clock in a phone is not exact enough. The fourth distance lets the receiver calculate this error, too.", "ref": 5 },
+  "you": { "text": "The satellites send only time and data. The receiver does the calculation.", "ref": 5 },
+  "rx": { "text": "It compares the time in the signal with the time of arrival. The difference, times the speed of light, is the distance.", "ref": 4 },
+  "calc": { "text": "Four distances give four values: latitude, longitude, height and time.", "ref": 5 },
+  "map": { "text": "GPS gives only the place. Roads and names come from the map, and a map can be wrong.", "ref": 6 }
+ },
+ "doors": { "ant": "assembly:earthstation", "s1": "assembly:gpssat", "s2": "tech:atomic-clock", "s4": "tech:gps", "rx": "assembly:phone", "calc": "diagram:how-ntp", "s3": "assembly:gpssat" },
+ "how": [
+  { "text": "Monitor stations follow each satellite. The master control station calculates its orbit and the error of its clock.", "ref": 1, "on": ["mon", "mon>mcs", "mcs"] },
+  { "text": "Antennas send these data up. The satellite stores them and repeats them to everybody.", "ref": 1, "on": ["mcs>ant", "ant", "ant>s2", "s2"] },
+  { "text": "Each satellite sends its time and its orbit. The signal moves at the speed of light.", "ref": 4, "on": ["sky", "s1", "s2", "s3", "s4", "s1>rx", "s2>rx", "s3>rx"] },
+  { "text": "The receiver measures how long each signal took and calculates the distance. It corrects for the air, which makes the signal slower.", "ref": 5, "on": ["s1>rx", "s2>rx", "s3>rx", "rx"] },
+  { "text": "Three distances would be enough with an atomic clock in the phone. A fourth satellite makes that clock unnecessary.", "ref": 5, "on": ["s4", "s4>rx", "rx"] },
+  { "text": "The receiver now knows its place and the time. The map shows the point.", "ref": 5, "on": ["rx>calc", "calc", "calc>map", "map"] }
+ ],
+ "quirks": [
+  { "text": "Clocks in orbit do not run like clocks on the ground: the satellite moves fast, and gravity is weaker up there. Einstein described both effects. So the factory sets the satellite clock wrong on purpose, by about 4.5 parts in ten billion.", "ref": 7 },
+  { "text": "Under an open sky, a phone is typically right to within 4.9 meters. Between tall buildings it gets worse, because walls block the signals or reflect them.", "ref": 6 },
+  { "text": "A satellite needs 30 seconds to send its own clock and orbit data once. The complete message, with rough orbits of all satellites, takes 12.5 minutes.", "ref": 1 }
+ ],
+ "see": ["how-ntp", "how-call", "aws-vehicle", "aws-satellite"],
+ "tech": ["gps", "atomic-clock"],
+ "refs": [
+  { "title": "Control Segment", "publisher": "GPS.gov", "url": "https://www.gps.gov/control-segment", "read": "2026-12-26" },
+  { "title": "GPS Navigation Message", "publisher": "Navipedia, European Space Agency", "url": "https://gssc.esa.int/navipedia/index.php/GPS_Navigation_Message", "read": "2026-12-26" },
+  { "title": "Space Segment", "publisher": "GPS.gov", "url": "https://www.gps.gov/space-segment", "read": "2026-12-26" },
+  { "title": "GPS and Telling Time", "publisher": "GPS.gov", "url": "https://www.gps.gov/gps-and-telling-time", "read": "2026-12-26" },
+  { "title": "Trilateration", "publisher": "GPS.gov", "url": "https://www.gps.gov/trilateration", "read": "2026-12-26" },
+  { "title": "Satellite Navigation: GPS, How It Works", "publisher": "Federal Aviation Administration", "url": "https://www.faa.gov/about/office_org/headquarters_offices/ato/service_units/techops/navservices/gnss/gps/howitworks", "read": "2026-12-26" },
+  { "title": "GPS Accuracy", "publisher": "GPS.gov", "url": "https://www.gps.gov/gps-accuracy", "read": "2026-12-26" },
+  { "title": "Relativistic Clock Correction", "publisher": "Navipedia, European Space Agency", "url": "https://gssc.esa.int/navipedia/index.php/Relativistic_Clock_Correction", "read": "2026-12-26" }
+ ]
+}

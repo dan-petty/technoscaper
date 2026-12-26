@@ -1,0 +1,65 @@
+{
+ "id": "how-raft",
+ "name": "How servers agree: Raft",
+ "group": "protocols",
+ "asOf": "2026-12-26",
+ "what": "Several servers keep the same list, so that the list survives when one of them fails. They must agree on the order of the entries. Raft solves this: the servers elect a leader, and an entry counts when a majority has it. The picture shows five servers with one failure.",
+ "text": [
+  "flowchart LR",
+  "  subgraph user [Program that needs the list]",
+  "    client[Client]",
+  "  end",
+  "  subgraph lead [The leader]",
+  "    leader[Leader] --> log[Log]",
+  "    log -->|committed entries| state[State machine]",
+  "  end",
+  "  client -->|set x to 3| leader",
+  "  subgraph quick [Followers that answer]",
+  "    f1[Follower 1]",
+  "    f2[Follower 2]",
+  "  end",
+  "  subgraph late [Followers without an answer]",
+  "    f3[Slow follower]",
+  "    f4[Failed server]",
+  "  end",
+  "  leader -->|new entry| f1",
+  "  leader -->|new entry| f2",
+  "  leader -.->|new entry| f3",
+  "  leader -.->|tries again| f4"
+ ],
+ "draw": {"client": "terminal", "leader": "server", "log": "document", "state": "database", "f1": "server", "f2": "server", "f3": "clock", "f4": "off"},
+ "notes": {
+  "user": { "text": "It sees the five servers as one reliable machine.", "ref": 0 },
+  "client": { "text": "It sends each command to the leader. If it asks a follower, the follower names the leader.", "ref": 0 },
+  "lead": { "text": "One server is the leader until it fails. All new entries come from it.", "ref": 0 },
+  "leader": { "text": "It puts each command into its log and copies it to the others. Short messages, called heartbeats, show that it is alive.", "ref": 0 },
+  "log": { "text": "The ordered list of commands. The leader only adds entries and never changes old ones.", "ref": 0 },
+  "state": { "text": "It carries out the commands in the order of the log. The same commands give the same result on each server.", "ref": 0 },
+  "quick": { "text": "Two of them and the leader make three of five. This is a majority.", "ref": 0 },
+  "f1": { "text": "It stores the entry if its log agrees with that of the leader up to this point.", "ref": 0 },
+  "f2": { "text": "It also stores the entry and answers. With this answer the entry is safe.", "ref": 0 },
+  "late": { "text": "Five servers go on working when two are missing.", "ref": 0 },
+  "f3": { "text": "It is slow, but the others do not wait for it. It gets the entry later.", "ref": 0 },
+  "f4": { "text": "The leader sends the entry again and again. When the server returns, it receives all that it missed.", "ref": 0 }
+ },
+ "doors": { "client": "diagram:k8s-apply", "leader": "tech:consensus", "log": "diagram:how-database", "state": "tech:distributed-database", "f1": "assembly:server", "f4": "diagram:k8s-ha", "f3": "diagram:cloud-regions" },
+ "how": [
+  { "text": "At the start, no server leads. Each waits for a random time. The first one whose time runs out asks the others for their votes.", "ref": 0, "on": ["leader", "f1", "f2", "f3"] },
+  { "text": "With the votes of a majority, it is the leader. Each server votes only once in each round, so two leaders in one round are impossible.", "ref": 0, "on": ["leader", "leader>f1", "f1", "leader>f2", "f2"] },
+  { "text": "A client sends a command. The leader writes it into its log, but the command does not count yet.", "ref": 0, "on": ["client", "client>leader", "leader", "leader>log", "log"] },
+  { "text": "The leader sends the entry to all followers at the same time.", "ref": 0, "on": ["leader", "leader>f1", "leader>f2", "leader>f3", "leader>f4"] },
+  { "text": "Two followers have it. Together with the leader this is a majority, so the entry is committed. The leader carries it out and answers the client.", "ref": 0, "on": ["f1", "f2", "log", "log>state", "state", "client"] },
+  { "text": "If the leader fails, the heartbeats stop and a new election starts. A server that lacks a committed entry cannot win it.", "ref": 0, "on": ["f1", "f2", "f3", "leader"] }
+ ],
+ "quirks": [
+  { "text": "A fourth server does not make three servers safer. Three survive one failure. Four need three for a majority, so they also survive only one. For this reason such clusters have an odd number of members.", "ref": 1 },
+  { "text": "Chance decides the election. Each server waits a random time, for example 150 to 300 milliseconds. Without this, all would ask for votes at the same moment, and nobody would win.", "ref": 0 },
+  { "text": "A leader can be out of office without knowing it, when the network cuts it off. So before it answers a question, it first asks a majority if it is still the leader. Otherwise it could give an old value.", "ref": 0 }
+ ],
+ "see": ["k8s-ha", "how-database", "how-ntp", "cloud-regions"],
+ "tech": ["consensus", "distributed-database"],
+ "refs": [
+  { "title": "In Search of an Understandable Consensus Algorithm (Extended Version)", "publisher": "Stanford University", "url": "https://raft.github.io/raft.pdf", "read": "2026-12-26" },
+  { "title": "Frequently Asked Questions (FAQ)", "publisher": "etcd", "url": "https://etcd.io/docs/v3.5/faq/", "read": "2026-12-26" }
+ ]
+}

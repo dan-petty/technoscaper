@@ -1,0 +1,62 @@
+{
+ "id": "how-llm",
+ "name": "How a language model writes a word",
+ "group": "protocols",
+ "asOf": "2026-12-26",
+ "what": "A large language model writes one small piece of text at a time. It reads all the text so far, calculates how likely each possible next piece is, and picks one. Then it does the same again. The picture shows one round.",
+ "text": [
+  "flowchart LR",
+  "  subgraph in [Your question]",
+  "    prompt[Text] --> split[Tokenizer]",
+  "  end",
+  "  subgraph model [The model, many layers]",
+  "    emb[Token vectors] --> att[Attention]",
+  "    att --> ffn[Feed-forward network]",
+  "    kv[Memory of earlier tokens] --> att",
+  "  end",
+  "  split -->|token numbers| emb",
+  "  subgraph out [The choice]",
+  "    prob[Probabilities] --> pick[Sampling]",
+  "    pick --> word[Next token]",
+  "  end",
+  "  ffn -->|last layer| prob"
+ ],
+ "draw": {"prompt": "chat", "split": "puzzle", "emb": "table", "att": "lens", "ffn": "model", "kv": "gpu", "prob": "chart", "pick": "decision", "word": "document"},
+ "notes": {
+  "in": { "text": "A model calculates with numbers. So the text must become numbers first.", "ref": 0 },
+  "prompt": { "text": "Your question. In later rounds, the answer so far belongs to it, too.", "ref": 0 },
+  "split": { "text": "Cuts the text into tokens: whole words, or parts of rare words. Each token has a number in a fixed list.", "ref": 1 },
+  "model": { "text": "Layers of the same kind, one after the other. GPT-3 has 96 layers and 175 billion learned numbers.", "ref": 2 },
+  "emb": { "text": "Each token becomes a long list of numbers, called a vector. The position in the text goes into it.", "ref": 0 },
+  "att": { "text": "Each token looks at the tokens before it and takes information from those that matter for it.", "ref": 0 },
+  "ffn": { "text": "It works on each token alone. Then the next layer starts with attention again.", "ref": 0 },
+  "kv": { "text": "Results for earlier tokens stay in the memory of the graphics processor (GPU), so that nobody calculates them twice.", "ref": 3 },
+  "out": { "text": "The model does not give a word. It gives a probability for each token, and a separate step makes the choice.", "ref": 4 },
+  "prob": { "text": "One probability for each token in the list. They add up to one.", "ref": 0 },
+  "pick": { "text": "Draws one token at random, but only from the likely ones.", "ref": 4 },
+  "word": { "text": "It joins the end of the text. A special token means that the answer is complete.", "ref": 3 }
+ },
+ "doors": { "prompt": "diagram:cloud-rag", "att": "tech:large-language-model", "ffn": "tech:tensor-processor", "kv": "tech:gpu-server", "model": "diagram:k8s-ai", "word": "tech:ai-agents" },
+ "how": [
+  { "text": "The tokenizer cuts your question into tokens and gives the model a list of numbers.", "ref": 1, "on": ["prompt", "prompt>split", "split", "split>emb"] },
+  { "text": "Each number becomes a vector. This vector will collect the meaning that the token has in this text.", "ref": 0, "on": ["emb"] },
+  { "text": "In each layer, attention mixes information between the tokens. Then the feed-forward network works on each token.", "ref": 0, "on": ["emb>att", "att", "att>ffn", "ffn"] },
+  { "text": "After the last layer, the model turns the result into a probability for each possible next token.", "ref": 0, "on": ["ffn", "ffn>prob", "prob"] },
+  { "text": "Sampling picks one of the likely tokens. This is your next piece of text.", "ref": 4, "on": ["prob", "prob>pick", "pick", "pick>word", "word"] },
+  { "text": "The new token goes back to the start, and the next round begins. The stored results of earlier tokens make it shorter.", "ref": 3, "on": ["word", "emb", "kv", "kv>att", "att"] }
+ ],
+ "quirks": [
+  { "text": "The most likely words do not make the best text. When a model always looks for the most probable text, it becomes dull and starts to repeat itself. A little chance gives text that is more like that of people.", "ref": 4 },
+  { "text": "A model does not see letters. For GPT-3, a token was about 0.7 of a word on average. This makes tasks with single letters hard, such as putting mixed letters back in order.", "ref": 2 },
+  { "text": "The answer comes word by word because it is made word by word. The model must finish one token before it can start the next.", "ref": 3 }
+ ],
+ "see": ["cloud-rag", "k8s-ai", "run-ningbo", "run-cmb"],
+ "tech": ["large-language-model"],
+ "refs": [
+  { "title": "Attention Is All You Need", "publisher": "arXiv", "url": "https://arxiv.org/pdf/1706.03762", "read": "2026-12-26" },
+  { "title": "Neural Machine Translation of Rare Words with Subword Units", "publisher": "arXiv", "url": "https://arxiv.org/pdf/1508.07909", "read": "2026-12-26" },
+  { "title": "Language Models are Few-Shot Learners", "publisher": "arXiv", "url": "https://arxiv.org/pdf/2005.14165", "read": "2026-12-26" },
+  { "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention", "publisher": "arXiv", "url": "https://arxiv.org/pdf/2309.06180", "read": "2026-12-26" },
+  { "title": "The Curious Case of Neural Text Degeneration", "publisher": "arXiv", "url": "https://arxiv.org/pdf/1904.09751", "read": "2026-12-26" }
+ ]
+}
