@@ -1,0 +1,136 @@
+{
+ "id": "system360",
+ "asOf": "2026-12-26",
+ "parts": {
+  "Console panel": {
+   "why": "For normal work the operator needs only a few switches at the lower right. The rest shows the inner state of the computer to the engineer who repairs it.",
+   "ref": 0,
+   "fact": {
+    "text": "Meters count the hours of use. The normal rent covered 40 hours a week, and customers paid extra for more.",
+    "ref": 2
+   }
+  },
+  "Logic gate A": {
+   "why": "It has fifteen places for circuit boards. The basic processor fills the places near the hinge, and selector channels that a customer orders go farther out.",
+   "ref": 7,
+   "fact": {
+    "text": "Each small metal can on a card is about 13 mm square. It holds separate transistors and diodes on a ceramic plate, not an integrated circuit.",
+    "ref": 3
+   }
+  },
+  "Logic gate B": {
+   "why": "The two gates open like the covers of a book, so an engineer can reach the wired pins of both at once.",
+   "ref": 7,
+   "fact": {
+    "text": "The processor works on one byte at a time, although its programs use 32-bit numbers. That made it slower but cheaper.",
+    "ref": 2
+   }
+  },
+  "Microprogram store": {
+   "why": "Each step of the processor is one row of 60 bits on a card. A new card changes how the machine works, without new wiring.",
+   "ref": 0,
+   "fact": {
+    "text": "An air bag presses each card against its board. The cards have the size of normal punched cards, so a normal card punch can make them.",
+    "ref": 0
+   }
+  },
+  "Core storage": {
+   "why": "Each core keeps one bit. Nine cores make a byte, because the ninth bit checks the other eight.",
+   "ref": 0,
+   "fact": {
+    "text": "After a normal power-off the cores still hold their data. An emergency power-off can lose it.",
+    "ref": 0
+   }
+  },
+  "Power supplies": {
+   "why": "The logic, the console lamps and the core storage all need different voltages, so the tower has a separate supply for each.",
+   "ref": 0,
+   "fact": {
+    "text": "The computer switches on its attached units one after another. If a part gets too hot, thermal switches turn the power off.",
+    "ref": 0
+   }
+  },
+  "Frame": {
+   "why": "All units share one frame. For transport the side covers come off, and then it is only 74 cm wide.",
+   "ref": 1,
+   "fact": {
+    "text": "The processor weighs 780 kg and gives off as much heat as a room heater of about 3 kilowatts.",
+    "ref": 1
+   }
+  },
+  "Right covers": {
+   "why": "The covers are doors because the engineer must open the machine to work on it. The planning manual asks for free floor on both sides.",
+   "ref": 1,
+   "fact": {
+    "text": "IBM replaced five separate product lines with this one family, so programs could move from a small model to a large one.",
+    "ref": 6
+   }
+  },
+  "Left covers": {
+   "why": "Behind them stand the microprogram store and the core storage, with the air pump and the power tower at the back.",
+   "ref": 0,
+   "fact": {
+    "text": "The first Model 30 went to McDonnell Aircraft in June 1965.",
+    "ref": 4
+   }
+  },
+  "Channel cables": {
+   "why": "Every control unit uses the same standard interface, so many kinds of devices can connect to one computer, also those of other makers.",
+   "ref": 5,
+   "fact": {
+    "text": "The units hang on the cable one behind the other, up to eight in a row. The last one needs a terminator plug.",
+    "ref": 5
+   }
+  }
+ },
+ "refs": [
+  {
+   "title": "2030 Processing Unit, Field Engineering Theory of Operation, 1967",
+   "publisher": "IBM, at Bitsavers",
+   "url": "https://www.bitsavers.org/pdf/ibm/360/fe/2030/Y24-3360-1_2030_FE_Theory_Opns_Jun67.pdf",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "System/360 Installation Manual, Physical Planning",
+   "publisher": "IBM, at Bitsavers",
+   "url": "https://www.bitsavers.org/pdf/ibm/360/fe/GC22-6820-12_System_360_Installation_Manual_Physical_Planning.pdf",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Iconic consoles of the IBM System/360 mainframes",
+   "publisher": "Ken Shirriff",
+   "url": "https://www.righto.com/2019/04/iconic-consoles-of-ibm-system360.html",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Solid Logic Technology",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Solid_Logic_Technology",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "IBM System/360 Model 30",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/IBM_System/360_Model_30",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Bus and Tag",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bus_and_Tag",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "The IBM System/360",
+   "publisher": "IBM",
+   "url": "https://www.ibm.com/history/system-360",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "System/360 Model 30 FE Handbook",
+   "publisher": "IBM, at Bitsavers",
+   "url": "https://www.bitsavers.org/pdf/ibm/360/fe/2030/229-2116-2_360_30_FE_Handbook.pdf",
+   "read": "2026-12-26"
+  }
+ ]
+}

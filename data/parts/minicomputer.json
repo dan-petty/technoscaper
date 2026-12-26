@@ -1,0 +1,112 @@
+{
+ "id": "minicomputer",
+ "asOf": "2026-12-26",
+ "parts": {
+  "Memory cover": {
+   "why": "The cover guides the cooling air. Fans blow it up past the cards, and it leaves through the slots in the lid.",
+   "ref": 0,
+   "fact": {
+    "text": "In a rack or cabinet, the same computer did without these plastic covers.",
+    "ref": 2
+   }
+  },
+  "Processor cover": {
+   "why": "When the plastic cover is off, a technician can reach the cards of this half.",
+   "ref": 0,
+   "fact": {
+    "text": "The table model is about 87 centimeters high and weighs 225 pounds.",
+    "ref": 0
+   }
+  },
+  "Flip-chip card": {
+   "why": "The computer is made of many small cards of a few types, so a bad one can be replaced by another.",
+   "ref": 2,
+   "fact": {
+    "text": "A typical card, the R111, had three logic gates and cost 14 dollars.",
+    "ref": 2
+   }
+  },
+  "Core memory": {
+   "why": "Each plane holds 64 by 64 rings, one bit for each word. Twelve planes together make words of 12 bits.",
+   "ref": 0,
+   "fact": {
+    "text": "DEC said in 1965 that no other computer at this price had a full-size core memory.",
+    "ref": 1
+   }
+  },
+  "Memory modules": {
+   "why": "To write a word, the cards must send current through the right wires and hold it back in every plane that needs a 0.",
+   "ref": 0,
+   "fact": {
+    "text": "The core memory needs 1.5 microseconds for one cycle, and an addition takes 3.",
+    "ref": 2
+   }
+  },
+  "Center frame": {
+   "why": "Both module frames hang on hinges at the back and close onto this frame with a double catch.",
+   "ref": 0,
+   "fact": {
+    "text": "The key for the two locks on the front panel also opens these catches.",
+    "ref": 0
+   }
+  },
+  "Processor modules": {
+   "why": "The cards plug in from the outside. When the frame swings open, the wiring between them is free for tests.",
+   "ref": 0,
+   "fact": {
+    "text": "Machines wound the wires around the pins on the back of the card frames.",
+    "ref": 2
+   }
+  },
+  "Front panel": {
+   "why": "The switches let a person put a word straight into the memory and check what is stored there, also without a program.",
+   "ref": 1,
+   "fact": {
+    "text": "Twelve switches set the twelve bits of a word.",
+    "ref": 1
+   }
+  },
+  "Power supply": {
+   "why": "The logic needs 10 and minus 15 volts, and the core memory needs 40. All come from one ordinary wall outlet.",
+   "ref": 0,
+   "fact": {
+    "text": "Its large capacitors can carry the computer through a very short failure of the mains.",
+    "ref": 0
+   }
+  },
+  "Base": {
+   "why": "It carries the front panel and the power supply, and the two module frames stand above it.",
+   "ref": 0,
+   "fact": {
+    "text": "The PDP-8 was the first computer to sell for less than 20,000 dollars.",
+    "ref": 3
+   }
+  }
+ },
+ "refs": [
+  {
+   "title": "PDP-8 Maintenance Manual F-87 (1966)",
+   "publisher": "Digital Equipment Corporation, at Bitsavers",
+   "url": "https://bitsavers.org/pdf/dec/pdp8/pdp8/F-87_PDP-8_Maintenance_Manual_Feb66.pdf",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "PDP-8, a High Speed Digital Computer, brochure F-81 (1965)",
+   "publisher": "Digital Equipment Corporation, at Bitsavers",
+   "url": "https://bitsavers.org/pdf/dec/pdp8/pdp8/F-81_PDP-8_Brochure_Mar65.pdf",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "PDP-8 Summary of Models and Options",
+   "publisher": "Douglas W. Jones, University of Iowa",
+   "url": "https://www.faqs.org/faqs/dec-faq/pdp8-models/section-2.html",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "PDP-8",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/PDP-8",
+   "read": "2026-12-26"
+  }
+ ]
+}

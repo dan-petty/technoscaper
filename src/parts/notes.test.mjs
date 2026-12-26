@@ -2,6 +2,7 @@ import test from 'node:test'; import assert from 'node:assert/strict'; import { 
 // Checks data/parts/<machine>.json: why each part of a machine is there, a fact about it, and the sources. ONLY=cable,rack checks just these.
 const at = p => new URL(`../../${p}`, import.meta.url), json = p => JSON.parse(readFileSync(at(p), 'utf8')), words = s => s.trim().split(/\s+/).length, only = process.env.ONLY?.split(',');
 const tech = new Set(readdirSync(at('data/tech')).flatMap(f => json(`data/tech/${f}`).items.map(x => x.id)));
+test('each door of a part has the name of a real part', () => { for (const [id, doors] of Object.entries(PARTS)) { const names = Object.keys(json(`data/parts/${id}.json`).parts); for (const n of Object.keys(doors)) assert.ok(names.includes(n), `${id}: ${n}`); } });
 test('no notes for a machine that does not exist', () => { for (const f of readdirSync(at('data/parts'))) assert.ok(catalogue.some(c => `${c.id}.json` === f), f); });
 for (const { id } of catalogue.filter(c => !only || only.includes(c.id))) test(`the parts of ${id}`, () => {
   assert.ok(existsSync(at(`data/parts/${id}.json`)), 'no file'); const d = json(`data/parts/${id}.json`), code = readFileSync(at(`src/parts/${id}.js`), 'utf8'), used = new Set(), ref = (i, what) => { assert.ok(Number.isInteger(i) && d.refs[i], `${what}: reference ${i} does not exist`); used.add(i); };
