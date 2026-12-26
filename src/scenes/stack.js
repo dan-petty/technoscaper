@@ -3,7 +3,7 @@
 import { icon } from '../parts/icons-tech.js';
 import { slab } from './place.js';
 import { load, providers } from '../live/status.js';
-import { library, mentions } from '../core/tech.js';
+import { library, mentions, subject } from '../core/tech.js';
 import { all, menu } from './companies.js';
 import { opens } from '../core/list.js';
 import { machine } from '../core/doors.js';
@@ -97,7 +97,7 @@ export default {
     const stop = new AbortController(); let records = []; const start = await load('data/', { signal: stop.signal, onUpdate: shot ? undefined : r => (records = r) }).catch(() => []); if (!records.length) records = start; // an update can come before the first answer
     const live = c => { const host = u => { try { return new URL(u).host; } catch { return null; } }, key = FEED[`${who}/${c.id}`], p = providers.find(p => p.id === key || (c.status && host(p.url) === host(c.status.url))), r = p && records.find(r => r.id === p.id); return r && r.level !== 'unknown' ? { text: r.text, when: `${r.live ? 'Read' : 'Stored reading,'} ${new Date(r.at).toLocaleString('en', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' })} UTC` } : null; };
     const names = el('select', null, { id: 'company' }); names.setAttribute('aria-label', 'Company'); names.append(...menu(index)); names.value = who; opens(names, v => open({ scene: 'stack', arg: v, swap: true })); const slot = el('div'), facts = about(d, { index, measures, links, go: open, pick: id => choose(id) }); slot.append(facts); side.append(names, el('p', 'Compare blocks on one layer only. Same color: same unit, area in proportion. Gray: a unit of its own, fixed size. Dashed: no size given.', { id: 'legend' }), slot);
-    const mark = on => { const p = chosen && m.parts.get(chosen), to = on && p && machine(p.c); if (p) p.node.userData.part.enter = to ? { scene: 'assembly', arg: to } : undefined; }; // the first click chooses a part, the next one opens its machine
+    const mark = on => { const p = chosen && m.parts.get(chosen), to = on && p && machine(p.c), about = on && p && subject(p.c); if (p) p.node.userData.part.enter = to ? { scene: 'assembly', arg: to } : lib.has(about) ? { scene: 'tech', arg: about } : undefined; }; // the first click chooses a part, the next one opens its machine, or else the page of its technology
     const choose = cid => { mark(false); chosen = m.parts.has(cid) ? cid : null; mark(true); m.wire(chosen); eng.touch(); slot.replaceChildren(...(chosen ? [panel(d, m.parts.get(chosen).c, { go: open, pick: choose, live, lib, close: () => choose(null) })] : [facts])); setArg(chosen ? `${who}-${chosen}` : who); if (chosen && layer >= 0 && layer !== m.parts.get(chosen).n) focus(m.parts.get(chosen).n); refresh(); };
     const focus = n => { layer = n; m.detail(n); const v = new T.Vector3(); m.plates[n].g.getWorldPosition(v); eng.fly({ target: v.clone().setY(v.y + .4), zoom: content.view.height / 13 }, still ? 0 : 700).then(refresh); };
     const content = {
