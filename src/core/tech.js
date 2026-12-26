@@ -27,3 +27,7 @@ const WORDS = {
 };
 /** Ids of the technologies that a text names. */
 export const mentions = text => Object.keys(WORDS).filter(id => WORDS[id].test(text));
+/** Technologies that the sign of a company part can stand for. The words of a description count only for these, because a description also names things beside the subject. */
+const SIGNS = { container: ['kubernetes', 'containers'], database: ['relational-database', 'distributed-database'], model: ['large-language-model', 'ai-agents'], chat: ['large-language-model', 'ai-agents'], function: ['serverless', 'ai-agents'], queue: ['event-log'], cloud: ['virtual-machine', 'kubernetes'], gear: ['infrastructure-as-code'], cable: ['fiber-ethernet'] };
+/** The technology that a company part is about, or null: the one in its name, or one in its description that its sign can stand for. */
+export const subject = ({ name, what, icon }) => (icon === 'repeater' ? null /* rings of a software release, not a network */ : mentions(name)[0] || SIGNS[icon]?.find(id => WORDS[id].test(what)) || null);
