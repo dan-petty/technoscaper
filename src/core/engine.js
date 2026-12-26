@@ -197,6 +197,9 @@ export class Links extends T.Mesh {
   }
 }
 
+/** The pace of everything that flows: pulses, waves and messages. One clock for all, so their speeds stay true to each other. */
+const FLOW = .25;
+
 export class Engine {
   constructor(canvas, { maxPixels = 7e6, check = false } = {}) {
     this.canvas = canvas; this.maxPixels = maxPixels;
@@ -354,7 +357,7 @@ export class Engine {
   level() { const [az, pol] = this.looks(); return axes(az, this.style.pol ?? ISO).multiply(axes(az, pol).transpose()); }
   render(dt = 0) {
     if (!this.root || !this.style) return; const r = this.r, u = this.u, c = this.cam;
-    this.time += dt; if (this.anim && !this.anim(performance.now())) this.anim = null; if (this.globe) this.ctl.rotateSpeed = this.canvas.clientHeight / (2 * Math.PI * this.scale()); // the ground follows the pointer
+    this.time += dt * FLOW; if (this.anim && !this.anim(performance.now())) this.anim = null; if (this.globe) this.ctl.rotateSpeed = this.canvas.clientHeight / (2 * Math.PI * this.scale()); // the ground follows the pointer
     this.ctl.update(); c.updateMatrixWorld(); c.updateProjectionMatrix(); this.scene.updateMatrixWorld();
     const pxW = this.H * c.zoom / (c.top - c.bottom), px = this.ss * this.dpr; // buffer pixels per world unit, per css pixel
     this.pxW = pxW / px; this.pxBuf = pxW;
