@@ -21,7 +21,7 @@ in float aId; in float aTone;
 #ifdef MAP
 out vec3 vO;
 #endif
-uniform float uId, uTone, uInst;
+uniform float uId, uTone, uInst; uniform float uLift;
 #ifdef SIGN
 in float aSpot; uniform vec4 uSpot[SPOTS]; uniform vec3 uLamp; uniform mat3 uPose; flat out vec3 vLamp;
 #endif
@@ -43,7 +43,7 @@ void main(){
   #endif
   vW = w.xyz;
   vId = uId + aId + inst; vTone = uTone + aTone;
-  gl_Position = projectionMatrix * viewMatrix * w;
+  gl_Position = projectionMatrix * viewMatrix * w; gl_Position.z += uLift * projectionMatrix[2][2]; // lift: drawn as if it stood this much closer to the reader, in the same place of the picture
 }`;
 const gFrag = `
 precision highp float; precision highp sampler2D;
@@ -221,7 +221,7 @@ export class Engine {
       #endif
       gl_Position = projectionMatrix * viewMatrix * m * vec4(position,1.); }`, fragmentShader: `out vec4 o; void main(){ o = vec4(1.); }` });
     this.gMat = new T.ShaderMaterial({ glslVersion: T.GLSL3, vertexShader: gVert, fragmentShader: gFrag, side: T.DoubleSide,
-      uniforms: { uId: { value: 0 }, uTone: { value: .5 }, uInst: { value: 0 }, uKind: { value: 0 }, uAccent: { value: 0 }, uPlain: { value: 0 }, uEra: { value: 0 }, uLight: { value: this.light }, uShadowM: { value: new T.Matrix4() }, tShadow: { value: this.shadow.depthTexture }, uShadowTexel: { value: 1 / 2048 }, uShadowBias: { value: 0 } } });
+      uniforms: { uId: { value: 0 }, uTone: { value: .5 }, uInst: { value: 0 }, uLift: { value: 0 }, uKind: { value: 0 }, uAccent: { value: 0 }, uPlain: { value: 0 }, uEra: { value: 0 }, uLight: { value: this.light }, uShadowM: { value: new T.Matrix4() }, tShadow: { value: this.shadow.depthTexture }, uShadowTexel: { value: 1 / 2048 }, uShadowBias: { value: 0 } } });
     // Second material for surfaces with imagery: { tex, mode: 'globe' | 'plan', half: [w, d], texels (per world unit), high: { tex, strength, step } }
     this.gMap = new T.ShaderMaterial({ glslVersion: T.GLSL3, vertexShader: gVert, fragmentShader: gFrag, side: T.DoubleSide, defines: { MAP: 1 }, uniforms: { ...this.gMat.uniforms, tMap: { value: null }, tNight: { value: null }, uNight: { value: 0 }, tHigh: { value: null }, uMap: { value: new T.Vector4() }, uHigh: { value: new T.Vector2() } } });
     // Third material for signs: models that turn to the reader. userData.spots: a list of SPOTS places [x, y, z, size]; the vertex data aSpot says which one is its own.
@@ -304,7 +304,7 @@ export class Engine {
       const d = o.userData, span = d.idSpan || (o.isInstancedMesh && d.eachId ? o.count : 1);
       d.id = id; this.names.push([id, id + span, o]); id += span; o.material = d.map ? this.gMap : d.spots ? this.gSign : this.gMat; o.layers.set(LAYER.solid); if (d.cast !== false) o.layers.enable(LAYER.cast);
       let era = 0; for (let q = o; q && !era; q = q.parent) era = q.userData.era || 0; // the generation of a part can sit on any parent
-      o.onBeforeRender = (_r, _s, _c, _g, m) => { const u = m.uniforms; if (!u?.uId) return; u.uId.value = d.id; u.uTone.value = d.tone ?? .5; u.uKind.value = d.kind ?? 0; u.uAccent.value = d.accent ?? 0; u.uInst.value = d.eachId ? 1 : 0; u.uPlain.value = d.plain ? 1 : 0; u.uEra.value = era; if (d.spots) u.uSpot.value = d.spots; if (d.map && u.tMap) { const k = this.pickMap(d.map), dusk = this.content.sun && d.map.night; u.tMap.value = k; u.uNight.value = dusk ? 1 : 0; u.tNight.value = dusk || k; u.uMap.value.set(d.map.mode === 'globe' ? 1 : 2, d.map.half?.[0] || 1, d.map.half?.[1] || 1, Math.max(0, Math.log2((k.image?.width || 1) / (d.map.mode === 'globe' ? 2 * Math.PI : 2 * d.map.half[0]) / this.pxBuf))); const hi = d.map.high; u.tHigh.value = hi?.tex || k; u.uHigh.value.set(hi ? hi.strength : 0, hi?.step || 0); } m.uniformsNeedUpdate = true; };
+      o.onBeforeRender = (_r, _s, _c, _g, m) => { const u = m.uniforms; if (!u?.uId) return; u.uId.value = d.id; u.uTone.value = d.tone ?? .5; u.uKind.value = d.kind ?? 0; u.uAccent.value = d.accent ?? 0; u.uInst.value = d.eachId ? 1 : 0; u.uLift.value = d.lift || 0; u.uPlain.value = d.plain ? 1 : 0; u.uEra.value = era; if (d.spots) u.uSpot.value = d.spots; if (d.map && u.tMap) { const k = this.pickMap(d.map), dusk = this.content.sun && d.map.night; u.tMap.value = k; u.uNight.value = dusk ? 1 : 0; u.tNight.value = dusk || k; u.uMap.value.set(d.map.mode === 'globe' ? 1 : 2, d.map.half?.[0] || 1, d.map.half?.[1] || 1, Math.max(0, Math.log2((k.image?.width || 1) / (d.map.mode === 'globe' ? 2 * Math.PI : 2 * d.map.half[0]) / this.pxBuf))); const hi = d.map.high; u.tHigh.value = hi?.tex || k; u.uHigh.value.set(hi ? hi.strength : 0, hi?.step || 0); } m.uniformsNeedUpdate = true; };
     });
     this.touch();
   }
@@ -412,6 +412,13 @@ export class Engine {
     const X = Math.floor(x * this.dpr * this.ss), Y = this.H - 1 - Math.floor(y * this.dpr * this.ss); if (X < 0 || Y < 0 || X >= this.W || Y >= this.H) return null;
     const b = new Uint8Array(4); this.r.readRenderTargetPixels(this.gb, X, Y, 1, 1, b, undefined, 2); const id = b[0] * 256 + b[1] - 1; if (id < 0) return null;
     const hit = this.names.find(([a, z]) => id >= a && id < z); return hit ? { mesh: hit[2], index: id - hit[0], id } : null;
+  }
+  /** All things within r css pixels of a point, the closest first: small signs need no exact aim. */
+  around(x, y, r) {
+    const k = this.dpr * this.ss, n = Math.ceil(r * k), cx = Math.floor(x * k), cy = this.H - 1 - Math.floor(y * k), x0 = Math.max(0, cx - n), y0 = Math.max(0, cy - n), w = Math.min(this.W, cx + n + 1) - x0, h = Math.min(this.H, cy + n + 1) - y0; if (w < 1 || h < 1) return [];
+    const b = new Uint8Array(w * h * 4), far = new Map(); this.r.readRenderTargetPixels(this.gb, x0, y0, w, h, b, undefined, 2);
+    for (let i = 0; i < w * h; i++) { const id = b[i * 4] * 256 + b[i * 4 + 1] - 1; if (id < 0) continue; const d = Math.hypot(x0 + i % w - cx, y0 + Math.floor(i / w) - cy); if (d <= n && d < (far.get(id) ?? Infinity)) far.set(id, d); }
+    return [...far].sort((p, q) => p[1] - q[1]).map(([id]) => { const hit = this.names.find(([a, z]) => id >= a && id < z); return hit && { mesh: hit[2], index: id - hit[0], id }; }).filter(Boolean);
   }
   /** Imagery can have a day and a night version. With a real sun both show, each on its own side; without it a dark style takes the night. */
   pickMap(m) { return (!this.content.sun && this.style?.scheme === 'dark' && this.style.map !== 'day' && m.night) || m.tex; }

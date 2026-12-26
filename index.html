@@ -44,6 +44,7 @@
 <link rel="modulepreload" href="src/core/heat.js">
 <link rel="modulepreload" href="src/scenes/index.js">
 <link rel="modulepreload" href="src/core/doors.js">
+<link rel="modulepreload" href="src/core/room.js">
 <link rel="modulepreload" href="src/core/tech.js">
 <link rel="modulepreload" href="src/parts/index.js">
 <link rel="modulepreload" href="src/styles/ages.js">
@@ -67,14 +68,15 @@ if (/^(#world.*)?$/.test(location.hash) && !/[?&]scene=(?!world)/.test(location.
 <main id="stage"><canvas id="view" aria-label="Isometric 3D drawing. Drag to move, or to turn the globe. Scroll or pinch to come closer. Right-drag to turn. Slide two fingers to turn the globe or to move over a company or a diagram. Click a thing or its label to go to its page."></canvas><div id="tip" hidden></div></main>
 <header id="head"><h1>Technoscaper</h1><nav id="trail" aria-label="Way back" hidden></nav><p id="cap"></p><ol id="key"></ol></header>
 <div id="foot"><details id="sources" hidden><summary>Sources</summary><p><a href="https://github.com/dan-petty/technoscaper" target="_blank" rel="noopener">Source code on GitHub</a>, MIT license. The data keeps the licenses of its sources.</p><ul id="credits"></ul><p>Technoscaper is an independent project. The companies and organizations that it shows have no part in it and do not endorse it. Their names and trademarks belong to them.</p></details><a id="repo" href="https://github.com/dan-petty/technoscaper" target="_blank" rel="noopener" aria-label="Source code on GitHub">GitHub</a></div>
-<aside id="side" hidden></aside>
+<aside id="side" tabindex="-1" aria-label="Text" hidden></aside>
+<button id="unfold" hidden aria-controls="side" aria-expanded="false">Show the text</button>
 <section id="grid" hidden aria-label="All styles"></section>
 <footer id="block">
   <div class="cell" id="scenes" role="group" aria-label="Scene"></div>
   <div class="cell" id="styles" role="group" aria-label="Style"></div>
   <div class="cell" id="tools">
-    <label for="explode">Take apart<input id="explode" type="range" min="0" max="100" value="70"></label>
-    <span class="row"><button id="left" aria-label="Turn left">&#8634;</button><button id="right" aria-label="Turn right">&#8635;</button><button id="home">Reset view</button><button id="labels" aria-pressed="true">Labels</button><button id="all" aria-pressed="false">Compare styles</button></span>
+    <span class="row turn"><label for="explode">Take apart<input id="explode" type="range" min="0" max="100" value="70"></label><button id="left" aria-label="Turn left">&#8634;</button><button id="right" aria-label="Turn right">&#8635;</button></span>
+    <span class="row"><button id="home">Reset view</button><button id="labels" aria-pressed="true">Labels</button><button id="all" aria-pressed="false">Compare styles</button></span>
   </div>
 </footer>
 <script type="module" src="src/app.js"></script>

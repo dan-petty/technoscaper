@@ -10,7 +10,7 @@ export const LOOKS = KIND => [{ tone: .95, accent: 2 }, { tone: .45, accent: 0 }
 export function lamps({ kit, eng }, home, kinds, label, on, land, plates) {
   const { T, KIND, mesh } = kit, root = new T.Group(), ids = Object.keys(kinds), list = home.map((p, i) => ({ p, i, v: new T.Vector3(...on(p.lon, p.lat, 1)) })).sort((a, b) => ids.indexOf(a.p.kind) - ids.indexOf(b.p.kind)), up = new T.Vector3(0, 1, 0); list.forEach((x, k) => { x.k = k; });
   // Three meshes: quiet, unknown, trouble. A provider has the same number in each, and providers of one kind lie side by side.
-  const sets = LOOKS(KIND).map(d => { const m = mesh(new T.BufferGeometry(), { ...d, cast: false, swells: true, eachId: true, idSpan: list.length, label: k => label(list[k].i) }); m.frustumCulled = false; root.add(m); return m; });
+  const sets = LOOKS(KIND).map(d => { const m = mesh(new T.BufferGeometry(), { ...d, cast: false, lift: .05 /* above the cables, below the signs of the sites */, swells: true, eachId: true, idSpan: list.length, label: k => label(list[k].i) }); m.frustumCulled = false; root.add(m); return m; });
   let records = [], at = 0, lit = ''; // at: the scale that the rings were drawn for. lit: the pieces that are wider now
   const hot = () => { if (!eng.hot.length) return ''; const first = sets.map(m => eng.names.find(x => x[2] === m)?.[0]); return list.filter(({ k }) => first.some(n => eng.hot.some(([a, z]) => n + 1 + k >= a && n + 1 + k < z))).map(x => x.k).join(); };
   /** A piece of a ring from angle a to b, r to R wide and h high, in the frame of its place. */

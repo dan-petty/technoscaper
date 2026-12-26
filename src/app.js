@@ -5,6 +5,7 @@ import { Callouts } from './core/callouts.js';
 import { styles } from './styles/index.js';
 import { scenes } from './scenes/index.js';
 import { says } from './core/doors.js';
+import { room as leaves, column } from './core/room.js';
 import { library } from './core/tech.js';
 import { catalogue } from './parts/index.js';
 
@@ -17,7 +18,7 @@ app.data = name => (cache[name] ??= geo.ask(`data/${name}.json`).then(r => { if 
 const press = (box, id) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
 function route() { const h = `#${[app.scene.id, app.style.id, app.arg].filter(Boolean).join('-')}`; if (location.hash !== h) try { history.replaceState(null, '', location.search + h); } catch {} /* a sandbox can refuse it */ }
 function setStyle(id) {
-  const s = styles.find(x => x.id === id) || styles[0]; for (const k of Object.keys(app.style?.css || {})) root.style.removeProperty('--' + k); app.style = s; for (const [k, v] of Object.entries(s.css)) root.style.setProperty('--' + k, v); root.style.setProperty('--letters', s.letters || s.css.ink);
+  const s = styles.find(x => x.id === id) || styled('manual') || styles[0]; for (const k of Object.keys(app.style?.css || {})) root.style.removeProperty('--' + k); app.style = s; for (const [k, v] of Object.entries(s.css)) root.style.setProperty('--' + k, v); root.style.setProperty('--letters', s.letters || s.css.ink);
   root.style.colorScheme = s.scheme; root.dataset.style = s.id; eng.setStyle(s); press($('styles'), s.id); calls.replan(); if (app.scene) route();
 }
 let job = 0;
@@ -48,7 +49,7 @@ async function setScene(id, arg = '', { how = 'side', style, trail = [] } = {}) 
   } catch (e) { console.error(e); if (mine === job) { stay(`This drawing did not load: ${e.message}`); root.dataset.failed = '1'; } return; } finally { clearTimeout(slow); }
   if (mine !== job) return void content?.end?.();
   await swap(how, () => {
-    if (mine !== job) return void content.end?.(); const focus = document.activeElement?.id; next = null; Object.assign(app, { page, scene: s, arg: page.arg, trail }); stage.style.transition = 'none'; stage.classList.remove('in'); stage.style.cursor = ''; if (page.style !== app.style) setStyle(page.style.id); $('side').replaceChildren(...side.childNodes); $('side').scrollTop = 0; $('side').hidden = !$('side').childNodes.length; show(content); content.shown?.(); route(); crumbs(); settle(); stage.style.transition = ''; if (focus && !document.activeElement?.id) $(focus)?.focus({ preventScroll: true }); // the same list of the new page keeps the keyboard
+    if (mine !== job) return void content.end?.(); const focus = document.activeElement?.id; next = null; Object.assign(app, { page, scene: s, arg: page.arg, trail }); stage.style.transition = 'none'; stage.classList.remove('in'); stage.style.cursor = ''; if (page.style !== app.style) setStyle(page.style.id); $('side').replaceChildren(...side.childNodes); fold(false); $('side').scrollTop = 0; $('side').hidden = !$('side').childNodes.length; show(content); content.shown?.(); route(); crumbs(); settle(); stage.style.transition = ''; if (focus && !document.activeElement?.id) $(focus)?.focus({ preventScroll: true }); // the same list of the new page keeps the keyboard
   });
 }
 /** Go into something: come a little closer while its own drawing loads, then open it. The trail leads back out. swap: the new page takes the place of this one. */
@@ -66,8 +67,8 @@ function crumbs() { const n = $('trail'); n.hidden = !app.trail.length; n.replac
 function show(content) { eng.highlight(null); calls.mark(null); if (app.content !== content) app.content?.end?.(); app.content = content; sources(content.credits); say(content.caption || ''); app.explode = q.has('explode') ? +q.get('explode') : content.start ?? .7; $('explode').value = app.explode * 100; if (content.explode) content.explode(app.explode); app.low = 0; eng.inset = room(); eng.setContent(content); if (q.has('az')) eng.place(+q.get('az') * Math.PI / 180, eng.ctl.getPolarAngle()); if (q.has('zoom')) eng.cam.zoom = +q.get('zoom'); refresh(); }
 /** A drawing can say which point of it belongs in the middle for each direction of the view. A pan by hand stays. */
 const aim = () => { const f = app.content.aim, az = eng.ctl.getAzimuthalAngle(); if (!f) return; if (aim.of !== app.content) { aim.of = app.content; aim.at = eng.view.az ?? Math.PI / 4; } if (Math.abs(az - aim.at) < 1e-4) return; const a = f(aim.at), b = f(az); aim.at = az; eng.ctl.target.set(...b.map((v, i) => v - a[i] + eng.ctl.target.getComponent(i))); eng.place(az, eng.ctl.getPolarAngle()); eng.touch(); };
-/** What covers the stage: [right, bottom, top]. A panel is at the right, and so are the menus of a drawing that asks for free space beside them; on a phone, panel and controls are at the bottom; on a phone the title is above the picture. The picture moves over, so that its middle stays in view. */
-const room = () => { const p = app.content?.beside || [...$('side').querySelectorAll('#part-panel,.marks[open]')].some(e => e.offsetWidth), phone = eng.w <= 620; return [p && !phone ? $('side').offsetWidth : 0, phone ? $('side').offsetHeight : 0, phone ? $('head').offsetHeight : app.low || 0]; };
+/** What covers the stage: [right, bottom, top]. A panel is at the right, and so are the menus of a drawing that asks for free space beside them; on a phone, panel and controls are at the bottom; on a phone the title is above the picture. The picture moves over, so that its middle stays in view. The width of the text comes from the expanded drawing, so it does not change while the drawing moves. */
+const room = () => { const p = app.content?.beside || [...$('side').querySelectorAll('#part-panel,.marks[open]')].some(e => e.offsetWidth), phone = eng.w <= 620, r = phone ? 0 : leaves(eng.w, p ? eng.h * (app.content?.view?.aspect ?? 1.35) : eng.w), c = column(r); if (room.r !== r) { room.r = r; root.style.setProperty('--text', `${c.width}px`); root.style.setProperty('--text-pad', `${c.pad}px`); } return [p && !phone && $('side').offsetWidth ? r : 0, phone ? Math.max($('side').offsetHeight, $('unfold').offsetHeight) : 0, phone ? $('head').offsetHeight : app.low || 0]; };
 /** Where a part of the page lies on the stage, in pixels of the stage: it can be enlarged. */
 const scale = o => stage.clientWidth / o.width || 1, area = e => { const o = stage.getBoundingClientRect(), b = e.getBoundingClientRect(), k = scale(o); return { x: (b.x - o.x) * k, y: (b.y - o.y) * k, w: b.width * k, h: b.height * k }; };
 /** Does the drawing reach behind the title? Then the picture moves below it, once for each drawing and window size. */
@@ -78,6 +79,8 @@ const draw = (dt, now) => { app.content.tick?.(dt, eng.time); /* first: it can c
 const settle = () => { for (let i = 0; i < 3; i++) { eng.inset = room(); eng.fit(); eng.touch(); calls.replan(); draw(0, true); if (!behind()) break; } eng.touch(); };
 /** Parts of the page that lie on the stage: labels keep clear of them. */
 const boxes = () => [...$('head').children, ...$('side').children, ...$('foot').children].filter(e => e.offsetWidth).map(area).map(b => ({ x: b.x - 6, y: b.y - 4, w: b.w + 12, h: b.h + 8 }));
+/** On a phone the text goes down to a bar while the visitor moves the drawing, and the drawing gets its room. */
+const fold = on => { const s = $('side'); if (on === s.classList.contains('low') || (on && (eng.w > 620 || s.offsetHeight < 110))) return; s.classList.toggle('low', on); $('unfold').hidden = !on; eng.touch(); };
 function refresh() {
   const items = app.content.callouts?.(app) || []; calls.set(items, app.content.signs?.(app), app.content.calm, app.content.words); eng.touch(); $('explode').disabled = !app.content.explode || !!app.content.whole;
   calls.list();
@@ -90,9 +93,10 @@ calls.placed = on => { const li = $('key').children; let k = 0; calls.items.forE
 function sources(list = []) { const link = (text, url) => { const u = document.createElement(/^https:/.test(url || '') ? 'a' : 'span'); if (u.href !== undefined) u.href = url; u.textContent = text; return u; }; $('sources').hidden = !list.length; $('credits').replaceChildren(...list.map(c => { const li = document.createElement('li'); li.append(...[c.what && `${c.what}: `, link(c.text.replace(/\.$/, ''), c.url), c.licence && ', ', c.licence && link(c.licence, c.licenceUrl)].filter(Boolean)); return li; })); }
 function explode(t) { app.explode = t; if (!app.content?.explode) return; app.content.explode(t); eng.touch(); clearTimeout(explode.t); explode.t = setTimeout(() => calls.replan(), 160); }
 
-$('scenes').innerHTML = scenes.map(s => `<button data-id="${s.id}">${s.name}</button>`).join(''); $('styles').innerHTML = styles.map(s => `<button data-id="${s.id}" title="${s.note}">${s.name}</button>`).join('');
+const tag = text => `<span class="tag" aria-hidden="true">${text}</span>`; $('scenes').innerHTML = tag('Scene') + scenes.map(s => `<button data-id="${s.id}">${s.name}</button>`).join(''); $('styles').innerHTML = tag('Drawing style') + styles.map(s => `<button data-id="${s.id}" title="${s.note}">${s.name}</button>`).join('');
 $('scenes').onclick = e => { const i = e.target.dataset.id; if (i) setScene(i); }; $('styles').onclick = e => { const i = e.target.dataset.id; if (i) { picked = true; restyle(i); } };
 $('explode').oninput = e => explode(e.target.value / 100); $('left').onclick = () => eng.turn(-Math.PI / 2); $('right').onclick = () => eng.turn(Math.PI / 2); $('home').onclick = () => { app.content.home?.(); eng.home(); aim.of = null; calls.replan(); };
+$('unfold').onclick = () => { fold(false); $('side').focus({ preventScroll: true }); };
 $('labels').onclick = () => { calls.level = calls.level === 'off' ? 'full' : 'off'; $('labels').setAttribute('aria-pressed', calls.level !== 'off'); };
 $('all').onclick = async () => { const on = $('grid').hidden && !compare.due; if (on) { const mine = (compare.due = {}); $('all').setAttribute('aria-pressed', true); for (const s of styles) { await eng.ready(s); if (compare.due !== mine) return; } } compare(on); };
 /** Draw the current view once in every style. */
@@ -110,8 +114,8 @@ function about(o, hit) { if (!o) return null; const l = o.userData.label, d = { 
 /** What a label leads to: its own door, or the one of the object that it names. */
 function door(i) { const d = i.node && about(owner(i.node)), own = i.enter || i.act; return d || own ? { name: i.text?.replace(/\n/g, ' '), note: i.note, ...d, ...(own && { enter: i.enter, act: i.act }), item: i } : null; }
 /** What is at a point of the stage: a label, something that the scene finds itself, such as a line, or an object. */
-function what(x, y) {
-  const l = calls.hit(x, y), named = l && door(l); if (named) return named; const hit = eng.pick(x, y), o = owner(hit?.mesh), d = app.content.find?.(x, y, o) || about(o, hit); if (d?.enter || d?.act) return d;
+function what(x, y, finger) {
+  const l = calls.hit(x, y), named = l && door(l); if (named) return named; let hit = eng.pick(x, y), o = owner(hit?.mesh); if (!o && app.content.globe) { const near = eng.around(x, y, finger ? 18 : 8).find(h => owner(h.mesh)); if (near) { hit = near; o = owner(near.mesh); } } /* on the globe a sign comes before a cable that crosses it or ends there */ const d = app.content.find?.(x, y, o) || about(o, hit); if (d?.enter || d?.act) return d;
   const end = calls.hit(x, y, true); return (end && door(end)) || d;
 }
 /** The name of the page behind a door, when it is known: technologies and places arrive a moment after the first picture. */
@@ -121,22 +125,23 @@ const learn = () => { library(app.data).then(l => (techs = l), () => {}); app.da
 const calm = async () => { do await new Promise(r => (window.requestIdleCallback ? requestIdleCallback(r, { timeout: 4000 }) : setTimeout(r, 200))).then(() => new Promise(r => setTimeout(r, 60))); while (calls.busy); /* not while the picture is turned by hand */ }, prepare = async () => { if (navigator.connection?.saveData) return; for (const s of scenes) { await calm(); await s.load().catch(() => {}); if (styled(s.suits)) await eng.ready(styled(s.suits)).catch(() => {}); } };
 /** The pointer rests on a door: ask for the files behind it. A scene says in `ahead` which files those are. */
 const ahead = d => { if (d === ahead.at) return; ahead.at = d; clearTimeout(ahead.t); if (d) ahead.t = setTimeout(() => scenes.find(s => s.id === d.scene)?.load().then(m => m.default.ahead?.(d.arg || '', app)).catch(() => {}), 60); };
-const follow = (d, touch) => (app.content.choose?.(d, touch) ? 0 : d.enter ? open(d.enter, d.at || d.item?.at?.() || (d.node && kit.centre(d.node))) : d.act?.());
+const follow = (d, touch) => (app.content.choose?.(d, touch) ? fold(false) /* the list shows what was chosen */ : d.enter ? open(d.enter, d.at || d.item?.at?.() || (d.node && kit.centre(d.node))) : d.act?.());
 let down = null, rest = null, clicked = { t: -1e9 }; /* rest: the last place of the pointer */ const spot = e => { const r = stage.getBoundingClientRect(), k = scale(r); return [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; };
 /** The browser gives a click during a dissolve to the page as a whole. End the dissolve and pass the click on. */
 const through = (e, make) => { if (e.target !== root || !root.dataset.go) return; swap.now.skipTransition(); make(document.elementFromPoint(e.clientX, e.clientY)); };
 addEventListener('pointerdown', e => through(e, on => { through.on = on; if (on && on !== root) on.dispatchEvent(new PointerEvent('pointerdown', e)); }), true); addEventListener('wheel', e => through(e, on => on !== root && on?.dispatchEvent(new WheelEvent('wheel', e))), { capture: true, passive: true });
 addEventListener('click', e => { const on = through.on; through.on = null; if (on && e.target === root) on.closest('button, a, summary, select')?.click(); }, true);
 stage.onpointerdown = e => { down = [e.clientX, e.clientY]; $('tip').hidden = true; };
-addEventListener('pointerup', e => { const s = down; down = null; if (!s || !app.content || Math.hypot(e.clientX - s[0], e.clientY - s[1]) > 5 || !e.target.closest('#stage')) return; if (e.timeStamp - clicked.t < 400 && Math.hypot(e.clientX - clicked.x, e.clientY - clicked.y) < 6) return; /* the second half of a double click */ clicked = { t: e.timeStamp, x: e.clientX, y: e.clientY }; const d = what(...spot(e)); if (d?.enter || d?.act || (d && app.content.choose)) follow(d, e.pointerType === 'touch'); else app.content.click?.(); });
+addEventListener('pointerup', e => { const s = down; down = null; if (!s || !app.content || Math.hypot(e.clientX - s[0], e.clientY - s[1]) > 5 || !e.target.closest('#stage')) return; if (e.timeStamp - clicked.t < 400 && Math.hypot(e.clientX - clicked.x, e.clientY - clicked.y) < 6) return; /* the second half of a double click */ clicked = { t: e.timeStamp, x: e.clientX, y: e.clientY }; const d = what(...spot(e), e.pointerType === 'touch'); if (d?.enter || d?.act || (d && app.content.choose)) follow(d, e.pointerType === 'touch'); else app.content.click?.(); });
 /** Show what the pointer is on. A scene with a list shows it there too. */
 const point = (d, go) => { if (app.content?.point) return app.content.point(d); eng.highlight(d?.node || null); calls.mark(go ? d.item : null); };
 stage.onpointermove = e => {
   rest = e; if (down || e.pointerType === 'touch' || !app.content) return; const [x, y] = spot(e), d = what(x, y), tip = $('tip'), hint = d && app.content.hint?.(d), go = d?.enter || d?.act || hint; point(d, go); ahead(d?.enter || null); stage.style.cursor = go ? 'pointer' : ''; tip.hidden = !d; if (!d) return;
   const n = document.createElement('small'); n.textContent = [d.note?.replace(/[^.!?]$/, '$&.'), hint || (d.enter ? says(d.enter, title(d.enter) === d.name ? 'it' : title(d.enter)) : d.act && !/Click/.test(d.note) && 'Click for details.')].filter(Boolean).join(' '); tip.replaceChildren(document.createTextNode(d.name || d), n); const w = tip.offsetWidth, h = tip.offsetHeight, under = y + 18; tip.style.left = Math.max(4, Math.min(x + 16, stage.clientWidth - w - 4)) + 'px'; tip.style.top = (under + h + 4 <= stage.clientHeight ? under : Math.max(4, y - h - 12)) + 'px'; // above the pointer when there is no room below it
 };
+addEventListener('pointermove', e => { if (down && e.pointerType !== 'mouse' && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) fold(true); });
 stage.onpointerleave = () => { if (root.dataset.go) return; /* the browser sends it at the start of a dissolve; the old picture stays as it is */ rest = null; $('tip').hidden = true; point(null); };
-let narrow = null; new ResizeObserver(() => { const was = narrow; narrow = stage.clientWidth <= 620; if (was === narrow && Math.abs(stage.clientWidth - eng.w) < 1 && Math.abs(stage.clientHeight - eng.h) < 1) return; /* the page was drawn in this size already */ app.low = 0; eng.maxPixels = Math.max(eng.maxPixels, stage.clientWidth * stage.clientHeight + 1); eng.resize(); if (was !== null && was !== narrow && app.content) refresh(); /* a narrow screen has numbers in place of names, and a scene asks for the width of the engine */ calls.replan(); }).observe(stage); eng.ctl.addEventListener('start', () => { calls.busy = true; if (next) next.free = true; }); eng.ctl.addEventListener('end', e => { calls.busy = false; calls.replan(); if (e.wheel) requestAnimationFrame(() => rest && stage.onpointermove(rest)); }); // after a slide something else is under the pointer
+let narrow = null; new ResizeObserver(() => { const was = narrow; narrow = stage.clientWidth <= 620; if (was === narrow && Math.abs(stage.clientWidth - eng.w) < 1 && Math.abs(stage.clientHeight - eng.h) < 1) return; /* the page was drawn in this size already */ app.low = 0; eng.maxPixels = Math.max(eng.maxPixels, stage.clientWidth * stage.clientHeight + 1); eng.resize(); if (!narrow) fold(false); if (was !== null && was !== narrow && app.content) refresh(); /* a narrow screen has numbers in place of names, and a scene asks for the width of the engine */ calls.replan(); }).observe(stage); eng.ctl.addEventListener('start', () => { calls.busy = true; if (next) next.free = true; }); eng.ctl.addEventListener('end', e => { calls.busy = false; calls.replan(); if (e.wheel) requestAnimationFrame(() => rest && stage.onpointermove(rest)); }); // after a slide something else is under the pointer
 $('view').addEventListener('webglcontextrestored', () => { eng.setStyle(app.style); eng.touch(); }); // the graphics card can drop its memory: draw again
 const [h0, h1, ...h2] = location.hash.slice(1).split('-'); if (q.get('labels') === '0') $('labels').click(); if (q.get('ui') === '0') for (const i of ['head', 'block', 'side']) $(i).style.display = 'none';
 // On a slow graphics chip the picture gets fewer pixels until it moves well; it never goes below one per css pixel.
