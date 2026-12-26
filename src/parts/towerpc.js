@@ -31,9 +31,10 @@ export default k => {
   const chassis = group(
     weld(group(box(394, 2, 212), at(box(394, 12, 2), 0, 0, 105), at(box(394, 12, 2), 0, 354, -105), at(box(394, 2, 12), 0, 364, 99), at(box(394, 2, 212), 0, 0, 0),
       at(front(rr(-106, 0, 106, 366, 2), 1.6, {}, [rr(-70, 276, 80, 360, 2), ...slots, rr(-86, 168, -56, 264, 2), ...[0, 1, 2, 3].map(i => disc(20 + i * 15, 210, 5, 12))]), -195.4, 0, 0),
-      at(front(rr(-106, 0, 106, 366, 2), 1.6, {}, [rr(-76, 316, 76, 358, 1), rr(-76, 272, 76, 312, 1), rr(-76, 228, 76, 268, 1), rr(-52, 192, 52, 220, 1), rr(-80, 20, 80, 120, 4)]), 197, 0, 0)), steel),
+      at(front(rr(-106, 0, 106, 366, 2), 1.6, {}, [rr(-76, 316, 76, 358, 1), rr(-76, 272, 76, 312, 1), rr(-76, 228, 76, 268, 1), rr(-52, 192, 52, 220, 1), rr(-52, 157, 52, 186, 1), rr(-80, 20, 80, 120, 4)]), 197, 0, 0)), steel),
     at(extrude([[-197, 2], [197, 2], [197, 366], [-197, 366]], 1.6, { tone: .56 }, [rr(-150, 60, -110, 90, 8), rr(60, 40, 150, 170, 10), rr(-150, 200, -70, 230, 8)]), 0, 0, -105),
-    weld(group([78, -78].map(z => at(extrude([[0, 188], [195, 188], [195, 362], [20, 362], [20, 226], [0, 226]], 1.4, {}, [0, 1, 2].flatMap(i => [rr(40, 240 + i * 44, 104, 246 + i * 44, 2), rr(124, 240 + i * 44, 180, 246 + i * 44, 2)]).concat([rr(60, 202, 150, 208, 2)])), 0, 0, z)), at(box(195, 1.4, 156), 97, 226, 0), at(box(195, 1.4, 156), 97, 188, 0)), { tone: .78 }),
+    weld(group([78, -78].map(z => at(extrude([[0, 188], [195, 188], [195, 362], [20, 362], [20, 226], [0, 226]], 1.4, {}, [0, 1, 2].flatMap(i => [rr(40, 240 + i * 44, 104, 246 + i * 44, 2), rr(124, 240 + i * 44, 180, 246 + i * 44, 2)]).concat([rr(60, 202, 150, 208, 2)])), 0, 0, z)), at(box(195, 1.4, 156), 97, 226, 0), at(box(195, 1.4, 156), 97, 188, 0),
+      ...[52.6, -52.6].map(z => at(extrude([[40, 154], [195, 154], [195, 188], [40, 188]], 1.2, {}, [rr(66, 164, 100, 169, 2), rr(134, 164, 168, 169, 2)]), 0, 0, z))), { tone: .78 }),
     at(box(34, 104, 88, { tone: .5 }), 168, 40, 20));
 
   // One-piece hood: top and both sides, folded at the rear edge.
@@ -54,6 +55,11 @@ export default k => {
     at(front(rr(-64, 17, 64, 33, 1), 1.4, { tone: .88 }), 7.2, 0, 0), at(box(2, 1.2, 126, dark), 6.6, 15.4, 0), at(turn(cyl(2.4, 2.4, 2, dark, 14), 0, 0, -P / 2), 5.4, 8, 60), at(turn(cyl(4, 4, 3, { tone: .4 }, 18), 0, 0, -P / 2), 5.4, 8, 44), at(box(3, 5, 13, { tone: .6 }), 6.5, 5.5, -56), at(box(3, 2.4, 6, { kind: KIND.signal, tone: .6, accent: 2 }), 6, 7, -36));
   const floppy = group(at(box(140, 25, 101, { tone: .7 }), -72, 0, 0), at(box(60, .8, 70, { tone: .86 }), -96, 25, 0), at(washer(15, 5, .8, { tone: .5 }), -40, 25, 0), at(front(rr(-50.5, .5, 50.5, 25, 1), 6, beige), 5, 0, 0),
     at(box(2, 5, 92, dark), 4.6, 14.5, 0), at(box(3, 5, 26, beige), 4.6, 14.5, 0), at(box(4, 5, 12, { tone: .6 }), 5, 4, -38), at(box(3, 2.4, 6, { kind: KIND.signal, tone: .6, accent: 1 }), 4.6, 5, 36));
+
+  // Hard disk, 3.5-inch: metal base, cover with a raised middle, circuit board below, and the sockets at the rear.
+  const hdd = group(at(box(146, 18, 101.6, { tone: .5 }), -73, 4, 0), at(extrude(rr(-50, -70, 50, 70, 8), 2.4, { tone: .9 }).rotateX(-P / 2).rotateZ(P / 2), -73, 23.2, 0), at(cyl(36, 36, 1, { tone: .8 }, 40), -56, 24.4, 0), at(washer(11, 6, 1, { tone: .4 }), -56, 25.4, 0), at(box(34, .6, 60, { tone: .98 }), -118, 24.4, 0),
+    many(cyl(2.6, 2.6, 1, {}, 12), [[-8, 44], [-8, -44], [-73, 46], [-73, -46], [-138, 44], [-138, -44]].map(([x, z]) => [x, 24.4, z]), { ...dark, eachId: false }), at(box(136, 1.6, 96, { tone: .45 }), -73, 1.6, 0), weld(group(at(box(26, 1.6, 26), -60, 0, 14), at(box(16, 1.6, 20), -100, 0, -20)), { tone: .1 }),
+    at(box(8, 8, 55, black), -143, 3, 18), at(box(8, 9, 21, { tone: .95 }), -143, 3, -36), many(cyl(2.2, 2.2, .8).geometry.rotateX(P / 2), [-30, -73, -116].flatMap(x => [50.9, -50.9].map(z => [x, 10, z])), { ...dark, eachId: false }));
 
   // Power supply with vents, cable loom and drive plugs.
   const loom = [0, 1, 2].map(i => tube([[70, 30, 30 - i * 26], [98, 30, 32 - i * 26], [120 + i * 8, 4 - i * 4, 36 - i * 24], [122 + i * 10, -36 - i * 6, 40 - i * 24]], 4, {}, 20, 8));
@@ -121,6 +127,7 @@ export default k => {
     part('Power supply', 'Changes mains power to the low voltages that the parts need.', psu, [X - 124, 278, Z + 5], [0, 400, 0]),
     part('CD-ROM drive', 'Reads discs that hold about 650 megabytes.', cd, [X + 203, 318, Z], [230, 0, 0], [230, 350, 0]),
     part('Floppy drive', 'Reads 3.5-inch disks that hold 1.44 megabytes.', floppy, [X + 204, 193.5, Z], [385, 0, 0]),
+    part('Hard disk', 'Keeps the system, the programs and the files.', hdd, [X + 188, 159, Z], [230, 0, 0], [230, -330, 0]),
     part('Front panel', 'Beige plastic with the power button and the drive openings.', panel, [X + 209, 0, Z], [620, 0, 0]),
     part('Mainboard', 'Connects the processor, the memory, the drives and the cards.', mainboard, [X - 66, 150, Z - 100], [0, 0, 610]),
     part('Expansion cards', 'Add functions, such as graphics and sound.', cards, [X - 190, 62, Z - 34], [0, 0, 760]),

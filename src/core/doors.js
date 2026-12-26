@@ -32,7 +32,7 @@ export const PARTS = {
   router: { Antennas: 'tech:wifi', 'Router board': 'tech:router', 'Network cable': 'tech:twisted-pair-ethernet', ...all(['Optical module', 'Terminal board'], 'tech:passive-optical-network'), 'Fiber plug': 'tech:optical-fiber' },
   switch: { 'Optical modules': 'assembly:optic', 'Control computer': 'assembly:processor', Chassis: 'assembly:rack' }, nic: { 'Optical modules': 'assembly:optic', Slot: 'assembly:server' }, memory: { Slot: 'assembly:server' }, accelerator: { Baseboard: 'assembly:server' },
   phone: { 'Main board': 'assembly:processor' },
-  towerpc: { 'CD-ROM drive': 'tech:optical-disc', 'Floppy drive': 'assembly:floppy', Mainboard: 'assembly:processor', ...all(['Picture tube', 'Monitor case'], 'assembly:tube') },
+  towerpc: { 'CD-ROM drive': 'tech:optical-disc', 'Floppy drive': 'assembly:floppy', 'Hard disk': 'assembly:harddisk', Mainboard: 'assembly:processor', ...all(['Picture tube', 'Monitor case'], 'assembly:tube') },
   harddisk: all(['Top platter', 'Middle platter', 'Bottom platter', 'Head stack'], 'tech:winchester-disk'),
   modem: { 'Signal processor': 'tech:modem', ...all(['Phone jacks', 'Phone cord'], 'tech:copper-telephone-line') },
   manhole: { ...all(['Sea cable', 'Sea ducts'], 'assembly:cable'), ...all(['Land cable', 'Splice closure'], 'assembly:streetduct') },

@@ -9,7 +9,7 @@ import { library, mentions, subject } from '../core/tech.js';
 import { all, menu } from './companies.js';
 import { opens } from '../core/list.js';
 import { machine } from '../core/doors.js';
-import { catalogue } from '../parts/index.js';
+import { machineOf } from '../parts/index.js';
 // Which status feed speaks for which part. The other parts keep the plain link from the data file.
 const FEED = { 'amazon/aws': 'aws', 'alphabet/google-cloud': 'google-cloud', 'microsoft/github': 'github', 'microsoft/npm': 'npm' };
 const LAYERS = [['product', 'Products'], ['data', 'Models and data'], ['platform', 'Platform software'], ['hardware', 'Hardware'], ['sites', 'Sites'], ['network', 'Network'], ['energy', 'Energy']];
@@ -18,7 +18,7 @@ const W = 10, short = new Intl.NumberFormat('en', { notation: 'compact', maximum
 export const amount = s => { if (s.unit === 'MWh/year' && s.value >= 1e6) s = { ...s, value: s.value / 1e6, unit: 'TWh/year' }; const v = short.format(s.value); if (s.value === 1) s = { ...s, unit: s.unit.replace(/^(hour|nanometer|meter|kilometer|day|year|ton|percent)s\b/, '$1') }; return s.unit.startsWith('USD') ? `$${v}${s.unit.slice(3).replace('/', ' a ')}` : s.unit === 'count' ? v : `${v} ${s.unit}`; };
 const el = (tag, text, attrs = {}) => { const e = document.createElement(tag); if (text != null) e.textContent = text; for (const [k, v] of Object.entries(attrs)) if (v != null) (k in e ? (e[k] = v) : e.setAttribute(k, v)); return e; };
 /** The name of a machine: "rack-network-switches" gives Server rack. */
-const kind = to => catalogue.find(c => c.id === to.split('-')[0]).name;
+const kind = to => machineOf(to).name;
 const web = u => (/^https:\/\//.test(u || '') ? u : null);
 
 /** One company as a model: { root, explode, parts, plates } */

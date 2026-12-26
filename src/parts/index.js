@@ -10,3 +10,5 @@ export const catalogue = [
   ...tier('Underground', { manhole: 'Beach manhole', streetduct: 'Street duct' }),
   ...tier('Seabed', { repeater: 'Submarine repeater', cable: 'Submarine cable', branch: 'Branching unit', oldcable: 'Atlantic telegraph cable' }),
 ];
+/** The machine of a door. A door can also name a part of the machine: telegraph-morse-key. */
+export const machineOf = door => catalogue.find(c => c.id === door?.split('-')[0]);

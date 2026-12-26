@@ -7,7 +7,7 @@ import { scenes } from './scenes/index.js';
 import { says } from './core/doors.js';
 import { room as leaves, column } from './core/room.js';
 import { library } from './core/tech.js';
-import { catalogue } from './parts/index.js';
+import { machineOf } from './parts/index.js';
 import { closer, cut, folded } from './core/phone.js';
 import { picture, fileName, owed } from './core/picture.js';
 
@@ -142,7 +142,7 @@ function what(x, y, finger) {
   const end = calls.hit(x, y, true); return (end && door(end)) || d;
 }
 /** The name of the page behind a door, when it is known: technologies and places arrive a moment after the first picture. */
-let techs, places; const title = ({ scene, arg }) => ({ tech: () => techs?.get(arg)?.name, assembly: () => catalogue.find(c => c.id === arg.split('-')[0])?.name, section: () => places?.find(p => p.id === (arg || 'marseille'))?.name }[scene]?.());
+let techs, places; const title = ({ scene, arg }) => ({ tech: () => techs?.get(arg)?.name, assembly: () => machineOf(arg)?.name, section: () => places?.find(p => p.id === (arg || 'marseille'))?.name }[scene]?.());
 const learn = () => { library(app.data).then(l => (techs = l), () => {}); app.data('places/index').then(l => (places = l), () => {}); };
 /** While the visitor looks at the first picture: get the other scenes and their styles, one at a time, so that they open at once. */
 const calm = async () => { do await new Promise(r => (window.requestIdleCallback ? requestIdleCallback(r, { timeout: 4000 }) : setTimeout(r, 200))).then(() => new Promise(r => setTimeout(r, 60))); while (calls.busy); /* not while the picture is turned by hand */ }, prepare = async () => { if (navigator.connection?.saveData) return; for (const s of scenes) { await calm(); await s.load().catch(() => {}); if (styled(s.suits)) await eng.ready(styled(s.suits)).catch(() => {}); } };

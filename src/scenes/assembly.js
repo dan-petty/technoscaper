@@ -1,5 +1,5 @@
 // One component, taken apart along its assembly lines.
-import { catalogue } from '../parts/index.js';
+import { catalogue, machineOf } from '../parts/index.js';
 import { go, ABOUT, into, slug } from '../core/doors.js';
 import { waysOf } from '../core/ways.js';
 import { library } from '../core/tech.js';
@@ -18,7 +18,7 @@ export default {
       return { root: a, title: m.name, caption: m.caption, view, radius: m.view?.radius, explode: t => a.explode(t), credits: credits(id, notes), callouts: () => a.parts.filter(p => p.call !== false).map(p => ({ n: p.n, text: p.name, node: p.aim || p.node, at: () => kit.centre(p.node) })), ...parts.ways };
     };
     /** A button that opens a door, with the name of the page behind it. */
-    const button = (door, at) => { const b = document.createElement('button'), name = t => { b.textContent = `${door.scene === 'tech' ? 'Read about' : 'Take apart'}: ${t}`; }; Object.assign(b, { type: 'button', className: 'line', onclick: () => open(door, at?.()) }); if (door.scene === 'tech') { b.textContent = 'Read about it'; library(data).then(l => l.get(door.arg) && name(l.get(door.arg).name), () => {}); } else if (door.scene === 'assembly') name(catalogue.find(c => c.id === door.arg.split('-')[0]).name); else b.textContent = 'See it as a diagram'; return b; };
+    const button = (door, at) => { const b = document.createElement('button'), name = t => { b.textContent = `${door.scene === 'tech' ? 'Read about' : 'Take apart'}: ${t}`; }; Object.assign(b, { type: 'button', className: 'line', onclick: () => open(door, at?.()) }); if (door.scene === 'tech') { b.textContent = 'Read about it'; library(data).then(l => l.get(door.arg) && name(l.get(door.arg).name), () => {}); } else if (door.scene === 'assembly') name(machineOf(door.arg).name); else b.textContent = 'See it as a diagram'; return b; };
     const el = (tag, ...in_) => { const e = document.createElement(tag); e.append(...in_); return e; }, cite = r => (r ? Object.assign(el('a', r.publisher), { href: r.url, title: r.title, target: '_blank', rel: 'noopener' }) : '');
     /** What a part is, why it is there, and something to remember, each with its source. */
     const says = (p, n, refs) => [el('p', p.note), ...(n ? [el('p', `${n.why} `, cite(refs[n.ref]))] : []), ...(n?.fact ? [Object.assign(el('ul', el('li', `${n.fact.text} `, cite(refs[n.fact.ref]))), { className: 'quirks' })] : [])];
