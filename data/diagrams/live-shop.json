@@ -1,0 +1,219 @@
+{
+ "id": "live-shop",
+ "name": "A web shop with a problem",
+ "group": "health",
+ "asOf": "2026-12-25",
+ "what": "One made-up hour of a web shop. The frame around a box shows its health. Move the time to see how a problem in one place spreads. A line between two boxes with a problem is lit.",
+ "text": [
+  "flowchart LR",
+  "  users[Customers] --> gate",
+  "  subgraph shop [Shop]",
+  "    gate[API gateway]",
+  "    catalog[Catalog service]",
+  "    orders[Order service]",
+  "    pay[Payment service]",
+  "  end",
+  "  subgraph data [Data]",
+  "    cache[(Cache)]",
+  "    db[(Database)]",
+  "    queue[Order queue]",
+  "  end",
+  "  gate --> catalog",
+  "  gate --> orders",
+  "  orders --> pay",
+  "  catalog --> cache",
+  "  cache -.->|not in the cache| db",
+  "  orders --> db",
+  "  orders --> queue",
+  "  pay --> bank[Bank]",
+  "  queue --> mail[E-mail sender]",
+  "  %% health gate {job=\"gateway\"}",
+  "  %% health catalog {job=\"catalog\"}",
+  "  %% health orders {job=\"orders\"}",
+  "  %% health pay {job=\"payments\"}",
+  "  %% health cache {job=\"cache\"}",
+  "  %% health db {job=\"database\"}",
+  "  %% health queue {job=\"queue\"}",
+  "  %% health mail {job=\"mail\"}"
+ ],
+ "draw": {
+  "users": "users"
+ },
+ "health": "shop",
+ "notes": {
+  "users": {
+   "text": "They notice the problem first: pages are slow, and some orders fail. No monitoring line belongs to this box, so it has no frame.",
+   "ref": 3
+  },
+  "shop": {
+   "text": "The programs that answer the customers. Each one is a job in Prometheus, with one target for each copy.",
+   "ref": 0
+  },
+  "gate": {
+   "text": "The door of the shop. It waits for the services behind it, so it gets slow when one of them is slow.",
+   "ref": 3
+  },
+  "catalog": {
+   "text": "Shows the products. It asks the cache first. What the cache does not have comes from the database, so it gets slow with the database.",
+   "ref": 3
+  },
+  "orders": {
+   "text": "Takes the orders. In this hour, its new version keeps each connection to the database open for too long.",
+   "ref": 4
+  },
+  "pay": {
+   "text": "Asks the bank for the money. It gets fewer orders in this hour, but it has no problem of its own.",
+   "ref": 3
+  },
+  "data": {
+   "text": "The stores that the services share. A shared store carries a problem from one service to another.",
+   "ref": 3
+  },
+  "cache": {
+   "text": "Keeps the products that are asked for often. For a few minutes its numbers are missing: then nobody knows its health.",
+   "ref": 0
+  },
+  "db": {
+   "text": "Has a fixed number of connections. When the order service holds too many, all others wait.",
+   "ref": 3
+  },
+  "queue": {
+   "text": "Holds new orders until the e-mail sender has time for them.",
+   "ref": 3
+  },
+  "bank": {
+   "text": "Outside of the shop. The shop cannot read its health here.",
+   "ref": 3
+  },
+  "mail": {
+   "text": "Confirms each order. It works at its own speed, so a short problem in front of the queue does not stop it.",
+   "ref": 3
+  }
+ },
+ "how": [
+  {
+   "text": "At 10:12 a new version of the order service starts. All frames are still quiet.",
+   "ref": 4,
+   "on": [
+    "orders"
+   ],
+   "minute": 12
+  },
+  {
+   "text": "At 10:15 the database reports first: almost all its connections are in use. The order service holds them.",
+   "ref": 3,
+   "on": [
+    "orders>db",
+    "db"
+   ],
+   "minute": 15
+  },
+  {
+   "text": "At 10:19 orders fail. This is what customers feel, so this alert is critical.",
+   "ref": 2,
+   "on": [
+    "orders",
+    "gate>orders",
+    "users>gate"
+   ],
+   "minute": 19
+  },
+  {
+   "text": "At 10:21 the catalog and the gateway get slow. They have no fault: they wait for the database.",
+   "ref": 3,
+   "on": [
+    "catalog",
+    "gate>catalog",
+    "catalog>cache",
+    "cache>db",
+    "gate"
+   ],
+   "minute": 21
+  },
+  {
+   "text": "At 10:33 the team goes back to the old version of the order service.",
+   "ref": 5,
+   "on": [
+    "orders"
+   ],
+   "minute": 33
+  },
+  {
+   "text": "Some minutes later the connections are free, and the alerts end one after the other.",
+   "ref": 1,
+   "on": [
+    "db",
+    "orders",
+    "catalog",
+    "gate"
+   ],
+   "minute": 40
+  }
+ ],
+ "quirks": [
+  {
+   "text": "The box that reports first is not always the cause. Here the database is first, but the cause is the new version of the order service. An alert says what is broken. Why it broke is a second question.",
+   "ref": 3
+  },
+  {
+   "text": "About 70% of outages come from a change in a running system, says Google. So the first question of many teams is: what did we change?",
+   "ref": 4
+  },
+  {
+   "text": "Prometheus asks each target for its numbers, and it notes with a metric named \"up\" whether that worked. No answer does not always mean that the service is down: only the page with the numbers can be broken.",
+   "ref": 0
+  }
+ ],
+ "see": [
+  "k8s-observability",
+  "k8s-rollout",
+  "cloud-web-aws"
+ ],
+ "tech": [
+  "opentelemetry"
+ ],
+ "refs": [
+  {
+   "title": "Jobs and instances",
+   "publisher": "Prometheus",
+   "url": "https://prometheus.io/docs/concepts/jobs_instances/",
+   "licence": "Apache-2.0",
+   "read": "2026-12-25"
+  },
+  {
+   "title": "Alerting rules",
+   "publisher": "Prometheus",
+   "url": "https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/",
+   "licence": "Apache-2.0",
+   "read": "2026-12-25"
+  },
+  {
+   "title": "Alerting",
+   "publisher": "Prometheus",
+   "url": "https://prometheus.io/docs/practices/alerting/",
+   "licence": "Apache-2.0",
+   "read": "2026-12-25"
+  },
+  {
+   "title": "Monitoring Distributed Systems",
+   "publisher": "Google SRE Book",
+   "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+   "licence": "CC BY-NC-ND 4.0",
+   "read": "2026-12-25"
+  },
+  {
+   "title": "Introduction",
+   "publisher": "Google SRE Book",
+   "url": "https://sre.google/sre-book/introduction/",
+   "licence": "CC BY-NC-ND 4.0",
+   "read": "2026-12-25"
+  },
+  {
+   "title": "Deployments",
+   "publisher": "Kubernetes",
+   "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+   "licence": "CC BY 4.0",
+   "read": "2026-12-25"
+  }
+ ]
+}

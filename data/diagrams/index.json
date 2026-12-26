@@ -1,6 +1,10 @@
 {
  "groups": [
   {
+   "id": "health",
+   "name": "With its health"
+  },
+  {
    "id": "kubernetes",
    "name": "Kubernetes"
   },
@@ -18,6 +22,11 @@
   }
  ],
  "diagrams": [
+  {
+   "id": "live-shop",
+   "name": "A web shop with a problem",
+   "group": "health"
+  },
   {
    "id": "k8s-cluster",
    "name": "The parts of a cluster",

@@ -17,7 +17,7 @@ Technoscaper is a 3D world of technology that you can explore in a browser. It s
 | Section | 20 real places and 36 head offices as 3D maps, with their data centers, cables and masts. The map of a head office highlights the buildings of the company |
 | Company | The technology of 36 companies, from public records: the 25 largest of the Nasdaq-100 and the 25 largest of the technology sector of the S&P 500. The area of a block is its published size. An overview compares all companies and shows who works with whom |
 | Assembly | 23 machines that you can take apart, with a list of their parts. Click a part to read what it does |
-| Diagram | Your Mermaid flowchart as a 3D drawing, 31 reference diagrams for Kubernetes and the cloud, 13 AWS reference designs, and 13 systems that real companies run, with their sources. Choose a step of "How it works", and its path lights up. For AWS, "Is it well built?" looks at the design through the six pillars of the AWS Well-Architected Framework. Each box has a small model of its device or the usual symbol for it. A list explains each box |
+| Diagram | Your Mermaid flowchart as a 3D drawing, 31 reference diagrams for Kubernetes and the cloud, 13 AWS reference designs, and 13 systems that real companies run, with their sources. Choose a step of "How it works", and its path lights up. For AWS, "Is it well built?" looks at the design through the six pillars of the AWS Well-Architected Framework. Each box has a small model of its device or the usual symbol for it. A list explains each box. "A web shop with a problem" shows the health of each box for one made-up hour. Your own diagram can show the health that your Prometheus server reports |
 
 ## Run it on your computer
 
@@ -56,7 +56,7 @@ The page is plain JavaScript modules. It has no build step.
 | `src/scenes/` | One file for each scene |
 | `src/parts/` | The models. Code makes each one from its real dimensions |
 | `src/graph/` | Reads and lays out Mermaid text |
-| `src/live/` | Reads the status feeds of the providers |
+| `src/live/` | Reads the status feeds of the providers and the health of the boxes of a diagram |
 | `assets/` | The picture that a shared link shows |
 | `data/` | The data of the world |
 | `tools/` | The local server, the picture tool and the scripts that make the maps, the site list and the status snapshot |
@@ -64,6 +64,8 @@ The page is plain JavaScript modules. It has no build step.
 The renderer draws the scene once into a set of buffers: surface, depth, object number and light. A style is a small shader that turns these buffers into a drawing. Thus each scene works in each style.
 
 The Diagram scene reads plain Mermaid. The shape `procs` or `docs` puts a box on a pile of plates: there are many of it. The style `stroke-dasharray` gives a box a dashed frame: it is only planned, or the service has ended.
+
+A comment line such as `%% health web {job="web"}` connects the box `web` to a label selector of Prometheus. The frame around the box then shows its health: the alerts that fire and the targets that do not answer. A box without data is "not known". It is never "no problem". Choose the source in the panel "Health": the recorded example, or your own server. Your browser asks the server directly, every 30 seconds. The address stays in the memory of the page. It is not in the link, and no other server gets it. With its default settings, Prometheus lets a page read it (`--web.cors.origin`). A page with `https` can read only a server with `https` or a server on your own computer.
 
 The label solver looks at the finished picture. It finds the empty paper near each part and places all labels together, so that lines do not cross and text stays clear of the drawing.
 

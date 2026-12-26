@@ -78,6 +78,7 @@ export default {
       else if (g.kind == CUT) { wash = .03; mark = (.29 + .2 * day) * ruled(css.y, 1. / uPxW, 3., 1.2); }
       else if (g.kind == GLASS) { float s = fract((css.x + css.y) / octave(46.).x); wash = .015; mark = .15 * (step(s, .15) + step(abs(s - .24), .02)); }
       else if (g.kind == SCREEN) { wash = .09; mark = max(.24 * ruled(css.y, 1. / uPxW, 3., 1.2), .4 * text(g)); } // quiet, because some models draw their own picture on it
+      else if (g.kind == SIGNAL && g.accent == 3) wash = .5 + .35 * day; // the frame around a box with a problem
       else if (g.kind == SIGNAL) { wash = .12 + .3 * day; mark = .6 * ruled(css.y, 1. / uPxW, 3., 1.2); }
       else {
         bool top = abs(g.n.y) > .8; vec3 ax = top ? vec3(1,0,0) : vec3(0,1,0); float dark = smoothstep(.45, .15, g.tone);
