@@ -348,6 +348,13 @@ export class Engine {
     const a0 = this.ctl.getAzimuthalAngle(), p0 = this.ctl.getPolarAngle(), z0 = this.cam.zoom, t0 = this.ctl.target.clone(), t1 = target || t0, turn = az == null ? 0 : Math.atan2(Math.sin(az - a0), Math.cos(az - a0)), at = performance.now();
     return new Promise(done => { this.anim = t => { const k = ms ? Math.min(1, (t - at) / ms) : 1, e = k * k * (3 - 2 * k); this.ctl.target.lerpVectors(t0, t1, e); if (zoom) this.cam.zoom = z0 * (zoom / z0) ** e; this.place(a0 + turn * e, p0 + ((pol ?? p0) - p0) * e); if (k >= 1) done(); return k < 1; }; this.anim.flight = true; this.touch(); });
   }
+  /** Move the view over the drawing by css pixels, in ms. */
+  pan(dx, dy, ms) { const k = 1 / this.scale(), m = this.cam.matrixWorld.elements; return this.fly({ target: this.ctl.target.clone().add(V(m[0], m[1], m[2]).multiplyScalar(dx * k)).add(V(m[4], m[5], m[6]).multiplyScalar(-dy * k)) }, ms); }
+  /** Bring the chosen things (`wish`) to the middle when they are outside the free part of the picture. */
+  reveal(ms) {
+    const box = new T.Box3(), [r, b, t] = this.inset || [0, 0, 0]; for (const o of [this.wish || []].flat()) box.expandByObject(o); this.wish = null; if (this.globe || box.isEmpty()) return;
+    const p = this.project(box.getCenter(V(0, 0, 0))), m = Math.min(40, (this.h - b - t) / 5); if (p.x > m && p.x < this.w - r - m && p.y > t + m && p.y < this.h - b - m) return; return this.pan(p.x - (this.w - r) / 2, p.y - (t + this.h - b) / 2, ms);
+  }
   /** Fit the view. inset: css pixels [right, bottom, top] that text or a panel covers; the picture uses the rest. */
   fit() {
     if (!this.view) return; const { w, h, view: { height, aspect = 1.35 }, inset: [r, b, t] = [0, 0, 0] } = this, hh = Math.max(height / (h - b - t), height * aspect / (w - r)) * h / 2; Object.assign(this.cam, { top: hh, bottom: -hh, left: -hh * w / h, right: hh * w / h });

@@ -1,8 +1,8 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync, readdirSync } from 'node:fs';
-import { ABOUT, APART, PARTS, NET, MEDIUM, AGE, ORBIT, KIND, WORDS, INSIDE, box, go, machine as inside, says, slug } from './doors.js'; import { subject } from './tech.js'; import { catalogue } from '../parts/index.js'; import { choose } from '../graph/choose.js';
+import { ABOUT, APART, PARTS, NET, MEDIUM, AGE, ORBIT, KIND, WORDS, INSIDE, box, go, into, machine as inside, says, slug } from './doors.js'; import { subject } from './tech.js'; import { catalogue } from '../parts/index.js'; import { choose } from '../graph/choose.js';
 const at = p => new URL(`../../${p}`, import.meta.url), text = p => readFileSync(at(p), 'utf8'), json = p => JSON.parse(text(p));
 const tech = new Set(readdirSync(at('data/tech')).flatMap(f => json(`data/tech/${f}`).items.map(x => x.id))), machine = new Set(catalogue.map(c => c.id)), scene = new Set([...text('src/scenes/index.js').matchAll(/\{ id: '(\w+)', name/g)].map(m => m[1]));
-const leads = (door, from) => { const d = go(door); assert.ok(scene.has(d.scene), `${from}: no scene ${d.scene}`); assert.ok(says(d), `${from}: no words for ${d.scene}`); if (d.scene === 'tech') assert.ok(tech.has(d.arg), `${from}: no technology ${d.arg}`); if (d.scene === 'assembly') assert.ok(machine.has(d.arg), `${from}: no machine ${d.arg}`); };
+const leads = (door, from) => { const d = go(door); assert.ok(scene.has(d.scene), `${from}: no scene ${d.scene}`); assert.ok(says(d), `${from}: no words for ${d.scene}`); if (d.scene === 'tech') assert.ok(tech.has(d.arg), `${from}: no technology ${d.arg}`); if (d.scene === 'assembly') assert.ok(machine.has(d.arg.split('-')[0]) && (!d.arg.includes('-') || Object.keys(json(`data/parts/${d.arg.split('-')[0]}.json`).parts).some(n => slug(n) === d.arg.replace(/^\w+-/, ''))), `${from}: no machine ${d.arg}`); };
 test('every door leads to a page that exists', () => {
   for (const [name, list] of Object.entries({ MEDIUM, ORBIT, KIND, AGE })) for (const [k, door] of Object.entries(list)) leads(door, `${name} ${k}`);
   for (const [id, list] of Object.entries(PARTS)) for (const [k, door] of Object.entries(list)) leads(door, `${id} ${k}`);
@@ -31,4 +31,8 @@ test('a part of a company leads to the machine that its sign and its text name',
 test('a part of a company without a machine leads to the technology that it is about', () => {
   const at = {}; for (const c of json('data/companies/index.json').companies) for (const x of json(`data/companies/${c.id}.json`).components) { const t = at[`${c.id}-${x.name}`] = subject(x); if (t) leads(`tech:${t}`, x.name); }
   for (const [part, to] of Object.entries({ 'amazon-Lambda functions': 'serverless', 'amazon-DynamoDB': 'distributed-database', 'amazon-Aurora': 'relational-database', 'meta-Twine': 'containers', 'nvidia-Nemotron 3 Ultra': 'large-language-model', 'ibm-Confluent data streams': 'event-log', 'microsoft-GitHub': 'git', 'broadcom-VMware Cloud Foundation': 'virtual-machine', 'spacex-Megapack batteries': null, 'spacex-X feed ranking': null, 'anthropic-Model Context Protocol': null, 'crowdstrike-Content delivery rings': null, 'amd-Plants of the chip makers': null })) assert.equal(at[part], to, part);
+});
+test('a part of a machine leads on when its note names a technology', () => {
+  let n = 0; for (const { id } of catalogue) for (const [name, note] of Object.entries(json(`data/parts/${id}.json`).parts)) if (PARTS[id]?.[name] || note.tech) { const d = into(id, name, note); assert.ok(d, `${id} ${name}`); leads([d.scene, d.arg].filter(Boolean).join(':'), `${id} ${name}`); n++; }
+  assert.ok(n > 80, `${n} parts lead on`); assert.deepEqual(into('harddisk', 'Disk clamp', { tech: 'winchester-disk' }), { scene: 'tech', arg: 'winchester-disk' }); assert.equal(into('rack', 'Frame', {}), undefined);
 });

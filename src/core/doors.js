@@ -18,23 +18,23 @@ export const PARTS = {
   gpssat: { ...all(['L-band antenna', 'Transmitters'], 'tech:gps'), 'Atomic clocks': 'tech:atomic-clock', 'Solar wing': 'tech:solar-cell' },
   leosat: { 'Phased arrays': 'tech:starlink-leo', 'Gateway antenna': 'assembly:earthstation', 'Laser terminal': 'tech:laser-crosslink', 'Solar array': 'tech:solar-cell' },
   airliner: { 'Satellite antenna': 'tech:geostationary-relay', 'Cabin network': 'tech:wifi' },
-  cellmast: { ...all(['Panel antenna', 'Radio unit'], 'tech:cellular-4g'), 'Antenna elements': 'tech:cellular-5g', 'Microwave dish': 'tech:microwave-relay' },
+  cellmast: { ...all(['Panel antenna', 'Radio unit', 'Equipment cabinet'], 'tech:cellular-4g'), 'Antenna elements': 'tech:cellular-5g', 'Microwave dish': 'tech:microwave-relay' },
   cableship: { ...all(['Cable tanks', 'Linear cable engine', 'Drum engine'], 'assembly:cable'), 'Sea plough': 'tech:submarine-fiber-cable' },
   datahall: { ...all(['Rack row A', 'Rack row B'], 'assembly:rack'), 'Raised floor': 'tech:raised-floor-room', 'Cooling units': 'assembly:chiller', 'Cable trays': 'tech:fiber-ethernet' },
   rack: { ...all(['1U servers', '2U servers'], 'assembly:server'), 'Network switches': 'assembly:optic', UPS: 'tech:battery-ups', 'Cable bundle': 'tech:twisted-pair-ethernet' },
-  server: { ...all(['Drive cage', 'Hot-swap drive'], 'assembly:harddisk'), Mainboard: 'diagram', Processors: 'assembly:processor', 'Network cards': 'assembly:optic' },
+  server: { ...all(['Drive cage', 'Hot-swap drive'], 'assembly:harddisk'), Mainboard: 'assembly:processor-socket', Processors: 'assembly:processor', 'Network cards': 'assembly:optic' },
   router: { Antennas: 'tech:wifi', 'Router board': 'tech:router', 'Network cable': 'tech:twisted-pair-ethernet', ...all(['Optical module', 'Terminal board'], 'tech:passive-optical-network'), 'Fiber plug': 'tech:optical-fiber' },
-  phone: { 'Main board': 'tech:microprocessor' },
-  towerpc: { 'CD-ROM drive': 'tech:optical-disc', 'Floppy drive': 'assembly:floppy', Mainboard: 'assembly:processor', 'Picture tube': 'assembly:tube' },
+  phone: { 'Main board': 'assembly:processor' },
+  towerpc: { 'CD-ROM drive': 'tech:optical-disc', 'Floppy drive': 'assembly:floppy', Mainboard: 'assembly:processor', ...all(['Picture tube', 'Monitor case'], 'assembly:tube') },
   harddisk: all(['Top platter', 'Middle platter', 'Bottom platter', 'Head stack'], 'tech:winchester-disk'),
   modem: { 'Signal processor': 'tech:modem', ...all(['Phone jacks', 'Phone cord'], 'tech:copper-telephone-line') },
   manhole: { ...all(['Sea cable', 'Sea ducts'], 'assembly:cable'), ...all(['Land cable', 'Splice closure'], 'assembly:streetduct') },
   streetduct: all(['Splice closure', 'Slack coil', 'Ducts'], 'tech:optical-fiber'),
   repeater: { 'Amplifier section': 'tech:erbium-amplifier', 'Sea cable': 'assembly:cable' },
   cable: { 'Copper conductor': 'assembly:repeater', ...all(['Fiber tube', 'Optical fibers'], 'tech:optical-fiber') },
-  processor: { 'Silicon chip': 'tech:microprocessor' },
-  ssd: { Controller: 'tech:nvme-ssd', Slot: 'assembly:towerpc' },
-  optic: { 'Photonic chip': 'tech:coherent-optics', 'Fiber ribbon': 'tech:optical-fiber', 'Circuit board': 'tech:router' },
+  processor: { 'Silicon chip': 'tech:microprocessor', Socket: 'assembly:server' },
+  ssd: { ...all(['Controller', 'Flash memory'], 'tech:nvme-ssd'), Slot: 'assembly:towerpc' },
+  optic: { Lasers: 'tech:laser', 'Signal processor': 'tech:microprocessor', 'Photonic chip': 'tech:coherent-optics', 'Fiber ribbon': 'tech:optical-fiber', 'Circuit board': 'tech:router' },
   tape: { Tape: 'tech:lto-tape' },
   floppy: { 'Magnetic disk': 'tech:floppy-disk' },
   corememory: { 'Magnetic rings': 'tech:core-memory' },
@@ -42,6 +42,8 @@ export const PARTS = {
   oldcable: { 'Gutta-percha': 'assembly:cable', 'Copper strand': 'tech:electric-telegraph' },
   branch: { ...all(['Trunk leg', 'Main leg', 'Branch leg'], 'assembly:cable'), 'Relay unit': 'tech:branching-unit' },
 };
+/** Where a part of a machine leads: its own door, or the technology in its note (data/parts). */
+export const into = (id, name, note) => go(PARTS[id]?.[name] || (note?.tech && `tech:${note.tech}`));
 /** What a click on a site in a real place opens: a typical machine of that kind. */
 export const SITE = { datacentre: 'assembly:datahall', exchange: 'assembly:router', substation: 'assembly:transformer', mast: 'assembly:cellmast', cell_mast: 'assembly:cellmast', cable_landing: 'assembly:cable', dish: 'assembly:earthstation', earth_station: 'assembly:earthstation', fab: 'tech:microprocessor', power_plant: 'assembly:generator' };
 /** The machine that the sign of a company part shows, by the sign. A list has the words that must be in the text of the part, because one sign stands for several things: the first match counts, and no match means no machine. */
