@@ -1,0 +1,104 @@
+{
+ "id": "optic",
+ "asOf": "2026-12-26",
+ "parts": {
+  "Metal cover": {
+   "why": "The switch cools its modules from outside. A heat sink on the cage presses on this cover and takes the heat away.",
+   "ref": 2,
+   "fact": {
+    "text": "Some modules have a second heat sink on the end that stands out of the switch.",
+    "ref": 2
+   }
+  },
+  "Signal processor": {
+   "why": "Fast signals blur on their way, and this chip repairs them. The electric side has eight lanes, and the light has four.",
+   "ref": 0,
+   "fact": {
+    "text": "Each electric lane carries 53 gigabits in a second.",
+    "ref": 0
+   }
+  },
+  "Lasers": {
+   "why": "One or two lasers feed all four lanes. They shine without a break, and the chip next to them does the switching.",
+   "ref": 0,
+   "fact": {
+    "text": "Their light has a wavelength of 1,310 nanometers. People cannot see it.",
+    "ref": 0
+   }
+  },
+  "Photonic chip": {
+   "why": "It splits the light into two paths and shifts one of them. Where they meet again, the light adds up or goes out.",
+   "ref": 3,
+   "fact": {
+    "text": "It is made of silicon, like a computer chip.",
+    "ref": 0
+   }
+  },
+  "Receiver": {
+   "why": "The light must become a current again. Four sensors made of germanium do that, one for each lane.",
+   "ref": 0,
+   "fact": {
+    "text": "In a test, the receiver must read light of less than one milliwatt without too many errors.",
+    "ref": 0
+   }
+  },
+  "Fiber ribbon": {
+   "why": "Each fiber must meet its path on the chip exactly. Grooves in the shape of a V hold the fibers in their places.",
+   "ref": 1,
+   "fact": {
+    "text": "The plug has room for twelve fibers, and this module uses eight.",
+    "ref": 0
+   }
+  },
+  "Circuit board": {
+   "why": "The gold contacts have different lengths. Ground connects first, then power, and the signals last, so the module can be changed while the switch runs.",
+   "ref": 2,
+   "fact": {
+    "text": "The contacts stand in two rows. That gives eight lanes in the width of the older four-lane modules.",
+    "ref": 2
+   }
+  },
+  "Housing": {
+   "why": "Signals this fast send out radio waves, so the metal must fit closely in its cage.",
+   "ref": 2,
+   "fact": {
+    "text": "The module is 18.35 millimeters wide.",
+    "ref": 2
+   }
+  },
+  "Pull tab": {
+   "why": "It opens the latch that holds the module in its cage.",
+   "ref": 2,
+   "fact": {
+    "text": "The standard gives colors to the light: beige for 850 nanometers, blue for 1,310 and white for 1,550.",
+    "ref": 2
+   }
+  }
+ },
+ "refs": [
+  {
+   "title": "400G DR4 transceiver TP2 test",
+   "publisher": "TofuPilot",
+   "url": "https://www.tofupilot.com/templates/400g-dr4-transceiver-tp2-test",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Fiber coupling to a photonic chip",
+   "publisher": "PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8401463/",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "QSFP-DD/QSFP-DD800/QSFP112 hardware specification, revision 6.3",
+   "publisher": "QSFP-DD MSA",
+   "url": "https://www.qsfp-dd.com/wp-content/uploads/2022/07/QSFP-DD-Hardware-Rev6.3-final.pdf",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Electro-optic modulator",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Electro-optic_modulator",
+   "read": "2026-12-26"
+  }
+ ]
+}

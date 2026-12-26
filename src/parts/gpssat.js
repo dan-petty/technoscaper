@@ -4,7 +4,7 @@ import { wing } from './geosat.js';
 export const meta = {
   id: 'gpssat', name: 'Navigation satellite', tier: 'Orbit', earth: [0, 1, 0],
   caption: 'Navigation satellite: a receiver finds its position from the time signals of four of them',
-  source: ['https://elib.dlr.de/134969/1/1-s2.0-S0273117720301988-main%5B1%5D.pdf', 'https://insidegnss.com/gps-iii/', 'https://www.gps.gov/systems/gps/space/'],
+  source: ['https://elib.dlr.de/134969/1/1-s2.0-S0273117720301988-main%5B1%5D.pdf', 'https://insidegnss.com/gps-iii/', 'https://www.gps.gov/space-segment'],
   view: { height: 12.6, radius: 11, target: [0, 2.2, 0] },
 };
 export default k => {

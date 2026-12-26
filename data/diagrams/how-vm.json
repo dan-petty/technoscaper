@@ -1,0 +1,69 @@
+{
+ "id": "how-vm",
+ "name": "Virtual machines and containers",
+ "group": "protocols",
+ "asOf": "2026-12-26",
+ "what": "One server can do the work of many. A virtual machine (VM) pretends to be a whole computer with its own operating system. A container is only a process that sees a small part of the system. The picture shows both on one server, as in many clouds.",
+ "text": [
+  "flowchart LR",
+  "  subgraph host [One real computer]",
+  "    metal[Server] --> hyp[Hypervisor]",
+  "  end",
+  "  subgraph vm1 [Virtual machine 1]",
+  "    k1[Windows kernel] --> app1[One application]",
+  "  end",
+  "  subgraph vm2 [Virtual machine 2]",
+  "    k2[Linux kernel] -->|own view, limits| c1[Container A]",
+  "    k2 -->|own view, limits| c2[Container B]",
+  "  end",
+  "  hyp -->|virtual hardware| k1",
+  "  hyp -->|virtual hardware| k2",
+  "  subgraph shelf [Registry]",
+  "    image[Image in layers]",
+  "  end",
+  "  image -->|files, read only| c1",
+  "  image -->|files, read only| c2"
+ ],
+ "draw": {"metal": "server", "hyp": "hub", "k1": "computer", "app1": "browser", "k2": "chip", "c1": "container", "c2": "container", "image": "layers"},
+ "notes": {
+  "host": { "text": "A real machine with processors, memory and disks. Everything here shares it.", "ref": 0 },
+  "metal": { "text": "Its hardware runs several operating systems at the same time.", "ref": 0 },
+  "hyp": { "text": "The program between the hardware and the guests. It gives each guest its part and keeps the guests apart.", "ref": 0 },
+  "vm1": { "text": "A complete computer made of software. It can have another operating system than its neighbor.", "ref": 1 },
+  "k1": { "text": "The kernel is the core of an operating system. Each virtual machine starts its own.", "ref": 2 },
+  "app1": { "text": "It runs as if it had a computer for itself.", "ref": 0 },
+  "vm2": { "text": "Cloud servers are usually virtual machines with many containers in them.", "ref": 2 },
+  "k2": { "text": "One kernel for all containers of this machine. Namespaces give each container its own view, and control groups limit what it can use.", "ref": 3 },
+  "c1": { "text": "An ordinary process with its own files, its own network and its own list of processes. It starts in about one second.", "ref": 2 },
+  "c2": { "text": "It shares the kernel with container A. If the kernel has a hole, this wall between them is weaker than that of a VM.", "ref": 2 },
+  "shelf": { "text": "The store from which a host gets its images.", "ref": 2 },
+  "image": { "text": "A packed set of files. Containers share its layers and write only to a thin layer of their own.", "ref": 4 }
+ },
+ "doors": { "metal": "assembly:server", "hyp": "tech:virtual-machine", "k1": "tech:mainframe-vm", "k2": "tech:unix", "c1": "tech:containers", "c2": "diagram:k8s-pod", "image": "diagram:cloud-delivery" },
+ "how": [
+  { "text": "The hypervisor runs directly on the hardware, without another operating system. It divides the processors, the memory and the disks of the real server.", "ref": 0, "on": ["metal", "metal>hyp", "hyp"] },
+  { "text": "Each virtual machine gets virtual hardware and starts a complete operating system on it.", "ref": 1, "on": ["hyp", "hyp>k1", "k1", "hyp>k2", "k2"] },
+  { "text": "In the first machine, one application runs on its own system. The wall around it is the hypervisor.", "ref": 2, "on": ["vm1", "k1", "k1>app1", "app1"] },
+  { "text": "In the second machine, a container starts. The kernel gives a normal process its own view of files, network and processes.", "ref": 5, "on": ["k2", "k2>c1", "c1"] },
+  { "text": "The kernel can also limit how much memory and processor time each container uses.", "ref": 6, "on": ["k2", "k2>c1", "k2>c2", "c1", "c2"] },
+  { "text": "Both containers use the same image. Its layers stay as they are, and each container writes to its own top layer.", "ref": 4, "on": ["image", "image>c1", "image>c2", "c1", "c2"] }
+ ],
+ "quirks": [
+  { "text": "The virtual machine is an idea of the 1960s. The IBM system CP-40 cut one mainframe into 14 virtual machines, so that its users could not disturb each other.", "ref": 7 },
+  { "text": "Its descendant is still for sale: IBM says that z/VM runs hundreds to thousands of guest servers on one mainframe.", "ref": 8 },
+  { "text": "On a Mac or a Windows PC, a Linux container needs a virtual machine after all. Docker Desktop starts a small one with Linux, because Linux containers need a Linux kernel.", "ref": 2 }
+ ],
+ "see": ["k8s-pod", "k8s-cluster", "run-swisscom", "cloud-kubernetes"],
+ "tech": ["virtual-machine", "containers", "mainframe-vm"],
+ "refs": [
+  { "title": "SP 800-125: Guide to Security for Full Virtualization Technologies", "publisher": "NIST", "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-125.pdf", "read": "2026-12-26" },
+  { "title": "SP 800-190: Application Container Security Guide", "publisher": "NIST", "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-190.pdf", "read": "2026-12-26" },
+  { "title": "What is a container?", "publisher": "Docker", "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/", "read": "2026-12-26" },
+  { "title": "Docker Engine security", "publisher": "Docker", "url": "https://docs.docker.com/engine/security/", "read": "2026-12-26" },
+  { "title": "Storage drivers", "publisher": "Docker", "url": "https://docs.docker.com/engine/storage/drivers/", "read": "2026-12-26" },
+  { "title": "namespaces(7)", "publisher": "Linux man-pages", "url": "https://man7.org/linux/man-pages/man7/namespaces.7.html", "read": "2026-12-26" },
+  { "title": "cgroups(7)", "publisher": "Linux man-pages", "url": "https://man7.org/linux/man-pages/man7/cgroups.7.html", "read": "2026-12-26" },
+  { "title": "VM and the VM Community: Past, Present, and Future", "publisher": "Melinda Varian", "url": "https://www.leeandmelindavarian.com/Melinda/25paper.pdf", "read": "2026-12-26" },
+  { "title": "IBM z/VM", "publisher": "IBM", "url": "https://www.ibm.com/products/zvm", "read": "2026-12-26" }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "how-dns",
+ "name": "From a name to an address",
+ "group": "protocols",
+ "asOf": "2026-12-26",
+ "what": "Computers reach each other by number, but people type names. The Domain Name System (DNS) finds the number for a name. No single server knows all names. Each server knows a small part and points to the next one.",
+ "text": [
+  "flowchart LR",
+  "  subgraph you [Your phone]",
+  "    app[Browser] -->|name| stub[Stub resolver]",
+  "  end",
+  "  subgraph provider [Your provider]",
+  "    res[Recursive resolver] --> cache[Cache]",
+  "  end",
+  "  stub -->|question| res",
+  "  subgraph tree [The tree of names]",
+  "    root[Root server]",
+  "    tld[Server for com]",
+  "    auth[Server for example.com]",
+  "  end",
+  "  res -->|1. ask| root",
+  "  res -->|2. ask| tld",
+  "  res -->|3. ask| auth",
+  "  subgraph site [The website]",
+  "    web[Web server]",
+  "  end",
+  "  app -->|connect to the address| web"
+ ],
+ "draw": {"app": "phone", "stub": "chip", "res": "dns", "cache": "cache", "root": "globe", "tld": "server", "auth": "table", "web": "rack"},
+ "notes": {
+  "you": { "text": "The device that needs an address. It leaves the search to somebody else.", "ref": 0 },
+  "app": { "text": "It has a name, such as www.example.com, and needs the address that belongs to it.", "ref": 0 },
+  "stub": { "text": "A small program in the device. It cannot do the whole search, so it asks a recursive resolver.", "ref": 1 },
+  "provider": { "text": "One resolver works for many users. What one user asks helps the next one, because the answers stay in the cache.", "ref": 0 },
+  "res": { "text": "It asks one server after another until it has the answer. It starts with a stored list of root server addresses.", "ref": 1 },
+  "cache": { "text": "Keeps each answer for as long as its time to live (TTL) allows. The owner of the name sets this time in seconds.", "ref": 0 },
+  "tree": { "text": "Names form a tree. Each part, called a zone, is on at least two servers, so that one failure does not hide it.", "ref": 0 },
+  "root": { "text": "The top of the tree. It does not know the address, but it knows the servers for each ending, such as com.", "ref": 0 },
+  "tld": { "text": "It holds the names that end in com. It answers with a referral: the servers of example.com.", "ref": 0 },
+  "auth": { "text": "It has the original data of its zone, not a copy from a cache. Its answer is the authoritative one.", "ref": 0 },
+  "site": { "text": "The place that the name stands for. DNS only gives its address and takes no part in the visit.", "ref": 0 },
+  "web": { "text": "The machine behind the address. An address record links its name to an Internet address.", "ref": 0 }
+ },
+ "doors": { "app": "assembly:phone", "stub": "tech:client-server", "res": "tech:dns", "auth": "diagram:how-email", "web": "diagram:how-tls", "cache": "diagram:cloud-cdn" },
+ "how": [
+  { "text": "You open a page. The browser gives the name to the stub resolver, and this sends one question to the recursive resolver.", "ref": 0, "on": ["app", "app>stub", "stub", "stub>res", "res"] },
+  { "text": "The resolver looks in its cache first. If the answer is there and still valid, the search ends here.", "ref": 0, "on": ["res", "res>cache", "cache"] },
+  { "text": "If not, it asks a root server. The root server replies with a referral, which is a list of servers that are closer to the answer.", "ref": 0, "on": ["res", "res>root", "root"] },
+  { "text": "The resolver follows the referral and asks the server for com. This one points to the servers of example.com.", "ref": 0, "on": ["res", "res>tld", "tld"] },
+  { "text": "The server for example.com knows the address. The resolver stores it in the cache and sends it back to the phone.", "ref": 0, "on": ["res>auth", "auth", "res", "cache", "stub>res"] },
+  { "text": "Now the browser has a number and connects to the web server.", "ref": 0, "on": ["app", "app>web", "web"] }
+ ],
+ "quirks": [
+  { "text": "There are only 13 root server names, from a to m. Behind these names stand hundreds of servers in many countries.", "ref": 2 },
+  { "text": "A resolver also remembers names that do not exist. This is called negative caching. If you ask for a name before its owner creates it, you can get \"no such name\" for some time after it exists.", "ref": 3 },
+  { "text": "A change in DNS does not travel to the caches. Each cache keeps the old address until its time runs out. An owner who plans a move makes the TTL shorter before the move.", "ref": 0 }
+ ],
+ "see": ["how-tls", "how-bgp", "how-email", "cloud-cdn"],
+ "tech": ["dns", "client-server"],
+ "refs": [
+  { "title": "RFC 1034: Domain names, concepts and facilities", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc1034", "read": "2026-12-26" },
+  { "title": "RFC 9499: DNS Terminology", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc9499", "read": "2026-12-26" },
+  { "title": "Root Servers", "publisher": "IANA", "url": "https://www.iana.org/domains/root/servers", "read": "2026-12-26" },
+  { "title": "RFC 2308: Negative Caching of DNS Queries", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc2308", "read": "2026-12-26" }
+ ]
+}

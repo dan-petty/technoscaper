@@ -1,0 +1,23 @@
+{ "id": "leosat", "asOf": "2026-12-26",
+  "parts": {
+    "Phased arrays": {"why": "Many small elements send the same signal at slightly different times. The computer changes these delays, and the beam points to a new place.", "ref": 0, "fact": {"text": "The V2 Mini version of Starlink has five of these flat antennas for its users.", "ref": 1}},
+    "Gateway antenna": {"why": "The link to the ground station uses the higher Ka band, because this band has room for much more data.", "ref": 2, "fact": {"text": "An early Starlink satellite had two of these dishes and four flat antennas.", "ref": 3}},
+    "Front panel": {"why": "The flat antennas for the users are together on this panel, because it is the side that faces Earth.", "ref": 1, "fact": {"text": "One of the first 60 Starlink satellites weighed 227 kg.", "ref": 3}},
+    "Body tray": {"why": "A thin body wastes little room under the nose of the rocket, and the satellites can lie directly on top of each other.", "ref": 4, "fact": {"text": "The first 60 Starlink satellites had no springs to push them apart. The rocket turned slowly, and the stack spread out.", "ref": 3}},
+    "Battery": {"why": "Solar cells give nothing in the shadow of Earth, and a satellite in a low orbit flies through this shadow many times a day.", "ref": 5, "fact": {"text": "The International Space Station, also in a low orbit, spends up to 35 minutes of each 90-minute orbit in the shadow.", "ref": 5}},
+    "Propellant tanks": {"why": "Krypton gives a less efficient thruster than xenon, so the tanks must be larger. It is still the choice, because it costs far less.", "ref": 3, "fact": {"text": "Argon is even easier to get, because it makes up 0.93% of the air around us.", "ref": 6}},
+    "Laser terminal": {"why": "Over an ocean or a pole there is no ground station in view, so the satellite passes the data on to other satellites.", "ref": 7, "fact": {"text": "The V2 Mini version of Starlink has three lasers, each for up to 200 Gbps.", "ref": 1}},
+    "Hall thruster": {"why": "The thruster throws the gas out at 10 to 80 km/s. At this speed, a little gas is enough for a long time.", "ref": 8, "fact": {"text": "The first thruster of this type in space flew on a Soviet Meteor satellite in December 1971.", "ref": 8}},
+    "Solar array": {"why": "A satellite with one array instead of two has fewer points that can fail.", "ref": 3, "fact": {"text": "The larger V2 Mini satellites have two arrays, and each is longer than the single array of the first generation.", "ref": 7}}
+  },
+  "refs": [
+    {"title": "Phased array", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Phased_array", "read": "2026-12-26"},
+    {"title": "Starlink: How the Megaconstellation Rewrote Low Earth Orbit", "publisher": "ISSInfo.net", "url": "https://issinfo.net/blog/starlink-the-megaconstellation-explained", "read": "2026-12-26"},
+    {"title": "Ka band", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Ka_band", "read": "2026-12-26"},
+    {"title": "Starlink Compendium", "publisher": "ElonX", "url": "https://www.elonx.net/starlink-compendium/", "read": "2026-12-26"},
+    {"title": "Starlink V3 Satellite Specs: Size, Mass and V1-V3 Anatomy", "publisher": "David Veksler", "url": "https://cheatsheets.davidveksler.com/starlink-satellite-anatomy.html", "read": "2026-12-26"},
+    {"title": "Electrical system of the International Space Station", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Electrical_system_of_the_International_Space_Station", "read": "2026-12-26"},
+    {"title": "Argon", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Argon", "read": "2026-12-26"},
+    {"title": "Starlink", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Starlink", "read": "2026-12-26"},
+    {"title": "Hall-effect thruster", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Hall-effect_thruster", "read": "2026-12-26"}
+  ] }

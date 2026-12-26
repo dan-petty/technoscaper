@@ -1,0 +1,164 @@
+{
+  "id": "rack",
+  "asOf": "2026-12-26",
+  "parts": {
+    "Frame": {
+      "why": "Four posts hold equipment at the front and the back. With front posts only, a heavy device bends its brackets and the rack.",
+      "ref": 0,
+      "fact": {
+        "text": "AT&T set the 19-inch width and the height unit around 1922, to save space in telephone offices.",
+        "ref": 0
+      }
+    },
+    "Front door": {
+      "why": "The door is mostly holes, because a door that holds back air makes the server fans spin faster and use more energy.",
+      "ref": 1,
+      "fact": {
+        "text": "A data center standard asks for about 63 percent open area, and tests show almost no gain above 64 percent.",
+        "ref": 1
+      }
+    },
+    "Rear doors": {
+      "why": "A door in two halves needs only about half the space to swing, so the aisle behind the rack can be narrower.",
+      "ref": 1,
+      "fact": {
+        "text": "With split doors, technicians still get full access to the back of the rack in an aisle only 90 cm wide.",
+        "ref": 1
+      }
+    },
+    "Side panel": {
+      "why": "Without a closed side, cold air can slip around the rack and mix with warm air before it cools anything.",
+      "ref": 2,
+      "fact": {
+        "text": "Closing one empty gap of 30 cm in a rack with a blanking panel can cool the rack by about 11 °C.",
+        "ref": 3
+      }
+    },
+    "Roof": {
+      "why": "Cables need a way in, but an open hole leaks air. Seals around the cables keep cold and warm air apart.",
+      "ref": 3,
+      "fact": {
+        "text": "A standard rack is about 60 cm wide and 91 cm deep, so with its height it takes up almost one cubic meter.",
+        "ref": 0
+      }
+    },
+    "Fan tray": {
+      "why": "Fans carry heat away much faster than still air. The tray draws warm air out so that cooler air can follow.",
+      "ref": 4,
+      "fact": {
+        "text": "A large fan is generally quieter than a small one that moves the same amount of air.",
+        "ref": 4
+      }
+    },
+    "Network switches": {
+      "why": "A switch in each rack keeps the server cables short, and only a few fiber links must leave the rack.",
+      "ref": 5,
+      "fact": {
+        "text": "The design is called top of rack, but the switch can also sit in the middle or at the bottom.",
+        "ref": 5
+      }
+    },
+    "1U servers": {
+      "why": "All makers build to the same height unit, so servers of any brand fit above each other without wasted space.",
+      "ref": 6,
+      "fact": {
+        "text": "A 1U front panel is 43.66 mm high, 0.79 mm less than the unit, so that neighbors do not rub.",
+        "ref": 6
+      }
+    },
+    "2U servers": {
+      "why": "Heavy servers hang on sliding rails, so a technician can pull one out for service without unscrewing it from all four corners.",
+      "ref": 0,
+      "fact": {
+        "text": "Dense racks now need as much as 60 kW, compared with 1 to 5 kW in earlier years.",
+        "ref": 3
+      }
+    },
+    "UPS": {
+      "why": "The batteries only bridge a gap. They give a generator time to start, or the servers time to shut down properly.",
+      "ref": 7,
+      "fact": {
+        "text": "Most units run for only about 5 to 15 minutes on battery.",
+        "ref": 8
+      }
+    },
+    "Power strip": {
+      "why": "One strong feed enters the rack and the strip splits it into many outlets, because a rack needs far more power than a home power strip can give.",
+      "ref": 9,
+      "fact": {
+        "text": "Large rack power units take in 22 kVA or more, often as three-phase power.",
+        "ref": 9
+      }
+    },
+    "Cable bundle": {
+      "why": "Tidy cables of the right length leave the back of the rack open. A tangle holds back the hot air and causes hot spots.",
+      "ref": 3,
+      "fact": {
+        "text": "Some server rails have a folding arm that lets the cables stretch out while the server slides forward.",
+        "ref": 0
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "19-inch rack",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/19-inch_rack",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Server Cabinet Door Types: Airflow, Security & Access Guide",
+      "publisher": "Electron Metal",
+      "url": "https://electronmetal.ca/blogs/series-4000-server-cabinets/server-cabinet-door-types-airflow-security-access-guide",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Containment/Enclosures",
+      "publisher": "ENERGY STAR",
+      "url": "https://www.energystar.gov/products/data_center_equipment/16-more-ways-cut-energy-waste-data-center/containmentenclosures",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Manage Airflow for Cooling Efficiency",
+      "publisher": "ENERGY STAR",
+      "url": "https://www.energystar.gov/products/data_center_equipment/16-more-ways-cut-energy-waste-data-center/manage-airflow-cooling-efficiency",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Computer fan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Computer_fan",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Top of Rack vs End of Row Data Center Designs",
+      "publisher": "Brad Hedlund",
+      "url": "https://bradhedlund.com/2009/04/05/top-of-rack-vs-end-of-row-data-center-designs/",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Rack unit",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rack_unit",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Reduce Energy Losses from UPS Systems",
+      "publisher": "ENERGY STAR",
+      "url": "https://www.energystar.gov/products/data_center_equipment/16-more-ways-cut-energy-waste-data-center/reduce-energy-losses-uninterruptible-power-supply-ups-systems",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Uninterruptible power supply",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Uninterruptible_power_supply",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Power distribution unit",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Power_distribution_unit",
+      "read": "2026-12-26"
+    }
+  ]
+}

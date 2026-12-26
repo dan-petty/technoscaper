@@ -1,0 +1,89 @@
+{
+ "id": "ssd",
+ "asOf": "2026-12-26",
+ "parts": {
+  "Heat sink": {
+   "why": "A drive that gets too hot slows down to protect itself. The fins delay that moment.",
+   "ref": 0,
+   "fact": {
+    "text": "The fins mainly serve the controller, the small computer on the board.",
+    "ref": 0
+   }
+  },
+  "Thermal pad": {
+   "why": "Chips differ in height. A soft pad touches all of them at once and closes the gap to the metal.",
+   "ref": 0,
+   "tech": "nvme-ssd"
+  },
+  "Flash memory": {
+   "why": "Several flash chips are stacked in each package, so a small board can hold a lot of data.",
+   "ref": 0,
+   "fact": {
+    "text": "One cell stores one to four bits. It holds them as different levels of charge.",
+    "ref": 0
+   }
+  },
+  "Controller": {
+   "why": "Flash cannot replace single pieces of data in place. The controller writes them elsewhere, keeps track of them and corrects errors.",
+   "ref": 0,
+   "fact": {
+    "text": "It drives several channels of flash memory at the same time.",
+    "ref": 0
+   }
+  },
+  "Working memory": {
+   "why": "Data moves to new places in the flash all the time. This chip holds the map that tells where each piece is now.",
+   "ref": 0,
+   "fact": {
+    "text": "The map needs about 1 gigabyte of memory for each terabyte of flash.",
+    "ref": 0
+   }
+  },
+  "Power supply": {
+   "why": "The slot gives only one voltage, but the chips need several lower ones. Capacitors also cover short bursts of current.",
+   "ref": 0,
+   "fact": {
+    "text": "The slot delivers 3.3 volts.",
+    "ref": 0
+   }
+  },
+  "Screw": {
+   "why": "The slot holds only one end. Without the screw the board would spring up at an angle.",
+   "ref": 0,
+   "fact": {
+    "text": "One slot fits several lengths, because the main board offers more than one place for the screw.",
+    "ref": 1
+   }
+  },
+  "Circuit board": {
+   "why": "The number 2280 is the size: 22 millimeters wide and 80 millimeters long.",
+   "ref": 1,
+   "fact": {
+    "text": "The board is 0.8 millimeters thick, and the parts on each side may add no more than 1.5 millimeters.",
+    "ref": 1
+   }
+  },
+  "Slot": {
+   "why": "A ridge in the slot fits the notch of the drive, so a card of the wrong kind does not go in.",
+   "ref": 0,
+   "fact": {
+    "text": "The gold contacts stand only 0.5 millimeters apart.",
+    "ref": 0
+   }
+  }
+ },
+ "refs": [
+  {
+   "title": "M.2 NVMe SSD teardown",
+   "publisher": "Hardware Theory",
+   "url": "https://hardwaretheory.net/explore/m2-ssd",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "M.2",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/M.2",
+   "read": "2026-12-26"
+  }
+ ]
+}

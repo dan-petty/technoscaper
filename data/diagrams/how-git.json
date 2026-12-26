@@ -1,0 +1,71 @@
+{
+ "id": "how-git",
+ "name": "What a git commit stores",
+ "group": "protocols",
+ "asOf": "2026-12-26",
+ "what": "Git stores no list of changes. Each commit points to a complete picture of the project. Files that did not change are not stored again. The picture shows a project with two commits, in which one of two files changed.",
+ "text": [
+  "flowchart LR",
+  "  subgraph work [Your computer]",
+  "    files[Your files] -->|git add| index[Staging area]",
+  "  end",
+  "  subgraph names [Names]",
+  "    head[HEAD] --> branch[Branch main]",
+  "  end",
+  "  subgraph store [Object database]",
+  "    commit[New commit] --> tree[New tree]",
+  "    commit -->|parent| old[Previous commit]",
+  "    old --> oldtree[Previous tree]",
+  "    tree --> newblob[Changed file]",
+  "    tree --> same[Unchanged file]",
+  "    oldtree --> same",
+  "  end",
+  "  index -->|git commit| commit",
+  "  branch --> commit",
+  "  subgraph remote [Server]",
+  "    copy[Shared repository]",
+  "  end",
+  "  commit -.->|git push| copy"
+ ],
+ "draw": {"files": "computer", "index": "pallet", "head": "flag", "branch": "branch", "commit": "camera", "old": "camera", "tree": "table", "oldtree": "table", "newblob": "document", "same": "document", "copy": "server"},
+ "notes": {
+  "work": { "text": "Everything in this picture except the push happens on your own computer.", "ref": 0 },
+  "files": { "text": "The files that you see and edit.", "ref": 0 },
+  "index": { "text": "Here you collect what goes into the next commit.", "ref": 0 },
+  "names": { "text": "Small files with a pointer in them. They give people a name in place of a long number.", "ref": 1 },
+  "head": { "text": "It says on which branch you are now.", "ref": 1 },
+  "branch": { "text": "A pointer to the newest commit. It moves on with each new commit.", "ref": 2 },
+  "store": { "text": "Each object has the checksum of its content as its name. If one bit changes, the name no longer fits.", "ref": 3 },
+  "commit": { "text": "It holds the author, the message, a pointer to a tree and a pointer to the commit before.", "ref": 2 },
+  "old": { "text": "The parent of the new commit. From parent to parent, Git walks back through the history.", "ref": 2 },
+  "tree": { "text": "A directory: file names, and the checksum of the content of each file.", "ref": 3 },
+  "oldtree": { "text": "The directory as it was before. It still leads to the old state.", "ref": 3 },
+  "newblob": { "text": "The new content, complete and not only the change. Git calls it a blob. It does not contain the file name.", "ref": 3 },
+  "same": { "text": "Both trees point to the same object, because the file did not change. It exists only once.", "ref": 0 },
+  "remote": { "text": "Another copy of the repository, on a different machine.", "ref": 0 },
+  "copy": { "text": "It gets the new objects from you. After that, a lost computer does not mean lost work.", "ref": 0 }
+ },
+ "doors": { "files": "assembly:towerpc", "branch": "tech:git", "copy": "diagram:cloud-delivery", "commit": "diagram:k8s-gitops", "store": "assembly:harddisk" },
+ "how": [
+  { "text": "You change a file and run git add. Git stores the new content as a blob and notes it in the staging area.", "ref": 2, "on": ["files", "files>index", "index", "newblob"] },
+  { "text": "You run git commit. Git writes a tree, which lists each file name with the checksum of its content.", "ref": 2, "on": ["index", "index>commit", "tree", "tree>newblob", "newblob"] },
+  { "text": "The file that did not change is already there. The new tree only points to it.", "ref": 0, "on": ["tree", "tree>same", "same", "oldtree", "oldtree>same"] },
+  { "text": "Git writes the commit with a pointer to the tree, a pointer to the parent, your name and your message.", "ref": 2, "on": ["commit", "commit>tree", "tree", "commit>old", "old"] },
+  { "text": "The branch now points to the new commit. HEAD still points to the branch.", "ref": 1, "on": ["head", "head>branch", "branch", "branch>commit", "commit"] },
+  { "text": "With git push, the new objects go to the server.", "ref": 4, "on": ["commit", "commit>copy", "copy"] }
+ ],
+ "quirks": [
+  { "text": "A new branch costs 41 bytes: 40 characters for the checksum and one for the end of the line. Git copies no files for it.", "ref": 2 },
+  { "text": "Whole files take space, so Git packs them from time to time. In a pack, it stores similar files as differences. The newest version stays whole and the older ones become the differences, because people mostly need the newest.", "ref": 4 },
+  { "text": "The checksum of a commit covers its tree and its parent. So nobody can change an old file without a new number for each commit after it.", "ref": 3 }
+ ],
+ "see": ["k8s-gitops", "cloud-delivery", "how-database"],
+ "tech": ["git"],
+ "refs": [
+  { "title": "Pro Git: What is Git?", "publisher": "Git", "url": "https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F", "read": "2026-12-26" },
+  { "title": "Pro Git: Git References", "publisher": "Git", "url": "https://git-scm.com/book/en/v2/Git-Internals-Git-References", "read": "2026-12-26" },
+  { "title": "Pro Git: Branches in a Nutshell", "publisher": "Git", "url": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell", "read": "2026-12-26" },
+  { "title": "Pro Git: Git Objects", "publisher": "Git", "url": "https://git-scm.com/book/en/v2/Git-Internals-Git-Objects", "read": "2026-12-26" },
+  { "title": "Pro Git: Packfiles", "publisher": "Git", "url": "https://git-scm.com/book/en/v2/Git-Internals-Packfiles", "read": "2026-12-26" }
+ ]
+}

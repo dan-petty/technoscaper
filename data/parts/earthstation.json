@@ -1,0 +1,25 @@
+{ "id": "earthstation", "asOf": "2026-12-26",
+  "parts": {
+    "Subreflector": {"why": "With this second mirror, the heavy radio equipment can stay behind the dish and does not block the beam in front of it.", "ref": 0, "fact": {"text": "Its surface is a hyperboloid, while the main dish is a paraboloid. One focus of the small mirror lies at the focus of the dish.", "ref": 0}},
+    "Support struts": {"why": "The struts stand in the beam, so it helps that they carry only a small mirror and not the complete receiver.", "ref": 0, "fact": {"text": "A shiny dish could focus sunlight on the parts at its focus and overheat them, so solid dishes get a coat of flat paint.", "ref": 1}},
+    "Feed horn": {"why": "The horn points up at the cold sky. Waves that miss the small mirror then come from there and not from the warm ground, which gives less noise.", "ref": 0, "fact": {"text": "The inside of the horn has rings. This type of horn was invented in 1962 and sends less energy to the sides.", "ref": 2}},
+    "Main reflector": {"why": "The curve must be exact, because waves from all parts of the dish must arrive at the focus in step.", "ref": 1, "fact": {"text": "An error of about one sixteenth of a wavelength is the limit for the best signal.", "ref": 1}, "tech": "geostationary-relay"},
+    "Reflector panel": {"why": "A dish of this size comes in separate panels, because the whole antenna must travel in freight containers.", "ref": 3, "fact": {"text": "The Green Bank radio telescope has 2,004 panels, and 2,209 small motors correct their position while the dish moves.", "ref": 4}},
+    "Truss frame": {"why": "A dish sags under its own weight when it tilts, and the frame must keep this change very small.", "ref": 5, "fact": {"text": "The frame of the 100 m Effelsberg telescope bends on purpose in such a way that the dish always stays a paraboloid.", "ref": 5}},
+    "Hub": {"why": "The first amplifier must be close to the feed, because each meter of cable before it makes the weak signal weaker.", "ref": 6, "fact": {"text": "In one 13.1 m antenna, the hub is 2.26 m wide and 1.22 m deep, so equipment has a lot of room.", "ref": 7}},
+    "Elevation jackscrew": {"why": "A screw holds its position when the motor stops, so the dish cannot fall back under its own weight.", "ref": 8, "fact": {"text": "Friction takes a large part of the work: a screw jack often passes on only 30% to 50% of it.", "ref": 8}},
+    "Azimuth mount": {"why": "Two axes are enough to reach the whole sky: one turns the dish around, and the other tilts it up.", "ref": 9, "fact": {"text": "Such a mount has one blind spot. To follow an object straight overhead, it would have to turn infinitely fast.", "ref": 9}},
+    "Kingpost pedestal": {"why": "The pedestal must be very stiff, because the beam is only a fraction of a degree wide and must stay on the satellite in the wind.", "ref": 7, "fact": {"text": "One 13.1 m antenna stands on 51 cubic meters of concrete and survives winds of 200 km/h.", "ref": 7}}
+  },
+  "refs": [
+    {"title": "Cassegrain antenna", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Cassegrain_antenna", "read": "2026-12-26"},
+    {"title": "Parabolic antenna", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Parabolic_antenna", "read": "2026-12-26"},
+    {"title": "Horn antenna", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Horn_antenna", "read": "2026-12-26"},
+    {"title": "13.1 Meter Turning Head Antenna", "publisher": "CPI", "url": "https://www.cpii.com/docs/datasheets/498/13.1%20Meter%20Turning%20Head%20Antenna%2009-2023.pdf", "read": "2026-12-26"},
+    {"title": "Green Bank Telescope", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Green_Bank_Telescope", "read": "2026-12-26"},
+    {"title": "Effelsberg 100-m Radio Telescope", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Effelsberg_100-m_Radio_Telescope", "read": "2026-12-26"},
+    {"title": "Low-noise amplifier", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Low-noise_amplifier", "read": "2026-12-26"},
+    {"title": "Vertex Model 13m Cassegrain Antenna", "publisher": "General Dynamics, on SlideShare", "url": "https://www.slideshare.net/slideshow/vertex-13-mcassegrain/24406670", "read": "2026-12-26"},
+    {"title": "Jackscrew", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Jackscrew", "read": "2026-12-26"},
+    {"title": "Altazimuth mount", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Altazimuth_mount", "read": "2026-12-26"}
+  ] }

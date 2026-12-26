@@ -12,12 +12,12 @@ Technoscaper is a 3D world of technology that you can explore in a browser. It s
 | --- | --- |
 | World | The Earth with its present day and night, satellites, sea cables, more than 1,200 technology sites and the status of 35 network providers. Each head office is a small model of what the company makes. A legend explains each sign, and lights or hides a group. The layer "Backbones over land" shows 59 networks, from the telegraph towers of 1840 to today. Five heat maps show each country as a raised plate: electric power, spending on phone, internet and mail, research spending and mobile data per person, and measured internet speed |
 | Ages | Seven ages of technology, each in the drawing technique of its time |
-| Technologies | 167 technologies. Click one to see what came before it, what it uses and what uses it |
+| Technologies | 167 technologies. Click one to see what came before it, what it uses, what uses it, and the machines, diagrams and companies where it appears |
 | Signals | Twelve ways to carry a signal. The pulses move at their real relative speed. Two more pages show 12 network cables, cut open at one scale with the form of their signal, and 13 wireless protocols as blocks in time and frequency |
 | Section | 20 real places and 36 head offices as 3D maps, with their data centers, cables and masts. The map of a head office highlights the buildings of the company |
-| Company | The technology of 36 companies, from public records: the 25 largest of the Nasdaq-100 and the 25 largest of the technology sector of the S&P 500. The area of a block is its published size. An overview compares all companies and shows who works with whom |
-| Assembly | 23 machines that you can take apart, with a list of their parts. Click a part to read what it does |
-| Diagram | Your Mermaid flowchart as a 3D drawing, 31 reference diagrams for Kubernetes and the cloud, 13 AWS reference designs, and 13 systems that real companies run, with their sources. Choose a step of "How it works", and its path lights up. For AWS, "Is it well built?" looks at the design through the six pillars of the AWS Well-Architected Framework. Each box has a small model of its device or the usual symbol for it. A list explains each box. "A web shop with a problem" shows the health of each box for one made-up hour. Your own diagram can show the health that your Prometheus server reports |
+| Company | The technology of 36 companies, from public records: the 25 largest of the Nasdaq-100 and the 25 largest of the technology sector of the S&P 500. The area of a block is its published size. An overview compares all companies and shows who works with whom. Click a part to read about it, and click it again to take apart a typical machine of that kind, if there is one |
+| Assembly | 31 machines that you can take apart, with a list of their parts. Click a part to read what it does, why it is there and one more fact, each with its source |
+| Diagram | Your Mermaid flowchart as a 3D drawing, 14 diagrams of how a protocol or a program works, 31 reference diagrams for Kubernetes and the cloud, 13 AWS reference designs, and 13 systems that real companies run, with their sources. Choose a step of "How it works", and its path lights up. For AWS, "Is it well built?" looks at the design through the six pillars of the AWS Well-Architected Framework. Each box has a small model of its device or the usual symbol for it. A list explains each box. "A web shop with a problem" shows the health of each box for one made-up hour. Your own diagram can show the health that your Prometheus server reports |
 
 ## Run it on your computer
 
@@ -43,6 +43,7 @@ Open <http://localhost:8000>. The page loads three.js, Mermaid, ELK, the Hershey
 | `Q` and `E` | Turn a quarter; on the globe half of that |
 | `1` to `8` | Change the scene |
 | `[` and `]` | Change the style |
+| Right-click, `P`, or the button "Save PNG" | Save the drawing as a PNG picture, with its labels, its address and the credits of its data |
 | `H`, `L`, `C`, `Esc` | Reset the view, show or hide labels, compare styles, go back |
 
 ## How it is built
@@ -78,6 +79,8 @@ node --test "src/**/*.test.mjs" "tools/**/*.test.mjs"
 `tools/shot.sh` makes pictures of any scene. The comments at its top explain the options.
 
 `node tools/preload.mjs` writes the list of files that the browser gets at once into `index.html`. Run it after you add or remove an `import`; a test fails when the list is old.
+
+`node tools/ways.mjs` writes `data/ways.json`: the machines, diagrams, companies and places where each technology appears. Run it after you change a door, a diagram, a company or the notes of a part. A test fails when the file is old.
 
 ## What the data can and cannot tell you
 

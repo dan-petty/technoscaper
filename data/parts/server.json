@@ -1,0 +1,158 @@
+{
+  "id": "server",
+  "asOf": "2026-12-26",
+  "parts": {
+    "Chassis": {
+      "why": "The body is a drawer on two rails, because a heavy server is hard to hold in the air while someone fastens its corners.",
+      "ref": 0,
+      "fact": {
+        "text": "The 19-inch front includes the ears for the screws. The gap between the rack posts is only about 451 mm.",
+        "ref": 0
+      }
+    },
+    "Lid": {
+      "why": "The lid is part of the cooling. Without it, the air no longer follows its path over the hot parts, and they can be damaged.",
+      "ref": 1,
+      "fact": {
+        "text": "For one Lenovo server, the maker allows no more than 30 minutes of operation with the cover off.",
+        "ref": 1
+      }
+    },
+    "Drive cage": {
+      "why": "Its connectors have pins of different lengths. The ground pins touch first, so a drive can join a running server safely.",
+      "ref": 2,
+      "fact": {
+        "text": "When the pins differ by 0.5 mm, the long ones touch 25 to 250 milliseconds before the short ones.",
+        "ref": 2
+      }
+    },
+    "Hot-swap drive": {
+      "why": "A server gives many people access to data, so a failed drive must be replaced without switching the machine off.",
+      "ref": 2,
+      "fact": {
+        "text": "In one Lenovo server, an empty drive slot must be filled again within two minutes, to keep the cooling correct.",
+        "ref": 1
+      }
+    },
+    "Fan wall": {
+      "why": "One row of fans pushes air from front to back through the whole case, and ducts guide it over the heat sinks.",
+      "ref": 3,
+      "fact": {
+        "text": "In one Lenovo server, a fan that you pull out must be replaced within 30 seconds.",
+        "ref": 1
+      }
+    },
+    "Mainboard": {
+      "why": "Early computers used a separate board for each function. One mainboard now holds the processors and links them with everything else.",
+      "ref": 4,
+      "fact": {
+        "text": "The first board of this kind was designed by IBM engineer Patty McHugh for the IBM PC of 1981.",
+        "ref": 4
+      }
+    },
+    "Processors": {
+      "why": "Chips gain speed from many cores, because a higher clock rate makes the power use and the heat rise much too fast.",
+      "ref": 5,
+      "fact": {
+        "text": "Apple began to plan a chip with four processors in 1985, but it was too ambitious to build and ended in 1989.",
+        "ref": 5
+      }
+    },
+    "Heat sinks": {
+      "why": "Water inside each pipe boils at the chip and condenses at the fins, so the heat travels without a pump. The fins give it a large surface.",
+      "ref": 6,
+      "fact": {
+        "text": "A long heat pipe can conduct heat up to about 250 times as well as solid copper.",
+        "ref": 6
+      }
+    },
+    "Memory modules": {
+      "why": "A small chip on each module repeats the signals, so the processor can work with many more modules and stay stable.",
+      "ref": 7,
+      "fact": {
+        "text": "A study of Google servers found that more than 8 percent of memory modules had errors each year. Extra bits let a server repair a single wrong bit.",
+        "ref": 8
+      }
+    },
+    "Network cards": {
+      "why": "The port is an empty cage for a small plug-in module, so the same card can work with fiber or with copper.",
+      "ref": 9
+    },
+    "Power supplies": {
+      "why": "Each unit is strong enough for the whole server, so one can fail and be replaced while the other carries on.",
+      "ref": 2,
+      "fact": {
+        "text": "The 80 Plus label, started in 2004, requires that at least 80 percent of the power reaches the computer.",
+        "ref": 10
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "19-inch rack",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/19-inch_rack",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "System reliability guidelines, ThinkSystem SR650",
+      "publisher": "Lenovo",
+      "url": "https://pubs.lenovo.com/sr650/setup_guide_reliability_guidelines",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Hot swapping",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hot_swapping",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Computer fan",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Computer_fan",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Motherboard",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Motherboard",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Multi-core processor",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Multi-core_processor",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Heat pipe",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Heat_pipe",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Registered memory",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Registered_memory",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "ECC memory",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/ECC_memory",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Small Form-factor Pluggable",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Small_Form-factor_Pluggable",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "80 Plus",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/80_Plus",
+      "read": "2026-12-26"
+    }
+  ]
+}

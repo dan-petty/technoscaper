@@ -80,7 +80,7 @@ void main(){
   #else
   float ndl = dot(n, uLight), sun = ndl > 0. ? uPlain > .5 ? 1. : lit(n) : 0., flag = 0.;
   #endif
-  o0 = vec4(clamp(vTone, 0., 1.), ndl * .5 + .5, sun, (uKind * 16. + uAccent) / 255.);
+  float own = floor(vTone / 2.); /* a painted model: its colors are in its tones, see paint() */ o0 = vec4(clamp(vTone - own * 2., 0., 1.), ndl * .5 + .5, sun, (uKind * 16. + uAccent + own) / 255.);
   o1 = vec4(n, elev);
   float id = mod(vId, 65535.) + 1.;
   o2 = vec4(floor(id / 256.) / 255., mod(id, 256.) / 255., (uPlain * 128. + flag + uEra) / 255., 1.);
@@ -276,8 +276,9 @@ export class Engine {
     const r = this.r; this.cam.layers.set(LAYER.solid); r.setRenderTarget(fine || to); r.setClearColor(0, 0); r.clear(); r.render(this.scene, this.cam); if (!fine) return;
     const u = this.most.u; [u.t0.value, u.t1.value, u.t2.value, u.t3.value] = fine.textures; u.tDepth.value = fine.depthTexture; u.uK.value = Math.round(fine.width / to.width); r.setRenderTarget(to); r.clear(); r.render(this.most.s, cam0);
   }
-  resize(force) {
-    const c = this.canvas, dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(2, Math.round(c.clientWidth * dpr)), h = Math.max(2, Math.round(c.clientHeight * dpr));
+  /** sharp: pixels for each css pixel, for a picture that is saved; without it the screen decides. */
+  resize(force, sharp) {
+    const c = this.canvas, dpr = sharp || Math.min(window.devicePixelRatio || 1, 2), w = Math.max(2, Math.round(c.clientWidth * dpr)), h = Math.max(2, Math.round(c.clientHeight * dpr));
     if (!force && w === this.bw && h === this.bh) return;
     if (w !== this.bw || h !== this.bh) this.r.setSize(w, h, false); /* this empties the canvas */ this.bw = w; this.bh = h; this.w = w / dpr; this.h = h / dpr; this.dpr = dpr; // w and h of the engine are css pixels, bw and bh are pixels of the screen
     const s = this.style; let big = s?.pixel; while (big && w * h > this.maxPixels * (big * dpr) ** 2) big++; /* a very large screen gets larger pixels, always whole ones */ let ss = big ? 1 / (big * dpr) : Math.max((s?.ss || 2) / Math.max(1, dpr * .75), s?.ssMin || 0);

@@ -6,6 +6,8 @@ import { load, providers } from '../live/status.js';
 import { library, mentions } from '../core/tech.js';
 import { all, menu } from './companies.js';
 import { opens } from '../core/list.js';
+import { machine } from '../core/doors.js';
+import { catalogue } from '../parts/index.js';
 // Which status feed speaks for which part. The other parts keep the plain link from the data file.
 const FEED = { 'amazon/aws': 'aws', 'alphabet/google-cloud': 'google-cloud', 'microsoft/github': 'github', 'microsoft/npm': 'npm' };
 const LAYERS = [['product', 'Products'], ['data', 'Models and data'], ['platform', 'Platform software'], ['hardware', 'Hardware'], ['sites', 'Sites'], ['network', 'Network'], ['energy', 'Energy']];
@@ -13,6 +15,8 @@ const W = 10, short = new Intl.NumberFormat('en', { notation: 'compact', maximum
 /** "$52.5B a year" or "30.8 TWh/year". */
 export const amount = s => { if (s.unit === 'MWh/year' && s.value >= 1e6) s = { ...s, value: s.value / 1e6, unit: 'TWh/year' }; const v = short.format(s.value); if (s.value === 1) s = { ...s, unit: s.unit.replace(/^(hour|nanometer|meter|kilometer|day|year|ton|percent)s\b/, '$1') }; return s.unit.startsWith('USD') ? `$${v}${s.unit.slice(3).replace('/', ' a ')}` : s.unit === 'count' ? v : `${v} ${s.unit}`; };
 const el = (tag, text, attrs = {}) => { const e = document.createElement(tag); if (text != null) e.textContent = text; for (const [k, v] of Object.entries(attrs)) if (v != null) (k in e ? (e[k] = v) : e.setAttribute(k, v)); return e; };
+/** The name of a machine: "rack-network-switches" gives Server rack. */
+const kind = to => catalogue.find(c => c.id === to.split('-')[0]).name;
 const web = u => (/^https:\/\//.test(u || '') ? u : null);
 
 /** One company as a model: { root, explode, parts, plates } */
@@ -63,7 +67,7 @@ function panel(d, c, { go, pick, live, close, lib }) {
   for (const [t, list] of [['Uses', uses], ['Used by', used]]) if (list.length) { add(head(t)); const ul = el('ul'); for (const [l, o] of list) { const li = el('li'), b = el('button', o.name, { type: 'button' }); b.onclick = () => pick(o.id); li.append(b, l.why ? `: ${l.why}` : ''); ul.append(li); } add(ul); }
   const tech = mentions(`${c.name} ${c.what} ${c.how || ''}`).map(i => lib.get(i)).filter(Boolean); if (tech.length) { add(head('Related technologies')); const ul = el('ul'); for (const t of tech) { const li = el('li'), b = el('button', t.name, { type: 'button' }); b.onclick = () => go({ scene: 'tech', arg: t.id }); li.append(b, ` since ${t.from}`); ul.append(li); } add(ul); }
   if (c.places?.length) { add(head('Places'), el('p', c.places.slice(0, 12).map(p => p.name).join(', ') + (c.places.length > 12 ? ` and ${c.places.length - 12} more` : ''))); }
-  const inside = { datahall: 'datahall', rack: 'rack', server: 'server', cable: 'cable', repeater: 'repeater', router: 'router', transformer: 'transformer', generator: 'generator', satellite: 'leosat' }[c.icon]; if (inside) { const b = el('button', 'Look inside a typical one', { type: 'button', className: 'line' }); b.onclick = () => go({ scene: 'assembly', arg: inside }); add(b); }
+  const inside = machine(c); if (inside) { const b = el('button', `Take apart a typical one: ${kind(inside)}`, { type: 'button', className: 'line' }); b.onclick = () => go({ scene: 'assembly', arg: inside }); add(b); }
   add(head('References')); const ol = el('ul'); for (const i of c.refs || []) { const r = ref(i); if (!r) continue; const li = el('li'); li.append(el('a', r.title, { href: web(r.url), target: '_blank', rel: 'noopener' }), ` ${[r.publisher, r.kind, r.date].filter(Boolean).join(', ')}`); ol.append(li); } add(ol);
   return box;
 }
@@ -93,7 +97,8 @@ export default {
     const stop = new AbortController(); let records = []; const start = await load('data/', { signal: stop.signal, onUpdate: shot ? undefined : r => (records = r) }).catch(() => []); if (!records.length) records = start; // an update can come before the first answer
     const live = c => { const host = u => { try { return new URL(u).host; } catch { return null; } }, key = FEED[`${who}/${c.id}`], p = providers.find(p => p.id === key || (c.status && host(p.url) === host(c.status.url))), r = p && records.find(r => r.id === p.id); return r && r.level !== 'unknown' ? { text: r.text, when: `${r.live ? 'Read' : 'Stored reading,'} ${new Date(r.at).toLocaleString('en', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' })} UTC` } : null; };
     const names = el('select', null, { id: 'company' }); names.setAttribute('aria-label', 'Company'); names.append(...menu(index)); names.value = who; opens(names, v => open({ scene: 'stack', arg: v, swap: true })); const slot = el('div'), facts = about(d, { index, measures, links, go: open, pick: id => choose(id) }); slot.append(facts); side.append(names, el('p', 'Compare blocks on one layer only. Same color: same unit, area in proportion. Gray: a unit of its own, fixed size. Dashed: no size given.', { id: 'legend' }), slot);
-    const choose = cid => { chosen = m.parts.has(cid) ? cid : null; m.wire(chosen); eng.touch(); slot.replaceChildren(...(chosen ? [panel(d, m.parts.get(chosen).c, { go: open, pick: choose, live, lib, close: () => choose(null) })] : [facts])); setArg(chosen ? `${who}-${chosen}` : who); if (chosen && layer >= 0 && layer !== m.parts.get(chosen).n) focus(m.parts.get(chosen).n); refresh(); };
+    const mark = on => { const p = chosen && m.parts.get(chosen), to = on && p && machine(p.c); if (p) p.node.userData.part.enter = to ? { scene: 'assembly', arg: to } : undefined; }; // the first click chooses a part, the next one opens its machine
+    const choose = cid => { mark(false); chosen = m.parts.has(cid) ? cid : null; mark(true); m.wire(chosen); eng.touch(); slot.replaceChildren(...(chosen ? [panel(d, m.parts.get(chosen).c, { go: open, pick: choose, live, lib, close: () => choose(null) })] : [facts])); setArg(chosen ? `${who}-${chosen}` : who); if (chosen && layer >= 0 && layer !== m.parts.get(chosen).n) focus(m.parts.get(chosen).n); refresh(); };
     const focus = n => { layer = n; m.detail(n); const v = new T.Vector3(); m.plates[n].g.getWorldPosition(v); eng.fly({ target: v.clone().setY(v.y + .4), zoom: content.view.height / 13 }, still ? 0 : 700).then(refresh); };
     const content = {
       root: m.root, end: () => stop.abort(), title: d.name, caption: d.summary, start: 1, slides: true, radius: 40, view: { target: [0, 0, 0], height: 34, aspect: 1.05 },

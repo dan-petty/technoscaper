@@ -1,0 +1,159 @@
+{
+  "id": "router",
+  "asOf": "2026-12-26",
+  "parts": {
+    "Router cover": {
+      "why": "Air must flow freely over a heat sink that has no fan. Slots in the cover let the warmed air leave.",
+      "ref": 0,
+      "fact": {
+        "text": "For the Archer AX55, the maker names the shape of the case and a larger heat sink as the reasons why it keeps full speed.",
+        "ref": 1
+      }
+    },
+    "Antennas": {
+      "why": "Several antennas send different streams of data at the same time on one channel, so the speed grows with their number.",
+      "ref": 2,
+      "fact": {
+        "text": "A Wi-Fi wave in the 2.4 GHz band is about 12 cm long.",
+        "ref": 3
+      }
+    },
+    "Heat sink": {
+      "why": "The chip is small and gives off little heat to the air by itself. The fins offer the air a much larger surface.",
+      "ref": 0,
+      "fact": {
+        "text": "Thermal paste between chip and metal helps, because it fills tiny gaps that otherwise hold air.",
+        "ref": 0
+      }
+    },
+    "Router board": {
+      "why": "Metal lids over the radios keep their signals in and foreign signals out, because radio waves disturb nearby circuits.",
+      "ref": 4,
+      "fact": {
+        "text": "The first Wi-Fi standard of 1997 reached 2 megabits per second.",
+        "ref": 3
+      }
+    },
+    "Router base": {
+      "why": "Cool air must come in below while warm air leaves above. Without that flow, the fins lose much of their effect.",
+      "ref": 0,
+      "fact": {
+        "text": "If fins stand too close together, the air cannot pass between them and the heat sink works less well.",
+        "ref": 0
+      }
+    },
+    "Network cable": {
+      "why": "The two wires of each pair are twisted and carry opposite signals, so noise from outside and from other pairs mostly cancels.",
+      "ref": 5,
+      "fact": {
+        "text": "The standard for 10 megabit Ethernet on twisted wires dates from 1990. The same kind of cable already served telephones in many offices.",
+        "ref": 6
+      }
+    },
+    "Terminal cover": {
+      "why": "The network company supplies this box and the internet provider or the customer supplies the router, so there are two separate boxes.",
+      "ref": 7,
+      "fact": {
+        "text": "The terminal does one main job: it changes light into electric signals for a normal network socket.",
+        "ref": 8
+      }
+    },
+    "Optical module": {
+      "why": "Light of one color comes in and light of another color goes out, so a single fiber carries both directions at once.",
+      "ref": 9,
+      "fact": {
+        "text": "Many home networks use 1490 nm light toward the home and 1310 nm light back.",
+        "ref": 9
+      }
+    },
+    "Terminal board": {
+      "why": "Up to 64 homes often share one fiber. The board reads only the data for its own address and sends only in its own time slot.",
+      "ref": 9,
+      "fact": {
+        "text": "British Telecommunications proposed this kind of shared fiber network in 1987.",
+        "ref": 9
+      }
+    },
+    "Terminal base": {
+      "why": "In Britain the box usually hangs on an inside wall near the point where the fiber enters, and a network cable covers the rest of the way.",
+      "ref": 8,
+      "tech": "passive-optical-network"
+    },
+    "Fiber plug": {
+      "why": "The end of the glass is cut at 8 degrees, so reflected light leaves the fiber and does not go back to the laser.",
+      "ref": 10,
+      "fact": {
+        "text": "A blue plug with a domed end can send back about ten times more light than a green one.",
+        "ref": 10
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Heat sink",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Heat_sink",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Archer AX55, AX3000 Dual Band Gigabit Wi-Fi 6 Router",
+      "publisher": "TP-Link",
+      "url": "https://www.tp-link.com/us/home-networking/wifi-router/archer-ax55/",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "MIMO",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/MIMO",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Wi-Fi",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Wi-Fi",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Electromagnetic shielding",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Electromagnetic_shielding",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Category 5 cable",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Category_5_cable",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Ethernet over twisted pair",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ethernet_over_twisted_pair",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Fibre to the Premises explained",
+      "publisher": "nbn",
+      "url": "https://www.nbnco.com.au/learn/network-technology/fibre-to-the-premises-explained-fttp",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "A Look at Openreach's Future 4 Port ONT for FTTP Broadband",
+      "publisher": "ISPreview UK",
+      "url": "https://www.ispreview.co.uk/index.php/2021/01/a-look-at-openreachs-future-4-port-ont-for-fttp-broadband.html",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Passive optical network",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Passive_optical_network",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "APC vs UPC Connectors: What FTTH Techs Need to Know",
+      "publisher": "Amphenol Broadband Solutions",
+      "url": "https://www.amphenolbroadband.com/apc-vs-upc-fiber-connectors/",
+      "read": "2026-12-26"
+    }
+  ]
+}

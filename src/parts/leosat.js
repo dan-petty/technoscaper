@@ -3,7 +3,7 @@
 export const meta = {
   id: 'leosat', name: 'Broadband satellite', tier: 'Orbit', earth: [0, 0, 1],
   caption: 'Broadband satellite: one of thousands in low orbit that pass internet data between users and ground stations',
-  source: ['https://en.wikipedia.org/wiki/Starlink_(satellite_constellation)', 'https://planet4589.org/astro/starsim/papers/StarGen2.pdf', 'https://starlink.com/technology'],
+  source: ['https://en.wikipedia.org/wiki/Starlink_(satellite_constellation)', 'https://starlink.com/technology'],
   view: { height: 7.7, radius: 9.5, target: [0, .38, -1.9] },
 };
 export default k => {

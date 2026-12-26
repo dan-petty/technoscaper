@@ -78,7 +78,7 @@ export default k => {
     part('Battery', 'Stores the energy for about one day.', battery, [0, 29, Z(1.4)], [0, 0, -12]),
     part('Main board', 'Holds the processor, the memory and the radios.', board, [0, 106, Z(1.8)], [0, 0, -12], [0, 40, -12]),
     part('USB-C and speaker', 'The charging socket, the loudspeaker and the vibration motor.', lower, [0, 5, Z(1.6)], [0, 0, -12], [0, -40, -12]),
-    part('Cameras', 'Three cameras: normal, wide and one that measures distance.', cameras, [0, 107, Z(4.4)], [0, 0, -120], [0, 40, -120]),
+    part('Cameras', 'Two cameras, normal and wide, and a sensor that measures distance.', cameras, [0, 107, Z(4.4)], [0, 0, -120], [0, 40, -120]),
     part('Charging coil', 'Takes power through the back without a cable. The outer loop is for contactless payment.', coil, [0, 32, Z(.9)], [0, 0, -120]),
     part('Back cover', 'Closes the case and lets radio waves through.', rear, [0, 0, Z(0)], [0, 0, -230]),
   ] });

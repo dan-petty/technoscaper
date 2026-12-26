@@ -1,0 +1,67 @@
+{
+ "id": "how-tls",
+ "name": "A private connection with TLS 1.3",
+ "group": "protocols",
+ "asOf": "2026-12-26",
+ "what": "TLS makes a private connection through a network that nobody has to trust. In one exchange, two strangers agree on a secret key, and the server proves its name. The lock in the address bar and the s in https stand for this.",
+ "text": [
+  "flowchart LR",
+  "  subgraph phone [Your device]",
+  "    browser[Browser] --> ckey[Session keys]",
+  "    browser -->|check| roots[List of trusted CAs]",
+  "  end",
+  "  subgraph site [The website]",
+  "    server[Web server] --> skey[Same session keys]",
+  "    server --> priv[Private key]",
+  "    server --> cert[Certificate]",
+  "  end",
+  "  browser <-->|handshake| server",
+  "  subgraph net [The network between]",
+  "    spy[Listener]",
+  "  end",
+  "  browser -.->|encrypted copy| spy",
+  "  subgraph authority [Certificate authority]",
+  "    rootkey[Root key, offline] -->|signs| ca[Issuing CA]",
+  "  end",
+  "  ca -->|signs| cert"
+ ],
+ "draw": {"browser": "phone", "ckey": "key", "roots": "catalog", "server": "server", "skey": "key", "priv": "safe", "cert": "certificate", "spy": "headset", "rootkey": "safe", "ca": "bank"},
+ "notes": {
+  "phone": { "text": "The side that starts the connection. It always checks who the server is.", "ref": 0 },
+  "browser": { "text": "It offers the methods that it knows, together with a new key share: the public half of a key that it made for this visit.", "ref": 0 },
+  "ckey": { "text": "Both sides calculate the same keys from the two key shares. The keys encrypt all data in both directions.", "ref": 0 },
+  "roots": { "text": "The certificate authorities (CAs) that the device trusts. Each valid chain of certificates must start at one of them.", "ref": 1 },
+  "site": { "text": "The side that must prove its name.", "ref": 0 },
+  "server": { "text": "It picks a method, sends its own key share, and then its certificate and a signature.", "ref": 0 },
+  "skey": { "text": "The same keys as in the browser. Only key shares went through the network, not the keys.", "ref": 0 },
+  "priv": { "text": "It belongs to the certificate. The server signs the whole handshake with it, and never sends it.", "ref": 0 },
+  "cert": { "text": "It links the name of the site to a public key. A CA signed it.", "ref": 2 },
+  "net": { "text": "TLS assumes the worst case: an attacker who controls the whole network.", "ref": 0 },
+  "spy": { "text": "It can copy each packet, but it cannot read the data or change it without detection.", "ref": 0 },
+  "authority": { "text": "An organization that checks who controls a domain and then signs a certificate for it.", "ref": 2 },
+  "rootkey": { "text": "The key at the top of the chain. Let's Encrypt keeps it offline and signs daily work with intermediate keys.", "ref": 3 },
+  "ca": { "text": "It gives the site a task, such as a DNS record or a file with set content. Only who controls the domain can do it.", "ref": 2 }
+ },
+ "doors": { "browser": "assembly:phone", "server": "assembly:server", "cert": "diagram:cloud-identity", "roots": "tech:tls", "spy": "diagram:how-tcp", "skey": "diagram:k8s-mesh" },
+ "how": [
+  { "text": "Before any visit, the site proves to a certificate authority that it controls the domain. It gets a signed certificate.", "ref": 2, "on": ["server", "cert", "ca", "ca>cert"] },
+  { "text": "The browser opens with a ClientHello message: the methods that it knows, a random number and a key share.", "ref": 0, "on": ["browser", "browser>server", "server"] },
+  { "text": "The server answers with its own key share. Now both sides calculate the same session keys, and everything after this is encrypted.", "ref": 0, "on": ["server", "server>skey", "skey", "browser>ckey", "ckey"] },
+  { "text": "The server sends its certificate, and a signature over the whole handshake. Only the owner of the private key can make this signature.", "ref": 0, "on": ["server", "server>cert", "cert", "server>priv", "priv"] },
+  { "text": "The browser follows the chain of signatures up to a CA that it trusts. If a check fails, it stops the connection.", "ref": 1, "on": ["browser", "browser>roots", "roots", "cert"] },
+  { "text": "Both sides finish with a checksum over all messages. Then the page travels, encrypted.", "ref": 0, "on": ["browser", "browser>server", "server", "browser>spy", "spy"] }
+ ],
+ "quirks": [
+  { "text": "TLS 1.3 says that it is TLS 1.2. Many devices in the network failed when they saw the new version number. So the old field still says 1.2, and an extension holds the real version.", "ref": 0 },
+  { "text": "TLS hides the content but not its length. Someone who listens can still see how much data goes by. A program can add filler bytes against this.", "ref": 0 },
+  { "text": "A returning visitor can send data in the very first message. This saves time, but an attacker can record this message and send it again. The standard does not promise protection against such a replay.", "ref": 0 }
+ ],
+ "see": ["how-dns", "how-tcp", "how-email", "cloud-identity", "k8s-mesh"],
+ "tech": ["tls"],
+ "refs": [
+  { "title": "RFC 9846: The Transport Layer Security (TLS) Protocol Version 1.3", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc9846", "read": "2026-12-26" },
+  { "title": "RFC 5280: Internet X.509 Public Key Infrastructure Certificate and CRL Profile", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc5280", "read": "2026-12-26" },
+  { "title": "How It Works", "publisher": "Let's Encrypt", "url": "https://letsencrypt.org/how-it-works/", "read": "2026-12-26" },
+  { "title": "Chains of Trust", "publisher": "Let's Encrypt", "url": "https://letsencrypt.org/certificates/", "read": "2026-12-26" }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+  "id": "repeater",
+  "asOf": "2026-12-26",
+  "parts": {
+    "Pressure housing": {
+      "why": "The vessel is a cylinder of copper alloy, because this metal is strong, resists seawater and lets heat from the electronics pass to the sea.",
+      "ref": 0,
+      "fact": {
+        "text": "At a depth of 8,000 m the water presses on the housing with about 78 MPa.",
+        "ref": 1
+      }
+    },
+    "Insulating liner": {
+      "why": "The liner has two jobs at once: it must stop a high voltage, and it must still let the heat out to the housing.",
+      "ref": 2,
+      "fact": {
+        "text": "One patent expects repeaters that need more than 40 kV and gives them a liner about 6 mm thick.",
+        "ref": 2
+      }
+    },
+    "Inner frame": {
+      "why": "One frame carries the lasers, the fiber and the power connections, because they all have to share one narrow vessel.",
+      "ref": 2,
+      "fact": {
+        "text": "One patent estimates that a Raman repeater needs 150 to 300 lasers and 600 to 900 fiber splices.",
+        "ref": 2
+      }
+    },
+    "Amplifier section": {
+      "why": "The fiber amplifies the light itself. Older repeaters turned light into electricity and back, which limited later upgrades of the equipment on land.",
+      "ref": 1,
+      "fact": {
+        "text": "A basic amplifier needs only 10 to 20 m of erbium-doped fiber.",
+        "ref": 1
+      }
+    },
+    "C-ring": {
+      "why": "The ring is a spring. The locked end cap keeps it under constant force, so that almost nothing leaks past it.",
+      "ref": 2,
+      "fact": {
+        "text": "In one patent the ring carries about 175 kN for each meter of its length, so a press helps to close the vessel.",
+        "ref": 2
+      }
+    },
+    "End cap": {
+      "why": "The cap sits inside the vessel, because a bolted flange would make the repeater wider and leave less room for components.",
+      "ref": 2,
+      "fact": {
+        "text": "In one patent the cap has two piston seals, so a second barrier is there if the first one leaks.",
+        "ref": 2
+      }
+    },
+    "Breech ring": {
+      "why": "A short turn locks the ring behind tabs in the vessel. A full screw thread of this size would need a very large torque.",
+      "ref": 2,
+      "fact": {
+        "text": "The interrupted screw of gun breeches probably dates from 1845, and diving helmets close with the same idea in an eighth of a turn.",
+        "ref": 3
+      }
+    },
+    "Bell housing": {
+      "why": "It locks straight into the vessel, so the pull of the cable goes around the end cap and does not loosen the seals.",
+      "ref": 2,
+      "fact": {
+        "text": "One repeater model weighs about 550 kg in air and still about 440 kg in water.",
+        "ref": 0
+      }
+    },
+    "Gimbal": {
+      "why": "The housing is stiff, so the joint at each end has to bend when the repeater goes round a drum or a sheave.",
+      "ref": 0,
+      "fact": {
+        "text": "The Greek inventor Philo of Byzantium described a gimbal in the 3rd century BC, for an ink pot that did not spill.",
+        "ref": 4
+      }
+    },
+    "Bend limiter": {
+      "why": "Each segment can turn only a little, so all of them together make a wide curve and never a sharp corner.",
+      "ref": 5,
+      "fact": {
+        "text": "One segmented design for repeaters is known as the Armadillo bend limiter.",
+        "ref": 6
+      }
+    },
+    "Sea cable": {
+      "why": "Light grows weaker in the glass, so the cable needs a repeater at regular intervals, typically every 70 km.",
+      "ref": 7,
+      "fact": {
+        "text": "The last coaxial cable across the Atlantic, TAT-7, needed a repeater every 9 km.",
+        "ref": 7
+      }
+    },
+    "Second end": {
+      "why": "The cable goes in at one end and out at the other, so each end needs its own coupling and its own gimbal.",
+      "ref": 0,
+      "fact": {
+        "text": "All repeaters of a cable are connected in series, and each one uses typically 30 to 70 volts.",
+        "ref": 1
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "A Cost-Effective Approach to the Risk Reduction of Cable Fault Triggered by Laying Repeaters",
+      "publisher": "Journal of Marine Science and Engineering",
+      "url": "https://pdfs.semanticscholar.org/20be/b3b3d8057a34207c075150712ffcfe5466b1.pdf",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Under The Sea: Optical Repeaters For Submarine Cables",
+      "publisher": "Hackaday",
+      "url": "https://hackaday.com/2023/08/08/under-the-sea-optical-repeaters-for-submarine-cables/",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "US6534712B1: Pressure vessel joint for repeaters in submarine optical communication systems",
+      "publisher": "Google Patents",
+      "url": "https://patents.google.com/patent/US6534712B1/en",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Interrupted screw",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Interrupted_screw",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Gimbal",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gimbal",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "US6039081A: Articulated bend limiter",
+      "publisher": "Google Patents",
+      "url": "https://patents.google.com/patent/US6039081A/en",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "US5110224A: Flexible cable termination with swivel couplings",
+      "publisher": "Google Patents",
+      "url": "https://patents.google.com/patent/US5110224A/en",
+      "read": "2026-12-26"
+    },
+    {
+      "title": "Submarine Cables and the Oceans: Connecting the World",
+      "publisher": "ICPC and UNEP-WCMC",
+      "url": "https://www.iscpc.org/publications/ICPC-UNEP_Report.pdf",
+      "read": "2026-12-26"
+    }
+  ]
+}
