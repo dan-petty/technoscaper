@@ -1,6 +1,6 @@
 // One component, taken apart along its assembly lines.
 import { catalogue } from '../parts/index.js';
-import { go, ABOUT, PARTS, slug } from '../core/doors.js';
+import { go, ABOUT, into, slug } from '../core/doors.js';
 import { waysOf } from '../core/ways.js';
 import { library } from '../core/tech.js';
 import { rowsOf } from '../core/rows.js';
@@ -11,14 +11,14 @@ export default {
     const [first, ...rest] = arg.split('-'); let want = rest.join('-'); const back = data('ways').catch(() => ({ machines: {} })), facts = await data('parts').then(d => d.components, () => []), credits = (id, notes) => [...(FACTS[id] || []).flatMap(k => facts.filter(c => c.id === k)).flatMap(c => [{ what: 'Dimensions', text: c.basis }, ...c.source.map(url => ({ what: 'Source', text: new URL(url).pathname.startsWith('/web/') ? new URL(url.replace(/^.*?\/web\/\d+\//, '')).host : new URL(url).host, url }))]), ...notes.refs.map(r => ({ what: r.publisher, text: r.title, url: r.url }))];
     const make = async id => {
       const [mod, notes, seen] = await Promise.all([import(`../parts/${id}.js`), data(`parts/${id}`).catch(() => ({ parts: {}, refs: [] })), back]); if (sel.value !== id) return null; const a = mod.default(kit), m = mod.meta;
-      for (const p of a.parts) p.enter = go(PARTS[id]?.[p.name]); // what you find when you go further into a part
+      for (const p of a.parts) p.enter = into(id, p.name, notes.parts[p.name]); // what a click on the open part leads to
       const parts = list(a.parts, id, notes), about = go(ABOUT[id] && `tech:${ABOUT[id]}`), box = Object.assign(document.createElement('div'), { className: 'ways' }); box.append(...waysOf(seen.machines[id], d => open(d), { inside: 'Part of' })); panel.replaceChildren(...parts.rows, ...(about ? [button(about)] : []), ...(box.childNodes.length ? [box] : [])); panel.scrollTop = 0;
       const view = { target: [0, 0, 0], height: 4, aspect: 1.35, ...m.view }; a.explode(1); a.updateMatrixWorld(true); // a narrow screen shows the widest state in full
       const f = kit.framing(a.parts.map(p => new kit.T.Box3().setFromObject(p.node)).filter(b => !b.isEmpty()), view.az ?? Math.PI / 4, view.pol ?? Math.acos(1 / Math.sqrt(3)), [view.height * .03, 0, 0]), c = Math.SQRT1_2; view.aspect = Math.max(view.aspect, (f.aspect * f.height + 2 * Math.abs((f.target[0] - view.target[0]) * c - (f.target[2] - view.target[2]) * c)) / view.height);
       return { root: a, title: m.name, caption: m.caption, view, radius: m.view?.radius, explode: t => a.explode(t), credits: credits(id, notes), callouts: () => a.parts.filter(p => p.call !== false).map(p => ({ n: p.n, text: p.name, node: p.aim || p.node, at: () => kit.centre(p.node) })), ...parts.ways };
     };
     /** A button that opens a door, with the name of the page behind it. */
-    const button = (door, at) => { const b = document.createElement('button'), name = t => { b.textContent = `${door.scene === 'tech' ? 'Read about' : 'Take apart'}: ${t}`; }; Object.assign(b, { type: 'button', className: 'line', onclick: () => open(door, at?.()) }); if (door.scene === 'tech') { b.textContent = 'Read about it'; library(data).then(l => l.get(door.arg) && name(l.get(door.arg).name), () => {}); } else if (door.scene === 'assembly') name(catalogue.find(c => c.id === door.arg).name); else b.textContent = 'See it as a diagram'; return b; };
+    const button = (door, at) => { const b = document.createElement('button'), name = t => { b.textContent = `${door.scene === 'tech' ? 'Read about' : 'Take apart'}: ${t}`; }; Object.assign(b, { type: 'button', className: 'line', onclick: () => open(door, at?.()) }); if (door.scene === 'tech') { b.textContent = 'Read about it'; library(data).then(l => l.get(door.arg) && name(l.get(door.arg).name), () => {}); } else if (door.scene === 'assembly') name(catalogue.find(c => c.id === door.arg.split('-')[0]).name); else b.textContent = 'See it as a diagram'; return b; };
     const el = (tag, ...in_) => { const e = document.createElement(tag); e.append(...in_); return e; }, cite = r => (r ? Object.assign(el('a', r.publisher), { href: r.url, title: r.title, target: '_blank', rel: 'noopener' }) : '');
     /** What a part is, why it is there, and something to remember, each with its source. */
     const says = (p, n, refs) => [el('p', p.note), ...(n ? [el('p', `${n.why} `, cite(refs[n.ref]))] : []), ...(n?.fact ? [Object.assign(el('ul', el('li', `${n.fact.text} `, cite(refs[n.fact.ref]))), { className: 'quirks' })] : [])];
