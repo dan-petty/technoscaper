@@ -2,6 +2,11 @@
  "id": "seagate",
  "name": "Seagate",
  "ticker": "STX",
+ "self": [
+  "Seagate",
+  "Seagate on GitHub"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Seagate_Technology",
  "asOf": "2026-12-24",
  "hq": {
   "name": "Seagate head office",
@@ -13,7 +18,7 @@
  },
  "summary": "Seagate makes hard drives and storage systems, and stands on its own plants for recording heads, disks and drive assembly.",
  "quirk": {
-  "text": "In Seagate Mozaic drives, each write head carries a laser. It heats a tiny spot on the disk to more than 800 degrees Fahrenheit in less than two nanoseconds.",
+  "text": "In Seagate Mozaic drives, each write head carries a laser. Seagate says that it heats a tiny spot on the disk to more than 800 degrees Fahrenheit in less than two nanoseconds.",
   "ref": 10
  },
  "figures": {
@@ -82,6 +87,10 @@
    "layer": "energy",
    "what": "Electricity that Seagate buys for its factories, laboratories and offices.",
    "how": "Seagate buys certificates that match a part of this use with renewable electricity. Projects in the plants save energy each year.",
+   "check": {
+    "kind": "claim",
+    "text": "The saving is a calculation of Seagate. We know of no independent check."
+   },
    "icon": "transformer",
    "size": {
     "value": 1612032,
@@ -276,7 +285,11 @@
    "name": "Korat and Teparuk plants",
    "layer": "sites",
    "what": "The largest Seagate site is in Korat, Thailand. It builds complete drives and parts of drives. A smaller plant in Teparuk builds parts of drives.",
-   "how": "Parts from the other plants come together here. Both sites ran entirely on renewable energy in fiscal year 2025.",
+   "how": "Parts from the other plants come together here. Seagate says that both sites ran entirely on renewable energy in fiscal year 2025.",
+   "check": {
+    "kind": "claim",
+    "text": "Seagate counts bought certificates as renewable energy. We know of no independent check for the two sites."
+   },
    "icon": "factory",
    "size": {
     "value": 2706000,
@@ -467,6 +480,10 @@
    "layer": "sites",
    "what": "A plant in China that builds complete drives and parts of drives.",
    "how": "The report says that the plant ran entirely on renewable energy in fiscal year 2025.",
+   "check": {
+    "kind": "claim",
+    "text": "Seagate counts bought certificates as renewable energy. We know of no independent check for this plant."
+   },
    "icon": "factory",
    "size": {
     "value": 707000,
@@ -592,6 +609,11 @@
    "layer": "hardware",
    "what": "Large hard drives for data centers. The industry calls them nearline drives. They hold most of the capacity that Seagate ships.",
    "how": "The case holds helium, not air, so the disks turn with less drag. The largest drive has 10 disks and 44TB. The MACH.2 design has two sets of arms that work at the same time.",
+   "check": {
+    "kind": "confirmed",
+    "text": "KitGuru measured a top reading speed of 274 MB per second with the 30TB drive. The idle power is a figure of Seagate.",
+    "ref": 28
+   },
    "icon": "drive",
    "size": {
     "value": 695,
@@ -672,7 +694,8 @@
     7,
     2,
     9,
-    27
+    27,
+    28
    ]
   },
   {
@@ -785,8 +808,13 @@
    "id": "corvault",
    "name": "Exos CORVAULT",
    "layer": "hardware",
-   "what": "A storage box for data centers that repairs a part of its own failures. It fills four rack units.",
+   "what": "A storage box for data centers that is made to repair a part of its own failures. It fills four rack units.",
    "how": "The software spreads the data over 106 drives. When a drive makes errors, the box can renew the drive in place and keep it.",
+   "check": {
+    "kind": "confirmed",
+    "text": "StorageReview measured 15.1 GB per second for reading, more than the 12 GB in this data sheet. We found no test of the self-repair.",
+    "ref": 29
+   },
    "icon": "rack",
    "size": {
     "value": 2.5,
@@ -827,7 +855,8 @@
    ],
    "status": null,
    "refs": [
-    12
+    12,
+    29
    ]
   },
   {
@@ -836,6 +865,10 @@
    "layer": "platform",
    "what": "The technology under the largest drives. HAMR means heat-assisted magnetic recording: heat makes a very stable disk writable for a moment.",
    "how": "Seagate makes the laser, the head and the disk itself. The plan goes to 100TB for each drive. A generation of 50TB or more is due for customer tests at the end of 2027.",
+   "check": {
+    "kind": "claim",
+    "text": "Seagate compares the power with its own older drive. The Register writes that HAMR came later than planned and expects 100TB around 2033."
+   },
    "icon": "flask",
    "size": null,
    "more": [
@@ -873,7 +906,8 @@
     13,
     10,
     14,
-    11
+    11,
+    30
    ]
   },
   {
@@ -881,7 +915,11 @@
    "name": "ADAPT data protection",
    "layer": "platform",
    "what": "Software in Seagate storage boxes that keeps data safe when a drive fails.",
-   "how": "It spreads data and check codes over all drives of a pool. All drives help with a rebuild, so it ends in hours, not days.",
+   "how": "It spreads data and check codes over all drives of a pool. All drives help with a rebuild. Seagate says that it ends in hours, not days.",
+   "check": {
+    "kind": "claim",
+    "text": "The times are calculations of Seagate, not measurements. We know of no independent test."
+   },
    "icon": "shield",
    "size": {
     "value": 5.3,
@@ -980,7 +1018,11 @@
    "name": "Drive failure prediction",
    "layer": "data",
    "what": "A model that Seagate and Google built and described in 2021. It warned of drives that fail, or that have three or more problems in 30 days.",
-   "how": "It learned from hourly drive data, repair logs and factory data. It found about one third of the bad drives, but it was almost always right when it warned.",
+   "how": "It learned from hourly drive data, repair logs and factory data. The two companies say that it found about one third of the bad drives, but it was almost always right when it warned.",
+   "check": {
+    "kind": "claim",
+    "text": "Seagate and Google built the model and tested it themselves. We know of no independent test."
+   },
    "icon": "model",
    "size": {
     "value": 98,
@@ -1118,7 +1160,11 @@
    "name": "Edge and home products",
    "layer": "product",
    "what": "Drives outside the large data centers: IronWolf for network storage, SkyHawk for video cameras, and external Seagate and LaCie drives.",
-   "how": "One SkyHawk AI drive records up to 64 cameras and serves 32 AI streams at the same time.",
+   "how": "Seagate says that one SkyHawk AI drive records up to 64 cameras and serves 32 AI streams at the same time.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers of cameras and streams are maximums from Seagate. We know of no independent test."
+   },
    "icon": "camera",
    "size": {
     "value": 20,
@@ -1175,6 +1221,10 @@
    "layer": "product",
    "what": "Seagate takes back used drives, repairs them and returns them to service. It also recovers parts and materials.",
    "how": null,
+   "check": {
+    "kind": "claim",
+    "text": "The numbers come from Seagate. We know of no independent check of the avoided waste."
+   },
    "icon": "gear",
    "size": {
     "value": 1522654,
@@ -1512,6 +1562,33 @@
    "date": "2018-03",
    "supports": "Date of the demonstration with up to 480 MB/s",
    "opened": true
+  },
+  {
+   "title": "Seagate Exos M 30TB HDD Review",
+   "publisher": "KitGuru",
+   "url": "https://www.kitguru.net/components/hard-drives/simon-crisp/seagate-exos-m-30tb-hdd-review/all/1/",
+   "kind": "press",
+   "date": "2025-08-21",
+   "supports": "Measured speed of the 30TB drive",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Seagate Exos CORVAULT Enables Resilient, Affordable Capacity",
+   "publisher": "StorageReview",
+   "url": "https://www.storagereview.com/review/seagate-exos-corvault-enables-resilient-affordable-capacity",
+   "kind": "press",
+   "date": "2023-05-17",
+   "supports": "Measured speed of CORVAULT",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "The 100 TB disk drive is a long time coming",
+   "publisher": "The Register",
+   "url": "https://www.theregister.com/2025/06/09/hamr_100_tb_drive_feature/",
+   "kind": "press",
+   "date": "2025-06-09",
+   "supports": "History of HAMR and forecast for 100TB",
+   "opened": "2026-12-26"
   }
  ],
  "gaps": [

@@ -1,0 +1,1430 @@
+{
+ "id": "vertex",
+ "name": "Vertex",
+ "ticker": "VRTX",
+ "self": [
+  "Vertex Pharmaceuticals",
+  "Vertex scientists, PNAS",
+  "CCP4 bulletin board",
+  "Vertex, on the MA AI Hub job board"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Vertex_Pharmaceuticals",
+ "asOf": "2026-12-26",
+ "hq": {
+  "name": "Vertex head office",
+  "city": "Boston, Massachusetts",
+  "lat": 42.3536,
+  "lon": -71.0462,
+  "ref": 0,
+  "note": "50 Northern Avenue."
+ },
+ "summary": "Vertex makes medicines for cystic fibrosis, blood diseases and pain. It searches for molecules with fast test machines and computers, edits genes, and makes some tablets on a line that never stops for a new batch.",
+ "quirk": {
+  "text": "One line of machines turned powder into finished, coated tablets within 90 minutes.",
+  "ref": 7
+ },
+ "figures": {
+  "revenue": {
+   "value": 12001300000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": null
+  },
+  "capex": {
+   "value": 437600000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": null
+  },
+  "property-net": {
+   "value": 1520300000,
+   "unit": "USD",
+   "period": "At 2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": null
+  },
+  "research-development": {
+   "value": 3909500000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": "Without the cost of research projects that Vertex bought from other companies."
+  },
+  "employees": {
+   "value": 6400,
+   "unit": "people",
+   "period": "At 2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": "The filing says approximately 6,400."
+  },
+  "electricity-total": {
+   "value": 69500,
+   "unit": "MWh/year",
+   "period": "2024",
+   "basis": "ours",
+   "ref": 5,
+   "low": 50500,
+   "high": 74000,
+   "sum": [
+    "32358+9695+8404",
+    "(32358+9695+8404)/1582000*2178000",
+    "32358+9695+8404+(2178000-1582000)*(8404/213000)"
+   ],
+   "covers": "The whole company",
+   "how": "The city of Boston publishes the electricity of four Vertex buildings, 50,457 MWh together. That is the low end. They have 73% of the floor area of the company. We gave the other buildings the same use for each square foot. The high end gives them the use of the Boston plant.",
+   "refs": [
+    5,
+    0
+   ]
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": {
+   "value": 2178000,
+   "unit": "square feet",
+   "period": "At 2025-12-31",
+   "basis": "estimate",
+   "ref": 0,
+   "note": "Sum of the numbers in the annual report: 1.1 million (head office) plus 865,000 (other rented space) plus 213,000 (owned). Buildings that are not in use yet are not in the sum."
+  }
+ },
+ "components": [
+  {
+   "id": "hq-electricity",
+   "name": "Electricity of the head office",
+   "layer": "energy",
+   "what": "Power for the two buildings at Fan Pier in Boston. Laboratories need much air, cooling and light.",
+   "how": "The city of Boston publishes the use of each large building. The number here is the sum of both buildings.",
+   "icon": "transformer",
+   "size": {
+    "value": 32358,
+    "unit": "MWh/year",
+    "measure": "Electricity of the two head office buildings, 17,300 plus 15,058",
+    "asOf": "2024",
+    "basis": "estimate",
+    "ref": 5
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Boston, Massachusetts",
+     "lat": 42.36,
+     "lon": -71.06,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "fan-pier",
+     "why": "feeds these buildings"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5
+   ]
+  },
+  {
+   "id": "hq-gas",
+   "name": "Natural gas of the head office",
+   "layer": "energy",
+   "what": "Gas for the two head office buildings.",
+   "how": "The city list gives 52.2 million kBtu for both buildings. The number here is that amount in megawatt-hours (1 kBtu is 0.000293 MWh).",
+   "icon": "tank",
+   "size": {
+    "value": 15302,
+    "unit": "MWh/year",
+    "measure": "Gas energy of the two head office buildings",
+    "asOf": "2024",
+    "basis": "estimate",
+    "ref": 5
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Boston, Massachusetts",
+     "lat": 42.36,
+     "lon": -71.06,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "fan-pier",
+     "why": "feeds these buildings"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5
+   ]
+  },
+  {
+   "id": "renewable-power",
+   "name": "Renewable power",
+   "layer": "energy",
+   "what": "Vertex buys electricity from renewable sources and certificates for its large sites in the United States.",
+   "how": "A certificate proves that a wind or solar plant made the same amount of power.",
+   "icon": "solar",
+   "size": {
+    "value": 52,
+    "unit": "percent",
+    "measure": "Renewable part of all energy use",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "hq-electricity",
+     "why": "covers sites in Boston"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "distributors",
+   "name": "Pharmacies and distributors",
+   "layer": "network",
+   "what": "Vertex sells to a small number of special pharmacies and wholesalers. They send the medicines to patients.",
+   "how": "McKesson and Accredo are the two largest customers.",
+   "icon": "truck",
+   "size": {
+    "value": 22,
+    "unit": "percent",
+    "measure": "Share of McKesson in gross product revenue",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 12,
+     "unit": "percent",
+     "measure": "Share of Accredo in gross product revenue",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 0
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "trikafta",
+     "why": "deliver this medicine"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "contract-makers",
+   "name": "Contract makers",
+   "layer": "network",
+   "what": "Other companies make ingredients and medicines for Vertex. Some of them are in China.",
+   "how": "They supply raw materials, turn them into the active substance and make the final product. Vertex keeps a second source for most products.",
+   "icon": "factory",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "trikafta",
+     "why": "do steps of the production"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "casgevy-route",
+   "name": "Route of the Casgevy cells",
+   "layer": "network",
+   "what": "The cells of a patient travel from a hospital to a plant and back. Only authorized hospitals take part.",
+   "how": "The plant edits the cells and freezes them. The hospital keeps them cold until the patient is ready.",
+   "icon": "truck",
+   "size": {
+    "value": 147,
+    "unit": "patients",
+    "measure": "Patients with a first cell collection",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "casgevy",
+     "why": "carries this therapy"
+    },
+    {
+     "to": "gene-editing",
+     "why": "brings cells to this step"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "fan-pier",
+   "name": "Fan Pier head office",
+   "layer": "sites",
+   "what": "Two buildings at the harbor of Boston with offices and laboratories.",
+   "how": "Chemists, biologists and people who study patient data work in the same place. The rent contracts end in 2044.",
+   "icon": "building",
+   "size": {
+    "value": 1100000,
+    "unit": "square feet",
+    "measure": "Rented area",
+    "asOf": "2025-12",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 3000,
+     "unit": "people",
+     "measure": "Employees at this site, about",
+     "asOf": "2024-10",
+     "basis": "reported",
+     "ref": 10
+    }
+   ],
+   "places": [
+    {
+     "name": "Boston, Massachusetts",
+     "lat": 42.36,
+     "lon": -71.06,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    0,
+    10,
+    1,
+    23
+   ]
+  },
+  {
+   "id": "leiden-one",
+   "name": "Leiden Center I",
+   "layer": "sites",
+   "what": "A Boston building for cell and gene therapies. It has laboratories and rooms that make cells for trials.",
+   "how": "Its laboratories work on treatments for diabetes and other diseases.",
+   "icon": "flask",
+   "size": {
+    "value": 269000,
+    "unit": "square feet",
+    "measure": "Rented area",
+    "asOf": "2025-12",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 9695,
+     "unit": "MWh/year",
+     "measure": "Electricity of the building",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 5
+    }
+   ],
+   "places": [
+    {
+     "name": "Boston, Massachusetts",
+     "lat": 42.36,
+     "lon": -71.06,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "zimislecel",
+     "why": "makes cells for this research"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    10,
+    5
+   ]
+  },
+  {
+   "id": "leiden-two",
+   "name": "Leiden Center II",
+   "layer": "sites",
+   "what": "A second building next to Leiden Center I. Vertex expects to use it from late 2026.",
+   "how": "The building has heat pumps and solar panels on the roof. By the plan, it needs 98% less gas on the site and 39% less energy than a building that only meets the rules.",
+   "check": {
+    "kind": "differs",
+    "text": "Related Beal, the company that builds the house, expects to finish it in early 2027. Vertex expects to use it from late 2026.",
+    "ref": 21
+   },
+   "icon": "building",
+   "size": {
+    "value": 348000,
+    "unit": "square feet",
+    "measure": "Rented area",
+    "asOf": "2025-12",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Boston, Massachusetts",
+     "lat": 42.36,
+     "lon": -71.06,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "leiden-one",
+     "why": "forms one campus with it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    4,
+    21,
+    22
+   ]
+  },
+  {
+   "id": "boston-plant",
+   "name": "Boston manufacturing center",
+   "layer": "sites",
+   "what": "The own plant of Vertex. It does some production steps for Trikafta and other medicines.",
+   "how": "The company owns this building. It rents its head office.",
+   "icon": "factory",
+   "size": {
+    "value": 213000,
+    "unit": "square feet",
+    "measure": "Floor area",
+    "asOf": "2025-12",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 8404,
+     "unit": "MWh/year",
+     "measure": "Electricity of the building",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 5
+    }
+   ],
+   "places": [
+    {
+     "name": "Boston, Massachusetts",
+     "lat": 42.36,
+     "lon": -71.06,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "trikafta",
+     "why": "does some of the steps"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "san-diego",
+   "name": "San Diego research center",
+   "layer": "sites",
+   "what": "Scientists here search for new small molecules. The site opened in 2018.",
+   "how": "It has laboratories for biology and chemistry and a store for compounds on more than one level.",
+   "icon": "flask",
+   "size": {
+    "value": 170000,
+    "unit": "square feet",
+    "measure": "Floor area",
+    "asOf": "2018-06",
+    "basis": "reported",
+    "ref": 9
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "San Diego, California",
+     "lat": 32.72,
+     "lon": -117.16,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "local-datacenter",
+     "why": "has its own data center"
+    }
+   ],
+   "status": null,
+   "refs": [
+    8,
+    9,
+    11,
+    23
+   ]
+  },
+  {
+   "id": "providence",
+   "name": "Providence laboratories",
+   "layer": "sites",
+   "what": "Two buildings in Rhode Island for the work on type 1 diabetes.",
+   "how": "Teams turn stem cells into islet cells. These are the cells that make insulin.",
+   "icon": "flask",
+   "size": {
+    "value": 72000,
+    "unit": "square feet",
+    "measure": "Floor area, 50,000 plus 22,000",
+    "asOf": "2024-10",
+    "basis": "estimate",
+    "ref": 10
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Providence, Rhode Island",
+     "lat": 41.82,
+     "lon": -71.41,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "zimislecel",
+     "why": "develops this therapy"
+    }
+   ],
+   "status": null,
+   "refs": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "portsmouth",
+   "name": "Portsmouth cell plant",
+   "layer": "sites",
+   "what": "A plant for diabetes cells in New Hampshire. Lonza operates it for Vertex.",
+   "how": "The rent contract started in early 2026.",
+   "icon": "factory",
+   "size": {
+    "value": 130000,
+    "unit": "square feet",
+    "measure": "Rented area",
+    "asOf": "2025-12",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 300,
+     "unit": "jobs",
+     "measure": "Expected jobs, up to",
+     "asOf": "2023-06",
+     "basis": "reported",
+     "ref": 12
+    }
+   ],
+   "places": [
+    {
+     "name": "Portsmouth, New Hampshire",
+     "lat": 43.08,
+     "lon": -70.76,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "zimislecel",
+     "why": "is built to make it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    12
+   ]
+  },
+  {
+   "id": "tablet-line",
+   "name": "Continuous tablet line",
+   "layer": "hardware",
+   "what": "A line of machines from GEA that makes tablets without a stop. Powder goes in, and coated tablets come out.",
+   "how": "Feeders weigh the powder. Then machines blend, wet, dry, mill, press and coat it in one flow, not in separate batches.",
+   "check": {
+    "kind": "confirmed",
+    "text": "The GMP Journal, a trade journal, gives the 90 minutes and says that the FDA approved this way of production in 2015.",
+    "ref": 7
+   },
+   "icon": "factory",
+   "size": {
+    "value": 90,
+    "unit": "minutes",
+    "measure": "Time from powder to coated tablet",
+    "asOf": "2018-01",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Boston, Massachusetts",
+     "lat": 42.36,
+     "lon": -71.06,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "line-sensors",
+     "why": "is watched by them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6,
+    7
+   ]
+  },
+  {
+   "id": "line-sensors",
+   "name": "Sensors in the tablet line",
+   "layer": "hardware",
+   "what": "Light sensors that check the powder and tablets while the line runs.",
+   "how": "They use infrared light, laser light and scattered light. Good results can replace the usual tests at the end.",
+   "icon": "camera",
+   "size": {
+    "value": 10,
+    "unit": "systems",
+    "measure": "Measuring systems in the line",
+    "asOf": "undated",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Boston, Massachusetts",
+     "lat": 42.36,
+     "lon": -71.06,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "line-data",
+     "why": "make this data"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6
+   ]
+  },
+  {
+   "id": "e-vipr",
+   "name": "E-VIPR test machines",
+   "layer": "hardware",
+   "what": "A method that tests how a compound changes an ion channel. An ion channel is a small door in the wall of a cell.",
+   "how": "Scientists searched for compounds that close one door in pain nerves and leave the other doors alone. This work led to the pain medicine Journavx.",
+   "check": {
+    "kind": "claim",
+    "text": "The number of tests comes from one magazine article. We found no second source."
+   },
+   "icon": "laser",
+   "size": {
+    "value": 50000,
+    "unit": "tests/day",
+    "measure": "Tests, more than",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 16
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "journavx",
+     "why": "found early compounds for it"
+    },
+    {
+     "to": "compound-library",
+     "why": "tests its compounds"
+    }
+   ],
+   "status": null,
+   "refs": [
+    16
+   ]
+  },
+  {
+   "id": "electron-microscopes",
+   "name": "Electron microscopes",
+   "layer": "hardware",
+   "what": "Microscopes that use electrons in place of light and look at frozen proteins. This is called cryo-EM.",
+   "how": "Software joins many pictures into one 3D shape. In 2020, Vertex looked for a scientist in San Diego to make these steps automatic.",
+   "icon": "camera",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "San Diego, California",
+     "lat": 32.72,
+     "lon": -117.16,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "protein-shapes",
+     "why": "make the pictures"
+    }
+   ],
+   "status": null,
+   "refs": [
+    18
+   ]
+  },
+  {
+   "id": "local-datacenter",
+   "name": "San Diego data center",
+   "layer": "hardware",
+   "what": "A small room for servers inside the research center.",
+   "how": "The builder of the center lists it with the laboratories. Vertex does not tell what runs there.",
+   "icon": "datahall",
+   "size": {
+    "value": 2000,
+    "unit": "square feet",
+    "measure": "Floor area",
+    "asOf": "2018-06",
+    "basis": "reported",
+    "ref": 9
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "San Diego, California",
+     "lat": 32.72,
+     "lon": -117.16,
+     "kind": "cluster"
+    }
+   ],
+   "links": [
+    {
+     "to": "san-diego",
+     "why": "is a part of this site"
+    }
+   ],
+   "status": null,
+   "refs": [
+    9
+   ]
+  },
+  {
+   "id": "ai-platform",
+   "name": "Data and AI platform",
+   "layer": "platform",
+   "what": "One platform for data and AI that many teams at Vertex share.",
+   "how": "A central team makes ready parts and starter kits. Its job post asks for knowledge of Snowflake or Databricks, two cloud systems for data.",
+   "icon": "database",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    19
+   ]
+  },
+  {
+   "id": "assistant",
+   "name": "Assistant for company knowledge",
+   "layer": "platform",
+   "what": "A tool that answers questions of employees. It finds text in the ServiceNow help system, internal documents and training systems.",
+   "how": "It runs on Microsoft Azure, and people use it in Teams and Outlook. Microsoft says that a search that took hours now takes minutes.",
+   "check": {
+    "kind": "claim",
+    "text": "Microsoft, which sells the software, describes the saved time. We know of no independent test."
+   },
+   "icon": "chat",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "ai-platform",
+     "why": "is another AI tool of the company"
+    }
+   ],
+   "status": null,
+   "refs": [
+    20
+   ]
+  },
+  {
+   "id": "gene-editing",
+   "name": "Gene editing with CRISPR",
+   "layer": "platform",
+   "what": "A method to cut DNA at one exact place. A guide molecule finds the place, and the protein Cas9 cuts.",
+   "how": "For Casgevy, the cut makes blood cells produce a form of hemoglobin that babies have. Other companies make the Cas9 protein and the guide.",
+   "icon": "flask",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "casgevy",
+     "why": "makes this therapy"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "cell-growing",
+   "name": "C-Stem cell growth",
+   "layer": "platform",
+   "what": "A technology from TreeFrog Therapeutics to grow stem cells in 3D and in large numbers.",
+   "how": "It copies the natural place of cells in the body. Vertex wants it to make enough cells for people with type 1 diabetes.",
+   "icon": "flask",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "zimislecel",
+     "why": "can make more cells for it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    14
+   ]
+  },
+  {
+   "id": "compound-library",
+   "name": "Compound library",
+   "layer": "data",
+   "what": "A collection of chemical substances that robots and machines test one after the other.",
+   "how": "The first medicine for the cause of cystic fibrosis started with such a search. A glowing dye showed which compounds helped the cells.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Wikipedia also names Kalydeco the first medicine for the cause of the disease, approved in January 2012.",
+    "ref": 23
+   },
+   "icon": "flask",
+   "size": {
+    "value": 228000,
+    "unit": "compounds",
+    "measure": "Compounds in the search that led to the first medicine",
+    "asOf": "2009",
+    "basis": "reported",
+    "ref": 17
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "trikafta",
+     "why": "one of its parts comes from that search"
+    }
+   ],
+   "status": null,
+   "refs": [
+    17,
+    23
+   ]
+  },
+  {
+   "id": "protein-shapes",
+   "name": "3D shapes of proteins",
+   "layer": "data",
+   "what": "Data that show where the parts of a protein are. Chemists use them to design a molecule that fits.",
+   "how": null,
+   "icon": "model",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    18
+   ]
+  },
+  {
+   "id": "line-data",
+   "name": "Data of the tablet line",
+   "layer": "data",
+   "what": "Measurements of each production step, such as the size of the grains.",
+   "how": "The control system uses them while the line runs. They also help to approve the tablets.",
+   "icon": "chart",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "tablet-line",
+     "why": "help to control it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6,
+    7
+   ]
+  },
+  {
+   "id": "trikafta",
+   "name": "Trikafta",
+   "layer": "product",
+   "what": "Tablets against the cause of cystic fibrosis, a disease that you inherit and that harms the lungs. In Europe the name is Kaftrio.",
+   "how": "Three substances help a damaged protein to reach its place in the cell and to work.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Cystic Fibrosis News Today gives nearly 40,000 people in the United States and more than 57,000 in the European register, which fits.",
+    "ref": 26
+   },
+   "icon": "flask",
+   "size": {
+    "value": 10312700000,
+    "unit": "USD/year",
+    "measure": "Sales of Trikafta and Kaftrio",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 97000,
+     "unit": "people",
+     "measure": "People with the disease in the United States, Europe, Australia and Canada, about",
+     "asOf": "2025-12",
+     "basis": "reported",
+     "ref": 0
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    0,
+    23,
+    26
+   ]
+  },
+  {
+   "id": "alyftrek",
+   "name": "Alyftrek",
+   "layer": "product",
+   "what": "A newer medicine against cystic fibrosis. Patients take it one time a day.",
+   "how": null,
+   "icon": "flask",
+   "size": {
+    "value": 837800000,
+    "unit": "USD/year",
+    "measure": "Sales of Alyftrek",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "trikafta",
+     "why": "treats the same disease"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "casgevy",
+   "name": "Casgevy",
+   "layer": "product",
+   "what": "A gene therapy for two blood diseases: sickle cell disease and beta thalassemia. It uses the own cells of the patient.",
+   "how": "Lonza makes it in Geleen in the Netherlands and plans to make it in Portsmouth too.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Wikipedia, with the FDA as source, also says that Casgevy treats both diseases. It was the first CRISPR medicine that the FDA approved.",
+    "ref": 24
+   },
+   "icon": "flask",
+   "size": {
+    "value": 64,
+    "unit": "patients",
+    "measure": "Patients who received the edited cells",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 115800000,
+     "unit": "USD/year",
+     "measure": "Sales of Casgevy",
+     "asOf": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [
+    {
+     "name": "Geleen, Netherlands",
+     "lat": 50.97,
+     "lon": 5.83,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    0,
+    2,
+    13,
+    24
+   ]
+  },
+  {
+   "id": "journavx",
+   "name": "Journavx",
+   "layer": "product",
+   "what": "A tablet against strong short-term pain that is not an opioid. It blocks a channel in the nerves that carry pain.",
+   "how": null,
+   "check": {
+    "kind": "confirmed",
+    "text": "The FDA calls it the first medicine of a new class of pain medicines that are not opioids.",
+    "ref": 25
+   },
+   "icon": "flask",
+   "size": {
+    "value": 59600000,
+    "unit": "USD/year",
+    "measure": "Sales of Journavx",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 550000,
+     "unit": "prescriptions",
+     "measure": "Prescriptions from March to December, more than",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 0
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    0,
+    2,
+    25,
+    23
+   ]
+  },
+  {
+   "id": "zimislecel",
+   "name": "Zimislecel",
+   "layer": "product",
+   "what": "A therapy in trials for type 1 diabetes. It gives the patient new cells that make insulin.",
+   "how": "Doctors put the cells into a vein of the liver one time. Vertex paused the last doses of the trial and studies its production first, as its annual report tells.",
+   "icon": "flask",
+   "size": {
+    "value": 800000000,
+    "unit": "cells",
+    "measure": "Cells in one full dose",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 15
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    0,
+    15
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "microsoft",
+   "kind": "buys",
+   "what": "Azure for an assistant that searches company knowledge",
+   "asOf": "2026",
+   "ref": 20
+  },
+  {
+   "to": "Lonza",
+   "kind": "buys",
+   "what": "Production of Casgevy and operation of the plant for diabetes cells",
+   "asOf": "2024-09",
+   "ref": 13
+  },
+  {
+   "to": "RoslinCT",
+   "kind": "buys",
+   "what": "Production of Casgevy",
+   "asOf": "2024-09",
+   "ref": 13
+  },
+  {
+   "to": "CRISPR Therapeutics",
+   "kind": "builds-with",
+   "what": "Casgevy, the gene therapy for blood diseases",
+   "asOf": "2026-02",
+   "ref": 0
+  },
+  {
+   "to": "TreeFrog Therapeutics",
+   "kind": "builds-with",
+   "what": "A way to grow many cells for diabetes therapies",
+   "asOf": "2024-04",
+   "ref": 14
+  },
+  {
+   "to": "Moderna",
+   "kind": "builds-with",
+   "what": "An mRNA medicine for cystic fibrosis that patients breathe in",
+   "asOf": "2026-02",
+   "ref": 0
+  },
+  {
+   "to": "Entrada Therapeutics",
+   "kind": "builds-with",
+   "what": "A medicine for a muscle disease",
+   "asOf": "2026-02",
+   "ref": 0
+  },
+  {
+   "to": "GEA",
+   "kind": "buys",
+   "what": "The continuous tablet line ConsiGma",
+   "asOf": "undated",
+   "ref": 6
+  },
+  {
+   "to": "McKesson",
+   "kind": "supplies",
+   "what": "Medicines for distribution, 22% of gross product revenue",
+   "asOf": "FY2025",
+   "ref": 0
+  },
+  {
+   "to": "Accredo",
+   "kind": "supplies",
+   "what": "Medicines for a special pharmacy, 12% of gross product revenue",
+   "asOf": "FY2025",
+   "ref": 0
+  },
+  {
+   "to": "Zai Lab",
+   "kind": "builds-with",
+   "what": "The kidney medicine povetacicept for China and Singapore",
+   "asOf": "2026-02",
+   "ref": 0
+  },
+  {
+   "to": "Ono Pharmaceutical",
+   "kind": "builds-with",
+   "what": "The kidney medicine povetacicept for Japan and South Korea",
+   "asOf": "2026-02",
+   "ref": 0
+  }
+ ],
+ "refs": [
+  {
+   "title": "2025 Annual Report, Form 10-K",
+   "publisher": "Vertex Pharmaceuticals",
+   "url": "https://investors.vrtx.com/static-files/ee741e5e-ad45-499b-9e61-e239f34ec3b7",
+   "kind": "filing",
+   "date": "2026-02",
+   "supports": "Address of the head office, money figures, employees, buildings, products, customers and partners",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Vertex building in Boston (way 292809743)",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/292809743",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the head office building",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Vertex reports fourth quarter and full year 2025 financial results",
+   "publisher": "Vertex Pharmaceuticals",
+   "url": "https://investors.vrtx.com/news-releases/news-release-details/vertex-reports-fourth-quarter-and-full-year-2025-financial",
+   "kind": "press",
+   "date": "2026-02",
+   "supports": "Sales of Casgevy and Journavx and number of treated patients",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "2025 Data Summary",
+   "publisher": "Vertex Pharmaceuticals",
+   "url": "https://www.vrtx.com/sites/default/files/2025-Vertex-Data-Summary.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Renewable part of the energy",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "2025 Corporate Responsibility Report",
+   "publisher": "Vertex Pharmaceuticals",
+   "url": "https://www.vrtx.com/sites/default/files/2025_Vertex_Corporate_Responsibility_Report.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Renewable power for the sites and plan of the second Leiden building",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "2025 reported energy and water metrics (BERDO)",
+   "publisher": "City of Boston",
+   "url": "https://data.boston.gov/dataset/b09a8b71-274b-4365-9ce6-49b8b44602ef/resource/911db0b1-437f-43ba-86bb-860cc1cd9319/download/2025-reported-energy-and-water-metrics.xlsx",
+   "kind": "docs",
+   "date": "2025",
+   "supports": "Electricity, gas and floor area of each large building in Boston in 2024",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Vertex: continuous manufacturing with ConsiGma",
+   "publisher": "GEA",
+   "url": "https://www.gea.com/en/customer-cases/vertex-case-study/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Steps of the tablet line and its sensors",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Continuous manufacture of tablets",
+   "publisher": "GMP Journal",
+   "url": "https://www.gmp-journal.com/current-articles/details/conti-manufacturing-the-continuous-manufacture-of-tablets.html",
+   "kind": "press",
+   "date": "2018-01",
+   "supports": "Time from powder to coated tablet",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Vertex opens expanded research site in San Diego",
+   "publisher": "Vertex Pharmaceuticals",
+   "url": "https://investors.vrtx.com/news-releases/news-release-details/vertex-opens-expanded-research-site-san-diego",
+   "kind": "press",
+   "date": "2018-06",
+   "supports": "Work of the San Diego site",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Vertex Pharmaceuticals San Diego Research Center",
+   "publisher": "BNBuilders",
+   "url": "https://www.bnbuilders.com/projects/vertex-pharmaceuticals-san-diego-research-center",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Size of the data center and compound store in San Diego",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Cell and genetic therapies overview",
+   "publisher": "Vertex Pharmaceuticals",
+   "url": "https://www.vrtx.com/sites/default/files/VCGT-Overview.pdf",
+   "kind": "report",
+   "date": "2024-10",
+   "supports": "Laboratories in Boston, Providence and Cambridge",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Our locations",
+   "publisher": "Vertex Pharmaceuticals",
+   "url": "https://www.vrtx.com/our-company/our-locations/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "List of research sites",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Lonza will build a plant in Portsmouth with Vertex",
+   "publisher": "Lonza",
+   "url": "https://www.lonza.com/news/2023-06-26-13-30",
+   "kind": "press",
+   "date": "2023-06",
+   "supports": "Plan of the plant for diabetes cells",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Lonza to manufacture commercial supply of Casgevy",
+   "publisher": "BioPharm International",
+   "url": "https://www.biopharminternational.com/view/lonza-to-manufacture-commercial-supply-of-vertex-s-sickle-cell-disease-gene-edited-cell-therapy-casgevy",
+   "kind": "press",
+   "date": "2024-09",
+   "supports": "Plants that make Casgevy",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Vertex and TreeFrog Therapeutics announce a licensing agreement",
+   "publisher": "Vertex Pharmaceuticals",
+   "url": "https://investors.vrtx.com/news-releases/news-release-details/vertex-and-treefrog-therapeutics-announce-licensing-agreement",
+   "kind": "press",
+   "date": "2024-04",
+   "supports": "C-Stem technology to grow cells",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Stem cell-derived, fully differentiated islets for type 1 diabetes",
+   "publisher": "New England Journal of Medicine",
+   "url": "https://www.surgery.pitt.edu/sites/default/files/Reichman%20VX-880%20NEJM%202025.pdf",
+   "kind": "paper",
+   "date": "2025",
+   "supports": "Dose and results of the trial of zimislecel",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "The first non-opioid painkiller",
+   "publisher": "Works in Progress",
+   "url": "https://worksinprogress.co/issue/the-first-non-opioid-painkiller/",
+   "kind": "press",
+   "date": "2025",
+   "supports": "How E-VIPR tests compounds",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Rescue of CF airway epithelial cell function by VX-770",
+   "publisher": "Vertex scientists, PNAS",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2773991/",
+   "kind": "paper",
+   "date": "2009",
+   "supports": "Number of compounds in the first search",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "CryoEM research scientist position at Vertex",
+   "publisher": "CCP4 bulletin board",
+   "url": "https://www.mail-archive.com/ccp4bb@jiscmail.ac.uk/msg49177.html",
+   "kind": "docs",
+   "date": "2020-05",
+   "supports": "Electron microscope work in San Diego",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Senior Principal AI Platform Engineer, Data and AI Platform",
+   "publisher": "Vertex, on the MA AI Hub job board",
+   "url": "https://jobs.aihub.masstech.org/companies/vertex-pharmaceuticals/jobs/70438968-senior-principal-ai-platform-engineer-data-ai-platform",
+   "kind": "docs",
+   "date": "2026-03",
+   "supports": "Work of the data and AI platform team",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Microsoft named a Leader in integration platforms",
+   "publisher": "Microsoft Azure",
+   "url": "https://azure.microsoft.com/en-us/blog/microsoft-named-a-leader-in-2026-gartner-magic-quadrant-for-integration-platform-as-a-service/",
+   "kind": "blog",
+   "date": "2026",
+   "supports": "Assistant that answers questions from many company systems",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Topping out of Leiden Center II",
+   "publisher": "Related Beal",
+   "url": "https://www.related.com/press-releases/2025-06-10/related-beal-celebrates-topping-out-leiden-center-ii-innovation-square",
+   "kind": "press",
+   "date": "2025-06",
+   "supports": "State of the second Leiden building",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "2025 Impact Awards: Vertex Pharmaceuticals",
+   "publisher": "Mass Save",
+   "url": "https://www.masssave.com/Mass-Save-Impact-Awards/2025-vertex-pharmaceuticals",
+   "kind": "docs",
+   "date": "2025",
+   "supports": "Heat pumps and solar panels of the second Leiden building",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Vertex Pharmaceuticals",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Vertex_Pharmaceuticals",
+   "kind": "encyclopedia",
+   "date": "2026-12",
+   "supports": "Head office in Boston, site in San Diego, and the medicines Kalydeco, Trikafta and Journavx",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Exagamglogene autotemcel",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Exagamglogene_autotemcel",
+   "kind": "encyclopedia",
+   "date": "2026-12",
+   "supports": "First medicine with CRISPR gene editing that the FDA approved",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "FDA approves novel non-opioid treatment for moderate to severe acute pain",
+   "publisher": "U.S. Food and Drug Administration",
+   "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-novel-non-opioid-treatment-moderate-severe-acute-pain",
+   "kind": "docs",
+   "date": "2025-01",
+   "supports": "Journavx is the first medicine of a new class",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Cystic fibrosis statistics",
+   "publisher": "Cystic Fibrosis News Today",
+   "url": "https://cysticfibrosisnewstoday.com/cystic-fibrosis-statistics/",
+   "kind": "press",
+   "date": "2026-12",
+   "supports": "Number of people with cystic fibrosis in the United States and in the European register",
+   "opened": "2026-12-26"
+  }
+ ],
+ "gaps": [
+  "Vertex publishes only the renewable part of its energy, not the electricity use of the whole company. The figure here is our estimate.",
+  "The company does not tell which cloud regions it uses, how many GPUs it has, or what its data centers use.",
+  "A job post names Snowflake and Databricks as useful knowledge, but it does not prove which of them runs the data platform.",
+  "The numbers for the energy of the Boston buildings come from the city list for 2024.",
+  "The facts about the tablet line are from 2018 or have no date, so the line can be different today."
+ ]
+}

@@ -1,0 +1,154 @@
+{
+ "id": "cryostat",
+ "asOf": "2026-12-26",
+ "parts": {
+  "Support frame": {
+   "why": "A quantum chip works best without any disturbance. A heavy and stiff structure also takes up vibrations.",
+   "ref": 0,
+   "fact": {
+    "text": "A very large refrigerator that IBM finished in 2022 weighs 6.7 metric tons. It is a study for bigger machines.",
+    "ref": 0
+   }
+  },
+  "Vacuum can": {
+   "why": "Gas carries heat from the warm wall to the cold parts. With almost no gas left, that way is closed.",
+   "ref": 1,
+   "fact": {
+    "text": "In a large model from IBM the outer can opens to the side like a clam, so nobody has to lift it off.",
+    "ref": 0
+   }
+  },
+  "Radiation shields": {
+   "why": "Heat also crosses a vacuum, as radiation. Each shield stops the radiation from the warmer one outside it.",
+   "ref": 1,
+   "fact": {
+    "text": "The cold metal helps the vacuum: leftover gas freezes to it, so the surface works like a pump.",
+    "ref": 1
+   }
+  },
+  "Pulse tube cooler": {
+   "why": "It brings the two upper plates to about 50 and 4 kelvin. Older refrigerators needed liquid nitrogen and liquid helium for that.",
+   "ref": 0,
+   "fact": {
+    "text": "It has no moving parts at its cold end. Only pulses of gas move there.",
+    "ref": 2
+   }
+  },
+  "Top plate": {
+   "why": "Cables and helium enter through ports in this plate. The pumps that drive the helium around stand outside, at room temperature.",
+   "ref": 3,
+   "fact": {
+    "text": "After one push of a button, the machine takes about 24 hours to cool from room temperature to 0.01 kelvin.",
+    "ref": 4
+   }
+  },
+  "50-kelvin plate": {
+   "why": "Every cable carries heat down with it. This plate catches the largest part before it gets further.",
+   "ref": 1,
+   "fact": {
+    "text": "The name is only a round number. In one laboratory this plate reached 35 kelvin.",
+    "ref": 1
+   }
+  },
+  "4-kelvin plate": {
+   "why": "From here down, some of the wires are superconductors. They carry current without loss but lead very little heat.",
+   "ref": 1,
+   "fact": {
+    "text": "This plate can take away 1.5 watts of heat. The lowest plate manages about 19 millionths of a watt.",
+    "ref": 1
+   }
+  },
+  "Colder plates": {
+   "why": "The chip needs less than 0.015 kelvin. Warmth would break the state of the qubits, so the last steps matter most.",
+   "ref": 5,
+   "fact": {
+    "text": "In one laboratory the lowest plate reached 0.006 kelvin.",
+    "ref": 1
+   }
+  },
+  "Dilution unit": {
+   "why": "Helium-3 takes up heat when it passes into helium-4. That is the cooling power in the coldest chamber.",
+   "ref": 3,
+   "fact": {
+    "text": "The first refrigerator of this kind ran in Leiden in 1964. The idea is from the early 1950s.",
+    "ref": 3
+   }
+  },
+  "Microwave lines": {
+   "why": "Small attenuators at the plates weaken the signal and the noise from the warm room with it, together about a million times.",
+   "ref": 1,
+   "fact": {
+    "text": "The signals that turn the qubits swing 4 to 6 billion times in a second.",
+    "ref": 1
+   },
+   "tech": "coaxial-cable"
+  },
+  "Qubit chip package": {
+   "why": "The qubits are small circuits on this chip. Microwave pulses change their state and read it out.",
+   "ref": 6,
+   "fact": {
+    "text": "The chip itself is not much bigger than the one in a laptop. The machine around it is as large as a car.",
+    "ref": 6
+   },
+   "tech": "quantum-computer"
+  },
+  "Magnetic shield": {
+   "why": "Alloys such as mu-metal do not block a magnetic field. They offer it an easier way around the space inside.",
+   "ref": 7,
+   "fact": {
+    "text": "A box of five layers of mu-metal makes the magnetic field of the Earth about 1,500 times weaker inside.",
+    "ref": 7
+   }
+  }
+ },
+ "refs": [
+  {
+   "title": "Goldeneye, a concept for a very large dilution refrigerator",
+   "publisher": "IBM",
+   "url": "https://www.ibm.com/quantum/blog/goldeneye-cryogenic-concept-system",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Engineering cryogenic setups for 100-qubit scale superconducting circuit systems",
+   "publisher": "arXiv",
+   "url": "https://arxiv.org/pdf/1806.07862",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Pulse tube refrigerator",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pulse_tube_refrigerator",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Dilution refrigerator",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dilution_refrigerator",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "LD dilution refrigerator measurement system",
+   "publisher": "Bluefors",
+   "url": "https://bluefors.com/products/dilution-refrigerator-measurement-systems/ld-dilution-refrigerator-measurement-system/",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Superconducting quantum computing",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Superconducting_quantum_computing",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "What is quantum computing?",
+   "publisher": "IBM",
+   "url": "https://www.ibm.com/think/topics/quantum-computing",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Mu-metal",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mu-metal",
+   "read": "2026-12-26"
+  }
+ ]
+}

@@ -1,8 +1,8 @@
-// Flat vector: six spot colours and no gradients, from the record sleeves, club flyers and racing games of the mid 1990s.
+// Flat: six spot colours and no gradients, from the record sleeves, club flyers and racing games of the mid 1990s.
 // The page is the same orange at a fifth of its strength, so text stays easy to read, and the full orange is an ink of the drawing.
 // Colour does the drawing. A line appears only where two fields of the same colour meet.
 export default {
-  id: 'flyer', name: 'Flat vector', scheme: 'light', note: 'Six flat colours and hard edges, from techno record sleeves and club flyers of the mid 1990s',
+  id: 'flyer', name: 'Flat', scheme: 'light', note: 'Six flat colours and hard edges, from techno record sleeves and club flyers of the mid 1990s',
   ownEdges: true,
   css: { paper: '#e6ddd8', ink: '#0c0b1c', soft: '#4f433e', signal: '#1b1f9e', bad: '#ff5000', font: 'Archivo, system-ui, sans-serif', label: 'Archivo, system-ui, sans-serif', 'label-size': '14px', display: 'Michroma, Archivo, sans-serif', 'head-weight': 400 },
   // aoRadius sets the length of the drop shadow here: it is a world size that fits each scene.

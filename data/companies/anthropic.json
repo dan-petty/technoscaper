@@ -2,6 +2,12 @@
  "id": "anthropic",
  "name": "Anthropic",
  "ticker": "ANT",
+ "self": [
+  "Anthropic",
+  "GitHub",
+  "Hugging Face"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Anthropic",
  "asOf": "2026-12-24",
  "hq": {
   "name": "Anthropic main office",
@@ -13,7 +19,7 @@
  },
  "summary": "Anthropic makes the Claude AI models and sells them by use and by subscription; they run on chips from Amazon, Google, NVIDIA and AMD, mostly in data centers of other companies.",
  "quirk": {
-  "text": "Researchers found the pattern for the Golden Gate Bridge inside a Claude model. When they made it stronger, the model said that it was the bridge.",
+  "text": "Researchers of Anthropic found the pattern for the Golden Gate Bridge inside a Claude model. When they made it stronger, the model said that it was the bridge.",
   "ref": 28
  },
  "figures": {
@@ -61,6 +67,11 @@
    "layer": "energy",
    "what": "The large compute deals are counted in gigawatts of electric power, not in servers.",
    "how": "The deal of April 2026 with Amazon covers up to 5 GW. A deal with Google and Broadcom covers 5 GW more, and this part starts in 2027.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Epoch AI estimates 1,037 MW of computing power at the Amazon site for Anthropic in Indiana in December 2026. The larger amounts are contracts, not machines in use.",
+    "ref": 34
+   },
    "icon": "transformer",
    "size": {
     "value": 5,
@@ -103,6 +114,10 @@
    "layer": "energy",
    "what": "Electricity for the data centers that Anthropic leases for itself. The company does not publish how much it uses.",
    "how": "Some sites connect to the grid. Some planned sites make power on site from natural gas, and Anthropic pays for the fuel. Anthropic promises to pay for grid upgrades and to cut its use at peak times.",
+   "check": {
+    "kind": "claim",
+    "text": "This is a promise of Anthropic. We know of no independent check of the payments."
+   },
    "icon": "generator",
    "size": null,
    "more": [
@@ -151,6 +166,10 @@
    "layer": "network",
    "what": "Customers can also reach Claude through the clouds of Amazon, Google and Microsoft.",
    "how": "The routes include Amazon Bedrock, Google Cloud and Microsoft Foundry. Not every feature is available on each route.",
+   "check": {
+    "kind": "claim",
+    "text": "The number of customers is from Anthropic and Amazon. We know of no independent count."
+   },
    "icon": "cloud",
    "size": {
     "value": 100000,
@@ -294,6 +313,10 @@
    "layer": "sites",
    "what": "A group of Amazon data centers in the United States that trains and runs Claude.",
    "how": "Four servers with 16 Trainium2 chips each form one UltraServer, with direct links between the 64 chips. Many UltraServers then form one cluster across several data centers.",
+   "check": {
+    "kind": "claim",
+    "text": "The number of chips is from Amazon and Anthropic. Epoch AI estimates the power of one site from satellite images, but we know of no independent count of chips."
+   },
    "icon": "datahall",
    "size": {
     "value": 500000,
@@ -317,7 +340,8 @@
    ],
    "status": null,
    "refs": [
-    13
+    13,
+    34
    ]
   },
   {
@@ -326,6 +350,10 @@
    "layer": "sites",
    "what": "A SpaceX data center in Memphis. Anthropic rents all of its compute.",
    "how": "Either side can end the contract with 90 days of notice after a first fixed period.",
+   "check": {
+    "kind": "claim",
+    "text": "The number of GPUs and the power are from Anthropic and SpaceX, the owner. We know of no independent count."
+   },
    "icon": "datahall",
    "size": {
     "value": 220000,
@@ -372,6 +400,10 @@
    "layer": "hardware",
    "what": "AI chips that Amazon designs. Anthropic calls Amazon its main training and cloud partner.",
    "how": "Anthropic can influence the design of later Trainium chips. If it spends less than it promised, it pays the difference.",
+   "check": {
+    "kind": "claim",
+    "text": "The number of chips is from Anthropic and Amazon. We know of no independent count."
+   },
    "icon": "chip",
    "size": {
     "value": 110000000000,
@@ -405,6 +437,10 @@
    "layer": "hardware",
    "what": "AI chips from Google that Anthropic uses in Google Cloud.",
    "how": "The contract has a minimum that Anthropic must pay, used or not. Anthropic also agreed to take more TPU compute for 2028 to 2031, without a fixed amount.",
+   "check": {
+    "kind": "claim",
+    "text": "Up to 1 million chips is a plan of October 2025. We know of no independent count of the chips in use."
+   },
    "icon": "chip",
    "size": {
     "value": 121300000000,
@@ -624,6 +660,10 @@
    "layer": "platform",
    "what": "A store for the start of a long prompt that comes back again and again.",
    "how": "The API looks for a prompt start that it has already processed and continues from there. An entry lives for 5 minutes or for 1 hour.",
+   "check": {
+    "kind": "claim",
+    "text": "Anthropic compares requests with and without its cache. We know of no independent test of the 97% and the 60%."
+   },
    "icon": "drive",
    "size": {
     "value": 97,
@@ -657,6 +697,10 @@
    "layer": "platform",
    "what": "An open standard that connects AI programs to tools and data. Anthropic gave it to the Linux Foundation in December 2025.",
    "how": "A program sends JSON-RPC messages to a server, and the server offers tools, data and prompts. In the version of July 2026, each request stands alone.",
+   "check": {
+    "kind": "claim",
+    "text": "The number of servers is from Anthropic. We know of no independent count."
+   },
    "icon": "plug",
    "size": {
     "value": 10000,
@@ -717,6 +761,10 @@
    "layer": "platform",
    "what": "An open source tool that limits what the commands of an agent can touch.",
    "how": "It uses bubblewrap on Linux and Seatbelt on macOS to protect files. All network traffic goes through a proxy that only lets approved domains pass.",
+   "check": {
+    "kind": "claim",
+    "text": "The 84% is from use inside Anthropic. We know of no independent test."
+   },
    "icon": "shield",
    "size": {
     "value": 84,
@@ -810,7 +858,7 @@
    "id": "features",
    "name": "Features inside the model",
    "layer": "data",
-   "what": "Patterns inside a model that stand for one idea, such as a bridge or a bug in code. Researchers found millions of them in Claude 3 Sonnet.",
+   "what": "Patterns inside a model that stand for one idea, such as a bridge or a bug in code. Researchers of Anthropic found millions of them in Claude 3 Sonnet.",
    "how": "They can make one pattern stronger or weaker and watch how the answers change. A later study showed that Claude picks a rhyme before it writes the line.",
    "icon": "search",
    "size": null,
@@ -1063,7 +1111,7 @@
    "ref": 1
   },
   {
-   "to": "Arm",
+   "to": "arm",
    "kind": "builds-with",
    "what": "Model Hardware Standard",
    "asOf": "2026",
@@ -1078,7 +1126,7 @@
   }
  ],
  "gaps": [
-  "Anthropic publishes no figure for electricity, water or emissions.",
+  "Anthropic publishes no figure for electricity, water or emissions. We give no estimate: it rents its computers from other companies, whose figures already count that power, and it does not publish the size of its offices.",
   "The accounts have no research and development line.",
   "The filings do not name the building of the main office. 500 Howard Street comes from the office sublease in the exhibits and from press reports.",
   "The city and the size of the first own data center are not published; the map shows only the states Texas and New York.",
@@ -1394,6 +1442,15 @@
    "date": "2026-12",
    "supports": "Offices at 500 and 505 Howard; headquarters move to 300 Howard planned",
    "opened": true
+  },
+  {
+   "title": "Largest AI data centers by power capacity",
+   "publisher": "Epoch AI",
+   "url": "https://epoch.ai/graphs/largest-ai-data-centers-by-power-capacity",
+   "kind": "report",
+   "date": "2026-12",
+   "supports": "Independent estimate of the power of the Amazon data center in Indiana that serves Anthropic",
+   "opened": "2026-12-26"
   }
  ]
 }

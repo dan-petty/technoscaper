@@ -2,6 +2,12 @@
  "id": "oracle",
  "name": "Oracle",
  "ticker": "ORCL",
+ "self": [
+  "Oracle",
+  "GitHub",
+  "OpenJDK"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Oracle_Corporation",
  "asOf": "2026-12-24",
  "hq": {
   "name": "Oracle headquarters",
@@ -75,6 +81,10 @@
    "layer": "energy",
    "what": "Electricity for offices and for the public cloud. Oracle counts all of it as renewable.",
    "how": "Total energy use grew by more than two thirds in one year. The count of renewable electricity covers offices and the public cloud.",
+   "check": {
+    "kind": "claim",
+    "text": "Oracle counts all of its electricity as renewable. We know of no independent check of this count."
+   },
    "icon": "transformer",
    "size": {
     "value": 8707819,
@@ -156,6 +166,10 @@
    "layer": "energy",
    "what": "Machines that make electricity next to a data center, so the site does not wait for the grid.",
    "how": "Oracle began to design sites with turbines in 2024, added piston engines in 2025 and planned fuel cells in 2026. The site in New Mexico is planned with on-site power and grid power.",
+   "check": {
+    "kind": "claim",
+    "text": "The 100% is a goal of Oracle for 2035 and not a result."
+   },
    "icon": "generator",
    "size": null,
    "more": [
@@ -183,6 +197,10 @@
    "layer": "network",
    "what": "The network that joins the GPUs of a cluster. It runs RDMA over Ethernet, so one GPU server can read the memory of another.",
    "how": "Each network card connects to several switches, and each switch belongs to a separate plane. When one plane has a problem, traffic moves to the others. The design needs one layer of switches less than a common three-layer network.",
+   "check": {
+    "kind": "claim",
+    "text": "The bandwidth is a design value of Oracle. We know of no independent test."
+   },
    "icon": "router",
    "size": {
     "value": 3200,
@@ -356,6 +374,10 @@
    "layer": "sites",
    "what": "The places where the Oracle cloud runs. Oracle rents almost all of them.",
    "how": "Oracle does not purchase land or buildings for data centers. It spends its money on chips, memory and networks inside. New leases run for 15 to 19 years.",
+   "check": {
+    "kind": "claim",
+    "text": "The number of locations and the capacity are from Oracle. We know of no independent count."
+   },
    "icon": "datahall",
    "size": {
     "value": 181,
@@ -717,6 +739,10 @@
    "layer": "sites",
    "what": "Places where Oracle database machines stand inside AWS, Microsoft Azure or Google Cloud data centers.",
    "how": "Exadata machines stand inside the data centers of the other cloud, so the delay stays low. The customer uses the database next to the services of that cloud.",
+   "check": {
+    "kind": "claim",
+    "text": "Oracle counts these regions itself. We know of no independent count."
+   },
    "icon": "cloud",
    "size": {
     "value": 71,
@@ -757,6 +783,11 @@
    "layer": "sites",
    "what": "A data center campus in Texas for OpenAI. Oracle finished the delivery in the autumn of 2026.",
    "how": "The GPU network of the Zettascale10 design started here.",
+   "check": {
+    "kind": "confirmed",
+    "text": "From satellite images and permits, Epoch AI estimates 824 MW of computing power in December 2026. The number of GPUs is from Oracle only.",
+    "ref": 34
+   },
    "icon": "datahall",
    "size": {
     "value": 832,
@@ -802,6 +833,10 @@
    "layer": "sites",
    "what": "Four more large sites: Shackelford County in Texas, Dona Ana County in New Mexico, Saline in Michigan, and Port Washington in Wisconsin.",
    "how": "Shackelford starts in January 2027 with Vera Rubin machines. Saline starts in the summer of 2027. The sites in Wisconsin and New Mexico still need permits.",
+   "check": {
+    "kind": "claim",
+    "text": "The 5 GW are a plan of Oracle, and some sites still need permits. We know of no independent total."
+   },
    "icon": "datahall",
    "size": {
     "value": 5,
@@ -857,7 +892,11 @@
    "name": "Exadata X11M",
    "layer": "hardware",
    "what": "A rack that Oracle builds only for databases. It has database servers, storage servers and a fast network between them.",
-   "how": "The storage servers filter the rows, so less data crosses the network. A database server can read memory in a storage server directly, in as little as 14 microseconds.",
+   "how": "The storage servers filter the rows, so less data crosses the network. A database server can read memory in a storage server directly. Oracle says that this takes as little as 14 microseconds.",
+   "check": {
+    "kind": "claim",
+    "text": "The 14 microseconds are the best case that Oracle states. We know of no independent test."
+   },
    "icon": "database",
    "size": {
     "value": 2880,
@@ -907,6 +946,10 @@
    "layer": "hardware",
    "what": "The largest GPU cluster design that Oracle offers. One cluster can cross several data centers of a campus.",
    "how": "All buildings stand within a circle of two kilometers radius, because distance adds delay between GPUs.",
+   "check": {
+    "kind": "claim",
+    "text": "This is the largest size that Oracle offers, not a finished system. TechRadar notes that the figures have no independent check."
+   },
    "icon": "rack",
    "size": {
     "value": 800000,
@@ -931,7 +974,8 @@
    "status": null,
    "refs": [
     10,
-    11
+    11,
+    35
    ]
   },
   {
@@ -985,6 +1029,10 @@
    "layer": "platform",
    "what": "The public cloud: compute, storage, networks, databases and AI services. Oracle says that each region has a consistent set, but some AI models run only in some regions.",
    "how": "A customer can also get a full region in its own building. Such a region starts at three racks, and Oracle runs it.",
+   "check": {
+    "kind": "claim",
+    "text": "Oracle counts the services itself. We know of no independent count."
+   },
    "icon": "cloud",
    "size": {
     "value": 200,
@@ -1094,8 +1142,12 @@
    "id": "graalvm",
    "name": "GraalVM",
    "layer": "platform",
-   "what": "A compiler that turns programs, mostly Java, into native files. These files start fast and need fewer resources.",
+   "what": "A compiler that turns programs, mostly Java, into native files. Oracle says that these files start faster and need fewer resources.",
    "how": null,
+   "check": {
+    "kind": "claim",
+    "text": "Oracle compares native files with normal Java programs. We know of no independent test for this page."
+   },
    "icon": "function",
    "size": {
     "value": 21800,
@@ -1174,7 +1226,11 @@
    "name": "Exascale storage",
    "layer": "data",
    "what": "Software that turns the storage servers of Exadata into one shared pool.",
-   "how": "It can copy a database in a moment and with little extra space. New data goes to a new place, so the copy and the original can share old blocks.",
+   "how": "Oracle says that it can copy a database in a moment and with little extra space. New data goes to a new place, so the copy and the original can share old blocks.",
+   "check": {
+    "kind": "claim",
+    "text": "Oracle describes the quick copy in its own documents. We know of no independent test."
+   },
    "icon": "drive",
    "size": {
     "value": 462.4,
@@ -1809,6 +1865,24 @@
    "date": "2026",
    "supports": "Which AI models each region offers; availability varies by region",
    "opened": true
+  },
+  {
+   "title": "Largest AI data centers by power capacity",
+   "publisher": "Epoch AI",
+   "url": "https://epoch.ai/graphs/largest-ai-data-centers-by-power-capacity",
+   "kind": "report",
+   "date": "2026-12",
+   "supports": "Independent estimate of the power of the Abilene site",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Oracle claims to have the largest AI supercomputer in the cloud",
+   "publisher": "TechRadar",
+   "url": "https://www.techradar.com/pro/oracle-claims-to-have-the-largest-ai-supercomputer-in-the-cloud-with-16-zettaflops-of-peak-performance-800-000-nvidia-gpus",
+   "kind": "press",
+   "date": "2025-10-19",
+   "supports": "Notes that the figures for Zettascale10 have no independent check",
+   "opened": "2026-12-26"
   }
  ]
 }

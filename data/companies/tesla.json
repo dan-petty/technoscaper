@@ -2,6 +2,15 @@
  "id": "tesla",
  "name": "Tesla",
  "ticker": "TSLA",
+ "self": [
+  "Tesla",
+  "Tesla / SEC",
+  "Tesla / Hot Chips",
+  "Tesla on GitHub",
+  "Tesla developer documentation",
+  "PeeringDB, record kept by Tesla"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Tesla,_Inc.",
  "asOf": "2026-12-23",
  "hq": {
   "name": "Gigafactory Texas",
@@ -12,7 +21,7 @@
  },
  "summary": "Tesla makes cars, batteries and robots, runs a charging network and trains its driving software on its own clusters in Texas.",
  "quirk": {
-  "text": "Tesla made its own network protocol for its first Dojo supercomputer. The hardware ran it without a CPU or an operating system. A Linux version is public.",
+  "text": "Tesla made its own network protocol for its first Dojo supercomputer. Tesla says that the hardware ran it without a CPU or an operating system. A Linux version is public.",
   "ref": 15
  },
  "figures": {
@@ -23,6 +32,26 @@
    "basis": "reported",
    "ref": 1,
    "note": null
+  },
+  "electricity-total": {
+   "value": 2390000,
+   "unit": "MWh/year",
+   "period": "2025",
+   "basis": "ours",
+   "ref": 40,
+   "low": 1910000,
+   "high": 2870000,
+   "sum": [
+    "837000/.34967*.8",
+    "837000/.34967",
+    "837000/.34967*1.2"
+   ],
+   "covers": "The whole company",
+   "how": "Tesla reports 837,000 tonnes of CO2e from bought power. We divided by the average of the U.S. grid, 0.35 tonnes for each MWh. The grids in China, Germany, Texas and Nevada differ, so the range is 20% each way. All energy less the fuel gives almost the same, 2.3 TWh.",
+   "refs": [
+    40,
+    41
+   ]
   }
  },
  "components": [
@@ -31,7 +60,11 @@
    "name": "Electricity use",
    "layer": "energy",
    "what": "Electricity for the factories, offices and service sites of Tesla. The annual report gives no figure.",
-   "how": "The impact report of Tesla covers energy. It was not read for this page, so no number is given here.",
+   "how": "The impact report of Tesla was not open to our program. From the emissions of its bought power, we estimate about 2.4 TWh in 2025.",
+   "check": {
+    "kind": "claim",
+    "text": "The comparison of 2.1 times is from Tesla. We know of no independent check."
+   },
    "icon": "transformer",
    "size": null,
    "more": [
@@ -58,6 +91,10 @@
    "layer": "energy",
    "what": "Electricity that the Supercharger network put into cars in one year.",
    "how": "Tesla builds some stations next to its own solar panels and batteries. Press reports give the 2025 total from a Tesla statement. A Tesla filing gives the total for 2024.",
+   "check": {
+    "kind": "claim",
+    "text": "The press repeats a statement of Tesla. We know of no independent measurement."
+   },
    "icon": "transformer",
    "size": {
     "value": 6.7,
@@ -322,7 +359,12 @@
    "name": "Gigafactory Texas",
    "layer": "sites",
    "what": "The headquarters and a large factory. It makes Model Y, Cybertruck and Cybercab.",
-   "how": "The site covers 2,500 acres. It also holds the Cortex training clusters. Buildings for a line of Optimus robots are under construction.",
+   "how": "Tesla says that the site covers 2,500 acres. It also holds the Cortex training clusters. Buildings for a line of Optimus robots are under construction.",
+   "check": {
+    "kind": "differs",
+    "text": "Tesla gives 2,500 acres of land. Wikipedia gives 2,100 acres, from reports on the first purchase in 2020. The capacities are values of Tesla.",
+    "ref": 38
+   },
    "icon": "factory",
    "size": {
     "value": 625000,
@@ -388,7 +430,8 @@
     7,
     3,
     1,
-    0
+    0,
+    38
    ]
   },
   {
@@ -397,6 +440,10 @@
    "layer": "sites",
    "what": "The car factory in California. It makes Model 3 and Model Y, and in 2026 it started to make Optimus robots.",
    "how": "Tesla removed the lines for Model S and Model X in 2026. The first Optimus lines replace them.",
+   "check": {
+    "kind": "claim",
+    "text": "Tesla states the installed capacity itself and notes that it is not the present output. We know of no independent check."
+   },
    "icon": "factory",
    "size": {
     "value": 550000,
@@ -430,6 +477,10 @@
    "layer": "sites",
    "what": "The car factory with the highest capacity. It makes Model 3 and Model Y.",
    "how": "Tesla owns the building and holds the right to use the land for 50 years.",
+   "check": {
+    "kind": "claim",
+    "text": "Tesla states the installed capacity itself and notes that it is not the present output. We know of no independent check."
+   },
    "icon": "factory",
    "size": {
     "value": 950000,
@@ -461,6 +512,10 @@
    "layer": "sites",
    "what": "The first Tesla factory in Europe, in Grünheide near Berlin. It makes Model Y.",
    "how": "Tesla is also building a plant for 4680 battery cells there.",
+   "check": {
+    "kind": "claim",
+    "text": "Tesla states the installed capacity itself and notes that it is not the present output. We know of no independent check."
+   },
    "icon": "factory",
    "size": {
     "value": 375000,
@@ -493,6 +548,10 @@
    "layer": "sites",
    "what": "The factory for Powerwall home batteries, the Semi truck and battery cells for storage.",
    "how": "A new line makes LFP cells. LFP stands for lithium iron phosphate. The first Megapacks with only these cells left the factory in the third quarter of 2026.",
+   "check": {
+    "kind": "claim",
+    "text": "Tesla states the installed capacity itself and notes that it is not the present output. We know of no independent check."
+   },
    "icon": "factory",
    "size": {
     "value": 25000,
@@ -543,6 +602,10 @@
    "layer": "sites",
    "what": "The Megapack factory in California.",
    "how": "Tesla leases the building. The capacity equals 10,000 Megapack units a year.",
+   "check": {
+    "kind": "claim",
+    "text": "Tesla states the installed capacity itself and notes that it is not the present output. We know of no independent check."
+   },
    "icon": "factory",
    "size": {
     "value": 40,
@@ -575,6 +638,10 @@
    "layer": "sites",
    "what": "The Megapack factory in China.",
    "how": "Tesla owns the building and holds the right to use the land for 50 years.",
+   "check": {
+    "kind": "claim",
+    "text": "Tesla states the installed capacity itself and notes that it is not the present output. We know of no independent check."
+   },
    "icon": "factory",
    "size": {
     "value": 20,
@@ -606,6 +673,10 @@
    "layer": "sites",
    "what": "The newest and largest Megapack factory. It is near Houston, and Tesla now also calls it Megafactory Texas.",
    "how": "It started production in the third quarter of 2026. Tesla notes that installed capacity is not the same as present output.",
+   "check": {
+    "kind": "claim",
+    "text": "Tesla states the installed capacity itself and notes that it is not the present output. We know of no independent check."
+   },
    "icon": "factory",
    "size": {
     "value": 50,
@@ -636,7 +707,11 @@
    "name": "Gigafactory New York",
    "layer": "sites",
    "what": "The factory for Supercharger cabinets and solar panels, in Buffalo.",
-   "how": "Tesla leases the building. The V4 cabinet from this factory serves twice as many stalls as the older cabinet. Tesla gives no capacity figure.",
+   "how": "Tesla leases the building. Tesla says that the V4 cabinet from this factory serves twice as many stalls as the older cabinet. Tesla gives no capacity figure.",
+   "check": {
+    "kind": "claim",
+    "text": "Tesla compares the cabinet with its own older one. We know of no independent test."
+   },
    "icon": "factory",
    "size": null,
    "more": [],
@@ -661,6 +736,10 @@
    "layer": "sites",
    "what": "A plant in Texas that refines lithium for batteries.",
    "how": "It started in January 2026. The capacity is what Tesla expects after the start-up phase.",
+   "check": {
+    "kind": "claim",
+    "text": "The capacity is what Tesla expects. We know of no independent report of the present output."
+   },
    "icon": "factory",
    "size": {
     "value": 30,
@@ -827,6 +906,10 @@
    "layer": "hardware",
    "what": "A battery for homes. Many Powerwalls together can support the grid as a virtual power plant.",
    "how": "Tesla software controls the batteries as a group. In 2025 the group helped in more than 89,000 grid events.",
+   "check": {
+    "kind": "claim",
+    "text": "Tesla counts the units and the grid events itself. We know of no independent count."
+   },
    "icon": "generator",
    "size": {
     "value": 1000000,
@@ -900,6 +983,10 @@
    "layer": "hardware",
    "what": "The next inference chip that Tesla designed. It is not in volume production yet.",
    "how": "Tesla completed the design in April 2026. Managers named the second quarter of 2027 as the target for volume production, and Optimus should get the chip before the cars. Tesla works with Samsung on chips and builds its own chip plant in Austin.",
+   "check": {
+    "kind": "claim",
+    "text": "These are targets of Tesla against its own older chip. The chip is not in volume production, so no independent test exists."
+   },
    "icon": "chip",
    "size": null,
    "more": [
@@ -1166,6 +1253,10 @@
    "layer": "data",
    "what": "The first AI training cluster at Gigafactory Texas. It trains the driving software.",
    "how": "Tesla reports the size in MW since the second quarter of 2026. Before that, it reported more than 100,000 GPUs, counted as NVIDIA H100.",
+   "check": {
+    "kind": "claim",
+    "text": "The power and the number of GPUs are from Tesla. We know of no independent estimate."
+   },
    "icon": "rack",
    "size": {
     "value": 105,
@@ -1212,6 +1303,10 @@
    "layer": "data",
    "what": "The second AI training cluster at Gigafactory Texas. It works for the cars and for the Optimus robot.",
    "how": "It started its first training jobs in early 2026. Tesla plans 400 MW of training power for all clusters at the end of 2026.",
+   "check": {
+    "kind": "claim",
+    "text": "The power and the number of GPUs are from Tesla. We know of no independent estimate."
+   },
    "icon": "rack",
    "size": {
     "value": 120,
@@ -1315,6 +1410,10 @@
    "layer": "data",
    "what": "The AI model that drives the car, and the driving data from the fleet that trains it.",
    "how": "Tesla calls it an end-to-end model and trains it on drives of customers and of Robotaxis. In late 2026 Tesla started to give version 15 to customers. The size of the model is not public.",
+   "check": {
+    "kind": "claim",
+    "text": "The amount of driving time is from Tesla. We know of no independent check."
+   },
    "icon": "model",
    "size": null,
    "more": [
@@ -1355,6 +1454,10 @@
    "layer": "product",
    "what": "Driver assistance that steers, brakes and follows a route. The driver must watch the road at all times.",
    "how": "The model runs on the computer in the car. The count includes owners who paid once and owners who pay each month.",
+   "check": {
+    "kind": "claim",
+    "text": "Tesla counts the subscriptions itself. We know of no independent count."
+   },
    "icon": "car",
    "size": {
     "value": 1740000,
@@ -1388,6 +1491,10 @@
    "layer": "product",
    "what": "A taxi service that people order in an app. It runs in nine areas in California, Texas and Florida.",
    "how": "Cybercab and Model Y drive in Austin, Dallas and Miami, and Model Y drives in the other areas. In the San Francisco Bay Area a driver sits in the car. Las Vegas, Phoenix and Jacksonville come next.",
+   "check": {
+    "kind": "claim",
+    "text": "Tesla counts the miles itself. The site TeslAnt counted 66 crash reports of these cars in the data of the US safety regulator in December 2026."
+   },
    "icon": "map",
    "size": {
     "value": 9,
@@ -1481,7 +1588,8 @@
    "refs": [
     33,
     3,
-    4
+    4,
+    39
    ]
   },
   {
@@ -2002,11 +2110,47 @@
    "date": "2026-04",
    "supports": "Intel joined the Terafab project with SpaceX, xAI and Tesla",
    "opened": true
+  },
+  {
+   "title": "Gigafactory Texas",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gigafactory_Texas",
+   "kind": "encyclopedia",
+   "date": "2026",
+   "supports": "Land area of the site",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Tesla Robotaxi crash reports to NHTSA, December 2026",
+   "publisher": "TeslAnt",
+   "url": "https://teslant.com/en/news/tesla-robotaxi-nhtsa-15-driverless-crashes-october-november-airbag-2026-12",
+   "kind": "press",
+   "date": "2026-12-17",
+   "supports": "Count of crash reports in the data of the US safety regulator",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Carbon footprint of a Tesla",
+   "publisher": "GreenCalculus",
+   "url": "https://greencalculus.com/guides/carbon-footprint-of-tesla/",
+   "kind": "press",
+   "date": "2026",
+   "supports": "Copy of the emissions table in the Tesla impact report for 2025, pages 191 and 192",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "eGRID2023 summary tables",
+   "publisher": "U.S. EPA",
+   "url": "https://www.epa.gov/system/files/documents/2025-06/summary_tables_rev2.pdf",
+   "kind": "docs",
+   "date": "2025-06",
+   "supports": "Average emissions of the U.S. power grid: 770.9 pounds of CO2e for each MWh, which is 0.34967 tonnes",
+   "opened": "2026-12-26"
   }
  ],
  "gaps": [
   "Tesla has no official public status page for its app, cars, chargers or Fleet API, so no part has a status link.",
-  "The electricity use of Tesla is not in its filings; the impact report was not available to automated readers.",
+  "The electricity use of Tesla is not in its filings, and the impact report was not open to our program. The figure here is our estimate.",
   "The energy that Superchargers delivered in 2025 comes from press reports about a Tesla statement, not from a filing. A filing gives only the total for 2024.",
   "The present number of GPUs in Cortex is not public; since the second quarter of 2026 Tesla reports only MW.",
   "The place of the 40 MW of other training power is not public.",

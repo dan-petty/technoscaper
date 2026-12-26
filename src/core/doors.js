@@ -9,9 +9,11 @@ export const ABOUT = {
   geosat: 'geostationary-relay', gpssat: 'gps', leosat: 'starlink-leo', cellmast: 'cellular-4g', earthstation: 'geostationary-relay', cableship: 'submarine-fiber-cable', datahall: 'raised-floor-room', rack: 'rack-server', server: 'rack-server',
   router: 'passive-optical-network', phone: 'smartphone', towerpc: 'ibm-pc', harddisk: 'winchester-disk', modem: 'modem', manhole: 'submarine-fiber-cable', streetduct: 'optical-fiber', repeater: 'erbium-amplifier', cable: 'submarine-fiber-cable', branch: 'branching-unit',
   processor: 'microprocessor', ssd: 'nvme-ssd', optic: 'fiber-ethernet', tape: 'lto-tape', floppy: 'floppy-disk', corememory: 'core-memory', tube: 'vacuum-tube', oldcable: 'submarine-telegraph-cable',
+  booster: 'reusable-rocket', reactor: 'nuclear-power', switch: 'network-switch', robotarm: 'industrial-robot', scanner: 'euv-lithography', cryostat: 'quantum-computer', battery: 'lithium-ion-battery', accelerator: 'gpu-server', memory: 'dram', nic: 'smart-nic',
 };
 /** The machine to take apart for a technology. */
-export const APART = { 'submarine-fiber-cable': 'cable', gps: 'gpssat', 'starlink-leo': 'leosat', 'geostationary-relay': 'geosat', modem: 'modem', 'helium-disk': 'harddisk', 'rack-server': 'server', 'cellular-4g': 'cellmast', smartphone: 'phone', 'hyperscale-hall': 'datahall', 'raised-floor-room': 'datahall', 'passive-optical-network': 'router', 'erbium-amplifier': 'repeater', 'branching-unit': 'branch', 'ibm-pc': 'towerpc', 'winchester-disk': 'harddisk', 'optical-fiber': 'streetduct', microprocessor: 'processor', 'nvme-ssd': 'ssd', 'fiber-ethernet': 'optic', 'lto-tape': 'tape', 'floppy-disk': 'floppy', 'core-memory': 'corememory', 'vacuum-tube': 'tube', 'submarine-telegraph-cable': 'oldcable' };
+export const APART = { 'submarine-fiber-cable': 'cable', gps: 'gpssat', 'starlink-leo': 'leosat', 'geostationary-relay': 'geosat', modem: 'modem', 'helium-disk': 'harddisk', 'rack-server': 'server', 'cellular-4g': 'cellmast', smartphone: 'phone', 'hyperscale-hall': 'datahall', 'raised-floor-room': 'datahall', 'passive-optical-network': 'router', 'erbium-amplifier': 'repeater', 'branching-unit': 'branch', 'ibm-pc': 'towerpc', 'winchester-disk': 'harddisk', 'optical-fiber': 'streetduct', microprocessor: 'processor', 'nvme-ssd': 'ssd', 'fiber-ethernet': 'optic', 'lto-tape': 'tape', 'floppy-disk': 'floppy', 'core-memory': 'corememory', 'vacuum-tube': 'tube', 'submarine-telegraph-cable': 'oldcable',
+  'reusable-rocket': 'booster', 'nuclear-power': 'reactor', 'network-switch': 'switch', 'industrial-robot': 'robotarm', 'euv-lithography': 'scanner', 'quantum-computer': 'cryostat', 'lithium-ion-battery': 'battery', 'gpu-server': 'accelerator', 'high-bandwidth-memory': 'accelerator', dram: 'memory', 'smart-nic': 'nic' };
 /** Parts of the machines, by their names. */
 export const PARTS = {
   geosat: { 'Solar wing': 'tech:solar-cell' },
@@ -21,9 +23,10 @@ export const PARTS = {
   cellmast: { ...all(['Panel antenna', 'Radio unit', 'Equipment cabinet'], 'tech:cellular-4g'), 'Antenna elements': 'tech:cellular-5g', 'Microwave dish': 'tech:microwave-relay' },
   cableship: { ...all(['Cable tanks', 'Linear cable engine', 'Drum engine'], 'assembly:cable'), 'Sea plough': 'tech:submarine-fiber-cable' },
   datahall: { ...all(['Rack row A', 'Rack row B'], 'assembly:rack'), 'Raised floor': 'tech:raised-floor-room', 'Cooling units': 'assembly:chiller', 'Cable trays': 'tech:fiber-ethernet' },
-  rack: { ...all(['1U servers', '2U servers'], 'assembly:server'), 'Network switches': 'assembly:optic', UPS: 'tech:battery-ups', 'Cable bundle': 'tech:twisted-pair-ethernet' },
-  server: { ...all(['Drive cage', 'Hot-swap drive'], 'assembly:harddisk'), Mainboard: 'assembly:processor-socket', Processors: 'assembly:processor', 'Network cards': 'assembly:optic' },
+  rack: { '1U servers': 'tech:rack-server', '2U servers': 'assembly:server', 'Network switches': 'assembly:switch', UPS: 'tech:battery-ups', 'Cable bundle': 'tech:twisted-pair-ethernet' },
+  server: { ...all(['Drive cage', 'Hot-swap drive'], 'assembly:harddisk'), Mainboard: 'assembly:processor-socket', Processors: 'assembly:processor', 'Network cards': 'assembly:nic' },
   router: { Antennas: 'tech:wifi', 'Router board': 'tech:router', 'Network cable': 'tech:twisted-pair-ethernet', ...all(['Optical module', 'Terminal board'], 'tech:passive-optical-network'), 'Fiber plug': 'tech:optical-fiber' },
+  switch: { 'Optical modules': 'assembly:optic', 'Control computer': 'assembly:processor', Chassis: 'assembly:rack' }, nic: { 'Optical modules': 'assembly:optic', Slot: 'assembly:server' }, memory: { Slot: 'assembly:server' }, accelerator: { Baseboard: 'assembly:server' },
   phone: { 'Main board': 'assembly:processor' },
   towerpc: { 'CD-ROM drive': 'tech:optical-disc', 'Floppy drive': 'assembly:floppy', Mainboard: 'assembly:processor', ...all(['Picture tube', 'Monitor case'], 'assembly:tube') },
   harddisk: all(['Top platter', 'Middle platter', 'Bottom platter', 'Head stack'], 'tech:winchester-disk'),
@@ -48,8 +51,8 @@ export const into = (id, name, note) => go(PARTS[id]?.[name] || (note?.tech && `
 export const SITE = { datacentre: 'assembly:datahall', exchange: 'assembly:router', substation: 'assembly:transformer', mast: 'assembly:cellmast', cell_mast: 'assembly:cellmast', cable_landing: 'assembly:cable', dish: 'assembly:earthstation', earth_station: 'assembly:earthstation', fab: 'tech:microprocessor', power_plant: 'assembly:generator' };
 /** The machine that the sign of a company part shows, by the sign. A list has the words that must be in the text of the part, because one sign stands for several things: the first match counts, and no match means no machine. */
 export const INSIDE = {
-  datahall: 'datahall', rack: 'rack', server: 'server', router: 'rack-network-switches', transformer: 'transformer', satellite: 'leosat', chip: 'processor', phone: 'phone', mast: 'cellmast',
-  cable: [[/subsea|submarine|sea floor|\bPacific\b/i, 'cable'], [/optical/i, 'optic'], [/\bfiber/i, 'streetduct']], drive: [[/flash drive|solid-state/i, 'ssd'], [/./, 'harddisk']], generator: [[/\bma(ke|de)s? .*electricity|\bturbines?\b/i, 'generator']], dish: [[/\bsites\b/i, 'earthstation']],
+  datahall: 'datahall', rack: 'rack', server: [[/^.{0,30}memory module/i, 'memory'], [/./, 'server']], wafer: [[/\bEUV\b|High NA/, 'scanner'], [/\bDRAM\b/, 'memory']], router: [[/network cards?|infrastructure processors?/i, 'nic'], [/./, 'switch']], transformer: 'transformer', satellite: 'leosat', chip: [[/^[\w ]*\bCPUs?\b/, 'processor'], [/\bGPUs?\b|AI (chip|accelerator)s\b|\bTPU/i, 'accelerator'], [/\bHBM/, 'accelerator'], [/\bDRAM\b|memory modules?/i, 'memory'], [/network cards?|\bDPU/i, 'nic'], [/./, 'processor']], robot: [[/\brobots\b|service robot/i, 'robotarm']], rocket: [[/\bFalcon\b/, 'booster']], plug: [[/\bbatter(y|ies)\b/i, 'battery'], [/Ethernet adapters|network cards?/i, 'nic']], flask: [[/^.{0,40}quantum computer/i, 'cryostat']],  phone: 'phone', mast: 'cellmast',
+  cable: [[/subsea|submarine|sea floor|\bPacific\b/i, 'cable'], [/optical/i, 'optic'], [/\bfiber/i, 'streetduct']], drive: [[/flash drive|solid-state/i, 'ssd'], [/./, 'harddisk']], generator: [[/nuclear/i, 'reactor'], [/\bbatter(y|ies)\b/i, 'battery'], [/\bma(ke|de)s? .*electricity|\bturbines?\b/i, 'generator']], dish: [[/\bsites\b/i, 'earthstation']],
   laser: [[/laser terminals/i, 'leosat-laser-terminal'], [/fiber|optic/i, 'optic'], [/recording head|\bdisk\b/i, 'harddisk']],
 };
 /** The machine to take apart for a part of a company, or null. part: { name, what, icon }. */
@@ -70,7 +73,7 @@ export const ORBIT = { GPS: 'tech:gps', Galileo: 'tech:gps', Geostationary: 'tec
 /** Models of a diagram, by their ids in parts/icons.js: only those that stand for one real machine or one technology. */
 export const KIND = {
   server: 'assembly:server', phone: 'assembly:phone', drive: 'assembly:harddisk', datahall: 'assembly:datahall', rack: 'assembly:rack', mast: 'assembly:cellmast', satellite: 'assembly:leosat', globe: 'world', database: 'tech:relational-database', queue: 'tech:event-log', browser: 'tech:world-wide-web', cloud: 'tech:public-cloud', model: 'tech:large-language-model', robot: 'tech:ai-agents',
-  router: 'tech:router', switch: 'tech:ethernet', dns: 'tech:dns', chip: 'tech:microprocessor', container: 'tech:containers', layers: 'tech:containers', function: 'tech:serverless', branch: 'tech:git', certificate: 'tech:tls', etcd: 'tech:consensus', ...all(['pod', 'pods', 'apiserver', 'controller', 'kubelet', 'scheduler', 'extension'], 'tech:kubernetes'),
+  router: 'tech:router', switch: 'assembly:switch', dns: 'tech:dns', chip: 'tech:microprocessor', container: 'tech:containers', layers: 'tech:containers', function: 'tech:serverless', branch: 'tech:git', certificate: 'tech:tls', etcd: 'tech:consensus', ...all(['pod', 'pods', 'apiserver', 'controller', 'kubelet', 'scheduler', 'extension'], 'tech:kubernetes'),
 };
 /** Words in a diagram that name a technology. The first match counts, so the narrow ones stand first. */
 export const WORDS = {

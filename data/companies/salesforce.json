@@ -1,0 +1,1761 @@
+{
+ "id": "salesforce",
+ "name": "Salesforce",
+ "ticker": "CRM",
+ "self": [
+  "U.S. Securities and Exchange Commission",
+  "Salesforce, copy at Stocklight",
+  "Salesforce",
+  "EY and Salesforce",
+  "Salesforce engineers, CIDR",
+  "Salesforce Engineering",
+  "Slack Engineering",
+  "Heroku",
+  "GitHub"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Salesforce",
+ "asOf": "2026-12-26",
+ "hq": {
+  "name": "Salesforce Tower",
+  "city": "San Francisco, California",
+  "lat": 37.7898,
+  "lon": -122.3969,
+  "ref": 1,
+  "note": "415 Mission Street, 3rd Floor."
+ },
+ "summary": "Salesforce makes online software that companies use to work with their customers, and it owns the chat program Slack.",
+ "quirk": {
+  "text": "The AI features have the name Einstein, and a note in a legal document says that The Hebrew University of Jerusalem gives permission to use the rights of Albert Einstein.",
+  "ref": 6
+ },
+ "figures": {
+  "revenue": {
+   "value": 41525000000,
+   "unit": "USD/year",
+   "period": "Fiscal 2026 (Feb 2025 to Jan 2026)",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "capex": {
+   "value": 594000000,
+   "unit": "USD/year",
+   "period": "Fiscal 2026 (Feb 2025 to Jan 2026)",
+   "basis": "reported",
+   "ref": 2,
+   "note": "Rented cloud computing is not in this number."
+  },
+  "property-net": {
+   "value": 3120000000,
+   "unit": "USD",
+   "period": "2026-01-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "research-development": {
+   "value": 5993000000,
+   "unit": "USD/year",
+   "period": "Fiscal 2026 (Feb 2025 to Jan 2026)",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "employees": {
+   "value": 83334,
+   "unit": "people",
+   "period": "2026-01-31",
+   "basis": "reported",
+   "ref": 3,
+   "note": null
+  },
+  "electricity-total": {
+   "value": 702000,
+   "unit": "MWh/year",
+   "period": "Fiscal 2026 (Feb 2025 to Jan 2026)",
+   "basis": "reported",
+   "ref": 4,
+   "note": "Offices and leased data centers, without public clouds."
+  },
+  "electricity-datacentres": {
+   "value": 617760,
+   "unit": "MWh/year",
+   "period": "Fiscal 2026 (Feb 2025 to Jan 2026)",
+   "basis": "estimate",
+   "ref": 4,
+   "note": "702,000 MWh multiplied by the 88 percent share of data centers in the report."
+  },
+  "floor-area-total": null
+ },
+ "components": [
+  {
+   "id": "leased-site-power",
+   "name": "Electricity of leased data centers",
+   "layer": "energy",
+   "what": "Most of the electricity goes into computers that Salesforce owns in rented data center space.",
+   "how": "The company adds up the power of its computers and multiplies it by a factor for cooling. Public clouds such as AWS are not in this number.",
+   "check": {
+    "kind": "claim",
+    "text": "Salesforce measured this itself. The accountants of EY reviewed the electricity in the report."
+   },
+   "icon": "plug",
+   "size": {
+    "value": 617760,
+    "unit": "MWh/year",
+    "measure": "Electricity of the leased data centers: 88 percent of 702,000 MWh",
+    "asOf": "Fiscal 2026 (Feb 2025 to Jan 2026)",
+    "basis": "estimate",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 1.43,
+     "unit": "PUE",
+     "measure": "Total energy of a site divided by the energy of its computers; 1.0 would be perfect",
+     "asOf": "Fiscal 2026 (Feb 2025 to Jan 2026)",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "leased-datacenters",
+     "why": "powers them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "wind-contracts",
+   "name": "Wind power contracts",
+   "layer": "energy",
+   "what": "Salesforce signed long contracts with wind farms in Texas and Illinois. The largest is Bright Stalk in Illinois.",
+   "how": "These are virtual contracts. The power goes into the public grid, and Salesforce gets the certificates.",
+   "icon": "generator",
+   "size": {
+    "value": 300000,
+    "unit": "MWh/year",
+    "measure": "Expected share of Bright Stalk Wind",
+    "asOf": "2019-04",
+    "basis": "reported",
+    "ref": 25
+   },
+   "more": [
+    {
+     "value": 102000,
+     "unit": "MWh/year",
+     "measure": "Expected share of Salt Fork Wind in Texas",
+     "asOf": "2019-04",
+     "basis": "reported",
+     "ref": 25
+    }
+   ],
+   "places": [
+    {
+     "name": "McLean County, Illinois",
+     "lat": 40.49,
+     "lon": -88.85,
+     "kind": "region"
+    },
+    {
+     "name": "Gray and Donley counties, Texas",
+     "lat": 35.18,
+     "lon": -100.82,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "leased-site-power",
+     "why": "balances this use"
+    }
+   ],
+   "status": null,
+   "refs": [
+    25
+   ]
+  },
+  {
+   "id": "solar-certificates",
+   "name": "Solar contracts",
+   "layer": "energy",
+   "what": "A share of the Fern Solar plant in North Carolina, and certificates from many small solar plants in emerging markets.",
+   "how": "Powertrust collects the output of the small plants. Together they give 35,000 MWh each year for eight years from 2023.",
+   "icon": "solar",
+   "size": {
+    "value": 35000,
+    "unit": "MWh/year",
+    "measure": "Certificates from small plants",
+    "asOf": "2022",
+    "basis": "reported",
+    "ref": 26
+   },
+   "more": [
+    {
+     "value": 23000,
+     "unit": "MWh/year",
+     "measure": "Expected share of Fern Solar",
+     "asOf": "2019-04",
+     "basis": "reported",
+     "ref": 25
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "leased-site-power",
+     "why": "balances this use"
+    }
+   ],
+   "status": null,
+   "refs": [
+    25,
+    26
+   ]
+  },
+  {
+   "id": "delivery-networks",
+   "name": "Delivery networks",
+   "layer": "network",
+   "what": "Servers near the users that keep copies of pages and files. Salesforce uses Akamai, Cloudflare and Amazon CloudFront.",
+   "how": "They also pass on the requests that need an answer from the main servers.",
+   "icon": "globe",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "hyperforce",
+     "why": "passes on requests"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6
+   ]
+  },
+  {
+   "id": "slack-channel-servers",
+   "name": "Slack channel servers",
+   "layer": "network",
+   "what": "Java programs that keep the channels of Slack in memory and send each new message to all people in the channel.",
+   "how": "Consistent hashing, a fixed rule, decides which server holds which channel. An open Slack window keeps one connection, so messages arrive without a reload.",
+   "check": {
+    "kind": "claim",
+    "text": "Slack published these numbers itself in 2023. We know of no independent measurement."
+   },
+   "icon": "chat",
+   "size": {
+    "value": 16000000,
+    "unit": "channels",
+    "measure": "Channels on one server at peak, about",
+    "asOf": "2023-04",
+    "basis": "reported",
+    "ref": 28
+   },
+   "more": [
+    {
+     "value": 500,
+     "unit": "ms",
+     "measure": "Time to deliver a message anywhere in the world",
+     "asOf": "2023-04",
+     "basis": "reported",
+     "ref": 28
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "slack",
+     "why": "delivers its messages"
+    }
+   ],
+   "status": {
+    "url": "https://slack-status.com/api/v2.0.0/current",
+    "format": "json",
+    "covers": "Slack",
+    "cors": true
+   },
+   "refs": [
+    28
+   ]
+  },
+  {
+   "id": "flex-gateway",
+   "name": "MuleSoft Flex Gateway",
+   "layer": "network",
+   "what": "A gateway stands in front of an API. It checks who asks and how often.",
+   "how": "It is based on the open source proxy Envoy. Own rules are written in Rust and run as WebAssembly modules.",
+   "icon": "router",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "integration",
+     "why": "guards its APIs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    20
+   ]
+  },
+  {
+   "id": "cluster-addresses",
+   "name": "One million cluster addresses",
+   "layer": "network",
+   "what": "Each running program in the clusters of Data 360 needs an IP address. A private network at AWS allowed only 250,000.",
+   "how": "The team now assigns addresses in blocks of 16. It changed this while the service was running.",
+   "check": {
+    "kind": "claim",
+    "text": "Salesforce published these numbers itself. We know of no independent count."
+   },
+   "icon": "cable",
+   "size": {
+    "value": 1000000,
+    "unit": "addresses",
+    "measure": "IP addresses in the network of Data 360",
+    "asOf": "2025-12",
+    "basis": "reported",
+    "ref": 16
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "kubernetes",
+     "why": "gives addresses to it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    16
+   ]
+  },
+  {
+   "id": "salesforce-tower",
+   "name": "Salesforce Tower",
+   "layer": "sites",
+   "what": "The head office in San Francisco. It has 61 floors and opened in 2018.",
+   "how": "The tower cleans water from sinks, toilets and showers and uses it again. Its owner says that this saves 7.8 million gallons each year.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Wikipedia gives the same height, floors, floor area and opening year.",
+    "ref": 38
+   },
+   "icon": "building",
+   "size": {
+    "value": 1400000,
+    "unit": "square feet",
+    "measure": "Office space of the whole tower, which has other tenants too",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 23
+   },
+   "more": [
+    {
+     "value": 1070,
+     "unit": "feet",
+     "measure": "Height",
+     "asOf": "2018",
+     "basis": "reported",
+     "ref": 23
+    }
+   ],
+   "places": [
+    {
+     "name": "San Francisco, California",
+     "lat": 37.7898,
+     "lon": -122.3969,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    23,
+    24,
+    0,
+    1,
+    38
+   ]
+  },
+  {
+   "id": "offices",
+   "name": "110 offices",
+   "layer": "sites",
+   "what": "Salesforce has offices in 93 cities. Nine buildings have the name Salesforce Tower, for example in London, Tokyo and Sydney.",
+   "how": "A tenth tower in Bangalore is planned for 2027.",
+   "icon": "building",
+   "size": {
+    "value": 110,
+    "unit": "offices",
+    "measure": "Offices worldwide",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 23
+   },
+   "more": [
+    {
+     "value": 12,
+     "unit": "percent",
+     "measure": "Share of offices in the electricity of the company",
+     "asOf": "Fiscal 2026 (Feb 2025 to Jan 2026)",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [
+    {
+     "name": "London, United Kingdom",
+     "lat": 51.51,
+     "lon": -0.08,
+     "kind": "office"
+    },
+    {
+     "name": "Tokyo, Japan",
+     "lat": 35.68,
+     "lon": 139.77,
+     "kind": "office"
+    },
+    {
+     "name": "Sydney, Australia",
+     "lat": -33.86,
+     "lon": 151.21,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    23,
+    4
+   ]
+  },
+  {
+   "id": "leased-datacenters",
+   "name": "Leased data centers",
+   "layer": "sites",
+   "what": "Salesforce owns no data center building. It rents space in the United States, Europe and Asia and puts its own computers there.",
+   "how": "Some services still run here, and more and more move to public clouds.",
+   "icon": "datahall",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "own-servers",
+     "why": "holds them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "cloud-countries",
+   "name": "Public cloud in 18 countries",
+   "layer": "sites",
+   "what": "Salesforce also rents computing from public clouds. A customer can keep its data in a chosen country, such as Germany, India or Brazil.",
+   "how": "The number is the count of AWS countries in the list for one Einstein feature. Copies can go to another country: data in Germany has a backup in France.",
+   "icon": "cloud",
+   "size": {
+    "value": 18,
+    "unit": "countries",
+    "measure": "Countries with AWS hosting for this feature",
+    "asOf": "2026-12-15",
+    "basis": "estimate",
+    "ref": 6
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Frankfurt, Germany",
+     "lat": 50.11,
+     "lon": 8.68,
+     "kind": "region"
+    },
+    {
+     "name": "Mumbai, India",
+     "lat": 19.08,
+     "lon": 72.88,
+     "kind": "region"
+    },
+    {
+     "name": "São Paulo, Brazil",
+     "lat": -23.55,
+     "lon": -46.63,
+     "kind": "region"
+    },
+    {
+     "name": "Sydney, Australia",
+     "lat": -33.87,
+     "lon": 151.21,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "hyperforce",
+     "why": "hosts it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6
+   ]
+  },
+  {
+   "id": "own-servers",
+   "name": "Own computers and software",
+   "layer": "hardware",
+   "what": "Servers, storage and network devices in the rented data centers, together with office equipment and bought software.",
+   "how": "The balance sheet has one line for all of this. It gives the price at purchase, before the loss of value over the years.",
+   "icon": "rack",
+   "size": {
+    "value": 4104000000,
+    "unit": "USD",
+    "measure": "Computers, equipment and software at purchase price",
+    "asOf": "2026-01-31",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "salesforce-db",
+     "why": "stores its data"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "slack-servers",
+   "name": "Slack servers at AWS",
+   "layer": "hardware",
+   "what": "Slack runs on rented virtual servers at Amazon, called EC2 instances. Most of them are on the East Coast of the United States.",
+   "how": "A tool named Shipyard builds and replaces the servers. Slack can move all traffic out of one zone with a fault within five minutes.",
+   "check": {
+    "kind": "claim",
+    "text": "Slack gives the time for this step itself. We know of no independent test."
+   },
+   "icon": "server",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "vitess",
+     "why": "hosts it"
+    },
+    {
+     "to": "slack-channel-servers",
+     "why": "hosts them"
+    }
+   ],
+   "status": {
+    "url": "https://slack-status.com/api/v2.0.0/current",
+    "format": "json",
+    "covers": "Slack",
+    "cors": true
+   },
+   "refs": [
+    30,
+    29,
+    6
+   ]
+  },
+  {
+   "id": "cloud-contracts",
+   "name": "Contracts for computing",
+   "layer": "hardware",
+   "what": "Salesforce has contracts for later years with suppliers. Many are with companies that rent out computing.",
+   "how": "The report does not say how much goes to each supplier.",
+   "icon": "truck",
+   "size": {
+    "value": 16700000000,
+    "unit": "USD",
+    "measure": "Purchase commitments, including infrastructure suppliers",
+    "asOf": "2026-01-31",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 3700000000,
+     "unit": "USD",
+     "measure": "Part that is due within one year",
+     "asOf": "2026-01-31",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "cloud-countries",
+     "why": "pays for it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "hyperforce",
+   "name": "Hyperforce",
+   "layer": "platform",
+   "what": "The base that lets the Salesforce services run on public clouds instead of own computers.",
+   "how": "It runs mainly on AWS. Since 2026 it also handles live traffic on Google Cloud.",
+   "icon": "cloud",
+   "size": {
+    "value": 3242,
+    "unit": "instances",
+    "measure": "Instances in the public status list; each is a separate copy of the service for many customers",
+    "asOf": "2026-12-26",
+    "basis": "reported",
+    "ref": 34
+   },
+   "more": [
+    {
+     "value": 2129,
+     "unit": "instances",
+     "measure": "Instances in North America",
+     "asOf": "2026-12-26",
+     "basis": "reported",
+     "ref": 34
+    },
+    {
+     "value": 742,
+     "unit": "instances",
+     "measure": "Instances in Europe, the Middle East and Africa",
+     "asOf": "2026-12-26",
+     "basis": "reported",
+     "ref": 34
+    },
+    {
+     "value": 371,
+     "unit": "instances",
+     "measure": "Instances in Asia and the Pacific",
+     "asOf": "2026-12-26",
+     "basis": "reported",
+     "ref": 34
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "kubernetes",
+     "why": "starts its programs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    8,
+    6,
+    16
+   ]
+  },
+  {
+   "id": "kubernetes",
+   "name": "Kubernetes with Karpenter",
+   "layer": "platform",
+   "what": "Kubernetes keeps programs in containers running on many machines. Salesforce uses the version that Amazon manages, called EKS.",
+   "how": "Karpenter, an open source tool, adds and removes machines. It does in seconds what took minutes before.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers come from an article about a report of Salesforce. We know of no independent count."
+   },
+   "icon": "container",
+   "size": {
+    "value": 1000,
+    "unit": "clusters",
+    "measure": "EKS clusters that moved to Karpenter, more than",
+    "asOf": "2026-01",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [
+    {
+     "value": 80,
+     "unit": "percent",
+     "measure": "Less manual work, about",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 10
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "cloud-countries",
+     "why": "runs on rented machines"
+    }
+   ],
+   "status": null,
+   "refs": [
+    10
+   ]
+  },
+  {
+   "id": "spark-jobs",
+   "name": "Spark data jobs",
+   "layer": "platform",
+   "what": "Apache Spark splits a large calculation over many machines. Data 360 uses it to load, match and group customer data.",
+   "how": "A change in how Kubernetes fills the machines cut the cost by 13 percent.",
+   "check": {
+    "kind": "claim",
+    "text": "Salesforce published these numbers itself. We know of no independent count."
+   },
+   "icon": "gear",
+   "size": {
+    "value": 8000000,
+    "unit": "jobs/day",
+    "measure": "Spark jobs each day, about",
+    "asOf": "2026-10",
+    "basis": "reported",
+    "ref": 13
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "kubernetes",
+     "why": "part of the jobs run on it"
+    },
+    {
+     "to": "lakehouse",
+     "why": "reads and writes"
+    }
+   ],
+   "status": null,
+   "refs": [
+    13,
+    14
+   ]
+  },
+  {
+   "id": "reasoning-engine",
+   "name": "Agentforce reasoning engine",
+   "layer": "platform",
+   "what": "The program that decides what an AI agent does next: answer, ask a question or start an action.",
+   "how": "Three older engines became one. It follows a graph of steps, and part of the steps are fixed rules that no AI model can change.",
+   "check": {
+    "kind": "claim",
+    "text": "Salesforce compares the engine with its own older one. We know of no independent test."
+   },
+   "icon": "robot",
+   "size": {
+    "value": 50,
+    "unit": "ms",
+    "measure": "Time to choose the right topic, less than; before, it took 1.5 seconds",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 18
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "ai-models",
+     "why": "asks them"
+    },
+    {
+     "to": "data-360",
+     "why": "reads customer data"
+    }
+   ],
+   "status": null,
+   "refs": [
+    17,
+    18
+   ]
+  },
+  {
+   "id": "heroku",
+   "name": "Heroku",
+   "layer": "platform",
+   "what": "A service that runs the apps of other developers. They send the code, and Heroku does the rest.",
+   "how": "Its newer version, Fir, uses open standards: Cloud Native Buildpacks to pack an app and OpenTelemetry to measure it. Heroku runs on AWS.",
+   "icon": "code",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": {
+    "url": "https://status.heroku.com/api/v4/current-status",
+    "format": "json",
+    "covers": "Heroku",
+    "cors": true
+   },
+   "refs": [
+    32,
+    33,
+    6
+   ]
+  },
+  {
+   "id": "integration",
+   "name": "MuleSoft and Informatica",
+   "layer": "platform",
+   "what": "Two products that connect the systems of a company. MuleSoft links programs through APIs. Informatica moves and cleans data.",
+   "how": "Salesforce bought Informatica in November 2025. Its jobs run on Spark and Kubernetes.",
+   "check": {
+    "kind": "claim",
+    "text": "Salesforce published these numbers itself. We know of no independent count."
+   },
+   "icon": "cable",
+   "size": {
+    "value": 7600000000,
+    "unit": "transactions/day",
+    "measure": "MuleSoft transactions",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 23
+   },
+   "more": [
+    {
+     "value": 250000,
+     "unit": "tasks/day",
+     "measure": "Informatica data tasks, about",
+     "asOf": "2026-04",
+     "basis": "reported",
+     "ref": 19
+    },
+    {
+     "value": 6232000000,
+     "unit": "USD/year",
+     "measure": "Revenue from Integration and Analytics, which includes Tableau",
+     "asOf": "Fiscal 2026 (Feb 2025 to Jan 2026)",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    3,
+    19,
+    23
+   ]
+  },
+  {
+   "id": "salesforce-db",
+   "name": "SalesforceDB",
+   "layer": "data",
+   "what": "The main database. Salesforce built it from the open source database Postgres and changed how it stores data.",
+   "how": "A written file never changes. New data goes into new files, and a program merges them later. So simple storage, such as Amazon S3, is enough.",
+   "check": {
+    "kind": "claim",
+    "text": "Engineers of Salesforce wrote the paper. We know of no independent measurement."
+   },
+   "icon": "database",
+   "size": {
+    "value": 1000,
+    "unit": "databases",
+    "measure": "Database instances; the paper says thousands",
+    "asOf": "2026-01",
+    "basis": "estimate",
+    "ref": 9
+   },
+   "more": [
+    {
+     "value": 86.45,
+     "unit": "percent",
+     "measure": "Searches that a filter answered without a read from storage",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 9
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "hyperforce",
+     "why": "runs on it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    9
+   ]
+  },
+  {
+   "id": "data-360",
+   "name": "Data 360",
+   "layer": "data",
+   "what": "A system that brings the data about one customer together from many sources.",
+   "how": "It can also read data where it is, in Snowflake, Databricks or BigQuery. This is called Zero Copy.",
+   "check": {
+    "kind": "claim",
+    "text": "Salesforce published these numbers itself. We know of no independent count."
+   },
+   "icon": "database",
+   "size": {
+    "value": 177000000000000,
+    "unit": "records/quarter",
+    "measure": "Records taken in",
+    "asOf": "2026-10-31",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 146000000000000,
+     "unit": "records/quarter",
+     "measure": "Part of them through Zero Copy",
+     "asOf": "2026-10-31",
+     "basis": "reported",
+     "ref": 7
+    },
+    {
+     "value": 1000000000000000,
+     "unit": "records/month",
+     "measure": "Records that the grouping of customers works through",
+     "asOf": "2026-06",
+     "basis": "reported",
+     "ref": 11
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "lakehouse",
+     "why": "stores its data"
+    },
+    {
+     "to": "spark-jobs",
+     "why": "uses them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    12,
+    11
+   ]
+  },
+  {
+   "id": "lakehouse",
+   "name": "Iceberg lakehouse",
+   "layer": "data",
+   "what": "The storage below Data 360. Apache Iceberg is an open table format for files in cheap cloud storage.",
+   "how": "Several programs can read the same tables: Spark, Trino and Hyper, the engine that Tableau also uses.",
+   "check": {
+    "kind": "claim",
+    "text": "Salesforce published these numbers itself. We know of no independent count."
+   },
+   "icon": "tank",
+   "size": {
+    "value": 50,
+    "unit": "PB",
+    "measure": "Stored data",
+    "asOf": "2025-06",
+    "basis": "reported",
+    "ref": 15
+   },
+   "more": [
+    {
+     "value": 4000000,
+     "unit": "tables",
+     "measure": "Iceberg tables",
+     "asOf": "2025-06",
+     "basis": "reported",
+     "ref": 15
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "cloud-countries",
+     "why": "keeps files there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    15
+   ]
+  },
+  {
+   "id": "vitess",
+   "name": "Slack databases on Vitess",
+   "layer": "data",
+   "what": "Vitess splits the open source database MySQL over many machines. Slack stores its messages and channels there.",
+   "how": "Slack needed three years to move nearly all queries to it.",
+   "check": {
+    "kind": "claim",
+    "text": "Slack published these numbers itself in 2020. We know of no independent measurement."
+   },
+   "icon": "database",
+   "size": {
+    "value": 2300000,
+    "unit": "queries/second",
+    "measure": "Peak load",
+    "asOf": "2020-12",
+    "basis": "reported",
+    "ref": 27
+   },
+   "more": [
+    {
+     "value": 2,
+     "unit": "ms",
+     "measure": "Median time for a query",
+     "asOf": "2020-12",
+     "basis": "reported",
+     "ref": 27
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "slack",
+     "why": "stores its messages"
+    }
+   ],
+   "status": {
+    "url": "https://slack-status.com/api/v2.0.0/current",
+    "format": "json",
+    "covers": "Slack",
+    "cors": true
+   },
+   "refs": [
+    27
+   ]
+  },
+  {
+   "id": "ai-models",
+   "name": "AI models",
+   "layer": "data",
+   "what": "Agentforce and Slack use models from Anthropic, OpenAI and Google, and own models with the name Koa.",
+   "how": "Koa starts from NVIDIA Nemotron 3 Super. Salesforce trained it further with artificial data and not with customer data.",
+   "icon": "model",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "cloud-countries",
+     "why": "bought models run in clouds"
+    }
+   ],
+   "status": null,
+   "refs": [
+    21,
+    22,
+    8,
+    31,
+    6
+   ]
+  },
+  {
+   "id": "sales-service",
+   "name": "Agentforce Sales and Service",
+   "layer": "product",
+   "what": "The main products. Sales teams keep contacts and offers in them. Service teams answer questions of customers.",
+   "how": "People use them in the browser or on the phone. Older names are Sales Cloud and Service Cloud.",
+   "check": {
+    "kind": "claim",
+    "text": "Salesforce counts the work steps itself. We know of no independent count."
+   },
+   "icon": "headset",
+   "size": {
+    "value": 9818000000,
+    "unit": "USD/year",
+    "measure": "Revenue from Service",
+    "asOf": "Fiscal 2026 (Feb 2025 to Jan 2026)",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 9028000000,
+     "unit": "USD/year",
+     "measure": "Revenue from Sales",
+     "asOf": "Fiscal 2026 (Feb 2025 to Jan 2026)",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 490000000,
+     "unit": "actions/day",
+     "measure": "Work steps with sales accounts",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 23
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "salesforce-db",
+     "why": "stores its records"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    23
+   ]
+  },
+  {
+   "id": "agentforce",
+   "name": "Agentforce agents",
+   "layer": "product",
+   "what": "AI programs that answer customers or do office work. A company sets the topics and the limits.",
+   "how": "Salesforce counts the finished steps as Agentic Work Units.",
+   "check": {
+    "kind": "claim",
+    "text": "Salesforce invented this unit and counts it itself. We know of no independent count."
+   },
+   "icon": "robot",
+   "size": {
+    "value": 7200000000,
+    "unit": "work units/quarter",
+    "measure": "Agentic Work Units",
+    "asOf": "2026-10-31",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "reasoning-engine",
+     "why": "plans the steps"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    3
+   ]
+  },
+  {
+   "id": "marketing-commerce",
+   "name": "Marketing and Commerce",
+   "layer": "product",
+   "what": "Programs that send messages to customers and run online shops.",
+   "how": "Data 360 can choose the group of people that gets a message.",
+   "check": {
+    "kind": "claim",
+    "text": "Salesforce counts the messages and orders itself. We know of no independent count."
+   },
+   "icon": "cart",
+   "size": {
+    "value": 5428000000,
+    "unit": "USD/year",
+    "measure": "Revenue",
+    "asOf": "Fiscal 2026 (Feb 2025 to Jan 2026)",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 5800000000,
+     "unit": "messages/day",
+     "measure": "Marketing messages",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 23
+    },
+    {
+     "value": 3100000,
+     "unit": "orders/day",
+     "measure": "Orders in online shops",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 23
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "data-360",
+     "why": "chooses the group"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    23,
+    11
+   ]
+  },
+  {
+   "id": "slack",
+   "name": "Slack",
+   "layer": "product",
+   "what": "A chat program for work, with channels for teams and projects. Slackbot is its AI assistant.",
+   "how": "Slack uses models from Amazon Bedrock and Google Vertex AI. A router picks one for each task.",
+   "check": {
+    "kind": "claim",
+    "text": "Salesforce counts the messages and users itself. We know of no independent count."
+   },
+   "icon": "chat",
+   "size": {
+    "value": 693900000,
+    "unit": "messages/day",
+    "measure": "Messages sent",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 23
+   },
+   "more": [
+    {
+     "value": 2000000,
+     "unit": "users/month",
+     "measure": "Users of Slackbot, more than",
+     "asOf": "2026-10-31",
+     "basis": "reported",
+     "ref": 7
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "ai-models",
+     "why": "asks them"
+    }
+   ],
+   "status": {
+    "url": "https://slack-status.com/api/v2.0.0/current",
+    "format": "json",
+    "covers": "Slack",
+    "cors": true
+   },
+   "refs": [
+    7,
+    23,
+    31
+   ]
+  },
+  {
+   "id": "customer-platform",
+   "name": "Platform and Flow",
+   "layer": "product",
+   "what": "Customers build their own apps and automatic steps on the same base. A flow, for example, sends an offer for approval.",
+   "how": "Many need no code. Salesforce also shares code of its own as open source.",
+   "check": {
+    "kind": "claim",
+    "text": "Salesforce counts the flows itself. We know of no independent count."
+   },
+   "icon": "function",
+   "size": {
+    "value": 8882000000,
+    "unit": "USD/year",
+    "measure": "Revenue from the platform, Slack and other",
+    "asOf": "Fiscal 2026 (Feb 2025 to Jan 2026)",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 13600000000,
+     "unit": "flows/day",
+     "measure": "Flows",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 23
+    },
+    {
+     "value": 429,
+     "unit": "repositories",
+     "measure": "Public repositories on GitHub",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 35
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "salesforce-db",
+     "why": "stores its data"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    23,
+    35
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "amazon",
+   "kind": "runs-on",
+   "what": "AWS hosts most of Hyperforce, Slack and Heroku",
+   "asOf": "2026-12",
+   "ref": 6
+  },
+  {
+   "to": "alphabet",
+   "kind": "runs-on",
+   "what": "Hyperforce on Google Cloud",
+   "asOf": "2026-09",
+   "ref": 8
+  },
+  {
+   "to": "alphabet",
+   "kind": "builds-with",
+   "what": "Gemini models in Agentforce",
+   "asOf": "2026-09",
+   "ref": 8
+  },
+  {
+   "to": "microsoft",
+   "kind": "buys",
+   "what": "Azure hosts AI models as a second source for OpenAI models",
+   "asOf": "2026-12",
+   "ref": 6
+  },
+  {
+   "to": "OpenAI",
+   "kind": "buys",
+   "what": "AI models",
+   "asOf": "2026-12",
+   "ref": 6
+  },
+  {
+   "to": "anthropic",
+   "kind": "builds-with",
+   "what": "Claude models in Agentforce",
+   "asOf": "2025-10",
+   "ref": 22
+  },
+  {
+   "to": "nvidia",
+   "kind": "builds-with",
+   "what": "Nemotron is the base of the Koa model",
+   "asOf": "2026-09",
+   "ref": 21
+  },
+  {
+   "to": "Akamai",
+   "kind": "runs-on",
+   "what": "Delivery network",
+   "asOf": "2026-12",
+   "ref": 6
+  },
+  {
+   "to": "Cloudflare",
+   "kind": "runs-on",
+   "what": "Delivery network",
+   "asOf": "2026-12",
+   "ref": 6
+  },
+  {
+   "to": "Snowflake",
+   "kind": "builds-with",
+   "what": "Data 360 reads its tables without a copy",
+   "asOf": "2026-06",
+   "ref": 12
+  },
+  {
+   "to": "Databricks",
+   "kind": "builds-with",
+   "what": "Data 360 reads its tables without a copy",
+   "asOf": "2026-06",
+   "ref": 12
+  },
+  {
+   "to": "pepsico",
+   "kind": "supplies",
+   "what": "Agentforce for sales and service; PepsiCo announced the plan in 2025",
+   "asOf": "2025-06",
+   "ref": 36
+  },
+  {
+   "to": "shopify",
+   "kind": "supplies",
+   "what": "Slack",
+   "asOf": "2026-05",
+   "ref": 37
+  },
+  {
+   "to": "Powertrust",
+   "kind": "buys",
+   "what": "Solar certificates from emerging markets",
+   "asOf": "2022",
+   "ref": 26
+  }
+ ],
+ "gaps": [
+  "Salesforce does not publish the electricity that its services use in public clouds. The figure for data centers covers only the rented sites with its own computers.",
+  "The annual report gives floor area only for the San Francisco Bay Area, so the total is not known.",
+  "The number of servers and GPUs is not public.",
+  "The company does not say how much of its work runs on AWS and how much on its own computers.",
+  "The volumes for Slack databases are from 2020, and the data in the lakehouse is from 2025. Both are probably larger now.",
+  "The renewable energy list is from 2019, and it gives expected amounts, not measured ones."
+ ],
+ "refs": [
+  {
+   "title": "Salesforce Tower, way 431972186",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/431972186",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the head office building",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Company record, CIK 0001108524",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://data.sec.gov/submissions/CIK0001108524.json",
+   "kind": "filing",
+   "date": "2026-12",
+   "supports": "Address of the head office",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Company facts from 10-K and 10-Q filings, CIK 0001108524",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001108524.json",
+   "kind": "filing",
+   "date": "2026-12",
+   "supports": "Exact totals for fiscal 2026: revenue, property, capital spending and research",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Form 10-K for fiscal 2026 (copy)",
+   "publisher": "Salesforce, copy at Stocklight",
+   "url": "https://stocklight.com/stocks/us/nyse-crm/salesforce-com/annual-reports/nyse-crm-2026-10K-26708076.pdf",
+   "kind": "filing",
+   "date": "2026-03",
+   "supports": "Employees, revenue by service, data centers, purchase commitments and Informatica",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "FY26 Stakeholder Impact Report",
+   "publisher": "Salesforce",
+   "url": "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/white-papers/salesforce-fy26-stakeholder-impact-report.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Electricity, energy, efficiency of data centers, emissions and renewable energy",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Report of independent accountants on environmental metrics, FY26",
+   "publisher": "EY and Salesforce",
+   "url": "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/reports/fy26-ey-independent-accountants-report-environmental-metrics.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "How the electricity of leased data centers is calculated",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Infrastructure and sub-processors",
+   "publisher": "Salesforce",
+   "url": "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/legal/misc/salesforce-infrastructure-and-subprocessors.pdf",
+   "kind": "docs",
+   "date": "2026-12-15",
+   "supports": "Countries of the public cloud, delivery networks, AI suppliers, hosting of Slack and Heroku, Einstein name",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Third quarter fiscal 2027 results",
+   "publisher": "Salesforce",
+   "url": "https://www.salesforce.com/news/press-releases/2026/12/02/fy27-q3-earnings/",
+   "kind": "press",
+   "date": "2026-12-02",
+   "supports": "Records in Data 360, work of AI agents and users of Slackbot",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Salesforce and Google Cloud unify infrastructure and agents",
+   "publisher": "Salesforce",
+   "url": "https://www.salesforce.com/news/stories/salesforce-google-cloud-unify-infrastructure-and-agents/",
+   "kind": "press",
+   "date": "2026-09-15",
+   "supports": "Hyperforce on Google Cloud, and Gemini in Agentforce",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "SalesforceDB paper, CIDR 2026",
+   "publisher": "Salesforce engineers, CIDR",
+   "url": "https://vldb.org/cidrdb/papers/2026/p28-arora.pdf",
+   "kind": "paper",
+   "date": "2026-01",
+   "supports": "Design and size of the main database",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Salesforce moves more than 1,000 EKS clusters to Karpenter",
+   "publisher": "InfoQ",
+   "url": "https://www.infoq.com/news/2026/01/salesforce-eks-karpenter/",
+   "kind": "press",
+   "date": "2026-01-20",
+   "supports": "Number of Kubernetes clusters and results of Karpenter",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "How Data 360 segmentation processes a quadrillion records",
+   "publisher": "Salesforce Engineering",
+   "url": "https://engineering.salesforce.com/how-data-360-segmentation-processes-a-quadrillion-records-across-arbitrary-customer-data-models/",
+   "kind": "blog",
+   "date": "2026-06-15",
+   "supports": "Records and jobs of segmentation each month",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Scaling Zero Copy from 1 trillion to 120 trillion rows",
+   "publisher": "Salesforce Engineering",
+   "url": "https://engineering.salesforce.com/scaling-zero-copy-from-1-trillion-to-120-trillion-rows-with-file-federation/",
+   "kind": "blog",
+   "date": "2026-06-08",
+   "supports": "Zero Copy: rows each month and connected systems",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Apache Spark resource optimization: lessons from eight million jobs a day",
+   "publisher": "Salesforce Engineering",
+   "url": "https://engineering.salesforce.com/apache-spark-resource-optimization-lessons-from-eight-million-jobs-a-day/",
+   "kind": "blog",
+   "date": "2026-10-08",
+   "supports": "Number of Spark jobs each day",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "How Data 360 optimized its Kubernetes scheduling",
+   "publisher": "Salesforce Engineering",
+   "url": "https://engineering.salesforce.com/how-data-360-optimized-kubernetes-scheduling-architecture-that-delivered-13-cost-savings/",
+   "kind": "blog",
+   "date": "2026-03-05",
+   "supports": "Spark on Kubernetes and the saving",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Inside Data Cloud's open lakehouse",
+   "publisher": "Salesforce Engineering",
+   "url": "https://engineering.salesforce.com/inside-data-clouds-open-lakehouse-4m-tables-and-50pb-powered-by-apache-iceberg/",
+   "kind": "blog",
+   "date": "2025-06-20",
+   "supports": "Iceberg tables, data volume and query engines",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "How Data 360 reached 1 million IP addresses",
+   "publisher": "Salesforce Engineering",
+   "url": "https://engineering.salesforce.com/shattering-awss-250k-ip-ceiling-how-data-360-reached-1-million-ips-with-zero-downtime-migration/",
+   "kind": "blog",
+   "date": "2025-12-22",
+   "supports": "Address limit in one cloud network and its solution",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Rebuilding the brain of Agentforce",
+   "publisher": "Salesforce Engineering",
+   "url": "https://engineering.salesforce.com/rebuilding-the-brain-of-agentforce-inside-its-next-generation-ai-reasoning-engine/",
+   "kind": "blog",
+   "date": "2026-12-14",
+   "supports": "Design of the reasoning engine",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "How Salesforce cut Agentforce routing latency by more than 30 times",
+   "publisher": "Salesforce Engineering",
+   "url": "https://engineering.salesforce.com/engineering-ai-decision-models-how-salesforce-slashed-agentforce-routing-latency-by-more-than-30x/",
+   "kind": "blog",
+   "date": "2026-12-07",
+   "supports": "Koa Decisions model and its speed",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Informatica's data integration platform: running 250K enterprise pipelines daily",
+   "publisher": "Salesforce Engineering",
+   "url": "https://engineering.salesforce.com/inside-informaticas-spark-based-data-integration-platform-running-250k-enterprise-pipelines-daily/",
+   "kind": "blog",
+   "date": "2026-04-01",
+   "supports": "Tasks each day and customers of Informatica",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Developing MuleSoft's Flex Gateway",
+   "publisher": "Salesforce Engineering",
+   "url": "https://engineering.salesforce.com/from-concept-to-reality-developing-mulesofts-new-flex-gateway-api-management-solution/",
+   "kind": "blog",
+   "date": "2024-03-12",
+   "supports": "Technology of the MuleSoft gateway",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Koa reasoning model",
+   "publisher": "Salesforce",
+   "url": "https://www.salesforce.com/news/press-releases/2026/09/15/koa-reasoning-model/",
+   "kind": "press",
+   "date": "2026-09-15",
+   "supports": "Own AI model based on NVIDIA Nemotron",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Salesforce and Anthropic expand their partnership",
+   "publisher": "Anthropic",
+   "url": "https://www.anthropic.com/news/salesforce-anthropic-expanded-partnership",
+   "kind": "press",
+   "date": "2025-10-14",
+   "supports": "Claude in Agentforce; use of Slack and Claude Code",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Salesforce company facts",
+   "publisher": "Salesforce",
+   "url": "https://www.salesforce.com/news/stories/salesforce-company-facts/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Daily volumes, offices and the tower",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "About Salesforce Tower",
+   "publisher": "Salesforce Tower",
+   "url": "https://salesforcetower.com/about/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Water and energy of the tower",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Renewable Energy Project List",
+   "publisher": "Salesforce",
+   "url": "https://www.salesforce.com/news/wp-content/uploads/sites/3/2020/08/sustainability-renewable-energy-project-list.pdf",
+   "kind": "report",
+   "date": "2019-04",
+   "supports": "Wind and solar contracts",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Salesforce signs D-REC deal",
+   "publisher": "Energy Monitor",
+   "url": "https://www.energymonitor.ai/renewables/salesforce-signs-d-rec-deal-to-scale-renewable-energy-in-emerging-markets/",
+   "kind": "press",
+   "date": "2022",
+   "supports": "Contract with Powertrust for small solar plants",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Scaling Datastores at Slack with Vitess",
+   "publisher": "Slack Engineering",
+   "url": "https://slack.engineering/scaling-datastores-at-slack-with-vitess/",
+   "kind": "blog",
+   "date": "2020-12-01",
+   "supports": "Queries and latency of the Slack databases",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Real-time Messaging",
+   "publisher": "Slack Engineering",
+   "url": "https://slack.engineering/real-time-messaging/",
+   "kind": "blog",
+   "date": "2023-04-11",
+   "supports": "How Slack delivers messages",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Slack's Migration to a Cellular Architecture",
+   "publisher": "Slack Engineering",
+   "url": "https://slack.engineering/slacks-migration-to-a-cellular-architecture/",
+   "kind": "blog",
+   "date": "2023-08-22",
+   "supports": "How Slack moves traffic away from a zone with a fault",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Shipyard: How we built Slack's next-generation EC2 platform",
+   "publisher": "Slack Engineering",
+   "url": "https://slack.engineering/shipyard-how-we-built-slacks-next-generation-ec2-platform/",
+   "kind": "blog",
+   "date": "2026-07-14",
+   "supports": "Number of servers of Slack",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Slack AI: The path to multi-cloud",
+   "publisher": "Slack Engineering",
+   "url": "https://slack.engineering/slack-ai-the-path-to-multi-cloud/",
+   "kind": "blog",
+   "date": "2026-05-28",
+   "supports": "AI models from Amazon Bedrock and Google Vertex AI",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "An Update on Heroku",
+   "publisher": "Heroku",
+   "url": "https://www.heroku.com/blog/an-update-on-heroku/",
+   "kind": "blog",
+   "date": "2026-12-04",
+   "supports": "State of the Heroku service",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Heroku Fir is generally available",
+   "publisher": "Heroku",
+   "url": "https://www.heroku.com/blog/heroku-fir-generally-available-new-platform-capabilities/",
+   "kind": "blog",
+   "date": "2025-04-02",
+   "supports": "Buildpacks and OpenTelemetry in the new Heroku platform",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Status API, list of instances",
+   "publisher": "Salesforce",
+   "url": "https://api.status.salesforce.com/v1/instances",
+   "kind": "status",
+   "date": "2026-12-26",
+   "supports": "Number of instances by region and type",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Salesforce organization record",
+   "publisher": "GitHub",
+   "url": "https://api.github.com/orgs/salesforce",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Number of public repositories",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "PepsiCo leverages Salesforce's Agentforce to advance AI agenda",
+   "publisher": "PepsiCo",
+   "url": "https://www.pepsico.com/en/newsroom/press-releases/2025/pepsico-leverages-salesforces-agentforce-to-advance-ai-agenda",
+   "kind": "press",
+   "date": "2025-06-24",
+   "supports": "Plan of PepsiCo to use Agentforce",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Under the River",
+   "publisher": "Shopify Engineering",
+   "url": "https://shopify.engineering/under-the-river",
+   "kind": "blog",
+   "date": "2026-05-28",
+   "supports": "Shopify works in Slack",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Salesforce Tower",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Salesforce_Tower",
+   "kind": "encyclopedia",
+   "date": "2026",
+   "supports": "Height, floors, floor area and opening year of the tower",
+   "opened": "2026-12-26"
+  }
+ ]
+}

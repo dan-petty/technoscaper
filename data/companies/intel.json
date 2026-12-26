@@ -2,6 +2,14 @@
  "id": "intel",
  "name": "Intel",
  "ticker": "INTC",
+ "self": [
+  "Intel",
+  "Intel IT",
+  "Intel Newsroom",
+  "Intel Foundry",
+  "OpenVINO on GitHub"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Intel",
  "asOf": "2026-12-24",
  "hq": {
   "name": "Robert Noyce Building",
@@ -13,7 +21,7 @@
  },
  "summary": "Intel designs processors for PCs and servers and makes wafers in its own plants, which it now also opens to other chip companies.",
  "quirk": {
-  "text": "Intel turned two empty halls of an old chip plant into data centers. Their buildings and cooling add only 6 percent to the energy of the computers.",
+  "text": "Intel turned two empty halls of an old chip plant into data centers. It says that their buildings and cooling add only 6 percent to the energy of the computers.",
   "ref": 25
  },
  "figures": {
@@ -82,6 +90,10 @@
    "layer": "energy",
    "what": "Power for the wafer plants, the test plants, the offices and the data centers.",
    "how": "Intel buys renewable power and certificates for it. With them, it counts 99 percent of its electricity as renewable.",
+   "check": {
+    "kind": "claim",
+    "text": "Intel counts bought certificates as renewable power. Apex checked the data for Intel. We found no other check."
+   },
    "icon": "transformer",
    "size": {
     "value": 10159823820,
@@ -624,6 +636,11 @@
    "layer": "sites",
    "what": "Two wafer plants under construction in New Albany. Intel slowed the work in 2025. Workers put up the first large truss of the building frame in October 2026.",
    "how": "The plan says that the first plant starts between 2030 and 2031, and the second one in 2032.",
+   "check": {
+    "kind": "confirmed",
+    "text": "The Columbus Dispatch reports the same dates. Intel first planned to start in 2025.",
+    "ref": 29
+   },
    "icon": "factory",
    "size": null,
    "more": [
@@ -650,7 +667,8 @@
     7,
     6,
     1,
-    26
+    26,
+    29
    ]
   },
   {
@@ -658,7 +676,11 @@
    "name": "Own data centers",
    "layer": "sites",
    "what": "The computers that design chips, run the plants and serve the offices. There are 55 data center modules at 15 sites.",
-   "how": "Some stand in old wafer plants. In Santa Clara, the building and the cooling add only 6 percent to the energy of the computers.",
+   "how": "Some stand in old wafer plants. Intel says that in Santa Clara the building and the cooling add only 6 percent to the energy of the computers.",
+   "check": {
+    "kind": "claim",
+    "text": "The 1.06 is a figure of Intel for Santa Clara. We know of no independent measurement."
+   },
    "icon": "datahall",
    "size": {
     "value": 160,
@@ -718,8 +740,12 @@
    "id": "xeon",
    "name": "Xeon processors",
    "layer": "hardware",
-   "what": "Processors for servers. Xeon 6+ is the first server chip in the 18A process.",
+   "what": "Processors for servers. Intel says that Xeon 6+ is its first server chip in the 18A process.",
    "how": "Xeon 6 has computing dies in the Intel 3 process and input/output dies in the older Intel 7 process. Small silicon bridges join them.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures come from Intel. DartPanel found no independent test of Xeon 6+ by the end of October 2026."
+   },
    "icon": "chip",
    "size": {
     "value": 288,
@@ -758,7 +784,8 @@
    "refs": [
     15,
     1,
-    8
+    8,
+    30
    ]
   },
   {
@@ -767,6 +794,11 @@
    "layer": "hardware",
    "what": "Processors for laptops and desktop computers. Series 3, with the code name Panther Lake, is the first product in the 18A process.",
    "how": "One package holds processor cores, graphics and an engine for AI. Fab 52 in Arizona makes the 18A part.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Notebookcheck also calls it the first series in the 18A process. We know of no independent test of the 50 TOPS.",
+    "ref": 31
+   },
    "icon": "chip",
    "size": {
     "value": 16,
@@ -813,7 +845,8 @@
    "refs": [
     17,
     16,
-    1
+    1,
+    31
    ]
   },
   {
@@ -822,6 +855,11 @@
    "layer": "hardware",
    "what": "Machines from ASML that print very fine lines on a wafer with extreme ultraviolet light. Intel installed the first commercial one in 2024.",
    "how": "A wider lens opening gives finer lines, but the machine prints a smaller field. Intel stitches two fields together for a large chip.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Data Center Dynamics also calls it the first commercial machine of its kind. The one million wafers are a figure of Intel.",
+    "ref": 32
+   },
    "icon": "laser",
    "size": null,
    "more": [
@@ -850,7 +888,8 @@
    ],
    "status": null,
    "refs": [
-    11
+    11,
+    32
    ]
   },
   {
@@ -859,6 +898,10 @@
    "layer": "hardware",
    "what": "A research computer that copies ideas from the brain: its chips work as a net of artificial neurons. Sandia National Laboratories got it first.",
    "how": "It has the size of a microwave oven and uses 2,600 watts at most.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers come from Intel. We know of no independent test of the system."
+   },
    "icon": "server",
    "size": {
     "value": 1152,
@@ -898,6 +941,10 @@
    "layer": "platform",
    "what": "The newest process in production. The gate goes all the way around each transistor channel, and the power lines are on the back of the wafer.",
    "how": "The power lines on the back leave more room for signals on the front. High NA scanners print a few layers for some chips.",
+   "check": {
+    "kind": "claim",
+    "text": "Intel compares 18A with its own older process. SemiAnalysis measured 18A logic about as dense as TSMC N3E. We found no test of the 30 percent."
+   },
    "icon": "wafer",
    "size": null,
    "more": [
@@ -930,7 +977,8 @@
     12,
     13,
     11,
-    1
+    1,
+    33
    ]
   },
   {
@@ -970,6 +1018,11 @@
    "layer": "platform",
    "what": "Two ways to build one chip from several dies. EMIB puts them side by side, and Foveros puts them on top of each other.",
    "how": "EMIB uses a small piece of silicon as a bridge in the package, only where two dies meet. A full silicon base is not necessary.",
+   "check": {
+    "kind": "differs",
+    "text": "Intel gives a package of 8 times the field. TrendForce puts one EMIB type at 6 times today and expects 8 to 12 times in 2026 and 2027.",
+    "ref": 34
+   },
    "icon": "chip",
    "size": null,
    "more": [
@@ -997,7 +1050,8 @@
    "refs": [
     14,
     10,
-    1
+    1,
+    34
    ]
   },
   {
@@ -1031,7 +1085,11 @@
    "name": "Chip design jobs",
    "layer": "data",
    "what": "Programs that simulate and check new chips before Intel makes them. Some take seconds, others take days.",
-   "how": "Software with machine learning places the jobs on the servers. This cut the demand by more than half a million processor cores.",
+   "how": "Software with machine learning places the jobs on the servers. Intel says that this cut the demand by more than half a million processor cores.",
+   "check": {
+    "kind": "claim",
+    "text": "The saving is a calculation of Intel. We know of no independent check."
+   },
    "icon": "queue",
    "size": {
     "value": 308000000,
@@ -1073,6 +1131,11 @@
    "layer": "data",
    "what": "A supercomputer of the Argonne National Laboratory. It is number 4 in the world in the list of November 2026.",
    "how": "Intel is the maker in the list; the machine is of the HPE Cray EX type. It uses Xeon Max processors and Intel data center GPUs.",
+   "check": {
+    "kind": "confirmed",
+    "text": "The independent TOP500 list gives the rank, the speed and the power.",
+    "ref": 23
+   },
    "icon": "rack",
    "size": {
     "value": 1012,
@@ -1310,7 +1373,7 @@
    "ref": 24
   },
   {
-   "to": "ASML",
+   "to": "asml",
    "kind": "buys",
    "what": "High NA scanners for chip making",
    "asOf": "2026-09",
@@ -1599,6 +1662,60 @@
    "date": "2024-04",
    "supports": "Natural gas for hot water heaters and for burning off fumes in Oregon",
    "opened": true
+  },
+  {
+   "title": "Intel's $28 billion Ohio chip factory in New Albany delayed to 2030 or 2031",
+   "publisher": "The Columbus Dispatch, on Yahoo Finance",
+   "url": "https://finance.yahoo.com/news/intels-28-billion-ohio-chip-131610141.html",
+   "kind": "press",
+   "date": "2025-02-28",
+   "supports": "Delay of the two Ohio plants",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Intel Xeon 6+ Clearwater Forest review: specs and results",
+   "publisher": "DartPanel",
+   "url": "https://dartpanel.com/blog/intel-xeon-6-clearwater-forest-review",
+   "kind": "blog",
+   "date": "2026-11-07",
+   "supports": "No independent tests of Xeon 6+ by the end of October 2026",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Reviewed: Intel’s 18A Panther Lake lives up to efficiency claims",
+   "publisher": "Notebookcheck",
+   "url": "https://www.notebookcheck.net/Almost-Lunar-Lake-levels-Intel-keeps-its-Panther-Lake-promise-of-efficiency.1400099.0.html",
+   "kind": "press",
+   "date": "2026-09-15",
+   "supports": "Test of a laptop with Core Ultra Series 3",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Intel completes assembly of High NA EUV lithography tool at Oregon fab",
+   "publisher": "Data Center Dynamics",
+   "url": "https://www.datacenterdynamics.com/en/news/intel-completes-assembly-of-high-na-euv-lithography-tool-at-oregon-fab/",
+   "kind": "press",
+   "date": "2024-04",
+   "supports": "First commercial High NA scanner",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Panther Lake teardown reveals Intel 18A in detail — TSMC still leads in density",
+   "publisher": "Notebookcheck",
+   "url": "https://www.notebookcheck.net/Panther-Lake-teardown-reveals-Intel-18A-in-detail-TSMC-still-leads-in-density.1410032.0.html",
+   "kind": "press",
+   "date": "2026-09-27",
+   "supports": "Density of 18A measured by SemiAnalysis",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Microsoft Will Use Intel EMIB Packaging for Azure Silicon",
+   "publisher": "Tech Times",
+   "url": "https://www.techtimes.com/articles/331034/20261118/microsoft-will-use-intel-emib-packaging-azure-silicon-release-omits-chip-date.htm",
+   "kind": "press",
+   "date": "2026-11-18",
+   "supports": "Package sizes in the comparison of TrendForce",
+   "opened": "2026-12-26"
   }
  ],
  "gaps": [

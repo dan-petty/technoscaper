@@ -1,7 +1,7 @@
 // Black printing ink on warm paper, from the jet engine cutaway plate: heavy contours, blacks made of dense grain
 // with ragged flecks, bare paper in the light, and a few hatching lines that follow the form.
 export default {
-  id: 'engraving', name: 'Cutaway engraving', scheme: 'light', note: 'Black ink on warm paper with grainy shadows, from a printed cutaway of a jet engine',
+  id: 'engraving', name: 'Engraving', scheme: 'light', note: 'Black ink on warm paper with grainy shadows, from a printed cutaway of a jet engine',
   ownEdges: true, ssMin: 1.6,
   css: { 'sign-weight': 700, paper: '#f4f0e5', ink: '#17130f', soft: '#655d52', signal: '#c92f17', font: '"Old Standard TT", Georgia, "Times New Roman", serif', label: '"Old Standard TT", Georgia, "Times New Roman", serif', 'label-size': '16px' },
   ss: 2, ao: 1, aoRadius: .05, glow: 0, edge: { sil: 1.4, part: 1.3, crease: 1.1, creaseCos: .82, jump: 5 }, light: [-.52, .78, .2],

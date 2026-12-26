@@ -1,0 +1,162 @@
+{
+ "id": "scanner",
+ "asOf": "2026-12-26",
+ "parts": {
+  "Housing": {
+   "why": "Small particles are a serious problem when chips are made. The panels close the machine off from the room.",
+   "ref": 0,
+   "fact": {
+    "text": "The first two prototypes left the factory in 2006. The first phones with chips from such machines came out in 2019.",
+    "ref": 1
+   },
+   "tech": "wafer-fab"
+  },
+  "Vacuum chamber": {
+   "why": "Everything absorbs this light, even air. The whole way from the source to the wafer must lie in a high vacuum.",
+   "ref": 2,
+   "fact": {
+    "text": "Light of this kind also occurs in nature, but in outer space.",
+    "ref": 3
+   }
+  },
+  "Mask stage": {
+   "why": "Only a narrow slit of light falls on the mask. The mask slides through it while the wafer moves in the opposite direction.",
+   "ref": 4,
+   "fact": {
+    "text": "The mask has to move farther and faster than the wafer. It speeds up with as much as 150 meters per second squared.",
+    "ref": 4
+   }
+  },
+  "Projection mirrors": {
+   "why": "A glass lens would swallow this light. Mirrors with more than 100 thin layers reflect it instead.",
+   "ref": 5,
+   "fact": {
+    "text": "One such mirror could aim a laser beam at the Moon and hit something as small as a golf ball.",
+    "ref": 6
+   }
+  },
+  "Wafer stage": {
+   "why": "It places the wafer to within a quarter of a nanometer for each exposure, and checks this 20,000 times in a second.",
+   "ref": 2,
+   "fact": {
+    "text": "The tables float on magnets and speed up with as much as 7 g, more than a fighter jet.",
+    "ref": 4
+   }
+  },
+  "Base frame": {
+   "why": "Each mirror must keep its place to within a nanometer. A stiff frame under all parts is the start of that.",
+   "ref": 5,
+   "fact": {
+    "text": "Heat matters as well: a change of a few thousandths of a degree in the optics is enough to spoil chips.",
+    "ref": 5
+   }
+  },
+  "Illuminator mirrors": {
+   "why": "The mask is a mirror too. These mirrors bring the light to it at a slant of about 6 degrees, so that it can leave again.",
+   "ref": 7,
+   "fact": {
+    "text": "Each mirror absorbs about 30 percent of the light. Together they swallow about 96 percent of it.",
+    "ref": 7
+   }
+  },
+  "Light source vessel": {
+   "why": "This light had to be made in a completely new way: a laser turns tin into a glowing gas that gives it off.",
+   "ref": 3,
+   "fact": {
+    "text": "The glowing tin reaches about 220,000 degrees Celsius, nearly 40 times as hot as the surface of the Sun.",
+    "ref": 6
+   },
+   "tech": "euv-lithography"
+  },
+  "Tin droplet generator": {
+   "why": "Each flash of light uses up one drop. The drops are 25 millionths of a meter wide and fly at 70 meters per second.",
+   "ref": 3,
+   "fact": {
+    "text": "The laser hits 50,000 drops in each second.",
+    "ref": 3
+   }
+  },
+  "Collector mirror": {
+   "why": "The hot tin shines to all sides. The hollow mirror catches a large part of this light and sends it on in one beam.",
+   "ref": 7,
+   "fact": {
+    "text": "It stands so close to the hot tin that it wears out. It is replaced about once a year, although hydrogen gas keeps cleaning it.",
+    "ref": 7
+   }
+  },
+  "Laser beam line": {
+   "why": "Each drop is hit twice. A weak pulse flattens it like a pancake, then a strong pulse turns it into glowing gas.",
+   "ref": 3,
+   "fact": {
+    "text": "The laser is the most powerful pulsed laser that industry uses.",
+    "ref": 8
+   },
+   "tech": "laser"
+  },
+  "Wafer handler": {
+   "why": "The wafers wait in normal air, but the printing takes place in a vacuum. Robot arms pass them through an air lock.",
+   "ref": 2,
+   "fact": {
+    "text": "The temperature across the wafer may differ by only 2 thousandths of a degree when the robot hands it over.",
+    "ref": 2
+   },
+   "tech": "industrial-robot"
+  }
+ },
+ "refs": [
+  {
+   "title": "Photomask",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Photomask",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Making EUV: from lab to fab",
+   "publisher": "ASML",
+   "url": "https://www.asml.com/en/company/stories/2022/making-euv-lab-to-fab",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "EUV lithography systems",
+   "publisher": "ASML",
+   "url": "https://www.asml.com/en/products/euv-lithography-systems",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Light and lasers",
+   "publisher": "ASML",
+   "url": "https://www.asml.com/en/technology/lithography-principles/light-and-lasers",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Mechanics and mechatronics",
+   "publisher": "ASML",
+   "url": "https://www.asml.com/en/technology/lithography-principles/mechanics-and-mechatronics",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Lenses and mirrors",
+   "publisher": "ASML",
+   "url": "https://www.asml.com/en/technology/lithography-principles/lenses-and-mirrors",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "EUV lithography",
+   "publisher": "ZEISS SMT",
+   "url": "https://www.zeiss.com/semiconductor-manufacturing-technology/inspiring-technology/euv-lithography.html",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Extreme ultraviolet lithography",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Extreme_ultraviolet_lithography",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "EUV lithography as a European joint project",
+   "publisher": "ZEISS SMT",
+   "url": "https://www.zeiss.com/semiconductor-manufacturing-technology/smt-magazine/euv-lithography-as-an-european-joint-project.html",
+   "read": "2026-12-26"
+  }
+ ]
+}

@@ -2,6 +2,14 @@
  "id": "applied",
  "name": "Applied Materials",
  "ticker": "AMAT",
+ "self": [
+  "Applied Materials, GlobeNewswire",
+  "U.S. Securities and Exchange Commission",
+  "The Motley Fool",
+  "Applied Materials SmartFactory",
+  "Applied Materials, copy at StockTitan"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Applied_Materials",
  "asOf": "2026-12-24",
  "hq": {
   "name": "Applied Materials Building 1",
@@ -12,8 +20,8 @@
  },
  "summary": "Applied Materials makes the machines that add, remove and measure thin layers on silicon wafers in chip factories.",
  "quirk": {
-  "text": "In 1993 the Precision 5000 became the first chip-making machine in the permanent collection of the Smithsonian Institution. The museum showed it in an exhibit about the information age.",
-  "ref": 24
+  "text": "In 1993 the Precision 5000, a chip-making machine of Applied, came into the permanent collection of the Smithsonian Institution. It is part of the collection about the technology of the information age.",
+  "ref": 29
  },
  "figures": {
   "revenue": {
@@ -56,7 +64,14 @@
    "ref": 28,
    "note": "About 41,500 regular full-time employees in 25 countries."
   },
-  "electricity-total": null,
+  "electricity-total": {
+   "value": 523317,
+   "unit": "MWh/year",
+   "period": "FY2025",
+   "basis": "reported",
+   "note": "We read the number in a search result, because the site refused our program.",
+   "ref": 30
+  },
   "electricity-datacentres": null,
   "floor-area-total": {
    "value": 17700000,
@@ -239,7 +254,11 @@
    "name": "EPIC Center",
    "layer": "sites",
    "what": "A research building in Sunnyvale. Chipmakers work there with engineers of Applied on machines for future chips.",
-   "how": "Rivals such as Intel, TSMC and Samsung each have a place in the program. The central building systems run on electricity, and the building will reuse about 40% of its water.",
+   "how": "Rivals such as Intel, TSMC and Samsung each have a place in the program. The central building systems run on electricity, and Applied says that the building will reuse about 40% of its water.",
+   "check": {
+    "kind": "claim",
+    "text": "The cost and the reuse of water are plans of Applied. This page has no independent source for it."
+   },
    "icon": "flask",
    "size": {
     "value": 600000,
@@ -297,6 +316,11 @@
    "layer": "sites",
    "what": "Five buildings where Applied develops and makes ion implant machines. The site came with the purchase of Varian in 2011.",
    "how": "City records give about 491,000 square feet. A fact sheet of the company gives about 570,000.",
+   "check": {
+    "kind": "differs",
+    "text": "The company gives about 570,000 square feet in a fact sheet of 2025. The records of the city give about 491,000.",
+    "ref": 7
+   },
    "icon": "factory",
    "size": {
     "value": 491000,
@@ -339,8 +363,12 @@
    "id": "singapore-campus",
    "name": "Tampines campus, Singapore",
    "layer": "sites",
-   "what": "A new campus in Singapore that already builds machines in volume. It more than doubles the cleanroom space of Applied in the country.",
+   "what": "A new campus in Singapore that already builds machines in volume. Applied says that it more than doubles the cleanroom space of Applied in the country.",
    "how": null,
+   "check": {
+    "kind": "claim",
+    "text": "The growth of the cleanroom is a statement of Applied. The government agency JTC repeats it. This page has no independent source for it."
+   },
    "icon": "factory",
    "size": {
     "value": 500000000,
@@ -378,7 +406,7 @@
    "id": "austin-campus",
    "name": "Austin campus",
    "layer": "sites",
-   "what": "One of the largest factory sites in the Austin region. Applied has worked in the city since 1992.",
+   "what": "A factory site in the Austin region. Applied has worked in the city since 1992.",
    "how": null,
    "icon": "factory",
    "size": {
@@ -470,6 +498,10 @@
    "layer": "hardware",
    "what": "A machine that puts very thin metal layers on wafers. The first one came in 1990.",
    "how": "One machine holds several chambers. The wafer goes through many steps in a vacuum, without contact with air.",
+   "check": {
+    "kind": "claim",
+    "text": "The Chip History Center gives this count for the first 20 years. Older counts come from press releases of Applied. We know of no independent count."
+   },
    "icon": "wafer",
    "size": {
     "value": 4500,
@@ -493,7 +525,7 @@
    "name": "Kinex hybrid bonder",
    "layer": "hardware",
    "what": "A machine that joins small chips to a wafer, copper on copper, with no solder. Applied builds it with the Dutch company Besi.",
-   "how": "It puts the bonding technology of Applied and the fast, exact placing of Besi in one system.",
+   "how": "It puts the bonding technology of Applied and the machine of Besi that places the chips in one system.",
    "icon": "wafer",
    "size": null,
    "more": [
@@ -548,7 +580,11 @@
    "name": "PROVision 10",
    "layer": "hardware",
    "what": "An electron microscope that measures parts of a chip during production. It can look through several layers of a 3D chip.",
-   "how": "It uses a cold electron source. This makes the pictures sharper and the work faster.",
+   "how": "It uses a cold electron source. Applied says that this makes the pictures sharper and the work faster.",
+   "check": {
+    "kind": "claim",
+    "text": "Applied compares the machine with older electron sources. We know of no independent test of the speed."
+   },
    "icon": "camera",
    "size": {
     "value": 10,
@@ -577,6 +613,10 @@
    "layer": "hardware",
    "what": "An electron microscope that takes close pictures of defects on a wafer. Another machine first tells it where to look.",
    "how": "The H20 model sorts defects into dozens of types with deep learning. The company says that it gives results up to three times faster than other methods.",
+   "check": {
+    "kind": "claim",
+    "text": "The speed and the number of machines come from Applied. We know of no independent test or count."
+   },
    "icon": "search",
    "size": {
     "value": 1500,
@@ -624,6 +664,10 @@
    "layer": "hardware",
    "what": "A production line for OLED screens. It makes the color pixels without the usual thin metal mask.",
    "how": "Without the mask, pixels can be smaller and glass sheets can be larger. Applied says that the screens are brighter and use less power.",
+   "check": {
+    "kind": "claim",
+    "text": "The brightness, the power and the pixel density are claims of Applied, writes FlatpanelsHD. We know of no independent measurement."
+   },
    "icon": "factory",
    "size": {
     "value": 2000,
@@ -664,6 +708,10 @@
    "layer": "platform",
    "what": "Software that simulates new materials in a chip part. It predicts how defects in the material change the way the part works.",
    "how": null,
+   "check": {
+    "kind": "claim",
+    "text": "The speed comes from NVIDIA and Applied, which work together. We know of no independent measurement."
+   },
    "icon": "chip",
    "size": {
     "value": 10,
@@ -686,7 +734,11 @@
    "name": "ACE+ chamber model",
    "layer": "platform",
    "what": "Software that simulates gas, heat and plasma inside a machine. Engineers test a chamber design before they build it.",
-   "how": "An AI model learns from many exact calculations. It then gives an answer much faster.",
+   "how": "An AI model learns from many exact calculations. It then gives an answer faster.",
+   "check": {
+    "kind": "claim",
+    "text": "The speed comes from NVIDIA and Applied, which work together. We know of no independent measurement."
+   },
    "icon": "flask",
    "size": {
     "value": 35,
@@ -726,6 +778,10 @@
    "layer": "data",
    "what": "AI services that are connected to process chambers at customers. A chamber is the closed box where one step of the work happens.",
    "how": "The models predict when a machine needs maintenance. They also help to make many chambers work alike.",
+   "check": {
+    "kind": "claim",
+    "text": "Applied gave the number of chambers in a call with investors. We know of no independent count."
+   },
    "icon": "database",
    "size": {
     "value": 37000,
@@ -749,6 +805,10 @@
    "layer": "data",
    "what": "AI that sorts real defects from false alarms. A fast optical scanner can report a million suspect places on one wafer.",
    "how": "The electron microscope looks at a very small sample. The AI learns from it and then sorts all the other places.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers come from Applied. We know of no independent test of the sorting."
+   },
    "icon": "search",
    "size": {
     "value": 1000000,
@@ -1288,10 +1348,28 @@
    "date": "2026-12",
    "supports": "Employees, owned and leased floor area, segments, stake in Besi",
    "opened": true
+  },
+  {
+   "title": "Applied Materials",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Applied_Materials",
+   "kind": "encyclopedia",
+   "date": "2026",
+   "supports": "The Precision 5000 came into the Smithsonian collection in 1993",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "2025 Impact Report",
+   "publisher": "Applied Materials",
+   "url": "https://www.appliedmaterials.com/content/dam/site/company/csr/doc/2025_impact_report.pdf.coredownload.inline.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Electricity of 523,317 MWh and all energy of 668,509 MWh. We read the numbers in a search result, because the site refused our program.",
+   "opened": false
   }
  ],
  "gaps": [
-  "The impact report of Applied prints its electricity use, but the file could not be opened. The figure stays empty.",
+  "The impact report of Applied was not open to our program. Its electricity figure here comes from a search result that quotes the report.",
   "No page that opened says if the White Mesa wind farm runs as planned.",
   "The number of depots, parts and distribution centers is from 2010. No newer number was found.",
   "Applied does not publish how many machines of each type are in use now. The numbers for Endura and SEMVision are from 2010 and 2021.",

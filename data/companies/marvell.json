@@ -2,6 +2,13 @@
  "id": "marvell",
  "name": "Marvell",
  "ticker": "MRVL",
+ "self": [
+  "US SEC",
+  "Marvell",
+  "Marvell and NVIDIA",
+  "Marvell, PR Newswire"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Marvell_Technology",
  "asOf": "2026-12-24",
  "hq": {
   "name": "Marvell head office",
@@ -107,6 +114,10 @@
    "layer": "energy",
    "what": "The part of the electricity that counts as renewable: 92% in FY2026.",
    "how": "It comes from solar panels on the sites, green tariffs of utilities and certificates that come with the power.",
+   "check": {
+    "kind": "claim",
+    "text": "Marvell counts tariffs and certificates as renewable electricity. We know of no independent check of the 92%."
+   },
    "icon": "solar",
    "size": {
     "value": 70356,
@@ -174,7 +185,11 @@
    "name": "Active copper cables",
    "layer": "network",
    "what": "Copper cables with a signal chip in the plugs. They join servers and switches in and between racks.",
-   "how": "The chip cleans the signal, so a thin cable can be longer. Amphenol, Infraeo and Molex help to make the cables. Marvell sends samples now and expects general sale in early 2027.",
+   "how": "The chip cleans the signal, so Marvell says that a thin cable can be longer. Amphenol, Infraeo and Molex help to make the cables. Marvell sends samples now and expects general sale in early 2027.",
+   "check": {
+    "kind": "claim",
+    "text": "The reach is a maximum from Marvell. We know of no independent test."
+   },
    "icon": "cable",
    "size": {
     "value": 9,
@@ -208,6 +223,10 @@
    "layer": "network",
    "what": "Plug-in optical modules that join data centers in one city or region over glass fiber.",
    "how": "COLORZ 800 plugs directly into a switch. It uses the Orion signal chip and optics made of silicon.",
+   "check": {
+    "kind": "claim",
+    "text": "The reach is a maximum from Marvell. We know of no independent test."
+   },
    "icon": "cable",
    "size": {
     "value": 1000,
@@ -465,7 +484,11 @@
    "name": "Teralynx T100",
    "layer": "hardware",
    "what": "A switch chip for AI clusters with up to 512 ports.",
-   "how": "It is one piece of 3 nm silicon, not several dies. That keeps the delay near 400 ns and the typical power below 1,000 watts. Marvell planned the first samples for mid-2026.",
+   "how": "It is one piece of 3 nm silicon, not several dies. Marvell says that this keeps the delay near 400 ns and the typical power below 1,000 watts. Marvell planned the first samples for mid-2026.",
+   "check": {
+    "kind": "claim",
+    "text": "The Next Platform writes 420 ns, against about 130 ns for InfiniBand. We know of no independent measurement."
+   },
    "icon": "router",
    "size": {
     "value": 102.4,
@@ -499,7 +522,8 @@
    "status": null,
    "refs": [
     8,
-    9
+    9,
+    27
    ]
   },
   {
@@ -544,6 +568,10 @@
    "layer": "hardware",
    "what": "The chip inside an optical module. It turns the signal of a switch into a clean signal for glass fiber, and back.",
    "how": "Nova came in 2023 on a 5 nm process. Ara followed in 2024 on 3 nm. Both carry 200G in each lane.",
+   "check": {
+    "kind": "claim",
+    "text": "The speed is a rated value of Marvell. We know of no independent test."
+   },
    "icon": "cable",
    "size": {
     "value": 1.6,
@@ -577,6 +605,10 @@
    "layer": "hardware",
    "what": "An optical chiplet that brings light directly to an AI chip. It joins many racks into one fast group.",
    "how": "It came with the purchase of Celestial AI in February 2026. One small part holds the drivers, light switches, light sensors and light paths. In December 2025, Marvell expected the first meaningful revenue from it in the second half of fiscal year 2028.",
+   "check": {
+    "kind": "claim",
+    "text": "The date of the first revenue is a forecast of Marvell. We know of no independent forecast."
+   },
    "icon": "laser",
    "size": null,
    "more": [
@@ -609,6 +641,10 @@
    "layer": "hardware",
    "what": "Chips that add memory to a server through the CXL standard, or share memory between servers.",
    "how": "Structera X can use old DDR4 memory again. Structera A has 16 Arm Neoverse V2 cores. Structera S is a switch that joins 16 or 32 processors to one memory pool.",
+   "check": {
+    "kind": "claim",
+    "text": "The memory and the speed are maximums from Marvell. We know of no independent test."
+   },
    "icon": "server",
    "size": {
     "value": 48,
@@ -653,8 +689,13 @@
    "id": "liquidsecurity",
    "name": "LiquidSecurity card",
    "layer": "hardware",
-   "what": "A card that keeps encryption keys safe and never shows them to the server. Azure Key Vault, Managed HSM and Cloud HSM use it.",
-   "how": "An OCTEON processor does the work: more than one million operations each second. A second NIST certificate covers methods that resist quantum computers.",
+   "what": "A card that stores encryption keys and does not show them to the server. Azure Key Vault, Managed HSM and Cloud HSM use it.",
+   "how": "An OCTEON processor does the work. Marvell gives more than one million operations each second. A second NIST certificate covers methods that resist quantum computers.",
+   "check": {
+    "kind": "confirmed",
+    "text": "NIST lists the module at level 3 of FIPS 140-3 and with the new methods ML-KEM and ML-DSA. Speed and number of keys come from Marvell.",
+    "ref": 28
+   },
    "icon": "lock",
    "size": {
     "value": 100000,
@@ -675,7 +716,8 @@
    "status": null,
    "refs": [
     19,
-    20
+    20,
+    28
    ]
   },
   {
@@ -710,6 +752,11 @@
    "layer": "hardware",
    "what": "The main chip of a hard disk or solid-state drive. It reads, writes, checks and encrypts the data.",
    "how": "The 10-K says that all present makers of hard disks use these controllers.",
+   "check": {
+    "kind": "differs",
+    "text": "KitGuru writes that Seagate designed the controller of its 30TB drive itself. Gillware names Broadcom as the usual supplier of Seagate.",
+    "ref": 29
+   },
    "icon": "drive",
    "size": null,
    "more": [],
@@ -723,7 +770,9 @@
    "status": null,
    "refs": [
     2,
-    25
+    25,
+    29,
+    30
    ]
   },
   {
@@ -731,7 +780,11 @@
    "name": "Custom chip design kit",
    "layer": "platform",
    "what": "The design blocks that Marvell reuses in custom chips: fast links, Arm processors, memory, security and optics.",
-   "how": "Its dense memory block gives back up to 15% of the area of a 2 nm chip. Custom HBM memory is one more block.",
+   "how": "Marvell says that its dense memory block gives back up to 15% of the area of a 2 nm chip. Custom HBM memory is one more block.",
+   "check": {
+    "kind": "claim",
+    "text": "The 15% is a figure of Marvell. We know of no independent measurement."
+   },
    "icon": "gear",
    "size": {
     "value": 15,
@@ -822,6 +875,10 @@
    "layer": "data",
    "what": "Software that collects health data from optical links, cables, switches and servers.",
    "how": "It looks for links that will fail soon and tunes them.",
+   "check": {
+    "kind": "claim",
+    "text": "Marvell says that the software finds links that will fail. We know of no independent test."
+   },
    "icon": "chart",
    "size": null,
    "more": [],
@@ -1252,6 +1309,42 @@
    "date": "2026-11",
    "supports": "Agreement to buy Lumentum",
    "opened": true
+  },
+  {
+   "title": "Marvell Brings Radix, Low Latency, And Bandwidth To Bear With Teralynx T100",
+   "publisher": "The Next Platform",
+   "url": "https://www.nextplatform.com/connect/2026/07/17/marvell-brings-radix-low-latency-and-bandwidth-to-bear-with-teralynx-t100/5274615",
+   "kind": "press",
+   "date": "2026-07-17",
+   "supports": "Delay of the T100 against InfiniBand",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Cryptographic Module Validation Program, certificate #5588",
+   "publisher": "NIST",
+   "url": "https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5588",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Level and methods of the LS2 module",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Seagate Exos M 30TB HDD Review",
+   "publisher": "KitGuru",
+   "url": "https://www.kitguru.net/components/hard-drives/simon-crisp/seagate-exos-m-30tb-hdd-review/all/1/",
+   "kind": "press",
+   "date": "2025-08-21",
+   "supports": "Controller of the Seagate Exos M",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "The 2026 Hard Drive Supply Chain, Mapped",
+   "publisher": "Gillware",
+   "url": "https://www.gillware.com/articles/hard-drive-supply-chain/",
+   "kind": "blog",
+   "date": "2026-07-06",
+   "supports": "Controller suppliers of the hard disk makers",
+   "opened": "2026-12-26"
   }
  ],
  "gaps": [

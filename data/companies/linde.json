@@ -2,6 +2,12 @@
  "id": "linde",
  "name": "Linde",
  "ticker": "LIN",
+ "self": [
+  "Linde plc",
+  "Linde Engineering",
+  "Linde"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Linde_plc",
  "asOf": "2026-12-24",
  "hq": {
   "name": "Linde head office, Forge",
@@ -13,7 +19,7 @@
  },
  "summary": "Linde makes industrial gases, such as the pure nitrogen for chip plants and the oxygen for rockets, and it stands on air separation plants that use a very large amount of electricity.",
  "quirk": {
-  "text": "Linde can keep more than three billion cubic feet of helium in a salt cavern under Beaumont, Texas. Only three such helium caverns exist in the world.",
+  "text": "Linde says that a salt cavern under Beaumont, Texas, can hold more than three billion cubic feet of its helium. The gas waits there until chip plants, MRI scanners and rockets need it.",
   "ref": 6
  },
  "figures": {
@@ -175,7 +181,11 @@
    "name": "Gas pipeline complexes",
    "layer": "network",
    "what": "Pipes that carry oxygen, nitrogen and hydrogen from many Linde plants to large customers nearby.",
-   "how": "Many plants feed one network. This makes the supply more reliable and cheaper for a large customer.",
+   "how": "Many plants feed one network. Linde says that this makes the supply more reliable and cheaper for a large customer.",
+   "check": {
+    "kind": "claim",
+    "text": "The gain for the customer is a statement of Linde, without a number. This page has no independent source for it."
+   },
    "icon": "cable",
    "size": {
     "value": 5,
@@ -341,7 +351,11 @@
    "name": "Air separation plants",
    "layer": "sites",
    "what": "Plants that cool air until it is liquid and then split it into oxygen, nitrogen and argon.",
-   "how": "Each gas boils at a different temperature, so a tall column can separate them. The largest plants make 5,500 tons a day.",
+   "how": "Each gas boils at a different temperature, so a tall column can separate them. Linde offers plants of up to 5,500 tons a day.",
+   "check": {
+    "kind": "claim",
+    "text": "Linde gives the count and the size. Its rival Air Liquide gives 5,000 tons of oxygen a day for a plant that it called the largest in 2018. We know of no independent ranking."
+   },
    "icon": "factory",
    "size": {
     "value": 450,
@@ -396,7 +410,8 @@
    "refs": [
     0,
     2,
-    15
+    15,
+    34
    ]
   },
   {
@@ -451,6 +466,11 @@
    "layer": "sites",
    "what": "A store for helium in a salt formation under Beaumont, Texas. Chip plants, MRI scanners and rockets need helium.",
    "how": "Linde fills the cavern when helium is plentiful and empties it when helium is short.",
+   "check": {
+    "kind": "differs",
+    "text": "Linde says that only three such caverns exist in the world. The US Geological Survey counts three places with helium in caverns in Texas alone.",
+    "ref": 35
+   },
    "icon": "tank",
    "size": {
     "value": 3000000000,
@@ -472,7 +492,8 @@
    "links": [],
    "status": null,
    "refs": [
-    6
+    6,
+    35
    ]
   },
   {
@@ -481,6 +502,11 @@
    "layer": "sites",
    "what": "A salt cavern for pure hydrogen in Texas, in service since 2007. No people work on the site.",
    "how": "The compressors press the gas to 170 bar. The gas comes back pure but moist, so the plant dries it.",
+   "check": {
+    "kind": "confirmed",
+    "text": "A report of HySafe gives 70.8 million cubic meters of hydrogen in this cavern. That is about 6,000 metric tons.",
+    "ref": 36
+   },
    "icon": "tank",
    "size": {
     "value": 6000,
@@ -495,7 +521,8 @@
    "links": [],
    "status": null,
    "refs": [
-    7
+    7,
+    36
    ]
   },
   {
@@ -684,6 +711,10 @@
    "layer": "hardware",
    "what": "Aluminum blocks with many thin layers, in which cold gas cools the air that comes in.",
    "how": "Workers join the layers in a vacuum furnace. Thus no chemical residue stays inside.",
+   "check": {
+    "kind": "claim",
+    "text": "Linde counts its own units. This page has no independent source for it."
+   },
    "icon": "rack",
    "size": {
     "value": 12000,
@@ -712,6 +743,10 @@
    "layer": "hardware",
    "what": "A standard plant for the extremely pure nitrogen that chip makers need. Linde gives a delivery time of 14 months.",
    "how": null,
+   "check": {
+    "kind": "claim",
+    "text": "The time, the purity and the count come from Linde. This page has no independent source for it."
+   },
    "icon": "chip",
    "size": {
     "value": 1,
@@ -745,6 +780,10 @@
    "layer": "hardware",
    "what": "A plant that splits water into hydrogen and oxygen, most of the time with water power.",
    "how": "Linde already had a hydrogen liquefier and a delivery network, so the new gas can go straight into them.",
+   "check": {
+    "kind": "claim",
+    "text": "Press reports also give 35 MW, but they use a release of the supplier. We know of no independent number for the output."
+   },
    "icon": "flask",
    "size": {
     "value": 35,
@@ -794,6 +833,11 @@
    "layer": "hardware",
    "what": "Machines that cool to 1.9 degrees above absolute zero. They cool the magnets of the Large Hadron Collider at CERN.",
    "how": "Each new CERN system has two cold boxes. One at ground level cools helium to 4.5 K. The other, about 90 m below, is built to reach 1.9 K.",
+   "check": {
+    "kind": "confirmed",
+    "text": "CERN says that the magnets work at 1.9 K. It also reports the six new compression units of Linde.",
+    "ref": 28
+   },
    "icon": "cart",
    "size": {
     "value": 3.25,
@@ -827,7 +871,8 @@
     28,
     29,
     30,
-    31
+    31,
+    37
    ]
   },
   {
@@ -835,7 +880,11 @@
    "name": "Hydrogen fuel stations",
    "layer": "hardware",
    "what": "Pumps and compressors that fill trucks, buses and cars with hydrogen.",
-   "how": "With Daimler Truck, Linde developed a pump for cold liquid hydrogen. It fills a truck in 10 to 15 minutes.",
+   "how": "With Daimler Truck, Linde developed a pump for cold liquid hydrogen. The two companies say that it fills a truck in 10 to 15 minutes.",
+   "check": {
+    "kind": "claim",
+    "text": "The time to fill a truck comes from Linde and Daimler Truck. We know of no independent test. The counts come from Linde."
+   },
    "icon": "car",
    "size": {
     "value": 250,
@@ -868,6 +917,10 @@
    "layer": "platform",
    "what": "Control rooms from which a small team watches and runs many plants in other places.",
    "how": "Linde also rents out this service, so that other companies can have their plants watched at all hours.",
+   "check": {
+    "kind": "claim",
+    "text": "The number of plants comes from Linde. This page has no independent source for it."
+   },
    "icon": "headset",
    "size": {
     "value": 1000,
@@ -906,6 +959,10 @@
    "layer": "platform",
    "what": "Software that plans how much gas a plant makes. It follows the price of electricity, which often changes each hour.",
    "how": "Linde first tried it at a plant in Germany. It works only at plants with tanks of liquid gas, which let the plant wait for cheap power.",
+   "check": {
+    "kind": "claim",
+    "text": "The share of energy in the cost is a number of Linde. This page has no independent source for it."
+   },
    "icon": "chart",
    "size": {
     "value": 90,
@@ -984,6 +1041,10 @@
    "layer": "data",
    "what": "Measurements of pressure, temperature and vibration from the Linde plants. Many plants have more than ten years of history.",
    "how": "Algorithms filter the stream first. People see only the part that shows a possible problem.",
+   "check": {
+    "kind": "claim",
+    "text": "The amount of data is a number of Linde. This page has no independent source for it."
+   },
    "icon": "database",
    "size": {
     "value": 650000,
@@ -1007,6 +1068,10 @@
    "layer": "data",
    "what": "A computer model of a real plant that runs faster than the plant itself.",
    "how": "New data goes in every 15 minutes. The model shows, for example, the best week to stop a furnace for cleaning.",
+   "check": {
+    "kind": "claim",
+    "text": "Linde describes its own software. This page has no independent source for it."
+   },
    "icon": "model",
    "size": {
     "value": 60,
@@ -1033,8 +1098,13 @@
    "id": "asu-patents",
    "name": "Air separation patents",
    "layer": "data",
-   "what": "The protected knowledge behind the plants. Linde built its first air separation plant in 1902.",
+   "what": "The protected knowledge behind the plants. Linde says that it built its first air separation plant in 1902.",
    "how": null,
+   "check": {
+    "kind": "differs",
+    "text": "Linde gives 1902. Wikipedia says that the patent is from 1902 and that the first large plant came in 1903. The counts of plants and patents come from Linde.",
+    "ref": 38
+   },
    "icon": "lock",
    "size": {
     "value": 356,
@@ -1058,7 +1128,8 @@
    "links": [],
    "status": null,
    "refs": [
-    15
+    15,
+    38
    ]
   },
   {
@@ -1283,6 +1354,10 @@
    "layer": "product",
    "what": "Liquid oxygen, nitrogen and hydrogen for launch sites, and gases for satellites.",
    "how": "Linde adds capacity near the Florida launch sites and builds a plant in Brownsville, Texas.",
+   "check": {
+    "kind": "claim",
+    "text": "The number of launches comes from Linde. NASA confirms only that Linde supplies liquid hydrogen to its centers."
+   },
    "icon": "rocket",
    "size": {
     "value": 100,
@@ -1800,6 +1875,51 @@
    "date": "2026",
    "supports": "Coordinates of the Forge building",
    "opened": true
+  },
+  {
+   "title": "Air Liquide starts up the world's largest oxygen production unit",
+   "publisher": "Hydrocarbon Processing",
+   "url": "https://www.hydrocarbonprocessing.com/news/2018/02/air-liquide-starts-up-the-world-s-largest-oxygen-production-unit",
+   "kind": "press",
+   "date": "2018-02",
+   "supports": "Size of the Air Liquide plant in Secunda",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Mineral Commodity Summaries 2026: Helium",
+   "publisher": "U.S. Geological Survey",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-helium.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Three places in Texas with helium in caverns; new cavern in Beaumont in 2025",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Research Priorities Workshop 2022, final report",
+   "publisher": "International Association for Hydrogen Safety (HySafe)",
+   "url": "https://hysafe.info/wp-content/uploads/2023/09/RPW_2022_Final_Report.pdf",
+   "kind": "report",
+   "date": "2022",
+   "supports": "Volume and pressure of the hydrogen cavern in Moss Bluff",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Cryogenics: Low temperatures, high performance",
+   "publisher": "CERN",
+   "url": "https://home.cern/science/engineering/cryogenics-low-temperatures-high-performance",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Temperature of the magnets of the Large Hadron Collider",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Linde plc",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Linde_plc",
+   "kind": "encyclopedia",
+   "date": "2026",
+   "supports": "Year of the patent and of the first large air separation plant",
+   "opened": "2026-12-26"
   }
  ],
  "gaps": [

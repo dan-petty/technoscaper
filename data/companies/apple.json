@@ -2,6 +2,27 @@
  "id": "apple",
  "name": "Apple",
  "ticker": "AAPL",
+ "self": [
+  "Apple",
+  "Apple / SEC",
+  "Apple Newsroom",
+  "Apple Support",
+  "Apple Developer",
+  "Apple Security Research",
+  "Apple Machine Learning Research",
+  "Apple / GitHub",
+  "ACM SIGMOD '21",
+  "ACM SIGMOD '19",
+  "VLDB",
+  "FoundationDB / GitHub",
+  "Swift.org",
+  "Swift / GitHub",
+  "WebKit project",
+  "WebKit / GitHub",
+  "Apple and Micron",
+  "Google and Apple"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Apple_Inc.",
  "asOf": "2026-12-23",
  "hq": {
   "name": "Apple Park",
@@ -12,7 +33,7 @@
  },
  "summary": "Apple designs its own chips, devices and software, and runs its services from eight owned data centers, rented space and public clouds.",
  "quirk": {
-  "text": "FoundationDB runs in Apple's cloud. Its team built a simulator of failing machines before the database itself. A whole simulated cluster fits inside one process.",
+  "text": "FoundationDB runs in Apple's cloud. Its team says that it built a simulator of failing machines before the database itself. A whole simulated cluster fits inside one process.",
   "ref": 20
  },
  "figures": {
@@ -31,7 +52,12 @@
    "name": "Electricity use",
    "layer": "energy",
    "what": "All electricity that Apple used in its data centers, offices and stores in one fiscal year.",
-   "how": "Apple reports 100% renewable electricity. It built or helped to build 1,780 MW of projects, mostly solar. Apple Park also has 14 MW of roof solar panels, 4 MW of fuel cells and batteries.",
+   "how": "Apple says that it matches 100% of its use with renewable electricity. It built or helped to build 1,780 MW of projects, mostly solar. Apple Park also has 14 MW of roof solar panels, 4 MW of fuel cells and batteries.",
+   "check": {
+    "kind": "confirmed",
+    "text": "NewClimate Institute rates the renewable electricity of Apple as reasonable. It also notes that Apple matches it over a year, so the local grid can still supply other power.",
+    "ref": 58
+   },
    "icon": "solar",
    "size": {
     "value": 3737000,
@@ -70,8 +96,12 @@
    "id": "supplier-power",
    "name": "Supplier clean power",
    "layer": "energy",
-   "what": "Renewable electricity that suppliers used in the supply chain of Apple. It is about ten times the electricity of Apple itself.",
+   "what": "Renewable electricity that, by the count of Apple, suppliers used in the supply chain of Apple. It is about ten times the electricity of Apple itself.",
    "how": "The Supplier Clean Energy Program helps suppliers to change. Apple requires its direct suppliers to use only renewable electricity for Apple production before 2030.",
+   "check": {
+    "kind": "claim",
+    "text": "Apple collects these figures from its suppliers. We know of no independent count of the supplier power."
+   },
    "icon": "factory",
    "size": {
     "value": 38300000,
@@ -220,8 +250,13 @@
    "id": "private-relay",
    "name": "iCloud Private Relay",
    "layer": "network",
-   "what": "A privacy service for web browsing in Safari. No single company sees both the user and the website.",
+   "what": "A privacy service for web browsing in Safari. Apple says that no single company sees both the user and the website.",
    "how": "Traffic passes two relays. Apple runs the first one and knows the network address. A partner, usually a large content delivery network, runs the second one and knows the website.",
+   "check": {
+    "kind": "differs",
+    "text": "Apple says that no single company sees both sides. Researchers of TU Munich found cases with both relays in the same network, where traffic could possibly be linked.",
+    "ref": 59
+   },
    "icon": "lock",
    "size": null,
    "more": [],
@@ -451,7 +486,11 @@
    "name": "Viborg data center",
    "layer": "sites",
    "what": "The only owned data center in Europe. It opened in 2020.",
-   "how": "A strong grid connection removes the need for backup diesel generators. Outside air cools the servers for most of the year.",
+   "how": "Apple says that a strong grid connection removes the need for backup diesel generators. Outside air cools the servers for most of the year.",
+   "check": {
+    "kind": "claim",
+    "text": "Apple says that the site needs no backup diesel generators. We know of no independent check."
+   },
    "icon": "datahall",
    "size": {
     "value": 71,
@@ -577,7 +616,11 @@
    "name": "Offices and Apple Park",
    "layer": "sites",
    "what": "Offices and laboratories in many countries. Apple Park in Cupertino is the headquarters.",
-   "how": "The main building at Apple Park has 2.8 million square feet. A local power grid with solar panels, fuel cells and batteries supplies more than half of its energy.",
+   "how": "The main building at Apple Park has 2.8 million square feet. Apple says that a local power grid with solar panels, fuel cells and batteries supplies more than half of its energy.",
+   "check": {
+    "kind": "claim",
+    "text": "The share of more than half is from Apple. We know of no independent measurement of the energy of Apple Park."
+   },
    "icon": "building",
    "size": {
     "value": 949,
@@ -693,6 +736,11 @@
    "layer": "hardware",
    "what": "Chips that Apple designs for its devices and for its AI servers.",
    "how": "All products share a common chip design with a separate security processor. M6, from August 2026, is the first 2-nanometer chip of Apple. Other companies make the chips, for example TSMC.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Notebookcheck tested the M6 and says that it is the first 2-nanometer chip of Apple for Macs. TSMC makes it.",
+    "ref": 60
+   },
    "icon": "chip",
    "size": null,
    "more": [],
@@ -880,6 +928,10 @@
    "layer": "platform",
    "what": "A key-value database with full transactions. It stores the data of CloudKit, and its source code is public.",
    "how": "Separate processes handle transactions, logs and storage, so each part can grow alone. The project tests it with a simulator that injects many failures.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from a paper of the FoundationDB team at Apple. We know of no independent test of the database."
+   },
    "icon": "database",
    "size": {
     "value": 292,
@@ -951,8 +1003,12 @@
    "id": "private-cloud-compute",
    "name": "Private Cloud Compute",
    "layer": "platform",
-   "what": "The cloud system that runs large AI models without access to user data for Apple. The service is for Apple Intelligence.",
+   "what": "The cloud system that runs large AI models. Apple says that it has no access to the user data. The service is for Apple Intelligence.",
    "how": "A device sends data only to servers with software that is in a public log. Requests pass a relay of Cloudflare or Fastly, so the servers do not know the sender. The Apple servers have no remote login and no shell, and filters limit the logs and metrics.",
+   "check": {
+    "kind": "claim",
+    "text": "Apple says that it cannot see the data. University researchers say that outsiders can check only a part, because they cannot rebuild the published software exactly."
+   },
    "icon": "lock",
    "size": null,
    "more": [
@@ -994,7 +1050,8 @@
     33,
     34,
     12,
-    6
+    6,
+    62
    ]
   },
   {
@@ -1002,7 +1059,11 @@
    "name": "Swift",
    "layer": "platform",
    "what": "The programming language of Apple for apps, system software and servers. Its source code is public.",
-   "how": "In 2025, Apple described the move of its Password Monitoring service from Java to Swift. The service handles billions of requests per day, and throughput rose by about 40%.",
+   "how": "In 2025, Apple described the move of its Password Monitoring service from Java to Swift. The service handles billions of requests per day, and Apple says that throughput rose by about 40%.",
+   "check": {
+    "kind": "claim",
+    "text": "Apple compares the service with its own older Java version. We know of no independent test."
+   },
    "icon": "code",
    "size": null,
    "more": [
@@ -1185,6 +1246,10 @@
    "layer": "product",
    "what": "The shop for apps on Apple devices. It is open in 175 countries and regions.",
    "how": "Apple reviews apps before it publishes them. Updates are the largest flow: more than 46 billion automatic updates in an average week.",
+   "check": {
+    "kind": "claim",
+    "text": "Apple counts these figures itself. We know of no independent count."
+   },
    "icon": "cart",
    "size": {
     "value": 892670823,
@@ -1251,6 +1316,10 @@
    "layer": "product",
    "what": "All services together: App Store fees, iCloud plans, music, video, payments, advertising and support.",
    "how": "Apple reports one revenue figure for the group. It does not split it by service.",
+   "check": {
+    "kind": "claim",
+    "text": "The number of active devices is from Apple. We know of no independent count."
+   },
    "icon": "video",
    "size": {
     "value": 123301000000,
@@ -1338,7 +1407,12 @@
    "name": "Find My",
    "layer": "product",
    "what": "Finds lost devices and objects. Other Apple devices near a lost item report its place.",
-   "how": "Near devices send the place of the item to iCloud in encrypted form. The report is anonymous, and the design uses public key cryptography.",
+   "how": "Near devices send the place of the item to iCloud in encrypted form. Apple says that the report is anonymous. The design uses public key cryptography.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Researchers of TU Darmstadt found that the design reaches its privacy goals, but they also found two flaws. The count of devices is from Apple only.",
+    "ref": 61
+   },
    "icon": "map",
    "size": {
     "value": 1000000000,
@@ -1967,6 +2041,51 @@
    "date": "2026-04",
    "supports": "Satellite services of Globalstar and Amazon Leo for Apple devices",
    "opened": true
+  },
+  {
+   "title": "Corporate Climate Responsibility Monitor 2025: tech sector",
+   "publisher": "NewClimate Institute",
+   "url": "https://newclimate.org/sites/default/files/2025-09/newclimate-publication-ccrm2025-tech-jun25-update.pdf",
+   "kind": "report",
+   "date": "2025-06",
+   "supports": "Independent rating of the renewable electricity of Apple",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Towards a Tectonic Traffic Shift? Investigating Apple's New Relay Network",
+   "publisher": "arXiv",
+   "url": "https://arxiv.org/abs/2207.02112",
+   "kind": "paper",
+   "date": "2022",
+   "supports": "Independent measurement of iCloud Private Relay",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Apple M6 SoC analysis",
+   "publisher": "Notebookcheck",
+   "url": "https://www.notebookcheck.net/Apple-M6-SoC-Analysis-Apple-s-2-nm-chip-crushes-AMD-Intel-Qualcomm.1404057.0.html",
+   "kind": "press",
+   "date": "2026-09-21",
+   "supports": "Own test of the M6 and its 2-nanometer process",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Who Can Find My Devices? Security and Privacy of Apple's Crowd-Sourced Bluetooth Location Tracking System",
+   "publisher": "PoPETs",
+   "url": "https://petsymposium.org/popets/2021/popets-2021-0045.php",
+   "kind": "paper",
+   "date": "2021",
+   "supports": "Independent study of the privacy of Find My",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Unlocking Apple's Private Cloud Compute: An Analysis of Privacy-Preserving Artificial Intelligence",
+   "publisher": "arXiv",
+   "url": "https://arxiv.org/abs/2605.24239",
+   "kind": "paper",
+   "date": "2026-05",
+   "supports": "Limits of outside checks of Private Cloud Compute",
+   "opened": "2026-12-26"
   }
  ],
  "gaps": [

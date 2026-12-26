@@ -2,6 +2,14 @@
  "id": "crowdstrike",
  "name": "CrowdStrike",
  "ticker": "CRWD",
+ "self": [
+  "US SEC",
+  "CrowdStrike",
+  "CrowdStrike LogScale documentation",
+  "GitHub",
+  "CrowdStrike, copy on CompaniesMarketCap"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/CrowdStrike",
  "asOf": "2026-12-24",
  "hq": {
   "name": "CrowdStrike head office",
@@ -13,7 +21,7 @@
  },
  "summary": "CrowdStrike makes the Falcon security sensor and the cloud that reads its events; it stands on leased data center space and rented public cloud.",
  "quirk": {
-  "text": "The compaction method that Apache Cassandra recommends for time-series data began at CrowdStrike, which gave the code to the project in 2016.",
+  "text": "The Apache Cassandra project recommends a compaction method for time-series data. CrowdStrike says that the method began in its own team and that it gave the code to the project in 2016.",
   "ref": 9
  },
  "figures": {
@@ -57,7 +65,26 @@
    "ref": 36,
    "note": "Full-time employees."
   },
-  "electricity-total": null,
+  "electricity-total": {
+   "value": 98700,
+   "unit": "MWh/year",
+   "period": "FY2026",
+   "basis": "ours",
+   "ref": 3,
+   "low": 88900,
+   "high": 113000,
+   "sum": [
+    "31103/.34967",
+    "113305-2645/.18105",
+    "113305"
+   ],
+   "covers": "Leased offices and leased data centers, without the rented cloud",
+   "how": "All energy, 113,305 MWh, less the fuel. We worked out the fuel from its emissions of 2,645 tonnes. The low end divides the emissions from bought power by the average of the U.S. grid. The high end counts all energy as electricity.",
+   "refs": [
+    3,
+    40
+   ]
+  },
   "electricity-datacentres": null,
   "floor-area-total": null
  },
@@ -158,6 +185,10 @@
    "layer": "network",
    "what": "The events that sensors on customer machines send to the cloud each day.",
    "how": "Events come from endpoints, identity systems, cloud workloads, web software and networks. CrowdStrike programs pass messages as Protocol Buffers.",
+   "check": {
+    "kind": "claim",
+    "text": "CrowdStrike counts its own events. We know of no independent count."
+   },
    "icon": "mast",
    "size": {
     "value": 4000000000000,
@@ -531,6 +562,11 @@
    "layer": "platform",
    "what": "One program on each customer machine. It watches the system and stops attacks on Windows, macOS and Linux.",
    "how": "On Windows, a small driver starts early and works in the kernel, while other parts run in user mode. On Kubernetes, a DaemonSet puts one sensor on each node.",
+   "check": {
+    "kind": "confirmed",
+    "text": "The test lab SE Labs says that Falcon found and blocked every sample in a ransomware test. It published the result in February 2026.",
+    "ref": 38
+   },
    "icon": "shield",
    "size": null,
    "more": [],
@@ -553,7 +589,8 @@
    "refs": [
     24,
     25,
-    34
+    34,
+    38
    ]
   },
   {
@@ -562,6 +599,11 @@
    "layer": "platform",
    "what": "Small content files that tell the sensor what to look for, without a new sensor version.",
    "how": "A rule engine in the sensor reads them. On 19 July 2024, a new file used input 21 when the sensor code supplied only 20, and Windows machines crashed.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Wikipedia also names the faulty file and gives about 8.5 million crashed Windows systems.",
+    "ref": 39
+   },
    "icon": "code",
    "size": {
     "value": 21,
@@ -576,7 +618,8 @@
    "links": [],
    "status": null,
    "refs": [
-    22
+    22,
+    39
    ]
   },
   {
@@ -585,6 +628,10 @@
    "layer": "platform",
    "what": "The log store behind Falcon search. It takes in data first and searches by reading compressed segments, without a full index.",
    "how": "Logs go through Kafka to digest nodes, which build small segments with hash filters. Finished segments go to bucket storage. After a node fails, Kafka replays the data.",
+   "check": {
+    "kind": "claim",
+    "text": "CrowdStrike ran the test itself, with generated data. We know of no independent test of the speed or of the compression."
+   },
    "icon": "search",
    "size": {
     "value": 1,
@@ -644,6 +691,11 @@
    "layer": "platform",
    "what": "Databases that write new data in order and join the files later. In 2022, CrowdStrike called this type a core part of the Threat Graph.",
    "how": "The blog names Cassandra and RocksDB as examples. CrowdStrike wrote the time window method for Apache Cassandra: it keeps each period in its own files, so expired data can go as whole files.",
+   "check": {
+    "kind": "confirmed",
+    "text": "The Apache Cassandra project recommends the time window method for data in time order. That CrowdStrike wrote it comes from the company.",
+    "ref": 11
+   },
    "icon": "database",
    "size": null,
    "more": [],
@@ -697,6 +749,10 @@
    "layer": "data",
    "what": "A graph of the security events on customer machines and the links between them.",
    "how": "In the design of 2020, vertices and edges share one table, so one query reads a vertex and all its edges. The product page still prints the figures of 2020: 15 PB and 2 trillion vertices.",
+   "check": {
+    "kind": "claim",
+    "text": "The size and the speed come from blogs of CrowdStrike. We know of no independent count."
+   },
    "icon": "database",
    "size": {
     "value": 40,
@@ -904,6 +960,10 @@
    "layer": "product",
    "what": "CrowdStrike analysts watch and clean the machines of a customer, day and night.",
    "how": "Their decisions on alerts also become training data for the AI agents.",
+   "check": {
+    "kind": "claim",
+    "text": "The number comes from the product page of CrowdStrike. This page has no independent source for it."
+   },
    "icon": "headset",
    "size": {
     "value": 2700000,
@@ -1318,10 +1378,37 @@
    "date": "2026-12",
    "supports": "State of log intake, search and login in each LogScale cloud",
    "opened": true
+  },
+  {
+   "title": "SE Labs Awards CrowdStrike AAA Rating in Advanced Ransomware Test",
+   "publisher": "SE Labs",
+   "url": "https://selabs.uk/news/se-labs-awards-crowdstrike-aaa-rating-in-advanced-ransomware-test/",
+   "kind": "report",
+   "date": "2026-02-03",
+   "supports": "Result of the ransomware test of Falcon",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "2024 CrowdStrike-related IT outages",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2024_CrowdStrike-related_IT_outages",
+   "kind": "encyclopedia",
+   "date": "2026",
+   "supports": "Faulty Channel File 291 and the number of crashed systems",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "eGRID2023 summary tables",
+   "publisher": "U.S. EPA",
+   "url": "https://www.epa.gov/system/files/documents/2025-06/summary_tables_rev2.pdf",
+   "kind": "docs",
+   "date": "2025-06",
+   "supports": "Average emissions of the U.S. power grid: 770.9 pounds of CO2e for each MWh, which is 0.34967 tonnes",
+   "opened": "2026-12-26"
   }
  ],
  "gaps": [
-  "The electricity use is not public: the report gives energy, which includes fuel and heat.",
+  "CrowdStrike does not publish its electricity alone: the report gives energy, which includes fuel and heat. The figure here is our estimate.",
   "The number, cities and landlords of the leased data centers are not public.",
   "The size of the contracts with Amazon and Google is not public. The fixed commitments of the whole company rose from 2.8 to 7.1 billion USD in nine months; we did not find out for what.",
   "The number of servers, and the number of GPUs at CoreWeave, are not public.",

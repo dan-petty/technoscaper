@@ -1,0 +1,152 @@
+{
+ "id": "robotarm",
+ "asOf": "2026-12-26",
+ "parts": {
+  "Base": {
+   "why": "An arm is a chain of links and joints that starts at the base. Only this link stands still.",
+   "ref": 0,
+   "fact": {
+    "text": "The first Unimate, a robot that worked in a car factory from 1961, weighed 4,000 pounds, about 1,800 kilograms.",
+    "ref": 1
+   }
+  },
+  "Turntable": {
+   "why": "Two axes reach any point on a flat surface. This turn adds the third, so the robot reaches any point in the space around it.",
+   "ref": 0,
+   "fact": {
+    "text": "The Stanford arm of 1969 was an early arm with six axes and electric motors only.",
+    "ref": 0
+   },
+   "tech": "industrial-robot"
+  },
+  "Servo motors": {
+   "why": "An encoder on each motor reports its angle. The controller compares it with the wanted angle and corrects the motor until both agree.",
+   "ref": 2,
+   "fact": {
+    "text": "Early robots such as the Unimate moved with oil under pressure. In 1973 KUKA built the first robot with six axes on electric motors.",
+    "ref": 3
+   }
+  },
+  "Reduction gears": {
+   "why": "A cycloidal drive slows the motor down in one compact step and has very little play, so the arm stops where it should.",
+   "ref": 4,
+   "fact": {
+    "text": "Another gear that robots use, the strain wave gear, also drove the wheels of the Moon car on Apollo 15.",
+    "ref": 5
+   }
+  },
+  "Lower arm": {
+   "why": "A long lower link gives the robot its reach. With the upper arm it brings the wrist to the work.",
+   "ref": 0,
+   "fact": {
+    "text": "Robots of this class reach about 2.7 to 3.1 meters with a load of 120 kilograms.",
+    "ref": 6
+   }
+  },
+  "Upper arm": {
+   "why": "It holds the wrist far out in front. A slim shape without edges that stick out makes it easier to work in tight places.",
+   "ref": 6,
+   "fact": {
+    "text": "The IRB 6 of 1973 copied the movement of a human arm. Its first customer used it to polish bent steel tubes.",
+    "ref": 3
+   }
+  },
+  "Wrist": {
+   "why": "Three axes bring the tool to its place. Three more, called yaw, pitch and roll, are needed to point it in any direction.",
+   "ref": 0,
+   "fact": {
+    "text": "A version for foundries can reach into an oven: 10 seconds in each minute at 180 degrees Celsius.",
+    "ref": 6
+   }
+  },
+  "Gripper": {
+   "why": "The robot itself cannot hold anything. The tool at its end is made for the job: fingers, suction cups, magnets, a welding gun.",
+   "ref": 7,
+   "fact": {
+    "text": "Some grippers freeze a few drops of water between themselves and the part. The ice holds it.",
+    "ref": 7
+   }
+  },
+  "Cable pack": {
+   "why": "The tool needs power, signals and often air. The hose follows each turn of the arm, so its cables must bend and twist without breaking.",
+   "ref": 8,
+   "fact": {
+    "text": "The wires in a cable that bends are twisted around each other. In a cable that the robot twists, they should lie side by side.",
+    "ref": 8
+   }
+  },
+  "Controller cabinet": {
+   "why": "It stores the taught positions and runs the program. A computer is often needed only to write the program or to watch the robot.",
+   "ref": 0,
+   "fact": {
+    "text": "The controller of the IRB 6 from 1973 had an 8-bit processor and 16 kilobytes of memory.",
+    "ref": 3
+   },
+   "tech": "microprocessor"
+  },
+  "Teach pendant": {
+   "why": "A person moves the robot to each position with this panel and saves it. After that the robot repeats the way on its own.",
+   "ref": 0,
+   "fact": {
+    "text": "Its safety switch has three positions. The robot moves only in the middle one: a hand that lets go or clenches in fear stops it.",
+    "ref": 0
+   }
+  }
+ },
+ "refs": [
+  {
+   "title": "Industrial robot",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Industrial_robot",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Unimate",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unimate",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Servomotor",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Servomotor",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Robot history",
+   "publisher": "International Federation of Robotics",
+   "url": "https://ifr.org/robot-history",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Cycloidal drive",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cycloidal_drive",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Strain wave gearing",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Strain_wave_gearing",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "KR QUANTEC",
+   "publisher": "KUKA",
+   "url": "https://www.kuka.com/en-us/products/robotics-systems/industrial-robots/kr-quantec",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Robot end effector",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Robot_end_effector",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Twisting and bending: A user's guide to robotic cables",
+   "publisher": "Reliable Plant",
+   "url": "https://www.reliableplant.com/Read/13929/twisting-bending-a-user's-guide-to-robotic-cables",
+   "read": "2026-12-26"
+  }
+ ]
+}

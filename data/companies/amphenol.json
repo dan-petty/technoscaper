@@ -2,6 +2,15 @@
  "id": "amphenol",
  "name": "Amphenol",
  "ticker": "APH",
+ "self": [
+  "Amphenol",
+  "U.S. Securities and Exchange Commission",
+  "Amphenol Aerospace",
+  "Amphenol Industrial",
+  "ANDREW, an Amphenol company",
+  "Open Compute Project; TE Connectivity and Amphenol"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Amphenol",
  "asOf": "2026-12-24",
  "hq": {
   "name": "Amphenol headquarters",
@@ -142,6 +151,10 @@
    "layer": "energy",
    "what": "A solar farm of almost 23 acres on the land of the old factory in Sidney, New York.",
    "how": "Floods hit the old factory in 2006 and 2011. Amphenol built a new one up the hill and put more than 18,000 solar modules on the empty land. The electricity goes to the public grid.",
+   "check": {
+    "kind": "claim",
+    "text": "The output is a forecast of Amphenol. We know of no independent measurement."
+   },
    "icon": "solar",
    "size": {
     "value": 7540,
@@ -402,6 +415,11 @@
    "layer": "hardware",
    "what": "A connector for very fast copper links inside a server rack.",
    "how": "Analysts say that NVIDIA chose it for the NVLink cables in the GB200 rack. Each GPU has one connector, and more than 5,000 copper cables join the GPUs of a rack.",
+   "check": {
+    "kind": "confirmed",
+    "text": "SemiAnalysis, an independent firm, names the connector and its 72 pairs. Amphenol is the first supplier, not the only one.",
+    "ref": 14
+   },
    "icon": "plug",
    "size": {
     "value": 72,
@@ -461,6 +479,10 @@
    "layer": "hardware",
    "what": "A strong power plug for the electricity supply of server racks and machines.",
    "how": "Its round contacts are called RADSOK and carry a high current in a small space. The worker hears, feels and sees when the plug is closed.",
+   "check": {
+    "kind": "claim",
+    "text": "The current is a rated maximum of Amphenol. We know of no independent test."
+   },
    "icon": "plug",
    "size": {
     "value": 120,
@@ -488,7 +510,11 @@
    "name": "Series Five connector",
    "layer": "hardware",
    "what": "A round metal connector for aircraft, spacecraft and military equipment.",
-   "how": "It does the same work as the well-known 38999 type from the 1960s, but it is smaller.",
+   "how": "Amphenol says that it does the same work as the well-known 38999 type from the 1960s, but is smaller and lighter.",
+   "check": {
+    "kind": "claim",
+    "text": "Amphenol compares the weight with the older 38999 type. We know of no independent test."
+   },
    "icon": "gear",
    "size": {
     "value": 50,
@@ -763,6 +789,10 @@
    "layer": "product",
    "what": "Fiber cables and connectors for data centers, networks and buildings. Amphenol bought this business in January 2026.",
    "how": "About 20,000 people came with it. Amphenol now offers both copper and fiber for AI data centers.",
+   "check": {
+    "kind": "claim",
+    "text": "The sales are a forecast of Amphenol. We know of no independent forecast."
+   },
    "icon": "cable",
    "size": {
     "value": 5100000000,
@@ -791,7 +821,11 @@
    "name": "ONECELL indoor network",
    "layer": "product",
    "what": "A mobile phone network for the inside of a building. It uses normal network cables and switches.",
-   "how": "Many radio units act as one cell, so a phone does not change cells when a person walks through the building.",
+   "how": "Many radio units act as one cell, so ANDREW says that a phone does not change cells when a person walks through the building.",
+   "check": {
+    "kind": "claim",
+    "text": "The maker describes the network as one cell. We know of no independent test."
+   },
    "icon": "mast",
    "size": null,
    "more": [],

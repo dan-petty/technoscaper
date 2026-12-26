@@ -2,6 +2,15 @@
  "id": "wdc",
  "name": "Western Digital",
  "ticker": "WDC",
+ "self": [
+  "U.S. Securities and Exchange Commission",
+  "Western Digital, copy at StockLight",
+  "WD",
+  "Western Digital",
+  "Zoned Storage project, Western Digital",
+  "Western Digital on GitHub"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Western_Digital",
  "asOf": "2026-12-24",
  "hq": {
   "name": "Western Digital headquarters",
@@ -121,6 +130,10 @@
    "layer": "energy",
    "what": "Contracts and certificates that cover about two thirds of the electricity with renewable sources.",
    "how": "A 10-year contract from 2023 covers power from a new solar plant in Kedah, Malaysia, with a planned start in 2026. Hydro power from the utility EGAT goes to two plants in Thailand. In fiscal year 2025, five of the ten plants used only renewable electricity.",
+   "check": {
+    "kind": "claim",
+    "text": "Western Digital counts contracts and certificates as renewable electricity. We know of no independent check."
+   },
    "icon": "solar",
    "size": {
     "value": 962048,
@@ -274,6 +287,10 @@
    "layer": "sites",
    "what": "The headquarters with offices, laboratories and a plant. It is the largest Western Digital site.",
    "how": "The plant makes devices on wafers. It moved from six-inch to eight-inch wafers. The report says that this saved 33 % of the electricity in fiscal year 2025.",
+   "check": {
+    "kind": "claim",
+    "text": "The 33 % is a calculation of Western Digital. We know of no independent check."
+   },
    "icon": "building",
    "size": {
     "value": 1957000,
@@ -623,6 +640,10 @@
    "layer": "hardware",
    "what": "A hard drive for data centers with 11 disks in a normal 3.5-inch case. The case holds helium.",
    "how": "It combines three technologies: energy-assisted writing, tracks that overlap, and a small flash chip for drive data.",
+   "check": {
+    "kind": "claim",
+    "text": "Speed and power are values from the data sheet. We know of no independent test."
+   },
    "icon": "drive",
    "size": {
     "value": 32,
@@ -692,6 +713,10 @@
    "layer": "hardware",
    "what": "The newest large drive. Western Digital said in October 2026 that volume production was off to a strong start.",
    "how": "It uses the same recording method as the 32TB drives. The company expected this generation to reach close to 30 % of its data center drive shipments in the last quarter of 2026.",
+   "check": {
+    "kind": "claim",
+    "text": "The start and the share of shipments are statements and forecasts of Western Digital. We know of no independent count."
+   },
    "icon": "drive",
    "size": {
     "value": 40,
@@ -725,6 +750,10 @@
    "layer": "hardware",
    "what": "Coming drives that heat the disk with a laser for a moment while they write. Two very large cloud customers test them.",
    "how": "The laser and a light antenna are new parts on all 22 heads, and all 11 disks are glass. Volume shipments are planned for the first half of 2027.",
+   "check": {
+    "kind": "claim",
+    "text": "The dates are plans of Western Digital. Tom's Hardware expects its 100TB drives in 2029 or 2030."
+   },
    "icon": "laser",
    "size": null,
    "more": [
@@ -752,7 +781,8 @@
    "refs": [
     11,
     13,
-    29
+    29,
+    31
    ]
   },
   {
@@ -844,6 +874,10 @@
    "layer": "platform",
    "what": "Two ways to write smaller bits. Western Digital develops both on one common drive design.",
    "how": "ePMR sends an electrical current through the main pole of the write head. HAMR adds heat from a laser. The plan is 60TB with ePMR and 100TB with HAMR.",
+   "check": {
+    "kind": "claim",
+    "text": "The 60TB and the 100TB are plans of Western Digital. We know of no independent test of such drives."
+   },
    "icon": "flask",
    "size": null,
    "more": [],
@@ -861,6 +895,11 @@
    "layer": "platform",
    "what": "Tracks that overlap like roof tiles, plus strong error correction. A disk then holds more data.",
    "how": "The drive refuses each write that is not at the next free place of a zone. The server software must write in order. Windows and macOS do not support this.",
+   "check": {
+    "kind": "differs",
+    "text": "Western Digital gives 18 %. ComputingForGeeks compares its 32TB drive with its largest normal drive of 26TB and gets about 23 %.",
+    "ref": 30
+   },
    "icon": "chart",
    "size": {
     "value": 18,
@@ -886,7 +925,8 @@
    "refs": [
     16,
     17,
-    18
+    18,
+    30
    ]
   },
   {
@@ -1075,6 +1115,10 @@
    "layer": "data",
    "what": "Machine learning models that help the plants with tests, repairs and energy.",
    "how": "One model forecasts the energy use of the plants in Thailand. A report from 2023 says that models in Bang Pa-In adapt the test to the condition of each drive.",
+   "check": {
+    "kind": "claim",
+    "text": "The World Economic Forum printed the 22 % in a report on model factories. We know of no independent measurement."
+   },
    "icon": "model",
    "size": {
     "value": 22,
@@ -1226,6 +1270,10 @@
    "layer": "product",
    "what": "Western Digital repairs used drives and sells them again. A pilot with Microsoft recovers rare earth metals from old drives.",
    "how": "Old drives from Microsoft data centers go through a shredder. A process without acid then takes the rare earths out of the steel.",
+   "check": {
+    "kind": "claim",
+    "text": "Data Center Dynamics gives the 90 % only as a claim of the companies. We know of no independent measurement."
+   },
    "icon": "gear",
    "size": {
     "value": 205000,
@@ -1254,7 +1302,8 @@
    ],
    "status": null,
    "refs": [
-    4
+    4,
+    32
    ]
   }
  ],
@@ -1586,6 +1635,33 @@
    "date": "2026-10",
    "supports": "Volume production of the 40TB drives and dates of the HAMR drives",
    "opened": true
+  },
+  {
+   "title": "HAMR vs UltraSMR: 32TB+ Drives and Why SMR Breaks ZFS",
+   "publisher": "ComputingForGeeks",
+   "url": "https://computingforgeeks.com/hamr-vs-ultrasmr-drives-zfs/",
+   "kind": "blog",
+   "date": "2026-11-01",
+   "supports": "Capacity of drives with and without UltraSMR",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "High-capacity HDD roadmap: the race to 100TB and zettabyte-scale storage",
+   "publisher": "Tom's Hardware",
+   "url": "https://www.tomshardware.com/pc-components/hdds/high-capacity-hdd-roadmap-the-race-to-100tb-and-zettabyte-scale-storage-toshiba-seagate-and-wd-outline-three-distinct-strategies",
+   "kind": "press",
+   "date": "2026-05-07",
+   "supports": "Date of 100TB drives",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Western Digital, Microsoft launch initiative to recycle critical minerals",
+   "publisher": "Data Center Dynamics",
+   "url": "https://www.datacenterdynamics.com/en/news/western-digital-microsoft-launch-initiative-to-recycle-critical-minerals-from-disused-data-center-equipment/",
+   "kind": "press",
+   "date": "2025-04",
+   "supports": "Yield of the rare earth pilot as a claim",
+   "opened": "2026-12-26"
   }
  ],
  "gaps": [

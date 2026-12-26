@@ -2,6 +2,14 @@
  "id": "lam",
  "name": "Lam Research",
  "ticker": "LRCX",
+ "self": [
+  "U.S. Securities and Exchange Commission",
+  "Lam Research",
+  "The Motley Fool",
+  "Lam Research and IBM",
+  "Lam Research, copy at StockTitan"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Lam_Research",
  "asOf": "2026-12-24",
  "hq": {
   "name": "Lam Research head office",
@@ -56,7 +64,25 @@
    "ref": 28,
    "note": "About 23,300 regular full-time employees. The slides of the company say about 22,400 on 2026-06-28."
   },
-  "electricity-total": null,
+  "electricity-total": {
+   "value": 366000,
+   "unit": "MWh/year",
+   "period": "2024",
+   "basis": "ours",
+   "ref": 31,
+   "low": 363000,
+   "high": 369000,
+   "sum": [
+    "500500*.725",
+    "501000*.73",
+    "501500*.735"
+   ],
+   "covers": "The whole company",
+   "how": "Lam reports 501 million kWh of energy and says that 73% of it was electricity from the grid. We multiplied the two. The range covers only the rounding.",
+   "refs": [
+    31
+   ]
+  },
   "electricity-datacentres": null,
   "floor-area-total": null
  },
@@ -265,7 +291,11 @@
    "name": "Warehouses and transport",
    "layer": "network",
    "what": "Stores for parts and finished machines. Other companies do a part of this work for Lam.",
-   "how": "Lam started to use automated warehouses in 2025. They bring parts to the factories faster.",
+   "how": "Lam started to use automated warehouses in 2025. Lam says that they bring parts to the factories faster.",
+   "check": {
+    "kind": "claim",
+    "text": "The speed is a statement of Lam, without a number. This page has no independent source for it."
+   },
    "icon": "truck",
    "size": null,
    "more": [],
@@ -511,7 +541,11 @@
    "name": "Research labs",
    "layer": "sites",
    "what": "Labs near customers in several countries. Lam plans to spend more than $3 billion on them in five years.",
-   "how": "The plan gives room for over 50% more experiments. In some recent projects with customers, a new process was ready up to 2.5 times faster.",
+   "how": "Lam says that the plan gives room for over 50% more experiments. It also says that in some projects with customers, a new process was ready up to 2.5 times faster.",
+   "check": {
+    "kind": "claim",
+    "text": "The gains are numbers of Lam. The release compares its own projects. This page has no independent source for it."
+   },
    "icon": "flask",
    "size": {
     "value": 3000000000,
@@ -539,7 +573,11 @@
    "name": "Akara and Kiyo etchers",
    "layer": "hardware",
    "what": "Machines that cut the shape of transistors into silicon and metal. They use plasma, a gas with electric charge.",
-   "how": "Akara has a solid-state plasma source. The plasma reacts 100 times faster than with earlier sources.",
+   "how": "Akara has a solid-state plasma source. Lam says that the plasma reacts 100 times faster than with earlier sources.",
+   "check": {
+    "kind": "claim",
+    "text": "Lam compares the source with earlier sources and does not name them. We know of no independent test. The count of chambers also comes from Lam."
+   },
    "icon": "wafer",
    "size": {
     "value": 40000,
@@ -569,7 +607,11 @@
    "name": "Lam Cryo 3.0",
    "layer": "hardware",
    "what": "A very cold etch process for 3D flash memory. It cuts holes that are more than 50 times deeper than they are wide.",
-   "how": "At low temperature the hole keeps almost the same width from top to bottom. The process also uses 40% less energy for each wafer.",
+   "how": "Lam says that at low temperature the hole keeps almost the same width from top to bottom. It also says that the process uses 40% less energy for each wafer.",
+   "check": {
+    "kind": "claim",
+    "text": "Lam compares the energy with the usual etch process. We know of no independent test. The counts of chambers and wafers also come from Lam."
+   },
    "icon": "flask",
    "size": {
     "value": 7500,
@@ -618,6 +660,11 @@
    "layer": "hardware",
    "what": "A machine that fills the smallest wires in a chip with molybdenum. Micron uses it to make flash memory.",
    "how": "It builds the metal one layer of atoms at a time. Molybdenum needs no extra lining, so more space is left for the metal.",
+   "check": {
+    "kind": "differs",
+    "text": "Lam says more than 50% lower resistance in most cases. SemiAnalysis reports 40% from Samsung, for contacts in its own flash memory. The two tests are not the same.",
+    "ref": 29
+   },
    "icon": "wafer",
    "size": {
     "value": 50,
@@ -632,7 +679,9 @@
    "links": [],
    "status": null,
    "refs": [
-    15
+    15,
+    29,
+    30
    ]
   },
   {
@@ -640,7 +689,11 @@
    "name": "VECTOR TEOS 3D",
    "layer": "hardware",
    "what": "A machine that fills the gaps between chips in one package. The film is much thicker than a normal chip layer.",
-   "how": "It can make a crack-free film of more than 30 micrometers in one pass.",
+   "how": "Lam says that it can make a crack-free film of more than 30 micrometers in one pass.",
+   "check": {
+    "kind": "claim",
+    "text": "The thickness and the film without cracks are statements of Lam. This page has no independent source for it."
+   },
    "icon": "wafer",
    "size": {
     "value": 60,
@@ -700,6 +753,10 @@
    "layer": "hardware",
    "what": "A robot arm on a mobile unit. It does exact maintenance work inside a chip machine, for example it tightens bolts.",
    "how": "A technician or engineer operates it. Lam says that it fits some parts more than twice as accurately as a person.",
+   "check": {
+    "kind": "claim",
+    "text": "Lam compares the robot arm with work by hand. We know of no independent test."
+   },
    "icon": "robot",
    "size": {
     "value": 8,
@@ -722,8 +779,12 @@
    "id": "sense-i",
    "name": "Sense.i platform",
    "layer": "platform",
-   "what": "The common base for new etch machines. It takes less floor space for the same work.",
-   "how": "It has sensors in the machine and calibrates itself. This reduces the hours of manual work.",
+   "what": "The common base for new etch machines. Lam says that it takes less floor space for the same work.",
+   "how": "It has sensors in the machine and calibrates itself. Lam says that this reduces the hours of manual work.",
+   "check": {
+    "kind": "claim",
+    "text": "The 50% is a number of Lam from 2020. We know of no independent test."
+   },
    "icon": "gear",
    "size": {
     "value": 50,
@@ -772,7 +833,11 @@
    "name": "Aether dry resist",
    "layer": "platform",
    "what": "A light-sensitive layer that comes from a gas, not from a liquid. Chip factories can use it to print lines with extreme ultraviolet light.",
-   "how": "A chamber adds the layer, and a second dry step removes the unwanted part. It needs five to ten times less raw material than a liquid.",
+   "how": "A chamber adds the layer, and a second dry step removes the unwanted part. Lam says that it needs five to ten times less raw material than a liquid.",
+   "check": {
+    "kind": "claim",
+    "text": "The saving is a number of Lam. The research center imec took part in the test of the lines, but it is a partner. We know of no independent paper."
+   },
    "icon": "flask",
    "size": {
     "value": 28,
@@ -846,7 +911,11 @@
    "name": "AI plasma model",
    "layer": "data",
    "what": "An AI model that predicts how plasma acts in a chamber. Lam trains it with software of NVIDIA.",
-   "how": "The usual calculation takes days. The model can give its answer in milliseconds.",
+   "how": "The usual calculation takes days. NVIDIA says that the model can give its answer in milliseconds.",
+   "check": {
+    "kind": "claim",
+    "text": "The speed comes from NVIDIA, the partner of Lam. We know of no independent measurement."
+   },
    "icon": "model",
    "size": null,
    "more": [],
@@ -863,6 +932,10 @@
    "layer": "data",
    "what": "A virtual lab where people and algorithms looked for the cheapest good etch recipe. A recipe has 11 settings.",
    "how": "An expert is better at the start, and the algorithm is better at the end. The best plan uses both in this order.",
+   "check": {
+    "kind": "claim",
+    "text": "Lam people ran this test in a simulator of Lam. The journal Nature printed it. We have no repeat of the test by others."
+   },
    "icon": "game",
    "size": {
     "value": 52000,
@@ -944,7 +1017,11 @@
    "name": "Service and spare parts",
    "layer": "product",
    "what": "Spare parts, service and upgrades for machines at customers. Spare parts are the largest part.",
-   "how": "More than 100,000 chambers of Lam work in chip factories. This group also sells Reliant machines, repaired or new, for older types of chips.",
+   "how": "Lam says that more than 100,000 chambers of Lam work in chip factories. This group also sells Reliant machines, repaired or new, for older types of chips.",
+   "check": {
+    "kind": "claim",
+    "text": "Lam counts its own chambers. This page has no independent source for it."
+   },
    "icon": "headset",
    "size": {
     "value": 8347202000,
@@ -1321,10 +1398,37 @@
    "date": "2026-08",
    "supports": "Revenue split, employees, main customers, sites and products of FY2026",
    "opened": true
+  },
+  {
+   "title": "1,000 CFETs, SK Hynix Next-Gen NAND, Interconnects Beyond Copper",
+   "publisher": "SemiAnalysis",
+   "url": "https://newsletter.semianalysis.com/p/interconnects-beyond-copper-1000",
+   "kind": "press",
+   "date": "2026-01-13",
+   "supports": "Samsung reports 40% lower contact resistance with molybdenum",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Scaling Memory With Molybdenum",
+   "publisher": "Semiconductor Engineering",
+   "url": "https://semiengineering.com/scaling-memory-with-molybdenum/",
+   "kind": "press",
+   "date": "2025",
+   "supports": "Molybdenum has a lower resistance than tungsten in very thin lines",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "2024 key data and frameworks",
+   "publisher": "Lam Research",
+   "url": "https://www.lamresearch.com/wp-content/uploads/2025/07/Lam-Research-2024-Impact-Frameworks.pdf",
+   "kind": "report",
+   "date": "2025-07",
+   "supports": "Energy of 501 million kWh, of which 73% was electricity from the grid. We read the numbers in a search result, because the site refused our program.",
+   "opened": false
   }
  ],
  "gaps": [
-  "The impact report for 2025 could not be opened. Total electricity use stays empty, and the renewable share is from 2024.",
+  "The impact report for 2025 was not open to our program. The electricity here is our estimate for 2024, and the renewable share is from 2024 too.",
   "Lam does not print the floor area of its sites in the annual report.",
   "The release says only that the Lam Cryo process runs well below 0 degrees Celsius.",
   "No source gives the number or the size of the computer rooms of Lam.",

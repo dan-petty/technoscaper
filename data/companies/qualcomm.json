@@ -2,6 +2,15 @@
  "id": "qualcomm",
  "name": "Qualcomm",
  "ticker": "QCOM",
+ "self": [
+  "Qualcomm",
+  "US SEC",
+  "HUMAIN and Qualcomm, PR Newswire",
+  "Modular",
+  "Qualcomm, PR Newswire",
+  "Qualcomm, copy at Edge AI and Vision Alliance"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Qualcomm",
  "asOf": "2026-12-24",
  "hq": {
   "name": "Qualcomm head office",
@@ -159,7 +168,11 @@
    "name": "San Diego gas plants",
    "layer": "energy",
    "what": "Three gas plants on the campus made electricity and useful heat. Two of them are now shut down.",
-   "how": "A ten-year contract for renewable power replaces the second plant. Renewable power now covers about 85% of the San Diego load.",
+   "how": "A ten-year contract for renewable power replaces the second plant. Qualcomm says that renewable power now covers about 85% of the San Diego load.",
+   "check": {
+    "kind": "claim",
+    "text": "The 85% is a calculation of Qualcomm. We know of no independent check."
+   },
    "icon": "generator",
    "size": {
     "value": 60743.89,
@@ -272,7 +285,11 @@
    "name": "San Diego and US sites",
    "layer": "sites",
    "what": "The head office in San Diego and the other offices, laboratories and data center rooms in the United States.",
-   "how": "Most of the space worldwide is offices, laboratories and data centers. Qualcomm also rents space in data centers of other companies; more than 98% of the power there is renewable.",
+   "how": "Most of the space worldwide is offices, laboratories and data centers. Qualcomm also rents space in data centers of other companies; it says that more than 98% of the power there is renewable.",
+   "check": {
+    "kind": "claim",
+    "text": "The 98% is a statement of Qualcomm. We know of no independent check."
+   },
    "icon": "building",
    "size": {
     "value": 5400000,
@@ -488,6 +505,10 @@
    "layer": "hardware",
    "what": "Processor cores that Qualcomm designs itself for the Arm instruction set. Phones, laptops, cars and soon servers use them.",
    "how": "The laptop version runs only 64-bit code and executes instructions out of order. The server chip C1000 is planned for 2028 with more than 250 cores.",
+   "check": {
+    "kind": "claim",
+    "text": "The server chip, its date and its number of cores are plans of Qualcomm. We know of no independent source."
+   },
    "icon": "chip",
    "size": {
     "value": 250,
@@ -551,6 +572,10 @@
    "layer": "hardware",
    "what": "The chip set that joins a phone to the 5G network. It can also talk to satellites.",
    "how": "It is ready for the 5G standard Release 19. The radio chip uses a 6 nm process, and a small AI unit tunes the radio link.",
+   "check": {
+    "kind": "claim",
+    "text": "Both speeds are maximums that Qualcomm gives. We know of no independent speed test."
+   },
    "icon": "mast",
    "size": {
     "value": 14.8,
@@ -622,6 +647,10 @@
    "layer": "hardware",
    "what": "Racks with AI cards that run finished models. Selected customers have been able to test AI200 since November 2026.",
    "how": "The AI200 cards use LPDDR memory, the low-power type. AI250 puts compute next to the memory; Qualcomm expects its first samples in mid-2027. Liquid cools both racks.",
+   "check": {
+    "kind": "claim",
+    "text": "The power and the memory come from Qualcomm, and its pages give 160 and 140 kW. The 200 MW are a target. We know of no independent test."
+   },
    "icon": "rack",
    "size": {
     "value": 160,
@@ -758,7 +787,7 @@
    "id": "ai-hub-models",
    "name": "AI Hub Models",
    "layer": "data",
-   "what": "Public AI models that already run fast on Qualcomm chips.",
+   "what": "Public AI models that Qualcomm has prepared for its chips.",
    "how": "A command line tool shows the speed of each model and downloads it. Developers can test a model on real devices that Qualcomm hosts.",
    "icon": "model",
    "size": {
@@ -850,6 +879,10 @@
    "layer": "product",
    "what": "Chips and software for the screens, the radio link and the driver assistance of cars.",
    "how": "The driver assistance Snapdragon Ride Pilot, made with BMW, has been in the iX3 since November 2025.",
+   "check": {
+    "kind": "claim",
+    "text": "The 75 million vehicles are a count of Qualcomm. Counterpoint gives it more than half of the cockpit processors in China in 2025."
+   },
    "icon": "car",
    "size": {
     "value": 6004000000,
@@ -884,7 +917,8 @@
    "refs": [
     2,
     21,
-    22
+    22,
+    24
    ]
   },
   {
@@ -1240,6 +1274,15 @@
    "date": "2026-09",
    "supports": "Custom chips and optical links for Amazon data centers",
    "opened": true
+  },
+  {
+   "title": "China’s Digital Cockpit Application Processor Market Heats Up",
+   "publisher": "Counterpoint Research",
+   "url": "https://counterpointresearch.com/en/insights/blog-China-Digital-Cockpit-Application-Processor-Market-Heats-Up",
+   "kind": "report",
+   "date": "2025-12-17",
+   "supports": "Share of Qualcomm in cockpit processors in China",
+   "opened": "2026-12-26"
   }
  ],
  "gaps": [

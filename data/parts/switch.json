@@ -1,0 +1,151 @@
+{
+ "id": "switch",
+ "asOf": "2026-12-26",
+ "parts": {
+  "Lid": {
+   "why": "Air comes in through the openings around the ports and leaves at the rear. The closed lid keeps it on this way.",
+   "ref": 0,
+   "fact": {
+    "text": "The same switch is sold with the opposite air direction. The color of the handles at the rear tells which one it is.",
+    "ref": 1
+   }
+  },
+  "Optical modules": {
+   "why": "The ports take modules in place of fixed plugs. So one switch works with copper cables and with fibers of any reach.",
+   "ref": 2,
+   "fact": {
+    "text": "With special modules one port reaches 80 kilometers. They get so hot that no two of them may stand side by side.",
+    "ref": 1
+   },
+   "tech": "fiber-ethernet"
+  },
+  "Port cages": {
+   "why": "Each cage has a standard size that many makers agreed on. A person can change a module while the switch runs.",
+   "ref": 2,
+   "fact": {
+    "text": "A port of this kind has eight electric lanes in each direction, twice as many as the older kind. The older modules still fit.",
+    "ref": 2
+   }
+  },
+  "Heat sink": {
+   "why": "The fins give the heat a much larger surface to the air that passes.",
+   "ref": 3,
+   "fact": {
+    "text": "More fins are not always better. If they stand too close together, the air cannot pass between them.",
+    "ref": 3
+   }
+  },
+  "Switch chip": {
+   "why": "It keeps a table that tells which device is behind which port. So it sends data only where it must go.",
+   "ref": 4,
+   "fact": {
+    "text": "A chip of this kind passes on up to 12.8 terabits in each second. That is enough for 32 ports of 400 gigabits.",
+    "ref": 5
+   },
+   "tech": "network-switch"
+  },
+  "Control computer": {
+   "why": "The switch chip only moves data. This computer runs the operating system, and on open switches the customer can choose it.",
+   "ref": 6,
+   "fact": {
+    "text": "In one model of this size, the control computer has a processor with eight cores.",
+    "ref": 1
+   },
+   "tech": "microprocessor"
+  },
+  "Main board": {
+   "why": "Its copper lines lie in several layers. One surface has no room for all the lines between the chip and the ports.",
+   "ref": 7,
+   "fact": {
+    "text": "A German inventor described flat conductors in several layers on a board as early as 1903.",
+    "ref": 7
+   }
+  },
+  "Fan modules": {
+   "why": "Five fans are enough. The sixth one is there so that the switch keeps running when one of them breaks.",
+   "ref": 0,
+   "fact": {
+    "text": "One maker gives a person three minutes to change a fan. The switch runs without an alarm for that time.",
+    "ref": 0
+   }
+  },
+  "Power supplies": {
+   "why": "The two units can take power from two different sources. If one source or one unit fails, the other one carries on.",
+   "ref": 8,
+   "fact": {
+    "text": "At 110 volts, each unit of one model gives only 1,000 watts. Then nobody may change a unit while the switch runs.",
+    "ref": 1
+   }
+  },
+  "Chassis": {
+   "why": "It is one rack unit high, which is 44.45 millimeters. Every device for a rack uses this step.",
+   "ref": 9,
+   "fact": {
+    "text": "The size comes from the telephone. AT&T set it around 1922 for the equipment in its central offices.",
+    "ref": 9
+   }
+  }
+ },
+ "refs": [
+  {
+   "title": "QFX5220 Cooling System",
+   "publisher": "Juniper Networks",
+   "url": "https://www.juniper.net/documentation/us/en/hardware/qfx5220/topics/topic-map/qfx5220-cooling-system.html",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "S9300-32D Hardware Installation Guide",
+   "publisher": "UfiSpace",
+   "url": "https://www.ufispace.com/tw/files/1S/UfiSpace%20S9300-32D%20Hardware%20Installation%20Guide.pdf",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Small Form-factor Pluggable",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Small_Form-factor_Pluggable",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Heat sink",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Heat_sink",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Forwarding information base",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Forwarding_information_base",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Tomahawk3 / BCM56980 Series",
+   "publisher": "Broadcom",
+   "url": "https://www.broadcom.com/products/ethernet-connectivity/switching/strataxgs/bcm56980-series",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "AS9716-32D Data Center Switch",
+   "publisher": "Edgecore Networks",
+   "url": "https://escape-technology.de/images/products/Edgecore/DCS510/DCS510-AS9716-32D-Datasheet-R09.pdf",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Printed circuit board",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Printed_circuit_board",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Power supply unit (computer)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Power_supply_unit_(computer)",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "19-inch rack",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/19-inch_rack",
+   "read": "2026-12-26"
+  }
+ ]
+}

@@ -1,0 +1,1435 @@
+{
+ "id": "adp",
+ "name": "ADP",
+ "ticker": "ADP",
+ "self": [
+  "U.S. Securities and Exchange Commission",
+  "ADP",
+  "ADP Research",
+  "GitHub",
+  "LSEG, copy at ADP"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/ADP_(company)",
+ "asOf": "2026-12-26",
+ "hq": {
+  "name": "ADP head office",
+  "city": "Roseland, New Jersey",
+  "lat": 40.8157,
+  "lon": -74.3103,
+  "ref": 1,
+  "note": "One ADP Boulevard."
+ },
+ "summary": "ADP calculates and pays wages, by its own count for one in six workers in the United States, and it sells software for staff records.",
+ "quirk": {
+  "text": "ADP says that its office in El Paso, Texas, is the largest user of cleaned wastewater in the city. The water comes through purple pipes.",
+  "ref": 4
+ },
+ "figures": {
+  "revenue": {
+   "value": 21947400000,
+   "unit": "USD/year",
+   "period": "Fiscal 2026 (July 2025 to June 2026)",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "capex": {
+   "value": 196600000,
+   "unit": "USD/year",
+   "period": "Fiscal 2026 (July 2025 to June 2026)",
+   "basis": "reported",
+   "ref": 2,
+   "note": "Property and equipment only, without bought software."
+  },
+  "property-net": {
+   "value": 641300000,
+   "unit": "USD",
+   "period": "2026-06-30",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "research-development": {
+   "value": 1028800000,
+   "unit": "USD/year",
+   "period": "Fiscal 2026 (July 2025 to June 2026)",
+   "basis": "reported",
+   "ref": 2,
+   "note": "The report also gives 1.405 billion USD, which includes bought software."
+  },
+  "employees": {
+   "value": 67000,
+   "unit": "people",
+   "period": "2026-06-30",
+   "basis": "reported",
+   "ref": 3,
+   "note": "The report says approximately."
+  },
+  "electricity-total": {
+   "value": 198000,
+   "unit": "MWh/year",
+   "period": "2024",
+   "basis": "ours",
+   "ref": 4,
+   "low": 158000,
+   "high": 230000,
+   "sum": [
+    "69256/.34967*.8",
+    "69256/.34967",
+    "230290"
+   ],
+   "covers": "The whole company",
+   "how": "ADP reports 69,256 tonnes of CO2e from bought power, counted with the average grid. We divided by the average of the U.S. grid, 0.35 tonnes for each MWh. The high end is all its energy, with fuel, 230,290 MWh.",
+   "refs": [
+    4,
+    22
+   ]
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": {
+   "value": 8497520,
+   "unit": "square feet",
+   "period": "2026-06-30",
+   "basis": "estimate",
+   "ref": 3,
+   "note": "2,561,945 owned plus 5,935,575 rented square feet."
+  }
+ },
+ "components": [
+  {
+   "id": "company-energy",
+   "name": "Energy of the company",
+   "layer": "energy",
+   "what": "All energy that ADP used in 2024. The report gives fuel and electricity together.",
+   "how": "Offices and data centers use most of it. In 2019, before many changes to the buildings, the number was higher.",
+   "icon": "plug",
+   "size": {
+    "value": 230290,
+    "unit": "MWh/year",
+    "measure": "Energy, not only electricity",
+    "asOf": "2024",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 295040,
+     "unit": "MWh/year",
+     "measure": "The same energy five years before",
+     "asOf": "2019",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "own-datacenters",
+     "why": "powers them"
+    },
+    {
+     "to": "offices",
+     "why": "powers them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4
+   ]
+  },
+  {
+   "id": "roseland-solar",
+   "name": "Solar plant in Roseland",
+   "layer": "energy",
+   "what": "Solar panels on the land of the head office. The second part was complete in March 2024.",
+   "how": "ADP gets a certificate for the solar power. It can set the certificates against electricity from the grid.",
+   "icon": "solar",
+   "size": {
+    "value": 3,
+    "unit": "MW",
+    "measure": "Power of the solar plant, roughly",
+    "asOf": "2024-03",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Roseland, New Jersey",
+     "lat": 40.82,
+     "lon": -74.31,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "roseland-campus",
+     "why": "stands on its land"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5
+   ]
+  },
+  {
+   "id": "clean-certificates",
+   "name": "Renewable energy certificates",
+   "layer": "energy",
+   "what": "A certificate proves that a clean plant put one MWh into the grid. ADP buys certificates for part of its use.",
+   "how": "The emissions from bought energy are counted in two ways. The first uses the average grid. The second also counts such contracts, so it is lower.",
+   "icon": "generator",
+   "size": {
+    "value": 60517,
+    "unit": "t CO2e/year",
+    "measure": "Emissions from bought energy after contracts",
+    "asOf": "2024",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 69256,
+     "unit": "t CO2e/year",
+     "measure": "Emissions from bought energy with the average grid",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "company-energy",
+     "why": "lowers its emissions"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4
+   ]
+  },
+  {
+   "id": "payment-routes",
+   "name": "Payment routes",
+   "layer": "network",
+   "what": "The ways in which wages leave ADP: direct deposit to a bank account, wire transfer, real-time payment, check or the pay card Wisely.",
+   "how": "Taxes go to the authorities in a similar way. ADP must follow the federal rules against money laundering.",
+   "icon": "cable",
+   "size": {
+    "value": 3500000000000,
+    "unit": "USD/year",
+    "measure": "Client money moved in the United States, more than",
+    "asOf": "Fiscal 2026 (July 2025 to June 2026)",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "client-funds",
+     "why": "moves this money"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "api-central",
+   "name": "ADP API Central",
+   "layer": "network",
+   "what": "An API lets two programs talk to each other. With API Central, clients connect their own programs to ADP.",
+   "how": "A client gets access data and developer tools. For example, a new employee in one system can then appear in the other.",
+   "icon": "globe",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "workforce-now",
+     "why": "connects it to other programs"
+    },
+    {
+     "to": "marketplace",
+     "why": "apps share data too"
+    }
+   ],
+   "status": null,
+   "refs": [
+    14
+   ]
+  },
+  {
+   "id": "security-monitoring",
+   "name": "Security monitoring",
+   "layer": "network",
+   "what": "A team in several countries watches the main systems at all hours, every day of the year.",
+   "how": "ADP has more than one response center. The team follows a fixed plan from the first alarm to the repair.",
+   "icon": "shield",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "own-datacenters",
+     "why": "watches the systems"
+    }
+   ],
+   "status": null,
+   "refs": [
+    15,
+    3
+   ]
+  },
+  {
+   "id": "roseland-campus",
+   "name": "Roseland head office",
+   "layer": "sites",
+   "what": "The head office in New Jersey. ADP owns it.",
+   "how": "It is one of 17 places that ADP owns: the head office, six print centers and ten other offices.",
+   "icon": "building",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "Roseland, New Jersey",
+     "lat": 40.8157,
+     "lon": -74.3103,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "own-datacenters",
+   "name": "Own data centers",
+   "layer": "sites",
+   "what": "Buildings in the United States with the computers of ADP. All of them have the Energy Star label for low energy use.",
+   "how": "Hot and cold air stay apart, and the cooling water runs in a closed loop. ADP is closing its rented data center space in Canada.",
+   "check": {
+    "kind": "confirmed",
+    "text": "The EPA lists two data centers of ADP with the label, in Georgia and South Dakota. Together they have about 378,500 square feet.",
+    "ref": 20
+   },
+   "icon": "datahall",
+   "size": {
+    "value": 400000,
+    "unit": "square feet",
+    "measure": "Floor area of the data centers that ADP owns in the United States",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 8,
+     "unit": "percent",
+     "measure": "Better power efficiency after a change of temperature control",
+     "asOf": "2023",
+     "basis": "reported",
+     "ref": 5
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "processing-equipment",
+     "why": "holds it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4,
+    3,
+    20
+   ]
+  },
+  {
+   "id": "print-centers",
+   "name": "Processing and print centers",
+   "layer": "sites",
+   "what": "Places that prepare and print pay statements, checks and tax forms. ADP owns six of them and rents others.",
+   "how": "The report does not say how many documents go out on paper and how many are digital.",
+   "icon": "factory",
+   "size": {
+    "value": 6,
+    "unit": "centers",
+    "measure": "Processing and print centers that ADP owns",
+    "asOf": "2026-06-30",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 79000000,
+     "unit": "tax statements/year",
+     "measure": "Year-end tax statements for employees in the United States, more than",
+     "asOf": "Fiscal 2026 (July 2025 to June 2026)",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "tax-compliance",
+     "why": "prints its forms"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "offices",
+   "name": "Offices worldwide",
+   "layer": "sites",
+   "what": "ADP rents most of its office space. It has clients in more than 140 countries and territories.",
+   "how": "The office in Milan, Italy, has the highest level of LEED, a label for green buildings.",
+   "icon": "building",
+   "size": {
+    "value": 5935575,
+    "unit": "square feet",
+    "measure": "Rented floor area of all types",
+    "asOf": "2026-06-30",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 2561945,
+     "unit": "square feet",
+     "measure": "Owned floor area, with print centers and head office",
+     "asOf": "2026-06-30",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 31000,
+     "unit": "square feet",
+     "measure": "Office in Milan",
+     "asOf": "2023",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [
+    {
+     "name": "Milan, Italy",
+     "lat": 45.46,
+     "lon": 9.19,
+     "kind": "office"
+    },
+    {
+     "name": "Melbourne, Australia",
+     "lat": -37.81,
+     "lon": 144.96,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "el-paso-office",
+   "name": "El Paso office",
+   "layer": "sites",
+   "what": "One of the large offices of ADP, in a dry part of Texas.",
+   "how": "It uses cleaned wastewater for its plants and for other uses that do not need drinking water. This water flows in purple pipes.",
+   "check": {
+    "kind": "claim",
+    "text": "ADP measures the water and ranks itself. We found no list of the water company that shows its largest customers."
+   },
+   "icon": "building",
+   "size": {
+    "value": 12000000,
+    "unit": "gallons",
+    "measure": "Cleaned wastewater used since 2023, more than",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "El Paso, Texas",
+     "lat": 31.76,
+     "lon": -106.49,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    4
+   ]
+  },
+  {
+   "id": "processing-equipment",
+   "name": "Data processing equipment",
+   "layer": "hardware",
+   "what": "The computers, storage and network devices that ADP owns.",
+   "how": "The number is the price at purchase. ADP counts on a life of three to ten years for each device.",
+   "icon": "server",
+   "size": {
+    "value": 1330700000,
+    "unit": "USD",
+    "measure": "Data processing equipment at purchase price",
+    "asOf": "2026-06-30",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 1264500000,
+     "unit": "USD",
+     "measure": "The same line one year before",
+     "asOf": "2025-06-30",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "payroll-applications",
+     "why": "runs part of them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "time-kiosk",
+   "name": "ADP Kiosk time clock",
+   "layer": "hardware",
+   "what": "A device on the wall where employees start and end their work day. It knows them by face or, as an option, by finger.",
+   "how": "ADP says that it checks that a live person stands there and not a photo. Without an Internet connection, it stores the times and works on.",
+   "check": {
+    "kind": "claim",
+    "text": "ADP describes the check itself. We know of no independent test."
+   },
+   "icon": "phone",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "workforce-now",
+     "why": "sends the hours"
+    }
+   ],
+   "status": null,
+   "refs": [
+    13,
+    3
+   ]
+  },
+  {
+   "id": "supply-contracts",
+   "name": "Software and equipment contracts",
+   "layer": "hardware",
+   "what": "ADP has contracts for later years: software licenses, services of other companies, equipment and its care.",
+   "how": "The number also contains an insurance contract with Chubb. The report does not give the parts.",
+   "icon": "truck",
+   "size": {
+    "value": 2850500000,
+    "unit": "USD",
+    "measure": "Purchase commitments",
+    "asOf": "2026-06-30",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 604600000,
+     "unit": "USD",
+     "measure": "Part for the year to June 2027",
+     "asOf": "2026-06-30",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "processing-equipment",
+     "why": "pays for part of it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "aws-platform",
+   "name": "AWS cloud platform",
+   "layer": "platform",
+   "what": "AWS is the main cloud supplier of ADP. ADP says that it moves thousands of applications there, for example for tax and payroll.",
+   "how": "AI tools of AWS, named AWS Transform and Kiro, help to change the old programs for the cloud.",
+   "check": {
+    "kind": "claim",
+    "text": "The number of applications comes from ADP and AWS. We know of no independent count."
+   },
+   "icon": "cloud",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "lyric",
+     "why": "hosts it"
+    },
+    {
+     "to": "adp-assist",
+     "why": "hosts it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6,
+    7
+   ]
+  },
+  {
+   "id": "hybrid-cloud",
+   "name": "Other clouds",
+   "layer": "platform",
+   "what": "ADP does not use only one cloud. In 2024 it also had work on Microsoft Azure, Google Cloud and Cisco Cloud.",
+   "how": "Some work stays in its own data centers. This mix is called a hybrid cloud.",
+   "icon": "cloud",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "own-datacenters",
+     "why": "shares the work"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    3
+   ]
+  },
+  {
+   "id": "payroll-applications",
+   "name": "Payroll applications",
+   "layer": "platform",
+   "what": "Programs that turn hours and salaries into net pay. They subtract taxes and other amounts by the rules of each place.",
+   "how": "They run in data centers of ADP and of other companies.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Researchers of the Federal Reserve worked with ADP data. They say that ADP pays about one fifth of the workers at private U.S. companies. The world total is a count of ADP.",
+    "ref": 21
+   },
+   "icon": "gear",
+   "size": {
+    "value": 42000000,
+    "unit": "people",
+    "measure": "Workers paid worldwide, more than",
+    "asOf": "2026-06-30",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 16000000,
+     "unit": "people",
+     "measure": "Part of them outside the United States, more than",
+     "asOf": "2026-06-30",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "payment-routes",
+     "why": "starts the payments"
+    },
+    {
+     "to": "aws-platform",
+     "why": "moves there step by step"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    6,
+    21
+   ]
+  },
+  {
+   "id": "one-ai",
+   "name": "One AI platform",
+   "layer": "platform",
+   "what": "The shared base for AI inside ADP. It exists so that each team does not have to build its own.",
+   "how": "It uses tools of Databricks to run models and to control who can use which data. ADP also tested models through Amazon Bedrock and Microsoft.",
+   "icon": "model",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "data-lakehouse",
+     "why": "reads its data"
+    }
+   ],
+   "status": null,
+   "refs": [
+    9,
+    7
+   ]
+  },
+  {
+   "id": "adp-assist",
+   "name": "ADP Assist agents",
+   "layer": "platform",
+   "what": "AI helpers inside the ADP products. They find errors in a payroll, answer questions and make reports. A person keeps control.",
+   "how": "They run on Amazon Bedrock, a service that gives access to AI models. The agents started in January 2026.",
+   "icon": "robot",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "workforce-dataset",
+     "why": "learns from this data"
+    },
+    {
+     "to": "one-ai",
+     "why": "belongs to the same plan for AI"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6,
+    3
+   ]
+  },
+  {
+   "id": "event-streams",
+   "name": "Event streams of Lifion",
+   "layer": "platform",
+   "what": "Lifion is a software team of ADP. It wrote a free library that sends and reads messages through Amazon Kinesis.",
+   "how": "A program puts an event, such as a new address, into the stream. Other programs read it when they are ready.",
+   "icon": "queue",
+   "size": {
+    "value": 10,
+    "unit": "repositories",
+    "measure": "Public repositories of Lifion on GitHub",
+    "asOf": "2026-12-24",
+    "basis": "reported",
+    "ref": 11
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "aws-platform",
+     "why": "uses its stream service"
+    }
+   ],
+   "status": null,
+   "refs": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "workforce-dataset",
+   "name": "Workforce data",
+   "layer": "data",
+   "what": "Data about pay and jobs from the payrolls of ADP. ADP says that it is the largest set of its kind.",
+   "how": "The data platform runs on AWS. Without names, the data shows for example what a nurse earns in one state.",
+   "check": {
+    "kind": "claim",
+    "text": "ADP ranks its own data. We know of no independent comparison with other sets."
+   },
+   "icon": "database",
+   "size": {
+    "value": 42000000,
+    "unit": "people",
+    "measure": "Workers in the data",
+    "asOf": "2026-09",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "aws-platform",
+     "why": "stored there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6,
+    7,
+    3
+   ]
+  },
+  {
+   "id": "data-lakehouse",
+   "name": "Lakehouse on Databricks",
+   "layer": "data",
+   "what": "A store for raw and clean data in cheap cloud storage. ADP moved an analysis product there from an old Oracle system.",
+   "how": "The data goes through three layers: raw, clean and ready for reports. The open format Delta Lake keeps the tables correct during changes.",
+   "icon": "tank",
+   "size": {
+    "value": 200,
+    "unit": "TB",
+    "measure": "Data in the old system, more than",
+    "asOf": "2026-12-07, date of the page",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "workforce-dataset",
+     "why": "prepares part of it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "employment-report",
+   "name": "National Employment Report",
+   "layer": "data",
+   "what": "A free report on jobs at private companies in the United States. ADP Research makes it each month with a lab at Stanford University.",
+   "how": "It counts jobs in payroll data without names. Since October 2025 there is also a weekly number.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Researchers of the Federal Reserve worked with the data in 2018. They say that it covers about one fifth of the workers at private U.S. companies.",
+    "ref": 21
+   },
+   "icon": "chart",
+   "size": {
+    "value": 26000000,
+    "unit": "people",
+    "measure": "Employees in the data, more than",
+    "asOf": "2026-11",
+    "basis": "reported",
+    "ref": 16
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "workforce-dataset",
+     "why": "is made from it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    16,
+    17,
+    21
+   ]
+  },
+  {
+   "id": "run-payroll",
+   "name": "RUN for small companies",
+   "layer": "product",
+   "what": "Online payroll for small companies. The owner enters the hours, and RUN calculates pay and taxes.",
+   "how": "Since December 2025, users can also pay bills and send invoices in it, with a program of Fiserv.",
+   "icon": "store",
+   "size": {
+    "value": 980000,
+    "unit": "clients",
+    "measure": "Small companies that use RUN, more than",
+    "asOf": "2026-06-30",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "payroll-applications",
+     "why": "calculates the pay"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    19
+   ]
+  },
+  {
+   "id": "workforce-now",
+   "name": "ADP Workforce Now",
+   "layer": "product",
+   "what": "One program for payroll, work hours, benefits and staff records. It is for mid-sized and large companies in North America.",
+   "how": "A newer version calculates the pay all the time and not only at the end of a pay period.",
+   "icon": "browser",
+   "size": {
+    "value": 90000,
+    "unit": "clients",
+    "measure": "Companies that use it, more than",
+    "asOf": "2026-06-30",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 9110600000,
+     "unit": "USD/year",
+     "measure": "Revenue from all such software, called HCM, without the global products",
+     "asOf": "Fiscal 2026 (July 2025 to June 2026)",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "payroll-applications",
+     "why": "calculates the pay"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    19
+   ]
+  },
+  {
+   "id": "lyric",
+   "name": "ADP Lyric HCM",
+   "layer": "product",
+   "what": "The newest program, for companies with more than 3,000 employees and often in many countries.",
+   "how": "It is built around positions. One person can have two positions with different managers and different pay.",
+   "icon": "globe",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "aws-platform",
+     "why": "runs on it"
+    },
+    {
+     "to": "adp-assist",
+     "why": "has the helpers inside"
+    }
+   ],
+   "status": null,
+   "refs": [
+    18,
+    6,
+    19
+   ]
+  },
+  {
+   "id": "global-payroll",
+   "name": "Global payroll",
+   "layer": "product",
+   "what": "Payroll for companies with staff outside the United States. Each country has its own tax rules and forms.",
+   "how": "ADP uses its own programs and local experts.",
+   "icon": "globe",
+   "size": {
+    "value": 2901200000,
+    "unit": "USD/year",
+    "measure": "Revenue from the global products",
+    "asOf": "Fiscal 2026 (July 2025 to June 2026)",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "payroll-applications",
+     "why": "calculates the pay"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "total-source",
+   "name": "ADP TotalSource",
+   "layer": "product",
+   "what": "ADP becomes a second employer of the staff of a client. It then does payroll, insurance and advice.",
+   "how": "It also offers insurance and help with safety at work. The client still directs its own business.",
+   "icon": "headset",
+   "size": {
+    "value": 770000,
+    "unit": "people",
+    "measure": "Employees in this model, more than",
+    "asOf": "2026-06-30",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 19000,
+     "unit": "clients",
+     "measure": "Companies, more than",
+     "asOf": "2026-06-30",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 7115800000,
+     "unit": "USD/year",
+     "measure": "Revenue; more than half of it is insurance cost that ADP passes on",
+     "asOf": "Fiscal 2026 (July 2025 to June 2026)",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "workforce-now",
+     "why": "uses this software"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "tax-compliance",
+   "name": "SmartCompliance",
+   "layer": "product",
+   "what": "Services for the rules around pay: payroll taxes, tax forms, proof of employment and money that a court takes from wages.",
+   "how": "It adds to the payroll and business programs that a client already has.",
+   "icon": "lock",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "payment-routes",
+     "why": "pays the taxes"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "client-funds",
+   "name": "Client funds",
+   "layer": "product",
+   "what": "Clients send the money for wages and taxes before it is due. ADP holds it for a short time and invests it.",
+   "how": "A trust bank of ADP, under federal control, looks after this money in the United States. The interest is revenue for ADP.",
+   "icon": "truck",
+   "size": {
+    "value": 40400000000,
+    "unit": "USD",
+    "measure": "Average balance",
+    "asOf": "Fiscal 2026 (July 2025 to June 2026)",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 1354800000,
+     "unit": "USD/year",
+     "measure": "Interest on this money",
+     "asOf": "Fiscal 2026 (July 2025 to June 2026)",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "payment-routes",
+     "why": "feeds the payments"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "marketplace",
+   "name": "ADP Marketplace",
+   "layer": "product",
+   "what": "An online store with apps of other companies that work with ADP, for example for accounting or benefits.",
+   "how": "In fiscal 2026, ADP opened a part for AI agents of its partners.",
+   "icon": "cart",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "api-central",
+     "why": "also connects programs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    14,
+    3
+   ]
+  },
+  {
+   "id": "mobile-app",
+   "name": "ADP Mobile app",
+   "layer": "product",
+   "what": "Employees and managers see work hours and staff data on the phone, and employees can clock in.",
+   "how": "People in more than 140 countries have used it.",
+   "check": {
+    "kind": "claim",
+    "text": "ADP counts the users itself, and the number is from 2019. We know of no independent count."
+   },
+   "icon": "phone",
+   "size": {
+    "value": 20000000,
+    "unit": "users",
+    "measure": "Registered users, more than",
+    "asOf": "2019-03",
+    "basis": "reported",
+    "ref": 12
+   },
+   "more": [
+    {
+     "value": 27,
+     "unit": "languages",
+     "measure": "Languages of the app",
+     "asOf": "2019-03",
+     "basis": "reported",
+     "ref": 12
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "workforce-now",
+     "why": "shows its data"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12,
+    13
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "amazon",
+   "kind": "runs-on",
+   "what": "AWS is the strategic cloud supplier",
+   "asOf": "2026-09",
+   "ref": 6
+  },
+  {
+   "to": "microsoft",
+   "kind": "runs-on",
+   "what": "Part of the hybrid cloud on Azure; AI models",
+   "asOf": "2024-02",
+   "ref": 7
+  },
+  {
+   "to": "alphabet",
+   "kind": "runs-on",
+   "what": "Part of the hybrid cloud and analysis on Google Cloud",
+   "asOf": "2024-02",
+   "ref": 7
+  },
+  {
+   "to": "cisco",
+   "kind": "runs-on",
+   "what": "Part of the hybrid cloud",
+   "asOf": "2024-02",
+   "ref": 7
+  },
+  {
+   "to": "Databricks",
+   "kind": "buys",
+   "what": "Data and AI platform",
+   "asOf": "2024",
+   "ref": 9
+  },
+  {
+   "to": "Snowflake",
+   "kind": "buys",
+   "what": "Data analysis",
+   "asOf": "2024-02",
+   "ref": 7
+  },
+  {
+   "to": "Impetus",
+   "kind": "buys",
+   "what": "Move of an analysis product to Databricks",
+   "asOf": "2026-12",
+   "ref": 8
+  },
+  {
+   "to": "Fiserv",
+   "kind": "builds-with",
+   "what": "Bills and invoices inside RUN",
+   "asOf": "2025-12",
+   "ref": 19
+  },
+  {
+   "to": "Stanford Digital Economy Lab",
+   "kind": "builds-with",
+   "what": "National Employment Report",
+   "asOf": "2026-11",
+   "ref": 16
+  },
+  {
+   "to": "Chubb",
+   "kind": "buys",
+   "what": "Insurance for TotalSource",
+   "asOf": "2026-06",
+   "ref": 3
+  }
+ ],
+ "gaps": [
+  "ADP publishes its energy, but not how much of it is electricity. The figure here is our estimate.",
+  "The electricity of the data centers is not public. The number and the places of the data centers are not in the reports.",
+  "ADP does not say how much of its work runs on AWS and how much in its own data centers.",
+  "The list of other clouds and the details of the AI platform are from 2024, so they can be out of date.",
+  "The number of users of the mobile app is from 2019. The page about the move from Oracle to Databricks does not give the year of the project.",
+  "ADP has no public status page that another website can read."
+ ],
+ "refs": [
+  {
+   "title": "ADP head office building, way 256942039",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/256942039",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position and address of the head office building",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Company record, CIK 0000008670",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://data.sec.gov/submissions/CIK0000008670.json",
+   "kind": "filing",
+   "date": "2026-12",
+   "supports": "Address of the head office",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Company facts from 10-K and 10-Q filings, CIK 0000008670",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000008670.json",
+   "kind": "filing",
+   "date": "2026-10",
+   "supports": "Exact totals for fiscal 2026: revenue, property, capital spending and research",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Form 10-K for fiscal 2026",
+   "publisher": "ADP",
+   "url": "https://s205.q4cdn.com/887941133/files/content_files/Q4-FY26-Form-10K.pdf",
+   "kind": "filing",
+   "date": "2026-08",
+   "supports": "Clients, products, money movement, employees, property, equipment and data centers",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "2025 Corporate Responsibility Report",
+   "publisher": "ADP",
+   "url": "https://s205.q4cdn.com/887941133/files/doc_downloads/adp-2025-corporate-responsibility-report.pdf",
+   "kind": "report",
+   "date": "2025",
+   "supports": "Energy, emissions, data centers, and the offices in El Paso and Milan",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "2023 Global Corporate Social Responsibility Report",
+   "publisher": "ADP",
+   "url": "https://s205.q4cdn.com/887941133/files/doc_downloads/2024/05/23/adp-2023-corporate-responsibility-report.pdf",
+   "kind": "report",
+   "date": "2024-05",
+   "supports": "Solar plant in Roseland and work on the data centers",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "ADP partners with AWS to accelerate AI-powered innovation",
+   "publisher": "ADP",
+   "url": "https://mediacenter.adp.com/2026-09-08-ADP-Partners-with-AWS-to-Accelerate-AI-Powered-Innovation-in-Human-Capital-Management",
+   "kind": "press",
+   "date": "2026-09-08",
+   "supports": "AWS as strategic cloud, move of applications, ADP Assist, Lyric and the data platform",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "ADP's cloud transformation pays dividends",
+   "publisher": "CIO",
+   "url": "https://www.cio.com/article/1308002/adps-cloud-transformation-pays-dividends.html",
+   "kind": "press",
+   "date": "2024-02-16",
+   "supports": "Hybrid cloud, analysis tools and AI suppliers",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "ADP's data platform modernization with Databricks",
+   "publisher": "Impetus",
+   "url": "https://www.impetus.com/resources/blog/why-databricks-lakehouse-was-an-obvious-choice-for-adps-data-platform-modernization/",
+   "kind": "blog",
+   "date": "2026-12-07",
+   "supports": "Move of an analytics application from Oracle to Databricks",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "ADP: Building an enterprise-wide generative AI platform",
+   "publisher": "ZenML",
+   "url": "https://www.zenml.io/llmops-database/building-an-enterprise-wide-generative-ai-platform-for-hr-and-payroll-services",
+   "kind": "report",
+   "date": "2024",
+   "supports": "The internal platforms One Data and One AI",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "lifion-kinesis repository record",
+   "publisher": "GitHub",
+   "url": "https://api.github.com/repos/lifion/lifion-kinesis",
+   "kind": "repository",
+   "date": "2026-12-22",
+   "supports": "Purpose and license of the library",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Lifion, by ADP, organization record",
+   "publisher": "GitHub",
+   "url": "https://api.github.com/orgs/lifion",
+   "kind": "repository",
+   "date": "2026-12-24",
+   "supports": "Number of public repositories",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "ADP Mobile App surpasses 20 million registered users",
+   "publisher": "ADP",
+   "url": "https://www.prnewswire.com/news-releases/adp-mobile-app-surpasses-20-million-registered-users-as-the-mobile-first-movement-arrives-in-the-workplace-300820094.html",
+   "kind": "press",
+   "date": "2019-03-28",
+   "supports": "Users and languages of the mobile app",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Employee time clocks",
+   "publisher": "ADP",
+   "url": "https://www.adp.com/what-we-offer/time-and-attendance/employee-time-clocks",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "ADP Kiosk: login methods and offline use",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Integrations",
+   "publisher": "ADP",
+   "url": "https://www.adp.com/what-we-offer/integrations.aspx",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "ADP Marketplace and API Central",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Data security",
+   "publisher": "ADP",
+   "url": "https://www.adp.com/about-adp/data-security.aspx",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Monitoring at all hours and response centers",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "ADP National Employment Report, November 2026",
+   "publisher": "ADP Research",
+   "url": "https://www.prnewswire.com/news-releases/adp-national-employment-report-private-sector-employment-increased-by-76-000-jobs-in-november-302955374.html",
+   "kind": "press",
+   "date": "2026-12",
+   "supports": "Number of employees behind the report and the work with Stanford",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Meeting the moment: ADP's new labor-market pulse",
+   "publisher": "ADP Research",
+   "url": "https://www.adpresearch.com/meeting-the-moment-adps-new-weekly-labor-market-pulse/",
+   "kind": "blog",
+   "date": "2025-10-28",
+   "supports": "Weekly version of the employment report",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Nucleus Research report on enterprise HCM",
+   "publisher": "Nucleus Research, copy at ADP",
+   "url": "https://marketing-assets.adp.com/api/public/content/f7899d8d6d6049b1a9ef8a5700de2ff1?v=3772b728",
+   "kind": "report",
+   "date": "2026-03",
+   "supports": "Design of ADP Lyric HCM",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Earnings call for the second quarter of fiscal 2026",
+   "publisher": "LSEG, copy at ADP",
+   "url": "https://s205.q4cdn.com/887941133/files/doc_downloads/2026/01/ADP-2QFY26-Transcript-Final.pdf",
+   "kind": "filing",
+   "date": "2026-01",
+   "supports": "Fiserv CashFlow Central inside RUN, and new Lyric clients",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "ENERGY STAR certified data centers",
+   "publisher": "U.S. Environmental Protection Agency",
+   "url": "https://www.energystar.gov/buildings/certified-data-centers",
+   "kind": "docs",
+   "date": "2025",
+   "supports": "Two data centers of ADP with the label, their states and floor areas",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Using payroll processor microdata to measure aggregate labor market activity",
+   "publisher": "Federal Reserve Board",
+   "url": "https://www.federalreserve.gov/econres/feds/using-payroll-processor-microdata-to-measure-aggregate-labor-market-activity.htm",
+   "kind": "paper",
+   "date": "2018-01",
+   "supports": "ADP pays about one fifth of the workers in the private sector of the United States",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "eGRID2023 summary tables",
+   "publisher": "U.S. EPA",
+   "url": "https://www.epa.gov/system/files/documents/2025-06/summary_tables_rev2.pdf",
+   "kind": "docs",
+   "date": "2025-06",
+   "supports": "Average emissions of the U.S. power grid: 770.9 pounds of CO2e for each MWh, which is 0.34967 tonnes",
+   "opened": "2026-12-26"
+  }
+ ]
+}

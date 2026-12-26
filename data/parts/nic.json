@@ -1,0 +1,114 @@
+{
+ "id": "nic",
+ "asOf": "2026-12-26",
+ "parts": {
+  "Spring pins": {
+   "why": "Springs press the heat sink onto the chip. Some cards of this kind use screws in their place.",
+   "ref": 0,
+   "fact": {
+    "text": "If the heat sink comes off or the chip gets too hot, the chip shuts the card down by itself.",
+    "ref": 0
+   }
+  },
+  "Heat sink": {
+   "why": "This card has no fan. The server must blow air over it at almost 3 meters per second.",
+   "ref": 0,
+   "fact": {
+    "text": "With optical modules in the ports, the card needs more air than with simple copper cables.",
+    "ref": 0
+   }
+  },
+  "Network controller": {
+   "why": "It does work that the processor of the server would do otherwise, such as the encryption of the data.",
+   "ref": 0,
+   "fact": {
+    "text": "It can also speed up the work of a firewall, which decides what data may pass.",
+    "ref": 0
+   },
+   "tech": "smart-nic"
+  },
+  "Power supply": {
+   "why": "The card gets 12 volts from the slot. These converters make the voltages of the chips from it.",
+   "ref": 0,
+   "fact": {
+    "text": "Each of the two ports keeps up to 5 watts ready for the module that is in it.",
+    "ref": 0
+   }
+  },
+  "Firmware chip": {
+   "why": "The controller needs a program of its own. It stays in this chip, and a person can replace it with a newer version.",
+   "ref": 0,
+   "fact": {
+    "text": "A network card can also store its address in such a chip. The factory gives each card a different one.",
+    "ref": 1
+   }
+  },
+  "Port cages": {
+   "why": "The same port takes optical modules and copper cables. A person can change them while the server runs.",
+   "ref": 0,
+   "fact": {
+    "text": "Special circuits protect the server from the static electricity of a person who plugs in a copper cable.",
+    "ref": 0
+   }
+  },
+  "Optical modules": {
+   "why": "A module of this size has four lanes for each direction. The first letter of its name, QSFP, stands for this: quad.",
+   "ref": 2,
+   "fact": {
+    "text": "No official body made this standard. Makers that compete with each other agreed on it.",
+    "ref": 2
+   },
+   "tech": "fiber-ethernet"
+  },
+  "Bracket": {
+   "why": "It fixes the card to the case. The card comes with a tall plate, and a short one fits flat servers.",
+   "ref": 0,
+   "fact": {
+    "text": "A light at the port can blink on command. So a person finds the right card among many servers.",
+    "ref": 0
+   }
+  },
+  "Circuit board": {
+   "why": "It is only 68.9 millimeters high, about half the height of a full card. So it also fits flat servers.",
+   "ref": 0,
+   "fact": {
+    "text": "A few contacts on the edge are a little shorter than the others. They show that the card is all the way in.",
+    "ref": 3
+   }
+  },
+  "Slot": {
+   "why": "Each of the 16 lanes has separate wires for both directions. The card shares them with no other device.",
+   "ref": 3,
+   "fact": {
+    "text": "A short card also works in a long slot. Card and computer then agree on the number of lanes.",
+    "ref": 3
+   }
+  }
+ },
+ "refs": [
+  {
+   "title": "ConnectX-6 Dx Ethernet Adapter Cards User Manual",
+   "publisher": "NVIDIA",
+   "url": "https://docs.nvidia.com/nvidia-connectx-6-dx-ethernet-adapter-cards-user-manual.pdf",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Network interface controller",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Network_interface_controller",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Small Form-factor Pluggable",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Small_Form-factor_Pluggable",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "PCI Express",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/PCI_Express",
+   "read": "2026-12-26"
+  }
+ ]
+}

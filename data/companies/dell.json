@@ -1,0 +1,1509 @@
+{
+ "id": "dell",
+ "name": "Dell",
+ "ticker": "DELL",
+ "self": [
+  "Dell Technologies",
+  "U.S. Securities and Exchange Commission",
+  "Dell Blog",
+  "Dell"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Dell_Technologies",
+ "asOf": "2026-12-26",
+ "hq": {
+  "name": "Dell head office",
+  "city": "Round Rock, Texas",
+  "lat": 30.484,
+  "lon": -97.6661,
+  "ref": 1,
+  "note": "One Dell Way. The position comes from OpenStreetMap, way 293428028."
+ },
+ "summary": "Dell makes computers, servers and storage systems; complete racks for artificial intelligence are now its fastest-growing business.",
+ "quirk": {
+  "text": "AI racks are so tall that Dell had to raise the loading doors, and even doors inside the building, at its factory in Franklin, Massachusetts.",
+  "ref": 15
+ },
+ "figures": {
+  "revenue": {
+   "value": 113538000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-01-30",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "capex": {
+   "value": 2633000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-01-30",
+   "basis": "reported",
+   "ref": 2,
+   "note": "Includes the cost of software development that Dell counts as an asset."
+  },
+  "property-net": {
+   "value": 6676000000,
+   "unit": "USD",
+   "period": "2026-01-30, end of FY2026",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "research-development": {
+   "value": 3142000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-01-30",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "employees": {
+   "value": 97000,
+   "unit": "people",
+   "period": "2026-01-30",
+   "basis": "reported",
+   "ref": 1,
+   "note": "Dell gives a rounded number."
+  },
+  "electricity-total": {
+   "value": 886000,
+   "unit": "MWh/year",
+   "period": "FY2026",
+   "basis": "ours",
+   "ref": 35,
+   "low": 884000,
+   "high": 887000,
+   "sum": [
+    "588500/.6655",
+    "589000/.665",
+    "589500/.6645"
+   ],
+   "covers": "The whole company",
+   "how": "Dell says that it used 589 million kWh of renewable electricity and that this was 66.5% of all its electricity. We divided the two. The range covers only the rounding.",
+   "refs": [
+    35
+   ]
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": {
+   "value": 18200000,
+   "unit": "square feet",
+   "period": "2026-01-30",
+   "basis": "reported",
+   "ref": 1,
+   "note": "Offices, factories and warehouses: 11.4 million owned and 6.8 million leased. Of the total, 1.5 million is empty or rented to others."
+  }
+ },
+ "components": [
+  {
+   "id": "electricity",
+   "name": "Electricity and other energy",
+   "layer": "energy",
+   "what": "Energy for offices, factories, data centers and vehicles. A large part of the electricity comes from renewable sources.",
+   "how": "Dell signs long contracts with producers of clean power and buys certificates. The goal is 75% renewable electricity by 2030 and 100% by 2040.",
+   "check": {
+    "kind": "claim",
+    "text": "The EPA list of October 2024 gives Dell 432 million kWh of green power, a share of 70%. The EPA uses data that its partners report."
+   },
+   "icon": "transformer",
+   "size": {
+    "value": 992000000,
+    "unit": "kWh/year",
+    "measure": "All energy, not only electricity",
+    "asOf": "FY2025, ended 2025-01-31",
+    "basis": "reported",
+    "ref": 29
+   },
+   "more": [
+    {
+     "value": 565000000,
+     "unit": "kWh/year",
+     "measure": "Renewable electricity",
+     "asOf": "FY2025, ended 2025-01-31",
+     "basis": "reported",
+     "ref": 29
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    29,
+    31
+   ]
+  },
+  {
+   "id": "factory-cooling",
+   "name": "Cooling plant of the AI factory",
+   "layer": "energy",
+   "what": "Machines that make cold water for the tests in the Franklin factory. A full AI rack gives off a lot of heat.",
+   "how": "Large pipes bring the water to the test rooms. The water loses its heat and goes around again.",
+   "icon": "gear",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "franklin",
+     "why": "cools the test rooms"
+    }
+   ],
+   "status": null,
+   "refs": [
+    17
+   ]
+  },
+  {
+   "id": "ai-network-rack",
+   "name": "Networking rack for AI",
+   "layer": "network",
+   "what": "A cabinet with switches only. It joins many racks of AI servers into one large computer.",
+   "how": "Eight switches with NVIDIA chips sit in one rack. Liquid cools them.",
+   "check": {
+    "kind": "claim",
+    "text": "The number comes from Dell. Press reports repeat it, and we know of no independent test."
+   },
+   "icon": "rack",
+   "size": {
+    "value": 819,
+    "unit": "Tb/s",
+    "measure": "Switching capacity of one rack, more than",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [
+    {
+     "value": 8,
+     "unit": "switches",
+     "measure": "PowerSwitch SN6600-LD switches in one rack",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 6
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "powerrack",
+     "why": "connects these racks"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6
+   ]
+  },
+  {
+   "id": "powerswitch",
+   "name": "PowerSwitch",
+   "layer": "network",
+   "what": "Switches that connect the servers in a data center. The largest types use Broadcom Tomahawk chips.",
+   "how": "The hardware and the software are separate products, so a customer can choose each one.",
+   "check": {
+    "kind": "confirmed",
+    "text": "ServeTheHome gives the same 102.4 Tb/s for the Broadcom Tomahawk 6 chip, which is in this switch.",
+    "ref": 32
+   },
+   "icon": "router",
+   "size": {
+    "value": 102.4,
+    "unit": "Tb/s",
+    "measure": "Capacity of the largest listed switch, Z9964F-ON",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 9
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "sonic",
+     "why": "can run it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    9,
+    10,
+    32
+   ]
+  },
+  {
+   "id": "sales-channels",
+   "name": "Direct sales and partners",
+   "layer": "network",
+   "what": "Dell sells to many customers without a store between them. Resellers, distributors and shops bring the other part.",
+   "how": null,
+   "icon": "globe",
+   "size": {
+    "value": 40,
+    "unit": "%",
+    "measure": "Share of revenue from resellers and other channels, about",
+    "asOf": "FY2026, ended 2026-01-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 170,
+     "unit": "countries",
+     "measure": "Countries where Dell works, more than",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "pcs",
+     "why": "sell them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "round-rock-hq",
+   "name": "Round Rock head office",
+   "layer": "sites",
+   "what": "The main office of Dell, north of Austin in Texas.",
+   "how": null,
+   "icon": "building",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "Round Rock, Texas",
+     "lat": 30.484,
+     "lon": -97.6661,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    0,
+    30
+   ]
+  },
+  {
+   "id": "own-factories",
+   "name": "Factories in seven countries",
+   "layer": "sites",
+   "what": "Dell owns factories in the United States, Malaysia, China, Brazil, India, Poland and Ireland. Other companies also build products for Dell.",
+   "how": "Workers put the parts together, install software and test each product. Finished units then run for a time, so that weak parts fail before delivery.",
+   "icon": "factory",
+   "size": {
+    "value": 7,
+    "unit": "countries",
+    "measure": "Countries with factories that Dell owns",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "pcs",
+     "why": "make a part of them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "franklin",
+   "name": "Franklin AI rack factory",
+   "layer": "sites",
+   "what": "A factory in Massachusetts that builds complete AI racks. It has worked for decades, and Dell let cameras in for the first time in 2025.",
+   "how": "Teams start with an empty rack. They add rails, cooling, power and cables first, and the expensive computer trays last. Then the rack runs in a test room.",
+   "icon": "factory",
+   "size": {
+    "value": 700000,
+    "unit": "square feet",
+    "measure": "Factory floor, about",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 15
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Franklin, Massachusetts",
+     "lat": 42.0834,
+     "lon": -71.3967,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "powerrack",
+     "why": "builds and tests it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    15,
+    16,
+    17
+   ]
+  },
+  {
+   "id": "cork",
+   "name": "Cork factory",
+   "layer": "sites",
+   "what": "A factory and office campus in Ireland. It makes storage systems.",
+   "how": "All power that comes to the site is renewable.",
+   "icon": "factory",
+   "size": {
+    "value": 350000,
+    "unit": "square feet",
+    "measure": "Factory floor",
+    "asOf": "2023",
+    "basis": "reported",
+    "ref": 18
+   },
+   "more": [
+    {
+     "value": 40000,
+     "unit": "square feet",
+     "measure": "Laboratories",
+     "asOf": "2023",
+     "basis": "reported",
+     "ref": 18
+    }
+   ],
+   "places": [
+    {
+     "name": "Cork, Ireland",
+     "lat": 51.8985,
+     "lon": -8.4756,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "storage-systems",
+     "why": "makes them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    18
+   ]
+  },
+  {
+   "id": "durham",
+   "name": "Durham data center",
+   "layer": "sites",
+   "what": "A former warehouse in North Carolina with a data center and research laboratories. It replaced a data center that had become too small.",
+   "how": "Outside air cools the rooms for more than 5,500 hours each year. The servers may take in air of 75 degrees Fahrenheit. The old center used 58 degrees.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers come from the company that designed the building. We know of no independent measurement."
+   },
+   "icon": "datahall",
+   "size": {
+    "value": 450000,
+    "unit": "square feet",
+    "measure": "Floor area of the building",
+    "asOf": "undated page",
+    "basis": "reported",
+    "ref": 19
+   },
+   "more": [
+    {
+     "value": 1.3,
+     "unit": "PUE",
+     "measure": "Total power divided by the power of the computers",
+     "asOf": "undated page",
+     "basis": "reported",
+     "ref": 19
+    }
+   ],
+   "places": [
+    {
+     "name": "Durham, North Carolina",
+     "lat": 35.994,
+     "lon": -78.8986,
+     "kind": "datacenter"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    19
+   ]
+  },
+  {
+   "id": "powerrack",
+   "name": "PowerRack",
+   "layer": "hardware",
+   "what": "A complete cabinet with servers, network, power and cooling. Dell builds and tests it as one machine.",
+   "how": "The customer connects water, power and network cables. Dell says that the rack can work less than 6.5 hours after delivery.",
+   "check": {
+    "kind": "claim",
+    "text": "Dell gives the power and the time to start itself. We know of no independent test."
+   },
+   "icon": "rack",
+   "size": {
+    "value": 504,
+    "unit": "kW",
+    "measure": "Power that one rack can support, up to",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "ai-servers",
+     "why": "is filled with them"
+    },
+    {
+     "to": "powercool",
+     "why": "needs its liquid cooling"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "powercool",
+   "name": "PowerCool",
+   "layer": "hardware",
+   "what": "Cooling parts for AI racks. A pump unit sends liquid to the chips and gives the heat to the water of the building.",
+   "how": "The unit C7000 is only 4 rack units high, which is about 7 inches.",
+   "check": {
+    "kind": "claim",
+    "text": "Dell gives the cooling power itself. We know of no independent test."
+   },
+   "icon": "tank",
+   "size": {
+    "value": 220,
+    "unit": "kW",
+    "measure": "Heat that one C7000 unit can remove",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    7,
+    5
+   ]
+  },
+  {
+   "id": "idrac",
+   "name": "iDRAC management card",
+   "layer": "hardware",
+   "what": "A small computer inside each server. An administrator can check, update and restart the server from far away.",
+   "how": "The newest version sits on its own board and has a security processor. It checks that the hardware is real before the server starts.",
+   "icon": "chip",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "openmanage",
+     "why": "sends the state of the server"
+    }
+   ],
+   "status": null,
+   "refs": [
+    25
+   ]
+  },
+  {
+   "id": "factory-robots",
+   "name": "Robots in the Cork factory",
+   "layer": "hardware",
+   "what": "Robots that work beside people, and robots that move goods. Cameras on them read the labels on parts and boxes.",
+   "how": "Each robot had its own desktop computer for machine learning. A research project of the European Union moves this work to shared computers to save energy.",
+   "icon": "robot",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "cork",
+     "why": "work there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    18
+   ]
+  },
+  {
+   "id": "kubernetes",
+   "name": "Container platform of Dell IT",
+   "layer": "platform",
+   "what": "The IT department of Dell runs its own programs in containers. A container is a small package with a program and all that it needs.",
+   "how": "Kubernetes starts and moves the containers. Dell used the Tanzu version of VMware. Dell says that the number grew from 70,000 to 170,000 in nine months without more staff.",
+   "check": {
+    "kind": "claim",
+    "text": "Dell describes its own use of a product that it sells. We know of no independent source."
+   },
+   "icon": "container",
+   "size": {
+    "value": 170000,
+    "unit": "containers",
+    "measure": "Containers at the end of this growth",
+    "asOf": "2023",
+    "basis": "reported",
+    "ref": 11
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    11
+   ]
+  },
+  {
+   "id": "coding-assistant",
+   "name": "AI coding assistant",
+   "layer": "platform",
+   "what": "An AI tool that helps the software engineers of Dell. It is based on Codeium and runs on computers of Dell, not in a public cloud.",
+   "how": "Engineers describe what they want, and AI agents write the first version. The engineers then check and improve it.",
+   "icon": "code",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "agents",
+     "why": "is one use of them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    22,
+    23
+   ]
+  },
+  {
+   "id": "agents",
+   "name": "AI agents for employees",
+   "layer": "platform",
+   "what": "Programs that do small office tasks alone. They clean customer records, write code and help with special prices.",
+   "how": "Eight basic types cover about 60% of the agents. Each agent has its own identity, and Dell watches what it does.",
+   "check": {
+    "kind": "claim",
+    "text": "Managers of Dell gave these numbers. Press reports repeat them, and we know of no independent count."
+   },
+   "icon": "model",
+   "size": {
+    "value": 100000,
+    "unit": "agents",
+    "measure": "Personal agents that work each day, more than",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 22
+   },
+   "more": [
+    {
+     "value": 680,
+     "unit": "job types",
+     "measure": "Job types that Dell checked for the use of AI, about",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 20
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    22,
+    21,
+    20
+   ]
+  },
+  {
+   "id": "openmanage",
+   "name": "OpenManage",
+   "layer": "platform",
+   "what": "Software that shows and controls many servers from one screen.",
+   "how": "For AI racks, it works with a rack controller. The two find water leaks and can react without a person.",
+   "icon": "gear",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "powerrack",
+     "why": "watches the whole rack"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5,
+    7
+   ]
+  },
+  {
+   "id": "sonic",
+   "name": "SONiC network software",
+   "layer": "platform",
+   "what": "An open operating system for switches. Many companies develop it together in the Linux Foundation.",
+   "how": "Dell sells its own tested version and has a seat on the board of the project.",
+   "icon": "code",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    10,
+    9
+   ]
+  },
+  {
+   "id": "private-cloud",
+   "name": "Dell Private Cloud",
+   "layer": "platform",
+   "what": "Servers, storage and software for a customer that wants its own cloud. The customer can choose the software of VMware, Microsoft or Nutanix.",
+   "how": "Servers and storage are separate, so each part can grow alone.",
+   "icon": "cloud",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "servers",
+     "why": "uses them"
+    },
+    {
+     "to": "storage-systems",
+     "why": "keeps the data there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "file-object-storage",
+   "name": "PowerScale and ObjectScale",
+   "layer": "data",
+   "what": "Storage for very large amounts of data. PowerScale keeps files in folders. ObjectScale keeps objects, which programs get through web requests.",
+   "how": "A newer file system, Lightning, feeds data to AI chips. CoreWeave is one customer of this storage family.",
+   "check": {
+    "kind": "claim",
+    "text": "Blocks and Files shows that the number is 40 units of 150 GB/s added up. We know of no independent test of a full rack."
+   },
+   "icon": "drive",
+   "size": {
+    "value": 6,
+    "unit": "TB/s",
+    "measure": "Speed of one Exascale Storage rack, up to",
+    "asOf": "2026-05",
+    "basis": "reported",
+    "ref": 13
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "ai-servers",
+     "why": "feeds data to them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12,
+    13,
+    34
+   ]
+  },
+  {
+   "id": "ai-data-platform",
+   "name": "AI Data Platform",
+   "layer": "data",
+   "what": "Software that finds the data of a company and prepares it for AI. The data can stay in the places where it is.",
+   "how": "Its search engine for tables comes from Starburst. A part of the work can run on NVIDIA chips.",
+   "icon": "database",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "file-object-storage",
+     "why": "reads the data there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    13,
+    28
+   ]
+  },
+  {
+   "id": "support-knowledge",
+   "name": "Service knowledge",
+   "layer": "data",
+   "what": "Past support cases and other company data. The AI tool Next Best Action uses them to propose the next repair step.",
+   "how": "Dell says that support teams close a case in 10% less time with it.",
+   "check": {
+    "kind": "claim",
+    "text": "Dell measured the saved time itself. We know of no independent check."
+   },
+   "icon": "search",
+   "size": {
+    "value": 10000,
+    "unit": "users",
+    "measure": "Users of Next Best Action, about",
+    "asOf": "2024-11",
+    "basis": "reported",
+    "ref": 23
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "services",
+     "why": "helps the support teams"
+    }
+   ],
+   "status": null,
+   "refs": [
+    23,
+    24
+   ]
+  },
+  {
+   "id": "backup",
+   "name": "Backups and recovery vault",
+   "layer": "data",
+   "what": "Copies of data for the case of an error or an attack. Dell sells these PowerProtect products and also uses them for its own containers.",
+   "how": "One copy is isolated and nobody can change it. This is meant to stop an attacker from locking all copies.",
+   "check": {
+    "kind": "claim",
+    "text": "Dell describes the protection and its own use itself. We know of no independent test."
+   },
+   "icon": "lock",
+   "size": {
+    "value": 70,
+    "unit": "clusters",
+    "measure": "Container clusters of Dell IT that one backup system protects",
+    "asOf": "2023",
+    "basis": "reported",
+    "ref": 11
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "kubernetes",
+     "why": "protects it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    11,
+    27
+   ]
+  },
+  {
+   "id": "patents",
+   "name": "Patents",
+   "layer": "data",
+   "what": "Protected inventions for products and for ways to make them.",
+   "how": null,
+   "icon": "lock",
+   "size": {
+    "value": 25859,
+    "unit": "patents",
+    "measure": "Granted patents",
+    "asOf": "2026-01-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 8189,
+     "unit": "applications",
+     "measure": "Patent applications",
+     "asOf": "2026-01-30",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "ai-servers",
+   "name": "AI servers",
+   "layer": "product",
+   "what": "Servers with many AI chips. They train AI models and answer requests. This was the fastest-growing product group of Dell in fiscal 2026.",
+   "how": "Most of them went to a small number of large customers and cloud companies. The chips come from NVIDIA or AMD.",
+   "check": {
+    "kind": "confirmed",
+    "text": "The market researcher IDC puts Dell first in servers in the second quarter of 2026, with 13.4% of the revenue, because of orders for AI servers.",
+    "ref": 33
+   },
+   "icon": "server",
+   "size": {
+    "value": 24683000000,
+    "unit": "USD/year",
+    "measure": "Revenue",
+    "asOf": "FY2026, ended 2026-01-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 132300000000,
+     "unit": "USD",
+     "measure": "Orders that Dell still has to deliver",
+     "asOf": "2026-10-30, end of Q3 FY2027",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 7500,
+     "unit": "customers",
+     "measure": "AI Factory customers, more than",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 14
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "franklin",
+     "why": "many racks are built there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    3,
+    8,
+    33
+   ]
+  },
+  {
+   "id": "servers",
+   "name": "PowerEdge servers",
+   "layer": "product",
+   "what": "Servers for normal programs, such as databases, websites and office systems. The number also includes network products.",
+   "how": "Some models use Intel Xeon 6 processors and others use AMD EPYC processors.",
+   "icon": "server",
+   "size": {
+    "value": 19512000000,
+    "unit": "USD/year",
+    "measure": "Revenue, with networking",
+    "asOf": "FY2026, ended 2026-01-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "idrac",
+     "why": "have this card inside"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    26,
+    8
+   ]
+  },
+  {
+   "id": "storage-systems",
+   "name": "Storage systems",
+   "layer": "product",
+   "what": "Machines that keep the data of companies. PowerStore is one of the main families.",
+   "how": "The new PowerStore Elite has 40 slots for flash drives. It compresses data, so more fits on the drives.",
+   "check": {
+    "kind": "claim",
+    "text": "The 5.8 PB depend on how well the data can be compressed, and Dell gives the number itself. We know of no independent test."
+   },
+   "icon": "drive",
+   "size": {
+    "value": 16631000000,
+    "unit": "USD/year",
+    "measure": "Revenue",
+    "asOf": "FY2026, ended 2026-01-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 5.8,
+     "unit": "PB",
+     "measure": "Compressed data in one PowerStore Elite of 3 rack units, up to",
+     "asOf": "2026-05",
+     "basis": "reported",
+     "ref": 27
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    27,
+    33
+   ]
+  },
+  {
+   "id": "pcs",
+   "name": "Computers and screens",
+   "layer": "product",
+   "what": "Laptops, desktops, workstations, screens and keyboards. Companies buy far more of them than private persons do.",
+   "how": null,
+   "icon": "laptop",
+   "size": {
+    "value": 50984000000,
+    "unit": "USD/year",
+    "measure": "Revenue",
+    "asOf": "FY2026, ended 2026-01-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 44062000000,
+     "unit": "USD/year",
+     "measure": "Part from companies and other organizations",
+     "asOf": "FY2026, ended 2026-01-30",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 6922000000,
+     "unit": "USD/year",
+     "measure": "Part from private customers",
+     "asOf": "FY2026, ended 2026-01-30",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "services",
+   "name": "Services",
+   "layer": "product",
+   "what": "Support, repair, installation and longer warranties. Customers often pay for several years at once.",
+   "how": null,
+   "icon": "phone",
+   "size": {
+    "value": 23133000000,
+    "unit": "USD/year",
+    "measure": "Revenue, also counted in the product groups",
+    "asOf": "FY2026, ended 2026-01-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "payment",
+   "name": "Dell Payment Solutions",
+   "layer": "product",
+   "what": "Loans, leases and pay-for-use contracts. A customer can use a machine now and pay over time.",
+   "how": "The company Dell Financial Services gives the money and collects the payments.",
+   "icon": "cart",
+   "size": {
+    "value": 14300000000,
+    "unit": "USD",
+    "measure": "Money that customers owe under these contracts",
+    "asOf": "2026-01-30",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 11900000000,
+     "unit": "USD/year",
+     "measure": "New contracts",
+     "asOf": "FY2026, ended 2026-01-30",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "nvidia",
+   "kind": "buys",
+   "what": "Vera Rubin and Blackwell chips for AI racks",
+   "asOf": "2026-06",
+   "ref": 4
+  },
+  {
+   "to": "amd",
+   "kind": "buys",
+   "what": "EPYC processors and Instinct accelerators for the XE9785 server",
+   "asOf": "2026",
+   "ref": 8
+  },
+  {
+   "to": "intel",
+   "kind": "buys",
+   "what": "Xeon 6 processors for PowerEdge servers",
+   "asOf": "2025-04",
+   "ref": 26
+  },
+  {
+   "to": "broadcom",
+   "kind": "buys",
+   "what": "Tomahawk chips for PowerSwitch",
+   "asOf": "2026",
+   "ref": 9
+  },
+  {
+   "to": "broadcom",
+   "kind": "builds-with",
+   "what": "VMware software inside the VxRail systems",
+   "asOf": "FY2026",
+   "ref": 1
+  },
+  {
+   "to": "microsoft",
+   "kind": "builds-with",
+   "what": "Azure Local on Dell Private Cloud",
+   "asOf": "2026-05",
+   "ref": 27
+  },
+  {
+   "to": "alphabet",
+   "kind": "builds-with",
+   "what": "Gemini models on PowerEdge servers in the data center of the customer",
+   "asOf": "2026-05",
+   "ref": 28
+  },
+  {
+   "to": "palantir",
+   "kind": "builds-with",
+   "what": "Foundry and AIP on Dell storage",
+   "asOf": "2026-05",
+   "ref": 28
+  },
+  {
+   "to": "crowdstrike",
+   "kind": "builds-with",
+   "what": "Security for the AI systems of Dell customers",
+   "asOf": "2026-05",
+   "ref": 28
+  },
+  {
+   "to": "CoreWeave",
+   "kind": "supplies",
+   "what": "First racks with NVIDIA Vera Rubin",
+   "asOf": "2026-06",
+   "ref": 4
+  },
+  {
+   "to": "Nscale",
+   "kind": "supplies",
+   "what": "Networking racks for AI",
+   "asOf": "2026",
+   "ref": 6
+  },
+  {
+   "to": "Starburst",
+   "kind": "builds-with",
+   "what": "Search engine of the AI Data Platform",
+   "asOf": "2026-05",
+   "ref": 13
+  },
+  {
+   "to": "OpenAI",
+   "kind": "builds-with",
+   "what": "Codex with data in the AI Data Platform",
+   "asOf": "2026-05",
+   "ref": 28
+  },
+  {
+   "to": "Codeium",
+   "kind": "buys",
+   "what": "AI coding assistant for the engineers",
+   "asOf": "2026-12",
+   "ref": 22
+  }
+ ],
+ "refs": [
+  {
+   "title": "Dell Round Rock 1, way 293428028",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/293428028",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the head office building",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Form 10-K, fiscal year 2026",
+   "publisher": "Dell Technologies",
+   "url": "https://investors.delltechnologies.com/_assets/_4168568ad3b2a99ca990b00268d4e269/delltechnologies/db/3572/34596/file/Fiscal_Year_2026_Annual_Report_on_Form_10-K.pdf",
+   "kind": "filing",
+   "date": "2026-03",
+   "supports": "Revenue, research, employees, floor area, factories, patents, sales channels and address",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Company facts from filings, CIK 0001571996",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001571996.json",
+   "kind": "filing",
+   "date": "2026",
+   "supports": "Spending on property and net property of FY2026",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Results of the third quarter of fiscal 2027",
+   "publisher": "Dell Technologies",
+   "url": "https://investors.delltechnologies.com/news-events/press-releases/detail/1665/dell-technologies-delivers-third-quarter-fiscal-2027-financial-results",
+   "kind": "press",
+   "date": "2026-11",
+   "supports": "Quarterly revenue, AI orders and backlog",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "First systems on NVIDIA Vera Rubin for CoreWeave",
+   "publisher": "Dell Blog",
+   "url": "https://www.dell.com/en-us/blog/dell-first-to-ship-systems-built-on-nvidia-vera-rubin-platform-to-coreweave",
+   "kind": "press",
+   "date": "2026-06",
+   "supports": "PowerRack, server model and customer CoreWeave",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Integrated rack scalable systems",
+   "publisher": "Dell",
+   "url": "https://www.dell.com/en-us/shop/storage-servers-and-networking-for-business/sf/integrated-rack-scalable-systems",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Rack power, leak detection, controller and cooling",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Networking rack for Nscale",
+   "publisher": "Dell Blog",
+   "url": "https://www.dell.com/en-us/blog/dell-technologies-delivers-the-industry-s-first-fully-integrated-liquid-cooled-networking-for-nvidia-vera-rubin-nvl72-to-nscale",
+   "kind": "press",
+   "date": "2026-11",
+   "supports": "Switches and capacity of the networking rack",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Dell PowerRack",
+   "publisher": "Dell Blog",
+   "url": "https://www.dell.com/en-us/blog/dell-powerrack-transforms-ai-infrastructure-with-scalable-compute-networking-storage",
+   "kind": "press",
+   "date": "2026",
+   "supports": "Cooling unit and rack management",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "PowerEdge XE9785",
+   "publisher": "Dell",
+   "url": "https://www.dell.com/en-us/shop/ipovw/poweredge-xe9785",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "AI server with AMD processors and AMD accelerators",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Data center switches",
+   "publisher": "Dell",
+   "url": "https://www.dell.com/en-us/shop/storage-servers-and-networking-for-business/sf/networking-data-center-switches",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Switch chips of Broadcom and the SONiC software",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Networking products",
+   "publisher": "Dell",
+   "url": "https://www.dell.com/en-us/shop/scc/sc/networking-products",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Role of Dell in the SONiC project",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Dell Digital transforms and protects the developer experience",
+   "publisher": "Dell Blog",
+   "url": "https://www.dell.com/en-us/blog/dell-digital-transforms-and-protects-the-developer-experience/",
+   "kind": "docs",
+   "date": "2023",
+   "supports": "Kubernetes, containers and backup in the IT department of Dell",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "PowerScale and ObjectScale for containers",
+   "publisher": "Dell Blog",
+   "url": "https://www.dell.com/en-us/blog/storage-for-your-ai-containers-powerscale-and-objectscale",
+   "kind": "docs",
+   "date": "2025",
+   "supports": "File storage and object storage",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Dell Technologies World 2026, day one",
+   "publisher": "Dell Blog",
+   "url": "https://www.dell.com/en-us/blog/dell-technologies-world-a-bright-and-beautiful-road-ahead",
+   "kind": "press",
+   "date": "2026-05",
+   "supports": "Exascale Storage, Lightning, Starburst and partners",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Building AI that scales",
+   "publisher": "Dell Blog",
+   "url": "https://www.dell.com/en-us/blog/building-ai-that-scales-infrastructure-operations-expertise",
+   "kind": "press",
+   "date": "2026-11",
+   "supports": "Number of AI Factory customers",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Inside the Dell factory that builds AI factories, page 1",
+   "publisher": "ServeTheHome",
+   "url": "https://www.servethehome.com/inside-the-dell-factory-that-builds-ai-factories/",
+   "kind": "press",
+   "date": "2025",
+   "supports": "Factory floor area, higher doors and packing",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Inside the Dell factory, page 2",
+   "publisher": "ServeTheHome",
+   "url": "https://www.servethehome.com/inside-the-dell-factory-that-builds-ai-factories/2/",
+   "kind": "press",
+   "date": "2025",
+   "supports": "Assembly of racks and records of parts",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Inside the Dell factory, page 4",
+   "publisher": "ServeTheHome",
+   "url": "https://www.servethehome.com/inside-the-dell-factory-that-builds-ai-factories/4/",
+   "kind": "press",
+   "date": "2025",
+   "supports": "Test rooms, rack power and chillers",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Pilot: data-driven energy-efficient manufacturing",
+   "publisher": "GLACIATION project (European Union)",
+   "url": "https://glaciation-project.eu/pilots/data-driven-energy-efficient-manufacturing",
+   "kind": "docs",
+   "date": "2023",
+   "supports": "Factory in Cork, robots and renewable energy",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Dell data center in Durham",
+   "publisher": "SMMA",
+   "url": "https://smma.com/project/dell-technologies-center-of-excellence/",
+   "kind": "docs",
+   "date": "undated",
+   "supports": "Floor area, efficiency and outside-air cooling",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "No job type escapes agentic AI",
+   "publisher": "Techzine",
+   "url": "https://www.techzine.eu/blogs/infrastructure/146650/dell-no-job-type-escapes-agentic-ai/",
+   "kind": "press",
+   "date": "2026-12",
+   "supports": "Job types, agents, developers and European sites",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Customer zero at Dell",
+   "publisher": "SiliconANGLE",
+   "url": "https://siliconangle.com/2026/12/16/what-dells-customer-zero-experience-reveals-ai-native-business-model-aifactoriesdatacenters/",
+   "kind": "press",
+   "date": "2026-12",
+   "supports": "Agent types, token reports and control of agents",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Dell expects engineers to write little code",
+   "publisher": "TokenPost",
+   "url": "https://www.tokenpost.com/news/technology/71123",
+   "kind": "press",
+   "date": "2026-12",
+   "supports": "Coding assistant on own computers; number of agents",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Dell's Chief AI Officer on enterprise AI",
+   "publisher": "The Stack",
+   "url": "https://www.thestack.technology/dell-chief-ai-officer/",
+   "kind": "press",
+   "date": "2024-11",
+   "supports": "Codeium, Next Best Action and supply chain",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Dell's employees had 800 AI ideas",
+   "publisher": "Fortune",
+   "url": "https://www.fortune.com/2025/01/22/dell-cto-gen-ai-roi",
+   "kind": "press",
+   "date": "2025-01",
+   "supports": "Choice of eight projects; time to close a support case",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Review of iDRAC10",
+   "publisher": "ITPro",
+   "url": "https://www.itpro.com/infrastructure/servers-and-storage/dell-idrac10-review-the-best-remote-server-management-solution-just-got-even-better",
+   "kind": "press",
+   "date": "2025-09",
+   "supports": "Management card and its security processor",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "New PowerEdge and PowerStore",
+   "publisher": "Techzine",
+   "url": "https://www.techzine.eu/news/infrastructure/130414/new-dell-poweredge-and-powerstore-make-data-centers-modern/",
+   "kind": "press",
+   "date": "2025-04",
+   "supports": "Servers with Intel Xeon 6",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Dell overhauls its data center portfolio",
+   "publisher": "SiliconANGLE",
+   "url": "https://siliconangle.com/2026/05/19/dell-overhauls-data-center-portfolio-ai-focused-storage-servers-cyber-resilience-tools/",
+   "kind": "press",
+   "date": "2026-05",
+   "supports": "PowerStore Elite, PowerProtect One and private cloud",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "AI Factory expansions at Dell Technologies World",
+   "publisher": "Techzine",
+   "url": "https://www.techzine.eu/news/infrastructure/141423/dell-announces-ai-factory-expansions-at-dell-technologies-world/",
+   "kind": "press",
+   "date": "2026-05",
+   "supports": "Partners Google, Palantir, SpaceXAI, OpenAI and CrowdStrike",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Sustainability profile of Dell",
+   "publisher": "Sink Project",
+   "url": "https://www.sinkproject.com/company/dell-technologies",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Energy and renewable electricity of FY2025, goals and contracts",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Dell Technologies",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dell_Technologies",
+   "kind": "encyclopedia",
+   "date": "2026-12",
+   "supports": "Head office in Round Rock and the merger with EMC in 2016",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Top 30 tech and telecom partners, October 2024",
+   "publisher": "U.S. Environmental Protection Agency",
+   "url": "https://www.epa.gov/system/files/documents/2025-01/top30tech_oct2024.pdf",
+   "kind": "report",
+   "date": "2024-10",
+   "supports": "Green power of tech and telecom companies in the EPA program, in kWh and as a share of their electricity",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Broadcom Tomahawk 6 launched for 1.6TbE generation",
+   "publisher": "ServeTheHome",
+   "url": "https://www.servethehome.com/broadcom-tomahawk-6-launched-for-1-6tbe-generation/",
+   "kind": "press",
+   "date": "2025-06",
+   "supports": "Capacity of the Broadcom chip in the largest Dell switch",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "IDC external storage tracker, second quarter of 2026",
+   "publisher": "StorageReview",
+   "url": "https://www.storagereview.com/news/idc-external-storage-tracker-q2-2026-10-3-billion-as-server-market-tops-166-billion",
+   "kind": "press",
+   "date": "2026",
+   "supports": "Market shares of Dell in servers and storage, counted by IDC",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Dell’s AI story electrified by Lightning",
+   "publisher": "Blocks and Files",
+   "url": "https://www.blocksandfiles.com/ai-ml/2026/03/16/dells-ai-story-electrified-by-lightning/5209387",
+   "kind": "press",
+   "date": "2026-03",
+   "supports": "How Dell gets to 6 TB/s for one rack",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "FY26 Impact By The Numbers",
+   "publisher": "Dell Technologies",
+   "url": "https://www.delltechnologies.com/assetlink/doc/en-us/fy26-impact-by-the-numbers-dl117nmn-original.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Renewable electricity of 589 million kWh, which is 66.5% of all electricity. We read the numbers in a search result, because the site refused our program.",
+   "opened": false
+  }
+ ],
+ "gaps": [
+  "The newest environmental report of Dell was not open to our program. The electricity here is our estimate from numbers that a search result quotes.",
+  "Dell does not publish the electricity, number or size of its own data centers in its annual report.",
+  "The page about the Durham data center has no date. The site may have changed since then.",
+  "The numbers for the container platform are from about 2023. It is not known if Dell still uses the same software.",
+  "Dell does not name most suppliers or the companies that build products for it in the annual report.",
+  "Statements about time saved with AI come from Dell itself."
+ ]
+}

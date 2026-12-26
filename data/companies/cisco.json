@@ -2,6 +2,22 @@
  "id": "cisco",
  "name": "Cisco",
  "ticker": "CSCO",
+ "self": [
+  "Cisco",
+  "Cisco / SEC",
+  "SEC",
+  "Cisco Live",
+  "Cisco ThousandEyes",
+  "Cisco Webex",
+  "Acacia (Cisco)",
+  "GitHub",
+  "Splunk (Cisco)",
+  "Cisco Meraki",
+  "Cisco Foundation AI / Hugging Face",
+  "Cisco / Hugging Face",
+  "Cisco Duo"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Cisco",
  "asOf": "2026-12-24",
  "hq": {
   "name": "Cisco headquarters, Santana Row",
@@ -13,7 +29,7 @@
  },
  "summary": "Cisco makes switches, routers, security products and meeting software; they stand on its own Silicon One chips, on contract factories and on several cloud services.",
  "quirk": {
-  "text": "An optical plug in a port of a Cisco 8223 router can reach a data center up to 1,000 km away, at 800 gigabits per second.",
+  "text": "Cisco says that an optical plug in a port of its 8223 router can reach a data center up to 1,000 km away, at 800 gigabits per second.",
   "ref": 21
  },
  "figures": {
@@ -964,6 +980,10 @@
    "layer": "hardware",
    "what": "The network chips that Cisco designs. One basic design covers switches, routers and the fabric between line cards.",
    "how": "The packet part of the chip runs P4 programs, so new functions do not need a new chip. The design started with the purchase of Leaba in 2016. The G200 is a 5 nm chip with serial links that Cisco developed itself. In 2021 Cisco said that Meta uses an older chip of the family in its own Wedge400C switch.",
+   "check": {
+    "kind": "claim",
+    "text": "The Register gives the same 102.4 Tbps for the G300, from Cisco, and says that chips of Broadcom and NVIDIA reach it too. We know of no independent test."
+   },
    "icon": "chip",
    "size": {
     "value": 102.4,
@@ -1007,7 +1027,8 @@
     18,
     19,
     20,
-    42
+    42,
+    44
    ]
   },
   {
@@ -1015,7 +1036,11 @@
    "name": "Nexus 9000 switches",
    "layer": "hardware",
    "what": "Switches for data centers and AI clusters. A smart model can also inspect traffic like a firewall, inside the switch.",
-   "how": "In February 2026 Cisco announced models with the G300 chip, some of them fully liquid-cooled. One such system has the bandwidth of six older ones. The smart model has a 4.8 Tbps Silicon One chip and four AMD data processors.",
+   "how": "In February 2026 Cisco announced models with the G300 chip, some of them fully liquid-cooled. Cisco says that one such system has the bandwidth of six older ones. The smart model has a 4.8 Tbps Silicon One chip and four AMD data processors.",
+   "check": {
+    "kind": "claim",
+    "text": "Cisco compares the system with its own older machines. This page has no independent source for it."
+   },
    "icon": "rack",
    "size": {
     "value": 102.4,
@@ -1064,6 +1089,10 @@
    "layer": "hardware",
    "what": "Routers for telecom networks and for links between AI data centers. The 8223 connects clusters that are far apart.",
    "how": "The 8223 is three rack units high and has 64 ports of 800 Gbps. The P200 chip holds back bursts of traffic in a deep buffer.",
+   "check": {
+    "kind": "claim",
+    "text": "The Register gives the same capacity and reach, as statements of Cisco. We know of no independent test over 1,000 km."
+   },
    "icon": "router",
    "size": {
     "value": 51.2,
@@ -1105,7 +1134,8 @@
    "status": null,
    "refs": [
     21,
-    17
+    17,
+    45
    ]
   },
   {
@@ -1114,6 +1144,10 @@
    "layer": "hardware",
    "what": "Small plug-in modules that send light over long distances. They plug into a normal port of a switch or router.",
    "how": "Acacia stacks silicon parts in the module (3D siliconization). The 800 Gbps modules use Delphi, its ninth generation of signal processors.",
+   "check": {
+    "kind": "claim",
+    "text": "Light Reading prints the newer counts as statements of Cisco. We know of no independent count."
+   },
    "icon": "laser",
    "size": {
     "value": 500000,
@@ -1361,6 +1395,10 @@
    "layer": "data",
    "what": "Talos is the threat research team of Cisco. It analyzes security events from Cisco products and finds new weak points in software.",
    "how": "Models trained on the methods of the team sort the events. SnortML uses neural networks instead of fixed signatures. Its open-source tools include the ClamAV malware scanner; the Snort 3 engine is open source too.",
+   "check": {
+    "kind": "claim",
+    "text": "Cisco counts its own events. We know of no independent count. Other companies count in another way, so the numbers do not compare."
+   },
    "icon": "shield",
    "size": {
     "value": 886000000000,
@@ -1455,6 +1493,10 @@
    "layer": "product",
    "what": "Switches, routers, wireless equipment and servers. This is more than half of the revenue.",
    "how": "Large cloud companies buy more of it for AI. Cisco expects 9 billion USD from them for AI systems in fiscal 2027.",
+   "check": {
+    "kind": "claim",
+    "text": "The 9 billion USD is a forecast of Cisco, not a result."
+   },
    "icon": "router",
    "size": {
     "value": 34668000000,
@@ -2115,6 +2157,24 @@
    "date": "2024-10",
    "supports": "Cisco 8501 switch with the G200 chip at Meta",
    "opened": true
+  },
+  {
+   "title": "Cisco unveils 102.4T Silicon One G300 switch chip",
+   "publisher": "The Register",
+   "url": "https://www.theregister.com/on-prem/2026/02/10/cisco-unveils-1024t-silicon-one-g300-switch-chip/4836608",
+   "kind": "press",
+   "date": "2026-02-10",
+   "supports": "Capacity of the G300; chips of Broadcom and NVIDIA with the same capacity",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Cisco's router unites disparate datacenters into clusters",
+   "publisher": "The Register",
+   "url": "https://www.theregister.com/2025/10/08/cisco_multi_datacenter/",
+   "kind": "press",
+   "date": "2025-10-08",
+   "supports": "Capacity and reach of the 8223, as statements of Cisco",
+   "opened": "2026-12-26"
   }
  ],
  "gaps": [

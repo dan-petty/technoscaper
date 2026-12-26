@@ -1,0 +1,1424 @@
+{
+ "id": "tmobile",
+ "name": "T-Mobile US",
+ "ticker": "TMUS",
+ "self": [
+  "T-Mobile US",
+  "U.S. Securities and Exchange Commission",
+  "T-Mobile US, South Dakota Public Utilities Commission"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/T-Mobile_US",
+ "asOf": "2026-12-26",
+ "hq": {
+  "name": "T-Mobile head office",
+  "city": "Bellevue, Washington",
+  "lat": 47.5766,
+  "lon": -122.1673,
+  "ref": 0,
+  "note": "12920 SE 38th Street."
+ },
+ "summary": "T-Mobile runs a nationwide 5G network in the United States and sells phone service, home internet and satellite messages.",
+ "quirk": {
+  "text": "T-Mobile has divided the United States into millions of hexagons, each about 165 meters wide. AI looks at the network data of every hexagon to choose where the next cell site should go.",
+  "ref": 13
+ },
+ "figures": {
+  "revenue": {
+   "value": 88309000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "capex": {
+   "value": 9955000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": "Cash paid for property and equipment. Radio spectrum is not in it."
+  },
+  "property-net": {
+   "value": 38333000000,
+   "unit": "USD",
+   "period": "2025-12-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "research-development": null,
+  "employees": {
+   "value": 75000,
+   "unit": "people",
+   "period": "2025-12-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": "About 75,000 full-time and part-time employees."
+  },
+  "electricity-total": {
+   "value": 7558331,
+   "unit": "MWh/year",
+   "period": "2025",
+   "basis": "reported",
+   "ref": 4,
+   "note": "The figure includes the wireless business of UScellular and other companies bought in 2025."
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": null
+ },
+ "components": [
+  {
+   "id": "electricity",
+   "name": "Bought electricity",
+   "layer": "energy",
+   "what": "All electricity that T-Mobile used in one year. It runs cell sites, switching centers, data centers, offices and shops.",
+   "how": "T-Mobile buys renewable power and certificates for the same amount each year. T-Mobile says that in 2025 customer traffic grew by about 30%, but the energy use of the network grew by only about 6%.",
+   "check": {
+    "kind": "claim",
+    "text": "The EPA list of October 2024 gives a green power share of 104%, but the EPA uses data that companies report. The growth numbers for 2025 are only from T-Mobile."
+   },
+   "icon": "transformer",
+   "size": {
+    "value": 7558331,
+    "unit": "MWh/year",
+    "measure": "Electricity, whole company",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 86.01,
+     "unit": "MWh/petabyte",
+     "measure": "Energy for each petabyte of customer data",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "clean-contracts",
+     "why": "is matched with power from"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4,
+    5,
+    25
+   ]
+  },
+  {
+   "id": "clean-contracts",
+   "name": "Wind and solar contracts",
+   "layer": "energy",
+   "what": "Long contracts for the power of large wind and solar farms. They include the wind farms Red Dirt, Solomon Forks and Maryneal.",
+   "how": "In a virtual contract, the power goes to the local grid. T-Mobile gets the certificates for it and counts them against its own use.",
+   "icon": "solar",
+   "size": {
+    "value": 3500000,
+    "unit": "MWh/year",
+    "measure": "Contracted clean energy from large farms",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [
+    {
+     "value": 680000,
+     "unit": "MWh/year",
+     "measure": "Solomon Forks wind farm, about",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 6
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    6,
+    5
+   ]
+  },
+  {
+   "id": "community-solar",
+   "name": "Community solar",
+   "layer": "energy",
+   "what": "Small solar plants that feed the local grid. T-Mobile is one of the subscribers, also in Puerto Rico.",
+   "how": "A subscriber pays for a share of the plant and gets credit on its power bill.",
+   "icon": "solar",
+   "size": {
+    "value": 153,
+    "unit": "MW",
+    "measure": "Community solar projects in the portfolio, more than",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 132,
+     "unit": "projects",
+     "measure": "Community solar projects",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 5
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    5
+   ]
+  },
+  {
+   "id": "site-batteries",
+   "name": "Batteries at cell sites",
+   "layer": "energy",
+   "what": "Lithium-ion batteries that keep a cell site on the air when the grid fails. All large cell sites have some type of battery backup.",
+   "how": "The new batteries also help on normal days. They run the site for a time when grid power is most expensive. For long failures, there are fixed generators and generators on trailers.",
+   "icon": "plug",
+   "size": {
+    "value": 2900,
+    "unit": "sites",
+    "measure": "Cell sites with new lithium-ion batteries",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 3,
+     "unit": "days",
+     "measure": "Run time of a mobile generator at a cell site without new fuel",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 15
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "macro-sites",
+     "why": "back up"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "spectrum",
+   "name": "Radio spectrum",
+   "layer": "network",
+   "what": "The radio frequencies that T-Mobile may use. Each frequency band is a road for data, and more bands make a wider road.",
+   "how": "Low frequencies such as 600 MHz go far and pass through walls. The band at 2.5 GHz carries more data but does not go as far.",
+   "icon": "mast",
+   "size": {
+    "value": 394,
+    "unit": "MHz",
+    "measure": "Average low-band and mid-band spectrum in the country",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 185,
+     "unit": "MHz",
+     "measure": "Part in the 2.5 GHz band",
+     "asOf": "2025-12-31",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 43,
+     "unit": "MHz",
+     "measure": "Part in the 600 MHz band",
+     "asOf": "2025-12-31",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "macro-sites",
+     "why": "is sent from"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "five-g-advanced",
+   "name": "5G Advanced network",
+   "layer": "network",
+   "what": "A 5G network with its own 5G core. It does not need the older 4G network to work.",
+   "how": "T-Mobile started this standalone 5G in 2020 and added functions of 5G Advanced in 2025. It can join several frequency bands for one phone and reserve a part of the network for one use.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Opensignal, which measures mobile networks, also dates the start of the nationwide standalone network to August 4, 2020.",
+    "ref": 26
+   },
+   "icon": "mast",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "converged-core",
+     "why": "is controlled by"
+    },
+    {
+     "to": "spectrum",
+     "why": "uses"
+    }
+   ],
+   "status": null,
+   "refs": [
+    8,
+    9,
+    26,
+    27
+   ]
+  },
+  {
+   "id": "data-traffic",
+   "name": "Customer data traffic",
+   "layer": "network",
+   "what": "All data that customers send and receive in one year. One exabyte is one billion gigabytes.",
+   "how": "T-Mobile does not print this total. CTIA, the group of the wireless industry, counted 159.3 exabytes for all U.S. networks in 2025.",
+   "icon": "router",
+   "size": null,
+   "more": [
+    {
+     "value": 86.01,
+     "unit": "MWh/petabyte",
+     "measure": "Energy for the data of customers",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "converged-core",
+     "why": "passes through"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4,
+    28
+   ]
+  },
+  {
+   "id": "backhaul",
+   "name": "Backhaul lines",
+   "layer": "network",
+   "what": "The lines between cell sites and the main network. Most data leaves a cell site through fiber cables, and microwave and satellite links help where needed.",
+   "how": "T-Mobile adds more backup paths, so traffic can use another way when one line breaks. It rents many of the lines from others.",
+   "icon": "cable",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "switching-centers",
+     "why": "connect to"
+    }
+   ],
+   "status": null,
+   "refs": [
+    15,
+    14,
+    1
+   ]
+  },
+  {
+   "id": "ran-son",
+   "name": "Self-Organizing Network",
+   "layer": "network",
+   "what": "Software that watches the radio network and changes it without a person. It tilts antennas and moves traffic when a cell site fails.",
+   "how": "During the fires in Los Angeles in January 2025, it made more than 12,000 antenna adjustments. T-Mobile says that a new part, AutoPilot, finds the needed change in about half the time.",
+   "check": {
+    "kind": "claim",
+    "text": "T-Mobile counts the changes and the saved time itself. We know of no independent check."
+   },
+   "icon": "gear",
+   "size": {
+    "value": 12000,
+    "unit": "adjustments",
+    "measure": "Antenna adjustments during the Los Angeles fires, more than",
+    "asOf": "2025-01",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "macro-sites",
+     "why": "controls"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5,
+    14
+   ]
+  },
+  {
+   "id": "macro-sites",
+   "name": "Large cell sites",
+   "layer": "sites",
+   "what": "Antennas on towers, poles and roofs. A cell site covers from a few city blocks up to 250 square miles.",
+   "how": "The antennas are typically 50 to 200 feet above the ground. The report for 2025 gives no new number. T-Mobile added sites of UScellular in 2025 and now closes sites with little use.",
+   "icon": "mast",
+   "size": {
+    "value": 82000,
+    "unit": "sites",
+    "measure": "Large cell sites, about",
+    "asOf": "2024-12-31",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "backhaul",
+     "why": "send data through"
+    },
+    {
+     "to": "electricity",
+     "why": "use"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    15,
+    1
+   ]
+  },
+  {
+   "id": "small-cells",
+   "name": "Small cells and indoor antennas",
+   "layer": "sites",
+   "what": "Sites as big as a backpack on street lights and buildings, and antenna systems inside large buildings.",
+   "how": "They add capacity in busy places, such as a few city blocks or a stadium.",
+   "icon": "repeater",
+   "size": {
+    "value": 52000,
+    "unit": "sites",
+    "measure": "Small cells and distributed antenna systems, about",
+    "asOf": "2024-12-31",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "backhaul",
+     "why": "send data through"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    15
+   ]
+  },
+  {
+   "id": "leased-towers",
+   "name": "Towers run by Crown Castle",
+   "layer": "sites",
+   "what": "Towers that T-Mobile and Sprint handed to the tower company Crown Castle for decades. T-Mobile rents back a part of the space.",
+   "how": "The number adds two contracts: about 6,200 towers from 2012 and about 6,400 towers from Sprint. In the accounts of T-Mobile, these towers still count as its property.",
+   "icon": "mast",
+   "size": {
+    "value": 12600,
+    "unit": "towers",
+    "measure": "Towers in both contracts, about",
+    "asOf": "2025-12-31",
+    "basis": "estimate",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 2100,
+     "unit": "towers",
+     "measure": "Other towers, rented from UScellular under a contract of 2025, at least",
+     "asOf": "2025-08-01",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "macro-sites",
+     "why": "carry a part of"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "switching-centers",
+   "name": "Data and switching centers",
+   "layer": "sites",
+   "what": "Buildings where calls and data from many cell sites come together. T-Mobile rents many of them across the United States.",
+   "how": "In 2025 T-Mobile switched off or removed idle equipment in its data centers. That saved 1 MW of power.",
+   "icon": "datahall",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "use"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "wenatchee",
+   "name": "East Wenatchee data center",
+   "layer": "sites",
+   "what": "A data center on a campus of Sabey Data Centers in Washington State. T-Mobile has used the whole building since 2009.",
+   "how": null,
+   "icon": "datahall",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "East Wenatchee, Washington",
+     "lat": 47.4157,
+     "lon": -120.2931,
+     "kind": "data center"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    24
+   ]
+  },
+  {
+   "id": "bellevue",
+   "name": "Bellevue head office",
+   "layer": "sites",
+   "what": "The head office near Seattle. The company also tests new radio technology in this city.",
+   "how": "T-Mobile uses heat pumps to support the generators there as a test.",
+   "icon": "building",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "Bellevue, Washington",
+     "lat": 47.5766,
+     "lon": -122.1673,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    0,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "ai-ran-site",
+   "name": "AI-RAN test site",
+   "layer": "hardware",
+   "what": "A normal cell site in Bellevue where an NVIDIA computer does the work of the radio equipment. It carried its first call in the live network in October 2026.",
+   "how": "The site has a Nokia radio with many small antennas. Nokia software runs on servers with the NVIDIA Aerial RAN Computer. Later, the same computer can also run AI programs for customers.",
+   "check": {
+    "kind": "claim",
+    "text": "T-Mobile, Nokia and NVIDIA report this call themselves. We know of no independent test."
+   },
+   "icon": "server",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "Bellevue, Washington",
+     "lat": 47.6101,
+     "lon": -122.2015,
+     "kind": "cell site"
+    }
+   ],
+   "links": [
+    {
+     "to": "five-g-advanced",
+     "why": "is a part of"
+    }
+   ],
+   "status": null,
+   "refs": [
+    11,
+    10
+   ]
+  },
+  {
+   "id": "core-hardware",
+   "name": "Routers and servers of the core",
+   "layer": "hardware",
+   "what": "Cisco machines that move all 4G and 5G data between the radio network and the internet.",
+   "how": "The system uses routers of the Cisco 8000 series, Nexus 9000 switches and UCS servers. One Cisco program sets them up automatically.",
+   "icon": "router",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "switching-centers",
+     "why": "stand in"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7
+   ]
+  },
+  {
+   "id": "radio-equipment",
+   "name": "5G radios",
+   "layer": "hardware",
+   "what": "Radios and antennas at the cell sites. Ericsson and Nokia made them for the start of standalone 5G.",
+   "how": "Some radios use Massive MIMO. They have many small antennas and aim a separate beam at each group of phones.",
+   "icon": "repeater",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "macro-sites",
+     "why": "stand at"
+    }
+   ],
+   "status": null,
+   "refs": [
+    8,
+    1
+   ]
+  },
+  {
+   "id": "satcolt",
+   "name": "Cell sites on trucks",
+   "layer": "hardware",
+   "what": "Trucks with a 65-foot mast that replace a broken cell site after a storm or fire. T-Mobile calls them SatCOLTs.",
+   "how": "The truck covers up to five miles. It sends its data through a satellite or a microwave link. Drones on a power cable do a similar job from up to 300 feet high.",
+   "check": {
+    "kind": "claim",
+    "text": "T-Mobile gives the reach itself. We know of no independent measurement."
+   },
+   "icon": "truck",
+   "size": {
+    "value": 5,
+    "unit": "miles",
+    "measure": "Reach of one truck, up to",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 15
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "five-g-advanced",
+     "why": "brings back the"
+    }
+   ],
+   "status": null,
+   "refs": [
+    15,
+    5
+   ]
+  },
+  {
+   "id": "converged-core",
+   "name": "4G and 5G core on Kubernetes",
+   "layer": "platform",
+   "what": "The software that connects each phone to the internet. One system handles all 4G and 5G data.",
+   "how": "It is made of containers, small program packages that Kubernetes starts and moves. They run directly on servers, without virtual machines, and T-Mobile says that this freed more than 20% of the processor cores.",
+   "check": {
+    "kind": "claim",
+    "text": "T-Mobile and Cisco give the number themselves. We know of no independent check."
+   },
+   "icon": "container",
+   "size": {
+    "value": 20,
+    "unit": "percent",
+    "measure": "Processor cores that became free, more than",
+    "asOf": "2022-12",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "core-hardware",
+     "why": "runs on"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7
+   ]
+  },
+  {
+   "id": "shop-kubernetes",
+   "name": "Kubernetes for shop systems",
+   "layer": "platform",
+   "what": "A Kubernetes platform for the applications of T-Mobile, for example the sale of new iPhones. The source is from 2019.",
+   "how": "In 2015, it took seven months to bring new code to customers. With Cloud Foundry, a platform that T-Mobile used before Kubernetes, it took less than a day.",
+   "check": {
+    "kind": "claim",
+    "text": "T-Mobile gave these times for a case study of the Kubernetes foundation. We know of no independent check."
+   },
+   "icon": "container",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    20
+   ]
+  },
+  {
+   "id": "open-source",
+   "name": "Open tools for Kubernetes",
+   "layer": "platform",
+   "what": "Programs that T-Mobile wrote and gives away. MagTape checks if a program follows the rules of a cluster. KSeer shows what a cluster looked like at any time in the past.",
+   "how": "KSeer watches all objects in many clusters and writes each change to a ClickHouse database.",
+   "icon": "gear",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "shop-kubernetes",
+     "why": "are made for platforms such as"
+    }
+   ],
+   "status": null,
+   "refs": [
+    21,
+    22
+   ]
+  },
+  {
+   "id": "kinetic-edge",
+   "name": "Kinetic Edge",
+   "layer": "platform",
+   "what": "Computers near the radio network for robots and other machines. T-Mobile builds the first ones with Amazon Web Services.",
+   "how": "A robot can send hard computing work to a near computer. Then it needs a smaller battery and less computing power of its own.",
+   "icon": "server",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "five-g-advanced",
+     "why": "is reached through"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12
+   ]
+  },
+  {
+   "id": "network-data",
+   "name": "Network data platform",
+   "layer": "data",
+   "what": "A data store in the Microsoft cloud for reports from the network. It brings together more than 60 data sources.",
+   "how": "Azure Data Explorer answers questions about very new data. Azure Databricks prepares and joins the large data sets.",
+   "check": {
+    "kind": "claim",
+    "text": "This is a customer story of Microsoft, which sells the software. We know of no independent source."
+   },
+   "icon": "database",
+   "size": {
+    "value": 800,
+    "unit": "terabytes/day",
+    "measure": "New data each day, more than",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 16
+   },
+   "more": [
+    {
+     "value": 60,
+     "unit": "sources",
+     "measure": "Data sources, more than",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 16
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "hexagon-model",
+     "why": "is the type of data behind"
+    }
+   ],
+   "status": null,
+   "refs": [
+    16,
+    19
+   ]
+  },
+  {
+   "id": "hexagon-model",
+   "name": "Hexagon map of the country",
+   "layer": "data",
+   "what": "A model that divides the country into millions of hexagons. For each one it knows how well the network works and what customers there do.",
+   "how": "AI uses the map to choose where a new cell site helps customers most. The same map tells each night where the network has room for more home internet customers.",
+   "check": {
+    "kind": "claim",
+    "text": "T-Mobile described the model to its investors. We know of no independent source."
+   },
+   "icon": "map",
+   "size": {
+    "value": 165,
+    "unit": "meters",
+    "measure": "Width of one hexagon, about",
+    "asOf": "2024-09",
+    "basis": "reported",
+    "ref": 13
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "macro-sites",
+     "why": "chooses places for"
+    },
+    {
+     "to": "home-internet",
+     "why": "finds free capacity for"
+    }
+   ],
+   "status": null,
+   "refs": [
+    13
+   ]
+  },
+  {
+   "id": "supply-lakehouse",
+   "name": "Data store for network building",
+   "layer": "data",
+   "what": "A data store for the material and the projects of the 5G network. It uses Delta Lake tables, Azure Databricks and Azure Synapse.",
+   "how": "The first version was one shared database. A job that divided the material among projects failed about 40% of the time, because too many people used the database at once.",
+   "icon": "database",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    18,
+    17
+   ]
+  },
+  {
+   "id": "wireless-service",
+   "name": "Mobile phone service",
+   "layer": "product",
+   "what": "Phone and data service for people and companies. The brands are T-Mobile, Metro by T-Mobile, Mint Mobile and Ultra Mobile.",
+   "how": "Each SIM number of an account counts as one customer. The total also has tablets, watches, home internet and machines.",
+   "icon": "phone",
+   "size": {
+    "value": 142388000,
+    "unit": "customers",
+    "measure": "Customers of all types",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 85594000,
+     "unit": "customers",
+     "measure": "Phones on monthly bills",
+     "asOf": "2025-12-31",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 25943000,
+     "unit": "customers",
+     "measure": "Customers who pay in advance",
+     "asOf": "2025-12-31",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "five-g-advanced",
+     "why": "runs on"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "home-internet",
+   "name": "5G home internet",
+   "layer": "product",
+   "what": "Internet at home through the 5G network. A small box in the house receives the signal and makes Wi-Fi.",
+   "how": "T-Mobile sells it only where the network has free capacity. The number adds customers on monthly bills (7,602,000) and customers who pay in advance (848,000).",
+   "icon": "router",
+   "size": {
+    "value": 8450000,
+    "unit": "customers",
+    "measure": "5G broadband customers",
+    "asOf": "2025-12-31",
+    "basis": "estimate",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "five-g-advanced",
+     "why": "runs on"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    13
+   ]
+  },
+  {
+   "id": "fiber",
+   "name": "T-Mobile Fiber",
+   "layer": "product",
+   "what": "Internet through glass fiber to the house. The lines belong to joint companies such as Lumos and Metronet.",
+   "how": "T-Mobile owns half of Lumos with EQT and half of Metronet with KKR. The joint companies build the lines, and T-Mobile sells the service.",
+   "icon": "cable",
+   "size": {
+    "value": 997000,
+    "unit": "customers",
+    "measure": "Fiber customers",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "t-satellite",
+   "name": "T-Satellite",
+   "layer": "product",
+   "what": "Text messages and some apps through Starlink satellites, for places without a cell site. T-Mobile says that it works with most phones of the last four years.",
+   "how": "The phone connects to a satellite by itself when it finds no cell site. T-Mobile says that the service covers about 500,000 square miles that towers do not reach.",
+   "check": {
+    "kind": "claim",
+    "text": "T-Mobile gives these numbers itself. In tests with the tool of Ookla, 0.46% of the U.S. users had a satellite link in March 2026."
+   },
+   "icon": "satellite",
+   "size": {
+    "value": 657,
+    "unit": "satellites",
+    "measure": "Starlink satellites for phones in orbit, more than",
+    "asOf": "2025-06",
+    "basis": "reported",
+    "ref": 23
+   },
+   "more": [
+    {
+     "value": 1800000,
+     "unit": "users",
+     "measure": "Users of the test phase, nearly",
+     "asOf": "2025-06",
+     "basis": "reported",
+     "ref": 23
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    5,
+    23,
+    29
+   ]
+  },
+  {
+   "id": "t-priority",
+   "name": "T-Priority",
+   "layer": "product",
+   "what": "A part of the 5G network for police, fire and rescue teams. It is a network slice: a reserved share with its own rules.",
+   "how": "In a crowded network, the devices of these teams go first. The service started in September 2024.",
+   "check": {
+    "kind": "claim",
+    "text": "T-Mobile describes the priority itself. We know of no independent test in a crowded network."
+   },
+   "icon": "shield",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "five-g-advanced",
+     "why": "is a slice of"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5,
+    9
+   ]
+  },
+  {
+   "id": "t-life",
+   "name": "T-Life app",
+   "layer": "product",
+   "what": "The app for bills, upgrades, new lines and help. T-Mobile says that more than 80% of phone upgrades were digital in the third quarter of 2026.",
+   "how": "An AI voice helper, Journeybot, answers questions in the app. T-Mobile also works with OpenAI on a system that finds out why a customer needs help.",
+   "check": {
+    "kind": "claim",
+    "text": "T-Mobile counts the users and the digital upgrades itself. We know of no independent count."
+   },
+   "icon": "phone",
+   "size": {
+    "value": 32000000,
+    "unit": "users/month",
+    "measure": "People who use the app each month",
+    "asOf": "2026-Q3",
+    "basis": "reported",
+    "ref": 12
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    12,
+    5,
+    13
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "cisco",
+   "kind": "buys",
+   "what": "Core gateways, routers, switches and servers of the network",
+   "asOf": "2022-12",
+   "ref": 7
+  },
+  {
+   "to": "nvidia",
+   "kind": "builds-with",
+   "what": "Computers and software that run a cell site",
+   "asOf": "2026-10",
+   "ref": 11
+  },
+  {
+   "to": "spacex",
+   "kind": "buys",
+   "what": "Starlink satellites for T-Satellite",
+   "asOf": "2025",
+   "ref": 5
+  },
+  {
+   "to": "microsoft",
+   "kind": "runs-on",
+   "what": "Azure, for network data",
+   "asOf": "2025",
+   "ref": 16
+  },
+  {
+   "to": "amazon",
+   "kind": "builds-with",
+   "what": "Kinetic Edge, computers near the radio network",
+   "asOf": "2026-10",
+   "ref": 12
+  },
+  {
+   "to": "qualcomm",
+   "kind": "builds-with",
+   "what": "Software updates that let phones use standalone 5G",
+   "asOf": "2020-08",
+   "ref": 8
+  },
+  {
+   "to": "Nokia",
+   "kind": "buys",
+   "what": "5G core and radio equipment",
+   "asOf": "2020-08",
+   "ref": 8
+  },
+  {
+   "to": "Ericsson",
+   "kind": "buys",
+   "what": "5G radio equipment",
+   "asOf": "2020-08",
+   "ref": 8
+  },
+  {
+   "to": "Crown Castle",
+   "kind": "buys",
+   "what": "Space on towers",
+   "asOf": "2025-12-31",
+   "ref": 1
+  },
+  {
+   "to": "OpenAI",
+   "kind": "builds-with",
+   "what": "AI for customer service",
+   "asOf": "2024-09",
+   "ref": 13
+  },
+  {
+   "to": "Databricks",
+   "kind": "runs-on",
+   "what": "Data store and rules for data access",
+   "asOf": "2026",
+   "ref": 19
+  },
+  {
+   "to": "KKR",
+   "kind": "builds-with",
+   "what": "Metronet, a joint fiber company",
+   "asOf": "2025-07",
+   "ref": 1
+  },
+  {
+   "to": "EQT",
+   "kind": "builds-with",
+   "what": "Lumos, a joint fiber company",
+   "asOf": "2025-04",
+   "ref": 1
+  },
+  {
+   "to": "Sabey Data Centers",
+   "kind": "buys",
+   "what": "A data center building in East Wenatchee",
+   "asOf": "2026",
+   "ref": 24
+  }
+ ],
+ "refs": [
+  {
+   "title": "T-Mobile Building 3, way 385010841",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/385010841",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position and address of the head office building",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Form 10-K, fiscal year 2025",
+   "publisher": "T-Mobile US",
+   "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001283699/921273af-a3e5-4c8b-af15-77fa23f481e1.pdf",
+   "kind": "filing",
+   "date": "2026-02",
+   "supports": "Revenue, employees, customers, spectrum, towers, fiber companies and head office address",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Company facts from 10-K and 10-Q filings, CIK 0001283699",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001283699.json",
+   "kind": "filing",
+   "date": "2026-10",
+   "supports": "Revenue, capital spending and net property of 2025",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Form 10-K, fiscal year 2024 (copy in a state case file)",
+   "publisher": "T-Mobile US, South Dakota Public Utilities Commission",
+   "url": "https://puc.sd.gov/commission/dockets/telecom/2025/TC25-003/AttachT.pdf",
+   "kind": "filing",
+   "date": "2025-01",
+   "supports": "Number of large and small cell sites at the end of 2024",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "2025 GRI Index",
+   "publisher": "T-Mobile US",
+   "url": "https://es.t-mobile.com/content/dam/digx/tmobile/us/en/pdf/t-mobile-2025-gri-index.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Electricity, fuel and energy per petabyte in 2025",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "2025 Corporate Responsibility Report",
+   "publisher": "T-Mobile US",
+   "url": "https://www.t-mobile.com/content/dam/digx/tmobile/us/en/pdf/T-Mobile_2025_Corporate_Responsibility_Report.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Batteries, community solar, satellite service, network slice, disaster equipment and energy savings",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Climate action",
+   "publisher": "T-Mobile US",
+   "url": "https://www.t-mobile.com/responsibility/sustainability/climate-action",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Wind and solar contracts",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "T-Mobile and Cisco launch a cloud native converged core gateway",
+   "publisher": "T-Mobile US",
+   "url": "https://www.t-mobile.com/news/network/t-mobile-and-cisco-launch-worlds-largest-cloud-native-converged-core-gateway",
+   "kind": "press",
+   "date": "2022-12",
+   "supports": "Kubernetes on bare metal, Cisco routers, switches and servers in the core",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "T-Mobile launches a nationwide standalone 5G network",
+   "publisher": "T-Mobile US",
+   "url": "https://investor.t-mobile.com/news-releases/news-release-details/t-mobile-launches-worlds-first-nationwide-standalone-5g-network",
+   "kind": "press",
+   "date": "2020-08",
+   "supports": "Standalone 5G; Cisco, Nokia, Ericsson and Qualcomm as partners",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "5G Advanced is nationwide",
+   "publisher": "T-Mobile US",
+   "url": "https://www.t-mobile.com/news/network/t-mobile-reaches-5g-advanced-nationwide-milestone-unlocks-the-modern-wireless-network-for-consumers-businesses-and-developers",
+   "kind": "press",
+   "date": "2025-04",
+   "supports": "Functions of 5G Advanced, network slices and small devices",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "AI-RAN Innovation Center with NVIDIA, Ericsson and Nokia",
+   "publisher": "T-Mobile US",
+   "url": "https://www.t-mobile.com/news/business/t-mobile-launches-ai-ran-innovation-center-with-nvidia",
+   "kind": "press",
+   "date": "2024-09",
+   "supports": "Partners and idea of AI-RAN",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "First AI-RAN call in a live network",
+   "publisher": "Nokia",
+   "url": "https://www.nokia.com/blog/from-the-lab-to-the-live-network-nokia-t-mobile-and-nvidia-complete-worlds-first-ai-ran-call/",
+   "kind": "blog",
+   "date": "2026-10",
+   "supports": "Hardware and software of the test site in Bellevue",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Earnings call, third quarter of 2026",
+   "publisher": "T-Mobile US",
+   "url": "https://investor.t-mobile.com/static-files/9ee42a9f-378a-4bcd-8d79-784902301a20",
+   "kind": "report",
+   "date": "2026-10",
+   "supports": "T-Life users, Kinetic Edge with AWS",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Capital Markets Day 2024, transcript",
+   "publisher": "T-Mobile US",
+   "url": "https://investor.t-mobile.com/static-files/28322169-fac9-4a02-83fe-c1208d80a229",
+   "kind": "report",
+   "date": "2024-09",
+   "supports": "Hexagon model, home internet capacity check, OpenAI partnership, layers of spectrum on sites",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "AutoPilot for the Self-Organizing Network",
+   "publisher": "T-Mobile US",
+   "url": "https://investor.t-mobile.com/node/52661/pdf",
+   "kind": "press",
+   "date": "2026-09",
+   "supports": "AutoPilot, Dynamic CX, batteries and hybrid generators",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Disaster definitions",
+   "publisher": "T-Mobile US",
+   "url": "https://www.t-mobile.com/news/disaster-definitions",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "SatCOLT, drone, generator, backhaul and cell site types",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "T-Mobile and Azure-powered analytics",
+   "publisher": "Microsoft",
+   "url": "https://www.microsoft.com/en/customers/story/25253-tmobile-azure-data-explorer",
+   "kind": "blog",
+   "date": "2025",
+   "supports": "Data volume, Azure Data Explorer and Azure Databricks",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "T-Mobile supports 5G rollout with Azure Synapse Analytics and Power BI",
+   "publisher": "Microsoft",
+   "url": "https://www.microsoft.com/en/customers/story/1581506762107713013-t-mobile-telecommunications-power-bi",
+   "kind": "blog",
+   "date": "2022",
+   "supports": "Lakehouse for the supply chain",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Why T-Mobile moved to a data lakehouse",
+   "publisher": "Delta Lake project",
+   "url": "https://delta.io/blog/2022-09-14-why-migrate-lakehouse-delta-lake-tmo-dsna/",
+   "kind": "blog",
+   "date": "2022-09",
+   "supports": "Problems of the first data store and the move to Delta Lake",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Data and AI use cases of Databricks customers",
+   "publisher": "Databricks",
+   "url": "https://www.databricks.com/blog/data-intelligence-action-100-data-and-ai-use-cases-databricks-customers",
+   "kind": "blog",
+   "date": "2026",
+   "supports": "Databricks, Unity Catalog and Snowflake at T-Mobile",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Case study: T-Mobile",
+   "publisher": "Cloud Native Computing Foundation",
+   "url": "https://www.cncf.io/case-studies/t-mobile/",
+   "kind": "blog",
+   "date": "2019-09",
+   "supports": "Kubernetes for the shop applications",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "T-Mobile on GitHub",
+   "publisher": "T-Mobile US",
+   "url": "https://github.com/tmobile",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "MagTape for Kubernetes policies",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "KSeer, source code",
+   "publisher": "T-Mobile US",
+   "url": "https://github.com/tmobile/kseer",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "History of Kubernetes objects in ClickHouse",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "T-Satellite launch date and network test",
+   "publisher": "T-Mobile US",
+   "url": "https://www.t-mobile.com/news/network/best-network-in-america",
+   "kind": "press",
+   "date": "2025-06",
+   "supports": "Number of satellites, users of the test phase and type of messages",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "T-Mobile East Wenatchee data center",
+   "publisher": "Baxtel",
+   "url": "https://baxtel.com/data-center/t-mobile-east-wenatchee",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Whole building used by T-Mobile since 2009",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Top 30 tech and telecom partners, October 2024",
+   "publisher": "U.S. Environmental Protection Agency",
+   "url": "https://www.epa.gov/system/files/documents/2025-01/top30tech_oct2024.pdf",
+   "kind": "report",
+   "date": "2024-10",
+   "supports": "Green power of tech and telecom companies in the EPA program, in kWh and as a share of their electricity",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Understanding the mobile experience on T-Mobile’s standalone 5G network",
+   "publisher": "Opensignal",
+   "url": "https://insights.opensignal.com/2021/02/18/understanding-the-mobile-experience-on-t-mobiles-standalone-5g-network",
+   "kind": "report",
+   "date": "2021-02",
+   "supports": "Start of the standalone network in August 2020 and measurements before and after",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "T-Mobile US",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/T-Mobile_US",
+   "kind": "encyclopedia",
+   "date": "2026-12",
+   "supports": "Start of standalone 5G in August 2020",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "2026 annual survey highlights",
+   "publisher": "CTIA",
+   "url": "https://api.ctia.org/wp-content/uploads/2026/09/2026-Annual-Survey-Highlights.pdf",
+   "kind": "report",
+   "date": "2026-09",
+   "supports": "Data traffic of all wireless networks in the United States in 2025",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Phone-to-satellite services jump 25% in 8 months",
+   "publisher": "The Register",
+   "url": "https://www.theregister.com/on-prem/2026/04/21/phone-to-satellite-services-jump-25-in-8-months/5229568",
+   "kind": "press",
+   "date": "2026-04",
+   "supports": "Measurements of Ookla on the use of satellite links by phones",
+   "opened": "2026-12-26"
+  }
+ ],
+ "gaps": [
+  "The number of cell sites is from the end of 2024. The report for 2025 does not give a number.",
+  "T-Mobile does not publish the number, the size or the electricity use of its data centers.",
+  "The yearly data traffic is our calculation from two energy figures of the company.",
+  "T-Mobile reports no research spending and no total floor area.",
+  "The names of the radio suppliers come from a release of 2020, and the facts about the shop systems come from 2019.",
+  "Since 2026, T-Mobile reports accounts and no longer the number of customers."
+ ],
+ "status": null
+}

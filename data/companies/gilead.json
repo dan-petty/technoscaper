@@ -1,0 +1,1467 @@
+{
+ "id": "gilead",
+ "name": "Gilead",
+ "ticker": "GILD",
+ "self": [
+  "Gilead Sciences",
+  "Kite, a Gilead company",
+  "Kite, EBMT 2023 poster",
+  "Gilead scientists, on PubMed Central"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Gilead_Sciences",
+ "asOf": "2026-12-26",
+ "hq": {
+  "name": "Gilead head office",
+  "city": "Foster City, California",
+  "lat": 37.5667,
+  "lon": -122.2836,
+  "ref": 0,
+  "note": "333 Lakeside Drive."
+ },
+ "summary": "Gilead makes medicines against viruses and cancer. It runs chemistry plants, clean rooms that change the cells of one patient at a time, and a data platform in the cloud.",
+ "quirk": {
+  "text": "Each production run in the cell therapy plants makes medicine for only one person, from the own blood cells of that person.",
+  "ref": 7
+ },
+ "figures": {
+  "revenue": {
+   "value": 29443000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": null
+  },
+  "capex": {
+   "value": 563000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": null
+  },
+  "property-net": {
+   "value": 5606000000,
+   "unit": "USD",
+   "period": "At 2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": null
+  },
+  "research-development": {
+   "value": 5799000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": "Without the cost of research projects that Gilead bought from other companies."
+  },
+  "employees": {
+   "value": 17000,
+   "unit": "people",
+   "period": "At 2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": "The filing says approximately 17,000."
+  },
+  "electricity-total": {
+   "value": 179285,
+   "unit": "MWh/year",
+   "period": "2025",
+   "basis": "estimate",
+   "ref": 2,
+   "note": "Bought electricity only, and it includes power for vehicles: 179,207 MWh renewable plus 78 MWh other. Own solar panels gave another 7,049 MWh."
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": {
+   "value": 8590000,
+   "unit": "square feet",
+   "period": "2025",
+   "basis": "reported",
+   "ref": 2,
+   "note": "All buildings under the control of Gilead. The report prints 8.59 million."
+  }
+ },
+ "components": [
+  {
+   "id": "bought-electricity",
+   "name": "Bought electricity",
+   "layer": "energy",
+   "what": "Electricity from suppliers for laboratories, plants, offices and electric cars.",
+   "how": "Almost all of it counts as renewable. Gilead uses green contracts and buys certificates, so the power in the wire can come from another source.",
+   "icon": "transformer",
+   "size": {
+    "value": 179285,
+    "unit": "MWh/year",
+    "measure": "Bought electricity, sum of renewable and other",
+    "asOf": "2025",
+    "basis": "estimate",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 179207,
+     "unit": "MWh/year",
+     "measure": "Part that counts as renewable",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "own-power",
+     "why": "works together with it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    4,
+    3
+   ]
+  },
+  {
+   "id": "own-power",
+   "name": "Own solar power",
+   "layer": "energy",
+   "what": "Solar panels at Gilead sites. Large ones are in Ireland, the Netherlands and the United States.",
+   "how": "They cover about 4% of the electricity that the company needs.",
+   "icon": "solar",
+   "size": {
+    "value": 7049,
+    "unit": "MWh/year",
+    "measure": "Electricity from own panels",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 0.5,
+     "unit": "MW",
+     "measure": "Power of the battery in Foster City",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 5
+    }
+   ],
+   "places": [
+    {
+     "name": "Foster City, California",
+     "lat": 37.56,
+     "lon": -122.27,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "foster-city",
+     "why": "gives some of its power"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "natural-gas",
+   "name": "Natural gas",
+   "layer": "energy",
+   "what": "Gas for the boilers and other machines in the buildings. It is the largest source of energy that is not renewable.",
+   "how": "Gilead wants no fossil fuel in new buildings and large renovations. The amount fell by about 15% from 2019 to 2025.",
+   "icon": "tank",
+   "size": {
+    "value": 157455,
+    "unit": "MWh/year",
+    "measure": "Energy in the natural gas",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "electric-cars",
+   "name": "Electric cars",
+   "layer": "energy",
+   "what": "Electric and plug-in hybrid cars in the company fleet, and chargers at the sites.",
+   "how": "Gilead plans to change its fleet to electric and other cars with low emissions.",
+   "icon": "car",
+   "size": {
+    "value": 322,
+    "unit": "cars",
+    "measure": "Electric and plug-in hybrid cars",
+    "asOf": "2025-12",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 970,
+     "unit": "charging points",
+     "measure": "Chargers at 44 locations",
+     "asOf": "2025-12",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "bought-electricity",
+     "why": "charge with this power"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "wholesalers",
+   "name": "Three large wholesalers",
+   "layer": "network",
+   "what": "McKesson, Cencora and Cardinal Health buy most of the medicines in the United States. They bring them to pharmacies and hospitals.",
+   "how": "Each of them is more than 20% of the revenue of Gilead.",
+   "icon": "truck",
+   "size": {
+    "value": 74,
+    "unit": "percent",
+    "measure": "Share of the three in total revenue",
+    "asOf": "FY2025",
+    "basis": "estimate",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 90,
+     "unit": "percent",
+     "measure": "Share of the three in gross product sales in the United States, about",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 0
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "la-verne",
+     "why": "receive packed medicines from here"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "treatment-centers",
+   "name": "Hospitals for cell therapy",
+   "layer": "network",
+   "what": "Only trained hospitals can give the cell therapies of Kite. Each one collects blood cells and sends them to a Kite plant.",
+   "how": "The finished cells come back to the same hospital, for the same patient.",
+   "check": {
+    "kind": "claim",
+    "text": "Kite counts the hospitals itself, and the number is from 2022. We know of no independent count."
+   },
+   "icon": "building",
+   "size": {
+    "value": 275,
+    "unit": "hospitals",
+    "measure": "Authorized treatment centers in the world, more than",
+    "asOf": "2022-04",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "kite-konnect",
+     "why": "order and track cells there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7
+   ]
+  },
+  {
+   "id": "foster-city",
+   "name": "Foster City campus",
+   "layer": "sites",
+   "what": "The head office, the main laboratories and small-scale production for clinical trials.",
+   "how": "The largest research laboratory here changed how it moves air. Gilead expects to save 31% of the energy of that building.",
+   "check": {
+    "kind": "claim",
+    "text": "The saving is what Gilead expects. We know of no independent measurement."
+   },
+   "icon": "building",
+   "size": {
+    "value": 365000,
+    "unit": "square feet",
+    "measure": "Area of the largest research laboratory",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Foster City, California",
+     "lat": 37.56,
+     "lon": -122.27,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "bought-electricity",
+     "why": "uses this power"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    3,
+    1,
+    21
+   ]
+  },
+  {
+   "id": "tech-center",
+   "name": "Technical Development Center",
+   "layer": "sites",
+   "what": "A five-floor building under construction in Foster City. Teams will turn a new medicine into a process for a plant.",
+   "how": "The plan has pilot laboratories, robots that move on their own and digital monitoring in real time.",
+   "icon": "flask",
+   "size": {
+    "value": 180000,
+    "unit": "square feet",
+    "measure": "Planned floor area",
+    "asOf": "2025-09",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Foster City, California",
+     "lat": 37.56,
+     "lon": -122.27,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "foster-city",
+     "why": "is a part of the campus"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6,
+    3
+   ]
+  },
+  {
+   "id": "la-verne",
+   "name": "La Verne plant",
+   "layer": "sites",
+   "what": "This plant fills sterile medicines into vials. It also packs and labels most products for the Americas and the Pacific region.",
+   "how": "It makes AmBisome, a medicine against fungus.",
+   "icon": "factory",
+   "size": {
+    "value": 320000,
+    "unit": "square feet",
+    "measure": "Area of the main building",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "La Verne, California",
+     "lat": 34.1,
+     "lon": -117.77,
+     "kind": "factory"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "frederick",
+   "name": "Frederick cell plant",
+   "layer": "sites",
+   "what": "A Kite plant in Maryland that makes CAR T-cell therapies. It opened in 2022.",
+   "how": "Groups of clean rooms have separate air systems. One group can stop for cleaning while the others work.",
+   "icon": "factory",
+   "size": {
+    "value": 275000,
+    "unit": "square feet",
+    "measure": "Floor area",
+    "asOf": "2022-04",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Frederick, Maryland",
+     "lat": 39.42,
+     "lon": -77.41,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "cell-line",
+     "why": "runs this process"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    8,
+    0,
+    22
+   ]
+  },
+  {
+   "id": "el-segundo",
+   "name": "El Segundo and Hoofddorp plants",
+   "layer": "sites",
+   "what": "Two more plants for cell therapies. One is near Los Angeles, and one is near Amsterdam.",
+   "how": "Kite wrote in 2024 that its network of plants could treat more than 24,000 patients a year by 2026.",
+   "check": {
+    "kind": "claim",
+    "text": "The capacity is a forecast of Kite from 2024. We know of no independent source that says if Kite reached it."
+   },
+   "icon": "factory",
+   "size": {
+    "value": 24000,
+    "unit": "patients/year",
+    "measure": "Planned capacity of all Kite plants by 2026, more than",
+    "asOf": "2024-03",
+    "basis": "reported",
+    "ref": 9
+   },
+   "more": [
+    {
+     "value": 1000000,
+     "unit": "square feet",
+     "measure": "Floor area of all Kite production and research, more than",
+     "asOf": "2024-03",
+     "basis": "reported",
+     "ref": 9
+    }
+   ],
+   "places": [
+    {
+     "name": "El Segundo, California",
+     "lat": 33.92,
+     "lon": -118.42,
+     "kind": "factory"
+    },
+    {
+     "name": "Hoofddorp, Netherlands",
+     "lat": 52.31,
+     "lon": 4.69,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "cell-line",
+     "why": "run this process"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    9,
+    22
+   ]
+  },
+  {
+   "id": "oceanside",
+   "name": "Oceanside virus plant",
+   "layer": "sites",
+   "what": "This plant makes viral vectors. A vector is a harmless virus that carries a new gene into a cell.",
+   "how": "Teams here also develop processes for proteins such as antibodies.",
+   "icon": "flask",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "Oceanside, California",
+     "lat": 33.2,
+     "lon": -117.38,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "cell-line",
+     "why": "sends the vectors"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "edmonton",
+   "name": "Edmonton chemistry site",
+   "layer": "sites",
+   "what": "Chemists in Canada find the best way to make a new active ingredient. The site also makes ingredients for trials and for sale.",
+   "how": "It is one of the makers of lenacapavir, the substance in the HIV medicine Yeztugo.",
+   "icon": "flask",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "Edmonton, Canada",
+     "lat": 53.55,
+     "lon": -113.49,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "lenacapavir",
+     "why": "makes the ingredient"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    20,
+    21
+   ]
+  },
+  {
+   "id": "cork",
+   "name": "Cork plant",
+   "layer": "sites",
+   "what": "This plant in Ireland makes, tests and packs tablets. Products for Europe leave through a center in Dublin.",
+   "how": "Its way to manage energy has a certificate from an outside auditor.",
+   "icon": "factory",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "Carrigtohill, Ireland",
+     "lat": 51.91,
+     "lon": -8.26,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "biktarvy",
+     "why": "is a part of the supply chain"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    4,
+    20
+   ]
+  },
+  {
+   "id": "own-gpus",
+   "name": "GPUs in the own data center",
+   "layer": "hardware",
+   "what": "Gilead keeps some graphics processors in its own data center, not in the cloud.",
+   "how": "They are for work that needs GPUs all day and all night. The company does not tell the type or the number.",
+   "icon": "rack",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "structure-predictions",
+     "why": "can run such work"
+    }
+   ],
+   "status": null,
+   "refs": [
+    11
+   ]
+  },
+  {
+   "id": "research-computing",
+   "name": "High-performance computing",
+   "layer": "hardware",
+   "what": "Many computers that work on one large problem. Scientists use them with the data platform to predict and show the shape of proteins.",
+   "how": "The head of cloud, data and AI named this use in a talk in 2025.",
+   "icon": "server",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "gilead-cloud",
+     "why": "uses its services"
+    }
+   ],
+   "status": null,
+   "refs": [
+    11
+   ]
+  },
+  {
+   "id": "cell-line",
+   "name": "Cell therapy clean rooms",
+   "layer": "hardware",
+   "what": "Rooms and machines that change the immune cells of a patient so that they attack cancer. Each run is for one person.",
+   "how": "The cells get a new gene, grow and are frozen. Kite moves from hand work to automatic steps to make more in each room.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers come from Kite. The larger studies that we found on this time also have authors who work for Kite."
+   },
+   "icon": "flask",
+   "size": {
+    "value": 14,
+    "unit": "days",
+    "measure": "Middle time in the United States from cell collection to release of Yescarta",
+    "asOf": "2024-03",
+    "basis": "reported",
+    "ref": 9
+   },
+   "more": [
+    {
+     "value": 96,
+     "unit": "percent",
+     "measure": "Runs that succeed",
+     "asOf": "2024-03",
+     "basis": "reported",
+     "ref": 9
+    },
+    {
+     "value": 19500,
+     "unit": "patients",
+     "measure": "Patients treated so far, more than",
+     "asOf": "2024-03",
+     "basis": "reported",
+     "ref": 9
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "yescarta",
+     "why": "makes this therapy"
+    }
+   ],
+   "status": null,
+   "refs": [
+    9,
+    7
+   ]
+  },
+  {
+   "id": "gilead-cloud",
+   "name": "Gilead Cloud Platform",
+   "layer": "platform",
+   "what": "The base for company software, on Amazon Web Services (AWS). SAP, the software for orders and money, runs on it.",
+   "how": "A team joins 30 to 40 AWS services into ready parts. Gilead says that code sets up a new cloud account within a day; before, this took three to four weeks.",
+   "check": {
+    "kind": "claim",
+    "text": "A manager of Gilead and a consultant of the project gave these numbers. We know of no independent source."
+   },
+   "icon": "cloud",
+   "size": {
+    "value": 85,
+    "unit": "percent",
+    "measure": "Company workloads on AWS, about",
+    "asOf": "2025-06",
+    "basis": "reported",
+    "ref": 11
+   },
+   "more": [
+    {
+     "value": 250,
+     "unit": "accounts",
+     "measure": "AWS accounts, more than, as a consultant of the project tells",
+     "asOf": "undated",
+     "basis": "reported",
+     "ref": 13
+    },
+    {
+     "value": 70,
+     "unit": "percent",
+     "measure": "Share of revenue that is processed on it, more than",
+     "asOf": "2025-06",
+     "basis": "reported",
+     "ref": 11
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    11,
+    13
+   ]
+  },
+  {
+   "id": "gilead-dna",
+   "name": "Gilead DnA platform",
+   "layer": "platform",
+   "what": "The shared platform for data and AI. All parts of the company use it.",
+   "how": "Databricks runs the analysis. Starburst can ask questions across many stores without a copy, and Informatica keeps the catalog of the data.",
+   "check": {
+    "kind": "claim",
+    "text": "A manager of Gilead gave the number in a talk at Databricks. We know of no independent source."
+   },
+   "icon": "database",
+   "size": {
+    "value": 1500000,
+    "unit": "queries/month",
+    "measure": "Queries on the platform, more than",
+    "asOf": "2025-06",
+    "basis": "reported",
+    "ref": 11
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "gilead-cloud",
+     "why": "runs on it"
+    },
+    {
+     "to": "data-mesh",
+     "why": "holds its data"
+    }
+   ],
+   "status": null,
+   "refs": [
+    11
+   ]
+  },
+  {
+   "id": "grai",
+   "name": "GRAI research assistant",
+   "layer": "platform",
+   "what": "An AI tool that answers questions of scientists and shows its sources. It writes a short report on a possible target for a medicine.",
+   "how": "Several AI agents work as a team, and each one has a role such as chemist or biologist. They use Claude models from Anthropic on Amazon Bedrock.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers come from Thoughtworks, which helped to build the tool. We know of no independent test."
+   },
+   "icon": "model",
+   "size": {
+    "value": 1150000,
+    "unit": "documents and experiments",
+    "measure": "Research items that it can search, more than",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 12
+   },
+   "more": [
+    {
+     "value": 20,
+     "unit": "minutes",
+     "measure": "Longest usual time for an answer",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 12
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "gilead-dna",
+     "why": "builds on its data"
+    },
+    {
+     "to": "gilead-cloud",
+     "why": "uses Amazon Bedrock"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12
+   ]
+  },
+  {
+   "id": "agent-market",
+   "name": "Marketplace for AI agents",
+   "layer": "platform",
+   "what": "One place where employees find AI agents that other teams made. An agent is a program that plans and does steps with a language model.",
+   "how": "A main agent reads the request and calls the right agents. Agents with a medium or high risk need an approval first.",
+   "icon": "store",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "gilead-dna",
+     "why": "uses its tools"
+    }
+   ],
+   "status": null,
+   "refs": [
+    11
+   ]
+  },
+  {
+   "id": "kite-konnect",
+   "name": "Kite Konnect",
+   "layer": "platform",
+   "what": "A web portal where hospitals order a cell therapy. It keeps the identity of each patient with the cells at every step.",
+   "how": "A mix-up would be dangerous, because the cells fit only one person. Gilead calls the portal critical in its annual report.",
+   "icon": "lock",
+   "size": {
+    "value": 3701,
+    "unit": "patients",
+    "measure": "Patients from Europe and Israel in the portal, 2018 to 2022",
+    "asOf": "2022-09",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "cell-line",
+     "why": "links each order to a run"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    10
+   ]
+  },
+  {
+   "id": "vault-crm",
+   "name": "Veeva Vault CRM",
+   "layer": "platform",
+   "what": "Software that sales teams use to plan and record visits to doctors. Gilead chose it in 2025.",
+   "how": "The supplier builds AI agents into its software for sales and marketing.",
+   "icon": "phone",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    14
+   ]
+  },
+  {
+   "id": "data-mesh",
+   "name": "Data products",
+   "layer": "data",
+   "what": "Teams publish clean data sets, and other teams can find and reuse them. This way of work is called a data mesh.",
+   "how": "Each business unit owns its data. The sales team made data products, and the legal team uses them to find fake medicines.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers come from Gilead and from a consultant of the project. We know of no independent source."
+   },
+   "icon": "database",
+   "size": {
+    "value": 900,
+    "unit": "data products",
+    "measure": "Number of data products, about, as a consultant of the project tells",
+    "asOf": "undated",
+    "basis": "reported",
+    "ref": 13
+   },
+   "more": [
+    {
+     "value": 100,
+     "unit": "suppliers",
+     "measure": "Suppliers that sell data to Gilead, more than",
+     "asOf": "2025-06",
+     "basis": "reported",
+     "ref": 11
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    11,
+    13
+   ]
+  },
+  {
+   "id": "structure-predictions",
+   "name": "Predictions for new medicines",
+   "layer": "data",
+   "what": "Computer predictions that scientists use before tests on people. One use is the shape of proteins.",
+   "how": "The results help teams to choose what to make and test in the laboratory.",
+   "check": {
+    "kind": "claim",
+    "text": "A manager of Gilead gave the number in a talk. We know of no independent source."
+   },
+   "icon": "model",
+   "size": {
+    "value": 32000,
+    "unit": "predictions/month",
+    "measure": "Predictions that research scientists run",
+    "asOf": "2025-06",
+    "basis": "reported",
+    "ref": 11
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "gilead-dna",
+     "why": "runs on this platform"
+    }
+   ],
+   "status": null,
+   "refs": [
+    11
+   ]
+  },
+  {
+   "id": "molecule-models",
+   "name": "Molecule design with partners",
+   "layer": "data",
+   "what": "Partners use AI to propose small molecules for targets that Gilead chooses.",
+   "how": "Genesis joins AI with the laws of physics; its model Pearl predicts how a molecule sits on a protein. Terray trains its AI on a large number of its own experiments.",
+   "icon": "flask",
+   "size": {
+    "value": 5,
+    "unit": "targets",
+    "measure": "Targets in the work with Genesis",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 16
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "foster-city",
+     "why": "tests the molecules in its laboratories"
+    }
+   ],
+   "status": null,
+   "refs": [
+    16,
+    17
+   ]
+  },
+  {
+   "id": "patient-data",
+   "name": "Cancer patient data",
+   "layer": "data",
+   "what": "Records of cancer patients without names, from the company Tempus. They hold clinical and genetic data.",
+   "how": "Gilead uses them to plan trials and to find signs that show who can benefit from a medicine.",
+   "icon": "chart",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "trodelvy",
+     "why": "help to plan cancer trials"
+    }
+   ],
+   "status": null,
+   "refs": [
+    18
+   ]
+  },
+  {
+   "id": "biktarvy",
+   "name": "Biktarvy",
+   "layer": "product",
+   "what": "One tablet a day against HIV. It joins three substances and is the product with the highest sales.",
+   "how": null,
+   "icon": "flask",
+   "size": {
+    "value": 14334000000,
+    "unit": "USD/year",
+    "measure": "Sales of Biktarvy",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 20752000000,
+     "unit": "USD/year",
+     "measure": "Sales of all HIV medicines",
+     "asOf": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 0
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "wholesalers",
+     "why": "brings it to pharmacies"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "lenacapavir",
+   "name": "Yeztugo",
+   "layer": "product",
+   "what": "An injection two times a year that lowers the risk of HIV. The substance is lenacapavir.",
+   "how": "It blocks the capsid, the protein shell around the genes of the virus. Scientists used X-ray pictures of crystals to see how early versions fit.",
+   "check": {
+    "kind": "confirmed",
+    "text": "An independent review of 2026 says that two large trials showed very strong protection, and that the WHO recommends the medicine.",
+    "ref": 23
+   },
+   "icon": "flask",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    0,
+    19,
+    23
+   ]
+  },
+  {
+   "id": "yescarta",
+   "name": "Yescarta",
+   "layer": "product",
+   "what": "A cell therapy against some cancers of the lymph system. It comes from the own T cells of the patient.",
+   "how": null,
+   "icon": "flask",
+   "size": {
+    "value": 1495000000,
+    "unit": "USD/year",
+    "measure": "Sales of Yescarta",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 1839000000,
+     "unit": "USD/year",
+     "measure": "Sales of both cell therapies",
+     "asOf": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 0
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "treatment-centers",
+     "why": "is given only there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "trodelvy",
+   "name": "Trodelvy",
+   "layer": "product",
+   "what": "A medicine against breast cancer. An antibody finds the cancer cell and brings a strong drug to it.",
+   "how": null,
+   "icon": "flask",
+   "size": {
+    "value": 1397000000,
+    "unit": "USD/year",
+    "measure": "Sales of Trodelvy",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "veklury",
+   "name": "Veklury",
+   "layer": "product",
+   "what": "A medicine against COVID-19, also known as remdesivir. It disturbs the protein that copies the virus.",
+   "how": "Sales fell by 49% in 2025, because fewer people were in the hospital with COVID-19.",
+   "icon": "flask",
+   "size": {
+    "value": 911000000,
+    "unit": "USD/year",
+    "measure": "Sales of Veklury",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    0
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "amazon",
+   "kind": "runs-on",
+   "what": "About 85% of company workloads on AWS",
+   "asOf": "2025-06",
+   "ref": 11
+  },
+  {
+   "to": "anthropic",
+   "kind": "runs-on",
+   "what": "Claude models in the research assistant GRAI",
+   "asOf": "2026",
+   "ref": 12
+  },
+  {
+   "to": "microsoft",
+   "kind": "buys",
+   "what": "Microsoft 365, Copilot Studio and OpenAI models on Azure",
+   "asOf": "2025-06",
+   "ref": 11
+  },
+  {
+   "to": "Databricks",
+   "kind": "runs-on",
+   "what": "Analysis and AI on the DnA platform",
+   "asOf": "2025-06",
+   "ref": 11
+  },
+  {
+   "to": "Thoughtworks",
+   "kind": "builds-with",
+   "what": "GRAI, an assistant for scientists",
+   "asOf": "2026",
+   "ref": 12
+  },
+  {
+   "to": "Genesis Molecular AI",
+   "kind": "builds-with",
+   "what": "Small molecules for five targets",
+   "asOf": "2026-12",
+   "ref": 16
+  },
+  {
+   "to": "Terray Therapeutics",
+   "kind": "builds-with",
+   "what": "Small molecules for several targets",
+   "asOf": "2024-12",
+   "ref": 17
+  },
+  {
+   "to": "Tempus AI",
+   "kind": "buys",
+   "what": "Data of cancer patients without names and the Lens platform",
+   "asOf": "2026-04",
+   "ref": 18
+  },
+  {
+   "to": "Cognizant",
+   "kind": "buys",
+   "what": "Support for infrastructure and software, for five more years",
+   "asOf": "2026-10",
+   "ref": 15
+  },
+  {
+   "to": "Veeva Systems",
+   "kind": "buys",
+   "what": "Vault CRM for sales teams",
+   "asOf": "2025-09",
+   "ref": 14
+  },
+  {
+   "to": "Merck",
+   "kind": "builds-with",
+   "what": "Trials of HIV and cancer medicines together",
+   "asOf": "2026-02",
+   "ref": 0
+  },
+  {
+   "to": "McKesson",
+   "kind": "supplies",
+   "what": "Medicines for wholesale, 24% of revenue",
+   "asOf": "FY2025",
+   "ref": 0
+  },
+  {
+   "to": "Cencora",
+   "kind": "supplies",
+   "what": "Medicines for wholesale, 21% of revenue",
+   "asOf": "FY2025",
+   "ref": 0
+  },
+  {
+   "to": "Cardinal Health",
+   "kind": "supplies",
+   "what": "Medicines for wholesale, 29% of revenue",
+   "asOf": "FY2025",
+   "ref": 0
+  }
+ ],
+ "refs": [
+  {
+   "title": "2025 Annual Report, Form 10-K",
+   "publisher": "Gilead Sciences",
+   "url": "https://s29.q4cdn.com/585078350/files/doc_events/2026/Mar/19/GILD-2025-Annual-Report-Form-10-K-30-April-2026.pdf",
+   "kind": "filing",
+   "date": "2026-02",
+   "supports": "Address of the head office, money figures, employees, sites, products, wholesalers and Kite Konnect",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Office building in Foster City (way 756116248)",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/756116248",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the head office building",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "2025 Responsible Business and Impact: Environmental data",
+   "publisher": "Gilead Sciences",
+   "url": "https://www.gilead.com/-/media/files/pdfs/sustainability/environmental-sustainability-data-performance-tables.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Electricity, natural gas, own power and floor area",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "2025 Responsible Business and Impact Report",
+   "publisher": "Gilead Sciences",
+   "url": "https://www.gilead.com/-/media/files/pdfs/company/annual-impact-reports/2025-impact-report.pdf",
+   "kind": "report",
+   "date": "2026-04",
+   "supports": "Solar panels, electric cars, La Verne building, largest laboratory and AI tools",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Sustainability Focus Areas",
+   "publisher": "Gilead Sciences",
+   "url": "https://www.gilead.com/responsibility/sustainability/sustainability-focus-areas",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Renewable electricity, energy management in Cork and chemistry with less waste",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Gilead Foster City Solar Project",
+   "publisher": "GridInfo",
+   "url": "https://www.gridinfo.com/plant/gilead-foster-city-solar-project/65409",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Power of the solar panels and of the battery",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Gilead breaks ground on new manufacturing hub",
+   "publisher": "Gilead Sciences",
+   "url": "https://www.gilead.com/news/news-details/2025/gilead-sciences-breaks-ground-on-new-manufacturing-hub-a-cornerstone-of-its-u-s--growth-and-innovation-strategy",
+   "kind": "press",
+   "date": "2025-09",
+   "supports": "Size and plan of the Technical Development Center",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "FDA approves the CAR T-cell plant in Maryland",
+   "publisher": "Kite, a Gilead company",
+   "url": "https://www.gilead.com/news/news-details/2022/kite-receives-us-fda-approval-of-new-state-of-the-art-car-t-cell-therapy-manufacturing-facility-in-maryland",
+   "kind": "press",
+   "date": "2022-04",
+   "supports": "Size of the plant, how the therapy is made and number of treatment centers",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Kite Pharma Cell Therapy Manufacturing Facility",
+   "publisher": "EwingCole",
+   "url": "https://www.ewingcole.com/project/kite-pharma-cell-therapy-manufacturing-facility/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Clean rooms and separate air systems of the plant",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Kite Cell Therapy Analyst and Investor Event",
+   "publisher": "Gilead Sciences",
+   "url": "https://s29.q4cdn.com/585078350/files/doc_presentation/2024/03/gild_kite-cell-therapy-analyst-investor-event-14-march-2024.pdf",
+   "kind": "report",
+   "date": "2024-03",
+   "supports": "Time to make a therapy, patients, planned capacity and floor area of Kite",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Commercial manufacturing experience of axicabtagene ciloleucel in Europe",
+   "publisher": "Kite, EBMT 2023 poster",
+   "url": "https://www.cart-academy.at/fileadmin-cart/user_upload/Bibliothek/van_de_Wiel_GMA_Manufacturing_EBMT_2023_Poster__1_.pdf",
+   "kind": "paper",
+   "date": "2023",
+   "supports": "Use of Kite Konnect and success of the production for Europe",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Igniting Innovation at Gilead: Convergence of Cloud, Data, AI and Agents",
+   "publisher": "Databricks",
+   "url": "https://answers.databricks.com/igniting-innovation-at-gilead-convergence-cloud-data-ai-agents-sayjlp1OO7s",
+   "kind": "docs",
+   "date": "2025-06",
+   "supports": "Talk of the head of cloud, data and AI at Gilead, with a full transcript",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Transforming scientific research with multi-agent AI",
+   "publisher": "Thoughtworks",
+   "url": "https://www.thoughtworks.com/en-us/clients/Gilead-Sciences",
+   "kind": "blog",
+   "date": "2026",
+   "supports": "How the research assistant GRAI works",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Gilead Sciences: AWS strategy and platform engineering",
+   "publisher": "TheTek.net",
+   "url": "https://www.thetek.net/case-studies/gilead",
+   "kind": "blog",
+   "date": "2026",
+   "supports": "Number of AWS accounts, rules and data products",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Gilead Sciences commits to Veeva Vault CRM",
+   "publisher": "Veeva Systems",
+   "url": "https://www.veeva.com/resources/gilead-sciences-commits-to-veeva-vault-crm/",
+   "kind": "press",
+   "date": "2025-09",
+   "supports": "Software for the sales teams",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Gilead Sciences signs five-year DevOps agreement with Cognizant",
+   "publisher": "Pharmaceutical Technology",
+   "url": "https://www.pharmaceutical-technology.com/news/gilead-sciences-cognizant-devops/",
+   "kind": "press",
+   "date": "2026-10",
+   "supports": "Services that Cognizant gives",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Gilead expands Genesis Molecular AI pact",
+   "publisher": "HLTH",
+   "url": "https://hlth.com/insights/news/gilead-expands-genesis-molecular-ai-pact-with-up-to-1-3b-in-milestones",
+   "kind": "press",
+   "date": "2026-12",
+   "supports": "How the GEMS platform works and the five targets",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Gilead and Terray announce a multi-target research collaboration",
+   "publisher": "Gilead Sciences",
+   "url": "https://investors.gilead.com/news/news-details/2024/Gilead-and-Terray-Therapeutics-Announce-Multi-Target-Research-Collaboration-to-Discover-and-Develop-Novel-Small-Molecule-Therapies/default.aspx",
+   "kind": "press",
+   "date": "2024-12",
+   "supports": "Experiments and AI of Terray",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Gilead expands its agreement with Tempus AI",
+   "publisher": "OncoDaily",
+   "url": "https://oncodaily.com/technology/gilead481543",
+   "kind": "press",
+   "date": "2026-04",
+   "supports": "Patient data and the Lens platform",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Discovery of Lenacapavir",
+   "publisher": "Gilead scientists, on PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12557389/",
+   "kind": "paper",
+   "date": "2025",
+   "supports": "How scientists found the medicine; crystal structures",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Prequalified medicine HA810",
+   "publisher": "World Health Organization",
+   "url": "https://extranet.who.int/prequal/medicines/ha810",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Plants that make the lenacapavir tablet",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Gilead Sciences",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gilead_Sciences",
+   "kind": "encyclopedia",
+   "date": "2026-12",
+   "supports": "Head office in Foster City and purchase of the Edmonton site in 2006",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Kite Pharma",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kite_Pharma",
+   "kind": "encyclopedia",
+   "date": "2026-12",
+   "supports": "Plants in El Segundo, Amsterdam and Maryland",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Emerging concepts in HIV pre-exposure prophylaxis: focus on twice-yearly lenacapavir",
+   "publisher": "Drugs in Context, on PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12900279/",
+   "kind": "paper",
+   "date": "2026",
+   "supports": "Independent review of the two large trials and the advice of the WHO",
+   "opened": "2026-12-26"
+  }
+ ],
+ "gaps": [
+  "Gilead does not publish the number, the place or the electricity use of its data centers, and it does not tell how many GPUs it has.",
+  "The facts about the cloud and the data platform come from the automatic transcript of a talk in 2025, and the number of AWS accounts and data products comes from a consultant who worked there.",
+  "The electricity use and the output of single plants are not public.",
+  "The annual report does not print the sales of Yeztugo alone; they are a part of other HIV sales.",
+  "The newest numbers for the time and the success of cell therapy production are from March 2024, and the number of treatment hospitals is from 2022.",
+  "OpenStreetMap does not show the house number of the head office on a building, so the position is that of the large campus building next to the address point."
+ ]
+}

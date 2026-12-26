@@ -1,0 +1,1413 @@
+{
+ "id": "fortinet",
+ "name": "Fortinet",
+ "ticker": "FTNT",
+ "self": [
+  "Fortinet",
+  "U.S. Securities and Exchange Commission",
+  "Fortinet (copy at CIO Influence)"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Fortinet",
+ "asOf": "2026-12-26",
+ "hq": {
+  "name": "Fortinet head office",
+  "city": "Sunnyvale, California",
+  "lat": 37.3758,
+  "lon": -122.0107,
+  "ref": 0,
+  "note": "909 Kifer Road. OpenStreetMap lists the main building with the number 899."
+ },
+ "summary": "Fortinet makes firewalls with its own chips and runs a cloud that checks network traffic for attacks.",
+ "quirk": {
+  "text": "Fortinet says that its sensors counted about 640 billion scans by attackers in 2025. That is more than 20,000 each second, day and night.",
+  "ref": 14
+ },
+ "figures": {
+  "revenue": {
+   "value": 6799600000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "capex": {
+   "value": 364800000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": "Cash paid for property and equipment."
+  },
+  "property-net": {
+   "value": 1619000000,
+   "unit": "USD",
+   "period": "2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": null
+  },
+  "research-development": {
+   "value": 815500000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "employees": {
+   "value": 15109,
+   "unit": "people",
+   "period": "2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": null
+  },
+  "electricity-total": {
+   "value": 52000,
+   "unit": "MWh/year",
+   "period": "2025",
+   "basis": "ours",
+   "ref": 4,
+   "low": 45200,
+   "high": 74100,
+   "sum": [
+    "74133*.61",
+    "74133*.61/.87",
+    "74133"
+   ],
+   "covers": "Only the buildings that Fortinet owns",
+   "how": "Fortinet reports 74,133 MWh of energy, and 61% of it is renewable electricity. Sites with 87% of the floor area use only renewable electricity, so we divided by that share. The high end counts all energy as electricity.",
+   "refs": [
+    4,
+    3
+   ]
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": {
+   "value": 4350000,
+   "unit": "square feet",
+   "period": "2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": "Owned buildings only, about. Rented offices and rented data center space are extra."
+  }
+ },
+ "components": [
+  {
+   "id": "owned-energy",
+   "name": "Energy of owned buildings",
+   "layer": "energy",
+   "what": "Energy that Fortinet used in the buildings that it owns: offices, warehouses and data centers. It rose 27% in one year, mostly because of new data centers in Calgary and Plano.",
+   "how": "The report gives 266,878 gigajoules. We divided by 3.6 to get megawatt-hours. The figure covers all energy, not only electricity, and rented data centers are not in it.",
+   "icon": "transformer",
+   "size": {
+    "value": 74133,
+    "unit": "MWh/year",
+    "measure": "Energy in owned buildings",
+    "asOf": "2025",
+    "basis": "estimate",
+    "ref": 4
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    4,
+    3
+   ]
+  },
+  {
+   "id": "renewable-power",
+   "name": "Renewable power",
+   "layer": "energy",
+   "what": "Electricity from renewable sources for the owned buildings. The other sites are covered with certificates.",
+   "how": "Sites with 87% of the owned floor area used only renewable electricity. The head office and the Sydney site also have their own solar panels.",
+   "icon": "solar",
+   "size": {
+    "value": 61,
+    "unit": "percent",
+    "measure": "Renewable part of all energy in owned buildings",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 9,
+     "unit": "percent",
+     "measure": "Part of the electricity of the Sydney site from its solar panels",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "owned-energy",
+     "why": "is a part of"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "plano-cooling",
+   "name": "New cooling in Plano",
+   "layer": "energy",
+   "what": "New chillers in the data center in Plano, Texas. They cut its water use by 85% in one year.",
+   "how": "The water use fell from 11,007 to 1,653 cubic meters. A larger part of the power now goes to the computers: 53% and no longer 41%.",
+   "check": {
+    "kind": "claim",
+    "text": "Fortinet measures its own water use. This page has no independent source for it."
+   },
+   "icon": "tank",
+   "size": {
+    "value": 1653,
+    "unit": "cubic meters/year",
+    "measure": "Water use of the data center after the change",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Plano, Texas",
+     "lat": 33.0137,
+     "lon": -96.6925,
+     "kind": "data center"
+    }
+   ],
+   "links": [
+    {
+     "to": "owned-data-centers",
+     "why": "cools one of the"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "pops",
+   "name": "Points of presence",
+   "layer": "network",
+   "what": "Places around the world where customers enter the Fortinet cloud. A near entry point keeps the delay low.",
+   "how": "Some run in Fortinet locations. Others run with providers such as Google Cloud, AWS and Digital Realty. The guide for customers marks each location as Fortinet cloud or public cloud.",
+   "check": {
+    "kind": "differs",
+    "text": "Fortinet says more than 190. The company Jazz counts 99 security locations in the Fortinet guide, 30 of them with Fortinet. The two may not count the same thing.",
+    "ref": 22
+   },
+   "icon": "globe",
+   "size": {
+    "value": 190,
+    "unit": "sites",
+    "measure": "Points of presence, more than",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "fortisase",
+     "why": "bring users to"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    9,
+    10,
+    22
+   ]
+  },
+  {
+   "id": "fortiguard-network",
+   "name": "FortiGuard update network",
+   "layer": "network",
+   "what": "Servers that send new protection rules to the firewalls of customers. All of them answer at one internet address.",
+   "how": "This method is called anycast: the network leads each firewall to a good server. A firewall asks for updates at least once each hour, and some models ask every 10 minutes.",
+   "icon": "satellite",
+   "size": {
+    "value": 60,
+    "unit": "minutes",
+    "measure": "Longest time between two automatic update checks",
+    "asOf": "2021",
+    "basis": "reported",
+    "ref": 18
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "fortigate",
+     "why": "updates"
+    }
+   ],
+   "status": null,
+   "refs": [
+    17,
+    18
+   ]
+  },
+  {
+   "id": "supply-chain",
+   "name": "Hardware from Taiwan",
+   "layer": "network",
+   "what": "Other companies build the machines, for example Accton, IBASE, Micro-Star, Senao and Wistron. Most of this work happens in Taiwan.",
+   "how": "Finished machines go to warehouses in California and the Netherlands or to a partner in Taoyuan City. There, people test and pack them.",
+   "icon": "pallet",
+   "size": {
+    "value": 87,
+    "unit": "percent",
+    "measure": "Part of the hardware made in Taiwan, about",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 810600000,
+     "unit": "USD",
+     "measure": "Firm orders to manufacturers and suppliers",
+     "asOf": "2025-12-31",
+     "basis": "reported",
+     "ref": 0
+    }
+   ],
+   "places": [
+    {
+     "name": "Taoyuan City, Taiwan",
+     "lat": 24.993,
+     "lon": 121.301,
+     "kind": "warehouse"
+    }
+   ],
+   "links": [
+    {
+     "to": "fortigate",
+     "why": "builds"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "sunnyvale",
+   "name": "Sunnyvale head office",
+   "layer": "sites",
+   "what": "The head office in Silicon Valley, on 21 acres of land. Solar panels stand on the parking garage and the campus.",
+   "how": "The building has a LEED Gold certificate and Fortinet says that it uses 30% less energy than a standard building.",
+   "check": {
+    "kind": "claim",
+    "text": "The energy saving is a statement of Fortinet. This page has no independent source for it."
+   },
+   "icon": "building",
+   "size": {
+    "value": 395000,
+    "unit": "square feet",
+    "measure": "Floor area, about",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Sunnyvale, California",
+     "lat": 37.3758,
+     "lon": -122.0107,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "burnaby",
+   "name": "Burnaby campus",
+   "layer": "sites",
+   "what": "Five buildings near Vancouver with more than 1,800 employees. A large part of the research and development of Fortinet is in Canada.",
+   "how": "In November 2026 the site got the name Fortinet Cyber Campus. FortiSASE also has an entry point in the city.",
+   "icon": "building",
+   "size": {
+    "value": 700000,
+    "unit": "square feet",
+    "measure": "Floor area",
+    "asOf": "2026-11",
+    "basis": "reported",
+    "ref": 19
+   },
+   "more": [
+    {
+     "value": 200000000,
+     "unit": "USD",
+     "measure": "Investment, says the company",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 19
+    }
+   ],
+   "places": [
+    {
+     "name": "Burnaby, Canada",
+     "lat": 49.2434,
+     "lon": -122.9725,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    19,
+    10,
+    0
+   ]
+  },
+  {
+   "id": "calgary",
+   "name": "Calgary hub",
+   "layer": "sites",
+   "what": "An eight-story building that Fortinet bought in September 2024. It holds a cloud entry point, a training center and rooms to show products.",
+   "how": null,
+   "icon": "building",
+   "size": {
+    "value": 122000,
+    "unit": "square feet",
+    "measure": "Floor area",
+    "asOf": "2026-09",
+    "basis": "reported",
+    "ref": 20
+   },
+   "more": [
+    {
+     "value": 30000000,
+     "unit": "USD",
+     "measure": "Investment",
+     "asOf": "2026-09",
+     "basis": "reported",
+     "ref": 20
+    }
+   ],
+   "places": [
+    {
+     "name": "Calgary, Canada",
+     "lat": 51.0456,
+     "lon": -114.0575,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "pops",
+     "why": "houses one of the"
+    }
+   ],
+   "status": null,
+   "refs": [
+    20
+   ]
+  },
+  {
+   "id": "owned-data-centers",
+   "name": "Own data centers",
+   "layer": "sites",
+   "what": "Data centers that Fortinet owns. A company release of 2025 names seven cities in the United States, Germany, Australia and Spain.",
+   "how": "They hold computers, storage and backup systems for the cloud services. Fortinet also rents space in the data centers of others.",
+   "icon": "datahall",
+   "size": {
+    "value": 7,
+    "unit": "cities",
+    "measure": "Cities with an own data center in the release",
+    "asOf": "2025-08",
+    "basis": "reported",
+    "ref": 9
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Atlanta, Georgia",
+     "lat": 33.7545,
+     "lon": -84.3898,
+     "kind": "data center"
+    },
+    {
+     "name": "Chicago, Illinois",
+     "lat": 41.8756,
+     "lon": -87.6244,
+     "kind": "data center"
+    },
+    {
+     "name": "New York, New York",
+     "lat": 40.7127,
+     "lon": -74.006,
+     "kind": "data center"
+    },
+    {
+     "name": "Plano, Texas",
+     "lat": 33.0137,
+     "lon": -96.6925,
+     "kind": "data center"
+    },
+    {
+     "name": "Frankfurt, Germany",
+     "lat": 50.1106,
+     "lon": 8.6821,
+     "kind": "data center"
+    },
+    {
+     "name": "Sydney, Australia",
+     "lat": -33.8698,
+     "lon": 151.2083,
+     "kind": "data center"
+    },
+    {
+     "name": "Torija, Spain",
+     "lat": 40.7507,
+     "lon": -3.0292,
+     "kind": "data center"
+    }
+   ],
+   "links": [
+    {
+     "to": "owned-energy",
+     "why": "use"
+    }
+   ],
+   "status": null,
+   "refs": [
+    9,
+    0,
+    3
+   ]
+  },
+  {
+   "id": "spain-data-center",
+   "name": "Data center near Madrid",
+   "layer": "sites",
+   "what": "A data center in Spain with solar panels on site. It cools the computers with outside air that stays separate from the inside air.",
+   "how": "Fortinet says that for each unit of energy for the computers, the building uses only 0.2 units for cooling and other needs. The report also tells of a site in Torija that collects rainwater and heats water with the sun.",
+   "check": {
+    "kind": "claim",
+    "text": "Fortinet measures its own data center. This page has no independent source for it."
+   },
+   "icon": "datahall",
+   "size": {
+    "value": 1.2,
+    "unit": "PUE",
+    "measure": "Total energy divided by the energy of the computers",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "warehouses",
+   "name": "Own warehouses",
+   "layer": "sites",
+   "what": "Warehouses in Union City, California, and Almere, the Netherlands. Machines for customers wait there.",
+   "how": "The European warehouse shortens the way to customers in Europe.",
+   "icon": "pallet",
+   "size": {
+    "value": 129000,
+    "unit": "square feet",
+    "measure": "Almere warehouse, from 12,000 square meters",
+    "asOf": "2025",
+    "basis": "estimate",
+    "ref": 3
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Union City, California",
+     "lat": 37.5873,
+     "lon": -122.0215,
+     "kind": "warehouse"
+    },
+    {
+     "name": "Almere, Netherlands",
+     "lat": 52.4418,
+     "lon": 5.2093,
+     "kind": "warehouse"
+    }
+   ],
+   "links": [
+    {
+     "to": "supply-chain",
+     "why": "receive machines from"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    0
+   ]
+  },
+  {
+   "id": "sp5",
+   "name": "FortiSP5 chip",
+   "layer": "hardware",
+   "what": "A chip that Fortinet designed for small and medium firewalls. It joins normal processor cores with special circuits for network traffic and security.",
+   "how": "Fortinet says that it uses 88% less power than a standard processor. The Register notes that the comparison is with small processors, not with server processors.",
+   "check": {
+    "kind": "claim",
+    "text": "The Register says that Fortinet compares the chip with small Intel processors. We know of no independent test."
+   },
+   "icon": "chip",
+   "size": {
+    "value": 7,
+    "unit": "nanometers",
+    "measure": "Chip process",
+    "asOf": "2023-02",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 40,
+     "unit": "Gbps",
+     "measure": "Highest speed of its network part",
+     "asOf": "2026-07",
+     "basis": "reported",
+     "ref": 7
+    },
+    {
+     "value": 2.5,
+     "unit": "Gbps",
+     "measure": "Encrypted traffic that it can open and check",
+     "asOf": "2023-02",
+     "basis": "reported",
+     "ref": 5
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "fortigate",
+     "why": "drives small models of"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5,
+    6,
+    3
+   ]
+  },
+  {
+   "id": "np7",
+   "name": "NP7 network processor",
+   "layer": "hardware",
+   "what": "A special chip that moves network packets, so the main processor does not have to do it.",
+   "how": "The main processor allows a new connection first. After that, the NP7 handles the packets, the encryption and part of the defense against floods of traffic.",
+   "icon": "chip",
+   "size": {
+    "value": 200,
+    "unit": "Gbps",
+    "measure": "Highest speed of one chip",
+    "asOf": "2026-07",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "fg-3800g",
+     "why": "moves packets in"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    0
+   ]
+  },
+  {
+   "id": "cp10",
+   "name": "CP10 content processor",
+   "layer": "hardware",
+   "what": "A special chip that searches the content of traffic for the patterns of attacks.",
+   "how": "Fortinet says that it is twice as fast as the older CP9 and can hold six times as many rules.",
+   "check": {
+    "kind": "claim",
+    "text": "Fortinet compares the chip with its own older chip. We know of no independent test."
+   },
+   "icon": "chip",
+   "size": {
+    "value": 20,
+    "unit": "Gbps",
+    "measure": "Speed of pattern search",
+    "asOf": "2026-07",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "fg-3800g",
+     "why": "checks traffic in"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "fg-3800g",
+   "name": "FortiGate 3800G",
+   "layer": "hardware",
+   "what": "A large firewall for data centers. It has the height of three units in a rack and ports with 400 gigabits per second.",
+   "how": "The highest speed is for simple rules. With all checks against attacks, the machine handles 200 Gbps.",
+   "check": {
+    "kind": "claim",
+    "text": "The speeds come from the data sheet of Fortinet. We know of no independent test."
+   },
+   "icon": "server",
+   "size": {
+    "value": 795,
+    "unit": "Gbps",
+    "measure": "Highest firewall speed",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [
+    {
+     "value": 1496,
+     "unit": "watts",
+     "measure": "Average power",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 8
+    },
+    {
+     "value": 200000000,
+     "unit": "connections",
+     "measure": "Open connections at the same time",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 8
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "fortios",
+     "why": "runs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    8,
+    3
+   ]
+  },
+  {
+   "id": "fg-4800f",
+   "name": "FortiGate 4800F",
+   "layer": "hardware",
+   "what": "One of the largest firewalls of the company. It holds 32 special Fortinet chips: 16 for moving packets and 16 for checking content.",
+   "how": "A switch inside the machine connects all ports with all network chips.",
+   "icon": "server",
+   "size": {
+    "value": 32,
+    "unit": "chips",
+    "measure": "NP7 and CP9 chips in one machine, 16 of each",
+    "asOf": "2026-07",
+    "basis": "estimate",
+    "ref": 7
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "fortios",
+     "why": "runs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7
+   ]
+  },
+  {
+   "id": "fortios",
+   "name": "FortiOS",
+   "layer": "platform",
+   "what": "The operating system of the firewalls. The same software runs in machines, in virtual machines and in the Fortinet cloud.",
+   "how": "It joins network functions and security functions. The newest versions also have encryption methods that a future quantum computer should not break.",
+   "icon": "gear",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "sp5",
+     "why": "uses the circuits of"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "fortistack",
+   "name": "FortiStack and FortiCloud",
+   "layer": "platform",
+   "what": "The private cloud of Fortinet. FortiStack is the base of software and machines, and FortiCloud offers services on top of it.",
+   "how": "Fortinet builds this cloud itself, but it also uses AWS, Microsoft Azure and Google Cloud.",
+   "icon": "cloud",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "owned-data-centers",
+     "why": "runs in"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    9
+   ]
+  },
+  {
+   "id": "fortigate-vm",
+   "name": "FortiGate as software",
+   "layer": "platform",
+   "what": "The firewall as a virtual machine for public and private clouds.",
+   "how": "It can also run on an NVIDIA BlueField-3 card inside a server. Then the main processor of the server has more time for its own work.",
+   "icon": "container",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "fortios",
+     "why": "runs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    11,
+    0
+   ]
+  },
+  {
+   "id": "threat-data",
+   "name": "Attack data from sensors",
+   "layer": "data",
+   "what": "Reports from millions of sensors at customers around the world. FortiGuard Labs, the research team of Fortinet, looks for new attacks in this data.",
+   "how": "AI helps to find patterns. The results become new rules for the firewalls.",
+   "check": {
+    "kind": "claim",
+    "text": "Fortinet counts with its own sensors. This page has no independent source for it."
+   },
+   "icon": "chart",
+   "size": {
+    "value": 640000000000,
+    "unit": "events/year",
+    "measure": "Scans by attackers that sensors counted, about",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 14
+   },
+   "more": [
+    {
+     "value": 121990000000,
+     "unit": "events/year",
+     "measure": "Attempts to use a known weakness",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 14
+    },
+    {
+     "value": 67650000000,
+     "unit": "events/year",
+     "measure": "Attempts to guess a password",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 14
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "fortiguard-network",
+     "why": "feeds"
+    }
+   ],
+   "status": null,
+   "refs": [
+    14,
+    0
+   ]
+  },
+  {
+   "id": "fortianalyzer",
+   "name": "FortiAnalyzer log store",
+   "layer": "data",
+   "what": "A machine or a program that collects the logs of all Fortinet products of one customer. A log is a list of events with time and place.",
+   "how": "People and AI search in the logs for signs of an attack. The largest model has 384 TB of hard disks and 60 TB of flash storage.",
+   "check": {
+    "kind": "claim",
+    "text": "The speeds come from the data sheet of Fortinet. This page has no independent source for it."
+   },
+   "icon": "database",
+   "size": {
+    "value": 8300,
+    "unit": "GB/day",
+    "measure": "New logs each day, largest model",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 16
+   },
+   "more": [
+    {
+     "value": 100000,
+     "unit": "logs/second",
+     "measure": "Logs that it can take and analyze without a break",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 16
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "fortigate",
+     "why": "stores logs of"
+    }
+   ],
+   "status": null,
+   "refs": [
+    16,
+    0
+   ]
+  },
+  {
+   "id": "fortisiem",
+   "name": "FortiSIEM event database",
+   "layer": "data",
+   "what": "A system that puts security events from many products together. It stores them in ClickHouse, an open database for fast questions over many rows.",
+   "how": "Fortinet says that one server handles 20,000 events each second. A cluster of 38 servers handles one million and keeps copies of the data.",
+   "check": {
+    "kind": "claim",
+    "text": "Fortinet gives these numbers for its own design. This page has no independent source for it."
+   },
+   "icon": "database",
+   "size": {
+    "value": 1000000,
+    "unit": "events/second",
+    "measure": "Events with 38 servers",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 15
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    15,
+    0
+   ]
+  },
+  {
+   "id": "fortigate",
+   "name": "FortiGate firewall",
+   "layer": "product",
+   "what": "The main product. It stands between a network and the internet and blocks traffic that is not allowed.",
+   "how": "Small models fit in a shop, and large models protect data centers. It can also open encrypted traffic, look for attacks and close it again.",
+   "check": {
+    "kind": "confirmed",
+    "text": "In a test of NSS Labs in 2025, a FortiGate-200G got 79.24% for protection, and 99.24% after an update of its rules.",
+    "ref": 23
+   },
+   "icon": "shield",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "fortios",
+     "why": "runs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    7,
+    23
+   ]
+  },
+  {
+   "id": "fortisase",
+   "name": "FortiSASE",
+   "layer": "product",
+   "what": "A firewall service from the cloud for people who work outside the office. Their traffic goes through a near point of presence and is checked there.",
+   "how": "A customer can also run the same service in its own data center. The public list of locations marks some as Fortinet cloud and more as public cloud.",
+   "icon": "cloud",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "fortistack",
+     "why": "runs on"
+    }
+   ],
+   "status": {
+    "url": "https://status.fortisase.com/api/v2/summary.json",
+    "format": "json",
+    "covers": "FortiSASE only",
+    "cors": true
+   },
+   "refs": [
+    0,
+    10,
+    21
+   ]
+  },
+  {
+   "id": "security-fabric",
+   "name": "Security Fabric",
+   "layer": "product",
+   "what": "The name for the whole family of products that work together: firewalls, switches, Wi-Fi, programs for laptops and tools for security teams.",
+   "how": "The products share data, so one alarm can start an action in another product.",
+   "icon": "lock",
+   "size": {
+    "value": 50,
+    "unit": "products",
+    "measure": "Products in the platform, more than",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "fortigate",
+     "why": "has as its center"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "fortiai",
+   "name": "FortiAI",
+   "layer": "product",
+   "what": "AI help for network and security teams. A person can ask questions about logs and alarms in normal language.",
+   "how": "Other parts control which AI tools employees use and protect the AI models of a customer.",
+   "icon": "chat",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "fortianalyzer",
+     "why": "answers questions about"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    16
+   ]
+  },
+  {
+   "id": "training",
+   "name": "Training Institute",
+   "layer": "product",
+   "what": "Courses and exams about network security. The goal was to train one million people from 2022 to 2026.",
+   "how": null,
+   "icon": "video",
+   "size": {
+    "value": 914810,
+    "unit": "people",
+    "measure": "People trained since the start of 2022",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 2000000,
+     "unit": "certificates",
+     "measure": "Certificates since the start, about",
+     "asOf": "2025-12-31",
+     "basis": "reported",
+     "ref": 0
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    4,
+    0
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "broadcom",
+   "kind": "buys",
+   "what": "Network and wireless chips",
+   "asOf": "2025-12-31",
+   "ref": 0
+  },
+  {
+   "to": "marvell",
+   "kind": "buys",
+   "what": "Network and wireless chips",
+   "asOf": "2025-12-31",
+   "ref": 0
+  },
+  {
+   "to": "qualcomm",
+   "kind": "buys",
+   "what": "Network and wireless chips",
+   "asOf": "2025-12-31",
+   "ref": 0
+  },
+  {
+   "to": "intel",
+   "kind": "buys",
+   "what": "Processors, network chips and memory",
+   "asOf": "2025-12-31",
+   "ref": 0
+  },
+  {
+   "to": "amd",
+   "kind": "buys",
+   "what": "Processors",
+   "asOf": "2025-12-31",
+   "ref": 0
+  },
+  {
+   "to": "micron",
+   "kind": "buys",
+   "what": "Memory",
+   "asOf": "2025-12-31",
+   "ref": 0
+  },
+  {
+   "to": "TSMC",
+   "kind": "buys",
+   "what": "Fortinet chips, through contract manufacturers",
+   "asOf": "2025-12-31",
+   "ref": 0
+  },
+  {
+   "to": "Wistron",
+   "kind": "buys",
+   "what": "Finished machines",
+   "asOf": "2025-12-31",
+   "ref": 0
+  },
+  {
+   "to": "nvidia",
+   "kind": "builds-with",
+   "what": "Firewall on a BlueField-3 card",
+   "asOf": "2025-12",
+   "ref": 11
+  },
+  {
+   "to": "arista",
+   "kind": "builds-with",
+   "what": "Network and security design for AI data centers",
+   "asOf": "2025-12",
+   "ref": 12
+  },
+  {
+   "to": "crowdstrike",
+   "kind": "builds-with",
+   "what": "Laptop protection and firewall that share signals",
+   "asOf": "2024-10",
+   "ref": 13
+  },
+  {
+   "to": "alphabet",
+   "kind": "runs-on",
+   "what": "Points of presence in Google Cloud",
+   "asOf": "2025-08",
+   "ref": 9
+  },
+  {
+   "to": "amazon",
+   "kind": "runs-on",
+   "what": "Points of presence in AWS",
+   "asOf": "2025-08",
+   "ref": 9
+  },
+  {
+   "to": "microsoft",
+   "kind": "runs-on",
+   "what": "Products in the Azure cloud",
+   "asOf": "2025-12-31",
+   "ref": 0
+  }
+ ],
+ "refs": [
+  {
+   "title": "Form 10-K, fiscal year 2025 (copy at StockLight)",
+   "publisher": "Fortinet",
+   "url": "https://stocklight.com/stocks/us/nasdaq-ftnt/fortinet/annual-reports/nasdaq-ftnt-2026-10K-26673686.pdf",
+   "kind": "filing",
+   "date": "2026-02",
+   "supports": "Head office address, revenue, employees, owned floor area, suppliers, chips, cloud and purchase commitments",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Fortinet, way 35603605",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/35603605",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the main building",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Company facts from 10-K and 10-Q filings, CIK 0001262039",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",
+   "kind": "filing",
+   "date": "2026-10",
+   "supports": "Revenue, capital spending, research spending and net property of 2025",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "2025 Sustainability Report",
+   "publisher": "Fortinet",
+   "url": "https://www.fortinet.com/content/dam/fortinet/assets/reports/fortinet-2025-sustainability-report.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Energy, renewable power, buildings, data centers, water and product efficiency",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "2025 Sustainability Report: performance data",
+   "publisher": "Fortinet",
+   "url": "https://www.fortinet.com/content/dam/fortinet/assets/reports/fortinet-2025-sustainability-report-2025-performance-data.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Energy, emissions, employees and trained people by year",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "FortiSP5 chip",
+   "publisher": "Fortinet",
+   "url": "https://www.fortinet.com/corporate/about-us/newsroom/press-releases/2023/fortinet-unveils-new-asic-accelerate-networking-security-convergence-across-network-edges",
+   "kind": "press",
+   "date": "2023-02",
+   "supports": "7-nanometer chip, speed and power",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "FortiSP5 and the processors it is compared with",
+   "publisher": "The Register",
+   "url": "https://www.theregister.com/2023/02/07/fortinet_sp5_asic/",
+   "kind": "press",
+   "date": "2023-02",
+   "supports": "Independent look at the FortiSP5 numbers",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Hardware Acceleration Guide, FortiOS 8.0.1",
+   "publisher": "Fortinet",
+   "url": "https://fortinetweb.s3.amazonaws.com/docs.fortinet.com/v2/attachments/93c76e7f-9fe9-11f1-8c5a-8e4c95ff11ac/fortios-hardware-acceleration-801.pdf",
+   "kind": "docs",
+   "date": "2026-07",
+   "supports": "Network processors, content processors and the inside of the large firewalls",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "FortiGate 3800G data sheet",
+   "publisher": "Fortinet",
+   "url": "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/pdf/fortigate-3800g-series.pdf",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Speed, connections, power and size",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "FortiCloud expansion",
+   "publisher": "Fortinet",
+   "url": "https://www.fortinet.com/corporate/about-us/newsroom/press-releases/2025/fortinet-expands-forticloud-with-identity-secure-storage-and-communication-services",
+   "kind": "press",
+   "date": "2025-08",
+   "supports": "Cities of company-owned data centers; Google Cloud, AWS and Digital Realty as hosts",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "FortiSASE reference guide: global data centers",
+   "publisher": "Fortinet",
+   "url": "https://docs.fortinet.com/document/fortisase/latest/reference-guide/663044/global-data-centers",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "List of FortiSASE locations, own cloud and public cloud",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "FortiGate VM on NVIDIA BlueField-3",
+   "publisher": "Fortinet",
+   "url": "https://www.fortinet.com/corporate/about-us/newsroom/press-releases/2025/fortinet-delivers-isolated-infrastructure-acceleration-for-the-ai-factory-with-nvidia",
+   "kind": "press",
+   "date": "2025-12",
+   "supports": "Virtual firewall on a data processing unit",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Secure AI data center solution with Arista Networks",
+   "publisher": "Fortinet",
+   "url": "https://www.fortinet.com/corporate/about-us/newsroom/press-releases/2025/fortinet-and-arista-networks-announce-joint-secure-ai-data-center-solution",
+   "kind": "press",
+   "date": "2025-12",
+   "supports": "Joint design for AI data centers",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Protection from endpoint to firewall",
+   "publisher": "CrowdStrike",
+   "url": "https://www.crowdstrike.com/en-us/press-releases/crowdstrike-fortinet-partnership-unifies-endpoint-and-firewall-protection/",
+   "kind": "press",
+   "date": "2024-10",
+   "supports": "Falcon and FortiGate work together",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "2026 Global Threat Landscape Report",
+   "publisher": "Fortinet (copy at CIO Influence)",
+   "url": "https://resources.cioinfluence.com/whitepaper/CIO-Fortinet-2026-fortinet-global-threat-landscape-report-26-Q2-EN-SO.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Attack counts of 2025 from Fortinet sensors",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "FortiSIEM reference architecture with ClickHouse",
+   "publisher": "Fortinet",
+   "url": "https://docs.fortinet.com/document/fortisiem/7.5.1/fortisiem-reference-architecture-using-clickhouse/594194/scalable-architecture",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Events per second by number of servers",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "FortiAnalyzer data sheet",
+   "publisher": "Fortinet",
+   "url": "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/fortianalyzer.pdf",
+   "kind": "docs",
+   "date": "2025",
+   "supports": "Logs per day and storage of each model",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "FortiGuard anycast",
+   "publisher": "Fortinet",
+   "url": "https://docs.fortinet.com/document/fortigate/7.0.3/administration-guide/734277/fortiguard-anycast-and-third-party-ssl-validation",
+   "kind": "docs",
+   "date": "2021",
+   "supports": "One address for the update servers",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Automatic update schedule of FortiOS 7.0",
+   "publisher": "Fortinet",
+   "url": "https://docs.fortinet.com/document/fortigate/7.0.0/new-features/745274/add-option-to-automatically-update-schedule-frequency",
+   "kind": "docs",
+   "date": "2021",
+   "supports": "How often a firewall asks for updates",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "New name for the Burnaby campus",
+   "publisher": "Freshet News",
+   "url": "https://www.freshetnews.ca/cybersecurity-firm-says-new-name-shows-commitment-to-burnaby/",
+   "kind": "press",
+   "date": "2026-12",
+   "supports": "Size, cost and employees of the campus",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Calgary Cybersecurity Innovation Hub",
+   "publisher": "T-Net",
+   "url": "https://www.bctechnology.com/news/2026/9/24/Fortinet-Unveils-New-Calgary-Cybersecurity-Innovation-Hub.cfm?id=50934",
+   "kind": "press",
+   "date": "2026-09",
+   "supports": "Size, cost and use of the Calgary building",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "FortiSASE status",
+   "publisher": "Fortinet",
+   "url": "https://status.fortisase.com/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Public status page of FortiSASE",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "SASE vendors compared 2026: what each covers on laptops",
+   "publisher": "Jazz",
+   "url": "https://jazz.security/dlp-explained/dlp-basics/sase-vendors-compared/",
+   "kind": "blog",
+   "date": "2026-12-11",
+   "supports": "Count of security locations in the FortiSASE reference guide",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "CyberRatings.org and NSS Labs Announce Follow-On Enterprise Firewall Results",
+   "publisher": "CyberRatings.org",
+   "url": "https://finance.yahoo.com/news/cyberratings-org-nss-labs-announce-110000510.html",
+   "kind": "report",
+   "date": "2025-11-25",
+   "supports": "Test results of the FortiGate-200G and the PA-1410, before and after an update",
+   "opened": "2026-12-26"
+  }
+ ],
+ "gaps": [
+  "Fortinet gives the energy of its owned buildings but not the electricity alone. The figure here is our estimate.",
+  "It does not publish the size, the power or the number of servers of its data centers.",
+  "The energy and the space of rented data centers are not in the figures.",
+  "The number of FortiGate machines in use is not in the reports that we read.",
+  "The company says that its chips are much faster than normal processors. These comparisons are its own, and one press article notes that they use small processors.",
+  "The report names a data center near Madrid and one in Torija. We cannot tell if they are the same building."
+ ],
+ "status": null
+}

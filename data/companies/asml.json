@@ -1,0 +1,1571 @@
+{
+ "id": "asml",
+ "name": "ASML",
+ "ticker": "ASML",
+ "self": [
+  "ASML",
+  "U.S. Securities and Exchange Commission",
+  "2slides",
+  "BWD Strategic",
+  "ASML, for the PrimaVera project"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/ASML_Holding",
+ "asOf": "2026-12-26",
+ "hq": {
+  "name": "ASML head office",
+  "city": "Veldhoven, Netherlands",
+  "lat": 51.4045,
+  "lon": 5.417,
+  "ref": 1,
+  "note": "De Run 6501, building 8. The position comes from OpenStreetMap, way 278780254."
+ },
+ "summary": "ASML makes the machines that print the patterns of chips onto wafers with light, and it is the only maker of machines for extreme ultraviolet light.",
+ "quirk": {
+  "text": "An ASML machine makes its light with drops of molten tin. It fires 50,000 drops each second, and a laser hits each of them twice while it flies.",
+  "ref": 10
+ },
+ "figures": {
+  "revenue": {
+   "value": 36913000000,
+   "unit": "USD/year",
+   "period": "2025, ended 2025-12-31",
+   "basis": "estimate",
+   "ref": 2,
+   "note": "Net sales of 32,667.3 million euros, converted at 1.1300 dollars for one euro, the average rate of 2025 of the European Central Bank."
+  },
+  "capex": {
+   "value": 1778000000,
+   "unit": "USD/year",
+   "period": "2025, ended 2025-12-31",
+   "basis": "estimate",
+   "ref": 2,
+   "note": "Payments of 1,573.6 million euros for property, plant and equipment, converted at 1.1300 dollars for one euro, the average rate of 2025 of the European Central Bank."
+  },
+  "property-net": {
+   "value": 9275000000,
+   "unit": "USD",
+   "period": "2025-12-31, end of 2025",
+   "basis": "estimate",
+   "ref": 2,
+   "note": "7,893.8 million euros, converted at 1.1750 dollars for one euro, the rate of the European Central Bank on 31 December 2025."
+  },
+  "research-development": {
+   "value": 5310000000,
+   "unit": "USD/year",
+   "period": "2025, ended 2025-12-31",
+   "basis": "estimate",
+   "ref": 2,
+   "note": "4,698.8 million euros, converted at 1.1300 dollars for one euro, the average rate of 2025 of the European Central Bank."
+  },
+  "employees": {
+   "value": 44209,
+   "unit": "people",
+   "period": "2025-12-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": "The annual report also gives 44,175 people as the headcount."
+  },
+  "electricity-total": {
+   "value": 530998,
+   "unit": "MWh/year",
+   "period": "2025",
+   "basis": "estimate",
+   "ref": 7,
+   "note": "Too high by a small amount: bought electricity, heat, steam and cooling (525,147 + 3,251 MWh) plus own renewable energy (2,600 MWh). ASML does not print electricity alone."
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": null
+ },
+ "components": [
+  {
+   "id": "bought-energy",
+   "name": "Bought electricity and heat",
+   "layer": "energy",
+   "what": "Electricity, heat, steam and cooling that ASML bought in one year for its own factories and offices.",
+   "how": "The report gives these four together and does not split them. At the end of 2025, ASML covered all its electricity with renewable power. A part of this are certificates that prove that somebody made this power.",
+   "icon": "transformer",
+   "size": {
+    "value": 528398,
+    "unit": "MWh/year",
+    "measure": "Bought electricity, heat, steam and cooling",
+    "asOf": "2025",
+    "basis": "estimate",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 525147,
+     "unit": "MWh/year",
+     "measure": "Part from renewable sources",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 7
+    },
+    {
+     "value": 3251,
+     "unit": "MWh/year",
+     "measure": "Part from fossil sources",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 7
+    },
+    {
+     "value": 639585,
+     "unit": "MWh/year",
+     "measure": "All energy with fuel and own power",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 7
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "veldhoven-campus",
+     "why": "feeds factories and offices"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6,
+    7
+   ]
+  },
+  {
+   "id": "natural-gas",
+   "name": "Natural gas",
+   "layer": "energy",
+   "what": "Gas that ASML burns at its own sites. It is almost all of the fuel that the company uses.",
+   "how": "Heat pumps and renovated offices in Veldhoven are among the largest projects to save energy. ASML spent 126 million euros on its energy savings plan in 2025.",
+   "icon": "generator",
+   "size": {
+    "value": 108549,
+    "unit": "MWh/year",
+    "measure": "Energy from natural gas",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "veldhoven-campus",
+     "why": "heats buildings there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    6
+   ]
+  },
+  {
+   "id": "own-renewables",
+   "name": "Own renewable power",
+   "layer": "energy",
+   "what": "Power that ASML makes at its own sites. New solar panels in San Diego are one of the projects.",
+   "how": null,
+   "icon": "solar",
+   "size": {
+    "value": 2600,
+    "unit": "MWh/year",
+    "measure": "Renewable energy made by ASML",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 760,
+     "unit": "MWh/year",
+     "measure": "The same, one year before",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 7
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "san-diego",
+     "why": "panels stand at this site"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    6
+   ]
+  },
+  {
+   "id": "support-network",
+   "name": "Customer support network",
+   "layer": "network",
+   "what": "Engineers who install, repair and improve machines in chip factories around the world, day and night.",
+   "how": "ASML says that a stopped machine can cost a customer thousands of euros each minute. The engineers use diagnosis software to find a problem before the machine stops.",
+   "check": {
+    "kind": "claim",
+    "text": "The cost of a stop is a statement of ASML. This page has no independent source for it."
+   },
+   "icon": "headset",
+   "size": {
+    "value": 10000,
+    "unit": "people",
+    "measure": "Customer support employees, about",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 23
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "machine-data",
+     "why": "uses it to find faults"
+    },
+    {
+     "to": "spare-parts",
+     "why": "brings parts to the machines"
+    }
+   ],
+   "status": null,
+   "refs": [
+    23
+   ]
+  },
+  {
+   "id": "spare-parts",
+   "name": "Spare parts network",
+   "layer": "network",
+   "what": "Stores of spare parts close to the machines of the customers.",
+   "how": "ASML also repairs and uses parts again that come back from customers and from its own factory.",
+   "check": {
+    "kind": "claim",
+    "text": "ASML measures its own service. This page has no independent source for it."
+   },
+   "icon": "pallet",
+   "size": {
+    "value": 99,
+    "unit": "%",
+    "measure": "Part requests filled within 24 hours, more than",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 23
+   },
+   "more": [
+    {
+     "value": 90,
+     "unit": "%",
+     "measure": "Returned parts that are used again",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    23,
+    3
+   ]
+  },
+  {
+   "id": "supply-chain",
+   "name": "Supplier network",
+   "layer": "network",
+   "what": "Companies that make most of the parts and modules of the machines. ASML then assembles and tests them.",
+   "how": "Many parts come from only one company, because they are so special.",
+   "icon": "truck",
+   "size": {
+    "value": 5100,
+    "unit": "suppliers",
+    "measure": "All suppliers",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 900,
+     "unit": "suppliers",
+     "measure": "Suppliers of parts for the machines, about",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 45590000000,
+     "unit": "USD",
+     "measure": "Machines that customers ordered and wait for (38.8 billion euros, converted)",
+     "asOf": "2025-12-31",
+     "basis": "estimate",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "veldhoven-campus",
+     "why": "sends parts and modules"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "veldhoven-campus",
+   "name": "Veldhoven campus",
+   "layer": "sites",
+   "what": "The head office, with development and factories, near Eindhoven in the Netherlands.",
+   "how": "Waste heat from the site warms buildings again. The site also makes hydrogen from water with clean power.",
+   "icon": "factory",
+   "size": {
+    "value": 23707,
+    "unit": "people",
+    "measure": "Employees in the whole Netherlands",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Veldhoven, Netherlands",
+     "lat": 51.4045,
+     "lon": 5.417,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "euv-machines",
+     "why": "develops and builds them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    0,
+    3,
+    6
+   ]
+  },
+  {
+   "id": "eindhoven-campus",
+   "name": "New campus in Eindhoven",
+   "layer": "sites",
+   "what": "A second large site near Veldhoven. Building started in September 2026.",
+   "how": "A \"flow factory\" is planned: the machines move through the building in fixed steps, as in a car or aircraft factory. The first part must be ready by 2029.",
+   "icon": "building",
+   "size": {
+    "value": 3767369,
+    "unit": "square feet",
+    "measure": "Planned floor area, all phases (350,000 square meters, converted)",
+    "asOf": "2026-09",
+    "basis": "estimate",
+    "ref": 26
+   },
+   "more": [
+    {
+     "value": 20000,
+     "unit": "people",
+     "measure": "Workplaces at the end, up to",
+     "asOf": "2026-09",
+     "basis": "reported",
+     "ref": 26
+    }
+   ],
+   "places": [
+    {
+     "name": "Eindhoven, Netherlands",
+     "lat": 51.4416,
+     "lon": 5.4697,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "veldhoven-campus",
+     "why": "adds space to it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    26
+   ]
+  },
+  {
+   "id": "san-diego",
+   "name": "San Diego light source site",
+   "layer": "sites",
+   "what": "The home of Cymer. ASML bought this maker of light sources in 2013 to speed up EUV.",
+   "how": "Cymer also makes and repairs the lasers of the older DUV machines.",
+   "icon": "factory",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "San Diego, California",
+     "lat": 32.7157,
+     "lon": -117.1611,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "duv-lasers",
+     "why": "makes them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    25,
+    1,
+    6
+   ]
+  },
+  {
+   "id": "linkou",
+   "name": "Linkou site in Taiwan",
+   "layer": "sites",
+   "what": "A factory, a training center and software teams, close to the chip factories of Taiwan.",
+   "how": "Teams here work on the computer platform that ASML puts into chip factories.",
+   "icon": "factory",
+   "size": {
+    "value": 4548,
+    "unit": "people",
+    "measure": "Employees in the whole of Taiwan",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Linkou, Taiwan",
+     "lat": 25.0775,
+     "lon": 121.3917,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "compute-platform",
+     "why": "develops a part of it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    23,
+    19
+   ]
+  },
+  {
+   "id": "tin-source",
+   "name": "Tin plasma light source",
+   "layer": "hardware",
+   "what": "The lamp of an EUV machine. It shoots tiny drops of molten tin into a vacuum and hits each of them with a laser.",
+   "how": "The first laser pulse makes the drop flat. The second pulse turns it into a very hot gas, a plasma, that sends out light of 13.5 nanometers. In 2025, ASML showed a source with 1,000 watts of this light.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Wikipedia gives the same drop size and the two laser pulses. Reuters reports the 1,000 watts, but as a statement of ASML. Machines in use have 600 watts.",
+    "ref": 33
+   },
+   "icon": "laser",
+   "size": {
+    "value": 50000,
+    "unit": "drops/second",
+    "measure": "Tin drops that the laser hits",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [
+    {
+     "value": 25,
+     "unit": "micrometers",
+     "measure": "Size of one drop, about",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 10
+    },
+    {
+     "value": 1000,
+     "unit": "W",
+     "measure": "EUV light of the best test source",
+     "asOf": "2025-04",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "drive-laser",
+     "why": "gets its laser pulses"
+    }
+   ],
+   "status": null,
+   "refs": [
+    10,
+    3,
+    28,
+    33,
+    34
+   ]
+  },
+  {
+   "id": "drive-laser",
+   "name": "Drive laser of TRUMPF",
+   "layer": "hardware",
+   "what": "A very strong carbon dioxide laser that heats the tin. The German company TRUMPF makes it.",
+   "how": "A small laser starts with a few watts. Five amplifiers in a row make the beam stronger. The laser often stands one floor below the machine.",
+   "icon": "laser",
+   "size": {
+    "value": 40000,
+    "unit": "W",
+    "measure": "Laser power after five amplifiers",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 29
+   },
+   "more": [
+    {
+     "value": 17,
+     "unit": "metric tons",
+     "measure": "Weight of the laser, more than",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 29
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    29,
+    28
+   ]
+  },
+  {
+   "id": "euv-mirrors",
+   "name": "EUV mirrors of ZEISS",
+   "layer": "hardware",
+   "what": "Mirrors that lead the EUV light from the source to the wafer. Glass lenses would swallow this light.",
+   "how": "Each mirror has more than 100 thin layers. They reflect the light together. ZEISS says that it polishes the mirrors until the bumps are smaller than one atom.",
+   "check": {
+    "kind": "claim",
+    "text": "The smooth surface is a statement of ZEISS, the maker. We know of no independent measurement."
+   },
+   "icon": "camera",
+   "size": {
+    "value": 40000,
+    "unit": "parts",
+    "measure": "Parts in the projection optics of a High NA machine, more than",
+    "asOf": "2024-01",
+    "basis": "reported",
+    "ref": 27
+   },
+   "more": [
+    {
+     "value": 12,
+     "unit": "metric tons",
+     "measure": "Weight of these optics, about",
+     "asOf": "2024-01",
+     "basis": "reported",
+     "ref": 27
+    },
+    {
+     "value": 100,
+     "unit": "layers",
+     "measure": "Layers on one mirror, more than",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 11
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "tin-source",
+     "why": "guide its light"
+    }
+   ],
+   "status": null,
+   "refs": [
+    11,
+    27,
+    3
+   ]
+  },
+  {
+   "id": "vacuum-chamber",
+   "name": "Vacuum chamber",
+   "layer": "hardware",
+   "what": "The closed room in an EUV machine. Air would swallow the light, so there is almost no gas on its path.",
+   "how": "A robot moves each wafer through an air lock. The robot places it with an error of 25 micrometers or less and holds its temperature almost constant.",
+   "icon": "tank",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "wafer-stage",
+     "why": "holds it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    14
+   ]
+  },
+  {
+   "id": "wafer-stage",
+   "name": "Floating wafer tables",
+   "layer": "hardware",
+   "what": "Two tables that carry the wafers. Magnets hold them in the air, so that nothing rubs.",
+   "how": "While one wafer gets its picture, sensors measure the other one. This design has the name TWINSCAN. ASML says that the position sensors are exact to about 60 picometers, less than the size of a silicon atom.",
+   "check": {
+    "kind": "claim",
+    "text": "The exactness and the acceleration are numbers of ASML. This page has no independent source for it."
+   },
+   "icon": "gear",
+   "size": {
+    "value": 20000,
+    "unit": "measurements/s",
+    "measure": "Position checks of the wafer, about",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 12
+   },
+   "more": [
+    {
+     "value": 7,
+     "unit": "g",
+     "measure": "Acceleration of the table, up to (7 times gravity)",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 12
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "sensor-data",
+     "why": "makes it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12
+   ]
+  },
+  {
+   "id": "duv-lasers",
+   "name": "Lasers for DUV machines",
+   "layer": "hardware",
+   "what": "Gas lasers that make deep ultraviolet light for the older type of machine.",
+   "how": "Argon and fluorine give light of 193 nanometers. Krypton and fluorine give 248 nanometers. The shorter the wave, the smaller the lines on the chip.",
+   "icon": "laser",
+   "size": {
+    "value": 193,
+    "unit": "nanometers",
+    "measure": "Shortest wavelength of these lasers",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "duv-machines",
+     "why": "light for these machines"
+    }
+   ],
+   "status": null,
+   "refs": [
+    10,
+    25
+   ]
+  },
+  {
+   "id": "sensor-data",
+   "name": "Wafer measurement data",
+   "layer": "data",
+   "what": "Data about the place, height and shape of each pattern. It comes from sensors in the machine and from separate measuring machines.",
+   "how": "The measuring machines make terabytes of data. Software turns them into small corrections for the next exposure.",
+   "icon": "chart",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "compute-platform",
+     "why": "is stored and processed there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    17,
+    13,
+    3
+   ]
+  },
+  {
+   "id": "machine-data",
+   "name": "Machine logs for diagnosis",
+   "layer": "data",
+   "what": "Event logs, sensor signals and test reports of the machines in chip factories.",
+   "how": "Some signals arrive 50,000 times each second and others once a day. Engineers search in this data for the cause of a failure.",
+   "icon": "database",
+   "size": {
+    "value": 1,
+    "unit": "Gb/wafer",
+    "measure": "Data of one machine of the highest class for one wafer",
+    "asOf": "2023-02",
+    "basis": "reported",
+    "ref": 22
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "azure-data",
+     "why": "some teams work with it there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    22
+   ]
+  },
+  {
+   "id": "compute-platform",
+   "name": "Virtual Compute Platform",
+   "layer": "platform",
+   "what": "A group of computers that ASML puts into the chip factory of a customer. It runs the software that improves the exposures.",
+   "how": "It is a private cloud on Kubernetes. Spark processes the data, Kafka moves it, and Hadoop and HBase store it. Teams install and update it with Ansible and Python.",
+   "icon": "container",
+   "size": {
+    "value": 99.99,
+    "unit": "%",
+    "measure": "Uptime goal",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 19
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "computational-litho",
+     "why": "runs such software"
+    }
+   ],
+   "status": null,
+   "refs": [
+    19,
+    3
+   ]
+  },
+  {
+   "id": "embedded-software",
+   "name": "Machine software",
+   "layer": "platform",
+   "what": "The software inside the machines. It steers all modules and corrects tiny errors.",
+   "how": "It has millions of lines of code and grew for 30 years. Engineers often draw a model first, and tools then make code from the model.",
+   "icon": "code",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "wafer-stage",
+     "why": "steers the tables"
+    }
+   ],
+   "status": null,
+   "refs": [
+    17
+   ]
+  },
+  {
+   "id": "computational-litho",
+   "name": "Computational lithography",
+   "layer": "platform",
+   "what": "Software that predicts how light will blur a pattern. It then changes the mask so that the chip gets the right shape.",
+   "how": "Machine learning makes the simulation faster. In 2023, ASML planned support for GPUs in all of these programs, together with NVIDIA.",
+   "icon": "function",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "euv-machines",
+     "why": "prepares masks for them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    18,
+    17,
+    31
+   ]
+  },
+  {
+   "id": "google-ml",
+   "name": "Machine learning in Google Cloud",
+   "layer": "platform",
+   "what": "A cloud workplace where ASML engineers build software that predicts the result of a chip layer.",
+   "how": "It adds BigQuery and Kubernetes in Google Cloud to the computers of ASML. The trained software then runs at the customer without a connection to ASML.",
+   "check": {
+    "kind": "claim",
+    "text": "The speed comes from a customer story of Google, the seller of the cloud. This page has no independent source for it."
+   },
+   "icon": "cloud",
+   "size": {
+    "value": 25,
+    "unit": "times faster",
+    "measure": "Data queries with BigQuery against the older way",
+    "asOf": "2023",
+    "basis": "reported",
+    "ref": 21
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    21
+   ]
+  },
+  {
+   "id": "azure-data",
+   "name": "Service data on Azure",
+   "layer": "platform",
+   "what": "A data platform that service teams use to find faults early. It runs in the Microsoft cloud.",
+   "how": "The teams use Databricks, Spark, SQL and Kusto. They train models that warn of a failure.",
+   "icon": "database",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    20
+   ]
+  },
+  {
+   "id": "euv-machines",
+   "name": "EUV machines, NXE",
+   "layer": "product",
+   "what": "Machines that print the finest layers of a chip with extreme ultraviolet light. ASML is the only maker in the world.",
+   "how": "The machine prints lines of 13 nanometers. The NXE:3800E makes up to 230 wafers each hour and needs 1.26 megawatts of power for this.",
+   "check": {
+    "kind": "differs",
+    "text": "In February 2026, Reuters gave 220 wafers an hour, not 230, from an ASML manager. Wikipedia also says that ASML is the only maker for chip production.",
+    "ref": 34
+   },
+   "icon": "wafer",
+   "size": {
+    "value": 13108000000,
+    "unit": "USD/year",
+    "measure": "Sales of all EUV machines, with EXE (11.6 billion euros, converted)",
+    "asOf": "2025",
+    "basis": "estimate",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 48,
+     "unit": "machines",
+     "measure": "EUV machines in the sales of the year, 4 of them EXE",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 5
+    },
+    {
+     "value": 1.26,
+     "unit": "MW",
+     "measure": "Power of one NXE:3800E",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 6
+    },
+    {
+     "value": 5.5,
+     "unit": "kWh/wafer",
+     "measure": "Energy for one wafer pass, NXE:3800E",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 6
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "tin-source",
+     "why": "uses this light"
+    },
+    {
+     "to": "vacuum-chamber",
+     "why": "works inside it"
+    },
+    {
+     "to": "installed-base",
+     "why": "needs service later"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5,
+    3,
+    6,
+    14,
+    34,
+    33
+   ]
+  },
+  {
+   "id": "high-na",
+   "name": "High NA machines, EXE",
+   "layer": "product",
+   "what": "The newest EUV machines, with larger mirrors that catch more light. They print lines of 8 nanometers.",
+   "how": "The mirrors make the picture 4 times smaller in one direction and 8 times smaller in the other. The first one went to Intel in 250 crates.",
+   "check": {
+    "kind": "claim",
+    "text": "The speed and the number of wafers come from ASML. This page has no independent source for it. The customer SK hynix confirms only that it installed an EXE:5200B."
+   },
+   "icon": "wafer",
+   "size": {
+    "value": 4,
+    "unit": "machines",
+    "measure": "Machines in the sales of the year",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 175,
+     "unit": "wafers/hour",
+     "measure": "Speed of the EXE:5200B",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 400000,
+     "unit": "wafers",
+     "measure": "Wafers that customers ran on them, more than",
+     "asOf": "2025-12-31",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "euv-mirrors",
+     "why": "uses the largest ones"
+    }
+   ],
+   "status": null,
+   "refs": [
+    16,
+    3,
+    30,
+    6,
+    32
+   ]
+  },
+  {
+   "id": "duv-machines",
+   "name": "DUV machines",
+   "layer": "product",
+   "what": "Machines with deep ultraviolet light. They print most layers of all chips.",
+   "how": "In the immersion type, a thin layer of water lies between the lens and the wafer. The water makes smaller lines possible. The dry type is cheaper and prints the simpler layers.",
+   "icon": "wafer",
+   "size": {
+    "value": 13560000000,
+    "unit": "USD/year",
+    "measure": "Sales of DUV machines (12.0 billion euros, converted)",
+    "asOf": "2025",
+    "basis": "estimate",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 279,
+     "unit": "machines",
+     "measure": "Machines in the sales of the year",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 5
+    },
+    {
+     "value": 47,
+     "unit": "%",
+     "measure": "Immersion type, share of these machines",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 5
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "wafer-stage",
+     "why": "moves the wafers"
+    },
+    {
+     "to": "installed-base",
+     "why": "needs service later"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5,
+    3,
+    15,
+    11
+   ]
+  },
+  {
+   "id": "measuring-machines",
+   "name": "YieldStar and electron beam",
+   "layer": "product",
+   "what": "Machines that check the pattern on a wafer. YieldStar measures with light, and the HMI machines look for defects with electron beams.",
+   "how": "The eScan 1100 uses 25 beams at the same time. ASML says that it is 10 times as fast as a machine with one beam.",
+   "check": {
+    "kind": "differs",
+    "text": "The annual report of ASML gives 10 times. Bits&Chips gives up to 15 times, also as a claim of the company. We know of no independent test.",
+    "ref": 35
+   },
+   "icon": "search",
+   "size": {
+    "value": 932000000,
+    "unit": "USD/year",
+    "measure": "Sales of these machines (825 million euros, converted)",
+    "asOf": "2025",
+    "basis": "estimate",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 25,
+     "unit": "beams",
+     "measure": "Electron beams in the eScan 1100",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "sensor-data",
+     "why": "makes it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5,
+    3,
+    13,
+    35
+   ]
+  },
+  {
+   "id": "installed-base",
+   "name": "Service and upgrades",
+   "layer": "product",
+   "what": "Repair, parts and upgrades for machines that already stand at customers.",
+   "how": "Machines live for decades. ASML says that about 95% of all systems that ASML sold in the last 30 years still work.",
+   "check": {
+    "kind": "claim",
+    "text": "ASML counts its own machines. We know of no independent count."
+   },
+   "icon": "headset",
+   "size": {
+    "value": 9266000000,
+    "unit": "USD/year",
+    "measure": "Sales of service and upgrades (8.2 billion euros, converted)",
+    "asOf": "2025",
+    "basis": "estimate",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 95,
+     "unit": "%",
+     "measure": "Systems of the last 30 years that are still in use, about",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "support-network",
+     "why": "does the work"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5,
+    3
+   ]
+  },
+  {
+   "id": "refurbished",
+   "name": "Renewed older machines",
+   "layer": "product",
+   "what": "Old machines that ASML buys back, takes apart, cleans and builds again. The oldest type is the PAS 5500 of 1991.",
+   "how": "Small makers use them for sensors, radio chips and power chips. ASML plans support for the PAS 5500 until 2035 or later.",
+   "icon": "gear",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "linkou",
+     "why": "Taiwan is one of two places for this work"
+    }
+   ],
+   "status": null,
+   "refs": [
+    24,
+    3
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "Carl Zeiss SMT",
+   "kind": "buys",
+   "what": "All lenses, mirrors and other optics; the only supplier",
+   "asOf": "2025",
+   "ref": 3
+  },
+  {
+   "to": "TRUMPF",
+   "kind": "buys",
+   "what": "Laser that heats the tin in EUV machines",
+   "asOf": "2026",
+   "ref": 28
+  },
+  {
+   "to": "intel",
+   "kind": "supplies",
+   "what": "First High NA machine, shipped in December 2023",
+   "asOf": "2023-12",
+   "ref": 16
+  },
+  {
+   "to": "SK hynix",
+   "kind": "supplies",
+   "what": "High NA machine EXE:5200B for the M16 factory",
+   "asOf": "2025-09",
+   "ref": 32
+  },
+  {
+   "to": "TSMC",
+   "kind": "supplies",
+   "what": "Machines and the platform for control software",
+   "asOf": "2026",
+   "ref": 19
+  },
+  {
+   "to": "Samsung Electronics",
+   "kind": "supplies",
+   "what": "Machines and the platform for control software",
+   "asOf": "2026",
+   "ref": 19
+  },
+  {
+   "to": "micron",
+   "kind": "supplies",
+   "what": "Platform for control software in the chip factory",
+   "asOf": "2026",
+   "ref": 19
+  },
+  {
+   "to": "nvidia",
+   "kind": "builds-with",
+   "what": "GPUs and the cuLitho library for lithography software",
+   "asOf": "2023-03",
+   "ref": 31
+  },
+  {
+   "to": "alphabet",
+   "kind": "runs-on",
+   "what": "BigQuery and Kubernetes in Google Cloud for machine learning",
+   "asOf": "2023",
+   "ref": 21
+  },
+  {
+   "to": "microsoft",
+   "kind": "runs-on",
+   "what": "Azure for data and models of the service teams",
+   "asOf": "2026-07",
+   "ref": 20
+  },
+  {
+   "to": "Mistral AI",
+   "kind": "builds-with",
+   "what": "AI models for machines and research; ASML owns about 11%",
+   "asOf": "2025",
+   "ref": 3
+  },
+  {
+   "to": "Imec",
+   "kind": "builds-with",
+   "what": "Research agreement for five years",
+   "asOf": "2025-03",
+   "ref": 3
+  }
+ ],
+ "refs": [
+  {
+   "title": "ASML building 8, way 278780254",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/278780254",
+   "kind": "docs",
+   "date": "2014-03",
+   "supports": "Position of the head office building",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Locations",
+   "publisher": "ASML",
+   "url": "https://www.asml.com/en/company/about-asml/locations",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Address of the head office and list of offices",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Company facts from Form 20-F filings, CIK 0000937966",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000937966.json",
+   "kind": "filing",
+   "date": "2026-02",
+   "supports": "Exact 2025 totals in euros: sales, research, property, spending on property, employees, inventories and purchases from a related party",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Annual Report 2025, strategic report",
+   "publisher": "ASML",
+   "url": "https://ourbrand.asml.com/m/8ab959d4926657b/original/asml-2025-annual-report-strategic-report-section.pdf-1",
+   "kind": "report",
+   "date": "2026-02",
+   "supports": "Products, suppliers, partners, customers, AI and sales",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Fourth-quarter and full-year 2025 results",
+   "publisher": "ASML",
+   "url": "https://ourbrand.asml.com/m/c416bb685db46ca0/original/ASML-Press-Release-Q4-and-full-year-2025-financial-results.pdf",
+   "kind": "press",
+   "date": "2026-01",
+   "supports": "Order backlog at the end of 2025",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Press conference presentation, full year 2025",
+   "publisher": "ASML",
+   "url": "https://ourbrand.asml.com/m/1a5a2a9d0491701c/original/2026_01_28-Presentation-ASML-Press-Conference-Q4FY2025_FINAL.pdf",
+   "kind": "press",
+   "date": "2026-01",
+   "supports": "Sales and number of machines for each technology",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Text copy of the ASML Annual Report 2025, pages 161 to 177",
+   "publisher": "2slides",
+   "url": "https://2slides.com/gallery/asml-2025-annual-report-based-on-us-gaap",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Energy table, power and energy per wafer of each machine, heat pumps, solar panels and employees by country",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "ASML sustainability data, extracts from the Annual Report 2025",
+   "publisher": "BWD Strategic",
+   "url": "https://csrd.bwdstrategic.com/company/asml-holding",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Energy use by type in 2024 and 2025",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Euro reference rate for the US dollar, yearly average 2025",
+   "publisher": "European Central Bank",
+   "url": "https://data-api.ecb.europa.eu/service/data/EXR/A.USD.EUR.SP00.A?startPeriod=2025&format=csvdata",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Average rate of 2025: 1.1300 dollars for one euro",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Euro reference rate for the US dollar, 31 December 2025",
+   "publisher": "European Central Bank",
+   "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2025-12-30&endPeriod=2026-01-02&format=csvdata",
+   "kind": "docs",
+   "date": "2025-12",
+   "supports": "Rate at the end of 2025: 1.1750 dollars for one euro",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Light and lasers",
+   "publisher": "ASML",
+   "url": "https://www.asml.com/en/technology/lithography-principles/light-and-lasers",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "How the tin light source works; lamps and lasers of older machines",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Lenses and mirrors",
+   "publisher": "ASML",
+   "url": "https://www.asml.com/en/technology/lithography-principles/lenses-and-mirrors",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Optics, water under the lens and mirrors with many layers",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Mechanics and mechatronics",
+   "publisher": "ASML",
+   "url": "https://www.asml.com/en/technology/lithography-principles/mechanics-and-mechatronics",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Wafer tables, sensors, speed and handler robots",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Measuring accuracy",
+   "publisher": "ASML",
+   "url": "https://www.asml.com/en/technology/lithography-principles/measuring-accuracy",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "How YieldStar and electron beam machines measure",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "EUV lithography systems",
+   "publisher": "ASML",
+   "url": "https://www.asml.com/en/products/euv-lithography-systems",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "EUV machines, vacuum chamber and wafer handler",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "DUV lithography systems",
+   "publisher": "ASML",
+   "url": "https://www.asml.com/en/products/duv-lithography-systems",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Immersion and dry machines",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "5 things you should know about High NA EUV lithography",
+   "publisher": "ASML",
+   "url": "https://www.asml.com/en/company/stories/2024/5-things-high-na-euv",
+   "kind": "docs",
+   "date": "2024-01",
+   "supports": "High NA machine, resolution, stages and first shipment to Intel",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Software at ASML",
+   "publisher": "ASML",
+   "url": "https://www.asml.com/en/technology/software",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Embedded software, off-machine software and machine learning",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Computational lithography",
+   "publisher": "ASML",
+   "url": "https://www.asml.com/en/products/computational-lithography",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Models that correct the mask",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Job page: Virtual Compute Platform software engineering manager",
+   "publisher": "ASML",
+   "url": "https://www.asml.com/en/careers/find-your-job/de-virtual-compute-platform-vcp-software-engineering-manager-linkou-j00345466",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Kubernetes, Ansible, Spark, Kafka, Hadoop and HBase in the platform; uptime goal; customers",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Job page: Digitalization and Automation software development engineer",
+   "publisher": "Built In",
+   "url": "https://builtin.com/job/d-digitalization-automation-software-development-engineer-ai/9978815",
+   "kind": "docs",
+   "date": "2026-07",
+   "supports": "Azure, Databricks, Spark and Kusto for machine data",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "ASML case study",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/customers/asml",
+   "kind": "docs",
+   "date": "2023",
+   "supports": "Machine learning software built with BigQuery and Kubernetes",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "ASML predictive maintenance",
+   "publisher": "ASML, for the PrimaVera project",
+   "url": "https://primavera-project.com/wp-content/uploads/2023/02/3.-ASML-Prima-Vera-1Feb2023.pdf",
+   "kind": "paper",
+   "date": "2023-02",
+   "supports": "Machine data, data volume and diagnosis",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Customer support",
+   "publisher": "ASML",
+   "url": "https://www.asml.com/en/products/customer-support",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Service staff, spare parts and training centers",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Refurbished systems",
+   "publisher": "ASML",
+   "url": "https://www.asml.com/en/products/refurbished-systems",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "How old machines are renewed, and where",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "History of ASML",
+   "publisher": "ASML",
+   "url": "https://www.asml.com/en/company/about-asml/history",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Cymer, HMI, Brion and Berliner Glas; first machines",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "ASML breaks ground on a 20,000-worker Eindhoven campus",
+   "publisher": "IO+",
+   "url": "https://ioplus.nl/en/posts/asml-breaks-ground-on-a-20000-worker-eindhoven-campus",
+   "kind": "press",
+   "date": "2026-09",
+   "supports": "Size and plan of the new campus",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "High-NA-EUV lithography: mirroring the future",
+   "publisher": "ZEISS",
+   "url": "https://www.zeiss.com/semiconductor-manufacturing-technology/smt-magazine/high-na-euv-lithography.html",
+   "kind": "docs",
+   "date": "2024-01",
+   "supports": "Parts and weight of the High NA optics",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "EUV lithography",
+   "publisher": "ZEISS",
+   "url": "https://www.zeiss.com/semiconductor-manufacturing-technology/inspiring-technology/euv-lithography.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Laser of TRUMPF, plasma temperature and mirrors",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Chinese maker shows EUV lithography laser prototype",
+   "publisher": "heise online",
+   "url": "https://www.heise.de/en/news/Chinese-maker-shows-EUV-lithography-laser-prototype-11493104.html",
+   "kind": "press",
+   "date": "2026",
+   "supports": "Power, weight and place of the TRUMPF laser",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "ASML ships first \"High NA\" lithography system to Intel",
+   "publisher": "Reuters, on Yahoo Finance",
+   "url": "https://finance.yahoo.com/news/1-asml-ships-first-high-173603263.html",
+   "kind": "press",
+   "date": "2023-12",
+   "supports": "Number of crates of the first High NA machine",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "NVIDIA, ASML, TSMC and Synopsys set foundation for next-generation chip manufacturing",
+   "publisher": "NVIDIA",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-asml-tsmc-and-synopsys-set-foundation-for-next-generation-chip-manufacturing",
+   "kind": "press",
+   "date": "2023-03",
+   "supports": "Work of ASML and NVIDIA on GPUs for lithography software",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "SK hynix introduces industry's first commercial High NA EUV",
+   "publisher": "SK hynix",
+   "url": "https://news.skhynix.com/en/sk-hynix-introduces-industrys-first-commercial-high-na-euv/",
+   "kind": "press",
+   "date": "2025-09",
+   "supports": "EXE:5200B in the M16 factory in Icheon",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Extreme ultraviolet lithography",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Extreme_ultraviolet_lithography",
+   "kind": "encyclopedia",
+   "date": "2026",
+   "supports": "Size of the tin drops, two laser pulses, only maker of EUV machines for chip production",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "ASML unveils EUV light source advance that could yield 50% more chips by 2030",
+   "publisher": "Reuters, on Yahoo Finance",
+   "url": "https://ca.finance.yahoo.com/news/exclusive-asml-unveils-euv-light-140237752.html",
+   "kind": "press",
+   "date": "2026-02-23",
+   "supports": "Light of 600 watts now and 1,000 watts in the test; 220 wafers an hour",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "ASML's 5x5 e-beam metrology system makes debut",
+   "publisher": "Bits&Chips",
+   "url": "https://bits-chips.com/article/asmls-5x5-e-beam-metrology-system-makes-debut/",
+   "kind": "press",
+   "date": "2022-04-25",
+   "supports": "Up to 15 times the speed of a machine with one beam, a claim of HMI",
+   "opened": "2026-12-26"
+  }
+ ],
+ "gaps": [
+  "ASML reports in euros. The dollar values here are conversions with rates of the European Central Bank.",
+  "ASML does not publish the size, number or electricity use of its own data centers.",
+  "Its energy table puts electricity, heat, steam and cooling into one number.",
+  "The website for investors did not open for this research, so the floor area of the sites is missing, and the energy numbers come from copies of the annual report.",
+  "ASML does not name its largest customer. This customer paid 23.9% of all sales in 2025.",
+  "Facts about cloud software come from job pages and from one case study of Google, so they show only a part of the systems."
+ ]
+}

@@ -2,6 +2,13 @@
  "id": "costco",
  "name": "Costco",
  "ticker": "COST",
+ "self": [
+  "Costco Wholesale Corporation",
+  "The Motley Fool",
+  "Golang Projects",
+  "Freehire"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Costco",
  "asOf": "2026-12-24",
  "hq": {
   "name": "Costco Corporate Building 1",
@@ -49,7 +56,25 @@
    "ref": 1,
    "note": null
   },
-  "electricity-total": null,
+  "electricity-total": {
+   "value": 4260000,
+   "unit": "MWh/year",
+   "period": "FY2024",
+   "basis": "ours",
+   "ref": 2,
+   "low": 4260000,
+   "high": 4270000,
+   "sum": [
+    "24443000*.6275/3.6",
+    "24443000*.628/3.6",
+    "24443000*.6285/3.6"
+   ],
+   "covers": "The whole company, without its own solar power",
+   "how": "Costco reports 24,443,000 gigajoules of energy and says that 62.8% of it is electricity from the grid. We multiplied the two. The range covers only the rounding of the share.",
+   "refs": [
+    2
+   ]
+  },
   "electricity-datacentres": null,
   "floor-area-total": {
    "value": 138700000,
@@ -146,6 +171,10 @@
    "layer": "network",
    "what": "Trucks take goods from the depots to the warehouses and to business customers. Electric tractors move trailers in some depot yards.",
    "how": "Trucks bring goods back on the return trip. In fiscal 2025, this avoided more than 8 million miles. Some tractors pull two or more trailers.",
+   "check": {
+    "kind": "claim",
+    "text": "Costco calculates the avoided miles itself. We know of no independent check."
+   },
    "icon": "truck",
    "size": {
     "value": 3079600,
@@ -195,6 +224,10 @@
    "layer": "network",
    "what": "Sends online orders to homes. Special centers send large goods such as televisions, furniture and appliances.",
    "how": "A program called Smart Shipping puts orders together and picks the cheapest way that still meets the date. It moved parcels from air to ground.",
+   "check": {
+    "kind": "claim",
+    "text": "Costco counts the moved and saved parcels itself. We know of no independent check."
+   },
    "icon": "pallet",
    "size": {
     "value": 19200000,
@@ -462,7 +495,12 @@
    "name": "Chicken plant",
    "layer": "sites",
    "what": "A subsidiary, Lincoln Premium Poultry, supplies many of the rotisserie chickens. It has a feed mill and a plant.",
-   "how": "Farmers raise the birds under contract. Most of the feed grows within 100 miles. The plant cools the birds with air, which saves water.",
+   "how": "Farmers raise the birds under contract. Most of the feed grows within 100 miles. The plant cools the birds with air, which saves water, as Costco says.",
+   "check": {
+    "kind": "confirmed",
+    "text": "A reporter of the trade magazine MEAT+POULTRY visited the plant. The article gives a full capacity of 2,016,000 birds a week.",
+    "ref": 11
+   },
    "icon": "factory",
    "size": {
     "value": 2000000,
@@ -495,7 +533,8 @@
    "refs": [
     9,
     2,
-    10
+    10,
+    11
    ]
   },
   {
@@ -504,6 +543,10 @@
    "layer": "hardware",
    "what": "The place where members pay. Workers scan small and medium baskets while the member waits in line, so only the payment is left.",
    "how": "The member shows a card or an app at the register. Costco also tests prepaid kiosks. It says that these changes raised the number of members for each register hour by a double-digit percentage.",
+   "check": {
+    "kind": "claim",
+    "text": "Costco gives no exact number and no list of warehouses. We know of no independent measurement of the time in line."
+   },
    "icon": "cart",
    "size": null,
    "more": [],
@@ -525,7 +568,11 @@
    "name": "Fuel tanks and vapor traps",
    "layer": "hardware",
    "what": "Tanks at the gas stations hold the fuel. Extra systems control the pressure and keep gasoline vapor in the tank.",
-   "how": "The nozzles are made not to drip, which cuts spills by 90%. Costco estimates that the vapor systems saved about 1 million gallons of gasoline in fiscal 2025.",
+   "how": "The nozzles are made not to drip. Costco says that this cuts spills by 90%. Costco estimates that the vapor systems saved about 1 million gallons of gasoline in fiscal 2025.",
+   "check": {
+    "kind": "claim",
+    "text": "Costco estimates the saved gasoline itself. We know of no independent measurement at its stations."
+   },
    "icon": "tank",
    "size": {
     "value": 539,
@@ -761,6 +808,11 @@
    "layer": "product",
    "what": "The own brand of Costco. The goal is a price at least 15% to 20% below the national brands, with the same or better quality.",
    "how": "Costco makes some of these goods in its own plants and buys the others from suppliers.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Wikipedia, with the Wall Street Journal as source, gives sales of $86 billion for 2024, which fits these numbers. The price gap is a goal of Costco.",
+    "ref": 12
+   },
    "icon": "cart",
    "size": {
     "value": 100000000000,
@@ -789,7 +841,8 @@
    ],
    "status": null,
    "refs": [
-    1
+    1,
+    12
    ]
   },
   {
@@ -912,7 +965,7 @@
   }
  ],
  "gaps": [
-  "Costco publishes energy in gigajoules for all types together, but no total use of electricity in MWh.",
+  "Costco publishes energy in gigajoules for all types together, but no total use of electricity in MWh. The figure here is our estimate.",
   "The number, the places and the size of its data centers are not public.",
   "Costco does not describe its software platforms in its own documents; the names here come from copies of job advertisements.",
   "The report does not say which software runs Central Station.",
@@ -1023,6 +1076,24 @@
    "date": "2026-11",
    "supports": "Why Costco built its own supply; farmers raise the birds under contract",
    "opened": true
+  },
+  {
+   "title": "Costco’s rotisserie chicken plant proof of concept",
+   "publisher": "MEAT+POULTRY",
+   "url": "https://www.meatpoultry.com/articles/22311-costcos-rotisserie-chicken-plant-proof-of-concept",
+   "kind": "press",
+   "date": "2019-12",
+   "supports": "Visit to the plant in Fremont and its full capacity of 2,016,000 birds a week",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Costco",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Costco",
+   "kind": "encyclopedia",
+   "date": "2026-12",
+   "supports": "Sales of the Kirkland Signature brand in 2024, from the Wall Street Journal",
+   "opened": "2026-12-26"
   }
  ]
 }

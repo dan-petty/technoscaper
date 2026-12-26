@@ -1,0 +1,1139 @@
+{
+ "id": "pdd",
+ "name": "PDD",
+ "ticker": "PDD",
+ "self": [
+  "PDD Holdings, copy at CompaniesMarketCap",
+  "Whaleco Technology Limited (Temu)",
+  "Temu",
+  "Post & Parcel, written by a Temu manager",
+  "Global Security Mag",
+  "LeetCode China, written by a recruiter",
+  "Pinduoduo, by GlobeNewswire on Yahoo"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Pinduoduo",
+ "asOf": "2026-12-26",
+ "hq": {
+  "name": "PDD Holdings head office",
+  "city": "Dublin, Ireland",
+  "lat": 53.3391,
+  "lon": -6.2567,
+  "ref": 1,
+  "note": "First Floor, 25 St Stephen’s Green."
+ },
+ "summary": "PDD Holdings runs the shopping apps Pinduoduo in China and Temu in many other countries; it rents its data centers and offices and leaves delivery to partners.",
+ "quirk": {
+  "text": "PDD owns very little. For each 1,000 yuan of revenue in 2025, it had only about 3 yuan in computers, software and office fittings.",
+  "ref": 1
+ },
+ "figures": {
+  "revenue": {
+   "value": 60082882000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "estimate",
+   "ref": 1,
+   "note": "431,845.7 million yuan, converted at 7.1875 yuan for one dollar, the average rate of 2025 from the Federal Reserve. The company prints 61,753.1 million dollars, at the rate of the last day of the year."
+  },
+  "capex": {
+   "value": 159315000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "estimate",
+   "ref": 1,
+   "note": "1,145.1 million yuan, converted at 7.1875 yuan for one dollar, the average rate of 2025 from the Federal Reserve. It covers equipment, software and intangible assets."
+  },
+  "property-net": {
+   "value": 186762000,
+   "unit": "USD",
+   "period": "2025-12-31",
+   "basis": "estimate",
+   "ref": 1,
+   "note": "1,306.0 million yuan, converted by the company at 6.9931 yuan for one dollar, the rate of 2025-12-31."
+  },
+  "research-development": {
+   "value": 2295123000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "estimate",
+   "ref": 1,
+   "note": "16,496.2 million yuan, converted at 7.1875 yuan for one dollar, the average rate of 2025 from the Federal Reserve."
+  },
+  "employees": {
+   "value": 25474,
+   "unit": "people",
+   "period": "2025-12-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "electricity-total": {
+   "value": 23100,
+   "unit": "MWh/year",
+   "period": "2025",
+   "basis": "ours",
+   "ref": 1,
+   "low": 11500,
+   "high": 34600,
+   "sum": [
+    "1697424*13.6/1000*.5",
+    "1697424*13.6/1000",
+    "1697424*13.6/1000*1.5"
+   ],
+   "covers": "Only the main offices, without rented servers and warehouses",
+   "how": "A rough number: the floor area of the offices, 1,697,424 square feet, times the average of U.S. offices, 13.6 kWh for each square foot. Offices in China can differ much, so the range is 50% each way.",
+   "refs": [
+    1,
+    22
+   ]
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": {
+   "value": 1697424,
+   "unit": "square feet",
+   "period": "2025-12-31",
+   "basis": "estimate",
+   "ref": 1,
+   "note": "Main offices only: about 157,696 square meters, multiplied by 10.7639. Warehouses and data centers are not in this number."
+  }
+ },
+ "components": [
+  {
+   "id": "server-power",
+   "name": "Electricity of the rented servers",
+   "layer": "energy",
+   "what": "The servers of PDD stand in data centers of other companies and run on the electricity there.",
+   "how": "PDD publishes no number for its use of electricity. Greenpeace looked for one in 2024 and found nothing.",
+   "icon": "plug",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "hosted-servers",
+     "why": "powers them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    17
+   ]
+  },
+  {
+   "id": "parcel-partners",
+   "name": "Delivery partners of Temu",
+   "layer": "network",
+   "what": "Post and parcel companies that bring Temu orders to homes, shops and lockers. In Europe, ten national post operators are among them.",
+   "how": "Temu connects its orders to systems that exist, for example Click & Drop of Royal Mail. DHL gives air freight and delivery to the door.",
+   "check": {
+    "kind": "claim",
+    "text": "The number of partners comes from Temu. We know of no independent count."
+   },
+   "icon": "truck",
+   "size": {
+    "value": 150,
+    "unit": "count",
+    "measure": "Delivery companies in Europe (more than)",
+    "asOf": "2026-07",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "temu",
+     "why": "delivers its orders"
+    }
+   ],
+   "status": null,
+   "refs": [
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "freight-routes",
+   "name": "Air, sea and rail routes",
+   "layer": "network",
+   "what": "The routes from China to the countries of the buyers. Temu buys this transport from other companies.",
+   "how": "Parcels went mostly by plane at first. After the United States ended a tax exemption in May 2025, experts say that most goods for that country go by ship to local warehouses.",
+   "icon": "globe",
+   "size": {
+    "value": 35,
+    "unit": "%",
+    "measure": "Goods for Europe that go by plane (estimate of experts; another expert says 85%)",
+    "asOf": "2025-10",
+    "basis": "estimate",
+    "ref": 8
+   },
+   "more": [
+    {
+     "value": 45,
+     "unit": "%",
+     "measure": "Goods for Europe that go by ship or train (same estimate)",
+     "asOf": "2025-10",
+     "basis": "estimate",
+     "ref": 8
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "temu-warehouses",
+     "why": "fills them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "pickup-points",
+   "name": "Grocery pickup points",
+   "layer": "network",
+   "what": "Places near the home, run by other people, where buyers in China collect food that they ordered the day before.",
+   "how": "Drivers bring the sorted goods from a regional warehouse the next day. PDD gives no number of points.",
+   "icon": "store",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "grocery",
+     "why": "serves its buyers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "dublin-office",
+   "name": "Head office in Dublin",
+   "layer": "sites",
+   "what": "The main office of the group, in the center of the capital of Ireland. PDD rents it.",
+   "how": "The company that runs Temu in the European Union is also Irish. PDD has more offices in North America, Asia and Europe.",
+   "icon": "building",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "Dublin, Ireland",
+     "lat": 53.3391,
+     "lon": -6.2567,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "temu",
+     "why": "runs it in the EU"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    3,
+    0,
+    18
+   ]
+  },
+  {
+   "id": "offices",
+   "name": "Rented offices",
+   "layer": "sites",
+   "what": "The main offices of the group in the whole world. PDD owns none of them.",
+   "how": "Of the employees, 10,351 work on product development and 11,389 on sales, marketing and order handling.",
+   "icon": "building",
+   "size": {
+    "value": 157696,
+    "unit": "square meters",
+    "measure": "Floor area of the main offices (about)",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 10351,
+     "unit": "people",
+     "measure": "Employees in product development",
+     "asOf": "2025-12-31",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "dublin-office",
+     "why": "the main one"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "data-centers",
+   "name": "Rented data center space",
+   "layer": "sites",
+   "what": "Halls of data center companies where the servers of PDD stand. They are in Europe, the United States, China and other places.",
+   "how": "PDD signs contracts for space and hosting and renews them from time to time. It does not name the companies or the cities.",
+   "icon": "datahall",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "server-power",
+     "why": "uses it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "temu-warehouses",
+   "name": "Temu warehouses",
+   "layer": "sites",
+   "what": "Warehouses in Europe and America that keep goods close to the buyers. Partners run most of the warehouses that Temu uses.",
+   "how": "Experts say that ten of the own warehouses are in Europe, two in the United States and one near the border with Mexico. PDD itself gives no list.",
+   "check": {
+    "kind": "claim",
+    "text": "The 80% is a goal of Temu. We know of no independent number for the share today."
+   },
+   "icon": "pallet",
+   "size": {
+    "value": 13,
+    "unit": "count",
+    "measure": "Warehouses that Temu operates (estimate of experts)",
+    "asOf": "2025-10",
+    "basis": "estimate",
+    "ref": 8
+   },
+   "more": [
+    {
+     "value": 80,
+     "unit": "%",
+     "measure": "Goal: European orders sent from local warehouses",
+     "asOf": "2025-11",
+     "basis": "reported",
+     "ref": 11
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "parcel-partners",
+     "why": "hands over the parcels"
+    }
+   ],
+   "status": null,
+   "refs": [
+    8,
+    9,
+    11,
+    19
+   ]
+  },
+  {
+   "id": "grocery-warehouses",
+   "name": "Regional grocery warehouses",
+   "layer": "sites",
+   "what": "Warehouses in China where sellers bring food at night. Workers sort it for the pickup points.",
+   "how": "The whole step from order to pickup takes one day.",
+   "icon": "pallet",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "pickup-points",
+     "why": "supplies them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "hosted-servers",
+   "name": "Servers and office computers",
+   "layer": "hardware",
+   "what": "The computers that PDD owns. Its servers stand in rented data centers. The filing gives only one sum for all computers, office machines and software.",
+   "how": "PDD counts on a life of one to three years for computers. It does not publish the number of servers, their makers or the chips.",
+   "icon": "server",
+   "size": {
+    "value": 5599823000,
+    "unit": "CNY",
+    "measure": "Purchase cost of computers, office machines and software",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 1306044000,
+     "unit": "CNY",
+     "measure": "Value now of these goods and of the building work in offices",
+     "asOf": "2025-12-31",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "data-centers",
+     "why": "stand here"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "farm-sensors",
+   "name": "Greenhouse sensors",
+   "layer": "hardware",
+   "what": "Sensors and automatic controls for strawberries in greenhouses. Teams used them in a farm competition that Pinduoduo started in 2020.",
+   "how": "They measured the growth of the plants and controlled heat, water and food for the plants. The results went to a computer model.",
+   "icon": "gear",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "farm-models",
+     "why": "sends the data"
+    }
+   ],
+   "status": null,
+   "refs": [
+    15,
+    16
+   ]
+  },
+  {
+   "id": "outside-cloud",
+   "name": "Outside cloud services",
+   "layer": "platform",
+   "what": "Computers and storage that PDD rents from cloud companies. They store data and let PDD study large amounts of it at the same time.",
+   "how": "Tencent sells cloud services to the group. A privacy policy of Temu for sellers names Microsoft Azure or a similar provider.",
+   "icon": "cloud",
+   "size": {
+    "value": 6476200000,
+    "unit": "CNY/year",
+    "measure": "All services bought from Tencent: payment, advertising and cloud together",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "data-tools",
+     "why": "can store and study data"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "data-tools",
+   "name": "Open data programs",
+   "layer": "platform",
+   "what": "A job post for the storage team names Flink, Spark, Kafka, HBase and Elasticsearch. These are open programs for large data.",
+   "how": "Kafka moves messages, Flink and Spark compute on them, HBase stores them and Elasticsearch finds text. The post gives no sizes, and PDD has not confirmed this list in its filing.",
+   "icon": "queue",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "hosted-servers",
+     "why": "needs servers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    14
+   ]
+  },
+  {
+   "id": "e-waybill",
+   "name": "Electronic waybill system",
+   "layer": "platform",
+   "what": "Software of Pinduoduo that writes the shipping label and connects the seller to a delivery company.",
+   "how": "When an order is confirmed, the system helps to choose the delivery company. The buyer can then follow the parcel.",
+   "icon": "map",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "pinduoduo",
+     "why": "ships its orders"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "payments",
+   "name": "Payment connections",
+   "layer": "platform",
+   "what": "Links to banks and payment companies. Buyers pay by card, mobile wallet or later payment.",
+   "how": "The payment companies process the money, not PDD. In China, Weixin Pay of Tencent is one of them. Temu says that it follows the PCI-DSS security standard for cards.",
+   "check": {
+    "kind": "claim",
+    "text": "Temu states this about the security standard itself. We found no public proof from an outside auditor."
+   },
+   "icon": "lock",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "temu",
+     "why": "takes the money"
+    },
+    {
+     "to": "pinduoduo",
+     "why": "takes the money"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    5,
+    3
+   ]
+  },
+  {
+   "id": "app-security",
+   "name": "App security program",
+   "layer": "platform",
+   "what": "Tests and rules that are meant to protect the apps and the accounts. The laboratory DEKRA tested the Temu app in 2024.",
+   "how": "Temu pays people who report security faults through HackerOne. Users can add a second step to the sign-in.",
+   "check": {
+    "kind": "differs",
+    "text": "Google suspended the Pinduoduo app in March 2023, because some versions contained malware. The test by DEKRA was of the Temu app only.",
+    "ref": 20
+   },
+   "icon": "shield",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "temu",
+     "why": "protects the app"
+    }
+   ],
+   "status": null,
+   "refs": [
+    13,
+    20,
+    18
+   ]
+  },
+  {
+   "id": "regional-data",
+   "name": "Data kept by region",
+   "layer": "data",
+   "what": "Temu says that it stores the data of its users in different regions. Data of U.S. users stays with cloud companies in the United States, and EU data in a European cloud.",
+   "how": "In October 2026, Temu signed a settlement with Texas. Data of people in Texas must stay on servers of an American company, and people in China may not read it, with some exceptions. We found no copy with the signature of the judge.",
+   "check": {
+    "kind": "claim",
+    "text": "Temu describes this in its own policy. Several U.S. states have sued Temu over the use of data, as Wikipedia reports."
+   },
+   "icon": "database",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "outside-cloud",
+     "why": "stored here"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5,
+    3,
+    7,
+    6,
+    19
+   ]
+  },
+  {
+   "id": "listing-check",
+   "name": "Automatic check of offers",
+   "layer": "data",
+   "what": "Temu says that AI programs read the text and pictures of each offer before and after it goes online. People decide the unclear cases.",
+   "how": "Labels that people add to pictures train the models to find copied brand marks. The European Commission fined Temu 200 million euros in May 2026 under its law for online platforms.",
+   "check": {
+    "kind": "differs",
+    "text": "The European Commission found in 2026 that Temu seriously underestimated illegal goods. In test purchases, a very high share of chargers failed.",
+    "ref": 21
+   },
+   "icon": "camera",
+   "size": {
+    "value": 140000000,
+    "unit": "count",
+    "measure": "Offers that Temu removed itself in the EU in one year (about)",
+    "asOf": "2024-07 to 2025-06",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 99.98,
+     "unit": "%",
+     "measure": "Precision: removed items that were really against the rules, as Temu reports",
+     "asOf": "2024-07 to 2025-06",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 79.4,
+     "unit": "%",
+     "measure": "Recall: share of all bad items that the system found, as Temu reports",
+     "asOf": "2024-07 to 2025-06",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "temu",
+     "why": "checks its offers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    1,
+    4,
+    21
+   ]
+  },
+  {
+   "id": "recommender",
+   "name": "Recommendation system",
+   "layer": "data",
+   "what": "Software that chooses which products a person sees first.",
+   "how": "It uses views, clicks and purchases, the price and type of the product, and the region and language of the device. EU users can turn off the personal part. A removed offer also leaves the recommendations.",
+   "icon": "model",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "listing-check",
+     "why": "shows only checked offers"
+    },
+    {
+     "to": "temu",
+     "why": "sorts its products"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "farm-models",
+   "name": "Models for growing food",
+   "layer": "data",
+   "what": "Computer models that decide on water, fertilizer and climate for plants. Teams built them for the strawberry competition of Pinduoduo.",
+   "how": "The winner joined the knowledge of growers, old harvest data and pictures of the fruit. The technology teams could control the climate by machine, and the farmers could not.",
+   "check": {
+    "kind": "claim",
+    "text": "Pinduoduo started the competition and published the results. We know of no independent check of the harvest numbers."
+   },
+   "icon": "flask",
+   "size": {
+    "value": 6.86,
+    "unit": "kg",
+    "measure": "Average strawberry harvest of a technology team",
+    "asOf": "2020-11",
+    "basis": "reported",
+    "ref": 15
+   },
+   "more": [
+    {
+     "value": 2.32,
+     "unit": "kg",
+     "measure": "Average harvest of a team of farmers",
+     "asOf": "2020-11",
+     "basis": "reported",
+     "ref": 15
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "pinduoduo",
+     "why": "organized the contest"
+    }
+   ],
+   "status": null,
+   "refs": [
+    15,
+    16
+   ]
+  },
+  {
+   "id": "pinduoduo",
+   "name": "Pinduoduo",
+   "layer": "product",
+   "what": "A shopping app in China with low prices. Buyers get a lower price when they form a team with friends.",
+   "how": "Other companies sell the goods, and Pinduoduo runs the market. It started in 2015 and has many farmers among its sellers.",
+   "icon": "cart",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "payments",
+     "why": "buyers pay here"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    18
+   ]
+  },
+  {
+   "id": "temu",
+   "name": "Temu",
+   "layer": "product",
+   "what": "A shopping app and website for buyers outside China. It started in the United States in September 2022.",
+   "how": "Sellers offer the goods, and Temu does not own them. Temu connects them with buyers, warehouses and delivery companies.",
+   "check": {
+    "kind": "differs",
+    "text": "The European Commission lists 75 million users a month in the EU. The report of Temu gives about 108 million for a later period.",
+    "ref": 4
+   },
+   "icon": "globe",
+   "size": {
+    "value": 108000000,
+    "unit": "people",
+    "measure": "Monthly active users in the EU (about)",
+    "asOf": "2024-07 to 2025-06",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "recommender",
+     "why": "sorts its products"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    3,
+    19
+   ]
+  },
+  {
+   "id": "grocery",
+   "name": "Duo Duo Grocery",
+   "layer": "product",
+   "what": "A food service in the Pinduoduo app. Buyers order today and collect the goods the next day near their home.",
+   "how": "It started in 2020. It has no delivery to the door.",
+   "icon": "store",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "grocery-warehouses",
+     "why": "sorts its food"
+    },
+    {
+     "to": "pinduoduo",
+     "why": "part of this app"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    18
+   ]
+  },
+  {
+   "id": "merchant-ads",
+   "name": "Advertising for sellers",
+   "layer": "product",
+   "what": "Sellers pay so that their product shows up when a buyer searches or browses.",
+   "how": "This and other small services bring about half of the revenue.",
+   "icon": "search",
+   "size": {
+    "value": 30300247000,
+    "unit": "USD/year",
+    "measure": "Revenue from online marketing services and others: 217,783.0 million yuan at 7.1875 yuan for one dollar",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "estimate",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "pinduoduo",
+     "why": "shown in the shop"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "transaction-services",
+   "name": "Fees for each sale",
+   "layer": "product",
+   "what": "Fees that sellers pay for services around a sale. They are the other half of the revenue.",
+   "how": "PDD does not say how much of this comes from Temu and how much from China.",
+   "icon": "chart",
+   "size": {
+    "value": 29782634000,
+    "unit": "USD/year",
+    "measure": "Revenue from transaction services: 214,062.7 million yuan at 7.1875 yuan for one dollar",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "estimate",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "temu",
+     "why": "part of the fees"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    2
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "Tencent",
+   "kind": "buys",
+   "what": "Payment, advertising and cloud services; Tencent is also a large shareholder",
+   "asOf": "2025",
+   "ref": 1
+  },
+  {
+   "to": "microsoft",
+   "kind": "runs-on",
+   "what": "Azure or a similar cloud stores data of the Temu platform for sellers",
+   "asOf": "2025",
+   "ref": 6
+  },
+  {
+   "to": "apple",
+   "kind": "runs-on",
+   "what": "The App Store offers the mobile apps",
+   "asOf": "2025",
+   "ref": 1
+  },
+  {
+   "to": "alphabet",
+   "kind": "runs-on",
+   "what": "Google sign-in and Google Maps for pickup points of Temu",
+   "asOf": "2026",
+   "ref": 5
+  },
+  {
+   "to": "meta",
+   "kind": "runs-on",
+   "what": "Facebook sign-in for Temu",
+   "asOf": "2026",
+   "ref": 5
+  },
+  {
+   "to": "DHL Group",
+   "kind": "buys",
+   "what": "Air freight and delivery to the door for Temu",
+   "asOf": "2025",
+   "ref": 12
+  },
+  {
+   "to": "Royal Mail",
+   "kind": "builds-with",
+   "what": "Temu orders in the Click & Drop shipping tool",
+   "asOf": "2025",
+   "ref": 11
+  },
+  {
+   "to": "La Poste",
+   "kind": "buys",
+   "what": "Home delivery, pickup points and parcel lockers in France",
+   "asOf": "2026",
+   "ref": 10
+  },
+  {
+   "to": "Austrian Post",
+   "kind": "buys",
+   "what": "Parcel delivery and storage of goods for orders",
+   "asOf": "2026",
+   "ref": 10
+  },
+  {
+   "to": "HackerOne",
+   "kind": "runs-on",
+   "what": "Program that pays for reports of security faults",
+   "asOf": "2024",
+   "ref": 13
+  }
+ ],
+ "gaps": [
+  "PDD publishes no figure for electricity, emissions or the energy source of its servers. The electricity here is our estimate for the offices only.",
+  "It does not say how many servers it has, who makes them, which data centers it uses or how much runs in outside clouds.",
+  "It does not split revenue, users or costs between Pinduoduo and Temu, and the filing gives no number of buyers.",
+  "PDD has no public engineering blog that we could find; the list of data programs comes from one job post.",
+  "The number of Temu warehouses and the shares of air and sea freight are estimates of experts, and the experts do not agree.",
+  "The investor website of PDD refused our research client, so the filing was read in a full copy on another site."
+ ],
+ "refs": [
+  {
+   "title": "25-26 St Stephen’s Green, node 3044925014",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/node/3044925014",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the building at 25-26 St Stephen’s Green",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Form 20-F, fiscal year 2025 (copy of the filing)",
+   "publisher": "PDD Holdings, copy at CompaniesMarketCap",
+   "url": "https://companiesmarketcap.com/pinduoduo/sec-reports-20f/0001104659-26-050727/",
+   "kind": "filing",
+   "date": "2026-04",
+   "supports": "Address, revenue, costs, employees, offices, servers, technology, logistics and Tencent",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Foreign exchange rates G.5A, annual averages",
+   "publisher": "Federal Reserve Board",
+   "url": "https://www.federalreserve.gov/releases/g5a/current/default.htm",
+   "kind": "docs",
+   "date": "2026-01-05",
+   "supports": "Average rate of 2025: 7.1875 yuan for one dollar",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Report on the systemic risk assessment of Temu, year 2",
+   "publisher": "Whaleco Technology Limited (Temu)",
+   "url": "https://dl.kwcdn.com/legal-report/20195053bec/84b7b92528bcbfe57a0c1e438f58f99c.pdf",
+   "kind": "report",
+   "date": "2025",
+   "supports": "Users in the EU, recommendations, checks of listings, cloud and payment",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Supervision of the designated very large online platforms and search engines",
+   "publisher": "European Commission",
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/list-designated-vlops-and-vloses",
+   "kind": "docs",
+   "date": "2026-12-17",
+   "supports": "Status of Temu under the Digital Services Act and the fine",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Privacy and cookie policy, United States",
+   "publisher": "Temu",
+   "url": "https://www.temu.com/privacy-and-cookie-policy.html",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Place of the data of U.S. users, sign-in services, maps and card security standard",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Partner platform privacy policy",
+   "publisher": "Temu",
+   "url": "https://partner.temu.com/protocol/temu_partner_platform_privacy_policy_20250523.pdf",
+   "kind": "docs",
+   "date": "2025-05-23",
+   "supports": "Microsoft Azure, and servers in the European Economic Area, Ireland and the United States",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Texas Temu settlement requires US data storage, China limits",
+   "publisher": "Recording Law",
+   "url": "https://www.recordinglaw.com/news/texas-temu-settlement-data-storage/",
+   "kind": "press",
+   "date": "2026-10-18",
+   "supports": "Rules of the settlement for data of people in Texas",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Temu Watch 10: logistics in times of tariffs",
+   "publisher": "Tech Buzz China",
+   "url": "https://techbuzzchina.substack.com/p/temu-watch-10-logistics-in-times",
+   "kind": "blog",
+   "date": "2025-12-12",
+   "supports": "Estimates of experts on warehouses and transport",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Temu Watch 12: update on markets, advertising and logistics strategies",
+   "publisher": "Tech Buzz China",
+   "url": "https://techbuzzchina.substack.com/p/temu-watch-12-update-on-markets-advertising",
+   "kind": "blog",
+   "date": "2026-03-12",
+   "supports": "Estimates of experts on warehouses and on air and sea freight",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "A better way to sell for smaller businesses",
+   "publisher": "Post & Parcel, written by a Temu manager",
+   "url": "https://postandparcel.info/162499/features/e-commerce-features/a-better-way-to-sell-for-smaller-businesses/",
+   "kind": "blog",
+   "date": "2026-07-31",
+   "supports": "Delivery partners and local sellers",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Temu expands European delivery network",
+   "publisher": "Ecommerce News Europe",
+   "url": "https://ecommercenews.eu/temu-expands-european-delivery-network-2/",
+   "kind": "press",
+   "date": "2025-11-27",
+   "supports": "Contracts with Royal Mail and bpost and the goal for local warehouses",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "DHL Group and Temu sign Memorandum of Understanding",
+   "publisher": "International Post Corporation",
+   "url": "https://www.ipc.be/news-portal/e-commerce/2025/04/08/08/44/dhl-group-and-temu-sign-memorandum-of-understanding",
+   "kind": "press",
+   "date": "2025-04-08",
+   "supports": "Services of DHL for Temu",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Temu achieves MASA certification",
+   "publisher": "Global Security Mag",
+   "url": "https://www.globalsecuritymag.com/temu-achieves-masa-certification-reinforcing-commitment-to-user-security-and.html",
+   "kind": "press",
+   "date": "2024",
+   "supports": "App security test, bug bounty program and two-factor sign-in",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Job post of the storage team of the PDD middle platform",
+   "publisher": "LeetCode China, written by a recruiter",
+   "url": "https://leetcode.cn/discuss/post/3606323/nei-tui-pin-duo-duo-ji-chu-jia-gou-xiao-293vn/",
+   "kind": "blog",
+   "date": "2025-03-11",
+   "supports": "Names of the open data programs that the team uses",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Technology beats humans at growing strawberries in Pinduoduo Smart Agriculture Competition",
+   "publisher": "Pinduoduo, by GlobeNewswire on Yahoo",
+   "url": "https://www.yahoo.com/news/technology-beats-humans-growing-strawberries-040000601.html",
+   "kind": "press",
+   "date": "2020-12-16",
+   "supports": "Result of the farm competition",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Tech tops tradition in strawberry competition",
+   "publisher": "Asiafruit",
+   "url": "https://www.fruitnet.com/asiafruit/tech-tops-tradition-in-strawberry-competition/183839.article",
+   "kind": "press",
+   "date": "2020-12",
+   "supports": "How the winner worked and what helped the technology teams",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "The deals behind Temu: its hidden environmental price and climate silence",
+   "publisher": "Greenpeace International",
+   "url": "https://www.greenpeace.org/international/story/64710/the-deals-behind-temu-its-hidden-environmental-price-and-climate-silence/",
+   "kind": "report",
+   "date": "2024-01",
+   "supports": "Missing data on electricity and emissions",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Pinduoduo",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pinduoduo",
+   "kind": "encyclopedia",
+   "date": "2026-12",
+   "supports": "Start in 2015, headquarters of the group in Ireland, grocery and the malware case of 2023",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Temu",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Temu",
+   "kind": "encyclopedia",
+   "date": "2026-12",
+   "supports": "Start in September 2022, warehouses in the United States and lawsuits about user data",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Google suspends Chinese e-commerce app Pinduoduo over malware",
+   "publisher": "Krebs on Security",
+   "url": "https://krebsonsecurity.com/2023/03/google-suspends-chinese-e-commerce-app-pinduoduo-over-malware/",
+   "kind": "press",
+   "date": "2023-03",
+   "supports": "Suspension of the Pinduoduo app by Google",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Commission fines Temu €200 million for breaching the Digital Services Act",
+   "publisher": "European Commission",
+   "url": "https://digital-strategy.ec.europa.eu/en/news/commission-fines-temu-eu200-million-breaching-digital-services-act",
+   "kind": "docs",
+   "date": "2026-05",
+   "supports": "Test purchases and the errors in the risk assessment of Temu",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Office buildings, 2018 survey",
+   "publisher": "U.S. Energy Information Administration",
+   "url": "https://www.eia.gov/consumption/commercial/pba/office.php",
+   "kind": "docs",
+   "date": "2018",
+   "supports": "Electricity of all U.S. office buildings, 775 trillion Btu; with their floor area this gives 13.6 kWh for each square foot",
+   "opened": "2026-12-26"
+  }
+ ]
+}

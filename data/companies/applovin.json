@@ -1,0 +1,1401 @@
+{
+ "id": "applovin",
+ "name": "AppLovin",
+ "ticker": "APP",
+ "self": [
+  "AppLovin",
+  "U.S. Securities and Exchange Commission",
+  "Adjust",
+  "Adjust, at Postgres Conference",
+  "PGConf.dev",
+  "The Motley Fool",
+  "Stock Analysis",
+  "Dice"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/AppLovin",
+ "asOf": "2026-12-26",
+ "hq": {
+  "name": "AppLovin head office",
+  "city": "Palo Alto, California",
+  "lat": 37.4186,
+  "lon": -122.1466,
+  "ref": 0,
+  "note": "1100 Page Mill Road. The map gives no house number for this building. We chose the building next to the position that the U.S. Census Bureau gives for the address."
+ },
+ "summary": "AppLovin uses an AI model to choose the ads in mobile games. Most of its computers are rented from the cloud.",
+ "quirk": {
+  "text": "Google says that AppLovin moved seven data centers to its cloud in 2021. Five of them moved in a single day.",
+  "ref": 3
+ },
+ "figures": {
+  "revenue": {
+   "value": 5480717000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": "Without the games business, which was sold on 2025-06-30."
+  },
+  "capex": {
+   "value": 473000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": "Purchases of property and equipment. Most computers are rented, so this number is very small. Payments for leased equipment were 18,669,000 USD more."
+  },
+  "property-net": {
+   "value": 122445000,
+   "unit": "USD",
+   "period": "2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": "Includes leased servers and network equipment."
+  },
+  "research-development": {
+   "value": 226510000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "employees": {
+   "value": 898,
+   "unit": "people",
+   "period": "2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": null
+  },
+  "electricity-total": {
+   "value": 990,
+   "unit": "MWh/year",
+   "period": "2025",
+   "basis": "ours",
+   "ref": 0,
+   "low": 495,
+   "high": 1490,
+   "sum": [
+    "72812*13.6/1000*.5",
+    "72812*13.6/1000",
+    "72812*13.6/1000*1.5"
+   ],
+   "covers": "Only the head office, without the rented cloud",
+   "how": "A rough number: the floor area of the head office, 72,812 square feet, times the average of U.S. offices, 13.6 kWh for each square foot. The range is 50% each way.",
+   "refs": [
+    0,
+    28
+   ]
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": null
+ },
+ "components": [
+  {
+   "id": "cloud-power",
+   "name": "Power use of the cloud",
+   "layer": "energy",
+   "what": "AppLovin rents most of its computers from a cloud provider, so it does not buy most of the power itself. The number here is for all Google data centers.",
+   "how": "PUE compares the total energy of a data center with the energy of the computers. A value of 1.09 means 9% extra, mostly for cooling.",
+   "check": {
+    "kind": "claim",
+    "text": "Google measures its data centers itself. We know of no independent check of the average."
+   },
+   "icon": "transformer",
+   "size": {
+    "value": 1.09,
+    "unit": "PUE",
+    "measure": "Average of all Google data centers",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "cloud-regions",
+     "why": "feeds"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    5
+   ]
+  },
+  {
+   "id": "carbon-free",
+   "name": "Carbon-free energy",
+   "layer": "energy",
+   "what": "The part of the electricity of Google that comes from sources without carbon at the same hour and in the same region. AppLovin publishes no number of its own.",
+   "how": null,
+   "check": {
+    "kind": "claim",
+    "text": "Google calculates this share itself. We know of no independent check."
+   },
+   "icon": "solar",
+   "size": {
+    "value": 65,
+    "unit": "percent",
+    "measure": "Google data centers and offices, about",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "cloud-power",
+     "why": "is a part of"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7
+   ]
+  },
+  {
+   "id": "cdn",
+   "name": "Cloud CDN",
+   "layer": "network",
+   "what": "A network of Google that keeps copies of files near the users. An ad with a video then starts faster.",
+   "how": "The first request brings the file from the main store. Later requests nearby get the copy.",
+   "icon": "globe",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "cloud-storage",
+     "why": "keeps copies from"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "cloud-armor",
+   "name": "Cloud Armor and load balancer",
+   "layer": "network",
+   "what": "Google services at the entrance of the platform. Cloud Armor blocks attacks, and the load balancer divides the requests between many servers.",
+   "how": null,
+   "icon": "shield",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "gke",
+     "why": "sends requests to"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "ad-traffic",
+   "name": "Ad request traffic",
+   "layer": "network",
+   "what": "Phones ask for an ad each time an app has a free place for one. The platform must answer very quickly, before the player sees a gap.",
+   "how": "After the move to Google Cloud, the delay of the bidding platform fell by 25%, says Google.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers come from Google, which sells the cloud service. We know of no independent measurement."
+   },
+   "icon": "satellite",
+   "size": {
+    "value": 2500000,
+    "unit": "requests/second",
+    "measure": "Requests handled, more than",
+    "asOf": "2023-12",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "cloud-armor",
+     "why": "enters through"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "wurl-distribution",
+   "name": "Wurl channel distribution",
+   "layer": "network",
+   "what": "Wurl sends streaming TV channels over the internet to TV makers and apps. Samsung, LG, Vizio and Roku are examples.",
+   "how": "A content company uploads its shows. Wurl makes a channel from them and delivers it to each app.",
+   "check": {
+    "kind": "claim",
+    "text": "The head of Wurl gave these numbers in an interview. We know of no independent count."
+   },
+   "icon": "mast",
+   "size": {
+    "value": 4000,
+    "unit": "channels",
+    "measure": "Channels launched, about",
+    "asOf": "2024-06",
+    "basis": "reported",
+    "ref": 23
+   },
+   "more": [
+    {
+     "value": 40,
+     "unit": "apps",
+     "measure": "TV systems and apps that Wurl works with, about",
+     "asOf": "2024-06",
+     "basis": "reported",
+     "ref": 23
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "wurl",
+     "why": "is a part of"
+    }
+   ],
+   "status": null,
+   "refs": [
+    23,
+    24
+   ]
+  },
+  {
+   "id": "palo-alto",
+   "name": "Palo Alto head office",
+   "layer": "sites",
+   "what": "The head office of AppLovin in Silicon Valley. The space is rented until May 2028.",
+   "how": null,
+   "icon": "building",
+   "size": {
+    "value": 72812,
+    "unit": "square feet",
+    "measure": "Rented floor area, about",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Palo Alto, California",
+     "lat": 37.4186,
+     "lon": -122.1466,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    0,
+    2,
+    26
+   ]
+  },
+  {
+   "id": "burlingame",
+   "name": "New space in Burlingame",
+   "layer": "sites",
+   "what": "AppLovin rented space in a new office building near San Francisco. The building is close to a train station.",
+   "how": "The size of the space is not public. The company still used the Palo Alto address in its last annual report.",
+   "icon": "building",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "Burlingame, California",
+     "lat": 37.5781,
+     "lon": -122.3473,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    25,
+    0
+   ]
+  },
+  {
+   "id": "offices",
+   "name": "Offices around the world",
+   "layer": "sites",
+   "what": "AppLovin has employees in 15 countries. The annual report names offices in Beijing, Shanghai, Berlin, Frankfurt and Singapore.",
+   "how": "About 60% of the employees work outside the United States.",
+   "icon": "building",
+   "size": {
+    "value": 15,
+    "unit": "countries",
+    "measure": "Countries with employees",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Beijing, China",
+     "lat": 39.9057,
+     "lon": 116.3913,
+     "kind": "office"
+    },
+    {
+     "name": "Shanghai, China",
+     "lat": 31.2313,
+     "lon": 121.47,
+     "kind": "office"
+    },
+    {
+     "name": "Berlin, Germany",
+     "lat": 52.5174,
+     "lon": 13.3951,
+     "kind": "office"
+    },
+    {
+     "name": "Frankfurt, Germany",
+     "lat": 50.1106,
+     "lon": 8.6821,
+     "kind": "office"
+    },
+    {
+     "name": "Singapore",
+     "lat": 1.3571,
+     "lon": 103.8195,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    0,
+    22
+   ]
+  },
+  {
+   "id": "cloud-regions",
+   "name": "Google Cloud data centers",
+   "layer": "sites",
+   "what": "Most of the platform runs in data centers of Google. AppLovin does not say which regions it uses.",
+   "how": "In 2021, the company moved seven data centers to Google Cloud. In 2024, it signed a larger contract with a cloud provider that the report does not name.",
+   "icon": "datahall",
+   "size": {
+    "value": 542674000,
+    "unit": "USD/year",
+    "measure": "Data center costs, mostly cloud services",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 1300000000,
+     "unit": "USD",
+     "measure": "Smallest spending in the cloud contract over three years",
+     "asOf": "2024-08",
+     "basis": "reported",
+     "ref": 0
+    },
+    {
+     "value": 1100000000,
+     "unit": "USD",
+     "measure": "Paid toward that contract",
+     "asOf": "2026-09-30",
+     "basis": "reported",
+     "ref": 9
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "gke",
+     "why": "hosts"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    0,
+    9
+   ]
+  },
+  {
+   "id": "europe-equipment",
+   "name": "Property in Europe",
+   "layer": "sites",
+   "what": "AppLovin has more property and rented space in Germany and the Netherlands than in the United States. Adjust, its measurement company, comes from Berlin.",
+   "how": "The value covers property, equipment and rented offices. The report does not say which part is servers.",
+   "icon": "rack",
+   "size": {
+    "value": 92369000,
+    "unit": "USD",
+    "measure": "Germany 62,696,000 and Netherlands 29,673,000, added",
+    "asOf": "2025-12-31",
+    "basis": "estimate",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    0,
+    22
+   ]
+  },
+  {
+   "id": "leased-servers",
+   "name": "Leased servers",
+   "layer": "hardware",
+   "what": "Servers and network equipment that AppLovin leases for several years. It runs these next to the rented cloud.",
+   "how": "This type of lease works like a loan: the company pays each month and uses the machines for most of their life.",
+   "icon": "rack",
+   "size": {
+    "value": 140272000,
+    "unit": "USD",
+    "measure": "Payments still to come",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 212208000,
+     "unit": "USD",
+     "measure": "Value of the leased equipment before wear",
+     "asOf": "2025-12-31",
+     "basis": "reported",
+     "ref": 0
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "l4-gpus",
+   "name": "NVIDIA L4 GPUs",
+   "layer": "hardware",
+   "what": "Graphics chips that run the ad models in Google Cloud. A GPU does many small calculations at the same time.",
+   "how": "AppLovin moved from the older T4 chips to machines with L4 chips. Google says that the price for the same work became up to 40% better.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers come from Google, which sells the machines. We know of no independent test of this case."
+   },
+   "icon": "chip",
+   "size": {
+    "value": 4,
+    "unit": "times",
+    "measure": "Speed compared with the T4, up to",
+    "asOf": "2023-12",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "axon",
+     "why": "runs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5
+   ]
+  },
+  {
+   "id": "g4-machines",
+   "name": "G4 machines",
+   "layer": "hardware",
+   "what": "A newer Google machine with eight NVIDIA RTX PRO 6000 chips and two AMD processors. In 2025, Google named AppLovin as a customer that wants to use it to serve ads.",
+   "how": "We found no page that says how many of these machines AppLovin uses now.",
+   "icon": "server",
+   "size": {
+    "value": 8,
+    "unit": "GPUs",
+    "measure": "Graphics chips in one machine",
+    "asOf": "2025-06",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "axon",
+     "why": "can run"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6
+   ]
+  },
+  {
+   "id": "training-cluster",
+   "name": "Training computers",
+   "layer": "hardware",
+   "what": "A group of computers with GPUs that teaches the ad models. The newest models are larger and need more computing power.",
+   "how": "The model reads old examples and changes its own numbers until its guesses get better. AppLovin does not give the size of the group.",
+   "icon": "rack",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "axon",
+     "why": "trains"
+    }
+   ],
+   "status": null,
+   "refs": [
+    8,
+    14
+   ]
+  },
+  {
+   "id": "axon",
+   "name": "Axon AI model",
+   "layer": "platform",
+   "what": "The model that chooses which ad a person sees. It guesses how likely this person is to install the app or to buy something.",
+   "how": "The first Axon used a tree with hundreds of thousands of yes-or-no steps. Axon 2 is a deep neural network. It gives each user and each ad a list of numbers, and these numbers show what fits together.",
+   "icon": "model",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "ad-traffic",
+     "why": "answers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12,
+    0,
+    8,
+    26
+   ]
+  },
+  {
+   "id": "gke",
+   "name": "Google Kubernetes Engine",
+   "layer": "platform",
+   "what": "The system that starts and stops the programs of AppLovin on many servers. Programs run in containers, which are small closed packages.",
+   "how": "When more requests come in, the system adds servers. When it is quiet, it removes them. AppLovin once had to double its computing capacity in less than three months, after it bought MoPub from Twitter.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers come from Google, which sells the service. We know of no independent source."
+   },
+   "icon": "container",
+   "size": {
+    "value": 3,
+    "unit": "times",
+    "measure": "Growth of traffic in less than 90 days after the MoPub purchase",
+    "asOf": "2022",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "l4-gpus",
+     "why": "gives work to"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5,
+    3,
+    26
+   ]
+  },
+  {
+   "id": "ai-coding",
+   "name": "Code written by AI",
+   "layer": "platform",
+   "what": "The head of AppLovin says that language models write most of the code. The engineers plan the work and check the result.",
+   "how": "The company has only about 380 employees in research and development.",
+   "check": {
+    "kind": "claim",
+    "text": "The head of AppLovin gave this number in an interview. We know of no independent check."
+   },
+   "icon": "code",
+   "size": {
+    "value": 80,
+    "unit": "percent",
+    "measure": "Part of the code about 18 months before the interview, more than",
+    "asOf": "2026-05",
+    "basis": "reported",
+    "ref": 15
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    15,
+    0,
+    12
+   ]
+  },
+  {
+   "id": "ad-review",
+   "name": "Automatic ad check",
+   "layer": "platform",
+   "what": "An AI agent of AppLovin. The company says that it checks every ad, website and app before people see it. It looks for fraud and bad quality.",
+   "how": "The company built it before it opened the platform to all advertisers.",
+   "check": {
+    "kind": "claim",
+    "text": "AppLovin describes the tool itself. In February 2025, a short seller alleged ad fraud, as Wikipedia reports. We found no court decision on it."
+   },
+   "icon": "search",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "ads-manager",
+     "why": "checks ads from"
+    }
+   ],
+   "status": null,
+   "refs": [
+    13,
+    26
+   ]
+  },
+  {
+   "id": "adjust-kafka",
+   "name": "Adjust data stream",
+   "layer": "platform",
+   "what": "Kafka is a system that takes in many messages and keeps them in order. Adjust uses it to bring events to its databases.",
+   "how": "A small program of its own, called Schaufel, moves the messages from Kafka to PostgreSQL. The name is German for shovel.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers come from slides of Adjust from 2019. We know of no independent check."
+   },
+   "icon": "queue",
+   "size": {
+    "value": 1000000,
+    "unit": "items/second",
+    "measure": "Events taken in, up to",
+    "asOf": "2019-05",
+    "basis": "reported",
+    "ref": 20
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "bagger",
+     "why": "fills"
+    }
+   ],
+   "status": null,
+   "refs": [
+    20,
+    21
+   ]
+  },
+  {
+   "id": "bigquery",
+   "name": "BigQuery",
+   "layer": "data",
+   "what": "A Google database for questions over very large tables. It is part of the AI platform of AppLovin.",
+   "how": "It stores data by column and lets many servers read at the same time.",
+   "icon": "database",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    5
+   ]
+  },
+  {
+   "id": "cloud-storage",
+   "name": "Cloud Storage",
+   "layer": "data",
+   "what": "A Google store for files of any size.",
+   "how": "AppLovin keeps files in a few central places, and the network of Google brings copies to the users.",
+   "icon": "database",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "data-pipeline",
+   "name": "Training data pipeline",
+   "layer": "data",
+   "what": "Programs that turn raw events into examples for the models. They must handle new data all the time.",
+   "how": "Google names Dataproc, its service for tools such as Apache Spark. A job page of AppLovin asks for people who know Spark or Flink.",
+   "icon": "queue",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "training-cluster",
+     "why": "brings data to"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    19
+   ]
+  },
+  {
+   "id": "pixel",
+   "name": "Store events",
+   "layer": "data",
+   "what": "A small piece of code on the website of a store. It helps AppLovin to see when an ad leads to a sale.",
+   "how": "With this data, the model learns which ads lead to real sales.",
+   "icon": "cart",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "data-pipeline",
+     "why": "sends events to"
+    }
+   ],
+   "status": null,
+   "refs": [
+    18,
+    12,
+    8
+   ]
+  },
+  {
+   "id": "adjust-kpi",
+   "name": "Adjust report database",
+   "layer": "data",
+   "what": "A group of PostgreSQL databases that count installs and other events for the customers of Adjust.",
+   "how": "The first servers write down each event. Later steps add up the numbers and send them to the databases for customers.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers come from slides of Adjust from 2019. We know of no independent check."
+   },
+   "icon": "database",
+   "size": {
+    "value": 1,
+    "unit": "PB",
+    "measure": "Size, almost",
+    "asOf": "2019-05",
+    "basis": "reported",
+    "ref": 20
+   },
+   "more": [
+    {
+     "value": 300000,
+     "unit": "requests/second",
+     "measure": "Highest number of requests",
+     "asOf": "2019-05",
+     "basis": "reported",
+     "ref": 20
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "adjust",
+     "why": "gives numbers to"
+    }
+   ],
+   "status": null,
+   "refs": [
+    20
+   ]
+  },
+  {
+   "id": "bagger",
+   "name": "Bagger log store",
+   "layer": "data",
+   "what": "A store for raw events that Adjust built with PostgreSQL. It replaced Elasticsearch, which was too slow at one petabyte.",
+   "how": "Data is stored in parts of one hour. When the disks are almost full, the oldest parts are deleted.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers come from slides of Adjust from 2019. We know of no independent check."
+   },
+   "icon": "database",
+   "size": {
+    "value": 10,
+    "unit": "PB",
+    "measure": "Size",
+    "asOf": "2019-05",
+    "basis": "reported",
+    "ref": 20
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    20,
+    21
+   ]
+  },
+  {
+   "id": "ads-manager",
+   "name": "AppLovin Ads",
+   "layer": "product",
+   "what": "The tool where companies buy ads. It makes almost all of the revenue. The annual report for 2025 calls it Axon Ads Manager.",
+   "how": "The advertiser gives a goal, for example how much money must come back for each dollar. The system then sets the price for each ad. Since June 2026, every company can sign up.",
+   "icon": "chart",
+   "size": {
+    "value": 5480717000,
+    "unit": "USD/year",
+    "measure": "Revenue of the whole company, mostly from this tool",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "axon",
+     "why": "uses"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "playable-ads",
+   "name": "Playable and rewarded ads",
+   "layer": "product",
+   "what": "Ads inside mobile games. A playable ad is a small game. A rewarded ad gives the player something, such as an extra life.",
+   "how": "A rewarded ad can take up to 60 seconds. About half of the ads are of this type.",
+   "check": {
+    "kind": "claim",
+    "text": "AppLovin gives the number of people itself. Analysts repeat it, and we know of no independent count."
+   },
+   "icon": "game",
+   "size": {
+    "value": 1000000000,
+    "unit": "people/day",
+    "measure": "People who can see the ads each day, more than",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 14
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "max",
+     "why": "are sold through"
+    }
+   ],
+   "status": null,
+   "refs": [
+    14,
+    12
+   ]
+  },
+  {
+   "id": "ad-maker",
+   "name": "AI tools for ads",
+   "layer": "product",
+   "what": "Tools that make ads with AI. One builds small interactive pages, and another makes videos.",
+   "how": "Many stores have no video that is long enough for a game ad. The tools are meant to close this gap.",
+   "icon": "video",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "playable-ads",
+     "why": "makes"
+    }
+   ],
+   "status": null,
+   "refs": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "max",
+   "name": "MAX",
+   "layer": "product",
+   "what": "A tool for app makers who show ads. For each free place, MAX holds an auction, and the highest offer wins.",
+   "how": "The app contains a small software kit from AppLovin. Versions for Android, iPhone, Unity, React Native, Flutter and Godot are on GitHub.",
+   "icon": "phone",
+   "size": {
+    "value": 25,
+    "unit": "networks",
+    "measure": "Ad networks that can take part, more than",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 17
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "ad-traffic",
+     "why": "starts"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    17,
+    16,
+    26
+   ]
+  },
+  {
+   "id": "adjust",
+   "name": "Adjust",
+   "layer": "product",
+   "what": "A service that tells app makers which ad brought a new user. It also finds false clicks and false installs.",
+   "how": "Adjust works apart from the ad business. AppLovin says that it does not use this data for its own models unless a customer asks for it.",
+   "check": {
+    "kind": "claim",
+    "text": "AppLovin says this about the data itself. The SEC investigated the company in February 2026, as Bloomberg Law reported. We know of no charge."
+   },
+   "icon": "chart",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    0,
+    22,
+    26,
+    27
+   ]
+  },
+  {
+   "id": "wurl",
+   "name": "Wurl",
+   "layer": "product",
+   "what": "A service for free TV channels on the internet and for the ads in them. It works for media companies such as A+E Networks and AMC Networks.",
+   "how": "AppLovin bought Wurl in 2022.",
+   "check": {
+    "kind": "claim",
+    "text": "Wurl gives the number of viewers itself. We know of no independent count."
+   },
+   "icon": "video",
+   "size": {
+    "value": 300000000,
+    "unit": "people",
+    "measure": "Viewers that the platform reaches, more than",
+    "asOf": "2023-05",
+    "basis": "reported",
+    "ref": 24
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    0,
+    24,
+    23,
+    26
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "alphabet",
+   "kind": "runs-on",
+   "what": "Google Cloud: servers, GPUs, storage and network",
+   "asOf": "2023-12",
+   "ref": 5
+  },
+  {
+   "to": "nvidia",
+   "kind": "runs-on",
+   "what": "L4 graphics chips in Google Cloud",
+   "asOf": "2023-12",
+   "ref": 5
+  },
+  {
+   "to": "meta",
+   "kind": "supplies",
+   "what": "Ads for a large client, which is also a partner",
+   "asOf": "2025-12-31",
+   "ref": 0
+  },
+  {
+   "to": "apple",
+   "kind": "runs-on",
+   "what": "Apps from the App Store that carry the ads",
+   "asOf": "2025-12-31",
+   "ref": 0
+  },
+  {
+   "to": "shopify",
+   "kind": "builds-with",
+   "what": "App that connects a store to AppLovin",
+   "asOf": "2026",
+   "ref": 18
+  },
+  {
+   "to": "Tripledot Studios",
+   "kind": "supplies",
+   "what": "Ads for the buyer of its games business",
+   "asOf": "2025-12-31",
+   "ref": 0
+  },
+  {
+   "to": "Peak Games",
+   "kind": "supplies",
+   "what": "Ads that find new players",
+   "asOf": "2023-12",
+   "ref": 5
+  },
+  {
+   "to": "DealDash",
+   "kind": "supplies",
+   "what": "Ads that find new customers",
+   "asOf": "2023-12",
+   "ref": 5
+  },
+  {
+   "to": "A+E Networks",
+   "kind": "supplies",
+   "what": "TV channels made and sent out by Wurl",
+   "asOf": "2024-06",
+   "ref": 23
+  },
+  {
+   "to": "AMC Networks",
+   "kind": "supplies",
+   "what": "Wurl services for streaming",
+   "asOf": "2023-05",
+   "ref": 24
+  },
+  {
+   "to": "BBC Studios",
+   "kind": "supplies",
+   "what": "Wurl services for streaming",
+   "asOf": "2023-05",
+   "ref": 24
+  },
+  {
+   "to": "Samsung Electronics",
+   "kind": "builds-with",
+   "what": "Free TV channels on Samsung TVs, through Wurl",
+   "asOf": "2024-06",
+   "ref": 23
+  },
+  {
+   "to": "Roku",
+   "kind": "builds-with",
+   "what": "TV channels and ads, through Wurl",
+   "asOf": "2024-06",
+   "ref": 23
+  }
+ ],
+ "refs": [
+  {
+   "title": "Form 10-K, fiscal year 2025",
+   "publisher": "AppLovin",
+   "url": "https://s21.q4cdn.com/165405286/files/doc_financials/2025/ar/d6d59334-570b-453f-8c55-30d0bda96a8e.pdf",
+   "kind": "filing",
+   "date": "2026-02",
+   "supports": "Head office address, revenue, employees, data center costs, leases, cloud contract and products",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Company facts from 10-K and 10-Q filings, CIK 0001751008",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001751008.json",
+   "kind": "filing",
+   "date": "2026-11",
+   "supports": "Revenue and research spending of 2025",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Geocoder: 1100 Page Mill Road, Palo Alto",
+   "publisher": "U.S. Census Bureau",
+   "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1100%20Page%20Mill%20Road%2C%20Palo%20Alto%2C%20CA%2094304&benchmark=Public_AR_Current&format=json",
+   "kind": "register",
+   "date": "2026",
+   "supports": "Position of the head office address on the street",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Google Cloud to power the next phase of growth of AppLovin",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/products/application-modernization/applovin-powers-future-growth-with-google-cloud",
+   "kind": "press",
+   "date": "2022-10",
+   "supports": "Move of seven data centers, network services and Dataproc",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Migration solved: customer stories",
+   "publisher": "Google Cloud",
+   "url": "https://services.google.com/fh/files/misc/globalmigrationcustomerebook_2022.pdf",
+   "kind": "report",
+   "date": "2022",
+   "supports": "Five data centers in a single day and faster bidding",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "AppLovin builds AI ad platform on Google Cloud G2 VMs",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/products/compute/applovin-builds-ai-ad-platform-on-google-cloud-g2-vms",
+   "kind": "press",
+   "date": "2023-12",
+   "supports": "Requests per second, NVIDIA L4 GPUs, GKE, Vertex AI and BigQuery",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "New G4 VMs with NVIDIA RTX PRO 6000",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/blog/products/compute/introducing-g4-vm-with-nvidia-rtx-pro-6000",
+   "kind": "press",
+   "date": "2025-06",
+   "supports": "Plan of AppLovin to use G4 and the parts of one machine",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "2026 Environmental Report",
+   "publisher": "Google",
+   "url": "https://sustainability.google/files/google-2026-environmental-report.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Efficiency and carbon-free energy of Google data centers",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Q3 2026 earnings call transcript",
+   "publisher": "The Motley Fool",
+   "url": "https://www.fool.com/earnings/call-transcripts/2026/11/05/applovin-app-q3-2026-earnings-call-transcript/",
+   "kind": "press",
+   "date": "2026-11",
+   "supports": "New larger models, training compute and data center costs",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "AppLovin revenue gains 55% as new ad models lift gaming",
+   "publisher": "PPC Land",
+   "url": "https://ppc.land/applovin-revenue-gains-55-to-2-18bn-as-new-ad-models-lift-gaming/",
+   "kind": "press",
+   "date": "2026-11",
+   "supports": "Data center costs, payments on the cloud contract and product names from the 10-Q",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Axon platform opens to all in June",
+   "publisher": "PPC Land",
+   "url": "https://ppc.land/applovins-1-84b-q1-beats-guidance-as-axon-platform-opens-to-all-in-june/",
+   "kind": "press",
+   "date": "2026-05",
+   "supports": "Opening of the ad platform and AI tools for ads",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "AppLovin Q2 2026 earnings review",
+   "publisher": "Finsee",
+   "url": "https://finsee.ai/earnings/app/2026/q2/en/",
+   "kind": "press",
+   "date": "2026-08",
+   "supports": "AI tools for ads are in use",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Inside the AppLovin ad engine, notes on an interview",
+   "publisher": "BidClub",
+   "url": "https://bidclub.ai/e/inside-applovin-s-100b-ad-engine",
+   "kind": "press",
+   "date": "2026-08",
+   "supports": "How Axon 1 and Axon 2 work; playable ads",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "UBS Global Technology and AI Conference, transcript",
+   "publisher": "AppLovin",
+   "url": "https://s21.q4cdn.com/165405286/files/doc_events/2025/12/02/UBS-Global-Technology-and-AI-Conference-2025.pdf",
+   "kind": "report",
+   "date": "2025-12",
+   "supports": "Automatic check of ads and websites, ad spending and GPU costs",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Nasdaq 54th Investor Conference, transcript",
+   "publisher": "Stock Analysis",
+   "url": "https://stockanalysis.com/stocks/app/transcripts/688521-nasdaq-54th-investor-conference/",
+   "kind": "press",
+   "date": "2026-06",
+   "supports": "Daily users, rewarded ads and cost of data centers",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Adam Foroughi, interview",
+   "publisher": "David Senra",
+   "url": "https://www.davidsenra.com/episode/adam-foroughi",
+   "kind": "press",
+   "date": "2026-05",
+   "supports": "Part of the code that AI writes",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "AppLovin on GitHub",
+   "publisher": "AppLovin",
+   "url": "https://github.com/AppLovin",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Public code: versions of the MAX kit for many systems",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "AppLovin MAX SDK for Android",
+   "publisher": "AppLovin",
+   "url": "https://github.com/AppLovin/AppLovin-MAX-SDK-Android",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Number of ad networks in MAX",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "AppLovin app in the Shopify App Store",
+   "publisher": "Shopify",
+   "url": "https://apps.shopify.com/applovin",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "How a store connects to AppLovin",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "ML Data Infrastructure Engineer, job page",
+   "publisher": "Dice",
+   "url": "https://www.dice.com/job-detail/d77b9414-f489-427f-93c9-ac105cb7504b",
+   "kind": "careers",
+   "date": "2026",
+   "supports": "Data tools for model training",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "PostgreSQL as a Big Data Platform, slides",
+   "publisher": "Adjust, at Postgres Conference",
+   "url": "https://postgresconf.org/system/events/document/000/001/154/PostgreSQL_Big_Data-4.pdf",
+   "kind": "talk",
+   "date": "2019-05",
+   "supports": "Databases of Adjust: size, speed and design",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Building Petabyte-Scale Postgres Clusters with Bagger, slides",
+   "publisher": "PGConf.dev",
+   "url": "https://www.pgevents.ca/events/pgconfdev2024/sessions/session/135/slides/30/",
+   "kind": "talk",
+   "date": "2024-06",
+   "supports": "Why Adjust replaced Elasticsearch and how the log store works",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Adjust on GitHub",
+   "publisher": "Adjust",
+   "url": "https://github.com/adjust",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Home city and public code of Adjust",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Interview with the head of Wurl",
+   "publisher": "Marketecture",
+   "url": "https://news.marketecture.tv/p/wurl-ron-gutman",
+   "kind": "press",
+   "date": "2024-06",
+   "supports": "Channels, content companies and apps of Wurl",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Wurl matches viewers to content",
+   "publisher": "StreamTV Insider",
+   "url": "https://www.streamtvinsider.com/advertising/wurl-matches-viewers-content-targets-roas-contentdiscovery-ad-platform",
+   "kind": "press",
+   "date": "2023-05",
+   "supports": "Reach and customers of Wurl",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "220 Park in Burlingame is fully leased",
+   "publisher": "The Registry",
+   "url": "https://news.theregistrysf.com/dostart-development-and-sares-regis-announce-100-office-lease-up-at-185000-sqft-220-park-in-burlingame/",
+   "kind": "press",
+   "date": "2026-02",
+   "supports": "New office space of AppLovin",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "AppLovin",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/AppLovin",
+   "kind": "encyclopedia",
+   "date": "2026-12",
+   "supports": "Head office, start in 2012, the purchases of MAX, Adjust, MoPub and Wurl, Axon 2 in 2023, and reports of short sellers",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "SEC says probe involving AppLovin still active and ongoing",
+   "publisher": "Bloomberg Law",
+   "url": "https://news.bloomberglaw.com/securities-law/sec-says-probe-involving-applovin-still-active-and-ongoing-1",
+   "kind": "press",
+   "date": "2026-02",
+   "supports": "Investigation of the SEC in February 2026",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Office buildings, 2018 survey",
+   "publisher": "U.S. Energy Information Administration",
+   "url": "https://www.eia.gov/consumption/commercial/pba/office.php",
+   "kind": "docs",
+   "date": "2018",
+   "supports": "Electricity of all U.S. office buildings, 775 trillion Btu; with their floor area this gives 13.6 kWh for each square foot",
+   "opened": "2026-12-26"
+  }
+ ],
+ "gaps": [
+  "AppLovin publishes no numbers for electricity in the reports that we read. The figure here is our estimate for the head office only.",
+  "It gives the floor area of the head office but not of all its offices.",
+  "The annual report does not name the cloud provider of the large contract. Google describes AppLovin as a customer, so we connect the two, but this is our conclusion.",
+  "The number of GPUs, the cloud regions and the size of the models are not public.",
+  "The numbers for the databases of Adjust are from 2019. The design can be different today.",
+  "Our network could not open the websites applovin.com and axon.ai, so some product details come from other sources.",
+  "AppLovin rented space in Burlingame in 2026. We could not confirm that the head office moves there."
+ ],
+ "status": null
+}

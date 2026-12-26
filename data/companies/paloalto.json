@@ -2,6 +2,15 @@
  "id": "paloalto",
  "name": "Palo Alto Networks",
  "ticker": "PANW",
+ "self": [
+  "Palo Alto Networks / Tel Aviv Stock Exchange",
+  "SEC",
+  "Palo Alto Networks",
+  "GitHub",
+  "Palo Alto Networks / Checkov",
+  "The Motley Fool"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Palo_Alto_Networks",
  "asOf": "2026-12-24",
  "hq": {
   "name": "Palo Alto Networks headquarters",
@@ -12,7 +21,7 @@
  },
  "summary": "Palo Alto Networks sells firewalls and security services; the services run in public clouds and rented data centers, and the large firewalls use custom chips.",
  "quirk": {
-  "text": "WildFire runs suspect files on a hypervisor that Palo Alto Networks wrote itself. It avoids open-source projects, because attackers can read their code too.",
+  "text": "Palo Alto Networks says that WildFire runs suspect files on a hypervisor that it wrote itself. It avoids open-source projects, because attackers can read their code too.",
   "ref": 12
  },
  "figures": {
@@ -114,7 +123,11 @@
    "name": "Clean power for the campus",
    "layer": "energy",
    "what": "Clean power for the headquarters from the city utility, Silicon Valley Power.",
-   "how": "The utility matches the use with wind and solar power from California, at each hour of the day. The contract started in January 2023.",
+   "how": "The company says that the utility matches the use with wind and solar power from California, at each hour of the day. The contract started in January 2023.",
+   "check": {
+    "kind": "claim",
+    "text": "The match at each hour is a statement of the company. We found no document of the utility that says so."
+   },
    "icon": "plug",
    "size": {
     "value": 17757,
@@ -722,8 +735,12 @@
    "id": "pa-7500",
    "name": "PA-7500 firewall",
    "layer": "hardware",
-   "what": "The largest firewall of the company, for internet providers and large data centers. Cards plug into a chassis.",
+   "what": "The largest firewall of the company. It is for internet providers and large data centers. Cards plug into a chassis.",
    "how": "Network cards have two FE-400 chips each. The security cards have several 20-core processors that look inside the traffic.",
+   "check": {
+    "kind": "claim",
+    "text": "The speed comes from the company. We know of no independent test."
+   },
    "icon": "rack",
    "size": {
     "value": 1.5,
@@ -755,8 +772,12 @@
    "id": "pa-5500",
    "name": "PA-5500 firewalls",
    "layer": "hardware",
-   "what": "Firewalls of two or three rack units for the edge of a data center. They can also check traffic with encryption that is safe against quantum computers.",
+   "what": "Firewalls of two or three rack units for the edge of a data center. The company says that they can also check traffic with encryption that is safe against quantum computers.",
    "how": "One processor with 64 to 256 cores does two jobs. Some cores manage the box and most cores inspect traffic. An FE-400 chip and an FPGA help with encryption and with known connections.",
+   "check": {
+    "kind": "claim",
+    "text": "The speed comes from the company. We know of no independent test."
+   },
    "icon": "server",
    "size": {
     "value": 300,
@@ -822,8 +843,12 @@
    "id": "pan-os",
    "name": "PAN-OS single-pass design",
    "layer": "platform",
-   "what": "The operating system of all firewalls: hardware, virtual machine, container and cloud. It does each check on a packet only one time.",
+   "what": "The operating system of all firewalls: hardware, virtual machine, container and cloud. The company says that it does each check on a packet only one time.",
    "how": "One pass does the network work, the policy, the detection of the application and the search for threats. Older designs send a packet through one engine after the other. In the first models, a separate processor or FPGA did each task.",
+   "check": {
+    "kind": "claim",
+    "text": "We found no test of the one-pass design. In a test of NSS Labs in 2025, a PA-1410 got 46.37% for protection, and 96.07% after an update."
+   },
    "icon": "code",
    "size": null,
    "more": [],
@@ -832,7 +857,8 @@
    "status": null,
    "refs": [
     11,
-    1
+    1,
+    22
    ]
   },
   {
@@ -896,6 +922,10 @@
    "layer": "data",
    "what": "Security data that customers send to Cortex XSIAM each day, from computers, networks and clouds.",
    "how": "Software groups the events into cases, so people look at fewer alerts.",
+   "check": {
+    "kind": "claim",
+    "text": "The company gave the amount of data in a call with investors. This page has no independent source for it."
+   },
    "icon": "queue",
    "size": {
     "value": 20,
@@ -924,8 +954,12 @@
    "id": "wildfire",
    "name": "WildFire file analysis",
    "layer": "data",
-   "what": "A cloud service that opens unknown files in a safe place and watches what they do. Firewalls get a new signature in seconds.",
+   "what": "A cloud service that opens unknown files in a safe place and watches what they do. The company says that firewalls get a new signature in seconds.",
    "how": "It uses static analysis, machine learning and a test run on a hypervisor of its own. If one step fails, it can still follow the next steps of an attack.",
+   "check": {
+    "kind": "claim",
+    "text": "The number of files and the speed come from the company. We know of no independent test."
+   },
    "icon": "flask",
    "size": {
     "value": 31,
@@ -970,6 +1004,10 @@
    "layer": "data",
    "what": "The number of attacks that the cloud security services stop each day in the traffic of customers.",
    "how": "All services share their threat data. The page gives no date for the number.",
+   "check": {
+    "kind": "claim",
+    "text": "The company counts its own blocks. We know of no independent count."
+   },
    "icon": "shield",
    "size": {
     "value": 30900000000,
@@ -1440,6 +1478,15 @@
    "date": "2026-11",
    "supports": "Yearly recurring revenue of the newer security products",
    "opened": true
+  },
+  {
+   "title": "CyberRatings.org and NSS Labs Announce Follow-On Enterprise Firewall Results",
+   "publisher": "CyberRatings.org",
+   "url": "https://finance.yahoo.com/news/cyberratings-org-nss-labs-announce-110000510.html",
+   "kind": "report",
+   "date": "2025-11-25",
+   "supports": "Test results of the FortiGate-200G and the PA-1410, before and after an update",
+   "opened": "2026-12-26"
   }
  ],
  "gaps": [

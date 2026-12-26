@@ -15,6 +15,7 @@ if [ ! -d "$lib/build" ]; then mkdir -p "$lib" && (cd "$lib" && npm pack --silen
 # A Playwright server with a GPU draws a moving picture about a hundred times faster: SHOT_BROWSER=<namespace>/<deployment> in the
 # environment or in .local/shot.env (not in git). The deployment runs `playwright launch-server` on port 3000 and logs its address.
 [ -z "${SHOT_BROWSER:-}" ] && [ -f "$root/.local/shot.env" ] && . "$root/.local/shot.env"
+[ "${SHOT_BROWSER:-}" = local ] && SHOT_BROWSER= # draw on this machine, for example while the server is off
 if [ -n "${SHOT_BROWSER:-}" ]; then
   space=${SHOT_BROWSER%/*}; name=${SHOT_BROWSER#*/}; use=$(kubectl -n "$space" get deploy "$name" -o jsonpath='{.spec.template.spec.containers[0].image}' | sed -n 's/.*:v\([0-9.]*\).*/\1/p') # the client has the release of the server
   client=${XDG_CACHE_HOME:-$HOME/.cache}/technoscaper/playwright-core@$use; if [ ! -f "$client/index.mjs" ]; then mkdir -p "$client" && (cd "$client" && npm pack --silent "playwright-core@$use" >/dev/null && tar xzf playwright-core-*.tgz --strip-components=1); fi
