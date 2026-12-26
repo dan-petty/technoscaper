@@ -10,6 +10,7 @@ import { providers, readAll } from '../../src/live/status.js';
 const out = process.argv[2] || fileURLToPath(new URL('../../data/status.json', import.meta.url));
 const get = (url, options) => fetch(url, { ...options, headers: { 'user-agent': 'status-snapshot/1.0' } });
 const records = await readAll(providers, { live: false, get, wait: 25 });
+if (records.every(r => r.level === 'unknown')) { console.error('No feed gave a reading, so the file stays as it is.'); process.exit(1); }
 const attribution = [
   { what: 'GPS constellation', text: 'GPS Operational Advisory, U.S. Coast Guard Navigation Center.', licence: 'Public domain (work of the U.S. Government)', url: 'https://www.navcen.uscg.gov/gps-constellation' },
   { what: 'Galileo constellation', text: '\u00a9 EU 2011-2026. European GNSS Service Centre.', licence: 'Reuse authorized with acknowledgment of the source', url: 'https://www.gsc-europa.eu/terms-of-use' },

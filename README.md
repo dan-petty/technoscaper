@@ -84,6 +84,10 @@ node --test "src/**/*.test.mjs" "tools/**/*.test.mjs"
 
 `node tools/ways.mjs` writes `data/ways.json`: the machines, diagrams, companies and places where each technology appears. Run it after you change a door, a diagram, a company or the notes of a part. A test fails when the file is old.
 
+## Publish it
+
+`.github/workflows/pages.yml` runs the tests and publishes the page on GitHub Pages after each change of `main`. It also runs each hour, to take a new reading of the status feeds that a browser cannot read. GitHub turns the hourly run off after 60 days with no activity in the repository. Turn it on again on the Actions page. `node tools/site.mjs` makes the same folder on your computer, in `dist/`.
+
 ## What the data can and cannot tell you
 
 - Company sizes come from public filings and reports. If we found no public size, the block has a dashed outline and no size. If a source calls its number an estimate, or the number comes from the press, the text says so.
