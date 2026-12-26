@@ -64,7 +64,7 @@ export default {
     const { group, at, box, turn, many, pack } = k, S = .31, base = .22;
     const cube = (c, i, a) => { const paint = i % 2 ? { accent: 2, tone: .3 } : { accent: 1, tone: .5 }; return at(turn(group(box(S, S, S, { tone: .8 }), [0, H].map(r => turn(group(at(box(S * .84, S * .84, .01, { tone: .97 }), 0, S * .08, S / 2), at(letter(k, c, S * .7, .024, paint), 0, S / 2, S / 2 + .012)), 0, r, 0))), 0, a, 0), 0, base + i * S, 0); };
     return pack(group(at(box(.94, base, .84, { tone: .82 }), -.02, 0, 0), at(box(.02, base - .06, .72, { tone: .12 }), .45, .03, 0), at(box(.02, base - .1, .5, { tone: .3, accent: 3 }), .46, .05, -.08), many(box(.05, .035, .12), [[.47, .16, -.2], [.47, .16, 0]], { tone: .85 }), many(box(.05, .1, .02), [[.47, .06, -.24], [.47, .06, -.14], [.47, .06, .02]], { tone: .1 }),
-      many(box(.3, .055, .02), [[-.28, .16, .42], [-.28, .08, .42]], { tone: .25 }), at(box(.26, .02, .02, { tone: .2 }), .08, .17, .42), at(box(.05, .05, .02, sig(k, 2)), .28, .07, .42), [['L', .12], ['A', -.14], ['M', .08], ['P', -.2]].map(([c, a], i) => cube(c, i, a))));
+      many(box(.3, .055, .02), [[-.28, .16, .42], [-.28, .08, .42]], { tone: .25 }), at(box(.26, .02, .02, { tone: .2 }), .08, .17, .42), at(box(.05, .05, .02, sig(k, 2)), .28, .07, .42), [['P', .12], ['M', -.14], ['A', .08], ['L', -.2]] /* from the bottom: the name reads down */.map(([c, a], i) => cube(c, i, a))));
   },
   // The origin stands in the middle, with small copies of it in the cities. The copies answer, and the lines to the middle stay dark.
   cdn: k => {

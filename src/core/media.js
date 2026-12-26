@@ -1,5 +1,5 @@
 // How each way to carry a signal looks as a line. The color comes from the style; the form belongs to the medium.
-// Pulses move at the real relative speed: PX css pixels a second is the speed of light in empty space.
+// Pulses move at the real relative speed: PX css pixels a second of the clock of the engine is the speed of light in empty space.
 import { Links } from './engine.js';
 export const PX = 150; const MORSE = { E: '.', H: '....', L: '.-..', O: '---' };
 /** A word as bits: a dot is one cell, a dash three, with one, three and seven cells of silence between marks, letters and words. */

@@ -13,6 +13,7 @@ import { samples } from '../graph/samples.js';
 import { box as doorOf, go, says } from '../core/doors.js';
 import { library } from '../core/tech.js';
 import { watches } from '../live/health.js';
+import { room } from '../core/room.js';
 
 const TILE = 1.16, FOOT = .07, SLAB = .2, SKIN = .035, EPS = .014, NAME = .23, NOTE = .19, TAG = .03, RIM = .085, START = .7;
 const UP_XZ = 1 / Math.sqrt(3), UP_Y = Math.sqrt(2 / 3), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -138,15 +139,17 @@ function draw(k, g, eng, ref) {
   return { root, nodes, areas, runs, plates, lay, look, light, face, flat, words };
 }
 
+const NAMES = 130; // css pixels beside a drawing for the names of its boxes
 /** The view that shows the whole drawing in the part of the stage that the panel leaves free. aim(az): the view target for an azimuth. ref: there is a page beside the drawing, and the engine keeps its place free. */
 function frame({ nodes, areas, runs, lay, flat }, g, paged) { // paged: a page of its own stands beside the drawing, and the app keeps its room free
   const S = document.getElementById('stage').getBoundingClientRect(), P = document.getElementById('side'), wide = S.width > 620, m = wide ? { l: 70, r: 70, t: 84, b: 50 } : { l: 26, r: 26, t: 120, b: 26 };
-  const panel = Math.min(innerWidth * .42, Math.max(320, Math.min(innerWidth * .3, 400))), W = paged && wide ? S.width - panel : S.width; if (paged) Object.assign(m, wide ? { t: 64, b: 64 } : { t: 26 }); else if (P.style.display !== 'none') wide ? (m.r = panel + 40) : (m.b = 190); // the panel is not on the page yet at the first call, so its size comes from app.css
+  // On a wide screen the text has its own room. A drawing that needs less width at full height leaves more of it.
+  if (wide) Object.assign(m, paged ? { t: 64, b: 64 } : {}); else if (paged) m.t = 26; else if (P.style.display !== 'none') m.b = 190;
   const pts = [], add = (x, y, z) => pts.push([x, y, z]);
   for (const t of [0, 1]) { lay(t); for (const a of areas) for (const x of [a.x0, a.x1]) for (const z of [a.z0, a.z1]) add(x, a.top, z), add(x, a.top - SLAB, z); for (const { list } of runs) for (const s of list) for (const [x, z] of s.pts) add(x, s.y(x, z), z);
     for (const n of nodes) for (const s of [-1, 1]) for (const r of [-1, 1]) add(n.x + s * .6, n.o.position.y, n.z + r * .6), add(n.x + s * .4, n.o.position.y + 1.2 + (flat ? .55 * t : 0), n.z + r * .4); }
   const span = az => { const c = Math.cos(az), n = Math.sin(az), axes = [[c, 0, -n], [-n * UP_XZ, UP_Y, -c * UP_XZ]]; return { axes, box: axes.map(a => { const v = pts.map(p => dot(a, p)); return [Math.min(...v), Math.max(...v)]; }) }; };
-  const { box: [[l, r], [b, t]] } = span(Math.PI / 4), px = Math.min(150, Math.max(40, W - m.l - m.r) / (r - l), Math.max(40, S.height - m.t - m.b) / (t - b));
+  const { box: [[l, r], [b, t]] } = span(Math.PI / 4), high = Math.min(150, Math.max(40, S.height - m.t - m.b) / (t - b)), W = wide && P.style.display !== 'none' ? S.width - room(S.width, (r - l) * high + 2 * NAMES) : S.width, px = Math.min(high, Math.max(40, W - m.l - m.r) / (r - l));
   const aim = az => { const { axes: [right, up], box: [h, v] } = span(az), R = (h[0] + h[1]) / 2 + (m.r - m.l) / 2 / px, U = (v[0] + v[1]) / 2 + (m.t - m.b) / 2 / px; return new T.Vector3(...[0, 1, 2].map(i => right[i] * R + up[i] * U)); }, target = aim(Math.PI / 4);
   return { aim, view: { target: target.toArray(), ...(paged && !wide ? { height: t - b + 1.4, aspect: (r - l + 1.4) / (t - b + 1.4) } : { height: S.height / px, aspect: W / S.height }) }, radius: Math.hypot(g.w, g.d) / 2 + 3 + target.length() };
 }
@@ -227,7 +230,7 @@ export default {
         // shift: how far the reader has moved the view
         const shift = eng.ctl.target.clone().sub(aim(was)).applyAxisAngle(V(0, 1, 0), now - was), move = aim(now).add(shift).sub(eng.ctl.target); eng.ctl.target.add(move); eng.cam.position.add(move); eng.touch();
       };
-      return { root: d.root, end: () => mind?.end(), ...(own.now ? { point: x => (x?.node ? own.show(x.node, x.item) : own.now()), click: () => { const s = steps.find(s => s.dot.checked), r = [...own.values(), ...pillars].find(r => r.row.open); if (s) s.dot.checked = false; if (r) r.row.open = false; own.now(); return !!(s || r); } } : {}), title: ref?.name || samples.find(s => s.id === pick.value)?.name || 'Diagram', choose, hint: x => (own.has(x.node) && !x.enter && !own.get(x.node).row.open ? 'Click to open it in the list.' : null), caption: g.title || (pick.value === 'own' ? 'Mermaid text as an isometric drawing' : [...samples, ...book.diagrams].find(s => s.id === pick.value)?.name) || '', ...f, slides: true, start: amount, explode: t => { amount = t; d.lay(t); }, callouts: () => [...(small => calls.map((c, i) => Object.assign(c, { n: small ? i + 1 : undefined })))(document.getElementById('stage').clientWidth <= 620), ...spare(eng.style.pixel > 1)], calm: d.areas.filter(a => a.skin).map(a => a.skin), words: () => (eng.style.pixel > 1 ? [] : d.words()), tick, credits: [...(ref?.refs || []).map(r => ({ what: r.publisher, text: r.title, url: r.url, licence: r.licence })), ...credits] };
+      return { root: d.root, end: () => mind?.end(), ...(own.now ? { point: x => (x?.node ? own.show(x.node, x.item) : own.now()), click: () => { const s = steps.find(s => s.dot.checked), r = [...own.values(), ...pillars].find(r => r.row.open); if (s) s.dot.checked = false; if (r) r.row.open = false; own.now(); return !!(s || r); } } : {}), title: ref?.name || samples.find(s => s.id === pick.value)?.name || 'Diagram', choose, hint: x => (own.has(x.node) && !x.enter && !own.get(x.node).row.open ? 'Click to open it in the list.' : null), caption: g.title || (pick.value === 'own' ? 'Mermaid text as an isometric drawing' : [...samples, ...book.diagrams].find(s => s.id === pick.value)?.name) || '', ...f, slides: true, beside: true, start: amount, explode: t => { amount = t; d.lay(t); }, callouts: () => [...(small => calls.map((c, i) => Object.assign(c, { n: small ? i + 1 : undefined })))(document.getElementById('stage').clientWidth <= 620), ...spare(eng.style.pixel > 1)], calm: d.areas.filter(a => a.skin).map(a => a.skin), words: () => (eng.style.pixel > 1 ? [] : d.words()), tick, credits: [...(ref?.refs || []).map(r => ({ what: r.publisher, text: r.title, url: r.url, licence: r.licence })), ...credits] };
     };
     let turn = 0, timer; const update = async () => {
       const at = ++turn, text = area.value; if (!text.trim()) { note.textContent = 'Write a diagram, for example: flowchart LR, and then a --> b on the next line.'; return null; }
