@@ -39,6 +39,8 @@ Open <http://localhost:8000>. The page loads three.js, Mermaid, ELK, the Hershey
 | Pinch, or turn the mouse wheel | Come closer. On the globe, the place under the pointer stays there |
 | `Shift` and the mouse wheel | Turn sideways. Company and Diagram: move the drawing sideways |
 | Click a thing or its label | Go to its place, its machine or its technology. The hint at the pointer says which |
+| "Minimize text" and "Expand text" on a phone | Fold the text away or bring it back. The page keeps your choice until you close the tab. Until you use the button, the text folds when you move the drawing and opens when you choose a part |
+| An arrow at the edge on a phone | Move to the part of the drawing that is outside the screen. "Reset view" shows all of it |
 | Arrow keys, `+` and `-` | Turn in small steps, come closer, go away |
 | `Q` and `E` | Turn a quarter; on the globe half of that |
 | `1` to `8` | Change the scene |

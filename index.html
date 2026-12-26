@@ -47,6 +47,7 @@
 <link rel="modulepreload" href="src/core/room.js">
 <link rel="modulepreload" href="src/core/tech.js">
 <link rel="modulepreload" href="src/parts/index.js">
+<link rel="modulepreload" href="src/core/phone.js">
 <link rel="modulepreload" href="src/core/picture.js">
 <link rel="modulepreload" href="src/styles/ages.js">
 <link rel="modulepreload" href="src/styles/plate.js">
@@ -70,7 +71,8 @@ if (/^(#world.*)?$/.test(location.hash) && !/[?&]scene=(?!world)/.test(location.
 <header id="head"><h1>Technoscaper</h1><nav id="trail" aria-label="Way back" hidden></nav><p id="cap"></p><ol id="key"></ol></header>
 <div id="foot"><details id="sources" hidden><summary>Sources</summary><p><a href="https://github.com/dan-petty/technoscaper" target="_blank" rel="noopener">Source code on GitHub</a>, MIT license. The data keeps the licenses of its sources.</p><ul id="credits"></ul><p>Technoscaper is an independent project. The companies and organizations that it shows have no part in it and do not endorse it. Their names and trademarks belong to them.</p></details><a id="repo" href="https://github.com/dan-petty/technoscaper" target="_blank" rel="noopener" aria-label="Source code on GitHub">GitHub</a></div>
 <aside id="side" tabindex="-1" aria-label="Text" hidden></aside>
-<button id="unfold" hidden aria-controls="side" aria-expanded="false">Show the text</button>
+<button id="unfold" hidden aria-controls="side" aria-expanded="true"><span></span></button>
+<div id="edges"><button type="button" data-at="left" hidden aria-label="The drawing goes on: go left"></button><button type="button" data-at="right" hidden aria-label="The drawing goes on: go right"></button><button type="button" data-at="top" hidden aria-label="The drawing goes on: go up"></button><button type="button" data-at="bottom" hidden aria-label="The drawing goes on: go down"></button></div>
 <div id="menu" role="menu" hidden><button type="button" role="menuitem">Save as PNG</button></div>
 <section id="grid" hidden aria-label="All styles"></section>
 <footer id="block">
