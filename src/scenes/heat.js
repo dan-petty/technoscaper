@@ -2,6 +2,7 @@
 // All plates are one mesh: a change of the year moves its points and draws nothing twice. No file of a map is loaded before a map is opened.
 // The layer wraps the backbones over land, so that the globe asks one object about both.
 import { CLASSES, MAPS, heatArg, likened, nth, runs, yearOf } from '../core/heat.js';
+import { country } from '../core/plot.js';
 import { unit } from '../core/routes.js';
 import { el, link } from './hubs.js';
 const RAD = Math.PI / 180, FULL = 2.45, EDGE = 4, INSIDE = 8, FOOT = .996, HEAT = 7; // FULL: the height of a view of the whole globe. EDGE, INSIDE: degrees; a longer border, or side of a triangle inside, is split, so that it follows the sphere
@@ -27,18 +28,6 @@ function plates(T, list) {
     wide.push(Math.max(0, ...shapes.map(([p]) => size(p) / 2)) * Math.cos(c.at[1] * RAD)); dot.push(own.length); if (c.small) { dots.push({ k, from: own.length }); for (let i = 0; i < 16 * 9; i++) put(0, 0, 0, 0, 0, 0, k, 0); } span.push([from, own.length]);
   });
   return { way: new Float32Array(way), nor: new Float32Array(nor), own: new Uint16Array(own), top: new Uint8Array(top), span, dots, dot, wide };
-}
-
-/** The line of one country over the years, with the value of the world as a thin line. go: a click opens a year. */
-function chart(file, code, year, { say, go, short }) {
-  const W = 320, H = 104, L = 4, R = 316, Y0 = 82, Y1 = 18, NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), add = (tag, a, text) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (text != null) e.textContent = text; svg.append(e); return e; };
-  const own = runs(file, code), world = file.world ? runs({ years: file.years, values: { W: file.world } }, 'W') : [], all = own.flat(), [a, z] = [file.years[0], file.years.at(-1)], max = Math.max(...all.map(p => p[1]), ...world.flat().map(p => p[1])), x = y => L + (z > a ? (y - a) / (z - a) : .5) * (R - L), y = v => Y0 - v / max * (Y0 - Y1), pts = r => r.map(([t, v]) => `${x(t).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
-  add('line', { class: 'base', x1: L, x2: R, y1: Y0, y2: Y0 }); const pin = add('line', { class: 'pin', y1: Y1 - 4, y2: Y0 }); for (const r of world) add(r.length > 1 ? 'polyline' : 'circle', r.length > 1 ? { class: 'world', points: pts(r) } : { class: 'world', cx: x(r[0][0]), cy: y(r[0][1]), r: 2 });
-  if (all.length > 1) add('polyline', { class: 'gap', points: pts(all) }); for (const r of own) add(r.length > 1 ? 'polyline' : 'circle', r.length > 1 ? { class: 'own', points: pts(r) } : { class: 'dot', cx: x(r[0][0]), cy: y(r[0][1]), r: 2.5 });
-  const [f, l] = [all[0], all.at(-1)], name = (p, end) => add('text', { x: x(p[0]), y: H - 6, 'text-anchor': end }, `${p[0]}: ${short(p[1])}`), side = x(f[0]) > W / 2 ? 'end' : 'start'; if (l !== f || side === 'end') name(l, 'end'); if (side === 'start') name(f, 'start');
-  const at = add('circle', { class: 'at', r: 4 }), near = e => { const b = svg.getBoundingClientRect(), t = (e.clientX - b.left) / b.width * W; return all.reduce((p, q) => (Math.abs(x(q[0]) - t) < Math.abs(x(p[0]) - t) ? q : p)); };
-  const show = p => { pin.style.display = at.style.display = p ? '' : 'none'; if (p) { pin.setAttribute('x1', x(p[0])); pin.setAttribute('x2', x(p[0])); at.setAttribute('cx', x(p[0])); at.setAttribute('cy', y(p[1])); } say(p); }, now = all.find(p => p[0] === year); show(now);
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', `From ${f[0]} to ${l[0]}: ${short(f[1])}, ${short(l[1])}`); svg.setAttribute('class', 'line-chart'); svg.onpointermove = e => show(near(e)); svg.onpointerleave = () => show(now); svg.onclick = e => go(near(e)[0]); return svg;
 }
 
 /** nets: the layer "Backbones over land". ground: the sea, the drawn land and its lakes. look: turn to a place. say: renew the line under the title. The rest as in backbones.js. */
@@ -89,7 +78,7 @@ export function heatmaps({ kit, eng, data, calls }, nets, { near, ground, look, 
   /** The page about the chosen country. */
   function card(c) {
     const s = el('section', null, { className: 'card' }), v = now.of[c], big = para(null, { className: 'big' }), when = el('small'), any = runs(file, c).length, say = p => { big.firstChild.textContent = p ? full(p[1]) : 'No value'; when.textContent = p ? ` in ${p[0]}${guess(c, p[0]) ? ', an estimate' : ''}` : ` for ${year}`; }; big.append(el('span'), when); s.append(button('Close', () => choose(null), { className: 'close' }), el('h2', name(c)), big); say(v && [year, v.value]);
-    const w = file.world?.[file.years.indexOf(year)]; s.append(para([v ? `${nth(v.rank)} of ${now.order.length} countries and territories.` : null, w != null && `${conf.world || 'World'}: ${full(w)}.`].filter(Boolean).join(' '), { className: 'when' })); if (any && file.years.length > 1) s.append(chart(file, c, year, { say, short, go: y => { set(y); fresh = null; changed(); } })); const known = file.world?.filter(x => x != null).length; if (any && known && file.years.length > 1) s.append(para(`${known > 1 ? 'Thin line' : 'Small dot'}: the ${(conf.world || 'World').toLowerCase()}.`, { className: 'when' })); if (!any) s.append(para('The sources have no usable value for this place in any year.', { className: 'when' }));
+    const w = file.world?.[file.years.indexOf(year)]; s.append(para([v ? `${nth(v.rank)} of ${now.order.length} countries and territories.` : null, w != null && `${conf.world || 'World'}: ${full(w)}.`].filter(Boolean).join(' '), { className: 'when' })); if (any && file.years.length > 1) s.append(country(file, c, year, { say, short, go: y => { set(y); fresh = null; changed(); } })); const known = file.world?.filter(x => x != null).length; if (any && known && file.years.length > 1) s.append(para(`${known > 1 ? 'Thin line' : 'Small dot'}: the ${(conf.world || 'World').toLowerCase()}.`, { className: 'when' })); if (!any) s.append(para('The sources have no usable value for this place in any year.', { className: 'when' }));
     const like = v && likened(file, name(c), v.value); if (like) { const p = para(like.text); if (like.ref) p.append(' (', cite(like.ref), ')'); s.append(p); } const own = file.quirks.filter(q => q.iso?.includes(c)); if (own.length) { const ul = el('ul', null, { className: 'quirks' }); ul.append(...own.map(says)); s.append(ul); } return s;
   }
   const find = el('select', null, { 'aria-label': 'Choose a country' }), head = el('div'), ranks = el('div'), rest = el('div'); find.onchange = () => { const c = find.value; choose(c || null); if (c) see(c); };

@@ -93,6 +93,7 @@ node --test "src/**/*.test.mjs" "tools/**/*.test.mjs"
 - Company sizes come from public filings and reports. If we found no public size, the block has a dashed outline and no size. If a source calls its number an estimate, or the number comes from the press, the text says so.
 - Some companies do not publish their electricity use. If other published facts about the company permit it, we give our own estimate. It has a range, the calculation and its sources, and the overview shows it as a dashed block. We do not guess from similar companies: in a test with known floor areas, that method was wrong by a factor of up to 3.5 for most companies. Do not use our estimates as reported figures.
 - The list of companies follows one rule: the largest by market value on December 24, 2026, that are in the Nasdaq-100 or in the technology sector of the S&P 500. The rule also lets in companies that do not sell technology, such as Walmart and Linde. `node tools/companies.mjs` joins their figures and partners in one table.
+- The lines over ten years on a company page come from the annual reports at the US SEC. If a later report counts the company in another way, for example without a part that it sold, the line has a dotted break. `python3 -I tools/data/history.py CACHE_FOLDER` reads the reports again.
 - Areas compare only inside one unit, such as square meters or megawatts.
 - Cable routes on the globe are schematic. Do not use them for navigation or survey.
 - Icons on the maps are larger than life. Their positions are real.

@@ -1,0 +1,39 @@
+// Small charts and tables beside a drawing: a line over the years, dots on a scale of tens, and a table with the same numbers.
+import { runs } from './heat.js';
+const NS = 'http://www.w3.org/2000/svg', el = (t, text, o) => Object.assign(document.createElement(t), text == null ? {} : { textContent: text }, o);
+const sheet = (W, H, label, name) => { const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', label); svg.setAttribute('class', name); return [svg, (tag, a, text) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (text != null) e.textContent = text; svg.append(e); return e; }]; };
+/** The runs of a line, cut before each year in cuts: from there on the numbers do not compare with those before. */
+export const cut = (list, cuts = []) => list.flatMap(r => { const out = [[]]; for (const p of r) { if (cuts.includes(p[0]) && out.at(-1).length) out.push([]); out.at(-1).push(p); } return out; });
+
+/** The first line is the main one: it answers to the pointer and has its first and last value under the axis. lines: [{ look: class, runs: [[[year, value], ...], ...] }]. year: the marked year. say: gets the point under the pointer. go: a click opens a year. */
+export function line({ from: a, to: z, lines, year, say, go, short }) {
+  const W = 320, H = 104, L = 4, R = 316, Y0 = 82, Y1 = 18, own = lines[0].runs, all = own.flat(), max = Math.max(...lines.flatMap(l => l.runs.flat().map(p => p[1]))), x = y => L + (z > a ? (y - a) / (z - a) : .5) * (R - L), y = v => Y0 - v / max * (Y0 - Y1), pts = r => r.map(([t, v]) => `${x(t).toFixed(1)},${y(v).toFixed(1)}`).join(' '), [f, l] = [all[0], all.at(-1)];
+  const [svg, add] = sheet(W, H, `From ${f[0]} to ${l[0]}: ${short(f[1])}, ${short(l[1])}`, 'line-chart');
+  add('line', { class: 'base', x1: L, x2: R, y1: Y0, y2: Y0 }); const pin = add('line', { class: 'pin', y1: Y1 - 4, y2: Y0 });
+  for (const { look, runs } of lines.slice(1)) for (const r of runs) add(r.length > 1 ? 'polyline' : 'circle', r.length > 1 ? { class: look, points: pts(r) } : { class: look, cx: x(r[0][0]), cy: y(r[0][1]), r: 2 });
+  if (own.length > 1) add('polyline', { class: 'gap', points: pts(all) }); for (const r of own) add(r.length > 1 ? 'polyline' : 'circle', r.length > 1 ? { class: 'own', points: pts(r) } : { class: 'dot', cx: x(r[0][0]), cy: y(r[0][1]), r: 2.5 });
+  const name = (p, end) => add('text', { x: x(p[0]), y: H - 6, 'text-anchor': end }, `${p[0]}: ${short(p[1])}`), side = x(f[0]) > W / 2 ? 'end' : 'start'; if (l !== f || side === 'end') name(l, 'end'); if (side === 'start') name(f, 'start');
+  const at = add('circle', { class: 'at', r: 4 }), near = e => { const b = svg.getBoundingClientRect(), t = (e.clientX - b.left) / b.width * W; return all.reduce((p, q) => (Math.abs(x(q[0]) - t) < Math.abs(x(p[0]) - t) ? q : p)); };
+  const show = p => { pin.style.display = at.style.display = p ? '' : 'none'; if (p) { pin.setAttribute('x1', x(p[0])); pin.setAttribute('x2', x(p[0])); at.setAttribute('cx', x(p[0])); at.setAttribute('cy', y(p[1])); } say(p); }, now = all.find(p => p[0] === year); show(now);
+  svg.onpointermove = e => show(near(e)); svg.onpointerleave = () => show(now); if (go) svg.onclick = e => go(near(e)[0]); return svg;
+}
+
+/** The chart of one country, with the value of the world as a thin line. */
+export const country = (file, code, year, more) => line({ from: file.years[0], to: file.years.at(-1), year, lines: [{ runs: runs(file, code) }, ...(file.world ? [{ look: 'world', runs: runs({ years: file.years, values: { W: file.world } }, 'W') }] : [])], ...more });
+
+/** Things that cannot be joined by a line, each one a dot at its year; each line of the grid is a thousand times the one below it. items: [{ id, name, year, value }], one: the id of the marked dot. go: a click on a dot. Returns the chart and the line of text under it. */
+export function dots({ items, one, go, short, marks }) {
+  const W = 320, H = 150, L = 6, R = 314, Y0 = 126, Y1 = 10, g = Math.log10, [a, z] = [Math.min, Math.max].map(m => m(...items.map(i => i.year))), lo = Math.floor(g(Math.min(...items.map(i => i.value)))), hi = Math.ceil(g(Math.max(...items.map(i => i.value)))), x = y => L + (y - a) / (z - a || 1) * (R - L), y = v => Y0 - (g(v) - lo) / (hi - lo || 1) * (Y0 - Y1);
+  const [svg, add] = sheet(W, H, `${items.length} speeds from ${a} to ${z}, from ${short(10 ** lo)} to ${short(10 ** hi)}`, 'line-chart dots'), out = el('p', null, { className: 'when read' }), mine = items.find(i => i.id === one);
+  for (const m of marks) if (g(m) >= lo && g(m) <= hi) { add('line', { class: 'grid', x1: L, x2: R, y1: y(m), y2: y(m) }); add('text', { x: L, y: y(m) - 3 }, short(m)); }
+  add('line', { class: 'base', x1: L, x2: R, y1: Y0, y2: Y0 }); add('text', { x: L, y: H - 8 }, a); add('text', { x: R, y: H - 8, 'text-anchor': 'end' }, z); for (const i of items) if (i !== mine) add('circle', { class: 'dot', cx: x(i.year), cy: y(i.value), r: 3 });
+  const at = add('circle', { class: 'at', r: 5 }), near = e => { const b = svg.getBoundingClientRect(), u = (e.clientX - b.left) / b.width * W, v = (e.clientY - b.top) / b.height * H, far = i => (x(i.year) - u) ** 2 + (y(i.value) - v) ** 2; return items.reduce((p, q) => (far(q) < far(p) ? q : p)); };
+  const show = i => { at.style.display = i ? '' : 'none'; if (i) { at.setAttribute('cx', x(i.year)); at.setAttribute('cy', y(i.value)); } out.textContent = i ? `${i.name}, ${i.year}: ${short(i.value)}` : 'Point at a dot to see what it is.'; }; show(mine);
+  svg.onpointermove = e => show(near(e)); svg.onpointerleave = () => show(mine); if (go) svg.onclick = e => { const i = near(e); if (i !== mine) go(i.id); }; return [svg, out];
+}
+
+/** A folded table. head: the names of the columns; rows: lists of texts or nodes; the first cell of a row is its name. mark: the row to light up. */
+export function table(title, head, rows, mark = -1) {
+  const box = el('details', null, { className: 'figures' }), wrap = el('div', null, { className: 'wide', tabIndex: 0 }), t = el('table'), top = el('tr'), body = el('tbody'), h = el('thead'); box.append(el('summary', title), wrap); wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', title); wrap.append(t);
+  top.append(...head.map((n, i) => el('th', n, { scope: 'col', className: i && rows.some(r => String(r[i] ?? '').length >= 18) ? 'long' : '' }))); h.append(top); t.append(h, body); rows.forEach((r, k) => { const tr = el('tr', null, k === mark ? { className: 'mark' } : {}); r.forEach((c, i) => { const e = el(i ? 'td' : 'th', null, i ? { className: String(c ?? '').length < 18 ? 'short' : 'long' } : { scope: 'row' }); e.append(c ?? '\u2013'); tr.append(e); }); body.append(tr); }); return box;
+}
