@@ -1,0 +1,34 @@
+name: Pages
+
+# Publish the page on GitHub Pages, via dan-petty/github-workflows. A pull request runs the tests and
+# makes the site folder, and publishes nothing. The hourly run takes a new reading of the status feeds
+# that a browser cannot read (tools/site.mjs).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    name: Pages
+    # yamllint disable-line rule:line-length
+    uses: dan-petty/github-workflows/.github/workflows/pages.yml@b4dc91f79a310f8454642c2d35d02f4057302530 # v0.28.0
+    permissions:
+      contents: read # Check out the repository.
+      pages: write # Deploy the site to GitHub Pages.
+      id-token: write # Authenticate the Pages deployment via OIDC.
+    with:
+      deploy: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+      build-command: |
+        node --test "src/**/*.test.mjs" "tools/**/*.test.mjs"
+        node tools/site.mjs dist
+      site-path: dist
