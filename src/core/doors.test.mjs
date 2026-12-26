@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync, readdirSync } from 'node:fs';
-import { ABOUT, APART, PARTS, NET, MEDIUM, AGE, ORBIT, KIND, WORDS, INSIDE, box, go, into, machine as inside, says, slug } from './doors.js'; import { subject } from './tech.js'; import { catalogue } from '../parts/index.js'; import { choose } from '../graph/choose.js';
+import { ABOUT, APART, PARTS, NET, MEDIUM, AGE, ORBIT, KIND, WORDS, INSIDE, box, go, into, machine as inside, says, slug } from './doors.js'; import { subject } from './tech.js'; import { catalogue, machineOf } from '../parts/index.js'; import { choose } from '../graph/choose.js';
 const at = p => new URL(`../../${p}`, import.meta.url), text = p => readFileSync(at(p), 'utf8'), json = p => JSON.parse(text(p));
 const tech = new Set(readdirSync(at('data/tech')).flatMap(f => json(`data/tech/${f}`).items.map(x => x.id))), machine = new Set(catalogue.map(c => c.id)), scene = new Set([...text('src/scenes/index.js').matchAll(/\{ id: '(\w+)', name/g)].map(m => m[1]));
 const leads = (door, from) => { const d = go(door); assert.ok(scene.has(d.scene), `${from}: no scene ${d.scene}`); assert.ok(says(d), `${from}: no words for ${d.scene}`); if (d.scene === 'tech') assert.ok(tech.has(d.arg), `${from}: no technology ${d.arg}`); if (d.scene === 'assembly') assert.ok(machine.has(d.arg.split('-')[0]) && (!d.arg.includes('-') || Object.keys(json(`data/parts/${d.arg.split('-')[0]}.json`).parts).some(n => slug(n) === d.arg.replace(/^\w+-/, ''))), `${from}: no machine ${d.arg}`); };
@@ -7,6 +7,10 @@ test('every door leads to a page that exists', () => {
   for (const [name, list] of Object.entries({ MEDIUM, ORBIT, KIND, AGE })) for (const [k, door] of Object.entries(list)) leads(door, `${name} ${k}`);
   for (const [id, list] of Object.entries(PARTS)) for (const [k, door] of Object.entries(list)) leads(door, `${id} ${k}`);
   for (const [id, t] of Object.entries(ABOUT)) { leads(`assembly:${id}`, id); leads(`tech:${t}`, id); } for (const [t, id] of Object.entries(APART)) { leads(`tech:${t}`, t); leads(`assembly:${id}`, t); } for (const id of Object.keys(WORDS)) leads(`tech:${id}`, 'WORDS');
+});
+test('a door to a part of a machine finds the machine', () => {
+  for (const [t, door] of Object.entries(APART)) assert.ok(machineOf(door)?.name, `${t}: ${door}`); assert.equal(machineOf('telegraph-morse-key').id, 'telegraph'); assert.equal(machineOf('none'), undefined);
+  for (const f of ['src/app.js', ...readdirSync(at('src/scenes')).filter(f => /^\w+\.js$/.test(f)).map(f => `src/scenes/${f}`)]) assert.doesNotMatch(text(f), /catalogue\.find\(/, `${f}: use machineOf, because a door can name a part`);
 });
 test('every thing with a door exists', () => {
   for (const [id, list] of Object.entries(PARTS)) { const code = text(`src/parts/${id}.js`); for (const k of Object.keys(list)) assert.ok(code.includes(`'${k}'`), `${id} has no part ${k}`); }

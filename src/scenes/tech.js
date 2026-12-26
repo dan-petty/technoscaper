@@ -9,7 +9,7 @@ import { sample } from '../parts/signals.js';
 import { models } from '../parts/tech/index.js';
 import { AGES } from '../styles/ages.js';
 import { APART, NET } from '../core/doors.js';
-import { catalogue } from '../parts/index.js';
+import { machineOf } from '../parts/index.js';
 import { waysOf } from '../core/ways.js';
 import { inside } from '../core/callouts.js';
 const PZ = 2.45, PAD = 1.42, SKEW = .55 /* each row in front stands a little to the right, so that a tall machine does not hide the name behind it */, el = (tag, text, attrs = {}) => { const e = document.createElement(tag); if (text != null) e.textContent = text; for (const [k, v] of Object.entries(attrs)) if (v != null) (k in e ? (e[k] = v) : e.setAttribute(k, v)); return e; };
@@ -31,7 +31,7 @@ function panel(x, { open, close, ways, fast }) {
   const n = new Intl.NumberFormat('en', { maximumSignificantDigits: 4 }), row = (k, v) => { const li = el('li', `${k}: `); li.append(el('b', v)); return li; }, ul = el('ul'), s = x.specs || {};
   if (s.bitrate) ul.append(row('Speed', `${rate(s.bitrate.value)}`), el('li', `${s.bitrate.counts}, ${s.bitrate.year}`, { className: 'when' })); if (s.speedOfLight) ul.append(row('Signal speed', `${+(s.speedOfLight * 100).toFixed(1)}% of light speed`)); if (s.hopKm) ul.append(row('One hop', `${n.format(s.hopKm)} km`)); for (const o of s.other || []) ul.append(row(o.name, `${typeof o.value === 'number' ? n.format(o.value) : o.value} ${o.unit || ''}`)); if (ul.childNodes.length) add(el('h3', 'Numbers'), ul);
   if (s.bitrate?.value) { const all = fast.map(t => ({ id: t.id, name: t.name, year: t.specs.bitrate.year, value: t.specs.bitrate.value })), visit = id => open({ scene: 'tech', arg: id }), rows = [...fast].sort((a, b) => b.specs.bitrate.value - a.specs.bitrate.value); add(el('h3', 'Speed beside the others'), ...dots({ items: all, one: x.id, go: visit, short: rate, marks: [1, 1e3, 1e6, 1e9, 1e12, 1e15] }), table(`All ${fast.length} speeds`, ['Technology', 'Speed', 'Year', 'What it counts'], rows.map(t => [go(t.name, { scene: 'tech', arg: t.id }), rate(t.specs.bitrate.value), t.specs.bitrate.year, t.specs.bitrate.counts]), rows.indexOf(x)), el('p', 'Each speed counts something else, so read the last column before you compare two of them.', { className: 'when' })); }
-  if (APART[x.id]) add(go(`Take apart: ${catalogue.find(c => c.id === APART[x.id]).name}`, { scene: 'assembly', arg: APART[x.id] })); if (NET[x.id]) add(go('See its network on the globe', { scene: 'world', arg: `net-${NET[x.id]}` })); add(...waysOf(ways.tech[x.id], open)); if (x.places?.length) { const ul = el('ul'); for (const p of x.places) ul.append(el('li', `${p.name}: ${p.why}`)); add(el('h3', 'Places'), ul, go('Show on the globe', { scene: 'world', arg: `tech-${x.id}` })); }
+  if (APART[x.id]) add(go(`Take apart: ${machineOf(APART[x.id]).name}`, { scene: 'assembly', arg: APART[x.id] })); if (NET[x.id]) add(go('See its network on the globe', { scene: 'world', arg: `net-${NET[x.id]}` })); add(...waysOf(ways.tech[x.id], open)); if (x.places?.length) { const ul = el('ul'); for (const p of x.places) ul.append(el('li', `${p.name}: ${p.why}`)); add(el('h3', 'Places'), ul, go('Show on the globe', { scene: 'world', arg: `tech-${x.id}` })); }
   for (const [k, t] of SIDES) if (x.rel[k].length) { const ul = el('ul'); for (const y of x.rel[k]) { const li = el('li'); li.append(go(y.name, { scene: 'tech', arg: y.id }), ` ${y.from}`); ul.append(li); } add(el('h3', t), ul); }
   return box;
 }
