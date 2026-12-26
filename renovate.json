@@ -2,5 +2,14 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "github>dan-petty/github-workflows//renovate/base"
+  ],
+  "packageRules": [
+    {
+      "description": "The shared preset leaves pages.yml to the repository template. This repository does not use the template, so Renovate moves the pin.",
+      "matchManagers": ["github-actions"],
+      "matchFileNames": [".github/workflows/pages.yml"],
+      "matchPackageNames": ["dan-petty/github-workflows"],
+      "enabled": true
+    }
   ]
 }
