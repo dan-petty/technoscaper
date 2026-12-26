@@ -2,6 +2,11 @@
  "id": "walmart",
  "name": "Walmart",
  "ticker": "WMT",
+ "self": [
+  "Walmart Inc.",
+  "Walmart Global Tech"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Walmart",
  "asOf": "2026-12-24",
  "hq": {
   "name": "Walmart Home Office campus",
@@ -12,7 +17,7 @@
  },
  "summary": "Walmart sells food and general goods in stores and online; it stands on about 11,000 stores, 371 distribution facilities, its own trucks and a hybrid cloud with computers in the stores.",
  "quirk": {
-  "text": "Walmart's network generates about 10 petabytes of data each day. It has more than 100,000 routers and switches and 450,000 wireless access points.",
+  "text": "Walmart says that its network generates about 10 petabytes of data each day. It counts more than 100,000 routers and switches and 450,000 wireless access points.",
   "ref": 3
  },
  "figures": {
@@ -49,7 +54,26 @@
    "ref": 1,
    "note": "The filing says approximately 2.1 million."
   },
-  "electricity-total": null,
+  "electricity-total": {
+   "value": 27600000,
+   "unit": "MWh/year",
+   "period": "2025",
+   "basis": "ours",
+   "ref": 2,
+   "low": 22100000,
+   "high": 33200000,
+   "sum": [
+    "9660000/.34967*.8",
+    "9660000/.34967",
+    "9660000/.34967*1.2"
+   ],
+   "covers": "The whole company",
+   "how": "Walmart reports 9.66 million tonnes of CO2e from bought power, counted with the average grid. We divided by the average of the U.S. grid, 0.35 tonnes for each MWh. Stores in other countries have other grids, so the range is 20% each way. The electricity of Costco for each square foot gives almost the same, 26 TWh.",
+   "refs": [
+    2,
+    30
+   ]
+  },
   "electricity-datacentres": null,
   "floor-area-total": {
    "value": 1056829000,
@@ -107,6 +131,10 @@
    "layer": "energy",
    "what": "Contracts and investments that bring new renewable power plants to the grid, and one contract for nuclear power.",
    "how": "In June 2026, Walmart announced a long contract with Constellation for power from the Dresden nuclear plant in Illinois. An expansion of that plant gives 30 MW of it. The goal is up to 10,000 MW of new projects from 2024 to the end of 2030.",
+   "check": {
+    "kind": "claim",
+    "text": "Walmart adds contracts, investments and projects that are not finished. We know of no independent check of the total."
+   },
    "icon": "transformer",
    "size": {
     "value": 5698,
@@ -147,6 +175,10 @@
    "layer": "network",
    "what": "The network that joins stores, clubs, warehouses, offices and data centers.",
    "how": "Engineers test each change in a staging copy of the live network first. In 2024, three quarters of the routers and switches could also send power through the network cable.",
+   "check": {
+    "kind": "claim",
+    "text": "Walmart counted its own network. We know of no independent source for these numbers."
+   },
    "icon": "router",
    "size": {
     "value": 100000,
@@ -246,8 +278,12 @@
    "id": "drone-delivery",
    "name": "Drone delivery",
    "layer": "network",
-   "what": "Drones carry small orders from stores to homes, in as little as 30 minutes. A load weighs up to six pounds.",
+   "what": "Drones carry small orders from stores to homes. Walmart says that this takes as little as 30 minutes. A load weighs up to six pounds.",
    "how": "Wing and Zipline build and fly the drones. The Zipline drone stays about 330 feet above the ground and lowers the order in a pod on a tether.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers of stores and deliveries come from Walmart. Press reports repeat them, and we know of no independent count."
+   },
    "icon": "robot",
    "size": {
     "value": 66,
@@ -414,7 +450,11 @@
    "name": "Distribution centers",
    "layer": "sites",
    "what": "Warehouses that sort goods for the stores and send online orders to homes.",
-   "how": "In the centers for online orders that Walmart announced in 2022, a system from Knapp moves goods by shuttle to millions of storage places. It cuts the work from twelve steps to five.",
+   "how": "In the centers for online orders that Walmart announced in 2022, a system from Knapp moves goods by shuttle to millions of storage places. Walmart says that this cuts the work from twelve steps to five.",
+   "check": {
+    "kind": "claim",
+    "text": "The step count comes from Walmart and Knapp. Press reports repeat it, and we know of no independent test."
+   },
    "icon": "pallet",
    "size": {
     "value": 371,
@@ -468,6 +508,10 @@
    "layer": "sites",
    "what": "The head office, with offices, paths and lakes. It opened in January 2025.",
    "how": "The offices have frames of mass timber. The lakes collect rain water, and the campus uses it for its plants and for cleaning.",
+   "check": {
+    "kind": "claim",
+    "text": "The amount of water is what Walmart expects from the lakes. We know of no independent measurement."
+   },
    "icon": "building",
    "size": {
     "value": 350,
@@ -577,7 +621,11 @@
    "name": "Digital shelf labels",
    "layer": "hardware",
    "what": "Small screens show the price on the shelf in place of paper tags. A light on the label guides a worker to the product.",
-   "how": "Walmart plans to have the labels in every U.S. store. A store holds more than 120,000 items, so paper changes took days.",
+   "how": "Walmart plans to have the labels in every U.S. store. A store holds more than 120,000 items, and Walmart says that changes on paper took days.",
+   "check": {
+    "kind": "claim",
+    "text": "Walmart counts the stores and describes the saved time itself. We know of no independent test at Walmart."
+   },
    "icon": "chip",
    "size": {
     "value": 2300,
@@ -601,6 +649,10 @@
    "layer": "platform",
    "what": "The Walmart Cloud Native Platform (WCNP) gives developers one way to deploy software to any of the clouds.",
    "how": "It is based on Kubernetes and hides the differences between the clouds. The \"Triplet\" design puts two public clouds and one private cloud together in the East, the West and the center of the United States.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers come from an investment blog of 2022. We found no second source for them."
+   },
    "icon": "container",
    "size": {
     "value": 545000,
@@ -649,6 +701,10 @@
    "layer": "platform",
    "what": "An open-source server that runs workflows. Teams use it to deploy software and to join systems.",
    "how": "It is a Java program with a PostgreSQL database. Agents run each process in a Docker container, and more agents give more capacity.",
+   "check": {
+    "kind": "claim",
+    "text": "The number is from the project page of Walmart, from 2019. We know of no independent check."
+   },
    "icon": "code",
    "size": {
     "value": 250000,
@@ -690,7 +746,11 @@
    "name": "Element",
    "layer": "data",
    "what": "A platform on which teams build, test and run machine learning models.",
-   "how": "It uses Kubernetes and works on several clouds, so teams are not tied to one vendor. In 2024, it ran on thousands of processor cores and hundreds of GPUs. The developer agent WIBEY is built on it.",
+   "how": "It uses Kubernetes and works on several clouds. Walmart says that this keeps teams free from one vendor. In 2024, it ran on thousands of processor cores and hundreds of GPUs. The developer agent WIBEY is built on it.",
+   "check": {
+    "kind": "claim",
+    "text": "Walmart describes the size and the benefit itself. We know of no independent source."
+   },
    "icon": "model",
    "size": null,
    "more": [],
@@ -712,7 +772,11 @@
    "name": "Retail graph model",
    "layer": "data",
    "what": "A large graph neural network learns how products, customers and supply chain nodes relate. Many applications use the result.",
-   "how": "The graph covers hundreds of millions of products, customers and nodes. Walmart modernized its own data centers and added systems from NVIDIA.",
+   "how": "Walmart says that the graph covers hundreds of millions of products, customers and nodes. Walmart modernized its own data centers and added systems from NVIDIA.",
+   "check": {
+    "kind": "claim",
+    "text": "Walmart gives the size of the graph itself. We know of no independent source."
+   },
    "icon": "model",
    "size": null,
    "more": [],
@@ -728,7 +792,11 @@
    "name": "Digital twins of stores",
    "layer": "data",
    "what": "A live software copy of a store. It shows a fault before it stops a machine.",
-   "how": "The copy holds the shelves, the equipment and the wiring. In one case it predicted the failure of a refrigerator up to two weeks ahead and wrote the repair order.",
+   "how": "The copy holds the shelves, the equipment and the wiring. Walmart says that in one case it predicted the failure of a refrigerator up to two weeks ahead and wrote the repair order.",
+   "check": {
+    "kind": "claim",
+    "text": "Walmart tells of this one case itself. We know of no independent report on how often the prediction is right."
+   },
    "icon": "building",
    "size": null,
    "more": [],
@@ -887,6 +955,10 @@
    "layer": "product",
    "what": "Televisions with their own operating system. Walmart bought VIZIO in December 2024 and sells advertising on the screens.",
    "how": "VIZIO agreed to an order with the Federal Trade Commission and New Jersey. It is valid until 2037 and sets rules for the data that the televisions collect.",
+   "check": {
+    "kind": "claim",
+    "text": "VIZIO counts the accounts itself. Wikipedia has only an older number: more than 12 million in March 2021."
+   },
    "icon": "video",
    "size": {
     "value": 19000000,
@@ -908,7 +980,8 @@
    "refs": [
     26,
     1,
-    24
+    24,
+    29
    ]
   }
  ],
@@ -964,7 +1037,7 @@
   }
  ],
  "gaps": [
-  "Walmart gives the share of renewable electricity, but its ESG report and its CDP answer of 2026 give no total use of electricity in MWh.",
+  "Walmart gives the share of renewable electricity, but its ESG report and its CDP answer of 2026 give no total use of electricity in MWh. The figure here is our estimate.",
   "The size, the place and the electricity use of its own data centers are not public.",
   "Walmart does not name the two public clouds of the Triplet design on the pages that we read; a third-party article of 2022 names Azure and Google Cloud.",
   "No newer count of WCNP nodes or pods than 2022 is public, and that count comes from a third party.",
@@ -1237,6 +1310,24 @@
    "date": "2019-02",
    "supports": "The figure of 250,000 endpoints is from February 2019",
    "opened": true
+  },
+  {
+   "title": "Vizio",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Vizio",
+   "kind": "encyclopedia",
+   "date": "2026-12",
+   "supports": "Purchase by Walmart in December 2024, older count of accounts and the case about data",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "eGRID2023 summary tables",
+   "publisher": "U.S. EPA",
+   "url": "https://www.epa.gov/system/files/documents/2025-06/summary_tables_rev2.pdf",
+   "kind": "docs",
+   "date": "2025-06",
+   "supports": "Average emissions of the U.S. power grid: 770.9 pounds of CO2e for each MWh, which is 0.34967 tonnes",
+   "opened": "2026-12-26"
   }
  ]
 }

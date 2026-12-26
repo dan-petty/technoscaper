@@ -1,0 +1,1654 @@
+{
+ "id": "pepsico",
+ "name": "PepsiCo",
+ "ticker": "PEP",
+ "self": [
+  "PepsiCo",
+  "Databricks, written by PepsiCo engineers"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/PepsiCo",
+ "asOf": "2026-12-26",
+ "hq": {
+  "name": "PepsiCo head office",
+  "city": "Purchase, New York",
+  "lat": 41.0349,
+  "lon": -73.6928,
+  "ref": 0,
+  "note": "700 Anderson Hill Road."
+ },
+ "summary": "PepsiCo makes drinks and snacks; it stands on plants, farms, a very large truck fleet and data platforms in three public clouds.",
+ "quirk": {
+  "text": "Frito-Lay engineers built a machine that shoots a laser at a chip and listens to the sound. The sound tells how crisp the chip is, and the chip stays whole.",
+  "ref": 15
+ },
+ "figures": {
+  "revenue": {
+   "value": 93925000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-27",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "capex": {
+   "value": 4415000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-27",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "property-net": {
+   "value": 29905000000,
+   "unit": "USD",
+   "period": "2025-12-27, end of FY2025",
+   "basis": "reported",
+   "ref": 1,
+   "note": null
+  },
+  "research-development": {
+   "value": 839000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-27",
+   "basis": "reported",
+   "ref": 1,
+   "note": "Consumer research is not in this number."
+  },
+  "employees": {
+   "value": 306000,
+   "unit": "people",
+   "period": "2025-12-27",
+   "basis": "reported",
+   "ref": 1,
+   "note": "About 306,000 people, of them about 125,000 in the United States."
+  },
+  "electricity-total": {
+   "value": 4400000,
+   "unit": "MWh/year",
+   "period": "2025",
+   "basis": "reported",
+   "ref": 2,
+   "note": "The source gives about 4,400 GWh for company-owned operations."
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": null
+ },
+ "components": [
+  {
+   "id": "electricity",
+   "name": "Electricity for own sites",
+   "layer": "energy",
+   "what": "The electricity that the plants, warehouses and offices of PepsiCo use in one year. The company counts 96% of it as renewable.",
+   "how": "Almost all of it comes from the public grid. PepsiCo reaches the share with power contracts and with certificates that it buys from wind and solar farms.",
+   "check": {
+    "kind": "claim",
+    "text": "The EPA list of October 2024 gives PepsiCo a green power share of 97%. The EPA uses data that its partners report."
+   },
+   "icon": "transformer",
+   "size": {
+    "value": 4400,
+    "unit": "GWh/year",
+    "measure": "Electricity use of company-owned operations (about)",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 4300,
+     "unit": "GWh/year",
+     "measure": "Part that the company counts as renewable (about)",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 98,
+     "unit": "%",
+     "measure": "Part from the grid",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 58000000,
+     "unit": "GJ/year",
+     "measure": "All energy use without vehicles: electricity and fuels",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2,
+    3,
+    4,
+    27
+   ]
+  },
+  {
+   "id": "site-solar",
+   "name": "Solar panels at plants",
+   "layer": "energy",
+   "what": "Solar panels at some plants and distribution centers. PepsiCo says that power made on its sites is small next to its use.",
+   "how": "PepsiCo says that a new installation in Shandong, China, can cover nearly 20% of the electricity of its snack plant. The plants in Álava, Spain, and Celaya, Mexico, also have panels.",
+   "check": {
+    "kind": "claim",
+    "text": "PepsiCo gives the share itself. We know of no independent measurement."
+   },
+   "icon": "solar",
+   "size": {
+    "value": 1.7,
+    "unit": "MW",
+    "measure": "New solar capacity at the plant in Shandong only (about)",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "covers a small part"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    23
+   ]
+  },
+  {
+   "id": "bio-heat",
+   "name": "Heat from waste and biomass",
+   "layer": "energy",
+   "what": "Biodigesters turn food waste into biogas, and boilers burn plant material to make heat.",
+   "how": "A new digester in Santo Domingo takes the waste of a snack plant. New biomass boilers run in Vietnam, Indonesia and China.",
+   "icon": "tank",
+   "size": {
+    "value": 3,
+    "unit": "count",
+    "measure": "New biomass boilers in 2025",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "plants",
+     "why": "heats some of them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "truck-chargers",
+   "name": "Truck chargers in Fresno",
+   "layer": "energy",
+   "what": "A charging station for heavy electric trucks at the beverage plant in Fresno, California. Two Tesla Megapack batteries support it.",
+   "how": "Each of the eight charging ports can give 750 kW. A program of the power company PG&E adjusts the load to the power that the grid has at that time.",
+   "icon": "plug",
+   "size": {
+    "value": 8,
+    "unit": "count",
+    "measure": "Charging ports of 750 kW",
+    "asOf": "2024-12",
+    "basis": "reported",
+    "ref": 17
+   },
+   "more": [
+    {
+     "value": 2,
+     "unit": "count",
+     "measure": "Battery storage systems",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 17
+    }
+   ],
+   "places": [
+    {
+     "name": "Fresno, California",
+     "lat": 36.74,
+     "lon": -119.79,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "electric-trucks",
+     "why": "charges them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    17,
+    18
+   ]
+  },
+  {
+   "id": "store-delivery",
+   "name": "Direct store delivery",
+   "layer": "network",
+   "what": "Trucks of PepsiCo and its bottlers bring drinks and snacks straight to the store. Workers also put the goods on the shelves.",
+   "how": "This suits goods that a store must fill up often. Other goods go through the warehouses of customers or through distributors.",
+   "icon": "truck",
+   "size": {
+    "value": 11486,
+    "unit": "count",
+    "measure": "Tractors (heavy trucks) of PepsiCo in a trade ranking, not a figure of PepsiCo",
+    "asOf": "2025",
+    "basis": "estimate",
+    "ref": 21
+   },
+   "more": [
+    {
+     "value": 19019,
+     "unit": "count",
+     "measure": "Smaller trucks, same ranking",
+     "asOf": "2025",
+     "basis": "estimate",
+     "ref": 21
+    },
+    {
+     "value": 29351,
+     "unit": "count",
+     "measure": "Trailers, same ranking",
+     "asOf": "2025",
+     "basis": "estimate",
+     "ref": 21
+    },
+    {
+     "value": 1400000000,
+     "unit": "miles/year",
+     "measure": "Distance of the company-owned fleet in the world (about)",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 5
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "mobile-devices",
+     "why": "drivers use them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    5,
+    21
+   ]
+  },
+  {
+   "id": "driverless-trucks",
+   "name": "Driverless box trucks",
+   "layer": "network",
+   "what": "Box trucks from Isuzu that drive without a person inside. They move snacks and drinks on short, fixed routes in Texas, Arizona and Arkansas.",
+   "how": "Gatik makes the driving system. Cameras, radar and lidar, which measures distance with light, show the road. The trucks run between distribution centers, bottling plants and stores.",
+   "check": {
+    "kind": "claim",
+    "text": "The number of 41 trucks comes from PepsiCo and Gatik. Press reports repeat it, and we know of no independent count."
+   },
+   "icon": "robot",
+   "size": {
+    "value": 41,
+    "unit": "count",
+    "measure": "Driverless trucks on the road",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 19
+   },
+   "more": [
+    {
+     "value": 250,
+     "unit": "count",
+     "measure": "Stores that the plan covers (about)",
+     "asOf": "2026-06",
+     "basis": "reported",
+     "ref": 19
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "store-delivery",
+     "why": "adds short routes"
+    }
+   ],
+   "status": null,
+   "refs": [
+    19,
+    20
+   ]
+  },
+  {
+   "id": "electric-trucks",
+   "name": "Electric trucks and vans",
+   "layer": "network",
+   "what": "Battery trucks and vans in the delivery fleet. The largest group of heavy ones is 50 Tesla Semi trucks in Fresno.",
+   "how": "The Fresno trucks drove 709,864 miles in one year. The project report says that no truck stopped with an empty battery. In Mexico, a distribution center runs only electric vans.",
+   "check": {
+    "kind": "claim",
+    "text": "The Fresno numbers come from the project partners. In 2023, the group NACFE recorded 384 miles on one charge for Tesla trucks of PepsiCo in Sacramento."
+   },
+   "icon": "truck",
+   "size": {
+    "value": 1000,
+    "unit": "count",
+    "measure": "Ford E-Transit vans in Mexico (over)",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 50,
+     "unit": "count",
+     "measure": "Tesla Semi trucks in Fresno",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 5
+    },
+    {
+     "value": 709864,
+     "unit": "miles/year",
+     "measure": "Distance of the 50 Fresno trucks",
+     "asOf": "2025-02 to 2026-02",
+     "basis": "reported",
+     "ref": 17
+    },
+    {
+     "value": 72,
+     "unit": "count",
+     "measure": "Electric vehicles in Guatemala",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 5
+    }
+   ],
+   "places": [
+    {
+     "name": "Mexico City",
+     "lat": 19.43,
+     "lon": -99.13,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "store-delivery",
+     "why": "part of the fleet"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5,
+    17,
+    18,
+    28
+   ]
+  },
+  {
+   "id": "mobile-devices",
+   "name": "Phones, tablets and scanners",
+   "layer": "network",
+   "what": "The devices of employees in 200 countries. Workers use them to load trucks, count goods and make sales.",
+   "how": "Microsoft Intune manages all of them from one place. Microsoft says that a worker signs in on a shared device within seconds.",
+   "check": {
+    "kind": "claim",
+    "text": "This is a customer story of Microsoft, which sells the software. We know of no independent source."
+   },
+   "icon": "phone",
+   "size": {
+    "value": 400000,
+    "unit": "count",
+    "measure": "Devices under management (more than)",
+    "asOf": "2025-10",
+    "basis": "reported",
+    "ref": 14
+   },
+   "more": [
+    {
+     "value": 230000,
+     "unit": "count",
+     "measure": "Mobile devices",
+     "asOf": "2025-10",
+     "basis": "reported",
+     "ref": 14
+    },
+    {
+     "value": 140000,
+     "unit": "count",
+     "measure": "Windows computers",
+     "asOf": "2025-10",
+     "basis": "reported",
+     "ref": 14
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "cloud-platforms",
+     "why": "managed from the cloud"
+    }
+   ],
+   "status": null,
+   "refs": [
+    14
+   ]
+  },
+  {
+   "id": "plants",
+   "name": "Food and bottling plants",
+   "layer": "sites",
+   "what": "Plants that make chips, cereals, syrup and drinks. PepsiCo owns or leases them, and contract makers and bottlers run many more.",
+   "how": "The filing names the large ones, for example in Cedar Rapids, Leicester, Kashira and Celaya. It gives no total number of plants.",
+   "icon": "factory",
+   "size": null,
+   "more": [
+    {
+     "value": 29905000000,
+     "unit": "USD",
+     "measure": "Net value of all property, plant and equipment",
+     "asOf": "2025-12-27",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [
+    {
+     "name": "Cedar Rapids, Iowa",
+     "lat": 41.98,
+     "lon": -91.67,
+     "kind": "factory"
+    },
+    {
+     "name": "Leicester, United Kingdom",
+     "lat": 52.64,
+     "lon": -1.13,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "uses it"
+    },
+    {
+     "to": "store-delivery",
+     "why": "loads the trucks"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "concentrate-plants",
+   "name": "Concentrate plants",
+   "layer": "sites",
+   "what": "Plants that make the concentrate of the drinks. A bottler adds water and other ingredients and fills the bottles.",
+   "how": "One plant can serve many countries, because concentrate is small to ship. The filing names plants in Texas, Uruguay, Ireland and Singapore.",
+   "icon": "flask",
+   "size": {
+    "value": 5,
+    "unit": "count",
+    "measure": "Concentrate plants that the filing names as significant",
+    "asOf": "2025-12-27",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Arlington, Texas",
+     "lat": 32.74,
+     "lon": -97.11,
+     "kind": "factory"
+    },
+    {
+     "name": "Colonia, Uruguay",
+     "lat": -34.46,
+     "lon": -57.84,
+     "kind": "factory"
+    },
+    {
+     "name": "Cork, Ireland",
+     "lat": 51.9,
+     "lon": -8.47,
+     "kind": "factory"
+    },
+    {
+     "name": "Singapore",
+     "lat": 1.35,
+     "lon": 103.82,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "drinks-north-america",
+     "why": "supplies the drinks"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "celaya-plant",
+   "name": "New snack plant in Celaya",
+   "layer": "sites",
+   "what": "A plant for Sabritas, Doritos, Cheetos and Ruffles in Mexico. It opened in 2026.",
+   "how": "It has three production lines, solar panels and systems that use water again.",
+   "icon": "factory",
+   "size": {
+    "value": 66500,
+    "unit": "metric tons/year",
+    "measure": "Production capacity",
+    "asOf": "2026-04",
+    "basis": "reported",
+    "ref": 23
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Celaya, Mexico",
+     "lat": 20.52,
+     "lon": -100.81,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "snacks-latin-america",
+     "why": "makes snacks for Mexico"
+    }
+   ],
+   "status": null,
+   "refs": [
+    23
+   ]
+  },
+  {
+   "id": "research-centers",
+   "name": "Research centers",
+   "layer": "sites",
+   "what": "Laboratories in Plano, Texas, for food and in Valhalla, New York, for drinks. PepsiCo owns both.",
+   "how": "Teams work on flavors, ingredients, packages, machines and the use of data.",
+   "icon": "flask",
+   "size": {
+    "value": 839000000,
+    "unit": "USD/year",
+    "measure": "Research and development cost of the whole company",
+    "asOf": "FY2025, ended 2025-12-27",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Plano, Texas",
+     "lat": 33.02,
+     "lon": -96.7,
+     "kind": "office"
+    },
+    {
+     "name": "Valhalla, New York",
+     "lat": 41.07,
+     "lon": -73.78,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "texture-sensor",
+     "why": "R&D engineers built it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "automated-warehouse",
+   "name": "Robot warehouse in Poland",
+   "layer": "hardware",
+   "what": "A warehouse for finished snacks where cranes store and fetch the pallets without a driver. It belongs to the plant in Środa Śląska.",
+   "how": "Four cranes from Mecalux work day and night. An electric monorail carries pallets to the docks. The warehouse software exchanges orders with the SAP business software of PepsiCo.",
+   "icon": "pallet",
+   "size": {
+    "value": 9000,
+    "unit": "count",
+    "measure": "Pallet places",
+    "asOf": "Undated page, read 2026-12-26",
+    "basis": "reported",
+    "ref": 22
+   },
+   "more": [
+    {
+     "value": 3500,
+     "unit": "count/day",
+     "measure": "Crane movements",
+     "asOf": "Undated page, read 2026-12-26",
+     "basis": "reported",
+     "ref": 22
+    }
+   ],
+   "places": [
+    {
+     "name": "Środa Śląska, Poland",
+     "lat": 51.16,
+     "lon": 16.59,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "plants",
+     "why": "stores the output of one plant"
+    }
+   ],
+   "status": null,
+   "refs": [
+    22
+   ]
+  },
+  {
+   "id": "texture-sensor",
+   "name": "Laser that listens to chips",
+   "layer": "hardware",
+   "what": "A sensor that measures how crisp a chip is without breaking it. A laser hits the chip, and the machine records the sound.",
+   "how": "Software links the sound to the texture. An engineer of PepsiCo described it in 2019; we found no newer report on its use.",
+   "icon": "laser",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "snacks-north-america",
+     "why": "checks the chips"
+    }
+   ],
+   "status": null,
+   "refs": [
+    15
+   ]
+  },
+  {
+   "id": "extruder",
+   "name": "Cheetos extruder",
+   "layer": "hardware",
+   "what": "The machine that presses wet cornmeal through a small opening to make Cheetos. A screw pushes the dough, and a tool cuts it.",
+   "how": "The water share and the speed of the cutter change the length and density of each piece.",
+   "icon": "gear",
+   "size": {
+    "value": 22,
+    "unit": "count",
+    "measure": "Countries that make Cheetos",
+    "asOf": "2021-01",
+    "basis": "reported",
+    "ref": 16
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "extruder-ai",
+     "why": "adjusts its controls"
+    }
+   ],
+   "status": null,
+   "refs": [
+    16
+   ]
+  },
+  {
+   "id": "fryer-water",
+   "name": "Water from fryer steam",
+   "layer": "hardware",
+   "what": "A machine at the plant in Pune, India, catches the steam from the fryers and turns it back into water.",
+   "how": "A potato is about 80% water. The plant uses the recovered water to wash, peel or slice the next potatoes. PepsiCo says that with an air cooler added, the fresh water need fell by more than half in 2025.",
+   "check": {
+    "kind": "claim",
+    "text": "PepsiCo measured the water itself. We know of no independent check."
+   },
+   "icon": "tank",
+   "size": null,
+   "more": [
+    {
+     "value": 110,
+     "unit": "count",
+     "measure": "Company-owned sites in areas with high water risk",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 6
+    }
+   ],
+   "places": [
+    {
+     "name": "Pune, India",
+     "lat": 18.52,
+     "lon": 73.86,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "plants",
+     "why": "saves water in one plant"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6
+   ]
+  },
+  {
+   "id": "cloud-platforms",
+   "name": "Three public clouds",
+   "layer": "platform",
+   "what": "PepsiCo rents computers and software from Microsoft Azure, Amazon Web Services and Google Cloud.",
+   "how": "The main data platform runs on Azure. In 2025 PepsiCo said that it was moving applications to AWS, and in 2026 it added a contract with Google Cloud. It calls this a multi-cloud strategy.",
+   "icon": "cloud",
+   "size": {
+    "value": 3,
+    "unit": "count",
+    "measure": "Public clouds that PepsiCo names",
+    "asOf": "2026-04",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    12,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "pepgenx",
+   "name": "PepGenX",
+   "layer": "platform",
+   "what": "The own platform of PepsiCo for generative AI, which is software that writes text or code. Developers build applications on it.",
+   "how": "It connects to Amazon Bedrock, so that teams can choose between models of different makers.",
+   "icon": "chat",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "cloud-platforms",
+     "why": "uses models on AWS"
+    }
+   ],
+   "status": null,
+   "refs": [
+    9
+   ]
+  },
+  {
+   "id": "sales-software",
+   "name": "Salesforce agents for sales",
+   "layer": "platform",
+   "what": "Software for the sales teams and for customer service. PepsiCo announced in 2025 that it will use Agentforce, the AI agents of Salesforce.",
+   "how": "Other parts join customer data, show the stock in stores and plan price promotions. PepsiCo has not published results.",
+   "icon": "headset",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "store-delivery",
+     "why": "shows the stock in stores"
+    }
+   ],
+   "status": null,
+   "refs": [
+    11
+   ]
+  },
+  {
+   "id": "spark-platform",
+   "name": "Databricks and Spark",
+   "layer": "platform",
+   "what": "Databricks runs the large data jobs. It is built on Apache Spark, an open program that splits work over many computers.",
+   "how": "PepsiCo chose it because it works well with Azure and because many engineers know Spark.",
+   "check": {
+    "kind": "claim",
+    "text": "The number and the reasons come from PepsiCo and the supplier Databricks. We know of no independent source."
+   },
+   "icon": "function",
+   "size": {
+    "value": 21000,
+    "unit": "count/day",
+    "measure": "Data pipelines that run",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 13
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "cloud-platforms",
+     "why": "runs on Azure"
+    },
+    {
+     "to": "data-foundation",
+     "why": "processes its data"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12,
+    13
+   ]
+  },
+  {
+   "id": "data-foundation",
+   "name": "Enterprise Data Foundation",
+   "layer": "data",
+   "what": "The central data store of PepsiCo. It joins the data of plants, sales, finance and farms from the whole world.",
+   "how": "Unity Catalog, a register of all tables, controls who may read which row and column. It also records where each number comes from.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers come from pages of the supplier Databricks. We know of no independent source."
+   },
+   "icon": "database",
+   "size": {
+    "value": 10,
+    "unit": "PB",
+    "measure": "Data in the store (over)",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 13
+   },
+   "more": [
+    {
+     "value": 12000,
+     "unit": "count",
+     "measure": "Data assets, such as tables",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 13
+    },
+    {
+     "value": 1500,
+     "unit": "count",
+     "measure": "Active users in 2024 (more than)",
+     "asOf": "2024-06",
+     "basis": "reported",
+     "ref": 12
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "spark-platform",
+     "why": "works with this engine"
+    }
+   ],
+   "status": null,
+   "refs": [
+    13,
+    12
+   ]
+  },
+  {
+   "id": "digital-twins",
+   "name": "Digital twins of plants",
+   "layer": "data",
+   "what": "Exact 3D copies of plants and warehouses in software. Engineers test a new layout in the copy before they move a machine.",
+   "how": "The tool is Digital Twin Composer from Siemens, which uses NVIDIA Omniverse. It copies each machine, conveyor and walking path. The first use was in a Gatorade plant.",
+   "check": {
+    "kind": "claim",
+    "text": "PepsiCo and Siemens report these results from one site. We know of no independent test."
+   },
+   "icon": "factory",
+   "size": {
+    "value": 20,
+    "unit": "%",
+    "measure": "More output at the first site, as the company reports",
+    "asOf": "2026-01",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 90,
+     "unit": "%",
+     "measure": "Part of possible problems found before building work (up to)",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 7
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "plants",
+     "why": "copies them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "crop-model",
+   "name": "Crop models for potato farms",
+   "layer": "data",
+   "what": "Software of Cropin that watches potato fields in India with satellite pictures and weather data.",
+   "how": "Cropin says that it estimates the harvest up to 45 days ahead and warns of disease and dry plants. The models learned from four years of data.",
+   "check": {
+    "kind": "claim",
+    "text": "The number of days and the results come from Cropin, which sells the software. We know of no independent test."
+   },
+   "icon": "satellite",
+   "size": {
+    "value": 3000,
+    "unit": "hectares",
+    "measure": "Contract farms in the training data",
+    "asOf": "2026-07",
+    "basis": "reported",
+    "ref": 25
+   },
+   "more": [
+    {
+     "value": 27000,
+     "unit": "count",
+     "measure": "Farmers who grow potatoes for PepsiCo in India",
+     "asOf": "2026-07",
+     "basis": "reported",
+     "ref": 25
+    }
+   ],
+   "places": [
+    {
+     "name": "India",
+     "lat": 22.6,
+     "lon": 79.0,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "potato-supply",
+     "why": "watches the fields"
+    }
+   ],
+   "status": null,
+   "refs": [
+    25
+   ]
+  },
+  {
+   "id": "extruder-ai",
+   "name": "AI that steers the extruder",
+   "layer": "data",
+   "what": "Cameras measure each Cheetos piece, and an AI program changes the machine settings when the pieces are not right.",
+   "how": "PepsiCo built it with Microsoft Project Bonsai. The program learned in a simulation that runs one day of work in 30 seconds. In 2021 it worked in a pilot plant; we found no report on later use.",
+   "check": {
+    "kind": "claim",
+    "text": "The makers describe the result themselves. We know of no independent test."
+   },
+   "icon": "model",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "extruder",
+     "why": "sets the machine"
+    }
+   ],
+   "status": null,
+   "refs": [
+    16
+   ]
+  },
+  {
+   "id": "potato-vision",
+   "name": "Cameras that weigh potatoes",
+   "layer": "data",
+   "what": "A machine learning model that estimates the weight of the potatoes on a line from camera pictures.",
+   "how": "It can replace a scale that costs about $300,000 for each line. A second model measures how well each potato is peeled. The report is from 2019.",
+   "check": {
+    "kind": "claim",
+    "text": "The cost of the scale comes from a PepsiCo engineer. We know of no independent check of the savings."
+   },
+   "icon": "camera",
+   "size": {
+    "value": 35,
+    "unit": "count",
+    "measure": "Lines of this type in the United States",
+    "asOf": "2019-03",
+    "basis": "reported",
+    "ref": 15
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "snacks-north-america",
+     "why": "watches the chip lines"
+    }
+   ],
+   "status": null,
+   "refs": [
+    15
+   ]
+  },
+  {
+   "id": "potato-supply",
+   "name": "Potatoes for Lay’s",
+   "layer": "product",
+   "what": "The main raw material of the chips. Lay’s takes about four billion pounds each year.",
+   "how": "More than 160 farm locations in the United States and Canada grow them. A potato often becomes a bag of chips 48 to 72 hours after it reaches the plant.",
+   "check": {
+    "kind": "claim",
+    "text": "PepsiCo gives the amount and the time itself. We know of no independent check."
+   },
+   "icon": "pallet",
+   "size": {
+    "value": 4000000000,
+    "unit": "pounds/year",
+    "measure": "Potatoes that the teams move (roughly)",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 24
+   },
+   "more": [
+    {
+     "value": 4700000,
+     "unit": "acres",
+     "measure": "Land for all PepsiCo crops with practices that protect soil or nature",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "snacks-north-america",
+     "why": "raw material"
+    }
+   ],
+   "status": null,
+   "refs": [
+    24,
+    3
+   ]
+  },
+  {
+   "id": "drinks-north-america",
+   "name": "Drinks in North America",
+   "layer": "product",
+   "what": "Pepsi, Gatorade, Mountain Dew, Aquafina and others. PepsiCo fills many bottles itself and sells concentrate to other bottlers.",
+   "how": "It also makes Dr Pepper and other brands under license, and tea and coffee drinks with Unilever and Starbucks.",
+   "icon": "tank",
+   "size": {
+    "value": 28197000000,
+    "unit": "USD/year",
+    "measure": "Net revenue of the segment PepsiCo Beverages North America",
+    "asOf": "FY2025, ended 2025-12-27",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "store-delivery",
+     "why": "goes to the stores"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "snacks-north-america",
+   "name": "Food in North America",
+   "layer": "product",
+   "what": "Lay’s, Doritos, Cheetos, Tostitos and Quaker. This segment earns the largest part of the operating profit.",
+   "how": null,
+   "icon": "cart",
+   "size": {
+    "value": 27528000000,
+    "unit": "USD/year",
+    "measure": "Net revenue of the segment PepsiCo Foods North America",
+    "asOf": "FY2025, ended 2025-12-27",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "plants",
+     "why": "made here"
+    },
+    {
+     "to": "store-delivery",
+     "why": "goes to the stores"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "europe-africa",
+   "name": "Europe, Middle East and Africa",
+   "layer": "product",
+   "what": "Food and drinks for this region, for example Walkers, Lay’s and Pepsi. In Russia the company also makes milk products.",
+   "how": null,
+   "icon": "globe",
+   "size": {
+    "value": 18025000000,
+    "unit": "USD/year",
+    "measure": "Net revenue of the segment Europe, Middle East and Africa",
+    "asOf": "FY2025, ended 2025-12-27",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "plants",
+     "why": "made here"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "snacks-latin-america",
+   "name": "Snacks in Latin America",
+   "layer": "product",
+   "what": "Sabritas, Gamesa, Doritos and other food brands. Mexico is the second largest country for PepsiCo by revenue.",
+   "how": null,
+   "icon": "cart",
+   "size": {
+    "value": 10549000000,
+    "unit": "USD/year",
+    "measure": "Net revenue of the segment Latin America Foods",
+    "asOf": "FY2025, ended 2025-12-27",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 6947000000,
+     "unit": "USD/year",
+     "measure": "Net revenue in Mexico, all products",
+     "asOf": "FY2025, ended 2025-12-27",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "electric-trucks",
+     "why": "vans deliver in Mexico"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "concentrate",
+   "name": "Concentrate and SodaStream",
+   "layer": "product",
+   "what": "Concentrate that bottlers in other countries buy, and SodaStream machines that add gas to water at home.",
+   "how": "A plant in Lehavim, Israel, belongs to this segment.",
+   "icon": "flask",
+   "size": {
+    "value": 4997000000,
+    "unit": "USD/year",
+    "measure": "Net revenue of the segment International Beverages Franchise",
+    "asOf": "FY2025, ended 2025-12-27",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "concentrate-plants",
+     "why": "made here"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "sweat-patch",
+   "name": "Gatorade Gx Sweat Patch",
+   "layer": "product",
+   "what": "A thin patch on the skin that collects sweat during sport. Gatorade offers it with the company Epicore Biosystems.",
+   "how": "Very small channels in the patch show how much fluid and salt the athlete loses. An app gives advice on drinking, and a cloud service stores each workout.",
+   "check": {
+    "kind": "claim",
+    "text": "Gatorade tested the patch itself. Beyond that we found only tests by rival companies, and no independent one."
+   },
+   "icon": "watch",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "drinks-north-america",
+     "why": "a product of Gatorade"
+    }
+   ],
+   "status": null,
+   "refs": [
+    26
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "walmart",
+   "kind": "supplies",
+   "what": "Food and drinks; about 14% of the net revenue of PepsiCo",
+   "asOf": "2025",
+   "ref": 1
+  },
+  {
+   "to": "microsoft",
+   "kind": "runs-on",
+   "what": "Azure for the data platform and Intune for the devices",
+   "asOf": "2025",
+   "ref": 14
+  },
+  {
+   "to": "amazon",
+   "kind": "runs-on",
+   "what": "AWS for applications and for the PepGenX platform",
+   "asOf": "2025",
+   "ref": 9
+  },
+  {
+   "to": "alphabet",
+   "kind": "runs-on",
+   "what": "Google Cloud and Gemini Enterprise",
+   "asOf": "2026",
+   "ref": 10
+  },
+  {
+   "to": "salesforce",
+   "kind": "buys",
+   "what": "Agentforce and other software for sales and service",
+   "asOf": "2025",
+   "ref": 11
+  },
+  {
+   "to": "nvidia",
+   "kind": "builds-with",
+   "what": "Digital twins with Omniverse",
+   "asOf": "2026",
+   "ref": 7
+  },
+  {
+   "to": "Siemens",
+   "kind": "builds-with",
+   "what": "Digital Twin Composer for plants and warehouses",
+   "asOf": "2026",
+   "ref": 7
+  },
+  {
+   "to": "tesla",
+   "kind": "buys",
+   "what": "50 Semi trucks, chargers and batteries for Fresno",
+   "asOf": "2024",
+   "ref": 18
+  },
+  {
+   "to": "Databricks",
+   "kind": "runs-on",
+   "what": "Data processing and Unity Catalog",
+   "asOf": "2025",
+   "ref": 13
+  },
+  {
+   "to": "Gatik",
+   "kind": "builds-with",
+   "what": "Driverless trucks between plants, warehouses and stores",
+   "asOf": "2026",
+   "ref": 19
+  },
+  {
+   "to": "Cropin",
+   "kind": "buys",
+   "what": "Crop models for potato farms in India",
+   "asOf": "2026",
+   "ref": 25
+  },
+  {
+   "to": "Epicore Biosystems",
+   "kind": "builds-with",
+   "what": "The Gx Sweat Patch of Gatorade",
+   "asOf": "2025",
+   "ref": 26
+  },
+  {
+   "to": "Mecalux",
+   "kind": "buys",
+   "what": "Cranes and software for the warehouse in Poland",
+   "asOf": "undated",
+   "ref": 22
+  },
+  {
+   "to": "SAP",
+   "kind": "runs-on",
+   "what": "Business software that connects to the warehouse in Poland",
+   "asOf": "undated",
+   "ref": 22
+  }
+ ],
+ "gaps": [
+  "PepsiCo does not give the total number of its plants and warehouses or their floor area.",
+  "It does not say if it still has its own data centers, and it gives no electricity use for computing.",
+  "The size and cost of the contracts with the three clouds are not public, and we found no statement on Kubernetes or on the company network.",
+  "The reports about the texture laser, the potato cameras and the Cheetos control are from 2019 and 2021; the present use is not public.",
+  "PepsiCo does not publish the number of its trucks in its reports; the count here comes from a trade ranking.",
+  "It does not say how much of the renewable electricity comes from certificates and how much from its own contracts and panels."
+ ],
+ "refs": [
+  {
+   "title": "700 Anderson Hill Road, way 78518465",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/78518465",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position and address of the head office building",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Form 10-K, fiscal year 2025",
+   "publisher": "PepsiCo",
+   "url": "https://investors.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf",
+   "kind": "filing",
+   "date": "2026-02",
+   "supports": "Address, revenue by segment, capital spending, property, research cost, employees, sites, distribution and customers",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Renewable energy",
+   "publisher": "PepsiCo",
+   "url": "https://www.pepsico.com/en/esg-topics/renewable-energy",
+   "kind": "report",
+   "date": "2026-08-13",
+   "supports": "Electricity use, renewable share, solar panels, biodigesters, biomass boilers and electric ovens",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "2025 ESG performance metrics and calculation methodology",
+   "publisher": "PepsiCo",
+   "url": "https://www.pepsico.com/docs/pepsico-5v9wci20/media/Files/esg-topics/2025-ESG-Performance-Metrics-and-Calculation-Methodology.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Meaning of the renewable share, water ratios and farm land",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Climate change",
+   "publisher": "PepsiCo",
+   "url": "https://www.pepsico.com/en/esg-topics/climate-change",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Total energy use, ovens in Leicester and the South African power contract",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Fleet decarbonization",
+   "publisher": "PepsiCo",
+   "url": "https://www.pepsico.com/en/esg-topics/fleet-decarbonization",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Miles of the fleet, electric vans and trucks, renewable gas",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Water",
+   "publisher": "PepsiCo",
+   "url": "https://www.pepsico.com/en/esg-topics/water",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Water recovery at the Pune plant and high water-risk sites",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "PepsiCo announces industry-first AI and digital twin collaboration with Siemens and NVIDIA",
+   "publisher": "PepsiCo",
+   "url": "https://www.pepsico.com/newsroom/press-releases/2025/pepsico-announces-industry-first-ai-and-digital-twin-collaboration-with-siemens-and-nvidia",
+   "kind": "press",
+   "date": "2026-01-06",
+   "supports": "Digital twins of plants and warehouses and their results",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "PepsiCo reimagines supply chain performance through digital twins and AI with Siemens",
+   "publisher": "Siemens",
+   "url": "https://blogs.sw.siemens.com/digital-logistics/2026/01/14/pepsico-reimagines-supply-chain-performance-through-digital-twins-and-ai-with-siemens/",
+   "kind": "blog",
+   "date": "2026-01-14",
+   "supports": "First use at a Gatorade plant",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "PepsiCo and AWS collaborate to accelerate digital transformation",
+   "publisher": "PepsiCo",
+   "url": "https://www.pepsico.com/en/newsroom/press-releases/2025/pepsico-and-aws-collaborate-to-accelerate-digital-transformation",
+   "kind": "press",
+   "date": "2025-05-07",
+   "supports": "Move of applications to AWS and the PepGenX platform",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "PepsiCo deepens AI capabilities with Google Cloud",
+   "publisher": "PepsiCo",
+   "url": "https://www.pepsico.com/newsroom/press-releases/2026/pepsico-deepens-ai-capabilties-with-google-cloud",
+   "kind": "press",
+   "date": "2026-04-22",
+   "supports": "Multi-cloud strategy and use of Gemini Enterprise",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "PepsiCo leverages Salesforce's Agentforce to advance AI agenda",
+   "publisher": "PepsiCo",
+   "url": "https://www.pepsico.com/en/newsroom/press-releases/2025/pepsico-leverages-salesforces-agentforce-to-advance-ai-agenda",
+   "kind": "press",
+   "date": "2025-06-24",
+   "supports": "Plan for Agentforce and other Salesforce products",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "How PepsiCo established an enterprise-grade data and AI platform powered by Databricks Unity Catalog",
+   "publisher": "Databricks, written by PepsiCo engineers",
+   "url": "https://www.databricks.com/blog/how-pepsico-established-enterprise-grade-data-intelligence-platform-powered-databricks-unity",
+   "kind": "blog",
+   "date": "2024-06-06",
+   "supports": "Choice of Azure and Databricks, access control and data lineage",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Powering secure and scalable data governance at PepsiCo with Unity Catalog open APIs",
+   "publisher": "Databricks",
+   "url": "https://answers.databricks.com/powering-secure-scalable-data-governance-at-pepsico-unity-catalog-open-apis-_JJizqx2QE4",
+   "kind": "docs",
+   "date": "2025",
+   "supports": "Size of the data platform and number of pipelines, in a talk of PepsiCo",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "PepsiCo reduces downtime and costs, cuts device build time by 50% with Intune",
+   "publisher": "Microsoft",
+   "url": "https://www.microsoft.com/en/customers/story/25526-pepsico-microsoft-intune",
+   "kind": "docs",
+   "date": "2025-10",
+   "supports": "Number of devices and how they are managed",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "How Frito-Lay applies machine learning",
+   "publisher": "Automation World",
+   "url": "https://www.automationworld.com/products/data/blog/13319607/how-frito-lay-applies-machine-learning",
+   "kind": "press",
+   "date": "2019-03-07",
+   "supports": "Laser texture sensor, camera models for potato weight and peeling",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "PepsiCo leverages AI to create intelligent monitoring system, improves Cheetos consistency",
+   "publisher": "PotatoPro",
+   "url": "https://www.potatopro.com/news/2021/pepsico-leverages-ai-create-intelligent-monitoring-system-improves-cheetos-consistency",
+   "kind": "press",
+   "date": "2021-01-05",
+   "supports": "Control of the Cheetos extruder with Project Bonsai",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "From pilot to proof: PepsiCo's zero-emission trucks hit the streets in South-Central Fresno",
+   "publisher": "CALSTART",
+   "url": "https://calstart.org/pepsico-zeroemission-trucks-hit-the-streets/",
+   "kind": "report",
+   "date": "2026-11-17",
+   "supports": "Electric trucks, chargers and one year of data from Fresno",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "PepsiCo deploying 125 electric semis and vans at manufacturing facilities across California",
+   "publisher": "EnergyTech",
+   "url": "https://www.energytech.com/emobility/article/55042473/pepsico-deploying-125-electric-semis-and-vans-at-manufacturing-facilities-across-california",
+   "kind": "press",
+   "date": "2024-05-24",
+   "supports": "Tesla chargers and Megapack batteries in Fresno, and other electric truck sites",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "PepsiCo's driverless trucks: when the math works for you",
+   "publisher": "Inbound Logistics",
+   "url": "https://www.inboundlogistics.com/articles/pepsico-gatik-autonomous-trucks/",
+   "kind": "press",
+   "date": "2026-06-16",
+   "supports": "Number of driverless trucks and planned stores",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Doritos without drivers: autonomous truck experiment signals a new era for logistics",
+   "publisher": "FoodNavigator",
+   "url": "https://www.foodnavigator.com/Article/2026/06/09/doritos-without-drivers-pepsicos-autonomous-truck-experiment-signals-a-new-era-for-logistics/",
+   "kind": "press",
+   "date": "2026-06-09",
+   "supports": "Sensors and routes of the driverless trucks",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "2026 top 100 private carriers",
+   "publisher": "Transport Topics",
+   "url": "https://www.ttnews.com/private-carriers/rankings/2026",
+   "kind": "press",
+   "date": "2026",
+   "supports": "Tractors, trucks, vans and trailers of PepsiCo in 2025",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "PepsiCo installs its first automated warehouse in Poland with Mecalux",
+   "publisher": "Mecalux",
+   "url": "https://www.mecalux.com/clients/pepsico-warehouse-poland",
+   "kind": "docs",
+   "date": "undated",
+   "supports": "Cranes, places and software of the warehouse in Środa Śląska",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "PepsiCo expands Mexico footprint with USD 467 million Sabritas plant in Celaya",
+   "publisher": "PotatoPro",
+   "url": "https://www.potatopro.com/news/2026/pepsico-expands-mexico-footprint-usd-467-million-sabritas-plant-celaya",
+   "kind": "press",
+   "date": "2026-04-13",
+   "supports": "Capacity and equipment of the new plant in Celaya",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Every Lay's chip has a backstory. It starts with a potato.",
+   "publisher": "PepsiCo",
+   "url": "https://www.pepsico.com/newsroom/stories/2026/lays-potato-chips-farm-to-flavor",
+   "kind": "blog",
+   "date": "2026",
+   "supports": "Potatoes each year, farms and the time from truck to bag",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "The AI layer powering India's farms",
+   "publisher": "Inc42",
+   "url": "https://inc42.com/features/the-ai-layer-powering-indias-farms/",
+   "kind": "press",
+   "date": "2026-07-29",
+   "supports": "Cropin crop models for potato farms in India",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Gx Sweat Patch",
+   "publisher": "Epicore Biosystems",
+   "url": "https://epicorebiosystems.com/our-solutions/gx-sweat-patch/",
+   "kind": "docs",
+   "date": "2025",
+   "supports": "How the sweat patch, its app and its cloud work",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Fortune 500 partners list, October 2024",
+   "publisher": "U.S. Environmental Protection Agency",
+   "url": "https://www.epa.gov/system/files/documents/2025-01/fortune500_oct2024.pdf",
+   "kind": "report",
+   "date": "2024-10",
+   "supports": "Green power of large companies in the EPA program, in kWh and as a share of their electricity",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Run on Less event sees big improvements, pleasant surprises",
+   "publisher": "Transport Topics",
+   "url": "https://www.ttnews.com/articles/run-on-less-nacfe-depot",
+   "kind": "press",
+   "date": "2023-09",
+   "supports": "Distance of the Tesla Semi trucks of PepsiCo in Sacramento in the test of NACFE",
+   "opened": "2026-12-26"
+  }
+ ]
+}

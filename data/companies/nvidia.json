@@ -2,6 +2,23 @@
  "id": "nvidia",
  "name": "NVIDIA",
  "ticker": "NVDA",
+ "self": [
+  "NVIDIA",
+  "NVIDIA / SEC",
+  "NVIDIA blog",
+  "NVIDIA technical blog",
+  "NVIDIA documentation",
+  "NVIDIA Research",
+  "NVIDIA on GitHub",
+  "NVIDIA on Hugging Face",
+  "Hugging Face",
+  "ai-dynamo on GitHub",
+  "KAI Scheduler project on GitHub",
+  "SchedMD",
+  "SchedMD on GitHub",
+  "PeeringDB, record kept by NVIDIA"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Nvidia",
  "asOf": "2026-12-23",
  "hq": {
   "name": "NVIDIA headquarters, Endeavor building",
@@ -12,7 +29,7 @@
  },
  "summary": "NVIDIA designs chips, networks and software for AI and graphics; partners make the hardware, and NVIDIA rents cloud capacity for its own research.",
  "quirk": {
-  "text": "The water that cools a Vera Rubin rack goes in at 45 °C, warmer than the human body. At that temperature, outside air can cool the water again.",
+  "text": "The water that cools a Vera Rubin rack goes in at 45 °C, warmer than the human body. NVIDIA says that at this temperature outside air can cool the water again.",
   "ref": 11
  },
  "figures": {
@@ -155,8 +172,12 @@
    "id": "flexible-power",
    "name": "Flexible power use",
    "layer": "energy",
-   "what": "The Eos supercomputer uses less power when the local grid is short of it. The city utility Silicon Valley Power sends the signal.",
+   "what": "NVIDIA says that its Eos supercomputer uses less power when the local grid is short of it. The city utility Silicon Valley Power sends the signal.",
    "how": "Conductor, software from Emerald AI, gets the signal and slows jobs that can wait. Important jobs continue. NVIDIA plans the same idea as a product with the name DSX Flex.",
+   "check": {
+    "kind": "claim",
+    "text": "The power values and the number of signals are from an NVIDIA blog. We know of no independent measurement."
+   },
    "icon": "transformer",
    "size": null,
    "more": [
@@ -404,8 +425,12 @@
    "id": "nvlink",
    "name": "NVLink 6",
    "layer": "network",
-   "what": "The direct link between GPUs in one rack. It lets 72 GPUs work as one large GPU.",
+   "what": "The direct link between GPUs in one rack. NVIDIA says that it lets 72 GPUs work as one large GPU.",
    "how": "Switch chips in the rack join each GPU to each other GPU. The product page now gives 3 TB/s for each GPU; the January 2026 blog gave 3.6 TB/s.",
+   "check": {
+    "kind": "claim",
+    "text": "The bandwidth is the design value of NVIDIA, which published 3.6 and later 3 TB/s. We know of no independent measurement."
+   },
    "icon": "cable",
    "size": null,
    "more": [
@@ -474,6 +499,10 @@
    "layer": "network",
    "what": "Ethernet that NVIDIA changed for AI clusters. A version with the name Spectrum-XGS joins data centers that are far apart.",
    "how": "Switches and network cards control traffic together. The multiplane design splits the traffic of each GPU over two or more separate networks.",
+   "check": {
+    "kind": "claim",
+    "text": "The capacity and the largest network size are design values of NVIDIA. We know of no independent test."
+   },
    "icon": "router",
    "size": null,
    "more": [
@@ -968,6 +997,10 @@
    "layer": "hardware",
    "what": "The newest GPU for data centers. It trains and runs AI models.",
    "how": "It has 224 compute units of the type SM and HBM4 memory next to the chip. NVLink 6 joins it to other GPUs. The number of units shipped is not public.",
+   "check": {
+    "kind": "claim",
+    "text": "The 50 petaflops are a peak value of NVIDIA in its own low-precision number format. We know of no independent test of this value."
+   },
    "icon": "chip",
    "size": null,
    "more": [
@@ -1084,6 +1117,11 @@
    "layer": "hardware",
    "what": "One rack with 72 Rubin GPUs and 36 Vera CPUs that works as one machine. NVIDIA started to ship it in 2026.",
    "how": "NVLink joins the GPUs in the rack. InfiniBand or Spectrum-X joins the racks. An extra rack, Groq 3 LPX, can stand next to it for very fast answers.",
+   "check": {
+    "kind": "confirmed",
+    "text": "The MLPerf 6.1 benchmark has the first peer-reviewed results of this rack. NVIDIA submitted them in the class for systems that customers cannot buy yet.",
+    "ref": 76
+   },
    "icon": "rack",
    "size": null,
    "more": [
@@ -1192,6 +1230,10 @@
    "layer": "platform",
    "what": "The programming platform for NVIDIA GPUs: a compiler, libraries and tools. NVIDIA introduced it in 2006.",
    "how": "Developers write normal code with functions that run on the GPU in many threads. The same platform works on all NVIDIA GPUs, from laptops to data centers.",
+   "check": {
+    "kind": "claim",
+    "text": "NVIDIA counts the developers itself and has published 6, 7.5 and 11 million in one year. We know of no independent count."
+   },
    "icon": "code",
    "size": {
     "value": 11000000,
@@ -1288,8 +1330,12 @@
    "id": "tensorrt-llm",
    "name": "TensorRT-LLM",
    "layer": "platform",
-   "what": "A library that makes language models answer faster on NVIDIA GPUs.",
+   "what": "A library that runs language models on NVIDIA GPUs. NVIDIA made it to give faster answers.",
    "how": "It has a Python framework and GPU kernels made for the most common model operations. A cache keeps earlier results, so the GPU does not compute them again.",
+   "check": {
+    "kind": "claim",
+    "text": "NVIDIA says that the library makes models faster. The gain depends on the model, and we did not find an independent figure for all cases."
+   },
    "icon": "function",
    "size": null,
    "more": [
@@ -1543,6 +1589,10 @@
    "layer": "data",
    "what": "The internal cloud where NVIDIA trains its own models and tests new systems.",
    "how": "It runs at cloud providers and NVIDIA partners; NVIDIA rents cloud capacity for research under long contracts. Its software goes back to partners under the name DSX OS. NVIDIA speaks of training over tens of thousands of GPUs.",
+   "check": {
+    "kind": "claim",
+    "text": "NVIDIA speaks of tens of thousands of GPUs. We know of no independent count."
+   },
    "icon": "cloud",
    "size": null,
    "more": [],
@@ -1565,6 +1615,11 @@
    "layer": "data",
    "what": "A supercomputer for NVIDIA developers. It is number 26 on the TOP500 list of November 2026.",
    "how": "It has 576 DGX H100 systems on a Quantum-2 InfiniBand network. In 2024 NVIDIA wrote that the software includes Base Command. A blog of September 2026 says that Eos takes part in a power program of the Santa Clara utility.",
+   "check": {
+    "kind": "confirmed",
+    "text": "TOP500 lists this result and this place. The owner of a system runs the test and sends the result to TOP500.",
+    "ref": 54
+   },
    "icon": "rack",
    "size": {
     "value": 121.4,
@@ -1620,6 +1675,11 @@
    "layer": "data",
    "what": "An older NVIDIA supercomputer. It is number 48 on the TOP500 list of November 2026.",
    "how": "It uses DGX A100 systems with AMD CPUs on an HDR InfiniBand network. TOP500 gives the country but not the city.",
+   "check": {
+    "kind": "confirmed",
+    "text": "TOP500 lists this result and this place. The owner of a system runs the test and sends the result to TOP500.",
+    "ref": 54
+   },
    "icon": "rack",
    "size": {
     "value": 63.46,
@@ -1658,6 +1718,11 @@
    "layer": "data",
    "what": "An NVIDIA supercomputer in Israel. It is number 66 on the TOP500 list of November 2026.",
    "how": "It uses Dell servers with H100 GPUs. The network is Spectrum-X Ethernet and not InfiniBand.",
+   "check": {
+    "kind": "confirmed",
+    "text": "TOP500 lists this result and this place. The owner of a system runs the test and sends the result to TOP500.",
+    "ref": 54
+   },
    "icon": "rack",
    "size": {
     "value": 41.5,
@@ -2689,6 +2754,15 @@
    "date": "2026-12",
    "supports": "Kyber Galaxy, an AI system for orbit designed with SpaceX",
    "opened": true
+  },
+  {
+   "title": "MLPerf v6.1 puts first peer-reviewed numbers on Vera Rubin",
+   "publisher": "Tech Times",
+   "url": "https://www.techtimes.com/articles/327658/20260917/mlperf-v61-puts-first-peer-reviewed-numbers-vera-rubin-software-gains-beat-new-hardware.htm",
+   "kind": "press",
+   "date": "2026-09-17",
+   "supports": "First MLPerf results of Vera Rubin NVL72",
+   "opened": "2026-12-26"
   }
  ],
  "gaps": [

@@ -1,0 +1,159 @@
+{
+ "id": "battery",
+ "asOf": "2026-12-26",
+ "parts": {
+  "Lid": {
+   "why": "The case protects the cells from water, dirt and damage. This cover closes it at the top.",
+   "ref": 0,
+   "fact": {
+    "text": "In some cars the lid of the battery is at the same time the floor of the car.",
+    "ref": 0
+   }
+  },
+  "Bus bars": {
+   "why": "They connect the cells in series, so that the voltages add up. Cells of 3.7 volts give several hundred volts together.",
+   "ref": 0,
+   "fact": {
+    "text": "A flat bar has more surface than a round one with the same amount of metal. So it gets rid of its heat better.",
+    "ref": 1
+   }
+  },
+  "Battery modules": {
+   "why": "One block fits batteries of several sizes. The small battery of this family has seven modules, the large one has twelve.",
+   "ref": 2,
+   "fact": {
+    "text": "Some newer batteries have no modules at all. Their cells go directly into the case.",
+    "ref": 0
+   }
+  },
+  "Battery cells": {
+   "why": "Lithium ions move from one electrode to the other through a thin film. The film keeps the electrodes apart.",
+   "ref": 3,
+   "fact": {
+    "text": "Flat cells in foil can swell when they charge and discharge. The module must press them together.",
+    "ref": 4
+   },
+   "tech": "lithium-ion-battery"
+  },
+  "Cell monitors": {
+   "why": "They sit in the beam between the modules, close to the cells, and send their values to the battery computer.",
+   "ref": 2,
+   "fact": {
+    "text": "One average temperature does not tell enough. Some places in a battery can stay warm while others are cool.",
+    "ref": 5
+   }
+  },
+  "Contactor box": {
+   "why": "Before the large switches close, a resistor lets a small current into the car. Without it, a very strong current would rush in.",
+   "ref": 6,
+   "fact": {
+    "text": "Open switches cut off the car, but not the battery. The cells and bars inside are still under voltage.",
+    "ref": 6
+   }
+  },
+  "Crash fuse": {
+   "why": "A normal fuse must melt first. This one cuts the line at once when the car gives the command.",
+   "ref": 7,
+   "fact": {
+    "text": "Only some cars have a fuse of this kind. Others use switches and normal fuses.",
+    "ref": 7
+   }
+  },
+  "Battery computer": {
+   "why": "It keeps all cells at the same charge. Otherwise some cells would get too much charge and others too little.",
+   "ref": 8,
+   "fact": {
+    "text": "It also controls how the energy from braking flows back into the battery.",
+    "ref": 8
+   }
+  },
+  "Car sockets": {
+   "why": "The motor electronics, the charger and the converter for the small devices of the car get their power through these lines.",
+   "ref": 6,
+   "fact": {
+    "text": "To charge with 300 kilowatts, a battery of 400 volts needs 750 amperes. A battery of 800 volts needs only half of that.",
+    "ref": 0
+   }
+  },
+  "Tray": {
+   "why": "It is bolted to the body and makes the whole car stiffer. Its strong frame protects the cells in a crash.",
+   "ref": 2,
+   "fact": {
+    "text": "The heavy battery lies at the lowest point between the axles. Front and rear then carry almost the same weight.",
+    "ref": 2
+   }
+  },
+  "Cooling plate": {
+   "why": "Water with glycol flows through its flat channels. In one such design, a paste that conducts heat joins it to the battery.",
+   "ref": 5,
+   "fact": {
+    "text": "The same liquid can also heat the battery. Cold cells cannot charge fast.",
+    "ref": 5
+   }
+  },
+  "Bottom cover": {
+   "why": "It is a second strong plate of aluminum under the cooling plate.",
+   "ref": 2,
+   "fact": {
+    "text": "With both covers, the battery is only 14 centimeters high. It weighs up to about 500 kilograms.",
+    "ref": 2
+   }
+  }
+ },
+ "refs": [
+  {
+   "title": "EV battery packs: configuration, construction and repairability",
+   "publisher": "EVKX",
+   "url": "https://evkx.net/technology/battery/batterypack/",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Busbar",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Busbar",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Long Range And Rapid Charging: The Battery System Is At The Heart Of The Volkswagen ID.3, ID.4 And ID.4 GTX",
+   "publisher": "EMobility+",
+   "url": "https://emobilityplus.com/2021/05/11/long-range-and-rapid-charging-the-battery-system-is-at-the-heart-of-the-volkswagen-id-3-id-4-and-id-4-gtx/",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Lithium-ion battery",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lithium-ion_battery",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Design, Prototyping, and Integration of Battery Modules for Electric Vehicles and Energy Storage Systems",
+   "publisher": "MDPI",
+   "url": "https://www.mdpi.com/2673-4826/6/4/63",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "EV battery thermal management: cooling, heating and preconditioning",
+   "publisher": "EVKX",
+   "url": "https://evkx.net/technology/battery/thermalmanagement/",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "High-Voltage Contactors and Pre-Charge Circuit",
+   "publisher": "EVKX",
+   "url": "https://evkx.net/dictionary/high-voltage-contactors-and-pre-charge-circuit/",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "EV battery safety: thermal runaway, protection and incident response",
+   "publisher": "EVKX",
+   "url": "https://evkx.net/technology/battery/safety/",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Battery management system",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Battery_management_system",
+   "read": "2026-12-26"
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "id": "memory",
+ "asOf": "2026-12-26",
+ "parts": {
+  "Memory chips": {
+   "why": "One bit needs only one transistor and one tiny capacitor. That is why so many bits fit on a chip.",
+   "ref": 0,
+   "fact": {
+    "text": "The charge leaks away. The chips must refresh all their data every 32 milliseconds, or it is lost.",
+    "ref": 1
+   },
+   "tech": "dram"
+  },
+  "Check chips": {
+   "why": "For each 32 bits of data they add eight check bits. With them the server can find and correct a wrong bit.",
+   "ref": 2,
+   "fact": {
+    "text": "Most random errors come from particles that cosmic rays set free. At the height of airliners there are 300 times more than at sea level.",
+    "ref": 3
+   }
+  },
+  "Register": {
+   "why": "Without it, the processor would have to drive every chip by itself. With it, a server can use more modules.",
+   "ref": 4,
+   "fact": {
+    "text": "It cannot send data back. To answer a question, it writes the answer into a memory chip, where the processor reads it.",
+    "ref": 1
+   }
+  },
+  "Power chip": {
+   "why": "In older generations the main board made these voltages. Now each module makes its own, close to the chips.",
+   "ref": 5,
+   "fact": {
+    "text": "A server module gets 12 volts and a module for a PC gets 5 volts. A main board can take only one of the two kinds.",
+    "ref": 2
+   }
+  },
+  "Module hub": {
+   "why": "When the computer starts, it reads from this chip what memory is there and how fast it may run.",
+   "ref": 6,
+   "fact": {
+    "text": "Each slot has a resistor of a different value. From it the chip knows in which slot it stands.",
+    "ref": 2
+   }
+  },
+  "Heat sensors": {
+   "why": "The temperature differs along the module. One sensor near each end shows this.",
+   "ref": 5,
+   "fact": {
+    "text": "The server can use these values to change the speed of its fans before the memory must slow down.",
+    "ref": 5
+   }
+  },
+  "Rear chips": {
+   "why": "The contacts on the two sides of the board are separate. The name of this form, dual in-line, comes from that.",
+   "ref": 7,
+   "fact": {
+    "text": "On many modules the two sides share the same data lines, and only one side answers at a time.",
+    "ref": 7
+   }
+  },
+  "Circuit board": {
+   "why": "Each half of the board is a memory channel of its own. So the processor can ask for two things at the same time.",
+   "ref": 5,
+   "fact": {
+    "text": "Modules for PCs and servers are 133.35 millimeters long. Laptops use a form that is about half as long.",
+    "ref": 7
+   }
+  },
+  "Gold contacts": {
+   "why": "On a server module, 127 of the 288 contacts are ground. They keep the fast signals from disturbing each other.",
+   "ref": 5,
+   "fact": {
+    "text": "The older DDR4 modules have 288 contacts too. Their notch is at another place, so nobody can mix them up.",
+    "ref": 2
+   }
+  },
+  "Slot": {
+   "why": "A rib in the slot fits the notch of the module. A module that is turned the wrong way does not go in.",
+   "ref": 2,
+   "fact": {
+    "text": "The notch is only 1.4 millimeters beside the middle of the board.",
+    "ref": 2
+   }
+  },
+  "Latches": {
+   "why": "A person opens the latch at each end, takes the module at both ends and lifts it out.",
+   "ref": 8,
+   "fact": {
+    "text": "Technicians are told to move the latches gently, because they can break.",
+    "ref": 8
+   }
+  }
+ },
+ "refs": [
+  {
+   "title": "Dynamic random-access memory",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dynamic_random-access_memory",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "DDR5 SDRAM",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/DDR5_SDRAM",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "DDR5 pinout: 288-pin DIMM and 262-pin SO-DIMM modules",
+   "publisher": "AESTECHNO",
+   "url": "https://www.aestechno.com/en/resources/pinouts/ddr5-dimm-so-dimm/",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "ECC memory",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/ECC_memory",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Registered memory",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Registered_memory",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Micron DDR5: Key Module Features",
+   "publisher": "Micron",
+   "url": "https://my.avnet.com/wcm/connect/69a0d62b-5651-4e24-acb5-304daa61a873/DDR5-Key-Module-Technical-Brief.pdf?MOD=AJPERES&attachment=false&id=1601388707554",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Serial presence detect",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Serial_presence_detect",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "DIMM",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/DIMM",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "ThinkSystem SR650 V3: Remove a memory module",
+   "publisher": "Lenovo",
+   "url": "https://pubs.lenovo.com/sr650-v3/remove_a_memory_module",
+   "read": "2026-12-26"
+  }
+ ]
+}

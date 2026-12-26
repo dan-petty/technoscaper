@@ -2,6 +2,32 @@
  "id": "alphabet",
  "name": "Alphabet",
  "ticker": "GOOGL",
+ "self": [
+  "Alphabet",
+  "Google",
+  "Google Cloud",
+  "Google Research",
+  "Google DeepMind",
+  "Google DeepMind / GitHub",
+  "Google DeepMind / EMBL-EBI",
+  "Google / ACM SIGCOMM",
+  "Google / USENIX NSDI",
+  "Google / arXiv",
+  "Google / ACM ASPLOS",
+  "Google / ACM EuroSys",
+  "Google / GitHub",
+  "Google / USENIX OSDI",
+  "Google / USENIX ATC",
+  "Google / VLDB",
+  "Google / O’Reilly",
+  "Google / MLSys",
+  "Bazel / GitHub",
+  "YouTube",
+  "Android Open Source Project",
+  "Android Developers",
+  "Waymo"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Alphabet_Inc.",
  "asOf": "2026-12-23",
  "hq": {
   "name": "Googleplex",
@@ -32,6 +58,10 @@
    "layer": "energy",
    "what": "All electricity that Google data centers used in one year. Data centers use almost all of the electricity of the company.",
    "how": "Total use grew by 37% in 2025. Long-term contracts let the company limit or move some machine-learning work when the grid is short of power.",
+   "check": {
+    "kind": "claim",
+    "text": "Google calculates the hourly match and the power usage effectiveness itself. We know of no independent measurement of them."
+   },
    "icon": "transformer",
    "size": {
     "value": 42415800,
@@ -240,7 +270,11 @@
    "name": "Global fiber network",
    "layer": "network",
    "what": "The private network of the company. It connects data centers, cloud regions and edge sites on land and under the sea.",
-   "how": "The network is split into independent parts, so that one fault does not stop all traffic. Its bandwidth grew seven times from 2020 to 2025.",
+   "how": "The network is split into independent parts, so that one fault does not stop all traffic. Google says that its bandwidth grew seven times from 2020 to 2025.",
+   "check": {
+    "kind": "claim",
+    "text": "The fiber length and the growth of seven times are from Google. We know of no independent check."
+   },
    "icon": "globe",
    "size": {
     "value": 10000000,
@@ -276,7 +310,11 @@
    "name": "Submarine cables",
    "layer": "network",
    "what": "Cables on the sea floor that carry traffic between continents. Google owns some of them alone and shares others.",
-   "how": "Dunant was the first long cable with 12 fiber pairs. Firmina can run from the power source at one end if the other sources fail. In 2026 Google announced new cables for the Americas and new fiber paths to India.",
+   "how": "Google says that Dunant was the first long cable with 12 fiber pairs. Firmina can run from the power source at one end if the other sources fail. In 2026 Google announced new cables for the Americas and new fiber paths to India.",
+   "check": {
+    "kind": "claim",
+    "text": "That Dunant was the first long cable with 12 fiber pairs is a statement of Google. We know of no independent check."
+   },
    "icon": "cable",
    "size": {
     "value": 33,
@@ -388,6 +426,10 @@
    "layer": "network",
    "what": "The private wide-area network between data centers. It copies large data sets between sites.",
    "how": "Papers of 2013 and 2018 describe a central software controller that sets the path and the share of each flow. In a paper of 2021, Orion is the control platform for B4 and for Jupiter.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from a paper that Google engineers wrote. We know of no independent measurement."
+   },
    "icon": "router",
    "size": null,
    "more": [
@@ -807,6 +849,10 @@
    "layer": "network",
    "what": "Jupiter is the network inside a data center. Virgo is a second network that joins AI chips to each other.",
    "how": "Jupiter uses optical switches with small moving mirrors and a software controller. Virgo has two flat layers of switches; Jupiter still carries storage traffic for the AI chips.",
+   "check": {
+    "kind": "claim",
+    "text": "The bandwidth figures are from Google and give the highest value of the design. We know of no independent measurement."
+   },
    "icon": "router",
    "size": {
     "value": 13.1,
@@ -879,6 +925,10 @@
    "layer": "network",
    "what": "The load balancer that shares incoming packets between servers. It also serves Google Cloud.",
    "how": "In service since 2008, described in 2016. It is software on normal Linux servers. Routers spread packets over all Maglev machines, and a hash helps to keep each connection on the same server.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from a paper that Google engineers wrote. We know of no independent measurement."
+   },
    "icon": "server",
    "size": null,
    "more": [
@@ -1833,6 +1883,10 @@
    "layer": "hardware",
    "what": "Google’s own chips for machine learning. The company uses them, rents them out and now sells complete systems.",
    "how": "TPU 8t is for training and TPU 8i is for answers from models. Direct links join TPU 8t chips in a 3D ring pattern (torus) and TPU 8i chips in a pattern named Boardfly. TPU 8tx and TPU 8i Max followed in November 2026.",
+   "check": {
+    "kind": "claim",
+    "text": "The 121 exaflops are a peak value from Google for low-precision numbers. We know of no independent benchmark of TPU 8t."
+   },
    "icon": "chip",
    "size": {
     "value": 9600,
@@ -1965,6 +2019,10 @@
    "layer": "hardware",
    "what": "A chip that converts uploaded videos into many sizes and formats. YouTube uses it.",
    "how": "Described in 2021. Google designed the chip and the cluster software together. The software shares the video work between many chips.",
+   "check": {
+    "kind": "claim",
+    "text": "Google compares the chip with its own software on normal servers. We know of no independent test."
+   },
    "icon": "chip",
    "size": null,
    "more": [
@@ -2058,6 +2116,10 @@
    "layer": "platform",
    "what": "Kubernetes is open-source software that runs containers on many machines. GKE is the managed version on Google Cloud.",
    "how": "Google started Kubernetes in 2014 with ideas from Borg; a foundation, CNCF, now hosts it. Very large GKE clusters keep their state in a store based on Spanner.",
+   "check": {
+    "kind": "claim",
+    "text": "Google ran the test with 130,000 nodes itself. We know of no independent repeat of it."
+   },
    "icon": "container",
    "size": {
     "value": 65000,
@@ -2114,6 +2176,10 @@
    "layer": "platform",
    "what": "The file system under almost all Google products. It keeps data on disks and flash in each cluster.",
    "how": "Each cluster has one Colossus file system. Software named L4 selects busy data and puts it on flash. File metadata is in Bigtable.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from Google. We know of no independent measurement."
+   },
    "icon": "database",
    "size": {
     "value": 10,
@@ -2180,6 +2246,10 @@
    "layer": "platform",
    "what": "A database that keeps copies in many places and still gives one correct answer. Gmail, YouTube and Google Photos use it.",
    "how": "In a paper of 2012, GPS receivers and atomic clocks give all servers a common time. Groups of servers agree on each write with the Paxos method. The data is on Colossus.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from Google. We know of no independent measurement."
+   },
    "icon": "database",
    "size": {
     "value": 6000000000,
@@ -2251,6 +2321,10 @@
    "layer": "platform",
    "what": "A very large table for simple, fast reads and writes. Search, Ads, Drive, Maps and YouTube use it.",
    "how": "Rows are kept in order and split between servers. The data is on Colossus. In papers of 2006, the Chubby lock service selects the main server.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from Google. We know of no independent measurement."
+   },
    "icon": "database",
    "size": {
     "value": 7000000000,
@@ -2297,6 +2371,10 @@
    "layer": "platform",
    "what": "The service that decides who can open a file, photo or video. Many Google products ask it before they show data.",
    "how": "Described in 2019. Rules are in Spanner, with copies in more than 30 places. Servers keep recent answers in memory, so that a check usually takes only a few milliseconds.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from a paper that Google engineers wrote. We know of no independent measurement."
+   },
    "icon": "lock",
    "size": {
     "value": 10000000,
@@ -2343,6 +2421,10 @@
    "layer": "platform",
    "what": "The monitoring system for Google services. It keeps measurements in memory and sends alerts.",
    "how": "Described in 2020. Each region keeps its own data, and a global layer joins the answers. Monarch does not depend on Colossus to receive data, so it continues to work when storage has a fault.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from a paper that Google engineers wrote. We know of no independent measurement."
+   },
    "icon": "chart",
    "size": {
     "value": 6000000,
@@ -2480,6 +2562,10 @@
    "layer": "platform",
    "what": "Almost all Google code is in one repository, named Piper. Blaze builds it, and Bazel is the open-source version of Blaze.",
    "how": "A book of 2020 describes Piper as a service in the production environment. Large open-source projects such as Android and Chromium are not in it.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from a book of Google engineers. We know of no independent count."
+   },
    "icon": "code",
    "size": {
     "value": 80,
@@ -2528,6 +2614,11 @@
    "layer": "data",
    "what": "The main AI models of Google. They work with text, pictures and sound, and many Google products use them.",
    "how": "Gemini 4 Argon has many expert parts and uses only some of them for each step. Google trained it on TPUs with the JAX and Pathways software. Gemma is the open family.",
+   "check": {
+    "kind": "differs",
+    "text": "Google says 0.24 Wh for a median text prompt. Experts told the press that this is misleading: training and storage are not in it, and Google tested its own system.",
+    "ref": 122
+   },
    "icon": "model",
    "size": {
     "value": 3200000000000000,
@@ -2599,7 +2690,11 @@
    "name": "AI training clusters",
    "layer": "data",
    "what": "Groups of TPUs that train one model together. One group can span several data centers.",
-   "how": "Pathways gives each chip its work and moves data between groups. JAX is the programming library.",
+   "how": "Google says that one cluster can use more than 1 million chips. Pathways gives each chip its work and moves data between groups. JAX is the programming library.",
+   "check": {
+    "kind": "claim",
+    "text": "More than 1 million chips is a design limit that Google states. We know of no independent check that a cluster of this size runs."
+   },
    "icon": "datahall",
    "size": {
     "value": 1000000,
@@ -2639,6 +2734,10 @@
    "layer": "data",
    "what": "A list of the words on hundreds of billions of web pages. Search reads this list and not the live web.",
    "how": "Programs named crawlers follow links and read pages. The system then keeps the words and other signals of each page.",
+   "check": {
+    "kind": "claim",
+    "text": "Google states the size of the index itself. We know of no independent count."
+   },
    "icon": "search",
    "size": {
     "value": 100000000,
@@ -2717,6 +2816,10 @@
    "layer": "product",
    "what": "The web search service and the largest source of income. AI Overviews writes a short answer above the links.",
    "how": "Search reads its own index and uses Gemini models for the AI answers.",
+   "check": {
+    "kind": "claim",
+    "text": "Google counts the users itself. We know of no independent count."
+   },
    "icon": "search",
    "size": {
     "value": 2500000000,
@@ -2786,8 +2889,12 @@
    "id": "youtube",
    "name": "YouTube",
    "layer": "product",
-   "what": "The video service. People upload more than 20 million videos each day.",
+   "what": "The video service. YouTube says that people upload more than 20 million videos each day.",
    "how": "As described in 2021, a special chip helps to make copies of videos for different screens and connections. The files are on Colossus.",
+   "check": {
+    "kind": "claim",
+    "text": "YouTube counts users and uploads itself. We know of no independent count."
+   },
    "icon": "video",
    "size": {
     "value": 2000000000,
@@ -2870,6 +2977,10 @@
    "layer": "product",
    "what": "The operating system for phones of many makers. Google Play is the app store.",
    "how": "The core is open source and uses the Linux kernel. A standard hardware layer lets each maker add its own drivers.",
+   "check": {
+    "kind": "claim",
+    "text": "Google counts devices and users itself. We know of no independent count."
+   },
    "icon": "phone",
    "size": {
     "value": 3000000000,
@@ -3002,6 +3113,10 @@
    "layer": "product",
    "what": "Gmail, Docs, Drive, Calendar and other office services for people and companies.",
    "how": "Gmail moved its data to Spanner. Drive uses Bigtable, and Zanzibar controls who can open a file.",
+   "check": {
+    "kind": "claim",
+    "text": "Google counts the users itself. We know of no independent count."
+   },
    "icon": "mail",
    "size": {
     "value": 4000000000,
@@ -3051,8 +3166,13 @@
    "id": "gemini-app",
    "name": "Gemini app",
    "layer": "product",
-   "what": "An AI assistant that answers questions and does tasks. Google says that it grew faster than any of its earlier products.",
+   "what": "An AI assistant that answers questions and does tasks.",
    "how": "The app sends each question to a Gemini model in a data center.",
+   "check": {
+    "kind": "differs",
+    "text": "Google says more than 1 billion users each month. Outside estimates are lower: Similarweb 648 million in August 2026 and Sensor Tower 662 million in June 2026.",
+    "ref": 123
+   },
    "icon": "chat",
    "size": {
     "value": 1000000000,
@@ -3100,6 +3220,10 @@
    "layer": "product",
    "what": "Maps, routes and traffic for people, cars and other apps.",
    "how": "Machine-learning models find roads, addresses and buildings in millions of Street View, satellite and aerial images.",
+   "check": {
+    "kind": "claim",
+    "text": "Google counts the users itself. We know of no independent count."
+   },
    "icon": "map",
    "size": {
     "value": 2000000000,
@@ -3146,6 +3270,10 @@
    "layer": "product",
    "what": "A service that keeps, sorts and edits the photos and videos of its users.",
    "how": "Spanner keeps its records. Zanzibar controls who can see a shared photo.",
+   "check": {
+    "kind": "claim",
+    "text": "Google counts users and photos itself. We know of no independent count."
+   },
    "icon": "cloud",
    "size": {
     "value": 1700000000,
@@ -3194,6 +3322,10 @@
    "layer": "product",
    "what": "Cars that drive people without a human driver. The service is open to the public in 15 large US cities.",
    "how": "Cameras, lidar and radar watch the road. The sixth generation uses more of Waymo’s own chips. One part of the driving model was trained using Gemini.",
+   "check": {
+    "kind": "claim",
+    "text": "Rides, cars and miles are counts of Waymo. Press reports repeat them, and we know of no independent count."
+   },
    "icon": "car",
    "size": {
     "value": 925000,
@@ -4498,6 +4630,24 @@
    "date": "2026-04",
    "supports": "Broadcom develops and supplies custom TPUs and rack parts for Google",
    "opened": true
+  },
+  {
+   "title": "Google: Median Gemini prompt uses 0.24 watt hours of power and consumes 0.26ml of water",
+   "publisher": "DCD",
+   "url": "https://www.datacenterdynamics.com/en/news/google-median-gemini-prompt-uses-024-watt-hours-of-power-and-consumes-026ml-of-water/",
+   "kind": "press",
+   "date": "2025-08-21",
+   "supports": "Critique of the energy figure for one Gemini prompt",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "AI chatbot market share and usage data in 2026",
+   "publisher": "Reach AI",
+   "url": "https://usereach.ai/blog/ai-chatbot-market-share",
+   "kind": "blog",
+   "date": "2026",
+   "supports": "Estimates of Gemini users by Sensor Tower and Similarweb",
+   "opened": "2026-12-26"
   }
  ],
  "gaps": [

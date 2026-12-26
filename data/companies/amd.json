@@ -2,6 +2,13 @@
  "id": "amd",
  "name": "AMD",
  "ticker": "AMD",
+ "self": [
+  "AMD",
+  "AMD ROCm Blogs",
+  "AMD on GitHub",
+  "AMD Newsroom"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/AMD",
  "asOf": "2026-12-24",
  "hq": {
   "name": "AMD headquarters",
@@ -220,6 +227,10 @@
    "layer": "network",
    "what": "The network inside AMD chips. It joins the small dies of a processor, its memory and, in some servers, the GPUs.",
    "how": "Inside an MI350 GPU it joins the two base dies. The same idea, named xGMI, joins processors on a board.",
+   "check": {
+    "kind": "claim",
+    "text": "The 5.5 TB per second is a figure of AMD. We know of no independent measurement."
+   },
    "icon": "cable",
    "size": {
     "value": 5.5,
@@ -253,7 +264,11 @@
    "name": "Helios scale-up network",
    "layer": "network",
    "what": "The network that makes 72 GPUs in one rack work as one machine. Each GPU reaches each other GPU through one switch.",
-   "how": "It sends the UALink protocol over standard Ethernet switch chips. Each GPU has 18 links, spread over the switch trays, so one lost switch costs about 8 percent of the bandwidth.",
+   "how": "It sends the UALink protocol over standard Ethernet switch chips. Each GPU has 18 links, spread over the switch trays, so AMD says that one lost switch costs about 8 percent of the bandwidth.",
+   "check": {
+    "kind": "claim",
+    "text": "The bandwidth and the 8 percent come from AMD. HyperFRAME Research writes that the network has not yet run in very large clusters."
+   },
    "icon": "router",
    "size": {
     "value": 260,
@@ -279,7 +294,8 @@
    "refs": [
     8,
     4,
-    5
+    5,
+    35
    ]
   },
   {
@@ -288,6 +304,10 @@
    "layer": "network",
    "what": "Cards that join racks into a cluster (Vulcano) and cards that take network, storage and security work off the server (Salina).",
    "how": "The chips have engines that software can program, so a new rule for traffic does not need a new chip.",
+   "check": {
+    "kind": "claim",
+    "text": "The bandwidth figures are maximums from AMD. We know of no independent test."
+   },
    "icon": "router",
    "size": {
     "value": 43,
@@ -562,6 +582,11 @@
    "layer": "hardware",
    "what": "Processors for servers. The sixth generation, with the code name Venice, has up to 256 cores.",
    "how": "Several dies with Zen 6 cores sit around dies for memory and input/output. TSMC makes Venice on its 2 nm process.",
+   "check": {
+    "kind": "differs",
+    "text": "StorageReview measured about 1.9 TB per second with two processors, about 1 TB per second for each. The 1.6 TB per second of AMD is the theoretical peak.",
+    "ref": 36
+   },
    "icon": "chip",
    "size": {
     "value": 1.6,
@@ -583,7 +608,7 @@
     {
      "value": 144,
      "unit": "processors",
-     "measure": "Venice processors in one Helion rack, at most",
+     "measure": "Venice processors in one Helios rack, at most",
      "asOf": "2026",
      "basis": "reported",
      "ref": 14
@@ -608,15 +633,20 @@
    "refs": [
     10,
     13,
-    14
+    14,
+    36
    ]
   },
   {
    "id": "instinct",
    "name": "Instinct accelerators",
    "layer": "hardware",
-   "what": "GPUs that train and run AI models. The MI455X started to ship in volume in the third quarter of 2026.",
+   "what": "GPUs that train and run AI models. AMD says that the MI455X started to ship in volume in the third quarter of 2026.",
    "how": "It has 320 billion transistors and 12 stacks of HBM4 memory in one package.",
+   "check": {
+    "kind": "claim",
+    "text": "Ship date and speed come from AMD. In February 2026, SemiAnalysis expected mass production only by the second quarter of 2027. We know of no independent test."
+   },
    "icon": "chip",
    "size": {
     "value": 23.3,
@@ -654,7 +684,8 @@
    "status": null,
    "refs": [
     7,
-    14
+    14,
+    37
    ]
   },
   {
@@ -663,6 +694,10 @@
    "layer": "hardware",
    "what": "A full rack that works as one AI computer. Anthropic, Meta, Microsoft, OpenAI and Oracle run the first ones.",
    "how": "It has 18 computing trays and 6 switch trays, all cooled with liquid. The frame follows Open Rack Wide, an open standard made with Meta.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures come from AMD. HyperFRAME Research writes that the rack must still prove that it ships in volume."
+   },
    "icon": "rack",
    "size": {
     "value": 72,
@@ -714,7 +749,8 @@
     4,
     5,
     6,
-    14
+    14,
+    35
    ]
   },
   {
@@ -745,6 +781,11 @@
    "layer": "platform",
    "what": "A way to build one large chip from several small dies. A small die has fewer defects, and each part can use the process that fits it.",
    "how": "In the MI350 series, eight computing dies in a 3 nm process sit on two base dies in a cheaper 6 nm process.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Wikipedia also names better yield and lower cost as advantages of chiplets, and heat as a new problem.",
+    "ref": 38
+   },
    "icon": "wafer",
    "size": null,
    "more": [
@@ -772,7 +813,8 @@
    "refs": [
     12,
     11,
-    10
+    10,
+    38
    ]
   },
   {
@@ -837,8 +879,13 @@
    "id": "memory-encryption",
    "name": "Encrypted virtual machines",
    "layer": "platform",
-   "what": "SEV encrypts the memory of each virtual machine, so that the owner of the server cannot read it.",
-   "how": "The newer SEV-SNP also keeps a table of memory pages and their owners. It stops a host that tries to change or swap a page.",
+   "what": "SEV encrypts the memory of each virtual machine, with the goal that the owner of the server cannot read it.",
+   "how": "The newer SEV-SNP also keeps a table of memory pages and their owners. It is made to stop a host that tries to change or swap a page.",
+   "check": {
+    "kind": "differs",
+    "text": "Researchers took secret keys out of virtual machines with SEV-SNP. They needed access to the memory hardware. AMD has fixed an earlier attack, BadRAM, in firmware.",
+    "ref": 39
+   },
    "icon": "lock",
    "size": null,
    "more": [],
@@ -852,7 +899,9 @@
    "status": null,
    "refs": [
     20,
-    10
+    10,
+    39,
+    40
    ]
   },
   {
@@ -861,6 +910,11 @@
    "layer": "data",
    "what": "A supercomputer of the Lawrence Livermore National Laboratory. It is number 2 in the world in the list of November 2026.",
    "how": "HPE built it. Each node has four MI300A chips; one MI300A holds processor cores and a GPU together.",
+   "check": {
+    "kind": "confirmed",
+    "text": "The independent TOP500 list gives the rank, the speed and the power.",
+    "ref": 21
+   },
    "icon": "rack",
    "size": {
     "value": 1809,
@@ -919,6 +973,11 @@
    "layer": "data",
    "what": "A supercomputer of the Oak Ridge National Laboratory. It is number 3 in the same list.",
    "how": "HPE built it. Each of the 9,856 nodes has one 64-core EPYC processor and four MI250X GPUs.",
+   "check": {
+    "kind": "confirmed",
+    "text": "The independent TOP500 list gives the rank, the speed and the power.",
+    "ref": 21
+   },
    "icon": "rack",
    "size": {
     "value": 1353,
@@ -1058,6 +1117,10 @@
    "layer": "product",
    "what": "EPYC processors, Instinct GPUs, network cards and full racks for cloud companies, laboratories and firms.",
    "how": null,
+   "check": {
+    "kind": "claim",
+    "text": "AMD counts the cloud instance types itself. We know of no independent count."
+   },
    "icon": "server",
    "size": {
     "value": 16635000000,
@@ -1597,6 +1660,60 @@
    "date": "2026",
    "supports": "Infinity Fabric joins the dies and the four MI300A chips of a node",
    "opened": true
+  },
+  {
+   "title": "HyperFRAME Year in Review 2026: AMD",
+   "publisher": "HyperFRAME Research",
+   "url": "https://hyperframeresearch.com/2026/11/27/hyperframe-year-in-review-2026-amd/",
+   "kind": "report",
+   "date": "2026-11-27",
+   "supports": "State of the Helios rack and its network",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "AMD EPYC Venice SP7 Review: 256 Cores Per Socket",
+   "publisher": "StorageReview",
+   "url": "https://www.storagereview.com/review/amd-epyc-venice-sp7-review",
+   "kind": "press",
+   "date": "2026-11-11",
+   "supports": "Measured memory bandwidth of EPYC 9006",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "AMD denies report of MI455X delays",
+   "publisher": "Tom's Hardware",
+   "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/amd-denies-report-of-mi455x-delays-as-nvidia-vr200-systems-are-rumored-to-arrive-early-company-says-helios-systems-on-target-for-2h-2026",
+   "kind": "press",
+   "date": "2026-02-17",
+   "supports": "Forecast of SemiAnalysis for the MI455X and the answer of AMD",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Chiplet",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chiplet",
+   "kind": "encyclopedia",
+   "date": "2026",
+   "supports": "Advantages and problems of chiplets",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "TEE.fail: Breaking Trusted Execution Environments via DDR5 Memory Bus Interposition",
+   "publisher": "TEE.fail research team",
+   "url": "https://tee.fail/",
+   "kind": "paper",
+   "date": "2025",
+   "supports": "Attack on encrypted virtual machines through the memory",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "BadRAM: Breaching Processor Security via Rogue Memory Modules",
+   "publisher": "BadRAM research team",
+   "url": "https://badram.eu/",
+   "kind": "paper",
+   "date": "2024-12",
+   "supports": "Attack on SEV-SNP and the firmware fix",
+   "opened": "2026-12-26"
   }
  ],
  "gaps": [

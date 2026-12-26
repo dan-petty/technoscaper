@@ -2,6 +2,12 @@
  "id": "adi",
  "name": "Analog Devices",
  "ticker": "ADI",
+ "self": [
+  "Analog Devices",
+  "U.S. Securities and Exchange Commission",
+  "Analog Devices Wiki"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Analog_Devices",
  "asOf": "2026-12-24",
  "hq": {
   "name": "Analog Devices headquarters",
@@ -75,6 +81,10 @@
    "layer": "energy",
    "what": "All electricity that ADI used in its factories, laboratories and offices in one fiscal year.",
    "how": "ADI says that it covered all electricity of its factories with renewable power at the end of 2025. The average for the full year was 67%.",
+   "check": {
+    "kind": "claim",
+    "text": "ADI counts contracts and certificates as renewable power. We know of no independent check."
+   },
    "icon": "transformer",
    "size": {
     "value": 663000,
@@ -157,6 +167,10 @@
    "layer": "energy",
    "what": "Two large solar plants in the United States that ADI helps to pay for. Other companies build them.",
    "how": "ADI expects certificates for this quantity each year for ten years, about half from each plant. They cover the electricity in the United States that is not renewable.",
+   "check": {
+    "kind": "claim",
+    "text": "The quantity is a forecast of ADI. We know of no independent forecast."
+   },
    "icon": "solar",
    "size": {
     "value": 300000,
@@ -316,8 +330,13 @@
    "id": "limerick",
    "name": "Limerick chip factory",
    "layer": "sites",
-   "what": "The European chip factory, in Ireland. It opened in 1977 as the first semiconductor site in the country.",
+   "what": "The European chip factory, in Ireland. ADI says that it opened in 1977 as the first semiconductor site in the country.",
    "how": "In 2023, ADI announced a new building of 45,000 square feet for 630 million euros. The plan is to make three times as many wafers in Europe.",
+   "check": {
+    "kind": "differs",
+    "text": "MIDAS, the industry group, gives 1976 for the start in Limerick. A recruitment firm names an older plant of General Electric in Dundalk, from 1966.",
+    "ref": 23
+   },
    "icon": "factory",
    "size": {
     "value": 708500,
@@ -346,7 +365,9 @@
    "refs": [
     0,
     2,
-    4
+    4,
+    23,
+    24
    ]
   },
   {
@@ -355,6 +376,10 @@
    "layer": "sites",
    "what": "A chip factory in Oregon, built in 1978. In 2023, ADI said that it made more wafers than any other ADI factory.",
    "how": "In 2023, ADI announced more than 1 billion dollars to extend it to a clean room of about 118,000 square feet. The added capacity is for chips with lines of 180 nanometers and wider.",
+   "check": {
+    "kind": "claim",
+    "text": "The rank among the ADI factories and the size after the extension come from ADI. We know of no independent check."
+   },
    "icon": "factory",
    "size": {
     "value": 458000,
@@ -400,6 +425,10 @@
    "layer": "sites",
    "what": "A chip factory in the state of Washington. ADI wants to double its capacity by the end of 2027.",
    "how": null,
+   "check": {
+    "kind": "claim",
+    "text": "The double capacity by the end of 2027 is a goal of ADI. We know of no independent forecast."
+   },
    "icon": "factory",
    "size": null,
    "more": [],
@@ -471,7 +500,11 @@
    "name": "Chonburi test factory",
    "layer": "sites",
    "what": "The test factory in Thailand, with solar panels on the roof.",
-   "how": "The chip tests need liquid nitrogen. This was the first chip site in Thailand to use a type that is made with less carbon.",
+   "how": "The chip tests need liquid nitrogen. ADI says that this was the first chip site in Thailand to use a type that is made with less carbon.",
+   "check": {
+    "kind": "claim",
+    "text": "The first place in Thailand is a statement of ADI. We know of no independent check."
+   },
    "icon": "robot",
    "size": {
     "value": 744000,
@@ -515,7 +548,11 @@
    "name": "MEMS gyroscope",
    "layer": "hardware",
    "what": "A chip with moving parts that senses rotation. Tiny silicon beams vibrate, and rotation pushes them to one side.",
-   "how": "The first ADXRS chips could sense a beam that moved 16 femtometers. This works only because the amplifier is on the same chip as the beams.",
+   "how": "ADI says that the first ADXRS chips could sense a beam that moved 16 femtometers. This works only because the amplifier is on the same chip as the beams.",
+   "check": {
+    "kind": "claim",
+    "text": "The 16 femtometers come from an article of ADI. We know of no independent measurement."
+   },
    "icon": "gear",
    "size": {
     "value": 16,
@@ -572,6 +609,11 @@
    "layer": "hardware",
    "what": "A microcontroller that runs a neural network on a small battery. It can find a word in speech or a face in a picture.",
    "how": "It has 64 small processors that work at the same time. Each one has its own memory for the numbers of the model.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Researchers compared small AI chips. In their tests, the MAX78000 had the best energy efficiency overall, but its memory limits the speed.",
+    "ref": 25
+   },
    "icon": "chip",
    "size": {
     "value": 64,
@@ -597,7 +639,8 @@
    "refs": [
     12,
     13,
-    14
+    14,
+    25
    ]
   },
   {
@@ -635,7 +678,11 @@
    "name": "GMSL car video link",
    "layer": "hardware",
    "what": "Pairs of chips that send camera and screen video through one cable in a car.",
-   "how": "More than 25 car makers use it. In 2025, ADI and other companies started a group that makes the link an open standard, OpenGMSL.",
+   "how": "The OpenGMSL group says that more than 25 car makers use it. In 2025, ADI and other companies started this group to make the link an open standard.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers come from the group that ADI started with others. EDN repeats them without a source."
+   },
    "icon": "cable",
    "size": {
     "value": 1000000000,
@@ -656,7 +703,8 @@
    "status": null,
    "refs": [
     19,
-    7
+    7,
+    26
    ]
   },
   {
@@ -1127,6 +1175,42 @@
    "date": "2026",
    "supports": "Control of the radio from a computer with libiio",
    "opened": true
+  },
+  {
+   "title": "History & Background",
+   "publisher": "MIDAS Ireland",
+   "url": "https://www.midasireland.ie/history-background/",
+   "kind": "docs",
+   "date": "2018",
+   "supports": "Start of Analog Devices in Limerick",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "5 of the Best Semiconductor Companies In Ireland",
+   "publisher": "Software Placements",
+   "url": "https://www.softwareplacements.ie/blog/2022/11/5-of-the-best-semiconductor-companies-in-ireland",
+   "kind": "blog",
+   "date": "2022-11-21",
+   "supports": "Older plant of General Electric in Dundalk",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Benchmarking Ultra-Low-Power μNPUs",
+   "publisher": "arXiv",
+   "url": "https://arxiv.org/abs/2503.22567",
+   "kind": "paper",
+   "date": "2025-10-31",
+   "supports": "Independent comparison of small AI chips",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Advancing GMSL as an open automotive standard",
+   "publisher": "EDN",
+   "url": "https://www.edn.com/advancing-gmsl-as-an-open-automotive-standard/",
+   "kind": "press",
+   "date": "2025-07-23",
+   "supports": "Number of GMSL chips and car makers",
+   "opened": "2026-12-26"
   }
  ],
  "gaps": [

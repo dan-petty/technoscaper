@@ -2,6 +2,16 @@
  "id": "broadcom",
  "name": "Broadcom",
  "ticker": "AVGO",
+ "self": [
+  "US SEC",
+  "Broadcom, copy on StockTitan",
+  "Broadcom, copy in the lobby register of the German parliament",
+  "Broadcom, PR Newswire",
+  "Broadcom",
+  "Broadcom, GlobeNewswire",
+  "Broadcom, Hot Chips"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Broadcom",
  "asOf": "2026-12-24",
  "hq": {
   "name": "Broadcom head office",
@@ -112,6 +122,10 @@
    "layer": "energy",
    "what": "Gas that the plants and buildings burn, for example in the boilers of Fort Collins.",
    "how": "Fort Collins builds an industrial heat pump in one main plant building. The company expects it to use less gas and water than boilers.",
+   "check": {
+    "kind": "claim",
+    "text": "The savings of the heat pump are a forecast of Broadcom. We know of no independent measurement."
+   },
    "icon": "tank",
    "size": {
     "value": 120231448,
@@ -293,7 +307,11 @@
    "name": "Fort Collins plant",
    "layer": "sites",
    "what": "The largest plant of the company. It is the only place that makes the FBAR filters.",
-   "how": "Apple expects 1.5 billion USD of investment here for its orders. Units that destroy process gases cut direct emissions by 91% between 2016 and 2025.",
+   "how": "Apple expects 1.5 billion USD of investment here for its orders. Broadcom says that units that destroy process gases cut direct emissions by 91% between 2016 and 2025.",
+   "check": {
+    "kind": "claim",
+    "text": "The 91% is a calculation of Broadcom. We know of no independent check."
+   },
    "icon": "factory",
    "size": null,
    "more": [
@@ -417,7 +435,11 @@
    "name": "Las Vegas data center",
    "layer": "sites",
    "what": "The main data center of the company. Broadcom rents the space from the operator Switch.",
-   "how": "The site runs on 100% renewable electricity. Broadcom moved most of the rented VMware halls in the United States here.",
+   "how": "Broadcom says that the site runs on 100% renewable electricity. Broadcom moved most of the rented VMware halls in the United States here.",
+   "check": {
+    "kind": "claim",
+    "text": "The 100% is a statement of Broadcom. We know of no independent check."
+   },
    "icon": "datahall",
    "size": null,
    "more": [],
@@ -471,6 +493,10 @@
    "layer": "hardware",
    "what": "A switch chip for the network of an AI cluster. One chip can join 512 accelerators in a single step.",
    "how": "It has 512 lanes of 200G or 1,024 lanes of 100G. Two layers of these switches connect 128,000 accelerators.",
+   "check": {
+    "kind": "claim",
+    "text": "The speed is a rated maximum of Broadcom. We know of no independent test."
+   },
    "icon": "router",
    "size": {
     "value": 102.4,
@@ -501,8 +527,12 @@
    "id": "jericho4",
    "name": "Jericho4",
    "layer": "hardware",
-   "what": "A router chip that joins data centers into one AI cluster. It keeps traffic free of loss over more than 100 km.",
+   "what": "A router chip that joins data centers into one AI cluster. Broadcom says that it keeps traffic free of loss over more than 100 km.",
    "how": "It groups four 800G links into one port of 3.2 Tbps. Each port can encrypt its traffic. The chip uses a 3 nm process.",
+   "check": {
+    "kind": "claim",
+    "text": "The distance and the number of ports are maximums from Broadcom. We know of no independent test."
+   },
    "icon": "router",
    "size": {
     "value": 36000,
@@ -531,6 +561,10 @@
    "layer": "hardware",
    "what": "AI chips that Broadcom designs with one customer. Google, Meta and OpenAI have public agreements.",
    "how": "The 3.5D XDSiP method stacks dies face to face and joins compute, memory and network parts in one package. The first chip that shipped is a 2 nm part for Fujitsu.",
+   "check": {
+    "kind": "claim",
+    "text": "The gigawatts are plans of the partners. The press reported a problem with the money for the OpenAI plan and a risk in the Anthropic plan."
+   },
    "icon": "chip",
    "size": null,
    "more": [
@@ -586,7 +620,9 @@
     18,
     9,
     7,
-    4
+    4,
+    30,
+    31
    ]
   },
   {
@@ -595,6 +631,10 @@
    "layer": "hardware",
    "what": "Small lasers that send data over glass fiber. The main types are VCSEL for short links and EML for longer links.",
    "how": "Broadcom makes them in its own plants from gallium arsenide and indium phosphide. The newest EML sends 400G in one lane.",
+   "check": {
+    "kind": "claim",
+    "text": "The 50 million lasers are a number of Broadcom. TrendForce names Broadcom as one of the three largest makers of EML lasers."
+   },
    "icon": "laser",
    "size": {
     "value": 50000000,
@@ -616,7 +656,8 @@
    "refs": [
     12,
     7,
-    2
+    2,
+    32
    ]
   },
   {
@@ -625,6 +666,10 @@
    "layer": "hardware",
    "what": "A switch with the optical parts in the same package as the chip. The plug-in optical modules go away.",
    "how": "The generations are Humboldt on Tomahawk 4, Bailly on Tomahawk 5 and Davisson on Tomahawk 6.",
+   "check": {
+    "kind": "claim",
+    "text": "The speed is a rated maximum of Broadcom. Meta tested the older Bailly for a million device hours and saw no link interruptions."
+   },
    "icon": "cable",
    "size": {
     "value": 102.4,
@@ -649,7 +694,8 @@
    "status": null,
    "refs": [
     12,
-    7
+    7,
+    33
    ]
   },
   {
@@ -658,6 +704,11 @@
    "layer": "hardware",
    "what": "A phone part that lets one radio band pass and stops the bands next to it.",
    "how": "A thin film of aluminum nitride sits over an air pocket. The radio signal makes the film vibrate at one exact frequency. Research started at Hewlett-Packard in 1993.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Wikipedia also gives 1993 as the start at the laboratories of Hewlett-Packard. The 15 billion chips are a plan of Apple and Broadcom.",
+    "ref": 34
+   },
    "icon": "phone",
    "size": null,
    "more": [
@@ -681,7 +732,8 @@
    "refs": [
     13,
     2,
-    14
+    14,
+    34
    ]
   },
   {
@@ -713,6 +765,10 @@
    "layer": "platform",
    "what": "A public specification that lets accelerators read and write the memory of each other over Ethernet.",
    "how": "The switch chip Tomahawk Ultra carries it. The link repeats a lost packet itself, and credits stop a sender before a buffer is full.",
+   "check": {
+    "kind": "claim",
+    "text": "The Register gives the 250 ns only as a promise of the maker. We know of no independent measurement."
+   },
    "icon": "code",
    "size": null,
    "more": [
@@ -743,7 +799,8 @@
    "status": null,
    "refs": [
     11,
-    10
+    10,
+    35
    ]
   },
   {
@@ -773,7 +830,11 @@
    "name": "Symantec threat data",
    "layer": "data",
    "what": "Reports about files, web addresses and attacks from security products in the field.",
-   "how": "The data comes from 175 million endpoints, 80 million web proxies and more than 126 million attack sensors. The page has no date, so the numbers may be old.",
+   "how": "Broadcom says that the data comes from 175 million endpoints, 80 million web proxies and more than 126 million attack sensors. The page has no date, so the numbers may be old.",
+   "check": {
+    "kind": "claim",
+    "text": "All numbers come from Broadcom. We know of no independent count."
+   },
    "icon": "database",
    "size": {
     "value": 9,
@@ -906,7 +967,7 @@
    "name": "Mainframe software, Zowe",
    "layer": "product",
    "what": "Tools for databases, job control and security on IBM mainframes.",
-   "how": "Broadcom started the open source project Zowe with IBM and Rocket Software and still adds code to it. Its API layer is one safe entry point for the services on the mainframe.",
+   "how": "Broadcom started the open source project Zowe with IBM and Rocket Software and still adds code to it. Its API layer is one entry point for the services on the mainframe.",
    "icon": "server",
    "size": null,
    "more": [],
@@ -1290,6 +1351,60 @@
    "date": "2026-12",
    "supports": "Last seen in May 2024; the same service shows AS7583 and AS26282",
    "opened": true
+  },
+  {
+   "title": "OpenAI Broadcom Deal Hits Financing Snag in AI Chip Buildout",
+   "publisher": "WinBuzzer",
+   "url": "https://winbuzzer.com/2026/05/08/openais-ai-chip-deal-with-broadcom-hits-18-billion-xcxwbn/",
+   "kind": "press",
+   "date": "2026-05-08",
+   "supports": "Report on the money for the OpenAI plan",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Anthropic reveals $30bn run rate, plan to use new Google TPU",
+   "publisher": "The Register",
+   "url": "https://www.theregister.com/on-prem/2026/04/07/anthropic-reveals-30bn-run-rate-plan-to-use-new-google-tpu/5223773",
+   "kind": "press",
+   "date": "2026-04-07",
+   "supports": "Risk in the plan for Anthropic",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "AI data-center expansion to drive monthly capacity of EML and CW-DFB lasers to 50.7 million in 2026",
+   "publisher": "Semiconductor Today",
+   "url": "https://www.semiconductor-today.com/news_items/2026/jun/trendforce-040626.shtml",
+   "kind": "press",
+   "date": "2026-06-04",
+   "supports": "Laser makers in the count of TrendForce",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "The Third Time Will Be The Charm For Broadcom Switch Co-Packaged Optics",
+   "publisher": "The Next Platform",
+   "url": "https://www.nextplatform.com/connect/2025/10/17/the-third-time-will-be-the-charm-for-broadcom-switch-co-packaged-optics/1635588",
+   "kind": "press",
+   "date": "2025-10-17",
+   "supports": "Test of Bailly switches at Meta",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Thin-film bulk acoustic resonator",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Thin-film_bulk_acoustic_resonator",
+   "kind": "encyclopedia",
+   "date": "2026",
+   "supports": "History of FBAR",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Broadcom's Tomahawk Ultra asks why UALink over Ethernet?",
+   "publisher": "The Register",
+   "url": "https://www.theregister.com/2025/07/15/broadcom_ethernet_scale_up/",
+   "kind": "press",
+   "date": "2025-07-15",
+   "supports": "Delay of Tomahawk Ultra as a claim",
+   "opened": "2026-12-26"
   }
  ],
  "gaps": [

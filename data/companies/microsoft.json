@@ -2,6 +2,42 @@
  "id": "microsoft",
  "name": "Microsoft",
  "ticker": "MSFT",
+ "self": [
+  "Microsoft",
+  "Microsoft (SEC)",
+  "Microsoft / SEC",
+  "Microsoft Learn",
+  "Microsoft Azure",
+  "Microsoft Azure Blog",
+  "Microsoft Source",
+  "Microsoft AI",
+  "Microsoft Research",
+  "Microsoft Entra Blog",
+  "Microsoft for Developers",
+  "Azure Networking Blog",
+  "Azure Compute Blog",
+  "Azure Cosmos DB Blog",
+  "Azure SQL Dev Corner",
+  "Azure Data Explorer Blog",
+  "Azure High Performance Computing Blog",
+  "Apps on Azure Blog",
+  "Windows OS Platform Blog",
+  ".NET Blog",
+  "LinkedIn Engineering",
+  "GitHub",
+  "The GitHub Blog",
+  "Hugging Face",
+  "arXiv",
+  "USENIX NSDI 2023",
+  "USENIX NSDI 2026",
+  "USENIX OSDI 2020",
+  "ACM EuroSys 2018",
+  "ACM SOSP 2011",
+  "ACM SIGMOD 2019",
+  "QCon San Francisco 2026",
+  "CNCF (guest post by Microsoft engineers)"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Microsoft",
  "asOf": "2026-12-23",
  "hq": {
   "name": "Microsoft Redmond campus",
@@ -12,7 +48,7 @@
  },
  "summary": "Microsoft runs a public cloud in more than 80 regions, and sells work software, Windows, games, LinkedIn and AI assistants on top of it.",
  "quirk": {
-  "text": "In a big AI cluster, the speed of light is a limit. Microsoft gave its Fairwater data centers two floors, which makes the cables between the GPUs shorter.",
+  "text": "In a big AI cluster, the speed of light is a limit. Microsoft says that it gave its Fairwater data centers two floors to make the cables between the GPUs shorter.",
   "ref": 11
  },
  "figures": {
@@ -101,6 +137,10 @@
    "layer": "energy",
    "what": "Long contracts for wind, solar and other renewable power. Microsoft sets the bought power against the power that it uses.",
    "how": "Microsoft has signed contracts with more than 95 utilities and developers. The new plants deliver their power to public grids.",
+   "check": {
+    "kind": "claim",
+    "text": "Microsoft makes this match itself, over a year. NewClimate Institute says that such yearly matching can hide emissions, and that hourly matching is more open."
+   },
    "icon": "solar",
    "size": {
     "value": 34534392,
@@ -141,7 +181,8 @@
    "status": null,
    "refs": [
     1,
-    2
+    2,
+    113
    ]
   },
   {
@@ -150,6 +191,11 @@
    "layer": "energy",
    "what": "A 20-year contract for the output of a reactor in Pennsylvania, the former Three Mile Island Unit 1. The plant does not run yet.",
    "how": "Constellation owns and restarts the plant. The US regulator finished its environmental review in September 2026. The target for the restart is 2027.",
+   "check": {
+    "kind": "differs",
+    "text": "The owner plans the restart for 2027. The grid operator said that some grid upgrades for the plant could take until 2031.",
+    "ref": 108
+   },
    "icon": "generator",
    "size": {
     "value": 835,
@@ -186,6 +232,10 @@
    "layer": "network",
    "what": "The private network that joins Microsoft datacenters to each other and to the internet. Traffic between Azure regions stays on it.",
    "how": "Microsoft ran two backbones, one for internet traffic and one between datacenters. OneWAN merged them under one software-defined traffic controller. Traffic stays on the backbone as long as possible before it leaves.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from Microsoft. We know of no independent measurement."
+   },
    "icon": "router",
    "size": {
     "value": 500000,
@@ -264,6 +314,10 @@
    "layer": "network",
    "what": "A separate fiber network that joins the Fairwater datacenters and other AI sites, so that they can work on one job.",
    "how": "Part of the fiber is new. Microsoft bought other parts years ago and gave them a new use.",
+   "check": {
+    "kind": "claim",
+    "text": "The length is from Microsoft. We know of no independent measurement."
+   },
    "icon": "cable",
    "size": {
     "value": 120000,
@@ -293,6 +347,11 @@
    "layer": "network",
    "what": "Fiber that guides light through air instead of glass. Signals arrive about one third sooner.",
    "how": "Microsoft designs and makes this fiber. With it, two datacenters can have a 180 km fiber route instead of 120 km for the same delay.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Physics World reports that light is up to 45% faster in this fiber, which means about one third less delay. The deployed length is from Microsoft only.",
+    "ref": 109
+   },
    "icon": "cable",
    "size": {
     "value": 9300,
@@ -324,7 +383,12 @@
    "name": "MAREA cable",
    "layer": "network",
    "what": "A submarine cable across the Atlantic, from Virginia Beach to Bilbao. Microsoft built it together with Facebook and Telxius.",
-   "how": "The cable has an open design. It works with network equipment from many makers, so upgrades are easier and cheaper.",
+   "how": "The cable has an open design. It works with network equipment from many makers, and Microsoft says that this makes upgrades easier and cheaper.",
+   "check": {
+    "kind": "differs",
+    "text": "Microsoft gave 160 Tbps when the cable was complete in 2017. Wikipedia gives a design capacity of 200 Tbps in 2019, after better equipment.",
+    "ref": 110
+   },
    "icon": "cable",
    "size": {
     "value": 4000,
@@ -370,7 +434,8 @@
    "status": null,
    "refs": [
     13,
-    5
+    5,
+    110
    ]
   },
   {
@@ -575,6 +640,10 @@
    "layer": "sites",
    "what": "Groups of datacenters where customers can run Azure services. Many regions have three or more availability zones.",
    "how": "Each zone has its own power, cooling and network, and zones are usually less than 100 km apart. A change goes to canary regions first. Microsoft then aims to update one zone of a region at a time.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers of regions and datacenters are from Microsoft. We know of no independent count."
+   },
    "icon": "cloud",
    "size": {
     "value": 80,
@@ -1035,7 +1104,12 @@
    "name": "Fairwater AI datacenters",
    "layer": "sites",
    "what": "Datacenters that work as one large AI computer. The first two sites are in Wisconsin and in Atlanta.",
-   "how": "Racks use about 140 kW each and have liquid cooling. The building has two floors, so that cables between GPUs stay short. The first Wisconsin facility is in full operation since June 2026, and a second one is due in 2028.",
+   "how": "Racks use about 140 kW each and have liquid cooling. The building has two floors, so that cables between GPUs stay short. Microsoft says that the first Wisconsin facility is in full operation since June 2026, and a second one is due in 2028.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Epoch AI follows the sites with satellite images and permits. It estimates 636 MW of computing power in Atlanta in December 2026.",
+    "ref": 111
+   },
    "icon": "datahall",
    "size": {
     "value": 1200000,
@@ -1160,6 +1234,10 @@
    "layer": "hardware",
    "what": "Microsoft’s own chips that run AI models after training. Maia 200 serves Copilot today, and Maia 300 is due in 2027.",
    "how": "TSMC makes Maia 200 on a 3 nm process with 216 GB of fast memory. The chips talk over standard Ethernet. A Maia 300 rack will hold 96 chips.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from Microsoft. We know of no independent benchmark of a Maia chip."
+   },
    "icon": "chip",
    "size": null,
    "more": [
@@ -1259,6 +1337,10 @@
    "layer": "hardware",
    "what": "Cards and software in the server that take over network and storage work. The main processor stays free for customers.",
    "how": "Storage work runs on a programmable chip (FPGA), and a Microsoft network adapter moves the traffic. A separate Cerberus chip checks the firmware. New servers also get a security module of Microsoft design that protects keys.",
+   "check": {
+    "kind": "claim",
+    "text": "The share of the fleet and the network speed are from Microsoft. We know of no independent test."
+   },
    "icon": "server",
    "size": {
     "value": 50,
@@ -1298,6 +1380,10 @@
    "layer": "hardware",
    "what": "Racks of NVIDIA GPUs that train and run AI models for Microsoft, OpenAI and Azure customers.",
    "how": "One GB200 or GB300 rack joins 72 GPUs with NVLink. InfiniBand or 800 Gbps Ethernet joins the racks to larger clusters.",
+   "check": {
+    "kind": "claim",
+    "text": "Microsoft and NVIDIA call this the first large GB300 cluster. NVIDIA is the supplier, and we know of no independent check."
+   },
    "icon": "rack",
    "size": null,
    "more": [
@@ -1334,6 +1420,10 @@
    "layer": "platform",
    "what": "The software that turns servers into virtual machines. The Protean service, described in 2020, picks a server for each new machine.",
    "how": "Each server runs Hyper-V on a small Windows edition called Cloud Host. In the 2020 paper, one Protean instance looks after a whole zone. The OpenHCL layer, in Rust, runs inside a guest and has public source code.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from a paper that Microsoft engineers wrote. We know of no independent measurement."
+   },
    "icon": "server",
    "size": {
     "value": 2000000,
@@ -1392,6 +1482,10 @@
    "layer": "platform",
    "what": "A platform that runs small services on a group of servers, and restarts or moves them after a failure. Azure SQL Database and Cosmos DB run on it.",
    "how": "The 2018 paper describes servers in a ring that watch their neighbours to find failures. The platform can keep service data on the same servers, with several copies.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from a paper that Microsoft engineers wrote. We know of no independent measurement."
+   },
    "icon": "container",
    "size": {
     "value": 160000,
@@ -1431,6 +1525,10 @@
    "layer": "platform",
    "what": "Stores files, disks, tables and queues. Many Azure services keep their data here.",
    "how": "The 2011 paper describes groups of racks, in which a stream layer writes three copies of the data and a partition layer finds the objects. On 13 December 2026 a fault in an agent on the servers made part of the storage unavailable in several regions. The review of this incident is still preliminary.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from a paper that Microsoft engineers wrote. We know of no independent measurement."
+   },
    "icon": "database",
    "size": null,
    "more": [
@@ -1476,6 +1574,10 @@
    "layer": "platform",
    "what": "A database that keeps copies of the data in many regions. Teams, Copilot and GitHub use it.",
    "how": "Each partition is a group of replicas on servers in different fault domains. Most of the replicas must confirm a write. Service Fabric manages the replicas.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from a paper that Microsoft engineers wrote. We know of no independent measurement."
+   },
    "icon": "database",
    "size": {
     "value": 100000,
@@ -1526,6 +1628,10 @@
    "layer": "platform",
    "what": "SQL Server as a cloud service. Microsoft runs the servers, updates and backups.",
    "how": "The Hyperscale edition splits the database into compute, log service, page servers and long-term storage. Storage is apart from the query engine, so it can grow up to 128 TB for one database.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from a paper that Microsoft engineers wrote. We know of no independent measurement."
+   },
    "icon": "database",
    "size": {
     "value": 100000,
@@ -1620,6 +1726,10 @@
    "layer": "platform",
    "what": "The sign-in service for Microsoft 365, Azure and many other applications. Its old name is Azure Active Directory.",
    "how": "The directory is split into partitions, each with one primary replica and many read replicas. The service is divided into independent cells that span regions. A second sign-in system is always active and takes over in an outage.",
+   "check": {
+    "kind": "claim",
+    "text": "Microsoft counts the users itself. We know of no independent count."
+   },
    "icon": "lock",
    "size": {
     "value": 1000000000,
@@ -1695,7 +1805,7 @@
    "name": "SONiC switch system",
    "layer": "platform",
    "what": "An open-source operating system for network switches. Microsoft started it and uses it in Azure datacenters.",
-   "how": "It runs on switches from many makers, so Microsoft does not depend on one supplier. A newer SmartSwitch version adds processors for virtual networks to the switch.",
+   "how": "It runs on switches from many makers, so an operator does not depend on one supplier. A newer SmartSwitch version adds processors for virtual networks to the switch.",
    "icon": "router",
    "size": null,
    "more": [],
@@ -1714,6 +1824,10 @@
    "layer": "platform",
    "what": "A database for logs and metrics with its own query language, KQL. Microsoft built Azure Monitor on it.",
    "how": "Data is kept in blocks in Azure Blob Storage. The servers hold only a cache of these blocks, so storage and servers can grow separately.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from Microsoft. We know of no independent measurement."
+   },
    "icon": "chart",
    "size": {
     "value": 1000000,
@@ -1784,6 +1898,10 @@
    "layer": "platform",
    "what": "A free code editor for Windows, macOS and Linux.",
    "how": "It is written in TypeScript and uses Electron. The source code is public on GitHub.",
+   "check": {
+    "kind": "claim",
+    "text": "The 50 million users are a count of Microsoft. A survey of Stack Overflow in 2025 also found wide use: 75.9% of more than 49,000 answers."
+   },
    "icon": "code",
    "size": {
     "value": 50000000,
@@ -1813,7 +1931,8 @@
    "status": null,
    "refs": [
     70,
-    71
+    71,
+    114
    ]
   },
   {
@@ -1822,6 +1941,10 @@
    "layer": "platform",
    "what": "The compute platform of LinkedIn. It runs most LinkedIn services, batch jobs and AI work in the company’s own data centers.",
    "how": "LinkedIn operates open-source Kubernetes on physical servers without a cloud provider. Clusters have around 6,000 nodes. Each data center has 20 maintenance zones, and changes roll through one zone at a time.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from LinkedIn engineers. We know of no independent measurement."
+   },
    "icon": "container",
    "size": {
     "value": 500000,
@@ -1871,6 +1994,10 @@
    "layer": "platform",
    "what": "The message logs of LinkedIn. Services write events to them, and other services read the events.",
    "how": "LinkedIn moves its topics from Kafka to its own system, Northguard. Northguard splits each log into short segments and spreads them over the servers. The Xinfra layer lets applications move without a stop.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from LinkedIn engineers. We know of no independent measurement."
+   },
    "icon": "queue",
    "size": {
     "value": 10000,
@@ -1927,6 +2054,10 @@
    "layer": "platform",
    "what": "A database that answers analytic questions on fresh events in less than a second. LinkedIn uses it for site features and for internal analysis.",
    "how": "Brokers send each query to many servers and join the answers. Each data segment has copies in several replica groups. Pinot reads events from Kafka streams.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from LinkedIn engineers. We know of no independent measurement."
+   },
    "icon": "chart",
    "size": {
     "value": 5500,
@@ -1981,6 +2112,10 @@
    "layer": "data",
    "what": "AI models that Microsoft trains itself. MAI Base 2 is the newest large base model, from October 2026.",
    "how": "MAI Base 2 is a mixture-of-experts model with 2.8 trillion parameters, of which 80 billion work on each token. The training ran for 38 days in August and September 2026, and 89% of that time made progress.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures of the training run are from Microsoft. We know of no independent check."
+   },
    "icon": "model",
    "size": {
     "value": 16000,
@@ -2031,7 +2166,7 @@
    "name": "Phi models",
    "layer": "data",
    "what": "Small language models that anyone can download. Phi-4 has 14 billion parameters.",
-   "how": "Microsoft Research put much synthetic text into the training data and gave more weight to data quality than to size. The training of Phi-4 took 21 days.",
+   "how": "Microsoft Research says that it put much synthetic text into the training data and gave more weight to data quality than to size. The training of Phi-4 took 21 days.",
    "icon": "model",
    "size": {
     "value": 1920,
@@ -2065,6 +2200,11 @@
    "layer": "data",
    "what": "An Azure cluster for AI and science. It was number 3 in the world in November 2023 and is number 7 in November 2026.",
    "how": "It uses NVIDIA H100 GPUs, Intel Xeon processors and a fast InfiniBand network. Customers can rent the same type of machine.",
+   "check": {
+    "kind": "confirmed",
+    "text": "TOP500 lists this result and this place. The owner of a system runs the test and sends the result to TOP500.",
+    "ref": 81
+   },
    "icon": "rack",
    "size": {
     "value": 14400,
@@ -2147,6 +2287,10 @@
    "layer": "data",
    "what": "The part of Bing that finds pages with a similar meaning, not only the same words.",
    "how": "It holds one graph of 50 billion vectors in a key-value store that covers all the servers. A small index in memory gives each search its start. The base library, DiskANN, has public source code.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from a paper that Microsoft engineers wrote. We know of no independent measurement."
+   },
    "icon": "search",
    "size": {
     "value": 1000,
@@ -2196,6 +2340,10 @@
    "layer": "data",
    "what": "The work data that gives Copilot its context: e-mail, documents, chats and meetings of customers.",
    "how": "Copilot adds facts from this data to a question before the model answers. Users can turn Work IQ on or off.",
+   "check": {
+    "kind": "claim",
+    "text": "The amount of data is from Microsoft. We know of no independent check."
+   },
    "icon": "database",
    "size": {
     "value": 17,
@@ -2344,6 +2492,10 @@
    "layer": "product",
    "what": "Chat, calls and online meetings for companies and schools.",
    "how": "Teams has more than 140 small services. They run at the same time in at least two regions of each geography. A shared message platform keeps chats in Cosmos DB.",
+   "check": {
+    "kind": "claim",
+    "text": "Microsoft counts the users itself. We know of no independent count."
+   },
    "icon": "chat",
    "size": {
     "value": 320000000,
@@ -2403,6 +2555,10 @@
    "layer": "product",
    "what": "AI assistants for work and home. They write, search, code and do longer tasks.",
    "how": "Users can select different models. The Researcher agent, for example, works with models from OpenAI and Anthropic. For work questions Copilot adds data from Microsoft Graph and Work IQ.",
+   "check": {
+    "kind": "claim",
+    "text": "Microsoft counts seats and users itself. We know of no independent count."
+   },
    "icon": "chat",
    "size": {
     "value": 30000000,
@@ -2458,6 +2614,10 @@
    "layer": "product",
    "what": "A site where developers keep source code, with reviews, automatic builds (Actions) and the GitHub Copilot assistant.",
    "how": "GitHub is moving to Azure. In December 2026, about 90% of the requests to the core application go to nine Kubernetes clusters in the region Central US. 46 of 51 main MySQL databases run in Azure.",
+   "check": {
+    "kind": "claim",
+    "text": "GitHub counts developers itself and does not say how many are active. We know of no independent count."
+   },
    "icon": "code",
    "size": {
     "value": 225000000,
@@ -2535,6 +2695,10 @@
    "layer": "product",
    "what": "The Windows system for personal computers, and Surface computers from Microsoft.",
    "how": "A Microsoft article from 2023 says that all editions share one base, called OneCore. The same base is in Windows Server, in Xbox and in the Azure host system.",
+   "check": {
+    "kind": "claim",
+    "text": "Microsoft counts the devices itself. We know of no independent count."
+   },
    "icon": "laptop",
    "size": {
     "value": 17084000000,
@@ -2569,6 +2733,10 @@
    "layer": "product",
    "what": "Game consoles, games, the Game Pass subscription and games streamed from the cloud.",
    "how": "In May 2022, Microsoft engineers wrote that cloud gaming ran on more than 26 Kubernetes clusters in several Azure regions. Linkerd protected the traffic between its services.",
+   "check": {
+    "kind": "claim",
+    "text": "Microsoft counts the players itself. We know of no independent count."
+   },
    "icon": "game",
    "size": {
     "value": 21790000000,
@@ -2626,6 +2794,10 @@
    "layer": "product",
    "what": "A network for careers, with job search, news, advertising and tools for recruiters.",
    "how": "LinkedIn has its own datacenters and its own platform team. Its events go through Kafka and Northguard, and Pinot answers the live statistics.",
+   "check": {
+    "kind": "claim",
+    "text": "LinkedIn counts its members itself. The number of active members is not public, and we know of no independent count."
+   },
    "icon": "globe",
    "size": {
     "value": 19817000000,
@@ -2680,6 +2852,11 @@
    "layer": "product",
    "what": "The Bing search engine, the Edge browser and the advertising that pays for them.",
    "how": "Bing searches a graph of vectors on more than a thousand servers to find pages by meaning. This design replaced an older one that split the index into separate parts.",
+   "check": {
+    "kind": "differs",
+    "text": "Microsoft says 1 billion monthly users. StatCounter data give Bing about 5% of searches worldwide, so many users probably search rarely.",
+    "ref": 112
+   },
    "icon": "search",
    "size": {
     "value": 15176000000,
@@ -3764,6 +3941,69 @@
    "date": "2026",
    "supports": "Oracle database service runs inside Microsoft data centers",
    "opened": true
+  },
+  {
+   "title": "Constellation seeks regulator's help for 2027 plant restart",
+   "publisher": "World Nuclear News",
+   "url": "https://www.world-nuclear-news.org/articles/constellation-seeks-regulators-help-for-2027-plant-restart",
+   "kind": "press",
+   "date": "2026-04-01",
+   "supports": "Possible delay of the grid connection of the Crane plant",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "New hollow-core fibres break a 40-year limit on light transmission",
+   "publisher": "Physics World",
+   "url": "https://physicsworld.com/a/new-hollow-core-fibres-break-a-40-year-limit-on-light-transmission/",
+   "kind": "press",
+   "date": "2025",
+   "supports": "Speed of light in hollow-core fiber",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "MAREA",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/MAREA",
+   "kind": "encyclopedia",
+   "date": "2026",
+   "supports": "Later capacity of the MAREA cable",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Largest AI data centers by power capacity",
+   "publisher": "Epoch AI",
+   "url": "https://epoch.ai/graphs/largest-ai-data-centers-by-power-capacity",
+   "kind": "report",
+   "date": "2026-12",
+   "supports": "Independent estimate of the power of the Fairwater data centers",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Microsoft says Bing reached 1B monthly active users",
+   "publisher": "Search Engine Journal",
+   "url": "https://www.searchenginejournal.com/microsoft-says-bing-reached-1b-monthly-active-users/573444/",
+   "kind": "press",
+   "date": "2026-04-30",
+   "supports": "Search share of Bing by StatCounter",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Corporate Climate Responsibility Monitor 2025: tech sector",
+   "publisher": "NewClimate Institute",
+   "url": "https://newclimate.org/sites/default/files/2025-09/newclimate-publication-ccrm2025-tech-jun25-update.pdf",
+   "kind": "report",
+   "date": "2025-06",
+   "supports": "Independent view of how technology companies count clean power",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Visual Studio Code",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Visual_Studio_Code",
+   "kind": "encyclopedia",
+   "date": "2026",
+   "supports": "Share of developers who use the editor in the Stack Overflow survey of 2025",
+   "opened": "2026-12-26"
   }
  ],
  "gaps": [

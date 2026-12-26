@@ -2,7 +2,7 @@
 // brightness of a line, its white core and its bloom come from the same number.
 const green = '#7ed99b', amber = '#eeb057';
 export default {
-  id: 'phosphor', name: 'Phosphor vector', scheme: 'dark', note: 'Glowing green beams on dark glass, from the vector displays and war-room screens of the 1980s',
+  id: 'phosphor', name: 'Phosphor', scheme: 'dark', note: 'Glowing green beams on dark glass, from the vector displays and war-room screens of the 1980s',
   css: { paper: '#0f1310', ink: '#a5e8ba', soft: '#6cb886', signal: amber, font: '"Source Code Pro", ui-monospace, monospace', label: '"Source Code Pro", ui-monospace, monospace', 'label-size': '13px' },
   ss: 2, ao: 1, aoRadius: .05, glow: 1.7, edge: { creaseCos: .84, jump: 5 }, light: [-.45, .8, .35],
   roles: {

@@ -2,6 +2,15 @@
  "id": "spacex",
  "name": "SpaceX",
  "ticker": "SPCX",
+ "self": [
+  "SpaceX",
+  "SpaceX (xAI)",
+  "Space Exploration Technologies Corp.",
+  "Starlink",
+  "GitHub",
+  "U.S. Securities and Exchange Commission"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/SpaceX",
  "asOf": "2026-12-24",
  "hq": {
   "name": "SpaceX Starfactory",
@@ -57,7 +66,25 @@
    "ref": 0,
    "note": "The prospectus says \"over 22,000\"."
   },
-  "electricity-total": null,
+  "electricity-total": {
+   "value": 8060000,
+   "unit": "MWh/year",
+   "period": "October 2025 to September 2026",
+   "basis": "ours",
+   "ref": 1,
+   "low": 5040000,
+   "high": 12100000,
+   "sum": [
+    "(.6+1.7)/2*8760000*.5",
+    "(.6+1.7)/2*8760000*.8",
+    "(.6+1.7)/2*8760000*1.2"
+   ],
+   "covers": "Only the Colossus data centers",
+   "how": "SpaceX reports the full power of its GPUs: 0.6 GW in September 2025 and 1.7 GW one year later. We took the middle for the whole year and assumed that 80% of it was in use. The range goes from half of it to all of it with 20% more for cooling. Rocket factories and launch sites are not in it.",
+   "refs": [
+    1
+   ]
+  },
   "electricity-datacentres": null,
   "floor-area-total": null
  },
@@ -108,6 +135,10 @@
    "layer": "energy",
    "what": "Tesla battery containers that stand beside the data centers. SpaceX calls this the largest Megapack installation in the world.",
    "how": "The batteries and the gas plant take over when the grid operator cuts the supply.",
+   "check": {
+    "kind": "claim",
+    "text": "Canary Media counted 720 Megapacks on a satellite image and puts the battery among the largest in the United States. We know of no independent check for the whole world."
+   },
    "icon": "plug",
    "size": {
     "value": 506000000,
@@ -139,7 +170,8 @@
    "status": null,
    "refs": [
     0,
-    2
+    2,
+    25
    ]
   },
   {
@@ -164,6 +196,10 @@
    "layer": "network",
    "what": "Laser terminals that join the Starlink satellites into a mesh. Traffic can cross an ocean without a ground station.",
    "how": "Each V2 Mini satellite has three lasers. SpaceX also sells a Mini Laser that other companies put on their own satellites.",
+   "check": {
+    "kind": "claim",
+    "text": "The number of laser links is from SpaceX. We know of no independent count."
+   },
    "icon": "laser",
    "size": {
     "value": 24000,
@@ -196,6 +232,10 @@
    "layer": "network",
    "what": "Radio sites that pass traffic between the satellites and the internet on the ground.",
    "how": "A site is also called a gateway. The planning software picks the place where traffic lands, to keep the ground path short.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers of sites and antennas are from SpaceX. We know of no independent count."
+   },
    "icon": "dish",
    "size": {
     "value": 400,
@@ -331,7 +371,11 @@
    "name": "Colossus Ethernet fabric",
    "layer": "network",
    "what": "The Ethernet network that joins the GPUs of the first Colossus cluster. It uses NVIDIA Spectrum-X switches and BlueField-3 network cards.",
-   "how": "NVIDIA reports no packet loss from flow collisions across the three tiers of the fabric.",
+   "how": "NVIDIA, the maker, reports no packet loss from flow collisions across the three tiers of the fabric.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from NVIDIA, which sells the network. We know of no independent test."
+   },
    "icon": "cable",
    "size": {
     "value": 95,
@@ -490,6 +534,10 @@
    "layer": "sites",
    "what": "Two sites in Washington state that make the Starlink satellites, with their antennas, thrusters, solar arrays and lasers.",
    "how": "The factories made about 70 satellites a week from December 2025 to April 2026.",
+   "check": {
+    "kind": "claim",
+    "text": "The output is from SpaceX. We know of no independent count of the satellites that the factories make."
+   },
    "icon": "factory",
    "size": {
     "value": 700000,
@@ -566,7 +614,12 @@
    "name": "Colossus data centers",
    "layer": "sites",
    "what": "GPU data centers in Memphis and Southaven that train and run Grok. SpaceX also rents out part of the capacity.",
-   "how": "The first cluster went into an old factory and was online in 122 days. Liquid cools the chips directly.",
+   "how": "The first cluster went into an old factory and, SpaceX says, was online in 122 days. Liquid cools the chips directly.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Epoch AI estimates 1,246 MW for Colossus 2 alone and calls it the largest site it tracks. We know of no independent check of the 122 days.",
+    "ref": 20
+   },
    "icon": "datahall",
    "size": {
     "value": 1.7,
@@ -640,6 +693,10 @@
    "layer": "hardware",
    "what": "Servers with NVIDIA GPUs that do the training and the answers of Grok.",
    "how": "The first Colossus II cluster has GB200 processors, and the second has GB300 processors.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers of processors are from SpaceX. We know of no independent count."
+   },
    "icon": "server",
    "size": {
     "value": 110000,
@@ -672,6 +729,11 @@
    "layer": "hardware",
    "what": "Rockets with a first stage that lands and flies again. Falcon Heavy joins three such stages.",
    "how": "Nine Merlin engines lift Falcon 9. One first stage had been flown again 34 times by the end of March 2026.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Space.com reports the 37th flight of one first stage in August 2026, a record and later than this figure. The payloads are values of SpaceX.",
+    "ref": 21
+   },
    "icon": "rocket",
    "size": {
     "value": 23,
@@ -786,7 +848,11 @@
    "name": "Raptor engine",
    "layer": "hardware",
    "what": "The engine of Starship. It burns liquid methane with liquid oxygen in a full-flow staged combustion cycle.",
-   "how": "Version 3 needs no separate heat shield, which saves almost a ton of vehicle mass for each engine.",
+   "how": "Version 3 needs no separate heat shield. SpaceX says that this saves almost a ton of vehicle mass for each engine.",
+   "check": {
+    "kind": "claim",
+    "text": "SpaceX compares the engine with its own older version. We know of no independent check of the saved mass."
+   },
    "icon": "gear",
    "size": null,
    "more": [],
@@ -891,7 +957,12 @@
    "name": "Starlink satellites",
    "layer": "hardware",
    "what": "Satellites in low Earth orbit that send internet traffic to user terminals and to phones.",
-   "how": "SpaceX expects a life of three to five years. It often brings satellites down earlier, to keep its collision avoidance reliable.",
+   "how": "SpaceX expects a life of three to five years. It says that it often brings satellites down earlier, to keep its collision avoidance reliable.",
+   "check": {
+    "kind": "confirmed",
+    "text": "The astronomer Jonathan McDowell counts 11,164 satellites in orbit on 25 December 2026. The total capacity is from SpaceX only.",
+    "ref": 22
+   },
    "icon": "satellite",
    "size": {
     "value": 11100,
@@ -956,6 +1027,10 @@
    "layer": "hardware",
    "what": "The dish and WiFi router at the home, ship or aircraft of the user.",
    "how": "The router uses the fq_codel queue method, so a large download does not slow a game. The terminal has a gRPC interface on the local network.",
+   "check": {
+    "kind": "claim",
+    "text": "The output is from SpaceX. We know of no independent count."
+   },
    "icon": "dish",
    "size": {
     "value": 170000,
@@ -1063,7 +1138,12 @@
    "name": "Collision avoidance system",
    "layer": "platform",
    "what": "Software that moves satellites away from other objects without a human order.",
-   "how": "The satellites decide on the moves themselves and coordinate with other operators.",
+   "how": "SpaceX says that the satellites decide on the moves themselves and coordinate with other operators.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Scientific American also gives an average of 1,000 maneuvers a day. The basis is what SpaceX reports to the US regulator.",
+    "ref": 23
+   },
    "icon": "shield",
    "size": {
     "value": 1000,
@@ -1146,6 +1226,11 @@
    "layer": "data",
    "what": "Delay data from the routers of the users, without names.",
    "how": "Engineers watch the median and the slowest 1 percent in the evening hours.",
+   "check": {
+    "kind": "differs",
+    "text": "The paper of SpaceX gives a median of 33 ms at peak hours. A press report on tests by Ookla in 2026 gives 39 ms. The methods are not the same.",
+    "ref": 24
+   },
    "icon": "chart",
    "size": {
     "value": 15,
@@ -1183,6 +1268,10 @@
    "layer": "product",
    "what": "Internet access for homes, companies, ships, aircraft and governments.",
    "how": "Phone companies also use it to reach normal phones where there is no mast.",
+   "check": {
+    "kind": "claim",
+    "text": "SpaceX counts the subscribers itself. We know of no independent count."
+   },
    "icon": "globe",
    "size": {
     "value": 11387000000,
@@ -1398,7 +1487,7 @@
    "ref": 1
   },
   {
-   "to": "T-Mobile",
+   "to": "tmobile",
    "kind": "builds-with",
    "what": "Starlink Mobile service for normal phones",
    "asOf": "2026",
@@ -1599,10 +1688,64 @@
    "date": "2026",
    "supports": "Property, plant and equipment, net, at the end of 2025",
    "opened": true
+  },
+  {
+   "title": "Largest AI data centers by power capacity",
+   "publisher": "Epoch AI",
+   "url": "https://epoch.ai/graphs/largest-ai-data-centers-by-power-capacity",
+   "kind": "report",
+   "date": "2026-12",
+   "supports": "Independent estimate of the power of Colossus 2",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "SpaceX sets rocket-reuse record on 100th Falcon 9 launch of the year",
+   "publisher": "Space.com",
+   "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-record-37th-booster-flight-100-falcon-9-launches",
+   "kind": "press",
+   "date": "2026-08-25",
+   "supports": "Record number of flights of one Falcon 9 first stage",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Starlink launch statistics",
+   "publisher": "Jonathan McDowell, planet4589.org",
+   "url": "https://planet4589.org/space/con/star/stats.html",
+   "kind": "report",
+   "date": "2026-12-25",
+   "supports": "Independent count of the Starlink satellites",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "How many satellites can safely orbit Earth?",
+   "publisher": "Scientific American",
+   "url": "https://www.scientificamerican.com/article/how-many-satellites-can-safely-orbit-earth/",
+   "kind": "press",
+   "date": "2026",
+   "supports": "Number of avoidance maneuvers of Starlink",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Starlink performance reaches new heights across the United States",
+   "publisher": "Tesla North",
+   "url": "https://teslanorth.com/2026/05/05/starlink-performance-reaches-new-heights-across-the-united-states/",
+   "kind": "press",
+   "date": "2026-05-05",
+   "supports": "Median delay of Starlink in tests by Ookla",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "xAI has quietly built a massive battery at its Memphis data center hub",
+   "publisher": "Canary Media",
+   "url": "https://www.canarymedia.com/articles/batteries/xai-massive-battery-memphis-data-center",
+   "kind": "press",
+   "date": "2026-09-11",
+   "supports": "Own count of the Megapacks from a satellite image",
+   "opened": "2026-12-26"
   }
  ],
  "gaps": [
-  "Electricity use in MWh is not public. Nameplate compute is installed power, not consumption.",
+  "Electricity use in MWh is not public. Nameplate compute is installed power, not consumption. The figure here is our estimate for Colossus only.",
   "Total floor area is not public. Only parts of it are published.",
   "The final prospectus PDF has no text that can be read by machine, so these facts come from the preliminary prospectus of June 2026.",
   "The volumes of methane, oxygen and kerosene that SpaceX uses are not public.",

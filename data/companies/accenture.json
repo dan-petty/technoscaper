@@ -2,6 +2,13 @@
  "id": "accenture",
  "name": "Accenture",
  "ticker": "ACN",
+ "self": [
+  "Accenture",
+  "US SEC",
+  "Ookla",
+  "GitHub"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Accenture",
  "asOf": "2026-12-24",
  "hq": {
   "name": "Accenture head office",
@@ -213,6 +220,10 @@
    "layer": "network",
    "what": "People start Speedtest to measure their connection. Ookla, a part of Accenture, collects the results.",
    "how": "Teams also measure mobile networks from cars and on foot. The data shows operators where a network is slow.",
+   "check": {
+    "kind": "claim",
+    "text": "Ookla counts its own tests. Wikipedia gives 52.3 billion tests in all up to February 2024. We know of no independent count."
+   },
    "icon": "mast",
    "size": {
     "value": 250000000,
@@ -236,7 +247,8 @@
    "links": [],
    "status": null,
    "refs": [
-    8
+    8,
+    23
    ]
   },
   {
@@ -510,7 +522,11 @@
    "name": "Own computers and software",
    "layer": "hardware",
    "what": "The computers, related equipment and software that Accenture owns, at the price that it paid.",
-   "how": "Accenture writes off this equipment in 3 to 7 years. It reuses or recycles all old computers, servers and backup batteries.",
+   "how": "Accenture writes off this equipment in 3 to 7 years. The company says that it reuses or recycles all old computers, servers and backup batteries.",
+   "check": {
+    "kind": "claim",
+    "text": "The reuse is a statement in the report of Accenture. This page has no independent source for it."
+   },
    "icon": "laptop",
    "size": {
     "value": 2401753000,
@@ -575,7 +591,11 @@
    "name": "Own IT in three clouds",
    "layer": "platform",
    "what": "Accenture runs its own business applications on Microsoft Azure, Amazon Web Services and Google Cloud.",
-   "how": "The program started in 2015. In its first three years, the share of applications in the cloud went from 9 to 90 percent. The page with these facts dates from 2021.",
+   "how": "The program started in 2015. Accenture says that in its first three years, the share of applications in the cloud went from 9 to 90 percent. The page with these facts dates from 2021.",
+   "check": {
+    "kind": "claim",
+    "text": "Accenture describes its own program. We know of no independent check."
+   },
    "icon": "cloud",
    "size": {
     "value": 90,
@@ -732,6 +752,10 @@
    "layer": "data",
    "what": "Accenture gives Microsoft 365 Copilot to almost all of its people. Microsoft calls it its largest company rollout.",
    "how": "In one group of about 200,000 licenses, 89 percent used it in a month.",
+   "check": {
+    "kind": "claim",
+    "text": "The Next Web also gives 743,000 people, but it takes the word \"largest\" from Microsoft, the seller. We know of no independent comparison."
+   },
    "icon": "chat",
    "size": {
     "value": 743000,
@@ -755,7 +779,8 @@
    "links": [],
    "status": null,
    "refs": [
-    15
+    15,
+    24
    ]
   },
   {
@@ -939,6 +964,11 @@
    "layer": "product",
    "what": "Two public tools of Ookla. One measures an internet connection, and the other shows reports of outages.",
    "how": "Ookla also makes Ekahau, a set of tools for the design of Wi-Fi networks, and RootMetrics for mobile networks.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Wikipedia also says that Ziff Davis sold Ookla to Accenture in 2026.",
+    "ref": 23
+   },
    "icon": "watch",
    "size": null,
    "more": [],
@@ -961,7 +991,8 @@
    },
    "refs": [
     8,
-    9
+    9,
+    23
    ]
   }
  ],
@@ -1030,7 +1061,7 @@
    "ref": 22
   },
   {
-   "to": "Dell",
+   "to": "dell",
    "kind": "builds-with",
    "what": "AI servers in the building of customers",
    "asOf": "2025",
@@ -1244,6 +1275,24 @@
    "date": "2025-12",
    "supports": "ChatGPT Enterprise for tens of thousands of people",
    "opened": true
+  },
+  {
+   "title": "Speedtest.net",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Speedtest.net",
+   "kind": "encyclopedia",
+   "date": "2026",
+   "supports": "Number of tests up to February 2024 and the sale of Ookla to Accenture",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Accenture deploys Microsoft 365 Copilot to all 743,000 employees",
+   "publisher": "The Next Web",
+   "url": "https://thenextweb.com/news/accenture-deploys-microsoft-365-copilot-to-all-743000-employees",
+   "kind": "press",
+   "date": "2026-04-28",
+   "supports": "Size of the rollout; Microsoft is the source of the word largest",
+   "opened": "2026-12-26"
   }
  ],
  "gaps": [

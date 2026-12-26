@@ -56,11 +56,15 @@ function model(kit, d, hq) {
   return m;
 }
 
+/** How far the text of a part is checked: by an independent source, not at all, or it only repeats the company. */
+const PROOF = { confirmed: 'Checked by others.', differs: 'Sources differ.', claim: 'Company claim, not confirmed.' };
+export const proved = (d, c) => (c.check ? { title: PROOF[c.check.kind], text: c.check.text, ref: c.check.ref } : d.self && c.refs.every(i => d.self.includes(d.refs[i]?.publisher)) ? { title: 'Source:', text: `only ${d.name} itself.` } : null);
 /** What the page says about one part, with its sources. */
 function panel(d, c, { go, pick, live, close, lib }) {
   const box = el('section', null, { id: 'part-panel' }), ref = i => d.refs[i], add = (...n) => box.append(...n.filter(Boolean)), head = t => el('h3', t);
   const cite = i => { const r = ref(i); if (!r) return null; const a = el('a', r.publisher || 'source', { href: web(r.url), target: '_blank', rel: 'noopener' }); return a; };
   const shut = el('button', 'Close', { type: 'button', className: 'close' }); shut.onclick = close; add(shut, el('h2', c.name), el('p', c.what)); if (c.how) add(head('How it is built'), el('p', c.how));
+  const proof = proved(d, c); if (proof) { const p = el('p', null, { className: 'proof' }); p.append(el('b', proof.title), ` ${proof.text}${proof.ref == null ? '' : ' '}`, (proof.ref != null && cite(proof.ref)) || ''); add(p); }
   add(head('Size')); for (const s of [c.size, ...(c.more || [])].filter(Boolean)) { const p = el('p'); p.append(el('b', amount(s)), ` ${s.measure}, ${s.asOf}${s.basis === 'estimate' ? ' (an estimate)' : ''}. `, cite(s.ref) || ''); add(p); } if (!c.size) add(el('p', c.more?.length ? 'No single figure for its size, so the block is an outline.' : 'No figure here, so the block is an outline.'));
   add(head('Status')); const st = live?.(c), sp = el('p'); if (st) sp.append(el('b', st.text), ` ${st.when}. `); if (web(c.status?.url)) sp.append(el('a', 'Open the status page', { href: c.status.url, target: '_blank', rel: 'noopener' }), c.status.covers ? `. ${c.status.covers}` : ''); if (!sp.childNodes.length) sp.textContent = 'No public status page.'; add(sp);
   const uses = (c.links || []).map(l => [l, d.components.find(o => o.id === l.to)]).filter(x => x[1]), used = d.components.flatMap(o => (o.links || []).filter(l => l.to === c.id).map(l => [l, o]));
@@ -72,16 +76,18 @@ function panel(d, c, { go, pick, live, close, lib }) {
   return box;
 }
 
+/** The range of an estimate of our own. */
+export const between = (v, unit) => { const [a, b] = [v.low, v.high].map(value => amount({ value, unit })); return a === b ? 'exact but for rounding' : `between ${a} and ${b}`; };
 /** What the page says about the whole company, as rows that open one at a time. */
 function about(d, { index, measures, links, go, pick }) {
   const box = el('section', null, { id: 'part-panel', className: 'parts plain' }), me = index.companies.find(c => c.id === d.id), row = (title, ...inside) => { const r = el('details', null, { name: 'about' }), s = el('summary'); s.append(el('span', title)); r.append(s, ...inside); box.append(r); return r; };
   const cite = r => (r ? el('a', r.publisher || 'source', { href: web(r.url), target: '_blank', rel: 'noopener', title: r.title }) : ''), nth = n => ['th', 'st', 'nd', 'rd'][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || 'th';
-  if (d.quirk) { const p = el('p', `${d.quirk.text} `); p.append(cite(d.refs[d.quirk.ref])); row('Good to know', p).open = true; }
-  const list = el('ul'); for (const m of measures.measures) { const v = m.values[d.id]; if (v?.value == null) continue; const li = el('li'); li.append(el('b', amount({ value: v.value, unit: m.unit })), ` ${m.name}, ${v.period}${v.basis === 'estimate' ? ' (an estimate)' : ''}. `, cite(measures.refs[v.ref])); list.append(li); } if (list.children.length) row('Figures', list);
+  if (d.quirk) { const p = el('p', `${d.quirk.text} `); p.append(cite(d.refs[d.quirk.ref])); const wiki = el('p'); if (d.wiki) wiki.append(el('a', `${d.name} on Wikipedia`, { href: web(d.wiki), target: '_blank', rel: 'noopener' })); row('Good to know', p, ...(d.wiki ? [wiki] : [])).open = true; }
+  const list = el('ul'); for (const m of measures.measures) { const v = m.values[d.id]; if (v?.value == null) continue; const li = el('li'); const ours = v.basis === 'ours'; li.append(el('b', `${ours ? 'About ' : ''}${amount({ value: v.value, unit: m.unit })}`), ` ${m.name}, ${v.period}${v.basis === 'estimate' ? ' (an estimate)' : ''}. `, ...(ours ? [] : [cite(measures.refs[v.ref])])); if (ours) { const p = el('p', `Our estimate, ${between(v, m.unit)}. ${v.covers}. ${v.how} `, { className: 'proof' }); v.refs.forEach((r, i) => p.append(...(i ? [', '] : []), cite(measures.refs[r]))); li.append(p); } list.append(li); } if (list.children.length) row('Figures', list);
   const mates = el('ul'), line = (to, text, year, end = '') => { const li = el('li'), c = index.companies.find(x => x.id === to), name = c ? el('button', c.name, { type: 'button', onclick: () => go({ scene: 'stack', arg: to }) }) : el('b', to); li.append(name, ` ${text}${year ? `, ${year}` : ''}. `, end); mates.append(li); }, SAY = { buys: 'sells to this company', supplies: 'buys from this company', 'runs-on': 'runs a part of it', 'builds-with': 'builds together with it' }, said = new Set();
   for (const p of d.partners || []) { said.add(p.to); line(p.to, `${SAY[p.kind]}: ${p.what}`, p.asOf, cite(d.refs[p.ref])); } for (const l of links) { const to = l.from === d.id ? l.to : l.to === d.id ? l.from : null; if (!to || said.has(to)) continue; said.add(to); line(to, `${l.kind === 'builds-with' ? SAY[l.kind] : l.from === d.id ? SAY.buys : 'is a customer'}: ${l.what}`, l.asOf); } if (mates.children.length) row(`Works with (${mates.children.length})`, mates);
   const parts = LAYERS.flatMap(([id, name]) => { const l = d.components.filter(c => c.layer === id), ul = el('ul'); for (const c of l) { const li = el('li'); li.append(el('button', c.name, { type: 'button', onclick: () => pick(c.id) }), c.size ? ` ${amount(c.size)}` : ''); ul.append(li); } return l.length ? [el('h4', name), ul] : []; }); row(`All parts (${d.components.length})`, ...parts);
-  if (me) { const p = el('p', [['nasdaq', 'the Nasdaq-100'], ['tech', 'the technology sector of the S&P 500']].map(([k, n]) => [me[k], n]).filter(x => x[0]).map(([r, n]) => `The ${r}${nth(r)} largest here in ${n}.`).join(' ') + ` Order of ${index.asOf}. Ticker: ${d.ticker}.`); row('Place in the index', p); }
+  if (me) { const p = el('p', `Number ${me.place} of the ${index.companies.length} here by market value. ` + [['nasdaq', 'the Nasdaq-100'], ['tech', 'the technology sector of the S&P 500']].map(([k, n]) => [me[k], n]).filter(x => x[0]).map(([r, n]) => `The ${r}${nth(r)} largest here in ${n}.`).join(' ') + ` Order of ${index.asOf}. Ticker: ${d.ticker}.`); row('Place in the index', p); }
   if (d.gaps?.length) { const g = el('ul'); for (const t of d.gaps) g.append(el('li', t)); row('What is not public', g); }
   row('Head office', el('p', `${d.hq.name}, ${d.hq.city}. ${d.hq.note || ''}`), el('button', 'Open the map', { type: 'button', className: 'line', onclick: () => go({ scene: 'section', arg: `hq-${d.id}` }) })); return box;
 }

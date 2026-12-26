@@ -1,0 +1,163 @@
+{
+ "id": "accelerator",
+ "asOf": "2026-12-26",
+ "parts": {
+  "Long screws": {
+   "why": "The bare chips break easily, so the pressure on them must be even. A person tightens the screws crosswise, in two or three steps.",
+   "ref": 0,
+   "fact": {
+    "text": "The screws go through the whole module and the main board into a metal plate below it.",
+    "ref": 0
+   }
+  },
+  "Heat sink": {
+   "why": "Air can cool a module of this kind up to about 450 watts. Above that, the standard recommends other ways, such as liquid.",
+   "ref": 0,
+   "fact": {
+    "text": "The module with its heat sink may weigh up to 2 kilograms. That is why the standard recommends a handle.",
+    "ref": 0
+   }
+  },
+  "Vapor chamber": {
+   "why": "A liquid turns into vapor above the hot chips and turns back into liquid at cooler places. This spreads the heat over a larger area.",
+   "ref": 1,
+   "fact": {
+    "text": "A long pipe that works in the same way can conduct heat about 250 times as well as copper.",
+    "ref": 1
+   }
+  },
+  "Top frame": {
+   "why": "It makes the thin board stiff from above. Its form is free, because each maker places the parts in a different way.",
+   "ref": 0,
+   "fact": {
+    "text": "The standard gives only an example for this frame. The frame on the lower side has fixed dimensions.",
+    "ref": 0
+   }
+  },
+  "Graphics chip": {
+   "why": "One chip of this kind has up to 144 groups of computing units that work side by side.",
+   "ref": 2,
+   "fact": {
+    "text": "The H100 chip has 80 billion transistors, and its module can use 700 watts.",
+    "ref": 2
+   },
+   "tech": "gpu-server"
+  },
+  "Memory stacks": {
+   "why": "The memory chips lie on top of each other, joined by tiny vertical wires. So much memory fits close to the computing chip.",
+   "ref": 3,
+   "fact": {
+    "text": "The first stacks had 1,024 data lines each. The usual memory chip of a graphics card has 32.",
+    "ref": 3
+   },
+   "tech": "high-bandwidth-memory"
+  },
+  "Interposer": {
+   "why": "Fast memory needs so many lines that a new way to connect it was necessary. This plate carries them over a very short distance.",
+   "ref": 3,
+   "fact": {
+    "text": "The name comes from a Latin word that means \"to put between\".",
+    "ref": 4
+   }
+  },
+  "Package board": {
+   "why": "The contacts of the silicon are very close together. A layer in between leads them to a wider grid.",
+   "ref": 4,
+   "fact": {
+    "text": "One maker has built chip, silicon plate and package board as one unit since 2012.",
+    "ref": 5
+   }
+  },
+  "Power stages": {
+   "why": "Strong modules get about 48 volts from the main board. The converters make the lower voltages of the chips from it.",
+   "ref": 0,
+   "fact": {
+    "text": "In an example of the standard, a module takes twice its normal power for 20 millionths of a second.",
+    "ref": 0
+   }
+  },
+  "Module board": {
+   "why": "The standard sets its size to 102 by 165 millimeters. So modules of different makers fit the same server.",
+   "ref": 0,
+   "fact": {
+    "text": "Up to seven links lead from here to other modules. In a group of eight, each one can talk to each other one directly.",
+    "ref": 0
+   }
+  },
+  "Connectors": {
+   "why": "Power and data both come through them, so the module needs no cable. This also makes a repair easier.",
+   "ref": 6,
+   "fact": {
+    "text": "The two halves are the same part. This connector has no plug side and no socket side.",
+    "ref": 0
+   }
+  },
+  "Bottom frame": {
+   "why": "It keeps the two boards 5 millimeters apart, which is the height that the connectors need.",
+   "ref": 0,
+   "fact": {
+    "text": "Two pins on it find their holes first. They guide the module to within 0.3 millimeters of its place.",
+    "ref": 0
+   }
+  },
+  "Baseboard": {
+   "why": "It links the modules with each other and with the processors of the server.",
+   "ref": 7,
+   "fact": {
+    "text": "Facebook, Baidu and Microsoft gave the standard for the modules to the public in 2019.",
+    "ref": 7
+   },
+   "tech": "ai-rack"
+  }
+ },
+ "refs": [
+  {
+   "title": "OCP Accelerator Module Design Specification v1.0",
+   "publisher": "Open Compute Project",
+   "url": "https://www.opencompute.org/documents/ocp-accelerator-module-design-specification-v1p0-3-pdf/",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Heat pipe",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Heat_pipe",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Hopper (microarchitecture)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hopper_(microarchitecture)",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "High Bandwidth Memory",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/High_Bandwidth_Memory",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Interposer",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Interposer",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "CoWoS",
+   "publisher": "TSMC",
+   "url": "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "SXM (socket)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/SXM_(socket)",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Open Accelerator Infrastructure Project",
+   "publisher": "Open Compute Project",
+   "url": "https://www.opencompute.org/wp-content/uploads/2026/07/30ad1292f0de47754acb87fb8cc33b90d0589685.pdf",
+   "read": "2026-12-26"
+  }
+ ]
+}

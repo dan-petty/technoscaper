@@ -2,6 +2,24 @@
  "id": "amazon",
  "name": "Amazon",
  "ticker": "AMZN",
+ "self": [
+  "Amazon",
+  "Amazon Web Services",
+  "Amazon Web Services China",
+  "Amazon Science",
+  "All Things Distributed",
+  "Amazon Builders' Library",
+  "AWS Well-Architected",
+  "AWS on GitHub",
+  "GitHub",
+  "arXiv",
+  "USENIX NSDI 2020",
+  "USENIX ATC 2022",
+  "USENIX ATC 2023",
+  "ACM SOSP 2007",
+  "Amazon and Globalstar"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Amazon_(company)",
  "asOf": "2026-12-23",
  "hq": {
   "name": "Amazon headquarters, Day 1 tower",
@@ -12,7 +30,7 @@
  },
  "summary": "Amazon runs a large shop with its own delivery network and AWS, a cloud with 40 Regions, its own chips and its own fiber network.",
  "quirk": {
-  "text": "More than a million hard disks can answer one customer's burst of S3 requests. In 2023, tens of thousands of customers had data on millions of drives.",
+  "text": "AWS says that more than a million hard disks can answer one customer's burst of S3 requests. In 2023, tens of thousands of customers had data on millions of drives.",
   "ref": 74
  },
  "figures": {
@@ -23,6 +41,26 @@
    "basis": "reported",
    "ref": 1,
    "note": null
+  },
+  "electricity-total": {
+   "value": 68400000,
+   "unit": "MWh/year",
+   "period": "2025",
+   "basis": "ours",
+   "ref": 2,
+   "low": 47600000,
+   "high": 89300000,
+   "sum": [
+    "(11-3.9/2)*8760000*.6",
+    "(9.4e9/.12*1.14/1000+(11-3.9/2)*8760000*.6)/2",
+    "9.4e9/.12*1.14/1000"
+   ],
+   "covers": "The whole company, but mostly data centers",
+   "how": "Two ways give very different numbers, so we took the middle. First: Amazon used 9.4 billion liters of water and 0.12 liters for each kWh of its computers, plus 14% for cooling and other needs. That gives 89 TWh. Second: an outside estimate of the AWS power capacity, 11 GW at the end of the year, at an average load of 60%, which we assume. That gives 48 TWh. Warehouses and shops are not in either number.",
+   "refs": [
+    2,
+    121
+   ]
   }
  },
  "components": [
@@ -32,6 +70,10 @@
    "layer": "energy",
    "what": "The electrical capacity that feeds the AWS data centers. Amazon does not publish its total electricity use or its total capacity.",
    "how": "AWS plans to double its total power capacity by the end of 2027. For each unit of power for computing, the data centers used 14% more for cooling and other needs in 2025.",
+   "check": {
+    "kind": "claim",
+    "text": "Amazon calculates these values itself. We know of no independent measurement of the capacity or of the power usage effectiveness."
+   },
    "icon": "transformer",
    "size": {
     "value": 3.9,
@@ -103,6 +145,11 @@
    "layer": "energy",
    "what": "The wind, solar and nuclear projects that Amazon supports with long-term contracts and investments. Amazon reports that it matches its yearly electricity use with renewable energy. This is a yearly total; it is not the same as clean power in each hour.",
    "how": "The portfolio has 375 large projects and 337 rooftop solar projects. Part of the capacity is not in operation yet. Amazon also supports Cascade, a plant with four small reactors (320 MW in the first phase) near Richland, Washington.",
+   "check": {
+    "kind": "differs",
+    "text": "Amazon says that it matches 100% of its use with renewable energy over a year. A group of Amazon employees estimated in 2024 that its US data centers get 22% from local grids.",
+    "ref": 117
+   },
    "icon": "solar",
    "size": {
     "value": 42,
@@ -255,7 +302,11 @@
    "name": "AWS global fiber network",
    "layer": "network",
    "what": "The private fiber network that connects the AWS Regions, edge sites and data centers with each other and with other networks.",
-   "how": "AWS builds its own switches and routers and uses one type of switch chip in all parts of the network. It started to use hollow-core fiber, which cuts the delay by about 30%. Other networks connect at internet exchanges and through private links.",
+   "how": "AWS builds its own switches and routers and uses one type of switch chip in all parts of the network. It started to use hollow-core fiber, which, AWS says, cuts the delay by about 30%. Other networks connect at internet exchanges and through private links.",
+   "check": {
+    "kind": "claim",
+    "text": "The length, the number of devices and the 30% are from AWS. We know of no independent measurement."
+   },
    "icon": "globe",
    "size": {
     "value": 20000000,
@@ -325,6 +376,10 @@
    "layer": "network",
    "what": "The content delivery network of AWS. It keeps copies of web pages and videos near the users, so that they load faster.",
    "how": "It has three levels: small caches inside the networks of internet providers, edge sites in more than 100 cities, and 15 larger caches in AWS Regions.",
+   "check": {
+    "kind": "claim",
+    "text": "AWS counts the sites and the requests itself. We know of no independent count."
+   },
    "icon": "router",
    "size": {
     "value": 750,
@@ -643,6 +698,11 @@
    "layer": "sites",
    "what": "The data centers of the AWS cloud, in 40 groups that AWS calls Regions. The AWS status page says that the Bahrain Region is not available since April 2026, after damage in more than one zone, and that the UAE Region is disrupted since March 2026.",
    "how": "Each Region has at least three Availability Zones. A zone is one or more data centers with separate power and network, up to about 100 km from the other zones. Many parts run separately in each zone, so that a fault stays in one zone.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Reuters reported in September 2026 that AWS cannot restore Bahrain and one of three UAE zones after war damage. The counts of Regions and zones are from AWS.",
+    "ref": 118
+   },
    "icon": "datahall",
    "size": {
     "value": 56839000,
@@ -983,6 +1043,11 @@
    "layer": "sites",
    "what": "A large data center campus in St. Joseph County, Indiana, and one of the sites of Project Rainier.",
    "how": "Outside air cools the halls for 97 to 98% of the year. AWS also has a cooling system that brings liquid to the chips in a closed loop; it does not say if this campus uses it.",
+   "check": {
+    "kind": "differs",
+    "text": "Amazon states 2.2 GW. From satellite images and permits, Epoch AI estimates 1,037 MW of computing power now and 1,925 MW in 2028.",
+    "ref": 119
+   },
    "icon": "datahall",
    "size": {
     "value": 2.2,
@@ -1202,6 +1267,10 @@
    "layer": "hardware",
    "what": "The general-purpose processors that AWS designs with the Arm instruction set. Customers rent them through EC2.",
    "how": "Graviton5 has 192 cores. AWS says that 98% of its 1,000 largest EC2 customers use Graviton. During Prime Day 2026 it supplied up to 49% of the EC2 computing for Amazon.com.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers of chips and customers are from AWS. We know of no independent count."
+   },
    "icon": "chip",
    "size": {
     "value": 2000000,
@@ -1239,6 +1308,10 @@
    "layer": "hardware",
    "what": "The chips that AWS designs to train and run AI models.",
    "how": "Trainium3 uses a 3 nm process, and up to 144 of these chips work as one UltraServer. Fast links called NeuronLink join the chips. The next version, Trainium4, is planned for 2027.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers of chips are from Amazon. We know of no independent count."
+   },
    "icon": "chip",
    "size": {
     "value": 1400000,
@@ -1297,6 +1370,11 @@
    "layer": "hardware",
    "what": "Satellites in low orbit that give internet access. The project had the name Project Kuiper before.",
    "how": "Amazon builds them in Kirkland, Washington, and prepares them for launch in Florida. They orbit between 590 and 630 km above the Earth. A launch failure on 15 November 2026 destroyed 40 satellites.",
+   "check": {
+    "kind": "confirmed",
+    "text": "The astronomer Jonathan McDowell counts 452 satellites in orbit on 25 December 2026. Of these, 385 are in their final orbit.",
+    "ref": 120
+   },
    "icon": "satellite",
    "size": {
     "value": 450,
@@ -1359,6 +1437,10 @@
    "layer": "hardware",
    "what": "Mobile robots and robot arms that carry shelves, carts and parcels in the warehouses.",
    "how": "Hercules carries shelves with goods, Pegasus moves single parcels, and Proteus drives freely between people. Amazon has made its own robots since it bought Kiva Systems in 2012.",
+   "check": {
+    "kind": "claim",
+    "text": "Amazon counts its robots itself. We know of no independent count."
+   },
    "icon": "robot",
    "size": {
     "value": 1000000,
@@ -1397,6 +1479,10 @@
    "layer": "hardware",
    "what": "Battery-electric vans that bring parcels to customers. Rivian made more than 38,100 of them.",
    "how": "Cameras and a projector in some vans show the driver the correct parcel with a green light. The image analysis runs on a computer in the van.",
+   "check": {
+    "kind": "claim",
+    "text": "Amazon counts the vans, parcels and chargers itself. We know of no independent count."
+   },
    "icon": "car",
    "size": {
     "value": 52700,
@@ -1446,6 +1532,10 @@
    "layer": "hardware",
    "what": "Echo speakers, screens, Fire TV sticks and other devices that work with the Alexa voice assistant.",
    "how": "The newest Echo devices have Amazon chips, AZ3 and AZ3 Pro, that process speech and images in the device.",
+   "check": {
+    "kind": "claim",
+    "text": "Amazon counts the devices itself. We know of no independent count."
+   },
    "icon": "speaker",
    "size": {
     "value": 600000000,
@@ -1539,6 +1629,10 @@
    "layer": "platform",
    "what": "Open-source software that starts very small virtual machines. It keeps the code of different customers apart.",
    "how": "It uses the KVM function of Linux and replaces the large QEMU program with a small one in Rust. It can now also use the Nitro System in place of KVM. The paper of 2020 gives a start time of less than 125 ms and describes it on EC2 bare metal servers.",
+   "check": {
+    "kind": "claim",
+    "text": "The start time is from a paper that AWS engineers wrote. The source code is public, but we know of no independent test of this value."
+   },
    "icon": "code",
    "size": null,
    "more": [],
@@ -1562,6 +1656,10 @@
    "layer": "platform",
    "what": "Runs a piece of code when an event occurs. The customer does not manage servers.",
    "how": "AWS described the design in 2023. Each cell has a Frontend that receives the calls and an Invocation Manager that finds computing capacity. Container images load in small blocks from several caches, because a start usually needs only a small part of the data.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from AWS, for its own sales days. We know of no independent measurement."
+   },
    "icon": "function",
    "size": {
     "value": 2300000000000,
@@ -1612,6 +1710,10 @@
    "layer": "platform",
    "what": "ECS starts and manages containers. Fargate supplies the computing for them, so that the customer has no servers to manage.",
    "how": "Fargate runs containers in small Firecracker virtual machines. ECS uses a stream in Kinesis; a Kinesis fault in July 2024 therefore had an effect on ECS.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from AWS, for its own sales days. We know of no independent measurement."
+   },
    "icon": "container",
    "size": {
     "value": 158300000,
@@ -1652,6 +1754,10 @@
    "layer": "platform",
    "what": "Runs Kubernetes clusters. AWS operates the control plane, and the customer runs the workloads.",
    "how": "One cluster can have up to 100,000 nodes if AWS selects the customer for this. For these largest clusters, the etcd database no longer uses Raft for its log. It uses an internal AWS service, the journal, and keeps its data in memory.",
+   "check": {
+    "kind": "claim",
+    "text": "AWS tested this cluster size itself. We know of no independent test."
+   },
    "icon": "container",
    "size": null,
    "more": [
@@ -1689,6 +1795,10 @@
    "layer": "platform",
    "what": "Stores files of any type as objects. It is the base for backups, web content, data analysis and AI data.",
    "how": "A web front end, an index of names and a large fleet of hard drives are separate parts. S3 splits data into pieces with erasure coding and keeps them in at least three zones; only the One Zone classes use a single zone. The software of the storage nodes is ShardStore, and AWS rewrites the critical code in Rust.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from AWS. We know of no independent measurement."
+   },
    "icon": "database",
    "size": {
     "value": 200000000,
@@ -1739,6 +1849,10 @@
    "layer": "platform",
    "what": "Virtual disks for EC2 servers. The disk is not in the server; it is reached over the network.",
    "how": "EBS splits a volume into parts on many servers, so that a repair is quick. A Nitro card shows the volume to the server as an NVMe disk. Physalia knows where each part is.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from AWS. We know of no independent measurement."
+   },
    "icon": "database",
    "size": {
     "value": 313000000000000,
@@ -1812,8 +1926,12 @@
    "id": "dynamodb",
    "name": "DynamoDB",
    "layer": "platform",
-   "what": "A key-value database that keeps the same speed at any size. The Amazon shop, Alexa and all fulfillment centers use it.",
+   "what": "A key-value database. AWS says that it keeps the same speed at any size. The Amazon shop, Alexa and all fulfillment centers use it.",
    "how": "The paper of 2022 describes the design. It splits a table into partitions; the copies of a partition are in different zones and select a leader with Multi-Paxos, and log files go to S3. A fault in its automatic DNS system caused the large outage of October 2025.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from AWS, for its own sales days. We know of no independent measurement."
+   },
    "icon": "database",
    "size": {
     "value": 192000000,
@@ -1864,6 +1982,10 @@
    "layer": "platform",
    "what": "A relational database service that works with MySQL and PostgreSQL programs.",
    "how": "In the paper of 2017, the storage layer processes the redo log and makes the data pages itself. This reduces the network traffic. Copies of the data are in three zones, and backups go to S3.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from AWS, for its own sales days. We know of no independent measurement."
+   },
    "icon": "database",
    "size": {
     "value": 5491,
@@ -1910,6 +2032,10 @@
    "layer": "platform",
    "what": "SQS holds messages between programs until a program reads them. Kinesis carries streams of records, for example logs and events.",
    "how": "Kinesis runs in cells. Other AWS services depend on it: S3 events, CloudWatch Logs, ECS and Lambda use a Kinesis cell. This became public after the faults of 2020 and 2024.",
+   "check": {
+    "kind": "claim",
+    "text": "The figures are from AWS, for its own sales days. We know of no independent measurement."
+   },
    "icon": "queue",
    "size": {
     "value": 988000000,
@@ -1955,7 +2081,11 @@
    "name": "Route 53 DNS",
    "layer": "platform",
    "what": "The DNS service of AWS. It translates names into addresses and checks if servers are healthy.",
-   "how": "An article of 2019 describes 2,048 virtual name servers. Each domain gets its own set of four. An attack on one domain therefore has almost no effect on other domains.",
+   "how": "An article of 2019 describes 2,048 virtual name servers. Each domain gets its own set of four. AWS says that an attack on one domain therefore has almost no effect on other domains.",
+   "check": {
+    "kind": "claim",
+    "text": "The small effect of an attack is a design goal that AWS describes. We know of no independent test."
+   },
    "icon": "map",
    "size": null,
    "more": [
@@ -2074,6 +2204,10 @@
    "layer": "data",
    "what": "A group of data centers that work as one computer to train AI models. Anthropic uses it for its Claude models.",
    "how": "One UltraServer has 64 Trainium2 chips with NeuronLink cables. The EFA network joins the UltraServers, also between buildings. The cluster is in several US data centers; one site is in Indiana.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers of chips are from Amazon and Anthropic. We know of no independent count."
+   },
    "icon": "rack",
    "size": {
     "value": 500000,
@@ -2134,6 +2268,10 @@
    "layer": "data",
    "what": "Gives programs access to more than 100 AI models from Amazon, Anthropic, OpenAI and other companies.",
    "how": "Most of the model answers are computed on Trainium chips. A small team replaced the engine that runs the models; the new one is called Mantle.",
+   "check": {
+    "kind": "claim",
+    "text": "AWS counts the organizations itself. We know of no independent count."
+   },
    "icon": "model",
    "size": {
     "value": 300000,
@@ -2223,6 +2361,10 @@
    "layer": "data",
    "what": "A group of AI models that predict how warehouse robots will move. The aim is to prevent traffic jams and, later, to give tasks to robots.",
    "how": "The paper compares four designs, which learn from the movements of hundreds of thousands of robots. The first use is to predict traffic jams. In 2025, Amazon said that it improves the travel time of the robots by 10%.",
+   "check": {
+    "kind": "claim",
+    "text": "The gain of 10% is from Amazon, for its own robots. We know of no independent test."
+   },
    "icon": "model",
    "size": {
     "value": 840000000,
@@ -2322,6 +2464,10 @@
    "layer": "product",
    "what": "The Amazon web shops and apps, for the goods that Amazon sells itself.",
    "how": "The shop runs on AWS. Amazon publishes the load on its busiest days. A shopping assistant, Alexa for Shopping, uses Amazon Nova, Anthropic Claude and a model of its own.",
+   "check": {
+    "kind": "claim",
+    "text": "Amazon counts the users of the assistant itself. We know of no independent count."
+   },
    "icon": "cart",
    "size": {
     "value": 269287000000,
@@ -2489,6 +2635,10 @@
    "layer": "product",
    "what": "Streams films, series and live sport.",
    "how": "An AWS case study of the football season of 2017 names CloudFront for delivery, EC2 for computing, DynamoDB for data and Kinesis for quality measurements. Newer functions, for example recaps, use Bedrock.",
+   "check": {
+    "kind": "claim",
+    "text": "The press repeats a figure of Amazon for viewers with ads. We know of no independent count for the world."
+   },
    "icon": "video",
    "size": {
     "value": 315000000,
@@ -2581,6 +2731,10 @@
    "layer": "product",
    "what": "Internet access through satellites, for people, companies, governments and aircraft. On 19 December 2026 the general service had not started; Amazon said in October that the first service begins in 2026.",
    "how": "Ground stations connect the satellites with the internet and with AWS. There are three antennas for customers; the largest receives up to 1 Gbps. Some companies have tested the service since November 2025.",
+   "check": {
+    "kind": "claim",
+    "text": "The speed of 1 Gbps is from Amazon. The service is not open to all yet, and we know of no independent test."
+   },
    "icon": "satellite",
    "size": null,
    "more": [
@@ -3739,10 +3893,55 @@
    "date": "2026-08",
    "supports": "Oracle AI Database@AWS is available in 22 AWS Regions",
    "opened": true
+  },
+  {
+   "title": "Amazon staff say company is 'distorting the truth' on renewable energy progress",
+   "publisher": "DCD",
+   "url": "https://www.datacenterdynamics.com/en/news/amazon-staff-say-company-is-distorting-the-truth-on-renewable-energy-progress/",
+   "kind": "press",
+   "date": "2024-07-15",
+   "supports": "Other estimate of the renewable share of Amazon data centers",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Amazon's AWS Facilities in Bahrain, UAE Still Not Restored From Iran War Damage",
+   "publisher": "Reuters / Insurance Journal",
+   "url": "https://www.insurancejournal.com/news/international/2026/09/16/885283.htm",
+   "kind": "press",
+   "date": "2026-09-16",
+   "supports": "State of the Bahrain and UAE Regions",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Largest AI data centers by power capacity",
+   "publisher": "Epoch AI",
+   "url": "https://epoch.ai/graphs/largest-ai-data-centers-by-power-capacity",
+   "kind": "report",
+   "date": "2026-12",
+   "supports": "Independent estimate of the power of the Indiana campus",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Kuiper launch statistics",
+   "publisher": "Jonathan McDowell, planet4589.org",
+   "url": "https://planet4589.org/space/con/kp/stats.html",
+   "kind": "report",
+   "date": "2026-12-25",
+   "supports": "Independent count of the Amazon Leo satellites",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Global cloud infrastructure survey, 2025",
+   "publisher": "67 AI Lab",
+   "url": "https://67ailab.com/insights/cloud-infrastructure-survey-2025/",
+   "kind": "press",
+   "date": "2026",
+   "supports": "Estimate of the AWS power capacity at the end of 2025: 11 GW, between 9 and 15 GW",
+   "opened": "2026-12-26"
   }
  ],
  "gaps": [
-  "Total electricity use of Amazon or of AWS in TWh: Amazon publishes only the growth and the renewable match.",
+  "Total electricity use of Amazon or of AWS in TWh: Amazon publishes only the growth and the renewable match. The figure here is our estimate.",
   "Total power capacity of the AWS data centers, and the part of the Indiana campus that is in operation.",
   "Number of servers, data center buildings, Nitro cards and Graviton chips in use (the last Graviton count is from 2023).",
   "Number of Trainium3 chips delivered.",

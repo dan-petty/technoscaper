@@ -2,6 +2,19 @@
  "id": "netflix",
  "name": "Netflix",
  "ticker": "NFLX",
+ "self": [
+  "Netflix",
+  "Netflix, Inc.",
+  "Netflix Open Connect",
+  "About Netflix",
+  "Netflix, at EuroBSDCon 2022",
+  "Netflix Technology Blog",
+  "Netflix Research",
+  "Netflix Help Center",
+  "GitHub",
+  "arXiv (IEEE Software)"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Netflix",
  "asOf": "2026-12-24",
  "hq": {
   "name": "Netflix headquarters",
@@ -13,7 +26,7 @@
  },
  "summary": "Netflix sells a streaming service for series, films, live events and games, and it stands on two systems: AWS for all computing and its own video servers inside the networks of internet providers.",
  "quirk": {
-  "text": "One FreeBSD server at Netflix sent almost 800 Gb/s of encrypted video in 2022. A 400 Gb/s test server without two kernel functions stopped at about 40 Gb/s.",
+  "text": "Netflix says that one of its FreeBSD servers sent almost 800 Gb/s of encrypted video in 2022. A 400 Gb/s test server without two kernel functions stopped at about 40 Gb/s.",
   "ref": 10
  },
  "figures": {
@@ -204,6 +217,11 @@
    "layer": "network",
    "what": "Places in the networks of internet providers and at internet exchanges where Netflix video servers stand.",
    "how": "New films move to the servers at night, before people ask for them. This keeps the traffic near the viewer.",
+   "check": {
+    "kind": "confirmed",
+    "text": "University researchers studied these servers from outside and found them at internet exchanges and in networks of providers. The present numbers are from Netflix only.",
+    "ref": 38
+   },
    "icon": "globe",
    "size": {
     "value": 6000,
@@ -371,6 +389,10 @@
    "layer": "sites",
    "what": "Netflix runs almost all its computing on Amazon Web Services, from login to encoding. Only the video delivery is its own.",
    "how": "A database failure in 2008 started the move. It took seven years, because Netflix rebuilt its software for the cloud.",
+   "check": {
+    "kind": "claim",
+    "text": "AWS reports the share to Netflix. NewClimate Institute says that this method can hide the real emissions of the data centers."
+   },
    "icon": "cloud",
    "size": {
     "value": 99,
@@ -387,7 +409,8 @@
    "refs": [
     0,
     1,
-    11
+    11,
+    41
    ]
   },
   {
@@ -507,6 +530,10 @@
    "layer": "hardware",
    "what": "The video server that Netflix designs and gives to internet providers. It is two rack units high.",
    "how": "It uses common PC parts: an AMD processor, Micron memory, and flash drives from Kioxia or Micron. When a drive fails, the server turns it off and goes on.",
+   "check": {
+    "kind": "claim",
+    "text": "The number of servers and the power are from Netflix. We know of no independent count."
+   },
    "icon": "server",
    "size": {
     "value": 18000,
@@ -578,6 +605,10 @@
    "layer": "platform",
    "what": "Each video server runs FreeBSD, the NGINX web server and the BIRD routing program.",
    "how": "Netflix follows the development branch of FreeBSD. Its talk of 2022 names two key functions: asynchronous sendfile, and TLS inside the kernel, which started at Netflix.",
+   "check": {
+    "kind": "claim",
+    "text": "The speeds are from a talk of a Netflix engineer. We know of no independent test."
+   },
    "icon": "gear",
    "size": {
     "value": 800,
@@ -616,6 +647,10 @@
    "layer": "platform",
    "what": "The container platform that Netflix built on top of AWS virtual machines. It runs services and batch jobs together.",
    "how": "In 2018 Netflix said that Titus starts hundreds of thousands of containers each day. The public repository is archived, so the open version gets no more changes.",
+   "check": {
+    "kind": "claim",
+    "text": "The number of containers is from Netflix and is old. We know of no independent count."
+   },
    "icon": "container",
    "size": null,
    "more": [],
@@ -720,6 +755,10 @@
    "layer": "platform",
    "what": "One central service that runs the machine learning models for recommendations, search and other uses.",
    "how": "Each container pairs a Java front end with an engine: NVIDIA Triton for large networks or vLLM for language models.",
+   "check": {
+    "kind": "claim",
+    "text": "The number of requests is from Netflix. We know of no independent measurement."
+   },
    "icon": "model",
    "size": {
     "value": 1000000,
@@ -812,6 +851,10 @@
    "layer": "data",
    "what": "The scheduler for data and machine learning workflows. It starts hundreds of thousands of workflows and millions of jobs each day.",
    "how": "Netflix published the code. An AI service reads the logs of failed data workloads and explains the failure.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers are from Netflix. We know of no independent count."
+   },
    "icon": "queue",
    "size": {
     "value": 100000,
@@ -836,6 +879,10 @@
    "layer": "data",
    "what": "A graph of all objects in the ad business, such as campaigns and their creative files, kept in Amazon Neptune.",
    "how": "Flink reads each change and adds the details. The same record goes to Neptune and to Iceberg tables, and a job compares the two.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers are from Netflix. We know of no independent count."
+   },
    "icon": "database",
    "size": {
     "value": 65000000,
@@ -884,7 +931,11 @@
    "name": "Video encoding",
    "layer": "data",
    "what": "The process that turns each title into many files, one for each screen size and network speed.",
-   "how": "In 2025 AV1 was the second most used format. In tests it reduced visible drops in quality by 38 percent.",
+   "how": "In 2025 AV1 was the second most used format. Netflix says that in its tests it reduced visible drops in quality by 38 percent.",
+   "check": {
+    "kind": "claim",
+    "text": "The 38% is from tests of Netflix itself. We know of no independent test."
+   },
    "icon": "video",
    "size": {
     "value": 38,
@@ -916,8 +967,13 @@
    "id": "vmaf",
    "name": "VMAF quality score",
    "layer": "data",
-   "what": "A formula, with open code, that predicts how good a video looks to a person. Many companies use it to compare codecs.",
+   "what": "A formula, with open code. It should predict how good a video looks to a person. Many companies use it to compare codecs.",
    "how": "It learned from ratings that people gave. In 2026 Netflix added new models, also for HDR video.",
+   "check": {
+    "kind": "differs",
+    "text": "Netflix says that the score predicts what people see. Researchers raised it by up to 218.8% with changes that mostly did not make the video look better.",
+    "ref": 39
+   },
    "icon": "flask",
    "size": null,
    "more": [],
@@ -936,6 +992,10 @@
    "layer": "product",
    "what": "Series, films, live events and games on TVs, phones and computers, for a monthly price.",
    "how": null,
+   "check": {
+    "kind": "claim",
+    "text": "Netflix counts the memberships itself. We know of no independent count for the world."
+   },
    "icon": "browser",
    "size": {
     "value": 45183036000,
@@ -992,6 +1052,10 @@
    "layer": "product",
    "what": "A cheaper plan with ads. Netflix sells the ads with its own ad system, the Netflix Ads Suite.",
    "how": null,
+   "check": {
+    "kind": "claim",
+    "text": "Netflix counts the viewers itself. We know of no independent count."
+   },
    "icon": "store",
    "size": {
     "value": 1500000000,
@@ -1034,6 +1098,10 @@
    "layer": "product",
    "what": "Sports and shows that millions of people watch at the same moment.",
    "how": null,
+   "check": {
+    "kind": "claim",
+    "text": "The 65 million streams are from Netflix. Another firm, PlumResearch, estimated 78 million viewers in 48 hours, which is a different measure."
+   },
    "icon": "headset",
    "size": {
     "value": 65000000,
@@ -1063,7 +1131,8 @@
    "status": null,
    "refs": [
     3,
-    27
+    27,
+    40
    ]
   },
   {
@@ -1504,6 +1573,42 @@
    "date": "2026",
    "supports": "VMAF was trained with ratings from people",
    "opened": true
+  },
+  {
+   "title": "Open Connect Everywhere: A Glimpse at the Internet Ecosystem through the Lens of the Netflix CDN",
+   "publisher": "arXiv",
+   "url": "https://arxiv.org/abs/1606.05519",
+   "kind": "paper",
+   "date": "2018",
+   "supports": "Independent study of the Netflix video servers",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Hacking VMAF and VMAF NEG: vulnerability to different preprocessing methods",
+   "publisher": "arXiv",
+   "url": "https://arxiv.org/abs/2107.04510",
+   "kind": "paper",
+   "date": "2021",
+   "supports": "Independent test of the VMAF score",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Jake Paul vs. Mike Tyson",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jake_Paul_vs._Mike_Tyson",
+   "kind": "encyclopedia",
+   "date": "2026",
+   "supports": "Audience of the fight, by Netflix and by PlumResearch",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Corporate Climate Responsibility Monitor 2025: tech sector",
+   "publisher": "NewClimate Institute",
+   "url": "https://newclimate.org/sites/default/files/2025-09/newclimate-publication-ccrm2025-tech-jun25-update.pdf",
+   "kind": "report",
+   "date": "2025-06",
+   "supports": "View of the clean power figure that AWS reports to Netflix",
+   "opened": "2026-12-26"
   }
  ],
  "gaps": [

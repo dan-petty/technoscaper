@@ -2,6 +2,12 @@
  "id": "amgen",
  "name": "Amgen",
  "ticker": "AMGN",
+ "self": [
+  "Amgen Inc.",
+  "Amgen Singapore",
+  "deCODE genetics"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Amgen",
  "asOf": "2026-12-24",
  "hq": {
   "name": "Amgen headquarters campus",
@@ -329,6 +335,11 @@
    "layer": "sites",
    "what": "The largest plant of the company. It makes medicines for more than 60 countries.",
    "how": "The site opened in 1992. Robots work next to people and handle glass vials.",
+   "check": {
+    "kind": "confirmed",
+    "text": "The Los Angeles Business Journal also calls Juncos the largest production campus of Amgen, with 1.6 million square feet.",
+    "ref": 24
+   },
    "icon": "factory",
    "size": {
     "value": 70044,
@@ -369,7 +380,8 @@
    "refs": [
     2,
     9,
-    4
+    4,
+    24
    ]
   },
   {
@@ -377,7 +389,11 @@
    "name": "Rhode Island plant",
    "layer": "sites",
    "what": "A plant that grows cells to make proteins for medicines.",
-   "how": "A plan of 2018 describes a newer building with small machines that can move, and some parts that are used only once. The design needs less space, water and energy.",
+   "how": "A plan of 2018 describes a newer building with small machines that can move, and some parts that are used only once. Amgen says that the design needs less space, water and energy.",
+   "check": {
+    "kind": "claim",
+    "text": "Amgen compares the design with older plants. We know of no independent numbers on space, water or energy."
+   },
    "icon": "factory",
    "size": {
     "value": 500000,
@@ -417,6 +433,11 @@
    "layer": "sites",
    "what": "Assembles and packs vials and syringes. It opened in 2024.",
    "how": "Vehicles without drivers move the goods. The plant had its approval 26 months after the start of the work.",
+   "check": {
+    "kind": "confirmed",
+    "text": "The local television news also gives 26 months, from the start of the work to the approval by the FDA in January 2024.",
+    "ref": 25
+   },
    "icon": "factory",
    "size": {
     "value": 300000,
@@ -453,7 +474,8 @@
    "status": null,
    "refs": [
     5,
-    23
+    23,
+    25
    ]
   },
   {
@@ -484,8 +506,12 @@
    "id": "singapore-plant",
    "name": "Singapore plant",
    "layer": "sites",
-   "what": "A plant with small, flexible equipment. It was finished in less than two years.",
+   "what": "A plant with small, flexible equipment. Amgen says that it was finished in less than two years.",
    "how": "The design of 2014 has containers for the cells that are used only once, and it cleans the protein without a stop. Instruments check the quality during the work.",
+   "check": {
+    "kind": "claim",
+    "text": "Amgen gives the building time itself. We know of no independent source."
+   },
    "icon": "factory",
    "size": {
     "value": 15056,
@@ -526,6 +552,10 @@
    "layer": "hardware",
    "what": "A supercomputer for genetic data and AI models. It stands at deCODE genetics, a company of Amgen in Iceland.",
    "how": "It is an NVIDIA DGX SuperPOD with 31 DGX H100 computers. The name comes from a Norse goddess.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers are the plan of NVIDIA and Amgen from 2024. We know of no independent source for the finished machine."
+   },
    "icon": "server",
    "size": {
     "value": 248,
@@ -587,6 +617,10 @@
    "layer": "platform",
    "what": "One store for company data, with rules on who can read what. Teams use it for reports and models.",
    "how": "It runs Databricks on AWS, as described in 2023. Amgen then started to move the rules from AWS Glue and many access roles to Unity Catalog. At that time, 90% of the use cases ran on Databricks, and Amgen named more than 10,000 active users.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers come from a page of the supplier Databricks. We know of no independent source."
+   },
    "icon": "database",
    "size": null,
    "more": [],
@@ -669,6 +703,10 @@
    "layer": "data",
    "what": "Data on the genes and the health of people, without their names. Scientists look for genes that cause or prevent disease.",
    "how": "deCODE genetics has collected it since 1996. The company also helped to read the genomes of 490,640 people of the UK Biobank.",
+   "check": {
+    "kind": "claim",
+    "text": "NVIDIA and Amgen give the 200 petabytes and the 3 million people. Wikipedia counts more than 160,000 people in Iceland who took part by 2018."
+   },
    "icon": "database",
    "size": {
     "value": 200,
@@ -710,7 +748,8 @@
    "refs": [
     12,
     14,
-    15
+    15,
+    26
    ]
   },
   {
@@ -752,6 +791,10 @@
    "layer": "data",
    "what": "Software proposes a protein, robots make and test it, and the result trains the next model.",
    "how": "One model predicts how thick a liquid medicine will be, which matters for an injection. Amgen also trained protein models with NVIDIA BioNeMo in rented DGX Cloud computers.",
+   "check": {
+    "kind": "claim",
+    "text": "Amgen measured the accuracy in its own tests. We know of no independent test."
+   },
    "icon": "flask",
    "size": null,
    "more": [
@@ -1186,6 +1229,33 @@
    "date": "2026",
    "supports": "Ohio plant packs vials and syringes and uses automated guided vehicles",
    "opened": true
+  },
+  {
+   "title": "Biotech giant Amgen will expand its R&D",
+   "publisher": "Los Angeles Business Journal",
+   "url": "https://labusinessjournal.com/healthcare/biotech-giant-amgen-will-expand-its-rd/",
+   "kind": "press",
+   "date": "2025",
+   "supports": "Juncos is the largest production campus of Amgen",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Amgen opens 300,000-square-foot facility in Central Ohio",
+   "publisher": "WSYX ABC 6",
+   "url": "https://abc6onyourside.com/news/local/amgen-opens-177000-square-foot-biopharma-distribution-facility-central-ohio-new-albany",
+   "kind": "press",
+   "date": "2024-02",
+   "supports": "26 months from the start of the work to the approval by the FDA",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "deCODE genetics",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/DeCODE_genetics",
+   "kind": "encyclopedia",
+   "date": "2026-12",
+   "supports": "Start in 1996 and the number of people in Iceland who take part",
+   "opened": "2026-12-26"
   }
  ]
 }

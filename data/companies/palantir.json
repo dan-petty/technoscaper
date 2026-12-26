@@ -2,6 +2,14 @@
  "id": "palantir",
  "name": "Palantir",
  "ticker": "PLTR",
+ "self": [
+  "Palantir",
+  "US SEC",
+  "GitHub",
+  "Palantir, on the Carahsoft site",
+  "Palantir and NVIDIA"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Palantir",
  "asOf": "2026-12-24",
  "hq": {
   "name": "Palantir head office",
@@ -13,7 +21,7 @@
  },
  "summary": "Palantir makes software that joins the data of an organization and helps people and AI act on it; it runs on rented cloud and on machines of its customers.",
  "quirk": {
-  "text": "No machine in a Palantir cluster may live longer than 48 hours, so every service must survive the loss of its machine.",
+  "text": "Palantir says that no machine in its clusters may live longer than 48 hours, so every service must survive the loss of its machine.",
   "ref": 8
  },
  "figures": {
@@ -57,7 +65,26 @@
    "ref": 1,
    "note": "Full-time employees."
   },
-  "electricity-total": null,
+  "electricity-total": {
+   "value": 5540,
+   "unit": "MWh/year",
+   "period": "2024",
+   "basis": "ours",
+   "ref": 4,
+   "low": 4430,
+   "high": 6640,
+   "sum": [
+    "1936/.34967*.8",
+    "1936/.34967",
+    "1936/.34967*1.2"
+   ],
+   "covers": "The offices, without the rented cloud",
+   "how": "Palantir reports 1,936 tonnes of CO2e from bought power and heat. We divided by the average of the U.S. grid, 0.35 tonnes for each MWh. Some offices are in other countries, so the range is 20% each way.",
+   "refs": [
+    4,
+    31
+   ]
+  },
   "electricity-datacentres": null,
   "floor-area-total": null
  },
@@ -108,6 +135,10 @@
    "layer": "energy",
    "what": "Emissions from the cloud computers that Palantir rents.",
    "how": "The cloud suppliers calculate the figure. Cloud hosting in the UK has used renewable power since 2024. In five years, the figure fell by more than three quarters.",
+   "check": {
+    "kind": "claim",
+    "text": "The cloud suppliers calculate the figure, and Palantir publishes it. We know of no independent check."
+   },
    "icon": "cloud",
    "size": {
     "value": 408,
@@ -377,6 +408,11 @@
    "layer": "hardware",
    "what": "A ground station on a truck for the US Army. It takes in data from many sensors and suggests targets.",
    "how": "Palantir works with Anduril and other hardware makers. A small version fits on a light vehicle. The Army expects the next eight in 18 months.",
+   "check": {
+    "kind": "confirmed",
+    "text": "DefenseScoop reported the order of the Army in September 2026.",
+    "ref": 22
+   },
    "icon": "truck",
    "size": {
     "value": 8,
@@ -407,8 +443,12 @@
    "id": "ai-cluster",
    "name": "Private AI cluster design",
    "layer": "hardware",
-   "what": "A tested plan from Palantir and NVIDIA for an AI cluster in the building of a customer.",
+   "what": "A plan from Palantir and NVIDIA for an AI cluster in the building of a customer.",
    "how": "The largest plan has 3 control nodes, 45 worker nodes and up to 640 GPUs, 8 in each server. Ceph keeps the objects. Other pages of the same booklet speak of 1,024 GPUs.",
+   "check": {
+    "kind": "claim",
+    "text": "Palantir and NVIDIA say that they tested the plan. We know of no independent test."
+   },
    "icon": "rack",
    "size": {
     "value": 640,
@@ -453,7 +493,11 @@
    "name": "AI on a satellite",
    "layer": "hardware",
    "what": "Palantir put its Edge AI software on a small Satellogic satellite in April 2022.",
-   "how": "In a test in October 2022, the satellite took 44 images, made 6 color pictures from them and found buildings 210 times with a model of Palantir. The software then made small pictures and a map position for each building.",
+   "how": "Palantir says that in a test in October 2022 the satellite took 44 images, made 6 color pictures from them and found buildings 210 times with a model of Palantir. The software then made small pictures and a map position for each building.",
+   "check": {
+    "kind": "claim",
+    "text": "The results of the test are from Palantir. We know of no independent check."
+   },
    "icon": "satellite",
    "size": {
     "value": 1,
@@ -509,7 +553,11 @@
    "name": "Rubix",
    "layer": "platform",
    "what": "The hardened Kubernetes system below AIP, Foundry and Apollo.",
-   "how": "It adds and removes machines on demand, and no machine lives longer than 48 hours. Each call between services needs a login and a log entry. It runs the same way on AWS, Azure, Google Cloud, Oracle Cloud and local servers.",
+   "how": "It adds and removes machines on demand, and Palantir says that no machine lives longer than 48 hours. Each call between services needs a login and a log entry. It runs the same way on AWS, Azure, Google Cloud, Oracle Cloud and local servers.",
+   "check": {
+    "kind": "claim",
+    "text": "The limit of 48 hours and the number of services are from Palantir. We know of no independent check."
+   },
    "icon": "container",
    "size": {
     "value": 48,
@@ -564,6 +612,10 @@
    "layer": "platform",
    "what": "The delivery system that installs and updates Palantir software everywhere.",
    "how": "A central hub makes a plan for each environment and checks the rules, for example maintenance windows. An agent in the environment does the work and reports back. The documentation speaks of tens of thousands of releases each week.",
+   "check": {
+    "kind": "claim",
+    "text": "The number of releases is from Palantir. We know of no independent count."
+   },
    "icon": "gear",
    "size": null,
    "more": [],
@@ -661,6 +713,10 @@
    "layer": "data",
    "what": "Palantir does not depend on one model. Customers choose among GPT, Gemini, Claude, Grok, Llama and others.",
    "how": "Calls go through Palantir systems. The model companies may not keep the data or train on it.",
+   "check": {
+    "kind": "claim",
+    "text": "The rule for the data is a statement of Palantir about its contracts. We know of no independent check."
+   },
    "icon": "model",
    "size": null,
    "more": [],
@@ -725,6 +781,11 @@
    "layer": "product",
    "what": "The platform for defense and intelligence work. It joins data from many sensors into one live picture.",
    "how": "The size is all revenue from governments, with every platform. The US Army can buy up to 10 billion USD of Palantir software in ten years. The US Navy buys ShipOS, software for shipyards.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Defense One reported the agreement of the Army for up to 10 billion USD. This is a limit and not a promise to buy.",
+    "ref": 24
+   },
    "icon": "map",
    "size": {
     "value": 2402287000,
@@ -813,8 +874,13 @@
    "id": "maven",
    "name": "Maven Smart System",
    "layer": "product",
-   "what": "A US military system that joins data from many systems for commanders and makes the choice of targets faster.",
+   "what": "A US military system that joins data from many systems for commanders and helps them to choose targets.",
    "how": null,
+   "check": {
+    "kind": "differs",
+    "text": "A Pentagon official gave 50,000 users in January 2026 and over 100,000 in September. Wikipedia gives close to 25,000 US users in March 2026, from press reports.",
+    "ref": 30
+   },
    "icon": "video",
    "size": {
     "value": 100000,
@@ -838,7 +904,8 @@
    "links": [],
    "status": null,
    "refs": [
-    23
+    23,
+    30
    ]
   }
  ],
@@ -1184,10 +1251,28 @@
    "date": "2025-12",
    "supports": "Business group with more than 2,000 trained Accenture people",
    "opened": true
+  },
+  {
+   "title": "Project Maven",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Project_Maven",
+   "kind": "encyclopedia",
+   "date": "2026",
+   "supports": "Other number of users of Maven",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "eGRID2023 summary tables",
+   "publisher": "U.S. EPA",
+   "url": "https://www.epa.gov/system/files/documents/2025-06/summary_tables_rev2.pdf",
+   "kind": "docs",
+   "date": "2025-06",
+   "supports": "Average emissions of the U.S. power grid: 770.9 pounds of CO2e for each MWh, which is 0.34967 tonnes",
+   "opened": "2026-12-26"
   }
  ],
  "gaps": [
-  "The electricity use in MWh is not public. The report gives only tonnes of CO2e.",
+  "The electricity use in MWh is not public. The report gives only tonnes of CO2e. The figure here is our estimate.",
   "The floor area of the offices is not public.",
   "The supplier behind the cloud contract of 5.6 billion USD has no name in the filing.",
   "The list of cloud regions and the number of servers or GPUs are not public.",

@@ -2,6 +2,12 @@
  "id": "kla",
  "name": "KLA",
  "ticker": "KLAC",
+ "self": [
+  "KLA",
+  "U.S. Securities and Exchange Commission",
+  "KLA-Tencor"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/KLA_Corporation",
  "asOf": "2026-12-24",
  "hq": {
   "name": "KLA head office",
@@ -13,7 +19,7 @@
  },
  "summary": "KLA makes the machines that find tiny defects on wafers and measure whether a chip factory works correctly.",
  "quirk": {
-  "text": "If a wafer were 600 kilometers wide, a 10-nanometer defect would be as big as a small coin. A KLA machine finds such coins in about an hour.",
+  "text": "If a wafer were 600 kilometers wide, a 10-nanometer defect would be as big as a small coin. KLA says that its machine finds such coins in about an hour.",
   "ref": 10
  },
  "figures": {
@@ -190,6 +196,10 @@
    "layer": "network",
    "what": "Teams that install, repair and tune KLA machines in chip factories. More than a quarter of all employees work in customer service.",
    "how": "KLA has people in 18 main regions. Half of the employees are in Asia.",
+   "check": {
+    "kind": "claim",
+    "text": "KLA counts its own machines and sites. It gave the numbers to investors. This page has no independent source for it."
+   },
    "icon": "headset",
    "size": {
     "value": 57000,
@@ -313,6 +323,11 @@
    "layer": "sites",
    "what": "The second head office in the United States. It is home to the AI center of the company.",
    "how": null,
+   "check": {
+    "kind": "confirmed",
+    "text": "Wikipedia gives the same floor area, from a local news report of 2021.",
+    "ref": 22
+   },
    "icon": "building",
    "size": {
     "value": 230000,
@@ -351,7 +366,8 @@
    "links": [],
    "status": null,
    "refs": [
-    8
+    8,
+    22
    ]
   },
   {
@@ -454,8 +470,13 @@
    "id": "broadband-plasma",
    "name": "Broadband plasma inspector",
    "layer": "hardware",
-   "what": "A machine that takes pictures of a whole wafer with very bright ultraviolet light. It finds defects of less than 10 nanometers.",
+   "what": "A machine that takes pictures of a whole wafer with very bright ultraviolet light. KLA says that it finds defects of less than 10 nanometers.",
    "how": "The machine also reads the design of the chip. The design shows which places matter most.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Semiconductor Engineering also gives about one hour for a full wafer. For the size of the defects it only quotes KLA.",
+    "ref": 23
+   },
    "icon": "search",
    "size": {
     "value": 1,
@@ -475,7 +496,8 @@
    ],
    "status": null,
    "refs": [
-    11
+    11,
+    23
    ]
   },
   {
@@ -483,7 +505,11 @@
    "name": "Plasma light source",
    "layer": "hardware",
    "what": "The lamp of the inspector. A laser keeps a tiny ball of hot xenon gas bright in a glass bulb.",
-   "how": "An invisible infrared laser heats the gas. In a test, the ball was much smaller and brighter than the light of a normal arc lamp.",
+   "how": "An invisible infrared laser heats the gas. In a test of KLA, the ball was much smaller and brighter than the light of a normal arc lamp.",
+   "check": {
+    "kind": "claim",
+    "text": "KLA itself compared the light with an arc lamp. This page has no independent source for it."
+   },
    "icon": "laser",
    "size": {
     "value": 6,
@@ -514,8 +540,12 @@
    "id": "esl10",
    "name": "eSL10 electron beam",
    "layer": "hardware",
-   "what": "A machine that looks for defects with one strong electron beam. It sees defects that light cannot show.",
+   "what": "A machine that looks for defects with one strong electron beam. KLA says that it sees defects that light cannot show.",
    "how": "One sensor collects several types of signal in one scan. AI sorts the defects from the noise.",
+   "check": {
+    "kind": "claim",
+    "text": "We know of no independent test. The comparison with light is a statement of KLA."
+   },
    "icon": "camera",
    "size": null,
    "more": [],
@@ -535,7 +565,7 @@
    "id": "laser-scanners",
    "name": "Puma and Surfscan",
    "layer": "hardware",
-   "what": "Fast machines that move a laser over the wafer. Surfscan checks wafers without a pattern, and Puma checks wafers with a pattern.",
+   "what": "Machines that move a laser over the wafer. Surfscan checks wafers without a pattern, and Puma checks wafers with a pattern.",
    "how": "Factories use them in normal production, to see a problem early.",
    "icon": "laser",
    "size": null,
@@ -571,6 +601,10 @@
    "layer": "hardware",
    "what": "A machine that measures deep holes in memory chips with X-rays. The rays go through the full height of the memory layers.",
    "how": "The machine takes pictures from many angles. Software then builds a 3D model of the hole.",
+   "check": {
+    "kind": "claim",
+    "text": "The depth of the holes is a number of KLA. We know of no independent test."
+   },
    "icon": "camera",
    "size": {
     "value": 100,
@@ -593,7 +627,11 @@
    "name": "ATL overlay system",
    "layer": "hardware",
    "what": "A machine that measures if two chip layers lie exactly on top of each other.",
-   "how": "Its laser can change color in very small steps. This keeps the measurement exact when the layers vary.",
+   "how": "Its laser can change color in very small steps. KLA says that this keeps the measurement exact when the layers vary.",
+   "check": {
+    "kind": "claim",
+    "text": "The step size and the exact result are statements of KLA. This page has no independent source for it."
+   },
    "icon": "laser",
    "size": {
     "value": 1,
@@ -688,8 +726,12 @@
    "id": "image-compare",
    "name": "Image comparison on GPUs",
    "layer": "platform",
-   "what": "A math function that compares two pictures very quickly. KLA helped NVIDIA to build it into the NPP library.",
+   "what": "A math function that compares two pictures. KLA helped NVIDIA to build it into the NPP library.",
    "how": "A wafer inspector must compare a very large number of pictures. KLA also plans to use the RTX PRO 6000 processor of NVIDIA for AI.",
+   "check": {
+    "kind": "claim",
+    "text": "NVIDIA gives this speed, and KLA is its partner. NVIDIA compares with normal processors. This page has no independent source for it."
+   },
    "icon": "function",
    "size": {
     "value": 50,
@@ -714,6 +756,10 @@
    "layer": "data",
    "what": "All the picture points that an inspector makes of a wafer. The machine must check each of them for defects.",
    "how": "It is too much data to store. KLA builds its own computers with CPUs and GPUs, and they check the pictures while the machine works.",
+   "check": {
+    "kind": "claim",
+    "text": "KLA gave the pixels and the data for each hour to investors. This page has no independent source for it."
+   },
    "icon": "camera",
    "size": {
     "value": 78000000000000,
@@ -786,8 +832,12 @@
    "id": "defect-dna",
    "name": "Defect DNA",
    "layer": "data",
-   "what": "A digital fingerprint of each defect. Machine learning uses it to tell which chips may fail later in a car.",
+   "what": "A digital fingerprint of each defect. KLA says that machine learning uses it to tell which chips may fail later in a car.",
    "how": "The result is one risk number for each chip. The factory can then remove a risky chip before it is sold.",
+   "check": {
+    "kind": "claim",
+    "text": "KLA describes its own product. This page has no independent source for it."
+   },
    "icon": "search",
    "size": {
     "value": 100,
@@ -1156,6 +1206,24 @@
    "date": "2026-11",
    "supports": "Floor area of both buildings and the opening date",
    "opened": true
+  },
+  {
+   "title": "KLA Corporation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/KLA_Corporation",
+   "kind": "encyclopedia",
+   "date": "2026",
+   "supports": "Floor area of the Ann Arbor site",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "E-beam Vs. Optical Inspection",
+   "publisher": "Semiconductor Engineering",
+   "url": "https://semiengineering.com/e-beam-vs-optical-inspection/",
+   "kind": "press",
+   "date": "2016-07-11",
+   "supports": "Time for one wafer with optical inspection; KLA on defects below 10 nanometers",
+   "opened": "2026-12-26"
   }
  ],
  "gaps": [

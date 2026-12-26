@@ -1,0 +1,1123 @@
+{
+ "group": "services",
+ "asOf": "2026-12-26",
+ "items": [
+  {
+   "id": "quantum-computer",
+   "name": "Quantum computer",
+   "group": "computing",
+   "generation": 6,
+   "from": 2016,
+   "to": null,
+   "family": "computer",
+   "medium": "none",
+   "what": "A computer that calculates with quantum states in place of plain zeros and ones. In May 2016 IBM opened one with five qubits to anyone with an Internet connection.",
+   "how": "A qubit can be in a mix of 0 and 1 until somebody measures it. Microwave pulses change the qubits step by step, so that wrong answers cancel out and right ones become more likely. In this kind of machine the qubits are tiny circuits on a chip, and heat would disturb them. So the chip hangs at the bottom of a refrigerator, and it still makes errors.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Qubits of the first public machine, 2016",
+      "value": 5,
+      "unit": "qubits"
+     },
+     {
+      "name": "Temperature of the chip, about",
+      "value": 15,
+      "unit": "millikelvin"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The golden \"chandelier\" in the photos is not the computer. It is a refrigerator with several floors, and each floor is colder than the one above. The processor is a small part on the lowest floor.",
+     "ref": 2
+    },
+    {
+     "text": "The coldest plate is at about 0.01 to 0.015 degrees above absolute zero. That is colder than outer space.",
+     "ref": 3
+    },
+    {
+     "text": "The defense came before the attack. In August 2024 the US standards institute published three ways to encrypt data that a future quantum computer should not be able to break.",
+     "ref": 6
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [
+     "supercomputer"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "public-cloud"
+    ]
+   },
+   "places": [
+    {
+     "name": "Yorktown Heights, New York",
+     "lat": 41.27,
+     "lon": -73.78,
+     "why": "At a talk on the IBM campus here in December 2015, a professor asked who would use a quantum processor in the cloud. All hands went up."
+    }
+   ],
+   "look": "Gold-colored round plates hang under each other, smaller toward the bottom, with many thin metal cables between them. A small square chip package hangs from the lowest plate.",
+   "refs": [
+    2,
+    3,
+    6,
+    0,
+    1,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "fpga",
+   "name": "FPGA",
+   "group": "computing",
+   "generation": 4,
+   "from": 1985,
+   "to": null,
+   "family": "chip",
+   "medium": "none",
+   "what": "A chip whose circuit the customer decides after the factory has made it. The letters stand for field-programmable gate array, and the first one was the Xilinx XC2064.",
+   "how": "The chip is a grid of small logic blocks with wires between them. Each block holds a little table that says which output follows from which inputs. Switches connect the blocks through the wires. A file loads all tables and switches when the power comes on, so a new file makes a new circuit.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Logic blocks in the XC2064",
+      "value": 64,
+      "unit": "blocks"
+     },
+     {
+      "name": "Transistors in the XC2064, about",
+      "value": 85000,
+      "unit": "transistors"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Of the first 25 wafers, 24 were dead because tiny metal whiskers shorted the power. The team sent a very large current through the one that was left and burned the whiskers away. Then it made one block turn a 1 into a 0, and they called it \"the world's most expensive inverter\".",
+     "ref": 7
+    },
+    {
+     "text": "The Perseverance rover carries an FPGA that processed camera images during its landing on Mars. After the landing, engineers loaded new firmware, and the same card now helps the rover to drive.",
+     "ref": 10
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [
+     "microprocessor",
+     "gpu-server"
+    ],
+    "madeOf": [
+     "transistor"
+    ],
+    "usedBy": [
+     "smart-nic"
+    ]
+   },
+   "places": [],
+   "look": "A square chip with its lid off, many times larger than real. Inside is a grid of 8 by 8 equal small blocks with streets between them, and one lit path runs through some of the blocks.",
+   "refs": [
+    7,
+    10,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "reusable-rocket",
+   "name": "Reusable rocket",
+   "group": "wireless",
+   "generation": 6,
+   "from": 2017,
+   "to": null,
+   "family": "satellite",
+   "medium": "none",
+   "what": "A rocket whose largest part flies back, lands on its legs and flies again. The first booster to carry a second payload to orbit was a Falcon 9 on March 30, 2017.",
+   "how": "The booster drops off a few minutes after the start and turns around with small gas jets. It starts some of its engines again to slow down. Four grids near the top steer it through the air. Just before the ground it brakes with an engine and opens four legs. It lands on a pad or on a ship. The second stage of a Falcon 9 does not come back.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Height of the first stage",
+      "value": 41.2,
+      "unit": "m"
+     },
+     {
+      "name": "Diameter",
+      "value": 3.7,
+      "unit": "m"
+     },
+     {
+      "name": "Most flights of one booster by December 2026",
+      "value": 37,
+      "unit": "flights"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The first two Falcon 9 rockets carried parachutes for the booster. They were no help, because the boosters burned up before the parachutes could open.",
+     "ref": 14
+    },
+    {
+     "text": "The first reused booster waited 356 days between its two flights. The shortest wait of any booster so far is a little more than nine days.",
+     "ref": 11
+    },
+    {
+     "text": "The Space Shuttle also reused its boosters, but they fell into the ocean on parachutes and needed much repair. Of 270 boosters, 266 came back.",
+     "ref": 15
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "starlink-leo",
+     "iridium"
+    ]
+   },
+   "places": [
+    {
+     "name": "Kennedy Space Center, Florida",
+     "lat": 28.61,
+     "lon": -80.6,
+     "why": "The first reused orbital booster started from pad 39A here in March 2017."
+    }
+   ],
+   "look": "A tall white tube with a dark top ring and a sooty lower half. It stands on four wide black legs on the flat deck of a ship, inside a painted circle. Four small grids stick out near the top.",
+   "refs": [
+    14,
+    11,
+    15,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "neural-network",
+   "name": "Neural network",
+   "group": "software",
+   "generation": 5,
+   "from": 1993,
+   "to": null,
+   "family": "ai",
+   "medium": "none",
+   "what": "A program that learns from examples in place of fixed rules. Many simple units pass numbers to each other. Networks that read handwritten checks went into bank machines in 1993.",
+   "how": "Each unit adds up its inputs, and each input has a weight that says how much it counts. In training, the network sees an example and makes a guess. Then all weights move a little in the direction that makes the error smaller. After many examples the weights hold what the network has learned, but nobody wrote it down as a rule.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Weights in LeNet-5, the check reader of 1998, about",
+      "value": 60000,
+      "unit": "parameters"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "By the late 1990s, networks of this kind read more than 10 percent of all checks in the US. Their first commercial computer was a signal processor board inside a cash machine.",
+     "ref": 16
+    },
+    {
+     "text": "An early relative worked on the telephone. In 1959 two Stanford engineers built MADALINE, a small network of adaptive units, and it was used to remove echoes from phone lines.",
+     "ref": 18
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "large-language-model"
+    ],
+    "instead": [],
+    "madeOf": [
+     "gpu-server",
+     "tensor-processor"
+    ],
+    "usedBy": [
+     "atm-cash-machine"
+    ]
+   },
+   "places": [
+    {
+     "name": "Holmdel, New Jersey",
+     "lat": 40.37,
+     "lon": -74.17,
+     "why": "The check-reading networks came from Bell Laboratories here."
+    }
+   ],
+   "look": "A panel with a handwritten digit made of squares. Lines run from it through columns of balls, thick and thin. In the last column only one ball glows.",
+   "refs": [
+    16,
+    18,
+    17,
+    19
+   ]
+  },
+  {
+   "id": "firewall",
+   "name": "Firewall",
+   "group": "software",
+   "generation": 4,
+   "from": 1987,
+   "to": null,
+   "family": "security",
+   "medium": "none",
+   "what": "A guard at the border between two networks that decides which traffic may pass. Bell Labs had a home-made one by 1987, and DEC sold the first commercial one in 1991.",
+   "how": "All traffic between the inside and the outside goes through one point. A list of rules says what may pass, for example by address and port. Many firewalls also remember the open connections. So an answer from outside may come in only when somebody inside has asked for it.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "A Bell Labs engineer described a network behind a firewall as \"crunchy outside and soft chewy center\". The home-made firewall of the laboratory kept out the Internet worm of November 1988, but he said that they also got lucky.",
+     "ref": 20
+    },
+    {
+     "text": "On April 1, 2001 the Internet's standards body published a \"Firewall Enhancement Protocol\". It lets any program pass a firewall by hiding its traffic in web requests. It was a joke with a true core, because web traffic could usually pass.",
+     "ref": 23
+    }
+   ],
+   "links": {
+    "earlier": [
+     "router"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "tcp-ip"
+    ],
+    "usedBy": [
+     "public-cloud"
+    ]
+   },
+   "places": [
+    {
+     "name": "Wilmington, Delaware",
+     "lat": 39.75,
+     "lon": -75.55,
+     "why": "DuPont got the first commercial firewall here in June 1991."
+    }
+   ],
+   "look": "A brick wall with one narrow gate and a barrier. Fire burns on the outer side. A package with the right mark passes, and the others wait in front. Behind the wall a computer stands in safety.",
+   "refs": [
+    20,
+    23,
+    21,
+    22,
+    24,
+    25
+   ]
+  },
+  {
+   "id": "load-balancer",
+   "name": "Load balancer",
+   "group": "software",
+   "generation": 5,
+   "from": 1996,
+   "to": null,
+   "family": "web",
+   "medium": "none",
+   "what": "One address in front of many equal servers. It gives each request to one of them, so a website can grow and a broken server does not stop it.",
+   "how": "The user sees only the address of the balancer. For each new connection it picks a server, in turn or the one with the fewest open connections. It also asks the servers again and again if they are well. A server that does not answer gets no more requests until it is back.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Work on the first LocalDirector before a customer had it",
+      "value": 4,
+      "unit": "months"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The product that Cisco sold as LocalDirector began in a talk with the webmaster of Netscape at the end of 1995. The first customer had one in April 1996.",
+     "ref": 26
+    },
+    {
+     "text": "The best server can be a bad choice. When several balancers all send their traffic to the server with the shortest queue, they bury it together. A good cure is to pick two servers at random and take the better one.",
+     "ref": 28
+    },
+    {
+     "text": "Google's load balancer is not a special box. It is software named Maglev on ordinary Linux servers, and it has carried Google's traffic since 2008.",
+     "ref": 29
+    }
+   ],
+   "links": {
+    "earlier": [
+     "dns"
+    ],
+    "later": [
+     "service-mesh"
+    ],
+    "instead": [],
+    "madeOf": [
+     "tcp-ip"
+    ],
+    "usedBy": [
+     "world-wide-web",
+     "public-cloud",
+     "kubernetes"
+    ]
+   },
+   "places": [],
+   "look": "A funnel full of balls on a tower. Three channels lead down to three equal servers. Two servers have the same number of balls, and the gate to the third one, which is broken, is closed.",
+   "refs": [
+    26,
+    28,
+    29,
+    27,
+    30
+   ]
+  },
+  {
+   "id": "memory-cache",
+   "name": "Memory cache",
+   "group": "software",
+   "generation": 5,
+   "from": 2003,
+   "to": null,
+   "family": "database",
+   "medium": "none",
+   "what": "A store in the fast memory of many servers for answers that a website needs again and again. Memcached, written for the blog site LiveJournal in 2003, made the idea popular.",
+   "how": "A web server asks the cache first, with a short name for the data: the key. If the cache has it, the answer comes from memory and the database does nothing. If not, the web server asks the database and puts a copy in the cache. When the memory is full, the items that nobody used for the longest time go first.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Items from the cache for one popular Facebook page, average, 2013",
+      "value": 521,
+      "unit": "items"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The memory for the first Memcached was there already. Its author saw that the computers of LiveJournal had memory to spare, and he joined the leftovers into one large cache.",
+     "ref": 31
+    },
+    {
+     "text": "The servers of a Memcached cache do not know about each other. The program that asks calculates from the key which server must have the item.",
+     "ref": 31
+    },
+    {
+     "text": "In 2013 the memory caches of Facebook answered billions of requests per second and held trillions of items.",
+     "ref": 33
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [
+     "relational-database"
+    ],
+    "madeOf": [
+     "dram",
+     "rack-server"
+    ],
+    "usedBy": [
+     "lamp-stack"
+    ]
+   },
+   "places": [],
+   "look": "A memory module stands in front like a rack with small boxes, close at hand. A heavy stack of disks stands far behind it. The short way to the module glows, and the long way to the disks is dark.",
+   "refs": [
+    31,
+    33,
+    32
+   ]
+  },
+  {
+   "id": "object-storage",
+   "name": "Object storage",
+   "group": "software",
+   "generation": 6,
+   "from": 2006,
+   "to": null,
+   "family": "database",
+   "medium": "none",
+   "what": "Storage for files of any kind and in any number, each with a name and an address on the web. Amazon S3 opened in March 2006 and made it a public service.",
+   "how": "There are no real folders. Each object goes into a bucket under a unique name, the key. A program writes or reads the whole object with a web request. The service cuts the object into pieces and adds extra ones, and puts them on different disks. When some disks fail, the other pieces are enough to restore it.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Objects in Amazon S3, October 2007",
+      "value": 10,
+      "unit": "billion objects"
+     },
+     {
+      "name": "Objects in Amazon S3, 2025",
+      "value": 500,
+      "unit": "trillion objects"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "An engineer of S3 compares the head of a hard disk to a jumbo jet that flies over grass at 75 miles per hour. The gap between them is two sheets of paper, and the jet counts the blades.",
+     "ref": 34
+    },
+    {
+     "text": "Large photo sites were the reason for some object stores. In Facebook's old folders with thousands of files, one photo could need more than 10 disk operations. Its object store Haystack needs one at most.",
+     "ref": 36
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [
+     "distributed-database",
+     "lto-tape"
+    ],
+    "madeOf": [
+     "helium-disk"
+    ],
+    "usedBy": [
+     "data-warehouse",
+     "serverless",
+     "public-cloud"
+    ]
+   },
+   "places": [],
+   "look": "A large bucket full of things of all shapes: a box, a ball, a film reel, a photo. Each thing has a paper tag with its name. The bucket does not care what is in it.",
+   "refs": [
+    34,
+    36,
+    35,
+    37
+   ]
+  },
+  {
+   "id": "data-warehouse",
+   "name": "Data warehouse",
+   "group": "software",
+   "generation": 4,
+   "from": 1984,
+   "to": null,
+   "family": "database",
+   "medium": "none",
+   "what": "A separate database for questions about the whole business, such as sales by store and month. Teradata brought out a machine for this work in 1984.",
+   "how": "At fixed times, programs copy data from the systems that run the shop, clean it and bring it into one form. The warehouse spreads the rows over many processors, and each one searches only its own part. Many modern ones store each column by itself. So a question about prices does not have to read names and addresses.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "First Teradata system above this size, for Wal-Mart, 1992",
+      "value": 1,
+      "unit": "terabyte"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The famous story says that a store found a link between beer and diapers and put them side by side. The link was real: a study of 1992 saw both in the same baskets between 5 and 7 p.m. But the managers never moved the shelves.",
+     "ref": 40
+    },
+    {
+     "text": "The first Teradata machine had the name DBC/1012. The number stands for 10 to the power of 12, or a terabyte. The disks of the machine held 474 megabytes each.",
+     "ref": 38
+    }
+   ],
+   "links": {
+    "earlier": [
+     "relational-database"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "winchester-disk",
+     "microprocessor"
+    ],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "A warehouse with no front wall. High shelves hold equal boxes in columns, and each column has its own kind of box. One whole column glows because the question needs only that one. A forklift brings new boxes.",
+   "refs": [
+    40,
+    38,
+    39,
+    41,
+    42
+   ]
+  },
+  {
+   "id": "continuous-delivery",
+   "name": "Build and release pipeline",
+   "group": "software",
+   "generation": 5,
+   "from": 2001,
+   "to": null,
+   "family": "operations",
+   "medium": "none",
+   "what": "A chain of automatic steps that turns each change of a program into a tested version, ready for the users. CruiseControl, the first service for the build step, came out in 2001.",
+   "how": "A developer saves a change in the shared code. A server sees it, builds the program and runs the tests. If a test fails, the chain stops and the team hears about it. If all pass, the new version goes to a few machines first and then to the rest. When errors rise, the old version comes back.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Releases on an average day at the chat company IMVU, 2009, about",
+      "value": 50,
+      "unit": "releases"
+     },
+     {
+      "name": "Time for all tests at IMVU, 2009",
+      "value": 9,
+      "unit": "minutes"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Some teams showed the state of the build with a green and a red lava lamp. A lava lamp needs a while to get warm. So the goal was to repair the build before the red one began to bubble.",
+     "ref": 45
+    },
+    {
+     "text": "In 2012 a technician at the trading firm Knight Capital copied new code to only seven of eight servers by hand. The old code on the eighth turned 212 orders into millions in 45 minutes.",
+     "ref": 47
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "git",
+     "containers"
+    ],
+    "usedBy": [
+     "kubernetes",
+     "infrastructure-as-code"
+    ]
+   },
+   "places": [],
+   "look": "A conveyor belt with two gates. Rough blocks go in, and finished parcels come out. A red and a green lava lamp stand beside the belt, and the green one glows.",
+   "refs": [
+    45,
+    47,
+    43,
+    44,
+    46
+   ]
+  },
+  {
+   "id": "video-streaming",
+   "name": "Video streaming",
+   "group": "software",
+   "generation": 5,
+   "from": 1995,
+   "to": null,
+   "family": "web",
+   "medium": "none",
+   "what": "Video that plays while the rest of it is still on its way. StreamWorks of August 1995 was the first player for it on the Internet, with images as small as a postage stamp.",
+   "how": "The film is cut into pieces of a few seconds, and each piece exists in several qualities. The player reads a list of the pieces and asks for them one after another. When the network is fast, it takes the better version of the next piece. When it is slow, it takes a smaller one. Some pieces wait in the player, so a short gap does not stop the film.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Films and shows in one storage server of Netflix, up to",
+      "value": 120,
+      "unit": "TB"
+     },
+     {
+      "name": "Output of the same server, about",
+      "value": 200000000000,
+      "unit": "bit/s"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "In 1994 the Rolling Stones sent a concert over the Internet. A band of computer engineers, Severe Tire Damage, went on the same channel first and became the opening act without an invitation.",
+     "ref": 51
+    },
+    {
+     "text": "The first film on the Internet was \"Wax or the Discovery of Television Among the Bees\" in May 1993. The viewers sat in computer laboratories and saw 2 frames per second.",
+     "ref": 52
+    }
+   ],
+   "links": {
+    "earlier": [
+     "cable-tv-coax"
+    ],
+    "later": [],
+    "instead": [
+     "optical-disc"
+    ],
+    "madeOf": [
+     "cdn",
+     "world-wide-web"
+    ],
+    "usedBy": [
+     "smartphone"
+    ]
+   },
+   "places": [
+    {
+     "name": "Arroyo Grande, California",
+     "lat": 35.12,
+     "lon": -120.59,
+     "why": "Home of Xing Technology, the maker of StreamWorks."
+    }
+   ],
+   "look": "A large screen with a play sign. A row of film pieces runs toward it, and beside it lie the same pieces in smaller sizes. The lit ones change from row to row.",
+   "refs": [
+    51,
+    52,
+    48,
+    49,
+    50,
+    53
+   ]
+  }
+ ],
+ "external": [
+  "atm-cash-machine",
+  "cable-tv-coax",
+  "cdn",
+  "containers",
+  "distributed-database",
+  "dns",
+  "dram",
+  "git",
+  "gpu-server",
+  "helium-disk",
+  "infrastructure-as-code",
+  "iridium",
+  "kubernetes",
+  "lamp-stack",
+  "large-language-model",
+  "lto-tape",
+  "microprocessor",
+  "optical-disc",
+  "public-cloud",
+  "rack-server",
+  "relational-database",
+  "router",
+  "serverless",
+  "service-mesh",
+  "smart-nic",
+  "smartphone",
+  "starlink-leo",
+  "supercomputer",
+  "tcp-ip",
+  "tensor-processor",
+  "transistor",
+  "winchester-disk",
+  "world-wide-web"
+ ],
+ "refs": [
+  {
+   "title": "Five years ago today, we put the first quantum computer on the cloud",
+   "publisher": "IBM Quantum blog",
+   "url": "https://www.ibm.com/quantum/blog/quantum-five-years",
+   "year": 2021,
+   "supports": "Launch of the IBM Quantum Experience on May 4, 2016, open to anyone; people at IBM already used the devices from home on nights and weekends; the cold keeps the qubits in their ground state; Yorktown Heights campus"
+  },
+  {
+   "title": "IBM Quantum Platform",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/IBM_Quantum_Platform",
+   "year": null,
+   "supports": "May 2016 launch with a processor of five qubits"
+  },
+  {
+   "title": "IBM's new modular architecture for cryogenic systems",
+   "publisher": "IBM Quantum blog",
+   "url": "https://www.ibm.com/quantum/blog/modular-cryogenics",
+   "year": null,
+   "supports": "The golden \"chandelier\" is a refrigerator in tiers with the processor on the bottom tier; the computers work only at temperatures colder than outer space"
+  },
+  {
+   "title": "An in-depth look at an IBM quantum computer",
+   "publisher": "Popular Science",
+   "url": "https://www.popsci.com/technology/in-photos-journey-to-the-center-of-a-quantum-computer/",
+   "year": null,
+   "supports": "The processor is on the lowest and coldest plate, at about 10 to 15 millikelvin; the top layer is at room temperature"
+  },
+  {
+   "title": "D-Wave Systems",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/D-Wave_Systems",
+   "year": null,
+   "supports": "D-Wave One of May 2011, 128 qubits, sold as the first commercial quantum computer; it is not a general-purpose machine"
+  },
+  {
+   "title": "Quantum computing",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Quantum_computing",
+   "year": null,
+   "supports": "Superposition, interference and noise; interference raises the chance of the wanted result"
+  },
+  {
+   "title": "NIST Releases First 3 Finalized Post-Quantum Encryption Standards",
+   "publisher": "NIST",
+   "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards",
+   "year": 2024,
+   "supports": "Encryption standards made to withstand an attack by a quantum computer, August 13, 2024"
+  },
+  {
+   "title": "How the FPGA Came To Be, Part 5",
+   "publisher": "EE Journal",
+   "url": "https://www.eejournal.com/article/how-the-fpga-came-to-be-part-5/",
+   "year": null,
+   "supports": "85,000 transistors, 64 logic blocks and 58 I/O blocks; 24 of the first 25 wafers were dead; metal whiskers burned away; \"the world's most expensive inverter\"; press release of November 1, 1985"
+  },
+  {
+   "title": "Chip Hall of Fame: Xilinx XC2064 FPGA",
+   "publisher": "IEEE Spectrum",
+   "url": "https://spectrum.ieee.org/chip-hall-of-fame-xilinx-xc2064-fpga",
+   "year": 2017,
+   "supports": "The XC2064 came out in 1985; Freeman accepted that some transistors stay unused"
+  },
+  {
+   "title": "Reverse-engineering the first FPGA chip, the XC2064",
+   "publisher": "Ken Shirriff's blog",
+   "url": "https://www.righto.com/2020/09/reverse-engineering-first-fpga-chip.html",
+   "year": 2020,
+   "supports": "Lookup tables, routing and the bitstream of the XC2064; 64 tiles"
+  },
+  {
+   "title": "Mars 2020 rover: mobility",
+   "publisher": "NASA JPL Robotics",
+   "url": "https://robotics.jpl.nasa.gov/what-we-do/flight-projects/mars-2020-rover/m2020mobility/",
+   "year": null,
+   "supports": "A card with an FPGA processed images during the landing; new firmware and software after the landing gave it the work of stereo images and visual odometry"
+  },
+  {
+   "title": "List of Falcon 9 first-stage boosters",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Falcon_9_first-stage_boosters",
+   "year": null,
+   "supports": "Booster B1021 flew on April 8, 2016 and again on March 30, 2017, 356 days later; B1067 has flown 37 times; the fastest turnaround is 9 days"
+  },
+  {
+   "title": "SES-10",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/SES-10",
+   "year": null,
+   "supports": "First reuse of the first stage of an orbital rocket, March 30, 2017, from pad 39A of the Kennedy Space Center"
+  },
+  {
+   "title": "Falcon 9",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Falcon_9",
+   "year": null,
+   "supports": "First stage 41.2 m high and 3.7 m in diameter with nine engines; titanium grid fins; the second stage is not reused; flights per booster"
+  },
+  {
+   "title": "Falcon 9 first-stage landing tests",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Falcon_9_first-stage_landing_tests",
+   "year": null,
+   "supports": "The first two Falcon 9 rockets had parachutes, but the boosters burned up before the parachutes opened; burns of the engines for the return"
+  },
+  {
+   "title": "Space Shuttle Solid Rocket Booster",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Space_Shuttle_Solid_Rocket_Booster",
+   "year": null,
+   "supports": "Boosters of the Space Shuttle came down on parachutes, were recovered from the ocean, refurbished and reused; 266 of 270 came back"
+  },
+  {
+   "title": "Convolutional Networks and Applications in Vision",
+   "publisher": "LeCun, Kavukcuoglu and Farabet, IEEE ISCAS",
+   "url": "http://yann.lecun.com/exdb/publis/pdf/lecun-iscas-10.pdf",
+   "year": 2010,
+   "supports": "First commercial use in 1993 in check-reading ATMs in Europe and the US; large bank machines in 1996; over 10% of all US checks by the late 1990s"
+  },
+  {
+   "title": "LeNet",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/LeNet",
+   "year": null,
+   "supports": "LeNet networks at AT&T Bell Laboratories in Holmdel; about 60,000 parameters; back-office machines from June 1996"
+  },
+  {
+   "title": "Neural Networks: History",
+   "publisher": "Stanford University",
+   "url": "https://cs.stanford.edu/people/eroberts/courses/soco/projects/neural-networks/History/history1.html",
+   "year": null,
+   "supports": "ADALINE and MADALINE of 1959; MADALINE removed echoes on phone lines"
+  },
+  {
+   "title": "Yann LeCun's Research and Contributions",
+   "publisher": "Yann LeCun",
+   "url": "http://yann.lecun.com/ex/research/index.html",
+   "year": null,
+   "supports": "A check reading machine and an ATM that reads checks, both built by NCR"
+  },
+  {
+   "title": "Pondering Perimeters (slides)",
+   "publisher": "Bill Cheswick, FIRST conference",
+   "url": "https://www.first.org/conference/2005/papers/bill-cheswick-slides-1.pdf",
+   "year": 2005,
+   "supports": "Bell Labs had a home-made firewall in December 1987; it held against the worm of November 1988; the words \"crunchy outside and soft chewy center\""
+  },
+  {
+   "title": "Letters to the editor: \"20 network-changing products in 20 years\"",
+   "publisher": "Network World",
+   "url": "https://www.networkworld.com/article/849036/data-center-letters-to-the-editor-20-network-changing-products-in-20-years.html",
+   "year": 2006,
+   "supports": "DEC SEAL was the first commercial firewall, installed at DuPont in Wilmington in June 1991"
+  },
+  {
+   "title": "RFC 2979: Behavior of and Requirements for Internet Firewalls",
+   "publisher": "IETF",
+   "url": "https://www.rfc-editor.org/rfc/rfc2979",
+   "year": 2000,
+   "supports": "Definition: an agent that screens network traffic and blocks what it believes to be inappropriate or dangerous"
+  },
+  {
+   "title": "RFC 3093: Firewall Enhancement Protocol (FEP)",
+   "publisher": "IETF",
+   "url": "https://datatracker.ietf.org/doc/html/rfc3093",
+   "year": 2001,
+   "supports": "Document of April 1, 2001 that carries any application through a firewall inside HTTP"
+  },
+  {
+   "title": "Firewall (computing)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Firewall_(computing)",
+   "year": null,
+   "supports": "The name comes from walls that hold back fire; packet filters and stateful firewalls; the word in the 1983 film WarGames"
+  },
+  {
+   "title": "Stateful firewall",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Stateful_firewall",
+   "year": null,
+   "supports": "A stateful firewall keeps a table of the open connections"
+  },
+  {
+   "title": "Cisco LocalDirector",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cisco_LocalDirector",
+   "year": null,
+   "supports": "First load balancer of the industry, delivered to a customer in April 1996 after four months of work; the idea came up in a meeting with the webmaster of Netscape"
+  },
+  {
+   "title": "Requiem for the ACE",
+   "publisher": "The Data Center Overlords",
+   "url": "https://datacenteroverlords.com/2012/09/25/requiem-for-the-ace/",
+   "year": 2012,
+   "supports": "Cisco brought the first load balancer to market in 1996"
+  },
+  {
+   "title": "NGINX and the \"Power of Two Choices\" Load-Balancing Algorithm",
+   "publisher": "F5",
+   "url": "https://www.f5.com/company/blog/nginx/nginx-power-of-two-choices-load-balancing-algorithm",
+   "year": null,
+   "supports": "Several balancers that all choose the best server overload it (herd behavior); two random choices avoid this"
+  },
+  {
+   "title": "Maglev: A Fast and Reliable Software Network Load Balancer",
+   "publisher": "Google Research",
+   "url": "https://research.google/pubs/maglev-a-fast-and-reliable-software-network-load-balancer/",
+   "year": 2016,
+   "supports": "Google's balancer is software on ordinary Linux servers and has worked since 2008; one machine fills a 10 Gbit/s link with small packets"
+  },
+  {
+   "title": "Test driving \"power of two random choices\" load balancing",
+   "publisher": "HAProxy",
+   "url": "https://www.haproxy.com/blog/power-of-two-load-balancing",
+   "year": 2019,
+   "supports": "Least connections: the request goes to the server with the fewest open connections"
+  },
+  {
+   "title": "Distributed Caching with Memcached",
+   "publisher": "Linux Journal",
+   "url": "https://www.linuxjournal.com/article/7451",
+   "year": 2004,
+   "supports": "The author of Memcached had spare memory in the web servers of LiveJournal; the client picks the server by a hash of the key; the servers do not talk to each other; the least recently used items go first"
+  },
+  {
+   "title": "Memcached",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Memcached",
+   "year": null,
+   "supports": "First released on May 22, 2003, for the website LiveJournal"
+  },
+  {
+   "title": "Scaling Memcache at Facebook",
+   "publisher": "USENIX NSDI 2013",
+   "url": "https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf",
+   "year": 2013,
+   "supports": "Billions of requests per second and trillions of items; 521 items on average for one popular page; a request goes to the cache first and then to the database"
+  },
+  {
+   "title": "Building and operating a pretty big storage system called S3",
+   "publisher": "Andy Warfield, All Things Distributed",
+   "url": "https://www.allthingsdistributed.com/2023/07/building-and-operating-a-pretty-big-storage-system.html",
+   "year": 2023,
+   "supports": "S3 launched on March 14, 2006; millions of hard disks; a jumbo jet over grass as a picture of a disk head; about 120 operations per second for each disk; erasure coding"
+  },
+  {
+   "title": "Amazon S3",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Amazon_S3",
+   "year": null,
+   "supports": "Buckets, objects and keys; 10 billion objects in October 2007 and 500 trillion in 2025"
+  },
+  {
+   "title": "Finding a needle in Haystack: Facebook's photo storage",
+   "publisher": "USENIX OSDI 2010",
+   "url": "https://static.usenix.org/event/osdi10/tech/full_papers/Beaver.pdf",
+   "year": 2010,
+   "supports": "More than 10 disk operations for one image in folders with thousands of files; at most one operation in the object store"
+  },
+  {
+   "title": "Object storage",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Object_storage",
+   "year": null,
+   "supports": "Earlier object stores such as EMC Centera; research from the 1990s"
+  },
+  {
+   "title": "DBC/1012",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/DBC/1012",
+   "year": null,
+   "supports": "Teradata machine of 1984; many microprocessors, each with its own disk; rows spread by a hash; the name means 10 to the power of 12"
+  },
+  {
+   "title": "Ultimate Guide to Teradata Architecture",
+   "publisher": "Coffing Data Warehousing",
+   "url": "https://coffingdw.com/ultimate-guide-to-teradata-architecture/",
+   "year": null,
+   "supports": "First beta system to Wells Fargo at the end of 1983; first system above one terabyte for Wal-Mart in 1992"
+  },
+  {
+   "title": "DSS News, Vol. 3, No. 23: the true story about beer and diapers",
+   "publisher": "DSSResources.COM",
+   "url": "https://www.dssresources.com/newsletters/66.php",
+   "year": 2002,
+   "supports": "Study of 1992 for Osco Drug: 1.2 million market baskets from about 25 stores; beer and diapers between 5 and 7 p.m.; the managers did not move the products"
+  },
+  {
+   "title": "Data warehouse",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Data_warehouse",
+   "year": null,
+   "supports": "Extract, transform, load; the term \"business data warehouse\" of 1988"
+  },
+  {
+   "title": "Data orientation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Column-oriented_DBMS",
+   "year": null,
+   "supports": "Column formats are common for analysis and row formats for transactions"
+  },
+  {
+   "title": "Continuous Integration (original version)",
+   "publisher": "Martin Fowler and Matthew Foemmel",
+   "url": "https://martinfowler.com/articles/originalContinuousIntegration.html",
+   "year": 2000,
+   "supports": "An automatic build with tests that runs many times a day"
+  },
+  {
+   "title": "CruiseControl",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/CruiseControl",
+   "year": null,
+   "supports": "First release on March 30, 2001"
+  },
+  {
+   "title": "Continuous Integration",
+   "publisher": "Martin Fowler",
+   "url": "https://martinfowler.com/articles/continuousIntegration.html",
+   "year": null,
+   "supports": "CruiseControl was the first service of its kind; red and green lava lamps showed the state of the build; a dancing rabbit"
+  },
+  {
+   "title": "Continuous Deployment at IMVU: Doing the impossible fifty times a day",
+   "publisher": "Timothy Fitz",
+   "url": "https://timothyfitz.com/2009/02/10/continuous-deployment-at-imvu-doing-the-impossible-fifty-times-a-day/",
+   "year": 2009,
+   "supports": "About fifty deployments a day; tests take nine minutes; the new code goes to a few machines first and goes back when the numbers get worse"
+  },
+  {
+   "title": "Knightmare: A DevOps Cautionary Tale",
+   "publisher": "Doug Seven",
+   "url": "https://dougseven.com/2014/04/17/knightmare-a-devops-cautionary-tale/",
+   "year": 2014,
+   "supports": "Quotes the SEC: in 2012 one of eight servers of Knight Capital did not get the new code by hand; 212 orders became millions in 45 minutes"
+  },
+  {
+   "title": "e-Video: Producing Internet Video as Broadband Technologies Converge (sample text)",
+   "publisher": "InformIT",
+   "url": "https://www.informit.com/store/e-video-producing-internet-video-as-broadband-technologies-9780201703146",
+   "year": 2000,
+   "supports": "StreamWorks of August 1995 was the first streaming video player on the Internet; jerky images of the size of a postage stamp; RealAudio in April 1995"
+  },
+  {
+   "title": "Xing Technology",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Xing_Technology",
+   "year": null,
+   "supports": "StreamWorks carried live and recorded sound and video; the company was in Arroyo Grande, California"
+  },
+  {
+   "title": "RFC 8216: HTTP Live Streaming",
+   "publisher": "IETF",
+   "url": "https://www.rfc-editor.org/rfc/rfc8216",
+   "year": 2017,
+   "supports": "A playlist of media segments; variant streams with different bit rates; the player changes between them to follow the network"
+  },
+  {
+   "title": "Severe Tire Damage (band)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Severe_Tire_Damage_(band)",
+   "year": null,
+   "supports": "First band live on the Internet on June 24, 1993; uninvited opening act for the Rolling Stones on November 18, 1994"
+  },
+  {
+   "title": "Timeline of online video",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Timeline_of_online_video",
+   "year": null,
+   "supports": "The film Wax in May 1993 at 2 frames per second"
+  },
+  {
+   "title": "Open Connect Appliances",
+   "publisher": "Netflix",
+   "url": "https://openconnect.netflix.com/en/appliances/",
+   "year": null,
+   "supports": "A storage server of two rack units holds up to 120 TB and sends about 200 Gbit/s; it stands at exchanges and inside networks of partners"
+  }
+ ]
+}

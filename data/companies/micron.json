@@ -2,6 +2,11 @@
  "id": "micron",
  "name": "Micron",
  "ticker": "MU",
+ "self": [
+  "Micron",
+  "Micron on GitHub"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Micron_Technology",
  "asOf": "2026-12-24",
  "hq": {
   "name": "Micron campus",
@@ -13,7 +18,7 @@
  },
  "summary": "Micron makes memory and storage chips, from HBM stacks for AI to flash drives, in its own plants in Asia and the United States.",
  "quirk": {
-  "text": "Micron puts microphones next to pumps and robots in its plants. Software turns the sound into pictures and spots a failing machine by its new pitch.",
+  "text": "Micron says that microphones listen to pumps and robots in its plants. Software turns the sound into pictures and spots a failing machine by its new pitch.",
   "ref": 17
  },
  "figures": {
@@ -57,7 +62,14 @@
    "ref": 1,
    "note": "The filing says \"approximately 61,000\"."
   },
-  "electricity-total": null,
+  "electricity-total": {
+   "value": 9791521,
+   "unit": "MWh/year",
+   "period": "FY2025, ended 2025-08-28",
+   "basis": "reported",
+   "ref": 2,
+   "note": "The sum of the three lines that Micron prints: bought, bought renewable, and its own renewable electricity."
+  },
   "electricity-datacentres": null,
   "floor-area-total": null
  },
@@ -108,6 +120,10 @@
    "layer": "energy",
    "what": "Electricity from solar and other renewable sources, bought through contracts and certificates. With these, Micron counts 100 percent of its electricity in the United States, Malaysia and mainland China as renewable.",
    "how": "The Black Mesa solar plant in Idaho helps to power Boise. Two solar plants in Texas give Micron certificates, not power.",
+   "check": {
+    "kind": "claim",
+    "text": "Micron counts contracts and certificates as renewable electricity. We know of no independent check of the 100 percent."
+   },
    "icon": "solar",
    "size": {
     "value": 1260476,
@@ -382,6 +398,10 @@
    "layer": "sites",
    "what": "Boise develops new memory and gets two new DRAM plants. Manassas in Virginia makes DRAM for cars, industry and, from 2028, for Apple modems.",
    "how": "The first new plant in Boise, ID1, plans its first wafers for the middle of 2027. The clean room of the second one, ID2, is planned for late 2028.",
+   "check": {
+    "kind": "claim",
+    "text": "The opening dates are plans of Micron. We know of no independent forecast."
+   },
    "icon": "factory",
    "size": {
     "value": 14463000000,
@@ -446,7 +466,11 @@
    "name": "Singapore plants",
    "layer": "sites",
    "what": "The center for NAND, the memory inside flash drives. A plant for HBM packaging and a new wafer plant are under construction.",
-   "how": "The new wafer plant has two floors of production, a first for Singapore. It is planned for the second half of 2028.",
+   "how": "Micron says that the new wafer plant will be the first in Singapore with two floors of production. It is planned for the second half of 2028.",
+   "check": {
+    "kind": "claim",
+    "text": "The first two-floor wafer plant, the date and the spending are statements and plans of Micron. We know of no independent check."
+   },
    "icon": "factory",
    "size": {
     "value": 12345000000,
@@ -509,6 +533,10 @@
    "layer": "sites",
    "what": "The plant in Japan. It develops and makes DRAM wafers.",
    "how": "A new clean room is planned for late 2028.",
+   "check": {
+    "kind": "claim",
+    "text": "The date of the new clean room is a plan of Micron. We know of no independent forecast."
+   },
    "icon": "factory",
    "size": {
     "value": 7247000000,
@@ -623,6 +651,11 @@
    "layer": "sites",
    "what": "A site for up to four DRAM plants near Syracuse. The first concrete went into the ground in July 2026.",
    "how": "The company plans to build for more than 20 years. Each plant gets a clean room of 600,000 square feet.",
+   "check": {
+    "kind": "confirmed",
+    "text": "TrendForce also reports a plan for four plants. The federal study moved the start of the first one from 2028 to late 2030.",
+    "ref": 24
+   },
    "icon": "factory",
    "size": null,
    "more": [
@@ -656,7 +689,8 @@
    "status": null,
    "refs": [
     1,
-    5
+    5,
+    24
    ]
   },
   {
@@ -664,7 +698,11 @@
    "name": "HBM4 memory stack",
    "layer": "hardware",
    "what": "A stack of memory chips that sits next to an AI chip. It has a very wide connection, so it moves data much faster than normal memory.",
-   "how": "Twelve DRAM dies stand on a base die. The stack has 2,048 data lines and moves more than 2.8 TB each second.",
+   "how": "Twelve DRAM dies stand on a base die. The stack has 2,048 data lines. Micron says that it moves more than 2.8 TB each second.",
+   "check": {
+    "kind": "claim",
+    "text": "The HBM4 standard also has 2,048 data lines. We know of no independent test of the 2.8 TB per second."
+   },
    "icon": "chip",
    "size": {
     "value": 36,
@@ -707,15 +745,20 @@
    "refs": [
     10,
     11,
-    1
+    1,
+    26
    ]
   },
   {
    "id": "socamm2",
    "name": "SOCAMM2 memory module",
    "layer": "hardware",
-   "what": "A small memory module for AI servers. It uses the low-power memory of phones and takes one third of the power of a normal server module.",
+   "what": "A small memory module for AI servers. It uses the low-power memory of phones. Micron says that it takes one third of the power of a normal server module.",
    "how": "The 192 GB module is in volume production. Customers have samples of the 256 GB module.",
+   "check": {
+    "kind": "claim",
+    "text": "The one third comes from tests and calculations of Micron, also in the report of PC Gamer. We know of no independent test."
+   },
    "icon": "server",
    "size": {
     "value": 256,
@@ -745,15 +788,21 @@
    "status": null,
    "refs": [
     12,
-    11
+    11,
+    27
    ]
   },
   {
    "id": "capacity-drive",
    "name": "6600 ION drive",
    "layer": "hardware",
-   "what": "A flash drive for data centers with a very large capacity. It holds far more data in a rack than hard disks do.",
+   "what": "A flash drive for data centers with a very large capacity. A rack of these drives holds about four times the data of a rack of hard disks.",
    "how": "Each memory cell holds four bits.",
+   "check": {
+    "kind": "confirmed",
+    "text": "StorageReview calculates 4.2 times the capacity of a rack with the densest boxes of 44TB hard drives.",
+    "ref": 28
+   },
    "icon": "drive",
    "size": {
     "value": 245.76,
@@ -777,7 +826,8 @@
    ],
    "status": null,
    "refs": [
-    13
+    13,
+    28
    ]
   },
   {
@@ -786,6 +836,10 @@
    "layer": "hardware",
    "what": "A flash drive for AI servers, made for speed. Micron calls it the first drive with PCIe Gen6.",
    "how": "One version has a case that fits liquid cooling.",
+   "check": {
+    "kind": "claim",
+    "text": "The speed is a rated maximum. Two drives gave 56 GB per second in a demonstration of the makers. We know of no independent test."
+   },
    "icon": "drive",
    "size": {
     "value": 30.72,
@@ -818,7 +872,8 @@
    ],
    "status": null,
    "refs": [
-    14
+    14,
+    29
    ]
   },
   {
@@ -827,6 +882,10 @@
    "layer": "platform",
    "what": "The process for the newest DRAM chips. It makes more than two thirds of the DRAM bits of Micron.",
    "how": "It is the first Micron process that prints some layers with extreme ultraviolet light. The next process, 1-delta, is planned for the second half of 2027.",
+   "check": {
+    "kind": "claim",
+    "text": "Micron compares the process with its own older one. We know of no independent measurement of the 30 percent."
+   },
    "icon": "wafer",
    "size": null,
    "more": [
@@ -854,6 +913,10 @@
    "layer": "platform",
    "what": "The process for flash memory. It builds the memory cells upward, in 276 layers.",
    "how": "More than half of the flash bits come from it. The next process, G11, has more than 400 layers and joins one wafer to another.",
+   "check": {
+    "kind": "claim",
+    "text": "The speed of the chip and the plan for G11 come from Micron. We know of no independent test."
+   },
    "icon": "wafer",
    "size": {
     "value": 276,
@@ -887,6 +950,11 @@
    "layer": "platform",
    "what": "The steps that turn thin memory dies into one stack. They take more wafers than normal DRAM for the same number of bits.",
    "how": "Micron calls this the trade ratio. It grows with each generation, because the dies get larger and the steps get longer.",
+   "check": {
+    "kind": "confirmed",
+    "text": "TrendForce cites the outlet ijiwei: HBM takes about three times the wafer area. The numbers for HBM4E and HBM5 come only from Micron.",
+    "ref": 25
+   },
    "icon": "chip",
    "size": null,
    "more": [
@@ -929,7 +997,8 @@
    "status": null,
    "refs": [
     3,
-    1
+    1,
+    25
    ]
   },
   {
@@ -1010,8 +1079,12 @@
    "id": "inspection-ai",
    "name": "AI that checks wafers",
    "layer": "data",
-   "what": "AI models that look at pictures of wafers and find scratches, bubbles and other faults. Other models listen to the machines.",
+   "what": "AI models that look at pictures of wafers for scratches, bubbles and other faults. Other models listen to the machines.",
    "how": "Microphones record the normal sound for several weeks. After that, a new pitch gives an alarm.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers come from Micron. We know of no independent check of how well the models find faults."
+   },
    "icon": "camera",
    "size": {
     "value": 100000000,
@@ -1253,14 +1326,14 @@
    "ref": 21
   },
   {
-   "to": "ASML",
+   "to": "asml",
    "kind": "buys",
    "what": "DUV and EUV scanners, long-term supply",
    "asOf": "2026-12",
    "ref": 3
   },
   {
-   "to": "Dell",
+   "to": "dell",
    "kind": "supplies",
    "what": "memory modules made in India",
    "asOf": "2026-02",
@@ -1504,10 +1577,64 @@
    "date": "2026-08",
    "supports": "Rail spur and conveyor on a site of about 38 acres",
    "opened": true
+  },
+  {
+   "title": "[News] Micron’s New York Megafabs Reportedly Face 2–3 Year Delay",
+   "publisher": "TrendForce",
+   "url": "https://www.trendforce.com/news/2025/11/10/news-microns-new-york-megafabs-reportedly-face-2-3-year-delay-first-now-set-for-late-2030/",
+   "kind": "press",
+   "date": "2025-11-10",
+   "supports": "New dates of the New York plants",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "[News] Samsung Sees HBM Taking Nearly 30% of Industry DRAM Capacity in 2027",
+   "publisher": "TrendForce",
+   "url": "https://www.trendforce.com/news/2026/09/29/news-samsung-sees-hbm-taking-nearly-30-of-industry-dram-capacity-in-2027-up-from-20-currently/",
+   "kind": "press",
+   "date": "2026-09-29",
+   "supports": "Wafer area of HBM against normal DRAM",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "High Bandwidth Memory",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/High_Bandwidth_Memory",
+   "kind": "encyclopedia",
+   "date": "2026",
+   "supports": "Data lines in the HBM4 standard",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Micron's low power DRAM 'consumes approximately one-third the power of DDR5'",
+   "publisher": "PC Gamer",
+   "url": "https://www.pcgamer.com/hardware/memory/microns-low-power-dram-consumes-approximately-one-third-the-power-of-ddr5-in-ai-data-center-workloads-but-im-not-sure-thats-good-news/",
+   "kind": "press",
+   "date": "2026-07-27",
+   "supports": "Micron test of the power of SOCAMM2",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Micron 6600 ION 245TB: Swap the Hard Drives, Power an NVL72 for Free",
+   "publisher": "StorageReview",
+   "url": "https://www.storagereview.com/review/micron-6600-ion-245tb-swap-the-hard-drives-power-an-nvl72-for-free",
+   "kind": "press",
+   "date": "2026-09-03",
+   "supports": "Capacity of a rack with flash drives and with hard drives",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "From 245TB Density to Gen6 Throughput: Micron’s New SSDs",
+   "publisher": "StorageReview",
+   "url": "https://www.storagereview.com/news/from-245tb-density-to-gen6-throughput-microns-new-ssds",
+   "kind": "press",
+   "date": "2025-07-29",
+   "supports": "Demonstration of two 9650 drives",
+   "opened": "2026-12-26"
   }
  ],
  "gaps": [
-  "The report gives electricity in three lines and prints no total; this file keeps the total empty.",
+  "The report gives electricity in three lines and prints no total. The total here is our sum.",
   "Electricity by plant is not public.",
   "Micron does not publish how many wafers it makes in a month.",
   "HBM revenue and the share of good HBM stacks (yield) are not in the pages read here.",

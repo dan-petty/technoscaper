@@ -2,6 +2,11 @@
  "id": "ti",
  "name": "Texas Instruments",
  "ticker": "TXN",
+ "self": [
+  "Texas Instruments",
+  "U.S. Securities and Exchange Commission"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Texas_Instruments",
  "asOf": "2026-12-24",
  "hq": {
   "name": "Texas Instruments headquarters",
@@ -81,7 +86,11 @@
    "name": "Electricity use",
    "layer": "energy",
    "what": "All electricity that TI bought in one year, for its factories and offices.",
-   "how": "A chip factory must keep its air at a steady temperature and humidity all day and night. The machines that make cold water for this can use about 13% of the electricity of a factory.",
+   "how": "A chip factory must keep its air at a steady temperature and humidity all day and night. TI says that the machines that make cold water for this can use about 13% of the electricity of a factory.",
+   "check": {
+    "kind": "claim",
+    "text": "The 13% is a statement of TI about chip factories. We did not find an independent figure."
+   },
    "icon": "transformer",
    "size": {
     "value": 3569256,
@@ -118,7 +127,11 @@
    "name": "Renewable electricity",
    "layer": "energy",
    "what": "The part of the electricity that TI covers with renewable power. It was 51.7% in 2025.",
-   "how": "TI buys it with long-term contracts, programs of local power companies and certificates. At the end of 2025, this covered all electricity of the factories for 300mm wafers. The goal is 100% in the United States by 2027 and in the world by 2030.",
+   "how": "TI buys it with long-term contracts, programs of local power companies and certificates. TI says that this covered all electricity of the factories for 300mm wafers at the end of 2025. The goal is 100% in the United States by 2027 and in the world by 2030.",
+   "check": {
+    "kind": "claim",
+    "text": "TI counts contracts and certificates. The 100% goals are plans. We know of no independent check."
+   },
    "icon": "solar",
    "size": {
     "value": 1845316,
@@ -231,6 +244,10 @@
    "layer": "sites",
    "what": "The newest factory site, in Texas. TI plans up to four connected factories. The first one started production in December 2025.",
    "how": "The plan can cost 40 billion dollars. The factories make chips on 300mm wafers, also in a silicon-germanium process for SpaceX Starlink.",
+   "check": {
+    "kind": "claim",
+    "text": "Four factories and 40 billion dollars are a plan of TI. We know of no independent forecast."
+   },
    "icon": "factory",
    "size": {
     "value": 1300000,
@@ -270,8 +287,12 @@
    "id": "richardson",
    "name": "Richardson wafer factories",
    "layer": "sites",
-   "what": "Two connected factories in Texas for analog chips. The first one was the first analog factory in the world for 300mm wafers.",
-   "how": "The site started in 2009, and the second factory followed in 2022. Together they can make more than 100 million chips each day.",
+   "what": "Two connected factories in Texas for analog chips. TI says that the first one was the first analog factory in the world for 300mm wafers.",
+   "how": "The site started in 2009, and the second factory followed in 2022. TI says that together they can make more than 100 million chips each day.",
+   "check": {
+    "kind": "claim",
+    "text": "eeNews Europe confirms the start in 2009, but quotes TI for the words \"first in the world\". The number of chips comes from TI."
+   },
    "icon": "factory",
    "size": {
     "value": 650000,
@@ -302,7 +323,8 @@
    ],
    "status": null,
    "refs": [
-    6
+    6,
+    28
    ]
   },
   {
@@ -349,7 +371,11 @@
    "name": "Aizu GaN factory",
    "layer": "sites",
    "what": "A factory in Japan for power chips made of gallium nitride (GaN). Production started in October 2024.",
-   "how": "Aizu and Dallas together can make four times more GaN chips than TI made before. Aizu uses 200mm wafers; a test with 300mm wafers was successful.",
+   "how": "TI says that Aizu and Dallas together can make four times more GaN chips than TI made before. Aizu uses 200mm wafers; a test with 300mm wafers was successful.",
+   "check": {
+    "kind": "claim",
+    "text": "TI compares the quantity with its own earlier one. We know of no independent check."
+   },
    "icon": "wafer",
    "size": null,
    "more": [],
@@ -384,6 +410,10 @@
    "layer": "sites",
    "what": "Factories that cut wafers into chips, put the chips into packages and test them. The largest new one is in Melaka, Malaysia.",
    "how": "The new Melaka building has six levels and connects to the older factory. TI wants to do 90% of this work in its own factories by 2030.",
+   "check": {
+    "kind": "claim",
+    "text": "The 90% by 2030 is a goal of TI. We know of no independent forecast."
+   },
    "icon": "robot",
    "size": {
     "value": 1400000,
@@ -489,6 +519,10 @@
    "layer": "hardware",
    "what": "A complete small computer on a chip of 1.38 square millimeters. It is the smallest package that TI offers for this type of core. It leaves more room on a small circuit board.",
    "how": "It has an Arm Cortex-M0+ core at 24 MHz, 16 KB of flash memory and 1 KB of working memory.",
+   "check": {
+    "kind": "claim",
+    "text": "TI also calls it the smallest microcontroller in the world. Tom's Hardware reports this only as a claim of TI. We know of no independent comparison."
+   },
    "icon": "chip",
    "size": {
     "value": 1.3776,
@@ -503,7 +537,8 @@
    "links": [],
    "status": null,
    "refs": [
-    14
+    14,
+    29
    ]
   },
   {
@@ -511,7 +546,11 @@
    "name": "C2000 motor controller",
    "layer": "hardware",
    "what": "A chip that controls motors and power supplies in real time. The newer types also have a unit for neural networks.",
-   "how": "The F28P550SJ runs at 150 MHz. Its neural network unit can find a fault in a motor from the sensor signals, on the chip itself.",
+   "how": "The F28P550SJ runs at 150 MHz. TI says that its neural network unit can find a fault in a motor from the sensor signals, on the chip itself.",
+   "check": {
+    "kind": "claim",
+    "text": "TI describes the detection of faults. We know of no independent test."
+   },
    "icon": "gear",
    "size": {
     "value": 1.1,
@@ -544,7 +583,11 @@
    "name": "GaN power chips",
    "layer": "hardware",
    "what": "Power switches made of gallium nitride. They switch faster than silicon, so a power supply can be smaller.",
-   "how": "In a TI design for AI servers, a GaN converter brings 800 volts down to 6 volts with a peak efficiency of 97.6%.",
+   "how": "TI says that in its design for AI servers a GaN converter brings 800 volts down to 6 volts with a peak efficiency of 97.6%.",
+   "check": {
+    "kind": "claim",
+    "text": "The 97.6% is a peak value of TI for its own design. We know of no independent measurement."
+   },
    "icon": "plug",
    "size": {
     "value": 97.6,
@@ -574,6 +617,10 @@
    "layer": "platform",
    "what": "TI develops its own ways to make chips. The new capacity is for line widths from 45 to 130 nanometers, much larger than those of the newest processors.",
    "how": "A 300mm wafer holds more chips than a 200mm wafer. TI says that an unpackaged chip then costs about 40% less.",
+   "check": {
+    "kind": "claim",
+    "text": "The 40% is a calculation of TI for a chip without its package. We know of no independent cost study."
+   },
    "icon": "wafer",
    "size": {
     "value": 40,
@@ -734,7 +781,11 @@
    "name": "AI for factory cooling",
    "layer": "data",
    "what": "An AI system that controls the cooling machines of some factories. The test started in the middle of 2025.",
-   "how": "It reads live data on weather, machines and production. First results show almost 3% less energy; TI expects up to 12% when the model knows all seasons.",
+   "how": "It reads live data on weather, machines and production. TI says that first results show almost 3% less energy. It expects up to 12% when the model knows all seasons.",
+   "check": {
+    "kind": "claim",
+    "text": "The savings are first results and a forecast of TI. We know of no independent measurement."
+   },
    "icon": "chart",
    "size": null,
    "more": [],
@@ -1170,6 +1221,24 @@
    "date": "2026",
    "supports": "License of TI for the parts that are not open source",
    "opened": true
+  },
+  {
+   "title": "TI tips site for next 300mm analog wafer fab",
+   "publisher": "eeNews Europe",
+   "url": "https://www.eenewseurope.com/en/ti-tips-site-for-next-300mm-analog-wafer-fab/",
+   "kind": "press",
+   "date": "2019-04-22",
+   "supports": "Start of the first Richardson factory",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "The ‘world’s smallest microcontroller’ measures just 1.38 mm² and costs 20 cents",
+   "publisher": "Tom's Hardware",
+   "url": "https://www.tomshardware.com/tech-industry/the-worlds-smallest-microcontroller-measures-just-1-38-mm2-and-costs-20-cents",
+   "kind": "press",
+   "date": "2025-03-12",
+   "supports": "Size of the MSPM0C1104 and the claim of TI",
+   "opened": "2026-12-26"
   }
  ],
  "gaps": [

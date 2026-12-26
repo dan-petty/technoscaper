@@ -2,13 +2,15 @@
 const GROUPS = [['wireless', 'Wireless'], ['wired', 'Wired'], ['computing', 'Machines'], ['software', 'Protocols and software']];
 const OTHER = { earlier: 'later', later: 'earlier', madeOf: 'usedBy', usedBy: 'madeOf', instead: 'instead' };
 export { GROUPS };
+/** Files whose items name their group themselves. */
+const MIXED = ['basics', 'hardware', 'services'];
 /** "1898 to 1940" or "since 1969". */
 export const years = x => (x.to ? `${x.from} to ${x.to}` : `since ${x.from}`);
 let lib;
 /** Returns a Map: id -> { id, name, generation, from, to, what, how, specs, quirks, places, medium, group, rel: { earlier: [items], ... }, refs: [{ title, publisher, url }] } */
 export function library(data) {
   return (lib ??= (async () => {
-    const all = new Map(), files = await Promise.all([...GROUPS.map(g => g[0]), 'basics'].map(g => data(`tech/${g}`).then(d => [g, d], e => (console.warn(e.message), [g, { items: [], refs: [] }]))));
+    const all = new Map(), files = await Promise.all([...GROUPS.map(g => g[0]), ...MIXED].map(g => data(`tech/${g}`).then(d => [g, d], e => (console.warn(e.message), [g, { items: [], refs: [] }]))));
     for (const [g, d] of files) for (const x of d.items) all.set(x.id, { ...x, group: x.group || g, quirks: x.quirks.map(q => ({ ...q, ref: d.refs[q.ref] })), refs: x.refs.map(i => d.refs[i]).filter(Boolean), rel: Object.fromEntries(Object.keys(OTHER).map(k => [k, new Set()])) });
     const links = [...all.values()].flatMap(x => Object.entries(x.links).flatMap(([k, list]) => list.map(i => [x, k, all.get(i)]))).filter(l => l[2] && l[2] !== l[0]);
     for (const [x, k, y] of links) x.rel[k].add(y); for (const [x, k, y] of links) y.rel[OTHER[k]].add(x); // what the item says itself comes first
@@ -24,10 +26,14 @@ const WORDS = {
   'large-language-model': /language model|\b(Gemini|Llama|GPT|Copilot|Claude)\b/i, 'ai-agents': /\bAI agents?\b/, 'gpu-server': /\bGPUs?\b/, 'tensor-processor': /\bTPUs?\b|Trainium|Inferentia/, 'ai-rack': /NVL72/, 'nvme-ssd': /\bNVMe\b|\bSSDs?\b|flash storage/, 'helium-disk': /hard (disk|drive)s?/i, 'lto-tape': /tape (library|cartridge|storage)/i, 'open-compute-server': /Open Compute/, smartphone: /smartphone|\biPhone\b/,
   'submarine-fiber-cable': /(undersea|submarine|subsea)[\w ]{0,20} cables?/i, 'hollow-core-fiber': /hollow[- ]core/i, 'wavelength-division-multiplexing': /\bWDM\b|wavelengths/i, 'coherent-optics': /coherent optic/i, infiniband: /InfiniBand/, 'fiber-ethernet': /\bEthernet\b/, 'cellular-5g': /\b5G\b/, 'starlink-leo': /Starlink|Kuiper|low (Earth )?orbit/i, 'direct-to-phone': /satellite[\w ,]{0,40}\bphones?\b/i,
   'quic-http3': /\bQUIC\b|HTTP\/3/, bgp: /\bBGP\b/, dns: /\bDNS\b/, cdn: /\bCDNs?\b|content delivery|edge cache/i, 'battery-ups': /\bUPS\b/, 'hyperscale-hall': /hyperscale/i, 'immersion-cooling': /immersion/i,
+  'high-bandwidth-memory': /\bHBM\d?\b|high-bandwidth memory/i, dram: /\bDRAM\b|\bDDR\d\b|memory modules?\b/i, 'euv-lithography': /\bEUV\b|lithography/i, 'wafer-fab': /\bwafers?\b|chip (plant|factor)|\bfabs?\b/i, 'image-sensor': /image sensor|\bcameras?\b/i,
+  'lithium-ion-battery': /\bbatter(y|ies)\b|Powerwall|Megapack/i, 'industrial-robot': /\brobots?\b/i, 'smart-nic': /network cards?\b|network adapter|Ethernet adapters|SmartNIC|\bDPUs?\b/i, 'nuclear-power': /\bnuclear\b/i, supercomputer: /supercomputer/i, 'quantum-computer': /\bquantum (computer|chip|facility)/i, fpga: /\bFPGAs?\b/,
+  'reusable-rocket': /\bFalcon (9|Heavy|rocket)|Starship\b/, 'neural-network': /neural network|machine learning/i, firewall: /\bfirewalls?\b/i, 'load-balancer': /load balanc/i, 'memory-cache': /Memcached?\b|\bRedis\b|\bValkey\b/, 'object-storage': /object stor(e|age)/i, 'data-warehouse': /data warehouse|lakehouse|BigQuery|Snowflake/i,
+  'continuous-delivery': /CI\/CD|continuous (integration|delivery)|Spinnaker|deployment pipelines?/i, 'video-streaming': /video streaming|streaming service|Prime Video/i, 'network-switch': /\bswitches\b|\bEthernet switch\b/i, 'solar-cell': /\bsolar\b/i,
 };
 /** Ids of the technologies that a text names. */
 export const mentions = text => Object.keys(WORDS).filter(id => WORDS[id].test(text));
 /** Technologies that the sign of a company part can stand for. The words of a description count only for these, because a description also names things beside the subject. */
-const SIGNS = { container: ['kubernetes', 'containers'], database: ['relational-database', 'distributed-database'], model: ['large-language-model', 'ai-agents'], chat: ['large-language-model', 'ai-agents'], function: ['serverless', 'ai-agents'], queue: ['event-log'], cloud: ['virtual-machine', 'kubernetes'], gear: ['infrastructure-as-code'], cable: ['fiber-ethernet'] };
+const SIGNS = { container: ['kubernetes', 'containers'], database: ['relational-database', 'distributed-database'], model: ['large-language-model', 'ai-agents'], chat: ['large-language-model', 'ai-agents'], function: ['serverless', 'ai-agents'], queue: ['event-log'], cloud: ['virtual-machine', 'kubernetes'], gear: ['infrastructure-as-code'], cable: ['fiber-ethernet'], robot: ['industrial-robot'], camera: ['image-sensor'], solar: ['solar-cell'], wafer: ['wafer-fab', 'dram'], factory: ['wafer-fab', 'lithium-ion-battery'], router: ['network-switch'], drive: ['object-storage'], shield: ['firewall'], rocket: ['reusable-rocket'], plug: ['smart-nic', 'lithium-ion-battery'], flask: ['quantum-computer'], generator: ['nuclear-power', 'lithium-ion-battery'], video: ['video-streaming'] };
 /** The technology that a company part is about, or null: the one in its name, or one in its description that its sign can stand for. */
 export const subject = ({ name, what, icon }) => (icon === 'repeater' ? null /* rings of a software release, not a network */ : mentions(name)[0] || SIGNS[icon]?.find(id => WORDS[id].test(what)) || null);

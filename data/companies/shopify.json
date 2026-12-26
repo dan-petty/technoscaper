@@ -1,0 +1,1731 @@
+{
+ "id": "shopify",
+ "name": "Shopify",
+ "ticker": "SHOP",
+ "self": [
+  "Shopify",
+  "U.S. Securities and Exchange Commission",
+  "Shopify, copy at ChatNetZero",
+  "Shopify Engineering",
+  "Shopify developer documentation",
+  "GitHub"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Shopify",
+ "asOf": "2026-12-26",
+ "hq": {
+  "name": "Shopify head office",
+  "city": "Las Vegas, Nevada",
+  "lat": 36.0651,
+  "lon": -115.2765,
+  "ref": 1,
+  "note": "8488 Rozita Lee Avenue, Building 3, Suite 100. Until early 2026 the reports gave Ottawa, Canada."
+ },
+ "summary": "Shopify makes the software behind millions of online shops, from the web page to the payment.",
+ "quirk": {
+  "text": "Shopify says that its load tests are so large that the team runs most of them at night and tells YouTube before they start.",
+  "ref": 9
+ },
+ "figures": {
+  "revenue": {
+   "value": 11556000000,
+   "unit": "USD/year",
+   "period": "2025",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "capex": {
+   "value": 26000000,
+   "unit": "USD/year",
+   "period": "2025",
+   "basis": "reported",
+   "ref": 2,
+   "note": "Cash paid for property and equipment. Shopify rents its computing, so this is small."
+  },
+  "property-net": {
+   "value": 53000000,
+   "unit": "USD",
+   "period": "2025-12-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": "Without rented offices."
+  },
+  "research-development": {
+   "value": 1536000000,
+   "unit": "USD/year",
+   "period": "2025",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "employees": {
+   "value": 7600,
+   "unit": "people",
+   "period": "2025-12-31",
+   "basis": "reported",
+   "ref": 3,
+   "note": "The report says approximately."
+  },
+  "electricity-total": {
+   "value": 10300,
+   "unit": "MWh/year",
+   "period": "2025",
+   "basis": "ours",
+   "ref": 4,
+   "low": 4340,
+   "high": 16300,
+   "sum": [
+    "1518/.34967",
+    "(1518/.34967+16311)/2",
+    "16311"
+   ],
+   "covers": "The offices, without the rented cloud",
+   "how": "Shopify reports only fuel and electricity together, 16,311 MWh. That is the high end. The low end divides the emissions from bought power by the average of the U.S. grid. The grid in Canada is cleaner, so the true number is higher than that. We took the middle.",
+   "refs": [
+    4,
+    34
+   ]
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": null
+ },
+ "components": [
+  {
+   "id": "office-energy",
+   "name": "Energy of the offices",
+   "layer": "energy",
+   "what": "Energy that the Shopify offices used in 2025: fuel burned on site and bought electricity together.",
+   "how": "The report does not split the two. It leaves out the cloud, which does nearly all of the computing.",
+   "icon": "plug",
+   "size": {
+    "value": 16311,
+    "unit": "MWh/year",
+    "measure": "Energy of the offices, fuel and electricity",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 16626,
+     "unit": "MWh/year",
+     "measure": "The same energy, one year before",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 4
+    },
+    {
+     "value": 1518,
+     "unit": "t CO2e/year",
+     "measure": "Scope 2 emissions of the offices, location-based",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "new-york-office",
+     "why": "powers it"
+    },
+    {
+     "to": "ottawa-office",
+     "why": "powers it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4
+   ]
+  },
+  {
+   "id": "home-office-energy",
+   "name": "Energy of home offices",
+   "layer": "energy",
+   "what": "Most employees work from home. Shopify counts the energy that this work uses, and it is slightly more than the energy of all offices.",
+   "how": "The company calculates it from the places where employees live and the energy mix there.",
+   "icon": "laptop",
+   "size": {
+    "value": 16494,
+    "unit": "MWh/year",
+    "measure": "Energy of the home offices of employees",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    4
+   ]
+  },
+  {
+   "id": "wind-contract",
+   "name": "Wind power contract",
+   "layer": "energy",
+   "what": "A contract for part of the output of the Rattlesnake Ridge wind farm in Alberta, Canada. Shopify signed it in March 2022.",
+   "how": "The wind power goes into the public grid. It balances the electricity of home offices in North America and does not feed them directly.",
+   "icon": "generator",
+   "size": {
+    "value": 30000,
+    "unit": "MWh/year",
+    "measure": "Electricity that Shopify gets under the contract",
+    "asOf": "2022-03",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [
+    {
+     "value": 130,
+     "unit": "MW",
+     "measure": "Power of the whole wind farm",
+     "asOf": "2022-03",
+     "basis": "reported",
+     "ref": 6
+    }
+   ],
+   "places": [
+    {
+     "name": "Alberta, southwest of Medicine Hat",
+     "lat": 50.04,
+     "lon": -110.68,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "home-office-energy",
+     "why": "balances this energy"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6,
+    4
+   ]
+  },
+  {
+   "id": "delivery-networks",
+   "name": "Two delivery networks",
+   "layer": "network",
+   "what": "Shop pages and pictures reach buyers through servers near them. In November 2026, two networks shared this work for the first time: Cloudflare and Google.",
+   "how": "One request to this outer layer is an edge request. Over the four days there were 3.6 trillion of them.",
+   "check": {
+    "kind": "claim",
+    "text": "Shopify published these numbers itself. We know of no independent measurement."
+   },
+   "icon": "globe",
+   "size": {
+    "value": 13100000,
+    "unit": "requests/second",
+    "measure": "Peak of the requests at the edge",
+    "asOf": "2026-11, Black Friday weekend",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 3.42,
+     "unit": "Tbit/s",
+     "measure": "Peak data rate on Black Friday",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 7
+    },
+    {
+     "value": 3600000000000,
+     "unit": "requests",
+     "measure": "Edge requests over the weekend",
+     "asOf": "2026-11, Black Friday weekend",
+     "basis": "reported",
+     "ref": 7
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "storefront-renderer",
+     "why": "passes on requests"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "webhooks",
+   "name": "APIs and webhooks",
+   "layer": "network",
+   "what": "Apps read and change shop data through a GraphQL API. A webhook is a message that Shopify sends to an app when something changes.",
+   "how": "A new order, for example, starts a webhook to the app that prints shipping labels.",
+   "check": {
+    "kind": "claim",
+    "text": "Shopify published these numbers itself. We know of no independent measurement."
+   },
+   "icon": "cable",
+   "size": {
+    "value": 969000,
+    "unit": "requests/second",
+    "measure": "Peak of GraphQL API requests",
+    "asOf": "2026-11, Black Friday weekend",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 711000,
+     "unit": "messages/second",
+     "measure": "Webhooks sent; the post gives it next to the API peak",
+     "asOf": "2026-11, Black Friday weekend",
+     "basis": "reported",
+     "ref": 7
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "app-store",
+     "why": "connects the apps"
+    },
+    {
+     "to": "rails-core",
+     "why": "reads its data"
+    }
+   ],
+   "status": {
+    "url": "https://www.shopifystatus.com/api/v2/summary.json",
+    "format": "json",
+    "cors": true,
+    "covers": "Shopify, with a component for API and mobile"
+   },
+   "refs": [
+    7
+   ]
+  },
+  {
+   "id": "envoy-routing",
+   "name": "Envoy routing layer",
+   "layer": "network",
+   "what": "Envoy is an open source proxy. It decides which program answers a request for a shop page.",
+   "how": "During the change to Rust, rules moved shops step by step from the old renderer to the new one. Envoy also sent copies of real requests to the new program as a test.",
+   "icon": "gear",
+   "size": {
+    "value": 50000000,
+    "unit": "requests",
+    "measure": "Copied requests in the tests, more than",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "storefront-renderer",
+     "why": "sends requests to it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    10
+   ]
+  },
+  {
+   "id": "las-vegas-office",
+   "name": "Las Vegas head office",
+   "layer": "sites",
+   "what": "The address of the principal executive office since 2026. Before, the reports gave Ottawa and New York.",
+   "how": "Shopify owns no land and no buildings. Most of its people work from home.",
+   "check": {
+    "kind": "differs",
+    "text": "Wikipedia gives Ottawa, Canada, as the headquarters. Shopify names Las Vegas as its principal executive office since 2026.",
+    "ref": 32
+   },
+   "icon": "building",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "Las Vegas, Nevada",
+     "lat": 36.0651,
+     "lon": -115.2765,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    0,
+    3,
+    32
+   ]
+  },
+  {
+   "id": "ottawa-office",
+   "name": "Ottawa office",
+   "layer": "sites",
+   "what": "The annual report for 2025 named 151 O'Connor Street as one of two main offices.",
+   "how": "The report does not give the floor area.",
+   "icon": "building",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "Ottawa, Canada",
+     "lat": 45.42,
+     "lon": -75.697,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    3,
+    31,
+    32
+   ]
+  },
+  {
+   "id": "new-york-office",
+   "name": "New York office",
+   "layer": "sites",
+   "what": "Shopify rents a full floor of the former Nabisco building in Manhattan. The annual report for 2025 named it as the second main office.",
+   "how": "The newspaper has the floor area from people who know the contract.",
+   "icon": "building",
+   "size": {
+    "value": 59671,
+    "unit": "square feet",
+    "measure": "Floor area of the rented floor",
+    "asOf": "2025-04",
+    "basis": "reported",
+    "ref": 30
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "New York, New York",
+     "lat": 40.743,
+     "lon": -74.0078,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    30,
+    3
+   ]
+  },
+  {
+   "id": "google-regions",
+   "name": "Google Cloud regions",
+   "layer": "sites",
+   "what": "Shopify has no data centers of its own for the platform. It rents computing in several Google Cloud regions.",
+   "how": "In tests, load came from three regions at once: us-central, us-east and europe-west4. The teams also moved all traffic out of a region to prove that the others can carry it.",
+   "icon": "datahall",
+   "size": {
+    "value": 200000000,
+    "unit": "USD/year",
+    "measure": "Smallest yearly payment for outside services; the report does not name the supplier",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 251000000,
+     "unit": "USD",
+     "measure": "Fixed part of these payments over the next two years",
+     "asOf": "2025-12-31",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    9,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "rented-servers",
+   "name": "Rented processor cores",
+   "layer": "hardware",
+   "what": "The processors and memory that hosted Shopify during the busiest weekend of 2026.",
+   "how": "The post does not say how much of this Shopify uses on a normal day.",
+   "check": {
+    "kind": "claim",
+    "text": "Shopify published these numbers itself. We know of no independent measurement."
+   },
+   "icon": "server",
+   "size": {
+    "value": 4300000,
+    "unit": "cores",
+    "measure": "Processor cores",
+    "asOf": "2026-11, Black Friday weekend",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 22,
+     "unit": "PB",
+     "measure": "Main memory",
+     "asOf": "2026-11, Black Friday weekend",
+     "basis": "reported",
+     "ref": 7
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "google-regions",
+     "why": "most are rented there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7
+   ]
+  },
+  {
+   "id": "training-gpus",
+   "name": "Training GPUs",
+   "layer": "hardware",
+   "what": "GPUs are chips that do many calculations at once. Shopify trains its AI models on NVIDIA H200 and B300 GPUs in the cloud of Nebius.",
+   "how": "InfiniBand, a very fast network, links the GPUs. Smaller L4 GPUs in Google Cloud serve for development. A program stops jobs that use less than 20 percent of their GPU for a long time.",
+   "check": {
+    "kind": "claim",
+    "text": "Shopify measured the speed in its own training job. We know of no independent test of this case."
+   },
+   "icon": "chip",
+   "size": null,
+   "more": [
+    {
+     "value": 1.86,
+     "unit": "times",
+     "measure": "Speed of eight B300 GPUs against eight H200 GPUs in the same training job",
+     "asOf": "2026-10",
+     "basis": "reported",
+     "ref": 19
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    20,
+    19
+   ]
+  },
+  {
+   "id": "inference-gpus",
+   "name": "GPUs that answer requests",
+   "layer": "hardware",
+   "what": "Shopify also runs its trained models on its own share of GPUs, not only through the API of a model company.",
+   "how": "One B300 GPU can be cut into parts. The discovery model was tested on such a part with 50 requests each second.",
+   "check": {
+    "kind": "claim",
+    "text": "Shopify measured the time itself. We know of no independent test."
+   },
+   "icon": "chip",
+   "size": null,
+   "more": [
+    {
+     "value": 25.5,
+     "unit": "ms",
+     "measure": "Time in which 95 percent of test calls to the discovery model ended",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 18
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    18,
+    19
+   ]
+  },
+  {
+   "id": "pos-devices",
+   "name": "Card readers and terminals",
+   "layer": "hardware",
+   "what": "Devices for real shops: a payment terminal, a tablet stand, and the POS Hub, a box that connects printers and scanners by wire.",
+   "how": "The shop app runs on a tablet, a phone or a handheld device.",
+   "icon": "phone",
+   "size": {
+    "value": 349,
+    "unit": "USD",
+    "measure": "Regular price of the POS Terminal in the US store",
+    "asOf": "2026-12-26",
+    "basis": "reported",
+    "ref": 27
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "checkout",
+     "why": "takes payments"
+    }
+   ],
+   "status": {
+    "url": "https://www.shopifystatus.com/api/v2/summary.json",
+    "format": "json",
+    "cors": true,
+    "covers": "Shopify, with a component for point of sale"
+   },
+   "refs": [
+    27
+   ]
+  },
+  {
+   "id": "kubernetes",
+   "name": "Kubernetes clusters",
+   "layer": "platform",
+   "what": "Kubernetes starts programs in containers and keeps them running on many machines.",
+   "how": "The programs are written in Ruby, Go and TypeScript, for example. The program for shop pages is now in Rust.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers come from an article of the supplier ClickHouse about Shopify. We know of no independent source."
+   },
+   "icon": "container",
+   "size": {
+    "value": 500,
+    "unit": "clusters",
+    "measure": "Kubernetes clusters, about",
+    "asOf": "2026-08",
+    "basis": "reported",
+    "ref": 11
+   },
+   "more": [
+    {
+     "value": 1500000,
+     "unit": "pods",
+     "measure": "Groups of containers that run at any moment, about",
+     "asOf": "2026-08",
+     "basis": "reported",
+     "ref": 11
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "rented-servers",
+     "why": "runs on them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    11,
+    10
+   ]
+  },
+  {
+   "id": "rails-core",
+   "name": "Ruby on Rails core",
+   "layer": "platform",
+   "what": "The main program of Shopify is one large application in Ruby on Rails. The founder of Shopify was in the team that built Rails.",
+   "how": "It holds products, orders and the admin pages. Shops are split into groups, and each group has its own databases, so a failure stays small.",
+   "check": {
+    "kind": "claim",
+    "text": "Shopify published the peak itself. We know of no independent measurement."
+   },
+   "icon": "code",
+   "size": null,
+   "more": [
+    {
+     "value": 698000,
+     "unit": "jobs/second",
+     "measure": "Peak of background jobs, such as receipts",
+     "asOf": "2026-11, Black Friday weekend",
+     "basis": "reported",
+     "ref": 7
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "mysql-pods",
+     "why": "stores its data"
+    },
+    {
+     "to": "kubernetes",
+     "why": "runs on it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    12
+   ]
+  },
+  {
+   "id": "storefront-renderer",
+   "name": "Storefront renderer in Rust",
+   "layer": "platform",
+   "what": "The program that builds the web pages of the shops. Engineers and AI agents rewrote it from Ruby to Rust in about 90 days before Black Friday 2026.",
+   "how": "A shop design is written in the template language Liquid. Old and new program had to give the same page, byte for byte. More than 34,000 test cases checked this.",
+   "check": {
+    "kind": "claim",
+    "text": "Shopify measured the gain itself. In a public test with HTTP Archive data, 82% of Shopify stores passed the speed test on phones in October 2026."
+   },
+   "icon": "browser",
+   "size": {
+    "value": 80000000000,
+    "unit": "requests/day",
+    "measure": "Requests on Black Friday",
+    "asOf": "2026-11",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [
+    {
+     "value": 48,
+     "unit": "percent",
+     "measure": "Drop of the median response time",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 10
+    },
+    {
+     "value": 34000,
+     "unit": "tests",
+     "measure": "Test cases that passed, more than",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 10
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "mysql-pods",
+     "why": "reads shop data"
+    },
+    {
+     "to": "kubernetes",
+     "why": "runs on it"
+    }
+   ],
+   "status": {
+    "url": "https://www.shopifystatus.com/api/v2/summary.json",
+    "format": "json",
+    "cors": true,
+    "covers": "Shopify, with a component for storefronts"
+   },
+   "refs": [
+    10,
+    33
+   ]
+  },
+  {
+   "id": "functions",
+   "name": "Shopify Functions",
+   "layer": "platform",
+   "what": "Small programs of app makers that run inside Shopify, for example to calculate a special discount.",
+   "how": "The code is a WebAssembly module. This format lets Shopify run code of others safely on its own servers.",
+   "check": {
+    "kind": "claim",
+    "text": "Shopify published the peak itself. We know of no independent measurement."
+   },
+   "icon": "function",
+   "size": {
+    "value": 252000,
+    "unit": "runs/second",
+    "measure": "Peak of function runs",
+    "asOf": "2026-11, Black Friday weekend",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "checkout",
+     "why": "changes prices in it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    25,
+    26,
+    7
+   ]
+  },
+  {
+   "id": "oxygen",
+   "name": "Oxygen and Hydrogen",
+   "layer": "platform",
+   "what": "Hydrogen is a kit for developers who write their own shop pages in JavaScript. Oxygen is the hosting service for them.",
+   "how": "Oxygen is based on workerd, the open source engine of Cloudflare Workers.",
+   "icon": "cloud",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "webhooks",
+     "why": "reads the shop data"
+    }
+   ],
+   "status": {
+    "url": "https://www.shopifystatus.com/api/v2/summary.json",
+    "format": "json",
+    "cors": true,
+    "covers": "Shopify, with a component for Oxygen"
+   },
+   "refs": [
+    24
+   ]
+  },
+  {
+   "id": "commerce-protocol",
+   "name": "Universal Commerce Protocol",
+   "layer": "platform",
+   "what": "An open standard that lets an AI agent talk to any shop. Shopify wrote it together with Google.",
+   "how": "The shop publishes a file with the functions that it supports. The agent compares it with its own list, and both use what they share.",
+   "icon": "robot",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "checkout",
+     "why": "pays through it"
+    },
+    {
+     "to": "catalog",
+     "why": "finds products"
+    }
+   ],
+   "status": null,
+   "refs": [
+    22,
+    23
+   ]
+  },
+  {
+   "id": "river-agent",
+   "name": "River and the World repository",
+   "layer": "platform",
+   "what": "World is the one repository that holds the code of Shopify. River is an AI agent in the company Slack that works on this code.",
+   "how": "Nix builds the same environment for people, tests and production. River takes requests only in public channels, so others can learn from them.",
+   "check": {
+    "kind": "claim",
+    "text": "Shopify counts the share of its code changes itself. We know of no independent check."
+   },
+   "icon": "chat",
+   "size": {
+    "value": 12.5,
+    "unit": "percent",
+    "measure": "Share of merged code changes that River helped to write; the post says one in eight",
+    "asOf": "2026-05",
+    "basis": "estimate",
+    "ref": 21
+   },
+   "more": [
+    {
+     "value": 1241,
+     "unit": "repositories",
+     "measure": "Public repositories on GitHub",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 29
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    21,
+    29
+   ]
+  },
+  {
+   "id": "mysql-pods",
+   "name": "MySQL in pods",
+   "layer": "data",
+   "what": "The main databases. Since 2016, groups of shops live in separate sets of databases that Shopify calls pods.",
+   "how": "To hold an item during payment, MySQL has one row for each unit in stock. A waiting buyer skips locked rows and takes the next one. The Shop app uses Vitess, which splits MySQL over many machines.",
+   "check": {
+    "kind": "claim",
+    "text": "Shopify published these numbers itself. We know of no independent measurement."
+   },
+   "icon": "database",
+   "size": {
+    "value": 71200000,
+    "unit": "queries/second",
+    "measure": "Peak of the MySQL databases",
+    "asOf": "2026-11, Black Friday weekend",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 20800000000000,
+     "unit": "queries",
+     "measure": "Database queries over the weekend",
+     "asOf": "2026-11, Black Friday weekend",
+     "basis": "reported",
+     "ref": 7
+    },
+    {
+     "value": 1000,
+     "unit": "rows",
+     "measure": "Largest number of stock rows for one item in one place",
+     "asOf": "2026-05",
+     "basis": "reported",
+     "ref": 13
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "kafka",
+     "why": "sends each change"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    12,
+    13,
+    15
+   ]
+  },
+  {
+   "id": "kafka",
+   "name": "Kafka change stream",
+   "layer": "data",
+   "what": "Kafka is a log that many programs can write to and read from. Each change in the databases goes into it.",
+   "how": "Debezium reads the change log of MySQL. The analysis systems then get new data in seconds, without a load on the shop databases.",
+   "check": {
+    "kind": "claim",
+    "text": "Shopify published these numbers itself, and they are from 2020 and 2021. We know of no independent check."
+   },
+   "icon": "queue",
+   "size": {
+    "value": 400,
+    "unit": "TB",
+    "measure": "Change data in Kafka, more than",
+    "asOf": "2021-03",
+    "basis": "reported",
+    "ref": 14
+   },
+   "more": [
+    {
+     "value": 65000,
+     "unit": "records/second",
+     "measure": "Average change records over the Black Friday weekend, about",
+     "asOf": "2020-11",
+     "basis": "reported",
+     "ref": 14
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "observe",
+     "why": "also buffers its data"
+    }
+   ],
+   "status": null,
+   "refs": [
+    14,
+    9
+   ]
+  },
+  {
+   "id": "observe",
+   "name": "Observe on ClickHouse",
+   "layer": "data",
+   "what": "Observe is the monitoring system of Shopify. It keeps metrics, logs, traces and errors in the open source database ClickHouse.",
+   "how": "Kafka holds the data first, and then large blocks go into the database. An operator program for Kubernetes manages about 20 separate installations.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers come from Shopify and from the supplier ClickHouse. We know of no independent measurement."
+   },
+   "icon": "chart",
+   "size": {
+    "value": 305,
+    "unit": "GB/second",
+    "measure": "Logs, traces and errors taken in, about",
+    "asOf": "2026-11, Black Friday weekend",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 100000000,
+     "unit": "events/second",
+     "measure": "Peak of the year before, about",
+     "asOf": "2025-11",
+     "basis": "reported",
+     "ref": 11
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "kubernetes",
+     "why": "watches the programs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    11,
+    7
+   ]
+  },
+  {
+   "id": "search-engine",
+   "name": "Own search engine",
+   "layer": "data",
+   "what": "A product search engine in C++ that Shopify built. It says that standard engines did not fit its size.",
+   "how": "Data scientists write ranking rules in RankFlow, a language that looks like Python. Shopify says that the rules then run at the speed of C++.",
+   "check": {
+    "kind": "claim",
+    "text": "Shopify compares its engine with others itself. We know of no independent test."
+   },
+   "icon": "search",
+   "size": {
+    "value": 19200,
+    "unit": "queries/second",
+    "measure": "Average load",
+    "asOf": "2026-11, Black Friday weekend",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "discovery-model",
+     "why": "gets candidates from it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    16,
+    7
+   ]
+  },
+  {
+   "id": "catalog",
+   "name": "Product catalog",
+   "layer": "data",
+   "what": "One list of the products of millions of shops. AI chats and the Shop app search in it.",
+   "how": "The same product often has a different name in each shop. Small models compare text and pictures first, and larger models on GPUs check the difficult pairs.",
+   "check": {
+    "kind": "claim",
+    "text": "Shopify counts the products itself. We know of no independent count."
+   },
+   "icon": "cart",
+   "size": {
+    "value": 1000000000,
+    "unit": "products",
+    "measure": "Products in the catalog, more than",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "inference-gpus",
+     "why": "compares products"
+    }
+   ],
+   "status": null,
+   "refs": [
+    17,
+    8
+   ]
+  },
+  {
+   "id": "discovery-model",
+   "name": "Discovery model",
+   "layer": "data",
+   "what": "An AI model that suggests products for a search or for the home page of the Shop app. It starts from the open model LFM2-2.6B of Liquid AI.",
+   "how": "Each product has a code of three parts. The model writes the codes of products that fit the buyer.",
+   "check": {
+    "kind": "claim",
+    "text": "Shopify reports the result of its own live test. We know of no independent check."
+   },
+   "icon": "model",
+   "size": {
+    "value": 2600000000,
+    "unit": "parameters",
+    "measure": "Size of the base model, read from its name",
+    "asOf": "2026-11",
+    "basis": "estimate",
+    "ref": 18
+   },
+   "more": [
+    {
+     "value": 7.95,
+     "unit": "percent",
+     "measure": "More orders from the home page of the Shop app in a live test",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 18
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "inference-gpus",
+     "why": "runs on them"
+    },
+    {
+     "to": "training-gpus",
+     "why": "learns on GPUs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    18
+   ]
+  },
+  {
+   "id": "subscriptions",
+   "name": "Shop subscriptions",
+   "layer": "product",
+   "what": "Merchants pay each month for an online shop with admin pages, themes and reports. Large companies use the Plus plan.",
+   "how": "Millions of merchants in more than 175 countries use it. 44 percent of them are in the United States.",
+   "check": {
+    "kind": "claim",
+    "text": "Shopify counts its merchants itself. Wikipedia also gives more than five million customers, but with a report of Shopify as its source."
+   },
+   "icon": "store",
+   "size": {
+    "value": 2752000000,
+    "unit": "USD/year",
+    "measure": "Revenue from subscriptions",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 378441000000,
+     "unit": "USD/year",
+     "measure": "Value of all orders through the platform",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "storefront-renderer",
+     "why": "shows the shop"
+    },
+    {
+     "to": "rails-core",
+     "why": "runs the shop"
+    }
+   ],
+   "status": {
+    "url": "https://www.shopifystatus.com/api/v2/summary.json",
+    "format": "json",
+    "cors": true,
+    "covers": "Shopify, with a component for the admin pages"
+   },
+   "refs": [
+    3,
+    32
+   ]
+  },
+  {
+   "id": "payments",
+   "name": "Shopify Payments",
+   "layer": "product",
+   "what": "A payment service inside the platform. Shopify takes a fee for each payment, and this is a large part of its revenue.",
+   "how": "Stripe and PayPal supply the technology behind it.",
+   "icon": "lock",
+   "size": {
+    "value": 248100000000,
+    "unit": "USD/year",
+    "measure": "Order value paid through Shopify Payments",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 8804000000,
+     "unit": "USD/year",
+     "measure": "Revenue from merchant solutions, which include payments",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "checkout",
+     "why": "settles the payment"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "checkout",
+   "name": "Checkout and Shop Pay",
+   "layer": "product",
+   "what": "The pages where a buyer pays. Shop Pay remembers the address and the card of a buyer for all shops.",
+   "how": "Stock is held for some minutes while the payment runs, so that two buyers cannot get the last item.",
+   "check": {
+    "kind": "claim",
+    "text": "Shopify counts this itself and changed the method in 2026. With the new method, it gives 39% for the same weekend of 2025."
+   },
+   "icon": "cart",
+   "size": {
+    "value": 46,
+    "unit": "percent",
+    "measure": "Share of online orders that used Shop Pay",
+    "asOf": "2026-11, Black Friday weekend",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [
+    {
+     "value": 6800000,
+     "unit": "USD/minute",
+     "measure": "Peak of sales",
+     "asOf": "2026-11, Black Friday weekend",
+     "basis": "reported",
+     "ref": 8
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "mysql-pods",
+     "why": "reserves the stock"
+    }
+   ],
+   "status": {
+    "url": "https://www.shopifystatus.com/api/v2/summary.json",
+    "format": "json",
+    "cors": true,
+    "covers": "Shopify, with a component for checkout"
+   },
+   "refs": [
+    8,
+    13,
+    28
+   ]
+  },
+  {
+   "id": "app-store",
+   "name": "App store",
+   "layer": "product",
+   "what": "Other companies write apps for Shopify shops, for example for shipping, email or reviews.",
+   "how": "An app uses the API, or it brings a function that runs inside Shopify.",
+   "icon": "container",
+   "size": {
+    "value": 21000,
+    "unit": "apps",
+    "measure": "Apps in the store, more than",
+    "asOf": "2025-12-31",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "functions",
+     "why": "some apps use them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "sidekick",
+   "name": "Sidekick assistant",
+   "layer": "product",
+   "what": "An AI assistant for merchants. It answers questions such as which products are almost sold out.",
+   "how": "A large bought model plans the work. Smaller open models, trained by Shopify, do single tasks. For database questions, it uses NVIDIA Nemotron 3.5 Lightning.",
+   "check": {
+    "kind": "claim",
+    "text": "Shopify compares two models in its own test. We know of no independent check of the time or the cost."
+   },
+   "icon": "chat",
+   "size": {
+    "value": 0.87,
+    "unit": "seconds",
+    "measure": "Median response time of the small model for data questions; the large model needed 6.5 seconds",
+    "asOf": "2026-10",
+    "basis": "reported",
+    "ref": 19
+   },
+   "more": [
+    {
+     "value": 90,
+     "unit": "percent",
+     "measure": "Lower running cost of the small model, about",
+     "asOf": "2026-10",
+     "basis": "reported",
+     "ref": 19
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "inference-gpus",
+     "why": "runs small models"
+    },
+    {
+     "to": "training-gpus",
+     "why": "trains small models"
+    }
+   ],
+   "status": null,
+   "refs": [
+    19
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "alphabet",
+   "kind": "runs-on",
+   "what": "Google Cloud hosts most of the platform; Google also delivers pages",
+   "asOf": "2026",
+   "ref": 5
+  },
+  {
+   "to": "alphabet",
+   "kind": "builds-with",
+   "what": "Universal Commerce Protocol for AI agents",
+   "asOf": "2026-01",
+   "ref": 23
+  },
+  {
+   "to": "Cloudflare",
+   "kind": "runs-on",
+   "what": "One of the two delivery networks",
+   "asOf": "2026-11",
+   "ref": 7
+  },
+  {
+   "to": "nvidia",
+   "kind": "builds-with",
+   "what": "Nemotron models, training software and GPUs for Sidekick",
+   "asOf": "2026-10",
+   "ref": 19
+  },
+  {
+   "to": "Nebius",
+   "kind": "runs-on",
+   "what": "Cloud with H200 GPUs for training",
+   "asOf": "2026-01",
+   "ref": 20
+  },
+  {
+   "to": "Stripe",
+   "kind": "buys",
+   "what": "Technology for Shopify Payments",
+   "asOf": "2025",
+   "ref": 3
+  },
+  {
+   "to": "PayPal",
+   "kind": "buys",
+   "what": "Technology for Shopify Payments",
+   "asOf": "2025",
+   "ref": 3
+  },
+  {
+   "to": "microsoft",
+   "kind": "builds-with",
+   "what": "Shopify merchants sell inside Copilot",
+   "asOf": "2026-01",
+   "ref": 23
+  },
+  {
+   "to": "salesforce",
+   "kind": "buys",
+   "what": "The AI agent River works in the company Slack",
+   "asOf": "2026-05",
+   "ref": 21
+  },
+  {
+   "to": "Liquid AI",
+   "kind": "builds-with",
+   "what": "Base model for product discovery",
+   "asOf": "2026-11",
+   "ref": 18
+  },
+  {
+   "to": "ClickHouse",
+   "kind": "builds-with",
+   "what": "Open source database for monitoring",
+   "asOf": "2026-08",
+   "ref": 11
+  },
+  {
+   "to": "Flexport",
+   "kind": "builds-with",
+   "what": "Bought the logistics business; Shopify gets a share of the revenue from orders",
+   "asOf": "2025",
+   "ref": 3
+  },
+  {
+   "to": "BHE Canada",
+   "kind": "buys",
+   "what": "Wind power from Alberta",
+   "asOf": "2022-03",
+   "ref": 6
+  }
+ ],
+ "gaps": [
+  "Shopify does not publish its electricity use. The climate report gives the energy of the offices, with fuel and electricity in one number. The electricity here is our estimate for the offices only.",
+  "The climate report leaves out the emissions of the cloud, where nearly all of the computing happens.",
+  "The annual report says that the company owns no land or buildings, but it does not give the rented floor area.",
+  "The number of GPUs and the size of the contract with Google are not public.",
+  "The figures for Kafka are from 2020 and 2021. The peak figures for November 2026 come from one busy weekend and not from a normal day.",
+  "Shopify gives no reason for the change of the head office address from Ottawa to Las Vegas in 2026."
+ ],
+ "refs": [
+  {
+   "title": "8488 Rozita Lee Avenue, way 1221586033",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/1221586033",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the head office building",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Investor FAQs",
+   "publisher": "Shopify",
+   "url": "https://www.shopify.com/investors/investor-faqs",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Address of the principal executive office",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Company facts from 10-K and 10-Q filings, CIK 0001594805",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001594805.json",
+   "kind": "filing",
+   "date": "2026-11",
+   "supports": "Exact totals for 2025: revenue, property, capital spending and research",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Form 10-K for 2025 (copy)",
+   "publisher": "Shopify, copy at ChatNetZero",
+   "url": "https://chatnetzero.ai/pdf/Shopify_10-K_2025.pdf",
+   "kind": "filing",
+   "date": "2026-02",
+   "supports": "Employees, revenue by type, sales volume, Google Cloud, payment suppliers, property and purchase obligations",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Climate Report 2025",
+   "publisher": "Shopify",
+   "url": "https://shopify-assets.shopifycdn.com/static/sustainability/climate-report/Shopify-2025-Climate-Report.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Energy of offices and home offices in 2025, and what the figures leave out",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Shopify Climate",
+   "publisher": "Shopify",
+   "url": "https://www.shopify.com/climate",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Platform runs primarily on Google Cloud; carbon removal",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Powering all North American home offices with wind energy",
+   "publisher": "Shopify",
+   "url": "https://www.shopify.com/news/hold-onto-your-hats-things-are-about-to-get-windy-at-shopify-we-re-powering-all-north-american-home-offices-with-wind-energy",
+   "kind": "press",
+   "date": "2022-03",
+   "supports": "Wind power contract: 30,000 MWh a year from Rattlesnake Ridge",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Inside Shopify's BFCM war room",
+   "publisher": "Shopify Engineering",
+   "url": "https://shopify.engineering/bfcm-war-room",
+   "kind": "blog",
+   "date": "2026-12-04",
+   "supports": "Peak load, processor cores, memory, databases, the two delivery networks and jobs in November 2026",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Shopify merchants power $18.1 billion in sales over Black Friday Cyber Monday",
+   "publisher": "Shopify",
+   "url": "https://www.shopify.com/news/bfcm-data-2026",
+   "kind": "press",
+   "date": "2026-12-01",
+   "supports": "Sales, share of Shop Pay and data volume of the weekend",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "How we prepare Shopify for BFCM",
+   "publisher": "Shopify Engineering",
+   "url": "https://shopify.engineering/bfcm-readiness-2025",
+   "kind": "blog",
+   "date": "2025-11-20",
+   "supports": "Load tests, Google Cloud regions, coordination with YouTube",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Shopify's 90-day Storefront Renderer rewrite in Rust",
+   "publisher": "Shopify Engineering",
+   "url": "https://shopify.engineering/rust",
+   "kind": "blog",
+   "date": "2026-12-08",
+   "supports": "Storefront renderer in Rust, Envoy routing and results",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Shopify powers observability for global-scale commerce with ClickHouse",
+   "publisher": "ClickHouse",
+   "url": "https://clickhouse.com/blog/shopify-observability-at-global-scale",
+   "kind": "blog",
+   "date": "2026-08-20",
+   "supports": "Number of Kubernetes clusters and pods; the Observe platform",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "A Pods Architecture To Allow Shopify To Scale",
+   "publisher": "Shopify Engineering",
+   "url": "https://shopify.engineering/a-pods-architecture-to-allow-shopify-to-scale",
+   "kind": "blog",
+   "date": "2018-03-02",
+   "supports": "How shops are split over isolated sets of databases",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "We replaced Redis with MySQL for inventory reservations",
+   "publisher": "Shopify Engineering",
+   "url": "https://shopify.engineering/scaling-inventory-reservations",
+   "kind": "blog",
+   "date": "2026-05-12",
+   "supports": "How a checkout reserves stock in MySQL",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Capturing Every Change From Shopify's Sharded Monolith",
+   "publisher": "Shopify Engineering",
+   "url": "https://shopify.engineering/capturing-every-change-shopify-sharded-monolith",
+   "kind": "blog",
+   "date": "2021-03-12",
+   "supports": "Kafka and Debezium, with the volumes of 2020 and 2021",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Horizontally scaling the Rails backend of Shop app with Vitess",
+   "publisher": "Shopify Engineering",
+   "url": "https://shopify.engineering/horizontally-scaling-the-rails-backend-of-shop-app-with-vitess",
+   "kind": "blog",
+   "date": "2024-01-17",
+   "supports": "Shop app on Vitess",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Building world-class product search at Shopify",
+   "publisher": "Shopify Engineering",
+   "url": "https://shopify.engineering/world-class-product-search",
+   "kind": "blog",
+   "date": "2025-11-12",
+   "supports": "Own search engine in C++ and the RankFlow language",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Cross-store product clustering across millions of stores",
+   "publisher": "Shopify Engineering",
+   "url": "https://shopify.engineering/catalog-clustering-part-ii",
+   "kind": "blog",
+   "date": "2026-10-20",
+   "supports": "How the Catalog groups equal products",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Shopify's generative discovery model",
+   "publisher": "Shopify Engineering",
+   "url": "https://shopify.engineering/generative-discovery",
+   "kind": "blog",
+   "date": "2026-11-11",
+   "supports": "Model for search and recommendation, its base model and its GPUs",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "How Shopify turns open models into task experts",
+   "publisher": "Shopify Engineering",
+   "url": "https://shopify.engineering/open-model-task-experts",
+   "kind": "blog",
+   "date": "2026-10-21",
+   "supports": "Sidekick, NVIDIA Nemotron and training on Nebius",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "SkyPilot at Shopify: Multi-cloud GPUs without the pain",
+   "publisher": "Shopify Engineering",
+   "url": "https://shopify.engineering/skypilot",
+   "kind": "blog",
+   "date": "2026-01-26",
+   "supports": "GPU clusters on Nebius and Google Cloud",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Under the River",
+   "publisher": "Shopify Engineering",
+   "url": "https://shopify.engineering/under-the-river",
+   "kind": "blog",
+   "date": "2026-05-28",
+   "supports": "One code repository, Nix and the AI agent River in Slack",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Building the Universal Commerce Protocol",
+   "publisher": "Shopify Engineering",
+   "url": "https://shopify.engineering/ucp",
+   "kind": "blog",
+   "date": "2026-01-11",
+   "supports": "How the protocol for shopping agents works",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "AI commerce at scale",
+   "publisher": "Shopify",
+   "url": "https://www.shopify.com/news/ai-commerce-at-scale",
+   "kind": "press",
+   "date": "2026-01-11",
+   "supports": "Google, Microsoft and ChatGPT as sales channels",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Oxygen runtime",
+   "publisher": "Shopify developer documentation",
+   "url": "https://shopify.dev/docs/storefronts/headless/legacy/hydrogen/deployments/oxygen-runtime",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Oxygen is based on workerd from Cloudflare",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "About Shopify Functions",
+   "publisher": "Shopify developer documentation",
+   "url": "https://shopify.dev/docs/apps/build/functions",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Functions are WebAssembly modules",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "How Shopify Uses WebAssembly Outside of the Browser",
+   "publisher": "Shopify Engineering",
+   "url": "https://shopify.engineering/shopify-webassembly",
+   "kind": "blog",
+   "date": "2020-12-18",
+   "supports": "Why code of app makers runs as WebAssembly",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Shopify Hardware Store",
+   "publisher": "Shopify",
+   "url": "https://hardware.shopify.com/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Devices for shops and their prices",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Shopify status",
+   "publisher": "Shopify",
+   "url": "https://www.shopifystatus.com/",
+   "kind": "status",
+   "date": "2026-12-26",
+   "supports": "Public state of checkout, admin, storefronts, APIs and point of sale",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Shopify organization record",
+   "publisher": "GitHub",
+   "url": "https://api.github.com/orgs/Shopify",
+   "kind": "repository",
+   "date": "2026-12",
+   "supports": "Number of public repositories",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Shopify Grows to 60K SF at 85 10th Avenue",
+   "publisher": "Commercial Observer",
+   "url": "https://commercialobserver.com/2025/04/shopify-expansion-85-10th-avenue/",
+   "kind": "press",
+   "date": "2025-04",
+   "supports": "Floor area of the New York office",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "151 O'Connor Street, way 229791515",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/229791515",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the Ottawa office building",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Shopify",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Shopify",
+   "kind": "encyclopedia",
+   "date": "2026-12",
+   "supports": "Headquarters in Ottawa and more than five million customers",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Core Web Vitals by e-commerce platform, October 2026",
+   "publisher": "HTTP Archive forum",
+   "url": "https://discuss.httparchive.org/t/core-web-vitals-by-e-commerce-platform-october-2026-1-59m-stores-with-the-sql/3201",
+   "kind": "report",
+   "date": "2026-10",
+   "supports": "Share of Shopify stores that pass the speed test on phones, with the method in public",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "eGRID2023 summary tables",
+   "publisher": "U.S. EPA",
+   "url": "https://www.epa.gov/system/files/documents/2025-06/summary_tables_rev2.pdf",
+   "kind": "docs",
+   "date": "2025-06",
+   "supports": "Average emissions of the U.S. power grid: 770.9 pounds of CO2e for each MWh, which is 0.34967 tonnes",
+   "opened": "2026-12-26"
+  }
+ ]
+}

@@ -1,0 +1,1324 @@
+{
+ "id": "intuitive",
+ "name": "Intuitive Surgical",
+ "ticker": "ISRG",
+ "self": [
+  "Intuitive Surgical",
+  "Intuitive Surgical, on Simplify",
+  "Intuitive Surgical, on GitHub"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Intuitive_Surgical",
+ "asOf": "2026-12-26",
+ "hq": {
+  "name": "Intuitive Surgical head office",
+  "city": "Sunnyvale, California",
+  "lat": 37.3729,
+  "lon": -122.0039,
+  "ref": 0,
+  "note": "1020 Kifer Road."
+ },
+ "summary": "Intuitive Surgical makes robots that surgeons move from a console. Hospitals also buy the instruments, the service and the software that learns from operations.",
+ "quirk": {
+  "text": "About every 10 seconds, a surgeon somewhere starts an operation with a da Vinci robot.",
+  "ref": 2
+ },
+ "figures": {
+  "revenue": {
+   "value": 10064700000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": null
+  },
+  "capex": {
+   "value": 539800000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": null
+  },
+  "property-net": {
+   "value": 5342400000,
+   "unit": "USD",
+   "period": "At 2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": null
+  },
+  "research-development": {
+   "value": 1311800000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": null
+  },
+  "employees": {
+   "value": 17021,
+   "unit": "people",
+   "period": "At 2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": "Full-time employees. The filing says approximately 17,021."
+  },
+  "electricity-total": {
+   "value": 99357,
+   "unit": "MWh/year",
+   "period": "2024",
+   "basis": "reported",
+   "ref": 3,
+   "note": "Bought electricity. Own solar panels gave another 2,156 MWh."
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": null
+ },
+ "components": [
+  {
+   "id": "bought-electricity",
+   "name": "Bought electricity",
+   "layer": "energy",
+   "what": "Electricity from suppliers for the plants, offices and laboratories.",
+   "how": "More than half is for the United States. The plant in Mexico uses more than a third.",
+   "icon": "transformer",
+   "size": {
+    "value": 99357,
+    "unit": "MWh/year",
+    "measure": "Bought electricity of the whole company",
+    "asOf": "2024",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 55506,
+     "unit": "MWh/year",
+     "measure": "Part for the United States",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 37479,
+     "unit": "MWh/year",
+     "measure": "Part for Mexico",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "sunnyvale",
+     "why": "feeds this site"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "own-solar",
+   "name": "Own solar power",
+   "layer": "energy",
+   "what": "Solar panels at sites in the United States.",
+   "how": "The company uses this electricity in its own buildings.",
+   "icon": "solar",
+   "size": {
+    "value": 2156,
+    "unit": "MWh/year",
+    "measure": "Electricity from own panels",
+    "asOf": "2024",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 3.1,
+     "unit": "MW",
+     "measure": "Power that the newest Sunnyvale building can make, up to",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "bought-electricity",
+     "why": "lowers the need for it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    2
+   ]
+  },
+  {
+   "id": "fuel",
+   "name": "Fuel",
+   "layer": "energy",
+   "what": "Natural gas for buildings and fuel for company vehicles.",
+   "how": "It is about a sixth of all energy that the company uses.",
+   "icon": "tank",
+   "size": {
+    "value": 20133,
+    "unit": "MWh/year",
+    "measure": "Energy in the fuel",
+    "asOf": "2024",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 121646,
+     "unit": "MWh/year",
+     "measure": "All energy of the company",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    3
+   ]
+  },
+  {
+   "id": "onsite",
+   "name": "OnSite monitoring",
+   "layer": "network",
+   "what": "A service that watches the robots in hospitals over the network. It looks for signs of a problem.",
+   "how": "Engineers can see the state of a robot before and during an operation. Intuitive says that they can often find the cause from far away.",
+   "check": {
+    "kind": "claim",
+    "text": "Intuitive describes the result of the service itself. We know of no independent source."
+   },
+   "icon": "globe",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "da-vinci",
+     "why": "watches these robots"
+    },
+    {
+     "to": "service",
+     "why": "is a part of this business"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    11
+   ]
+  },
+  {
+   "id": "remote-updates",
+   "name": "Software updates by network",
+   "layer": "network",
+   "what": "A feature of da Vinci 5 with the name Network CCM. The hospital gets new software functions over the network.",
+   "how": "Before, more visits by a service engineer could be necessary. The first two functions were a force display and a video replay.",
+   "icon": "cloud",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "robot-computer",
+     "why": "brings new software to it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5
+   ]
+  },
+  {
+   "id": "telepresence",
+   "name": "Telepresence",
+   "layer": "network",
+   "what": "A video link into the operating room. A surgeon who is far away can see the operation and give advice.",
+   "how": "In one case, a surgeon helped a colleague from the gate of an airport.",
+   "icon": "video",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "hub",
+     "why": "sends the video"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "telesurgery",
+   "name": "Telesurgery test",
+   "layer": "network",
+   "what": "A test in July 2025 with two surgeons on two continents. Both could move the same instruments.",
+   "how": "One console was in France, and one was in the United States. The test used a model of tissue, not a patient, and no hospital can buy the technology yet.",
+   "check": {
+    "kind": "claim",
+    "text": "Intuitive reports its own test. It was not the first of its kind: in 2001, surgeons in New York operated on a patient in Strasbourg."
+   },
+   "icon": "satellite",
+   "size": {
+    "value": 4000,
+    "unit": "miles",
+    "measure": "Distance between the surgeons, more than",
+    "asOf": "2025-07",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Strasbourg, France",
+     "lat": 48.58,
+     "lon": 7.75,
+     "kind": "office"
+    },
+    {
+     "name": "Peachtree Corners, Georgia",
+     "lat": 33.97,
+     "lon": -84.22,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "da-vinci",
+     "why": "used two surgeon consoles"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    19
+   ]
+  },
+  {
+   "id": "sunnyvale",
+   "name": "Sunnyvale campus",
+   "layer": "sites",
+   "what": "The head office in California, with research and production of robots and instruments.",
+   "how": "The company owns this space on 128 acres of land.",
+   "icon": "building",
+   "size": {
+    "value": 4100000,
+    "unit": "square feet",
+    "measure": "Owned floor area",
+    "asOf": "2025-12",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 358000,
+     "unit": "square feet",
+     "measure": "Planned building at the edge of Sunnyvale",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 18
+    }
+   ],
+   "places": [
+    {
+     "name": "Sunnyvale, California",
+     "lat": 37.37,
+     "lon": -122.04,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "da-vinci",
+     "why": "builds the robots"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    1,
+    18
+   ]
+  },
+  {
+   "id": "peachtree-corners",
+   "name": "Peachtree Corners campus",
+   "layer": "sites",
+   "what": "The second large campus, near Atlanta. It builds robots and trains surgeons and engineers.",
+   "how": "The company owns this space on 69 acres of land.",
+   "icon": "factory",
+   "size": {
+    "value": 1700000,
+    "unit": "square feet",
+    "measure": "Owned floor area",
+    "asOf": "2025-12",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Peachtree Corners, Georgia",
+     "lat": 33.97,
+     "lon": -84.22,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "da-vinci",
+     "why": "builds the robots"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "mexicali",
+   "name": "Mexicali plant",
+   "layer": "sites",
+   "what": "A large plant in Mexico. It makes most of the instruments and accessories.",
+   "how": "Some of the tools are for one use, and hospitals can clean and use others again.",
+   "icon": "factory",
+   "size": {
+    "value": 37479,
+    "unit": "MWh/year",
+    "measure": "Bought electricity of all sites in Mexico",
+    "asOf": "2024",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Mexicali, Mexico",
+     "lat": 32.64,
+     "lon": -115.47,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "instruments",
+     "why": "makes most of them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "europe-plants",
+   "name": "Camera plants in Europe",
+   "layer": "sites",
+   "what": "Plants in Bulgaria and Germany that make endoscopes. An endoscope is a thin camera that looks into the body.",
+   "how": "The building in Parvomay, Bulgaria, has a LEED Gold certificate for green building.",
+   "icon": "factory",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "Parvomay, Bulgaria",
+     "lat": 42.1,
+     "lon": 25.22,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "endoscope",
+     "why": "make this camera"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "shanghai",
+   "name": "Shanghai plant",
+   "layer": "sites",
+   "what": "A plant of the joint company with Fosun Pharma. It builds da Vinci robots.",
+   "how": "Intuitive owns the larger part of the joint company.",
+   "icon": "factory",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "Shanghai, China",
+     "lat": 31.23,
+     "lon": 121.47,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "da-vinci",
+     "why": "builds the robots"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "da-vinci",
+   "name": "Da Vinci surgical robot",
+   "layer": "hardware",
+   "what": "A robot with four arms that a surgeon moves from a console. It does not operate alone.",
+   "how": "The surgeon looks at a 3D picture and moves two handles. The robot makes the same moves smaller and removes the shaking of the hands.",
+   "icon": "robot",
+   "size": {
+    "value": 11106,
+    "unit": "robots",
+    "measure": "Robots in hospitals, about",
+    "asOf": "2025-12",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 1231,
+     "unit": "robots",
+     "measure": "Part that is da Vinci 5, the newest type",
+     "asOf": "2025-12",
+     "basis": "reported",
+     "ref": 0
+    },
+    {
+     "value": 377,
+     "unit": "robots",
+     "measure": "Part that is da Vinci SP, with one arm",
+     "asOf": "2025-12",
+     "basis": "reported",
+     "ref": 0
+    },
+    {
+     "value": 150,
+     "unit": "changes",
+     "measure": "Design changes in da Vinci 5, more than",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 6
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "instruments",
+     "why": "holds and moves them"
+    },
+    {
+     "to": "robot-computer",
+     "why": "follows its commands"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "robot-computer",
+   "name": "Computers in da Vinci 5",
+   "layer": "hardware",
+   "what": "The computers inside the newest robot. They read the sensors, move the arms and prepare the video.",
+   "how": "NVIDIA helped to design them; press reports name the Blackwell chips.",
+   "check": {
+    "kind": "claim",
+    "text": "Intuitive compares the robot with its own older model. We know of no independent test of the 10,000 times."
+   },
+   "icon": "chip",
+   "size": {
+    "value": 10000,
+    "unit": "times",
+    "measure": "Computing power compared with the older da Vinci Xi, more than",
+    "asOf": "2025-12",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "case-insights",
+     "why": "gives power for new functions"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "force-sensors",
+   "name": "Force sensors",
+   "layer": "hardware",
+   "what": "Sensors at the tip of some da Vinci 5 instruments. They measure how hard the tool pushes or pulls.",
+   "how": "The handles push back, so the surgeon feels the force. A display can show it as well.",
+   "icon": "gear",
+   "size": {
+    "value": 6.5,
+    "unit": "newtons",
+    "measure": "Largest force that the display shows",
+    "asOf": "2025-09",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "da-vinci",
+     "why": "give it a sense of touch"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "endoscope",
+   "name": "3D camera",
+   "layer": "hardware",
+   "what": "A camera with two lenses, one for each eye. The surgeon sees depth inside the body.",
+   "how": "With a dye and laser light, the camera also shows blood vessels. This function is called Firefly.",
+   "icon": "camera",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "da-vinci",
+     "why": "is on one of its arms"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "stapler",
+   "name": "Smart stapler",
+   "layer": "hardware",
+   "what": "An instrument that closes tissue with small staples and then cuts it. It bends like a wrist.",
+   "how": "Software measures while the staples form and changes the process by itself.",
+   "check": {
+    "kind": "claim",
+    "text": "Intuitive gives the number itself. We know of no independent measurement."
+   },
+   "icon": "gear",
+   "size": {
+    "value": 1000,
+    "unit": "measurements/second",
+    "measure": "Measurements while it works, more than",
+    "asOf": "2025-12",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "da-vinci",
+     "why": "works on its arms"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "ion-robot",
+   "name": "Ion lung robot",
+   "layer": "hardware",
+   "what": "A robot that moves a very thin tube deep into the lung. The doctor takes a small sample to look for cancer.",
+   "how": "The tube can bend 180 degrees in all directions.",
+   "icon": "robot",
+   "size": {
+    "value": 995,
+    "unit": "robots",
+    "measure": "Robots in hospitals, about",
+    "asOf": "2025-12",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 144100,
+     "unit": "procedures",
+     "measure": "Biopsies with Ion, about",
+     "asOf": "FY2025",
+     "basis": "reported",
+     "ref": 0
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "shape-fiber",
+     "why": "knows its position from it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    16
+   ]
+  },
+  {
+   "id": "shape-fiber",
+   "name": "Glass fiber that feels shape",
+   "layer": "hardware",
+   "what": "A glass fiber in the wall of the Ion tube. Light in the fiber shows how the tube bends.",
+   "how": "Intuitive says that it measures the full shape hundreds of times each second, and that metal near the patient does not disturb it.",
+   "check": {
+    "kind": "claim",
+    "text": "Intuitive describes its own sensor. We know of no independent measurement of how exact it is."
+   },
+   "icon": "cable",
+   "size": {
+    "value": 3.5,
+    "unit": "mm",
+    "measure": "Outer width of the tube",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 16
+   },
+   "more": [
+    {
+     "value": 2,
+     "unit": "mm",
+     "measure": "Width of the channel for tools",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 16
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    16
+   ]
+  },
+  {
+   "id": "hub",
+   "name": "Intuitive Hub",
+   "layer": "hardware",
+   "what": "A computer in the operating room that records video and connects the room to other people.",
+   "how": "It works near the robot, not in a far data center. It adds marks to the video, so a surgeon finds a step again.",
+   "icon": "server",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "case-insights",
+     "why": "sends video of operations"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    10
+   ]
+  },
+  {
+   "id": "training-gpus",
+   "name": "GPUs for machine learning",
+   "layer": "hardware",
+   "what": "Graphics processors that train machine learning models. A job post names the types B200, L40S, A6000 and V100.",
+   "how": "Engineers check each machine, its drivers and its connections. The company does not tell the number.",
+   "icon": "rack",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "ml-cluster",
+     "why": "are the machines of this cluster"
+    }
+   ],
+   "status": null,
+   "refs": [
+    8
+   ]
+  },
+  {
+   "id": "ml-cluster",
+   "name": "Machine learning cluster",
+   "layer": "platform",
+   "what": "A Kubernetes cluster where teams train their models. Kubernetes starts programs on many computers and keeps them running.",
+   "how": "The job post also names Metaflow, a tool that puts the steps of a training in order.",
+   "icon": "container",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "surgvu",
+     "why": "can use data like this"
+    }
+   ],
+   "status": null,
+   "refs": [
+    8
+   ]
+  },
+  {
+   "id": "case-insights",
+   "name": "Case Insights",
+   "layer": "platform",
+   "what": "Software that looks at an operation after it is done. It joins the video with data on how the instruments moved.",
+   "how": "Machine learning finds the steps of the operation. The surgeon can go to one step and compare it with earlier operations.",
+   "icon": "chart",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "surgery-data",
+     "why": "reads this data"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    4,
+    12
+   ]
+  },
+  {
+   "id": "simnow",
+   "name": "SimNow simulator",
+   "layer": "platform",
+   "what": "A practice program with 3D scenes that follow the laws of physics. Surgeons use the real console, but there is no patient.",
+   "how": "It is connected to the cloud, so new exercises and results move over the network.",
+   "icon": "game",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "da-vinci",
+     "why": "trains surgeons for it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    12
+   ]
+  },
+  {
+   "id": "digital-twins",
+   "name": "Digital operating rooms",
+   "layer": "platform",
+   "what": "Copies of operating rooms in a computer. AI models can practice there without risk to a person.",
+   "how": "Intuitive builds them with NVIDIA Omniverse and Isaac for Healthcare.",
+   "icon": "model",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "training-gpus",
+     "why": "can use such processors"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4
+   ]
+  },
+  {
+   "id": "organ-models",
+   "name": "3D models of organs",
+   "layer": "platform",
+   "what": "Software makes a 3D model of an organ from the scans of a patient. Surgeons use it for a kidney, prostate, lung or rectum.",
+   "how": "Machine learning finds the edges of the organ. The surgeon can plan the operation and look at the model during it.",
+   "icon": "model",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "da-vinci",
+     "why": "help to plan its operations"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "business-data",
+   "name": "Business software",
+   "layer": "platform",
+   "what": "SAP S/4HANA keeps orders, purchases and money. Snowflake stores data for reports, and ThoughtSpot shows them.",
+   "how": "Employees can ask a question about numbers in normal language and get an answer from AI.",
+   "icon": "database",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "instruments-sales",
+     "why": "keeps records of sales"
+    }
+   ],
+   "status": null,
+   "refs": [
+    14,
+    13
+   ]
+  },
+  {
+   "id": "surgery-data",
+   "name": "Data from operations",
+   "layer": "data",
+   "what": "Video, movements and machine data from hospitals that share them with Intuitive.",
+   "how": "The company uses the data to improve training and to make its robots better.",
+   "check": {
+    "kind": "claim",
+    "text": "Intuitive counts the operations itself. We know of no independent source."
+   },
+   "icon": "database",
+   "size": {
+    "value": 1000,
+    "unit": "operations/day",
+    "measure": "Operations that send data, more than",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "surgvu",
+   "name": "SurgVU video data set",
+   "layer": "data",
+   "what": "A public set of videos from training of surgeons on pig tissue. Researchers use it to teach computers to see tools and steps.",
+   "how": "Anybody can download it. The files are in Google Cloud Storage.",
+   "icon": "video",
+   "size": {
+    "value": 840,
+    "unit": "hours",
+    "measure": "Length of the videos, about",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 9
+   },
+   "more": [
+    {
+     "value": 155,
+     "unit": "sessions",
+     "measure": "Training sessions in the set",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 9
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "surgery-data",
+     "why": "is a public example of such data"
+    }
+   ],
+   "status": null,
+   "refs": [
+    9
+   ]
+  },
+  {
+   "id": "instruments",
+   "name": "Instruments with a chip",
+   "layer": "product",
+   "what": "Small tools such as scissors, needle holders and clamps. The robot arm holds and moves them.",
+   "how": "A memory chip in each tool works with the robot. After a fixed number of operations, the chip blocks the tool, and the hospital needs a new one.",
+   "icon": "gear",
+   "size": {
+    "value": 3153000,
+    "unit": "operations/year",
+    "measure": "Operations with da Vinci robots, about",
+    "asOf": "FY2025",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "instruments-sales",
+     "why": "bring this money"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "instruments-sales",
+   "name": "Sales of instruments",
+   "layer": "product",
+   "what": "Hospitals buy new instruments for each operation. This is the largest part of the revenue.",
+   "how": null,
+   "icon": "cart",
+   "size": {
+    "value": 6018900000,
+    "unit": "USD/year",
+    "measure": "Revenue from instruments and accessories",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 2473700000,
+     "unit": "USD/year",
+     "measure": "Revenue from robots, sold or rented",
+     "asOf": "FY2025, ended 2025-12-31",
+     "basis": "reported",
+     "ref": 0
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    0
+   ]
+  },
+  {
+   "id": "service",
+   "name": "Service and support",
+   "layer": "product",
+   "what": "Hospitals pay a yearly price for repair, maintenance and help. The help line works day and night.",
+   "how": "Engineers in the United States, Canada, Europe and Asia visit the hospitals.",
+   "icon": "phone",
+   "size": {
+    "value": 1572100000,
+    "unit": "USD/year",
+    "measure": "Revenue from service",
+    "asOf": "FY2025, ended 2025-12-31",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "da-vinci",
+     "why": "keeps the robots ready"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "nvidia",
+   "kind": "builds-with",
+   "what": "Computers in da Vinci 5 and digital operating rooms",
+   "asOf": "2026-03",
+   "ref": 4
+  },
+  {
+   "to": "alphabet",
+   "kind": "runs-on",
+   "what": "Google Cloud Storage for the public video data set",
+   "asOf": "2025",
+   "ref": 9
+  },
+  {
+   "to": "salesforce",
+   "kind": "buys",
+   "what": "Sales Cloud and Marketing Cloud",
+   "asOf": "2018-03",
+   "ref": 15
+  },
+  {
+   "to": "Snowflake",
+   "kind": "runs-on",
+   "what": "Data for reports and for questions in normal language",
+   "asOf": "2026-06",
+   "ref": 13
+  },
+  {
+   "to": "ThoughtSpot",
+   "kind": "buys",
+   "what": "Software that answers questions about business numbers",
+   "asOf": "2026-06",
+   "ref": 13
+  },
+  {
+   "to": "SAP",
+   "kind": "runs-on",
+   "what": "S/4HANA for orders, purchases and money",
+   "asOf": "undated",
+   "ref": 14
+  },
+  {
+   "to": "Baxter",
+   "kind": "builds-with",
+   "what": "An operating table from Hillrom that moves together with the robot",
+   "asOf": "2026-02",
+   "ref": 0
+  },
+  {
+   "to": "Fosun Pharma",
+   "kind": "builds-with",
+   "what": "Joint company that builds and sells robots in China",
+   "asOf": "2026-02",
+   "ref": 0
+  },
+  {
+   "to": "Johns Hopkins University",
+   "kind": "builds-with",
+   "what": "Research kit made from old da Vinci robots, in use at more than 40 institutions",
+   "asOf": "2025",
+   "ref": 17
+  },
+  {
+   "to": "CHRISTUS Health",
+   "kind": "supplies",
+   "what": "Da Vinci 5 robots and Telepresence",
+   "asOf": "2026-03",
+   "ref": 4
+  }
+ ],
+ "refs": [
+  {
+   "title": "2025 Annual Report, Form 10-K",
+   "publisher": "Intuitive Surgical",
+   "url": "https://isrg.intuitive.com/static-files/f684d492-5169-48b5-9723-8ebcaa05c098",
+   "kind": "filing",
+   "date": "2026-02",
+   "supports": "Address of the head office, money figures, employees, sites, robots, instruments and services",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Intuitive Surgical building (way 211483901)",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/211483901",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the head office building",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "2025 Corporate Impact Report",
+   "publisher": "Intuitive Surgical",
+   "url": "https://www.intuitive.com/en-us/-/media/ISI/Intuitive/Pdf/2025-Intuitive-Corporate-Impact-Report.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Number of operations, data from operations, trained surgeons and buildings",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "CDP Corporate Questionnaire 2025",
+   "publisher": "Intuitive Surgical",
+   "url": "https://www.intuitive.com/en-us/-/media/ISI/Intuitive/Pdf/Intuitive-Surgical-Inc-CDP-Corporate-Questionnaire-2025.pdf",
+   "kind": "report",
+   "date": "2025",
+   "supports": "Electricity, fuel and own solar power in 2024, with numbers for each country",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "What the computing leap of da Vinci 5 looks like",
+   "publisher": "R&D World",
+   "url": "https://www.rdworldonline.com/a-surgeon-and-intuitive-exec-explain-what-da-vinci-5s-10000x-computing-leap-actually-looks-like-inside-and-outside-the-or/",
+   "kind": "press",
+   "date": "2026-03",
+   "supports": "Work with NVIDIA, digital twins and help from a distance",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Intuitive introduces real-time surgical insights for da Vinci 5",
+   "publisher": "Intuitive Surgical",
+   "url": "https://www.globenewswire.com/news-release/2025/09/12/3149243/7637/en/intuitive-introduces-real-time-surgical-insights-for-da-vinci-5.html",
+   "kind": "press",
+   "date": "2025-09",
+   "supports": "Force Gauge, video replay and software updates over the network",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Design changes in da Vinci 5",
+   "publisher": "Medical Design and Outsourcing",
+   "url": "https://www.medicaldesignandoutsourcing.com/intuitive-da-vinci-5-design-changes-force-feedback-haptic/",
+   "kind": "press",
+   "date": "2024",
+   "supports": "Number of design changes and the force sensors",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Intuitive demonstrates telesurgery capabilities",
+   "publisher": "Intuitive Surgical",
+   "url": "https://isrg.intuitive.com/news-releases/news-release-details/intuitive-demonstrates-telesurgery-capabilities",
+   "kind": "press",
+   "date": "2025-07",
+   "supports": "Test between Strasbourg and Peachtree Corners",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Senior MLOps Engineer",
+   "publisher": "Intuitive Surgical, on Simplify",
+   "url": "https://simplify.jobs/p/d480e31c-9f40-46dd-a951-e3175816fc0e/Senior-MLOps-Engineer",
+   "kind": "docs",
+   "date": "2026-08",
+   "supports": "Kubernetes cluster and GPU types for machine learning",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "SurgVU data set",
+   "publisher": "Intuitive Surgical, on GitHub",
+   "url": "https://github.com/isi-challenges/surgVU-dataset",
+   "kind": "repository",
+   "date": "2025",
+   "supports": "Content and storage of the public video data set",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Intuitive Hub",
+   "publisher": "Intuitive Surgical",
+   "url": "https://www.intuitive.com/en-gb/products-and-services/intuitive-hub",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "How the Hub records and shares video",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Integrated intelligence",
+   "publisher": "Intuitive Surgical",
+   "url": "https://www.intuitive.com/en-us/about-us/newsroom/integrated-intelligence",
+   "kind": "blog",
+   "date": "2026",
+   "supports": "How OnSite watches the robots",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "My Intuitive+",
+   "publisher": "Intuitive Surgical",
+   "url": "https://www.intuitive.com/en-us/digital-solutions/my-intuitive/my-intuitive-plus",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Case Insights, Telepresence and SimNow for surgeons",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Snowflake Summit 2026 sessions",
+   "publisher": "ThoughtSpot",
+   "url": "https://go.thoughtspot.com/snowflake-summit-2026",
+   "kind": "docs",
+   "date": "2026-06",
+   "supports": "Use of Snowflake and ThoughtSpot at Intuitive",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Migration of Intuitive Surgical to SAP S/4HANA",
+   "publisher": "Prolifics Testing",
+   "url": "https://www.prolifics-testing.com/case-studies/test-automation/intuitive-surgical-s-seamless-migration-to-sap-s-4hana-with-prolifics-testing",
+   "kind": "blog",
+   "date": "2026",
+   "supports": "Parts of the business that run on SAP",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Questions to the Salesforce team of Intuitive Surgical",
+   "publisher": "Salesforce",
+   "url": "https://www.salesforce.com/news/stories/qa-chris-hoster-head-of-intuitive-surgicals-center-of-excellence-on-healthcare-innovation/",
+   "kind": "press",
+   "date": "2018-03",
+   "supports": "Use of Sales Cloud and Marketing Cloud",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Ion shape sensing",
+   "publisher": "Intuitive Surgical",
+   "url": "https://www.intuitive.com/en-us/products-and-services/ion/shape-sensing",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "How the glass fiber measures the shape of the tube",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "dVRK-Si: the next generation da Vinci Research Kit",
+   "publisher": "Johns Hopkins University",
+   "url": "https://dvrk.readthedocs.io/main/_downloads/9683617c64441c859ce00aa9adc0c6d1/xu-wu-deguet-kazanzides-dVRK-Si-ISMR-2025.pdf",
+   "kind": "paper",
+   "date": "2025",
+   "supports": "Research kit from old da Vinci robots",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Intuitive changes its development in Sunnyvale",
+   "publisher": "Silicon Valley Voice",
+   "url": "https://www.svvoice.com/surgical-robotics-manufacturer-alters-massive-development-sunnyvale-city-council-rejoices/",
+   "kind": "press",
+   "date": "2024",
+   "supports": "Plan of a new building in Sunnyvale",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Lindbergh operation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lindbergh_operation",
+   "kind": "encyclopedia",
+   "date": "2026-12",
+   "supports": "Operation of 2001 on a patient in Strasbourg by surgeons in New York",
+   "opened": "2026-12-26"
+  }
+ ],
+ "gaps": [
+  "Intuitive does not tell which cloud holds the data from operations, or where its data centers are.",
+  "The types of GPUs come from a job post, and the number of GPUs is not public.",
+  "The annual report gives the floor area for the United States only, so there is no total for the world.",
+  "The newest numbers for electricity are from 2024.",
+  "The page about Salesforce is from 2018, so the use can be different today.",
+  "OpenStreetMap shows no house number on the head office building, so the position comes from the building with the company name."
+ ]
+}

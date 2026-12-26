@@ -1,0 +1,1163 @@
+{
+ "group": "hardware",
+ "asOf": "2026-12-26",
+ "items": [
+  {
+   "id": "network-switch",
+   "name": "Network switch",
+   "group": "wired",
+   "generation": 5,
+   "from": 1990,
+   "to": null,
+   "family": "network",
+   "medium": "none",
+   "what": "A box that joins the computers of one local network. It sends each frame only to the port that leads to the right computer.",
+   "how": "Every frame carries the address of its sender and of its receiver. The switch reads the sender address and notes the port in a table. When a frame for that address arrives, it goes out on that one port. If the address is not in the table yet, the frame goes to all ports. So many pairs of computers can talk at the same time.",
+   "specs": {
+    "bitrate": {
+     "value": 30000000,
+     "counts": "the whole switch, Kalpana EPS-700, all ports together",
+     "year": 1990
+    },
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Delay of the first model, 1990",
+      "value": 40,
+      "unit": "microseconds"
+     },
+     {
+      "name": "Ports of the first model",
+      "value": 7,
+      "unit": "ports"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The first maker of Ethernet switches had the name of a person. A founder of Kalpana named the company after his wife. The word means \"imagination\" in Sanskrit.",
+     "ref": 0
+    },
+    {
+     "text": "A network of bridges or switches with a loop needs a rule that turns some links off. Radia Perlman found the rule in one night and finished the specification on a Tuesday. Her manager was on vacation, so she used the rest of the week to write a poem about it.",
+     "ref": 2
+    }
+   ],
+   "links": {
+    "earlier": [
+     "ethernet"
+    ],
+    "later": [],
+    "instead": [
+     "router"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "twisted-pair-ethernet",
+     "fiber-ethernet",
+     "internet-exchange",
+     "hyperscale-hall"
+    ]
+   },
+   "places": [
+    {
+     "name": "Sunnyvale, California",
+     "lat": 37.37,
+     "lon": -122.04,
+     "why": "Kalpana made the first Ethernet switch with many ports here."
+    }
+   ],
+   "look": "A flat metal box as wide as a rack with two rows of sockets. The lid is half open and shows one large chip. Four small computers are connected, and the path between two of them glows.",
+   "refs": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "wafer-fab",
+   "name": "Chip factory",
+   "group": "computing",
+   "generation": 3,
+   "from": 1962,
+   "to": null,
+   "family": "site",
+   "medium": "none",
+   "what": "A factory that makes chips on round plates of silicon. Filters clean the air all the time, because one speck of dust can ruin a chip.",
+   "how": "The factory builds each chip in layers on the wafer. For each layer, machines add a film, print a pattern with light and etch away what is not needed. Fans push filtered air through the ceiling, and it leaves through holes in the floor. This way to keep a room clean was announced in 1962. The building must also stay still, so the floor is protected from vibration.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Dust particles in a cubic foot of the first such room, 1962",
+      "value": 750,
+      "unit": "particles"
+     },
+     {
+      "name": "Dust particles in a cubic foot of other clean rooms then, at least",
+      "value": 1000000,
+      "unit": "particles"
+     },
+     {
+      "name": "Price of a new factory as of 2023, up to",
+      "value": 20,
+      "unit": "billion euros"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "In the first modern clean room, people could smoke. In 1962 a magazine wrote that workers could wear ordinary clothes and smoke if they wished, because the air took the smoke away through the floor.",
+     "ref": 4
+    },
+    {
+     "text": "Someone asked Willis Whitfield how long he needed to think of the clean room. He said: \"Five minutes, I just did the obvious thing.\" Months of research came before those five minutes.",
+     "ref": 3
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "euv-lithography",
+     "industrial-robot"
+    ],
+    "usedBy": [
+     "microprocessor",
+     "dram",
+     "image-sensor",
+     "tensor-processor"
+    ]
+   },
+   "places": [
+    {
+     "name": "Albuquerque, New Mexico",
+     "lat": 35.08,
+     "lon": -106.65,
+     "why": "Willis Whitfield built the first modern clean room at the Sandia laboratories here."
+    }
+   ],
+   "look": "A white room, cut open, with square filters in the ceiling and a floor of slats. A person in a white suit holds a shiny wafer. Tall machines stand at the walls, and a box with wafers hangs from a rail.",
+   "refs": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "euv-lithography",
+   "name": "EUV lithography",
+   "group": "computing",
+   "generation": 6,
+   "from": 2019,
+   "to": null,
+   "family": "optics",
+   "medium": "none",
+   "what": "A machine that prints the smallest patterns of a chip with extreme ultraviolet light. Air and glass stop this light, so it travels in vacuum and between mirrors.",
+   "how": "A laser hits a falling drop of tin two times. The drop turns into a hot plasma that gives off light with a wavelength of 13.5 nm. Mirrors lead the light to a mask that carries the pattern. More mirrors make the image four times smaller and put it on the wafer. The table moves the wafer, and the machine prints the next field.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Wavelength",
+      "value": 13.5,
+      "unit": "nm"
+     },
+     {
+      "name": "Drops of tin hit in one second, up to",
+      "value": 50000,
+      "unit": "drops"
+     },
+     {
+      "name": "Smallest lines with the first production type",
+      "value": 13,
+      "unit": "nm"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "One ASML engineer once said that these machines would work in mass production in 2006. In 2019 he held up a new phone with a chip made this way and admitted that it was 13 years late.",
+     "ref": 8
+    },
+    {
+     "text": "The mirrors must be nearly perfect. If one were as large as Germany, its errors would be a few millimeters high.",
+     "ref": 9
+    },
+    {
+     "text": "One machine travels in 40 freight containers. It needs 20 trucks and three cargo planes, and it has more than one hundred thousand parts.",
+     "ref": 9
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "laser"
+    ],
+    "usedBy": [
+     "smartphone",
+     "ai-rack"
+    ]
+   },
+   "places": [
+    {
+     "name": "Veldhoven, Netherlands",
+     "lat": 51.42,
+     "lon": 5.41,
+     "why": "ASML develops and builds the machines here."
+    },
+    {
+     "name": "Albany, New York",
+     "lat": 42.65,
+     "lon": -73.76,
+     "why": "One of the first two prototypes came to the college here in 2006."
+    }
+   ],
+   "look": "A tall white machine with an open front. A glowing point sits in front of a round mirror. The beam jumps from mirror to mirror, up to a flat mask and down to a wafer with a grid of chips.",
+   "refs": [
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "dram",
+   "name": "Memory chip (DRAM)",
+   "group": "computing",
+   "generation": 3,
+   "from": 1970,
+   "to": null,
+   "family": "memory",
+   "medium": "none",
+   "what": "The working memory of nearly every computer. It is fast and cheap, but it forgets everything soon after the power goes off.",
+   "how": "Each bit is a tiny store of charge with one transistor as its gate. A full store is a 1 and an empty one is a 0. The charge leaks away, so the memory must read each row and write it again many times in a second. That is why it has the name \"dynamic\". The first chip for sale, of 1970, still used three transistors for a bit.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Size of the first chip for sale, 1970",
+      "value": 1024,
+      "unit": "bits"
+     },
+     {
+      "name": "Price of the first chip",
+      "value": 1,
+      "unit": "US cent per bit"
+     },
+     {
+      "name": "Time until its bits had to be written again",
+      "value": 2,
+      "unit": "ms"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Cold makes this memory remember. In 2008 researchers put memory modules in liquid nitrogen for an hour, outside the computer. Only 0.17 percent of the bits were lost.",
+     "ref": 13
+    },
+    {
+     "text": "Reading one row very often can change bits in the row beside it. A team found this in 110 of 129 modules in 2014. Makers already knew the problem from the first chip of 1970.",
+     "ref": 14
+    }
+   ],
+   "links": {
+    "earlier": [
+     "core-memory"
+    ],
+    "later": [
+     "high-bandwidth-memory"
+    ],
+    "instead": [],
+    "madeOf": [
+     "transistor"
+    ],
+    "usedBy": [
+     "home-computer",
+     "ibm-pc",
+     "rack-server",
+     "smartphone",
+     "memory-cache"
+    ]
+   },
+   "places": [
+    {
+     "name": "Yorktown Heights, New York",
+     "lat": 41.27,
+     "lon": -73.78,
+     "why": "Robert Dennard invented the cell with one transistor at IBM in 1966."
+    }
+   ],
+   "look": "Two long green circuit boards with black chips stand in their slots. In front of them, rows of small round buckets show the cells: some are full and glow, and some are empty.",
+   "refs": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ]
+  },
+  {
+   "id": "high-bandwidth-memory",
+   "name": "High-bandwidth memory",
+   "group": "computing",
+   "generation": 6,
+   "from": 2015,
+   "to": null,
+   "family": "memory",
+   "medium": "none",
+   "what": "Memory chips in a stack, right beside the processor. It moves far more data in a second than memory on a separate board.",
+   "how": "Makers grind the chips very thin and make thousands of tiny holes through them. Copper in the holes carries the signals up and down the stack. The stack and the processor sit on one piece of silicon with very fine wires. So the first type could use 1,024 data wires for each stack. Many slow wires move more data than a few fast ones, and they need less power.",
+   "specs": {
+    "bitrate": {
+     "value": 1024000000000,
+     "counts": "one stack of the first type, 128 GB/s",
+     "year": 2015
+    },
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Data wires for each stack, first type",
+      "value": 1024,
+      "unit": "wires"
+     },
+     {
+      "name": "Speed of the first graphics card with it, four stacks, 2015",
+      "value": 512,
+      "unit": "GB/s"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "A graphics card for games was the first product with this memory, in June 2015. The same kind of memory now stands beside the chips that train AI models.",
+     "ref": 16
+    },
+    {
+     "text": "The chips in a stack are ground to about 30 micrometers. Twelve of them plus their base must stay below 720 micrometers, which is less than a millimeter.",
+     "ref": 18
+    },
+    {
+     "text": "When SK hynix went to 12 chips in 2023, the stack did not get higher. The company made each chip 40 percent thinner.",
+     "ref": 17
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "gpu-server",
+     "tensor-processor",
+     "ai-rack",
+     "supercomputer"
+    ]
+   },
+   "places": [],
+   "look": "A tower of thin black chips with one corner cut away, so the copper posts inside show. Fine wires lead from its foot to a large flat processor on the same plate.",
+   "refs": [
+    15,
+    16,
+    17,
+    18
+   ]
+  },
+  {
+   "id": "image-sensor",
+   "name": "Camera chip",
+   "group": "computing",
+   "generation": 4,
+   "from": 1973,
+   "to": null,
+   "family": "optics",
+   "medium": "none",
+   "what": "The chip that takes the place of film in a camera. It turns light into numbers, pixel by pixel.",
+   "how": "Light falls through the lens on a grid of tiny cells. In each cell, the light frees electrons, and more light gives more of them. The first type, the CCD, passes the charges from cell to cell to one amplifier at the corner. The newer CMOS type has an amplifier in every cell and needs less power. Filters in red, green and blue give the color.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Pixels of the first two-dimensional chip for sale, 1973",
+      "value": 10000,
+      "unit": "pixels"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The camera chip in most phones comes from space research. A team at a NASA laboratory wanted smaller cameras for spacecraft. NASA calls the chip its most widespread spinoff technology.",
+     "ref": 23
+    },
+    {
+     "text": "In 1975 a Kodak engineer built a digital camera around a chip of 100 by 100 pixels. It needed 23 seconds to record one black-and-white picture on a cassette tape.",
+     "ref": 24
+    },
+    {
+     "text": "Kazuo Iwama led the work on these chips at Sony. He died in 1982, before they were in mass-produced cameras. A camera chip was placed on his tombstone.",
+     "ref": 22
+    }
+   ],
+   "links": {
+    "earlier": [
+     "vacuum-tube"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "transistor"
+    ],
+    "usedBy": [
+     "smartphone",
+     "industrial-robot"
+    ]
+   },
+   "places": [
+    {
+     "name": "Murray Hill, New Jersey",
+     "lat": 40.68,
+     "lon": -74.4,
+     "why": "Willard Boyle and George Smith invented the CCD at Bell Labs in 1969."
+    },
+    {
+     "name": "Pasadena, California",
+     "lat": 34.2,
+     "lon": -118.17,
+     "why": "The CMOS sensor of today comes from the Jet Propulsion Laboratory."
+    }
+   ],
+   "look": "A camera of a phone, very large and cut open. Two glass lenses sit in a black tube. Under them lies a chip with a mosaic of red, green and blue squares and a row of gold contacts.",
+   "refs": [
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+   ]
+  },
+  {
+   "id": "lithium-ion-battery",
+   "name": "Lithium-ion battery",
+   "group": "computing",
+   "generation": 5,
+   "from": 1991,
+   "to": null,
+   "family": "power",
+   "medium": "none",
+   "what": "A light battery that can be charged hundreds of times. It made the mobile phone small and the electric car possible.",
+   "how": "Two thin metal foils carry a coat that can hold lithium ions. A sheet that lets only ions pass keeps the foils apart. When you charge the battery, the ions move into the carbon side and stay there. In use, they go back, and the electrons take the way through your device. The ions only change places, so the materials wear slowly.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Price of a kilowatt-hour in 1991, about",
+      "value": 9200,
+      "unit": "US dollars"
+     },
+     {
+      "name": "Price of a kilowatt-hour 33 years later",
+      "value": 78,
+      "unit": "US dollars"
+     },
+     {
+      "name": "Voltage of the cell with cobalt oxide",
+      "value": 4,
+      "unit": "V"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The number on a common round cell, 18650, is its size. The cell is 18 mm wide and 65.0 mm long.",
+     "ref": 27
+    },
+    {
+     "text": "An earlier lithium battery, made at the oil company Exxon in the 1970s, burned so often that the fire brigade lost patience. It threatened to make the laboratory pay for the special chemicals that put out lithium fires.",
+     "ref": 25
+    },
+    {
+     "text": "To test the new battery in 1986, Akira Yoshino dropped a large piece of iron on it. Nothing happened. The same test with a battery of pure lithium caused a violent explosion.",
+     "ref": 25
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "smartphone",
+     "battery-ups"
+    ]
+   },
+   "places": [
+    {
+     "name": "Oxford, England",
+     "lat": 51.76,
+     "lon": -1.25,
+     "why": "John Goodenough and his team found the four-volt material here, published in 1980."
+    }
+   ],
+   "look": "A round cell, very large, with its metal can cut open. Inside, long thin sheets are rolled up like a carpet, and their ends hang out. Two small whole cells stand beside it.",
+   "refs": [
+    25,
+    26,
+    27
+   ]
+  },
+  {
+   "id": "industrial-robot",
+   "name": "Industrial robot",
+   "group": "computing",
+   "generation": 3,
+   "from": 1961,
+   "to": null,
+   "family": "operations",
+   "medium": "none",
+   "what": "A strong arm that repeats a movement in a factory day and night. It lifts, welds and paints, often where the work is dangerous for people.",
+   "how": "Motors or oil pressure move the joints of the arm, and sensors measure the position of each joint. A controller compares the position with the plan and corrects it. A worker could teach the first robot by moving its hand to each point. The machine stored the points on a magnetic drum and then repeated them.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Weight of the first robot",
+      "value": 1814,
+      "unit": "kg"
+     },
+     {
+      "name": "Industrial robots in use worldwide, 2024",
+      "value": 4664000,
+      "unit": "robots"
+     },
+     {
+      "name": "New robots in 2024",
+      "value": 542000,
+      "unit": "robots"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The first robot in a factory was sold at a loss. General Motors paid 18,000 dollars for it in 1961, but it cost an estimated 65,000 dollars to build.",
+     "ref": 29
+    },
+    {
+     "text": "A factory robot was once a guest on The Tonight Show. It hit a golf ball into a cup, poured a beer and waved the baton of the band leader.",
+     "ref": 30
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "drum-memory"
+    ],
+    "usedBy": [
+     "lto-tape"
+    ]
+   },
+   "places": [
+    {
+     "name": "Ewing, New Jersey",
+     "lat": 40.26,
+     "lon": -74.8,
+     "why": "The first Unimate worked in a General Motors plant here, near Trenton, from 1961."
+    }
+   ],
+   "look": "A heavy cabinet with a thick drum on top that points a short, strong arm forward. The hand holds a glowing metal part over a bath of water, and cool parts lie on a tray.",
+   "refs": [
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "id": "smart-nic",
+   "name": "Smart network card",
+   "group": "wired",
+   "generation": 6,
+   "from": 2015,
+   "to": null,
+   "family": "network",
+   "medium": "none",
+   "what": "A network card with its own processor. It does the network work of a server, so the main processor has more time for programs.",
+   "how": "In a cloud, each server runs a software switch that checks and changes every packet of its virtual machines. This takes time from the processor. A smart card does the same work in hardware beside the network port. The first packet of a connection still goes to the software. The card learns the rule from it and then handles all later packets alone.",
+   "specs": {
+    "bitrate": {
+     "value": 32000000000,
+     "counts": "one connection between two virtual machines, Microsoft Azure",
+     "year": 2018
+    },
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Servers with the card of Microsoft by 2018, more than",
+      "value": 1000000,
+      "unit": "servers"
+     },
+     {
+      "name": "Delay between two virtual machines with the card, below",
+      "value": 15,
+      "unit": "microseconds"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The reason for the card is rent. Microsoft counted that one processor core brings up to 900 dollars a year when a customer rents it. A core that only moves packets brings nothing.",
+     "ref": 32
+    },
+    {
+     "text": "Microsoft put a chip on the card that can get new wiring after it is installed. Engineers can load a new design into the cards of servers that already run in the data center.",
+     "ref": 32
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "fpga"
+    ],
+    "usedBy": [
+     "public-cloud",
+     "virtual-machine",
+     "hyperscale-hall"
+    ]
+   },
+   "places": [],
+   "look": "A green card stands in the slot of a server. Two metal cages at one end hold glowing fibers. In the middle sits one large chip without its cooler, with memory chips beside it.",
+   "refs": [
+    32,
+    33
+   ]
+  },
+  {
+   "id": "nuclear-power",
+   "name": "Nuclear power",
+   "group": "computing",
+   "generation": 2,
+   "from": 1954,
+   "to": null,
+   "family": "power",
+   "medium": "none",
+   "what": "Electricity from the heat of splitting atoms. A plant runs day and night, in any weather, and gives off no carbon dioxide while it runs.",
+   "how": "A neutron splits an atom of uranium. This gives heat and more neutrons, which split more atoms. Rods that catch neutrons keep the reaction steady. Water takes the heat away and becomes steam. The steam turns a turbine with a generator. The wide tower beside many plants only cools water, and the cloud above it is water vapor.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Power of the first plant on a grid, 1954, about",
+      "value": 5,
+      "unit": "MW"
+     },
+     {
+      "name": "Share of the electricity of the world, about",
+      "value": 9,
+      "unit": "percent"
+     },
+     {
+      "name": "Power reactors in the world, about",
+      "value": 440,
+      "unit": "reactors"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Nature built reactors first. In Gabon, uranium in the ground started to split about 1.7 billion years ago. It ran for about 30 minutes, cooled down for two and a half hours, and started again, for a few hundred thousand years.",
+     "ref": 37
+    },
+    {
+     "text": "All used fuel of the power plants in the US since the 1950s could fit on one football field. The pile would be less than 10 yards deep.",
+     "ref": 38
+    },
+    {
+     "text": "The first nuclear plant on a public grid had a friendly name, \"Peaceful Atom\". It started in 1954 and ran until 2002.",
+     "ref": 35
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [
+     "solar-cell"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "hyperscale-hall"
+    ]
+   },
+   "places": [
+    {
+     "name": "Obninsk, Russia",
+     "lat": 55.08,
+     "lon": 36.57,
+     "why": "The first nuclear power plant on a grid ran here from 1954 to 2002."
+    },
+    {
+     "name": "Oklo, Gabon",
+     "lat": -1.39,
+     "lon": 13.16,
+     "why": "Natural reactors ran in the ground here about 1.7 billion years ago."
+    }
+   ],
+   "look": "A wide cooling tower with a white cloud. In front of it stands a round dome, cut open, with a glowing reactor inside. A pipe leads to a long hall, and wires leave on a steel mast.",
+   "refs": [
+    34,
+    35,
+    36,
+    37,
+    38
+   ]
+  },
+  {
+   "id": "supercomputer",
+   "name": "Supercomputer",
+   "group": "computing",
+   "generation": 3,
+   "from": 1964,
+   "to": null,
+   "family": "computer",
+   "medium": "none",
+   "what": "One of the fastest computers of its time. Scientists use it for weather, new materials, medicine and the simulation of explosions.",
+   "how": "The first ones had one very fast processor and short wires, because a signal needs time to travel. Small helper computers did the rest of the work. Today a supercomputer has thousands of servers with millions of cores. A fast network lets them work on parts of one problem at the same time. Liquid cooling takes away the heat.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "CDC 6600, 1964",
+      "value": 3000000,
+      "unit": "instructions per second"
+     },
+     {
+      "name": "LineShine, first on the list of November 2026",
+      "value": 2198000000000000000,
+      "unit": "operations per second"
+     },
+     {
+      "name": "Cores of LineShine",
+      "value": 13789440,
+      "unit": "cores"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The head of IBM was angry in 1963. A rival had announced the fastest computer in the world, and its laboratory had only 34 people, \"including the janitor\".",
+     "ref": 39
+    },
+    {
+     "text": "The bench around the Cray-1 is not only a seat. It hides the power supplies. The round shape kept every wire below 3 feet.",
+     "ref": 41
+    },
+    {
+     "text": "In 1966 a CDC 6600 found numbers that disproved a math claim of Leonhard Euler. The paper about it had two sentences.",
+     "ref": 42
+    }
+   ],
+   "links": {
+    "earlier": [
+     "transistor-mainframe"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "infiniband",
+     "immersion-cooling",
+     "gpu-server"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Livermore, California",
+     "lat": 37.69,
+     "lon": -121.7,
+     "why": "One of the first two buyers of the CDC 6600; El Capitan runs here now."
+    },
+    {
+     "name": "Shenzhen, China",
+     "lat": 22.54,
+     "lon": 114.06,
+     "why": "Home of LineShine, the fastest on the list of November 2026."
+    }
+   ],
+   "look": "The Cray-1 of 1976: a tall round tower in the shape of the letter C, with colored panels. A low padded bench runs around it. Through the gap you see a jungle of wires.",
+   "refs": [
+    39,
+    40,
+    41,
+    42,
+    43
+   ]
+  }
+ ],
+ "external": [
+  "ai-rack",
+  "battery-ups",
+  "core-memory",
+  "drum-memory",
+  "ethernet",
+  "fiber-ethernet",
+  "fpga",
+  "gpu-server",
+  "home-computer",
+  "hyperscale-hall",
+  "ibm-pc",
+  "immersion-cooling",
+  "infiniband",
+  "internet-exchange",
+  "laser",
+  "lto-tape",
+  "memory-cache",
+  "microprocessor",
+  "public-cloud",
+  "rack-server",
+  "router",
+  "smartphone",
+  "solar-cell",
+  "tensor-processor",
+  "transistor",
+  "transistor-mainframe",
+  "twisted-pair-ethernet",
+  "vacuum-tube",
+  "virtual-machine"
+ ],
+ "refs": [
+  {
+   "title": "Kalpana, Inc.",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kalpana,_Inc.",
+   "year": null,
+   "supports": "First multiport Ethernet switch, the seven-port EtherSwitch, 1990; Sunnyvale; named after the wife of a founder; ports, throughput, delay and buffer; bought by Cisco in 1994"
+  },
+  {
+   "title": "Network switch",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Network_switch",
+   "year": null,
+   "supports": "The MAC bridge was invented in 1983 at DEC; DEC licensed the patent and other companies such as Kalpana made switches"
+  },
+  {
+   "title": "Radia Perlman",
+   "publisher": "Hidden Heroes, Netguru",
+   "url": "https://hiddenheroes.netguru.com/radia-perlman",
+   "year": null,
+   "supports": "Idea in one night, specification done on Tuesday, a poem for the rest of the week; the manager was on vacation; a patent with a poem"
+  },
+  {
+   "title": "Modern-day cleanroom invented by Sandia physicist still used 50 years later",
+   "publisher": "Sandia National Laboratories",
+   "url": "https://newsreleases.sandia.gov/cleanroom_50th/",
+   "year": 2012,
+   "supports": "First drawings at the end of 1960; constant flow of filtered air; about 10 air changes a minute; five minutes to think of the idea; used for chips today"
+  },
+  {
+   "title": "Science: Mr. Clean",
+   "publisher": "TIME",
+   "url": "https://time.com/archive/6623431/science-mr-clean/",
+   "year": 1962,
+   "supports": "Workers could wear ordinary clothes and smoke; air passes down through a grating; other clean rooms had at least one million particles in a cubic foot"
+  },
+  {
+   "title": "Willis Whitfield: The Giants of the Nuclear Testing Era",
+   "publisher": "Sandia National Laboratories",
+   "url": "https://www.sandia.gov/app/uploads/sites/194/2022/01/GIANTS_WHITFIELD_FINAL.pdf",
+   "year": null,
+   "supports": "Design announced in January 1962; 750 dust particles in a cubic foot in the prototype; RCA, General Motors, Western Electric and Bell Labs took it up"
+  },
+  {
+   "title": "Semiconductor fabrication plant",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Semiconductor_fabrication_plant",
+   "year": null,
+   "supports": "What a fab is; dust, vibration, temperature and humidity; price of a fab from 1.5 billion euros in the 1990s to 5 to 20 billion as of 2023"
+  },
+  {
+   "title": "EUV lithography systems",
+   "publisher": "ASML",
+   "url": "https://www.asml.com/en/products/euv-lithography-systems",
+   "year": null,
+   "supports": "Wavelength 13.5 nm; laser on drops of tin up to 50,000 times per second; mirrors in vacuum; pattern shrinks by four; 13 nm resolution; wafer position adjusted 20,000 times per second"
+  },
+  {
+   "title": "Making EUV: from lab to fab",
+   "publisher": "ASML",
+   "url": "https://www.asml.com/en/company/stories/2022/making-euv-lab-to-fab",
+   "year": 2022,
+   "supports": "Prototypes to Leuven and Albany in 2006; first commercial product in 2019; \"13 years late\"; plasma 40 times hotter than the surface of the sun; 125 wafers per hour"
+  },
+  {
+   "title": "ASML: The World's Most Complex Lithography Machine",
+   "publisher": "Works in Progress",
+   "url": "https://worksinprogress.co/issue/the-worlds-most-complex-machine/",
+   "year": null,
+   "supports": "Mirror errors in millimeters if scaled to the size of Germany; 40 containers, three cargo planes and 20 trucks; more than one hundred thousand parts"
+  },
+  {
+   "title": "1970: MOS dynamic RAM competes with magnetic core memory on price",
+   "publisher": "Computer History Museum",
+   "url": "https://www.computerhistory.org/siliconengine/mos-dynamic-ram-competes-with-magnetic-core-memory-on-price/",
+   "year": null,
+   "supports": "Intel 1103, sold from 1970 at 1 cent per bit; one-transistor cell in the 16K chips of 1976"
+  },
+  {
+   "title": "Intel 1103",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Intel_1103",
+   "year": null,
+   "supports": "Introduced in October 1970, 1024 bits, refresh time 2 ms; first DRAM chip for sale; replaced core memory in many uses"
+  },
+  {
+   "title": "Dynamic random-access memory",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dynamic_random-access_memory",
+   "year": null,
+   "supports": "One transistor and one capacitor per bit; charge leaks and must be refreshed; invented by Robert Dennard at the IBM Thomas J. Watson Research Center in 1966"
+  },
+  {
+   "title": "Lest We Remember: Cold Boot Attacks on Encryption Keys",
+   "publisher": "USENIX Security 2008 (copy)",
+   "url": "https://plaintextresponse.com/static/papers/coldboot-usenix08.pdf",
+   "year": 2008,
+   "supports": "0.17 percent of the bits lost after 60 minutes in liquid nitrogen out of the computer; no loss for a week in an experiment of 1978"
+  },
+  {
+   "title": "Flipping Bits in Memory Without Accessing Them",
+   "publisher": "ISCA 2014 (copy)",
+   "url": "https://www.usslab.org/courses/iot_slides/%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE/rowhammer.pdf",
+   "year": 2014,
+   "supports": "Errors in nearby rows in 110 of 129 modules; makers knew such errors since the Intel 1103"
+  },
+  {
+   "title": "High Bandwidth Memory",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/High_Bandwidth_Memory",
+   "year": null,
+   "supports": "First devices with it were the AMD Fiji GPUs of 2015; stacked DRAM with vias on an interposer; 1024 bits per stack; 128 GB/s per stack of HBM1; standard of October 2013"
+  },
+  {
+   "title": "AMD officially launches the Radeon R9 Fury X 4GB",
+   "publisher": "KitGuru",
+   "url": "https://www.kitguru.net/components/graphic-cards/anton-shilov/amd-formally-introduces-radeon-r9-fury-x-4gb/",
+   "year": 2015,
+   "supports": "First chip in the world with HBM; 4 GB, 512 GB/s, 4096-bit interface on an interposer"
+  },
+  {
+   "title": "SK hynix develops industry's first 12-layer HBM3",
+   "publisher": "SK hynix",
+   "url": "https://news.skhynix.com/en/sk-hynix-develops-industrys-first-12-layer-hbm3/",
+   "year": 2023,
+   "supports": "Each chip 40 percent thinner, so 12 layers have the same height as the product before"
+  },
+  {
+   "title": "What HBM memory is and who makes it",
+   "publisher": "Chip Supply Chain",
+   "url": "https://chipsupplychain.org/memory-and-hbm/",
+   "year": 2026,
+   "supports": "Holes with copper through the wafer; chips ground to about 30 micrometers; stack at most 720 micrometers high before HBM4"
+  },
+  {
+   "title": "Digital single-lens reflex camera",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Digital_single-lens_reflex_camera",
+   "year": null,
+   "supports": "Fairchild sensor of 100 x 100 pixels in 1973; first commercial CCD camera, the MV-100, in late 1973"
+  },
+  {
+   "title": "History of the digital camera and digital imaging",
+   "publisher": "Digitalkamera Museum",
+   "url": "https://www.digitalkameramuseum.de/en/history",
+   "year": null,
+   "supports": "Fairchild was the first company to make CCDs commercially, 1973; CCD201 with 100 x 100 elements"
+  },
+  {
+   "title": "The Nobel Prize in Physics 2009, press release",
+   "publisher": "The Nobel Prize",
+   "url": "https://www.nobelprize.org/prizes/physics/2009/press-release/",
+   "year": 2009,
+   "supports": "Boyle and Smith invented the CCD in 1969 at Bell Laboratories, Murray Hill; light becomes electric signals, read out for many pixels"
+  },
+  {
+   "title": "Charge-coupled device",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Charge-coupled_device",
+   "year": null,
+   "supports": "The first paper of 1970 also listed memory as a use; a CCD chip on the tombstone of Kazuo Iwama of Sony"
+  },
+  {
+   "title": "CMOS Sensors Enable Phone Cameras, HD Video",
+   "publisher": "NASA Spinoff",
+   "url": "https://spinoff.nasa.gov/Spinoff2017/cg_1.html",
+   "year": 2017,
+   "supports": "CMOS sensor from the Jet Propulsion Laboratory; each pixel amplifies its own signal; used in phones and pill cameras; most ubiquitous spinoff"
+  },
+  {
+   "title": "1975: the invention",
+   "publisher": "Swiss Camera Museum",
+   "url": "https://www.cameramuseum.ch/en/discover/permanent-exhibition/the-digital-revolution/1975-the-invention/",
+   "year": null,
+   "supports": "Steven Sasson of Kodak used a Fairchild CCD; photo of 100 x 100 pixels; 23 seconds to record it on a cassette"
+  },
+  {
+   "title": "The Nobel Prize in Chemistry 2019, popular information",
+   "publisher": "The Nobel Prize",
+   "url": "https://www.nobelprize.org/prizes/chemistry/2019/popular-information/",
+   "year": 2019,
+   "supports": "First sale in 1991; how the ions move; fires at Exxon; cathode of 1980 at Oxford, 4 volts; test with a piece of iron in 1986"
+  },
+  {
+   "title": "Battery costs have declined by 99% in the last three decades",
+   "publisher": "Our World in Data",
+   "url": "https://ourworldindata.org/battery-price-decline",
+   "year": 2024,
+   "supports": "About 9,200 dollars per kWh in 1991 and 78 dollars 33 years later; 130 kWh made by 1991"
+  },
+  {
+   "title": "18650 battery",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/18650_battery",
+   "year": null,
+   "supports": "18 mm in diameter and 65.0 mm long, which gives the name; used in laptops, tools and electric vehicles"
+  },
+  {
+   "title": "Robot, First Unimate Robot Ever Installed on an Assembly Line, 1961",
+   "publisher": "The Henry Ford",
+   "url": "https://www.thehenryford.org/collections/explore/artifact/183434",
+   "year": null,
+   "supports": "First Unimate on an assembly line, General Motors plant in Trenton, New Jersey, 1961, unloading a die-casting press"
+  },
+  {
+   "title": "In 1961, the First Robot Arm Punched In",
+   "publisher": "IEEE Spectrum",
+   "url": "https://spectrum.ieee.org/unimation-robot",
+   "year": null,
+   "supports": "General Motors paid 18,000 dollars, while the machine cost an estimated 65,000 dollars to make; television show"
+  },
+  {
+   "title": "Unimate",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unimate",
+   "year": null,
+   "supports": "Hydraulic arm of 4,000 pounds; steps stored on a drum memory; taught by moving the gripper; golf ball, beer and baton on The Tonight Show"
+  },
+  {
+   "title": "Global robot demand in factories doubles over 10 years",
+   "publisher": "International Federation of Robotics",
+   "url": "https://ifr.org/ifr-press-releases/news/global-robot-demand-in-factories-doubles-over-10-years",
+   "year": 2025,
+   "supports": "542,000 robots installed in 2024; 4,664,000 in use"
+  },
+  {
+   "title": "Azure Accelerated Networking: SmartNICs in the Public Cloud",
+   "publisher": "USENIX NSDI 2018",
+   "url": "https://www.usenix.org/system/files/conference/nsdi18/nsdi18-firestone.pdf",
+   "year": 2018,
+   "supports": "On all new Azure servers since late 2015, more than one million hosts; FPGA; 32 Gbit/s and under 15 microseconds; price of a processor core; other products with the name \"Smart NIC\""
+  },
+  {
+   "title": "What's a DPU?",
+   "publisher": "NVIDIA",
+   "url": "https://blogs.nvidia.com/blog/whats-a-dpu-data-processing-unit/",
+   "year": 2020,
+   "supports": "A data processing unit has processor cores, a network interface and engines for fixed tasks, often on a SmartNIC"
+  },
+  {
+   "title": "Outline History of Nuclear Energy",
+   "publisher": "World Nuclear Association",
+   "url": "https://world-nuclear.org/information-library/current-and-future-generation/outline-history-of-nuclear-energy",
+   "year": null,
+   "supports": "June 1954: AM-1 at Obninsk, \"peaceful atom\""
+  },
+  {
+   "title": "Obninsk Nuclear Power Plant",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Obninsk_Nuclear_Power_Plant",
+   "year": null,
+   "supports": "Connected to the grid on June 27, 1954; about 5 MW; ran until April 29, 2002"
+  },
+  {
+   "title": "Nuclear Power in the World Today",
+   "publisher": "World Nuclear Association",
+   "url": "https://world-nuclear.org/information-library/current-and-future-generation/nuclear-power-in-the-world-today",
+   "year": null,
+   "supports": "About 440 reactors and about 9 percent of the world's electricity; France about 70 percent"
+  },
+  {
+   "title": "Natural nuclear fission reactor",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Natural_nuclear_fission_reactor",
+   "year": null,
+   "supports": "Oklo in Gabon: about 1.7 billion years ago, on for 30 minutes and off for 2.5 hours; found in 1972"
+  },
+  {
+   "title": "5 Fast Facts about Spent Nuclear Fuel",
+   "publisher": "US Department of Energy",
+   "url": "https://www.energy.gov/ne/articles/5-fast-facts-about-spent-nuclear-fuel",
+   "year": null,
+   "supports": "Ceramic pellets in rods; about 90,000 metric tons since the 1950s fit on a football field less than 10 yards deep"
+  },
+  {
+   "title": "CDC 6600's Five Year Reign",
+   "publisher": "Computer History Museum",
+   "url": "https://www.computerhistory.org/revolution/supercomputers/10/33",
+   "year": null,
+   "supports": "Speed records in 1964; 3,000,000 instructions per second; about 100 sold; 400,000 transistors; Freon; the memo about 34 people, \"including the janitor\""
+  },
+  {
+   "title": "CDC 6600",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/CDC_6600",
+   "year": null,
+   "supports": "Generally the first successful supercomputer; released in September 1964, first deliveries in 1965 to Livermore and Los Alamos"
+  },
+  {
+   "title": "The Cray-1 Supercomputer",
+   "publisher": "Computer History Museum",
+   "url": "https://www.computerhistory.org/revolution/supercomputers/10/7",
+   "year": null,
+   "supports": "Bench over the power supplies; no wire longer than 3 feet; over 60 miles of wire; fastest from 1976 to 1982"
+  },
+  {
+   "title": "Euler's sum of powers conjecture",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Euler%27s_sum_of_powers_conjecture",
+   "year": null,
+   "supports": "Disproved in 1966 with a CDC 6600, in a paper of two sentences"
+  },
+  {
+   "title": "TOP500 list, November 2026",
+   "publisher": "TOP500",
+   "url": "https://www.top500.org/lists/top500/2026/11/",
+   "year": 2026,
+   "supports": "LineShine in Shenzhen first with 2.198 exaflop/s and 13,789,440 cores; El Capitan at Livermore second"
+  }
+ ]
+}

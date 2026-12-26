@@ -1,0 +1,1290 @@
+{
+ "id": "arm",
+ "name": "Arm",
+ "ticker": "ARM",
+ "self": [
+  "Arm",
+  "Arm, on CompaniesMarketCap",
+  "U.S. Securities and Exchange Commission",
+  "Arm Newsroom"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Arm_Holdings",
+ "asOf": "2026-12-26",
+ "hq": {
+  "name": "Arm head office",
+  "city": "Cambridge, United Kingdom",
+  "lat": 52.1818,
+  "lon": 0.1788,
+  "ref": 1,
+  "note": "110 Fulbourn Road, building Arm1. The position comes from OpenStreetMap, way 143741191."
+ },
+ "summary": "Arm designs processors and sells the right to use them; its technology is in almost every smartphone, and since 2026 it also sells a chip of its own.",
+ "quirk": {
+  "text": "Twelve engineers started Arm in an old turkey barn near Cambridge. Arm says that more than 350 billion chips with its technology have been shipped since then.",
+  "ref": 23
+ },
+ "figures": {
+  "revenue": {
+   "value": 4920000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-03-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "capex": {
+   "value": 545000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-03-31",
+   "basis": "reported",
+   "ref": 3,
+   "note": null
+  },
+  "property-net": {
+   "value": 772000000,
+   "unit": "USD",
+   "period": "2026-03-31, end of FY2026",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "research-development": {
+   "value": 2776000000,
+   "unit": "USD/year",
+   "period": "FY2026, ended 2026-03-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": null
+  },
+  "employees": {
+   "value": 9584,
+   "unit": "people",
+   "period": "2026-03-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": "About 84% are engineers. Arm also used 2,820 temporary workers on average."
+  },
+  "electricity-total": {
+   "value": 70597,
+   "unit": "MWh/year",
+   "period": "FY2026, ended 2026-03-31",
+   "basis": "reported",
+   "ref": 4,
+   "note": "Offices and data centers, also rented space in the data centers of others. Rented cloud computers are not in this number."
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": null
+ },
+ "components": [
+  {
+   "id": "electricity",
+   "name": "Electricity",
+   "layer": "energy",
+   "what": "All electricity of the offices and data centers. The use grew by about a quarter in one year.",
+   "how": "Arm does not make power. It buys all of it, with contracts for green power and with certificates that prove renewable origin.",
+   "check": {
+    "kind": "claim",
+    "text": "Arm counts contracts and certificates as renewable electricity. We know of no independent check of the 100 %."
+   },
+   "icon": "transformer",
+   "size": {
+    "value": 70597,
+    "unit": "MWh/year",
+    "measure": "Electricity, all sites",
+    "asOf": "FY2026, ended 2026-03-31",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 56619,
+     "unit": "MWh/year",
+     "measure": "Electricity, one year before",
+     "asOf": "FY2025, ended 2025-03-31",
+     "basis": "reported",
+     "ref": 4
+    },
+    {
+     "value": 75123,
+     "unit": "MWh/year",
+     "measure": "All energy, with gas and heat",
+     "asOf": "FY2026, ended 2026-03-31",
+     "basis": "reported",
+     "ref": 4
+    },
+    {
+     "value": 100,
+     "unit": "%",
+     "measure": "Electricity matched with renewable sources",
+     "asOf": "FY2026, ended 2026-03-31",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    4
+   ]
+  },
+  {
+   "id": "gas-and-heat",
+   "name": "Gas and heat",
+   "layer": "energy",
+   "what": "Fuel that warms the buildings, plus some heat from city networks and from the ground.",
+   "how": "Arm counts about nine tenths of the fuel as renewable.",
+   "icon": "generator",
+   "size": {
+    "value": 4254,
+    "unit": "MWh/year",
+    "measure": "Energy from fuel (3,818 renewable + 436 other)",
+    "asOf": "FY2026, ended 2026-03-31",
+    "basis": "estimate",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 272,
+     "unit": "MWh/year",
+     "measure": "Bought heat",
+     "asOf": "FY2026, ended 2026-03-31",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    4
+   ]
+  },
+  {
+   "id": "on-chip-network",
+   "name": "AMBA and mesh networks",
+   "layer": "network",
+   "what": "Rules and ready designs for the paths between the parts of a chip. AMBA is an open standard that everyone may use free of charge.",
+   "how": "Fast parts use the CHI and AXI rules. Simple parts use APB. A mesh, a grid of paths, connects many cores in a server chip. A newer version, CHI C2C, connects small chips in one package.",
+   "icon": "chip",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "neoverse",
+     "why": "joins many cores"
+    }
+   ],
+   "status": null,
+   "refs": [
+    9,
+    10,
+    13
+   ]
+  },
+  {
+   "id": "arm-china",
+   "name": "Arm China sales channel",
+   "layer": "network",
+   "what": "A separate company that sells Arm licenses to customers in China. Arm does not control it.",
+   "how": "Arm China pays a part of its fees to Arm. The contract runs until 2048 or longer.",
+   "icon": "globe",
+   "size": {
+    "value": 16,
+    "unit": "%",
+    "measure": "Share of the revenue of Arm, about",
+    "asOf": "FY2026, ended 2026-03-31",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "licenses",
+     "why": "sells them in China"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "developers",
+   "name": "Developer community",
+   "layer": "network",
+   "what": "Programmers who write software for Arm chips. Their programs make the design more useful for each new customer.",
+   "how": null,
+   "check": {
+    "kind": "claim",
+    "text": "The number of developers is a figure of Arm. We know of no independent count."
+   },
+   "icon": "code",
+   "size": {
+    "value": 22000000,
+    "unit": "people",
+    "measure": "Developers, more than",
+    "asOf": "2026-03-31",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "architecture",
+     "why": "write programs for it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "cambridge-hq",
+   "name": "Cambridge head office",
+   "layer": "sites",
+   "what": "A group of leased buildings in the city where Arm started in 1990.",
+   "how": "About 3,500 people work for Arm in the whole United Kingdom.",
+   "icon": "building",
+   "size": {
+    "value": 418793,
+    "unit": "square feet",
+    "measure": "Leased office space, about",
+    "asOf": "2026-03-31",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Cambridge, United Kingdom",
+     "lat": 52.1818,
+     "lon": 0.1788,
+     "kind": "office"
+    }
+   ],
+   "links": [
+    {
+     "to": "compute-clusters",
+     "why": "engineers send their tests there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    0,
+    1,
+    23
+   ]
+  },
+  {
+   "id": "engineering-offices",
+   "name": "Engineering offices",
+   "layer": "sites",
+   "what": "Offices in 19 to 21 countries. Large teams work in Texas, California, India and France.",
+   "how": "About 84% of all employees do engineering work.",
+   "icon": "building",
+   "size": {
+    "value": 43,
+    "unit": "offices",
+    "measure": "Offices in the world",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 23
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Austin, Texas",
+     "lat": 30.2672,
+     "lon": -97.7431,
+     "kind": "office"
+    },
+    {
+     "name": "San Jose, California",
+     "lat": 37.3382,
+     "lon": -121.8863,
+     "kind": "office"
+    },
+    {
+     "name": "Bengaluru, India",
+     "lat": 12.9716,
+     "lon": 77.5946,
+     "kind": "office"
+    },
+    {
+     "name": "Sophia Antipolis, France",
+     "lat": 43.6163,
+     "lon": 7.055,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    2,
+    1,
+    23
+   ]
+  },
+  {
+   "id": "data-centers",
+   "name": "Leased data centers",
+   "layer": "sites",
+   "what": "Rooms for the computers that test new designs. Some are at Arm sites and some are in buildings of other companies.",
+   "how": "Almost all of them are leased. Data centers were one reason for the higher spending in fiscal 2026. Arm does not publish their number.",
+   "icon": "datahall",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "use a part of it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4,
+    2
+   ]
+  },
+  {
+   "id": "compute-clusters",
+   "name": "Computers for chip design",
+   "layer": "hardware",
+   "what": "Large groups of servers that simulate a new processor before anyone builds it. A mistake in a finished chip would cost a lot.",
+   "how": "A part stands in data centers that Arm leases, and a part is rented in clouds.",
+   "icon": "server",
+   "size": {
+    "value": 914000000,
+    "unit": "USD",
+    "measure": "Price paid for all equipment that Arm uses, not only servers",
+    "asOf": "2026-03-31",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "data-centers",
+     "why": "stand there"
+    },
+    {
+     "to": "design-data",
+     "why": "make it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    18,
+    2
+   ]
+  },
+  {
+   "id": "emulators",
+   "name": "Machines that imitate a chip",
+   "layer": "hardware",
+   "what": "Special computers that behave like a chip that does not exist yet. Engineers start real software on them.",
+   "how": "For the AGI CPU, Arm used design programs and such test machines of Synopsys. So the software teams can start before the first chip comes from the factory.",
+   "icon": "rack",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "agi-cpu",
+     "why": "tested it before production"
+    }
+   ],
+   "status": null,
+   "refs": [
+    22
+   ]
+  },
+  {
+   "id": "agi-rack",
+   "name": "AGI CPU server rack",
+   "layer": "hardware",
+   "what": "A cabinet full of servers with the first chip of Arm. Arm gives the server design to the Open Compute Project, a group that shares such plans.",
+   "how": "One flat server holds two computers with one chip each. 30 of these servers fill an air-cooled rack of 36 kilowatts.",
+   "icon": "rack",
+   "size": {
+    "value": 8160,
+    "unit": "cores",
+    "measure": "Processor cores in one air-cooled rack",
+    "asOf": "2026-03",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 36,
+     "unit": "kW",
+     "measure": "Power of the air-cooled rack",
+     "asOf": "2026-03",
+     "basis": "reported",
+     "ref": 5
+    },
+    {
+     "value": 336,
+     "unit": "chips",
+     "measure": "Chips in the liquid-cooled rack of 200 kW, up to",
+     "asOf": "2026-03",
+     "basis": "reported",
+     "ref": 5
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "agi-cpu",
+     "why": "filled with this chip"
+    }
+   ],
+   "status": null,
+   "refs": [
+    5,
+    7
+   ]
+  },
+  {
+   "id": "design-data",
+   "name": "Simulation and engineering data",
+   "layer": "data",
+   "what": "Results and measurements from each step of a chip design. They show where a test fails or wastes computer time.",
+   "how": "Arm used Databricks in the cloud to collect and analyze this data. Machine learning helped to find weak places.",
+   "icon": "chart",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "cloud-design",
+     "why": "is analyzed there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    20,
+    21
+   ]
+  },
+  {
+   "id": "patents",
+   "name": "Patents",
+   "layer": "data",
+   "what": "Protected inventions for processors, graphics, AI and memory. They matter a lot for a company that sells designs.",
+   "how": null,
+   "icon": "lock",
+   "size": {
+    "value": 8600,
+    "unit": "patents",
+    "measure": "Issued patents, about",
+    "asOf": "2026-03-31",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 2750,
+     "unit": "applications",
+     "measure": "Patent applications, about",
+     "asOf": "2026-03-31",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "licenses",
+     "why": "protect what Arm licenses"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "job-scheduler",
+   "name": "Job scheduler",
+   "layer": "platform",
+   "what": "Software that puts simulation jobs in a queue and gives each one a free server. Arm uses IBM Spectrum LSF.",
+   "how": "The team also tests containers and Kubernetes as a newer way to share the servers.",
+   "icon": "queue",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "compute-clusters",
+     "why": "shares out the servers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    18
+   ]
+  },
+  {
+   "id": "cloud-design",
+   "name": "Chip design in the cloud",
+   "layer": "platform",
+   "what": "Rented computers in the AWS cloud for chip design. Arm can start many simulations at the same time.",
+   "how": "In 2020, Arm planned to move most of this work to AWS, on Graviton chips that contain Arm cores. So Arm designs its next cores on its own older cores. Its teams also connect Google Cloud and Azure.",
+   "check": {
+    "kind": "claim",
+    "text": "Arm and AWS gave the 6 times themselves in 2020. We know of no independent test."
+   },
+   "icon": "cloud",
+   "size": {
+    "value": 6,
+    "unit": "times faster",
+    "measure": "Speed gain of design work at the start of the move",
+    "asOf": "2020-12",
+    "basis": "reported",
+    "ref": 21
+   },
+   "more": [
+    {
+     "value": 1057000000,
+     "unit": "USD",
+     "measure": "Long contracts for cloud, data centers, software and services, about",
+     "asOf": "2026-03-31",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    20,
+    21,
+    18
+   ]
+  },
+  {
+   "id": "engineer-platform",
+   "name": "Engineer platform on Kubernetes",
+   "layer": "platform",
+   "what": "Internal services that let engineers start their own tools without help from an administrator.",
+   "how": "A job page names Kubernetes operators, Docker, Helm and Argo CD. Another one names OpenStack for a private cloud.",
+   "icon": "container",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    19,
+    18
+   ]
+  },
+  {
+   "id": "architecture",
+   "name": "Arm instruction set",
+   "layer": "platform",
+   "what": "The list of commands that a processor understands. Software for this list runs on chips of many different makers.",
+   "how": "Arm has three versions: A for phones and servers, R for fast reactions in cars, and M for tiny controllers. Some customers use only the list and design their own cores.",
+   "check": {
+    "kind": "claim",
+    "text": "Arm counts the chips from reports of its partners. Wikipedia has an older count of over 230 billion, also from Arm."
+   },
+   "icon": "code",
+   "size": {
+    "value": 350000000000,
+    "unit": "chips",
+    "measure": "Chips with Arm technology shipped since the start, more than",
+    "asOf": "2026-03-31",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    8,
+    2,
+    25,
+    26
+   ]
+  },
+  {
+   "id": "kleidi",
+   "name": "Kleidi AI libraries",
+   "layer": "platform",
+   "what": "Free building blocks of software for AI programs on Arm processors. Arm says that they make the programs faster.",
+   "how": "They sit inside well-known tools such as PyTorch. The app developer does not have to do extra work.",
+   "check": {
+    "kind": "claim",
+    "text": "The gain in speed is a claim of Arm. We know of no independent test."
+   },
+   "icon": "function",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "architecture",
+     "why": "uses its newest commands"
+    }
+   ],
+   "status": null,
+   "refs": [
+    17,
+    24
+   ]
+  },
+  {
+   "id": "dev-tools",
+   "name": "Compilers and virtual boards",
+   "layer": "platform",
+   "what": "Tools that turn a program into commands for Arm chips, find errors and measure speed.",
+   "how": "Virtual hardware in the cloud acts like a real board. A team can test its software without a chip on the desk.",
+   "icon": "code",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "developers",
+     "why": "are used by them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    16
+   ]
+  },
+  {
+   "id": "cortex-m",
+   "name": "Cortex-M small cores",
+   "layer": "product",
+   "what": "Tiny processors for sensors, watches, machines and home devices. They use very little power.",
+   "how": "Arm says that the Cortex-M0+ is the smallest of them and needs the least power.",
+   "check": {
+    "kind": "claim",
+    "text": "Arm compares the core with its own other cores. We know of no independent measurement."
+   },
+   "icon": "chip",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "architecture",
+     "why": "uses version M"
+    }
+   ],
+   "status": null,
+   "refs": [
+    16,
+    8
+   ]
+  },
+  {
+   "id": "phone-cores",
+   "name": "Processors for phones",
+   "layer": "product",
+   "what": "Fast cores for the main chip of a smartphone. Arm says that more than 99% of phones use its technology.",
+   "how": "A phone chip mixes strong cores and saving cores. The strong ones sleep when there is little work.",
+   "check": {
+    "kind": "claim",
+    "text": "The 99% is a figure of Arm. We know of no independent count."
+   },
+   "icon": "phone",
+   "size": {
+    "value": 43,
+    "unit": "%",
+    "measure": "Share of royalties that comes from the main chips of phones, about",
+    "asOf": "FY2026, ended 2026-03-31",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "royalties",
+     "why": "bring a fee for each chip"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    23
+   ]
+  },
+  {
+   "id": "neoverse",
+   "name": "Neoverse server cores",
+   "layer": "product",
+   "what": "Cores for data centers. Amazon, Google, Microsoft and NVIDIA build their own server chips with them.",
+   "how": "Arm designs the V type for speed and the N type for more work from each watt.",
+   "icon": "server",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "agi-cpu",
+     "why": "is inside this chip"
+    }
+   ],
+   "status": null,
+   "refs": [
+    14,
+    13
+   ]
+  },
+  {
+   "id": "compute-subsystems",
+   "name": "Compute Subsystems",
+   "layer": "product",
+   "what": "A tested block with many cores, their connections and memory paths. A customer gets half a chip instead of single parts.",
+   "how": "Arm says that it saves time, because the customer does not have to join and test the parts. The Cobalt chips of Microsoft use such blocks.",
+   "check": {
+    "kind": "claim",
+    "text": "The saving of time is a claim of Arm. We know of no independent check."
+   },
+   "icon": "chip",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "neoverse",
+     "why": "contains these cores"
+    },
+    {
+     "to": "on-chip-network",
+     "why": "contains this network"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    14
+   ]
+  },
+  {
+   "id": "graphics",
+   "name": "Mali and Immortalis graphics",
+   "layer": "product",
+   "what": "Designs that draw pictures and games on phones and TVs.",
+   "how": "A part of the design follows rays of light to make shadows and mirrors look real. Newer types also use AI to draw more pictures each second.",
+   "icon": "game",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    11
+   ]
+  },
+  {
+   "id": "ethos",
+   "name": "Ethos AI accelerator",
+   "layer": "product",
+   "what": "A small block that does AI math in cameras, robots and smart home devices.",
+   "how": "It works next to a Cortex processor. The customer chooses the size.",
+   "icon": "model",
+   "size": {
+    "value": 2048,
+    "unit": "math units",
+    "measure": "Units that multiply and add, in the largest Ethos-U85",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 12
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "cortex-m",
+     "why": "works next to it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12
+   ]
+  },
+  {
+   "id": "agi-cpu",
+   "name": "AGI CPU",
+   "layer": "product",
+   "what": "The first finished chip that Arm sells, after 35 years of selling only designs. It is a server processor for AI data centers.",
+   "how": "It keeps AI accelerators busy and runs AI agents. TSMC makes it with 3-nanometer technology, and Meta helped to develop it. Arm expected full production by the end of 2026.",
+   "check": {
+    "kind": "differs",
+    "text": "Arm expected full production by the end of 2026. The press reported in November 2026 that first commercial deliveries come from January to March 2027.",
+    "ref": 26
+   },
+   "icon": "chip",
+   "size": {
+    "value": 136,
+    "unit": "cores",
+    "measure": "Neoverse V3 cores, up to",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 300,
+     "unit": "W",
+     "measure": "Base power",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 7
+    },
+    {
+     "value": 12,
+     "unit": "channels",
+     "measure": "Channels to DDR5 memory",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 7
+    },
+    {
+     "value": 96,
+     "unit": "lanes",
+     "measure": "PCIe Gen6 lanes",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 7
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "neoverse",
+     "why": "has these cores"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    6,
+    23,
+    2,
+    26
+   ]
+  },
+  {
+   "id": "licenses",
+   "name": "Licenses",
+   "layer": "product",
+   "what": "Fees for the right to use an Arm design. A customer pays before it makes a chip.",
+   "how": "Some customers pay each year for a whole package. Others pay for one design, or only for the instruction set.",
+   "icon": "lock",
+   "size": {
+    "value": 2307000000,
+    "unit": "USD/year",
+    "measure": "Revenue from licenses and other services",
+    "asOf": "FY2026, ended 2026-03-31",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "royalties",
+     "why": "lead to these fees later"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "royalties",
+   "name": "Royalties",
+   "layer": "product",
+   "what": "A small fee for almost every chip that a customer ships. It can continue for many years.",
+   "how": "The fee is often a percentage of the chip price. Newer designs bring a higher percentage.",
+   "icon": "chart",
+   "size": {
+    "value": 2613000000,
+    "unit": "USD/year",
+    "measure": "Revenue from royalties",
+    "asOf": "FY2026, ended 2026-03-31",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "meta",
+   "kind": "supplies",
+   "what": "AGI CPU for its data centers; Meta helped to develop it",
+   "asOf": "2026-03",
+   "ref": 5
+  },
+  {
+   "to": "nvidia",
+   "kind": "supplies",
+   "what": "Neoverse cores in the Grace CPU",
+   "asOf": "2026",
+   "ref": 14
+  },
+  {
+   "to": "alphabet",
+   "kind": "supplies",
+   "what": "Arm technology in the Axion processor",
+   "asOf": "2026-03",
+   "ref": 6
+  },
+  {
+   "to": "microsoft",
+   "kind": "supplies",
+   "what": "Compute Subsystems in the Cobalt processors",
+   "asOf": "2026",
+   "ref": 14
+  },
+  {
+   "to": "amazon",
+   "kind": "supplies",
+   "what": "Neoverse cores in the Graviton processors",
+   "asOf": "2026",
+   "ref": 14
+  },
+  {
+   "to": "amazon",
+   "kind": "runs-on",
+   "what": "Chip design work in the AWS cloud",
+   "asOf": "2020-12",
+   "ref": 21
+  },
+  {
+   "to": "qualcomm",
+   "kind": "supplies",
+   "what": "Licenses, 9% of the revenue of Arm; both sides are in court",
+   "asOf": "FY2026",
+   "ref": 2
+  },
+  {
+   "to": "ibm",
+   "kind": "runs-on",
+   "what": "Spectrum LSF, the queue for simulation jobs",
+   "asOf": "2026",
+   "ref": 18
+  },
+  {
+   "to": "apple",
+   "kind": "supplies",
+   "what": "Arm technology in the A-series chips",
+   "asOf": "2021-01",
+   "ref": 20
+  },
+  {
+   "to": "TSMC",
+   "kind": "buys",
+   "what": "Makes the AGI CPU with 3-nanometer technology",
+   "asOf": "2026-03",
+   "ref": 6
+  },
+  {
+   "to": "Synopsys",
+   "kind": "buys",
+   "what": "Chip design programs and test hardware for the AGI CPU",
+   "asOf": "2026",
+   "ref": 22
+  },
+  {
+   "to": "Supermicro",
+   "kind": "builds-with",
+   "what": "Liquid-cooled rack with 336 chips",
+   "asOf": "2026-03",
+   "ref": 5
+  },
+  {
+   "to": "OpenAI",
+   "kind": "supplies",
+   "what": "AGI CPU to coordinate AI work",
+   "asOf": "2026-03",
+   "ref": 5
+  },
+  {
+   "to": "SoftBank Group",
+   "kind": "supplies",
+   "what": "Licenses and services; SoftBank owns about 86% of Arm",
+   "asOf": "FY2026",
+   "ref": 2
+  }
+ ],
+ "refs": [
+  {
+   "title": "Arm1, way 143741191",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/143741191",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the head office building at 110 Fulbourn Road",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Offices",
+   "publisher": "Arm",
+   "url": "https://www.arm.com/company/offices",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Address of the head office and of other offices",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Form 20-F, fiscal year 2026 (copy)",
+   "publisher": "Arm, on CompaniesMarketCap",
+   "url": "https://companiesmarketcap.com/arm-holdings/sec-reports-20f/0001973239-26-000097/",
+   "kind": "filing",
+   "date": "2026-05",
+   "supports": "Revenue, costs, employees, leases, customers, patents, markets and purchase commitments",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Company facts from filings, CIK 0001973239",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001973239.json",
+   "kind": "filing",
+   "date": "2026-11",
+   "supports": "Spending on property and net property of FY2026",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Sustainable Business Report, year ended March 2026",
+   "publisher": "Arm",
+   "url": "https://armkeil.blob.core.windows.net/developer/files/pdf/policies/arm-sustainable-business-report-2026.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Electricity, fuel, renewable share and leased data centers",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Introducing the Arm AGI CPU",
+   "publisher": "Arm Newsroom",
+   "url": "https://newsroom.arm.com/blog/introducing-arm-agi-cpu",
+   "kind": "press",
+   "date": "2026-03",
+   "supports": "Rack designs, partners and customers of the chip",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Launch of the Arm AGI CPU",
+   "publisher": "Arm Newsroom",
+   "url": "https://newsroom.arm.com/news/arm-agi-cpu-launch",
+   "kind": "press",
+   "date": "2026-03",
+   "supports": "Meta, OpenAI and other customers; TSMC as the manufacturer",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Arm AGI CPU product brief",
+   "publisher": "Arm",
+   "url": "https://www.arm.com/static/az/pdf/product-brief/arm-agi-cpu-product-brief.pdf",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Cores, power, memory and connections of the chip",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "CPU architecture",
+   "publisher": "Arm",
+   "url": "https://www.arm.com/architecture/cpu",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "What the instruction set is; the three profiles; chips shipped",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "AMBA",
+   "publisher": "Arm",
+   "url": "https://www.arm.com/architecture/system-architectures/amba",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Open standard for connections in a chip and between chiplets",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "System IP",
+   "publisher": "Arm",
+   "url": "https://www.arm.com/products/silicon-ip-system",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Interconnects, memory controllers and security blocks",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Graphics and camera processors",
+   "publisher": "Arm",
+   "url": "https://www.arm.com/products/silicon-ip-multimedia",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Mali and Immortalis graphics designs",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Ethos-U85",
+   "publisher": "Arm",
+   "url": "https://www.arm.com/products/silicon-ip-cpu/ethos/ethos-u85",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Size range and use of the AI accelerator",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Neoverse V3",
+   "publisher": "Arm",
+   "url": "https://www.arm.com/products/silicon-ip-cpu/neoverse/neoverse-v3",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Server core and mesh network",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "What is Arm Neoverse",
+   "publisher": "Arm Newsroom",
+   "url": "https://newsroom.arm.com/blog/what-is-arm-neoverse",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Neoverse family and the cloud chips that use it",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Arm and the Vera Rubin platform",
+   "publisher": "Arm Newsroom",
+   "url": "https://newsroom.arm.com/blog/arm-rubin-converged-ai-datacenter",
+   "kind": "press",
+   "date": "2026-01",
+   "supports": "CPU and network chips of NVIDIA with Arm technology",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Cortex-M0+",
+   "publisher": "Arm",
+   "url": "https://www.arm.com/products/silicon-ip-cpu/cortex-m/cortex-m0-plus",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Smallest Cortex-M core, tools and virtual hardware",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Arm Kleidi",
+   "publisher": "Arm",
+   "url": "https://www.arm.com/markets/artificial-intelligence/software/kleidi",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Software libraries for AI on Arm CPUs",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Job page: HPC operations engineer, Austin",
+   "publisher": "Built In Austin",
+   "url": "https://www.builtinaustin.com/job/hpc-engineer/9314141",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "IBM Spectrum LSF, Kubernetes, OpenStack and cloud computers for engineers",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Job page: staff platform engineer, Austin",
+   "publisher": "Arm",
+   "url": "https://careers.arm.com/job/austin/staff-devops-engineer/33099/100805674576",
+   "kind": "docs",
+   "date": "2026-10",
+   "supports": "Kubernetes operators, Helm, Argo CD and Docker",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Arm to move more chip design to Arm-based servers in cloud",
+   "publisher": "Electronic Design",
+   "url": "https://www.electronicdesign.com/markets/automation/article/21152561/electronic-design-arm-to-move-more-chip-design-to-arm-based-servers-in-cloud",
+   "kind": "press",
+   "date": "2021-01",
+   "supports": "Chip design in the AWS cloud, Databricks and goals for own data centers",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "AWS, Arm demonstrate production-scale EDA in the cloud",
+   "publisher": "eeNews Europe",
+   "url": "https://www.eenewseurope.com/en/aws-arm-demonstrate-production-scale-eda-in-the-cloud/",
+   "kind": "press",
+   "date": "2020-12",
+   "supports": "Simulations in the cloud, telemetry and speed gain",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Arm's $15 billion CPU opportunity",
+   "publisher": "Futurum Group",
+   "url": "https://futurumgroup.com/insights/arms-15-billion-cpu-opportunity-hinges-on-agentic-data-center-design/",
+   "kind": "press",
+   "date": "2026",
+   "supports": "Synopsys design tools and test hardware for the AGI CPU",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "The official history of Arm",
+   "publisher": "Arm Newsroom",
+   "url": "https://newsroom.arm.com/blog/arm-official-history",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Founders, barn, business model, offices and employees",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Arm and Meta deepen strategic partnership",
+   "publisher": "Arm Newsroom",
+   "url": "https://newsroom.arm.com/news/arm-meta-strategic-partnership",
+   "kind": "press",
+   "date": "2025-10",
+   "supports": "Neoverse in Meta data centers; PyTorch and ExecuTorch",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "ARM architecture family",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/ARM_architecture_family",
+   "kind": "encyclopedia",
+   "date": "2026",
+   "supports": "Older count of Arm chips",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Arm Just Shipped 10 Billion Chips in a Single Quarter for the First Time",
+   "publisher": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/technology/articles/arm-just-shipped-10-billion-143116038.html",
+   "kind": "press",
+   "date": "2026-11-05",
+   "supports": "First deliveries of the AGI CPU; how Arm counts chips",
+   "opened": "2026-12-26"
+  }
+ ],
+ "gaps": [
+  "Arm leases almost all its buildings. It publishes the floor area only for the head office in Cambridge.",
+  "It gives one number for the electricity of offices and data centers together.",
+  "It does not publish the number or the place of its data centers, or how many servers it has.",
+  "The numbers for the move to the AWS cloud are from 2020. Arm has not said how much of the plan it reached.",
+  "Most facts about internal software come from job pages, so they show only a part of the systems.",
+  "Three customers paid 42% of the revenue in fiscal 2026. Arm names only the largest one, Arm China."
+ ]
+}

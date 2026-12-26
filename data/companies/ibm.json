@@ -2,6 +2,18 @@
  "id": "ibm",
  "name": "IBM",
  "ticker": "IBM",
+ "self": [
+  "IBM",
+  "IBM Cloud",
+  "IBM Research",
+  "IBM Quantum",
+  "Red Hat",
+  "GitHub",
+  "IBM Granite on Hugging Face",
+  "Hugging Face",
+  "arXiv"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/IBM",
  "asOf": "2026-12-24",
  "hq": {
   "name": "IBM headquarters",
@@ -12,7 +24,7 @@
  },
  "summary": "IBM sells software, consulting, mainframes and servers, and it builds quantum computers; the business stands on Red Hat software and on machines that banks and airlines use.",
  "quirk": {
-  "text": "The parts of an IBM quantum chip must lose almost no energy. A 60 hertz tone with the same low loss would ring for 3 days.",
+  "text": "The parts of an IBM quantum chip must lose almost no energy. IBM says that a 60 hertz tone with the same low loss would ring for 3 days.",
   "ref": 10
  },
  "figures": {
@@ -191,6 +203,10 @@
    "layer": "network",
    "what": "The network that joins the data centers of one IBM Cloud region.",
    "how": "The zones of a full region stand at least one mile apart, with direct links between them. The delay inside a zone is less than 2 milliseconds.",
+   "check": {
+    "kind": "claim",
+    "text": "IBM describes its own network. This page has no independent source for it."
+   },
    "icon": "router",
    "size": {
     "value": 1000,
@@ -479,6 +495,10 @@
    "layer": "sites",
    "what": "A factory for quantum chips and cooling units. Work on it started in June 2026.",
    "how": "The first tools go in during the first half of 2028. IBM plans 500,000 qubits a year, from this factory and its chip foundry Anderon together.",
+   "check": {
+    "kind": "claim",
+    "text": "These are plans of IBM. The factory does not work yet."
+   },
    "icon": "factory",
    "size": {
     "value": 300000,
@@ -511,6 +531,10 @@
    "layer": "sites",
    "what": "IBM quantum computers that stand at universities, hospitals and research centers.",
    "how": "Other customers use IBM quantum computers through the cloud.",
+   "check": {
+    "kind": "claim",
+    "text": "IBM counts its own systems. This page has no independent source for it."
+   },
    "icon": "flask",
    "size": {
     "value": 10,
@@ -659,6 +683,10 @@
    "layer": "hardware",
    "what": "The chip inside the z17. Samsung makes it with a 5 nanometer process.",
    "how": "It has eight fast cores, an AI unit and a unit for input and output on one chip. A core can use the AI unit of each other chip in the same drawer.",
+   "check": {
+    "kind": "claim",
+    "text": "ServeTheHome gives the same cores, clock and AI speed, but from a talk by IBM. We know of no independent measurement."
+   },
    "icon": "chip",
    "size": {
     "value": 8,
@@ -691,7 +719,8 @@
    "status": null,
    "refs": [
     18,
-    19
+    19,
+    39
    ]
   },
   {
@@ -700,6 +729,10 @@
    "layer": "hardware",
    "what": "Servers for large business programs and databases.",
    "how": "IBM promises no planned stops for system maintenance. The chip has small AI units, and the server can also take Spyre cards.",
+   "check": {
+    "kind": "claim",
+    "text": "The promise about maintenance comes from IBM. We know of no independent test."
+   },
    "icon": "server",
    "size": {
     "value": 256,
@@ -778,7 +811,11 @@
    "name": "Nighthawk quantum chip",
    "layer": "hardware",
    "what": "The newest IBM quantum processor. The second version came out in 2026.",
-   "how": "Each qubit connects to four others. A fast reset clears a qubit in 400 nanoseconds, so the chip can run about 100,000 circuits in a second.",
+   "how": "Each qubit connects to four others. A fast reset clears a qubit in 400 nanoseconds, so IBM says that the chip can run about 100,000 circuits in a second.",
+   "check": {
+    "kind": "claim",
+    "text": "The speed and the gates come from IBM. We found no test by others that reaches them."
+   },
    "icon": "wafer",
    "size": {
     "value": 120,
@@ -829,6 +866,10 @@
    "layer": "hardware",
    "what": "A quantum computer that corrects its own errors. IBM plans it for 2029 in Poughkeepsie.",
    "how": "Six cooled modules work as one machine. The plan needs about 100 miles of cables.",
+   "check": {
+    "kind": "claim",
+    "text": "This is a plan. MIT Technology Review writes that some experts want ten times more operations for useful work than IBM plans for this machine."
+   },
    "icon": "flask",
    "size": {
     "value": 200,
@@ -885,7 +926,8 @@
    "status": null,
    "refs": [
     10,
-    13
+    13,
+    40
    ]
   },
   {
@@ -1044,7 +1086,11 @@
    "name": "Gross code",
    "layer": "platform",
    "what": "A method to find and fix errors in a quantum computer. The name comes from a gross, which is 144.",
-   "how": "It stores 12 logical qubits in 144 data qubits and uses 144 more to check them. The older surface code needs about ten times as many qubits for the same work.",
+   "how": "It stores 12 logical qubits in 144 data qubits and uses 144 more to check them. IBM says that the older surface code needs about ten times as many qubits for the same work.",
+   "check": {
+    "kind": "claim",
+    "text": "People of IBM made the comparison, and the journal Nature printed it. We found no clear repeat of the result by others."
+   },
    "icon": "shield",
    "size": {
     "value": 288,
@@ -1835,6 +1881,24 @@
    "date": "2026-12",
    "supports": "RSS feed with incidents, maintenance and security notices",
    "opened": true
+  },
+  {
+   "title": "IBM Telum II Processor and Spyre AI Updates at Hot Chips 2024",
+   "publisher": "ServeTheHome",
+   "url": "https://www.servethehome.com/ibm-telum-ii-processor-and-spyre-ai-updates-at-hot-chips-2024/",
+   "kind": "press",
+   "date": "2024-08-26",
+   "supports": "Cores, clock and AI speed of the chip, from a talk by IBM",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "IBM aims to build the world's first large-scale, error-corrected quantum computer by 2028",
+   "publisher": "MIT Technology Review",
+   "url": "https://www.technologyreview.com/2025/06/10/1118297/ibm-large-scale-error-corrected-quantum-computer-by-2028/",
+   "kind": "press",
+   "date": "2025-06-10",
+   "supports": "Plan for Starling and doubts about its use",
+   "opened": "2026-12-26"
   }
  ]
 }

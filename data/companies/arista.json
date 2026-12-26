@@ -2,6 +2,13 @@
  "id": "arista",
  "name": "Arista Networks",
  "ticker": "ANET",
+ "self": [
+  "Arista Networks",
+  "SEC",
+  "Arista Networks / SEC",
+  "GitHub"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Arista_Networks",
  "asOf": "2026-12-24",
  "hq": {
   "name": "Arista headquarters",
@@ -12,7 +19,7 @@
  },
  "summary": "Arista makes Ethernet switches and routers for data centers, AI clusters and offices; one operating system, EOS, runs on chips that it buys, mostly from Broadcom.",
  "quirk": {
-  "text": "A machine writes the code of SysDB, the database in the middle of EOS, says a 2014 paper. Even the port lights get the link state from it.",
+  "text": "A machine writes the code of SysDB, the database in the middle of EOS, says a 2014 paper of Arista. Even the port lights get the link state from it.",
   "ref": 5
  },
  "figures": {
@@ -56,7 +63,27 @@
    "ref": 1,
    "note": "Approximate, full-time employees."
   },
-  "electricity-total": null,
+  "electricity-total": {
+   "value": 110000,
+   "unit": "MWh/year",
+   "period": "2025",
+   "basis": "ours",
+   "ref": 9,
+   "low": 66500,
+   "high": 119000,
+   "sum": [
+    "23249/.34967",
+    "429408/3.6-1656/.18105",
+    "429408/3.6"
+   ],
+   "covers": "The whole company",
+   "how": "All energy, 429,408 gigajoules, less the fuel. We worked out the fuel from its emissions of 1,656 tonnes. The low end divides the emissions from bought power by the average of the U.S. grid. The high end counts all energy as electricity.",
+   "refs": [
+    9,
+    19,
+    20
+   ]
+  },
   "electricity-datacentres": null,
   "floor-area-total": null
  },
@@ -237,6 +264,11 @@
    "layer": "sites",
    "what": "A building for offices, laboratories and a data center in Santa Clara. Arista bought the land in 2021 and builds now.",
    "how": "The planning study shows four floors. One floor holds computer servers with closed-loop cooling. A real estate news site gives a larger floor area in 2026.",
+   "check": {
+    "kind": "differs",
+    "text": "The planning study of 2024 gives a gross floor area of 244,918 square feet. The Registry gives 363,000 square feet in 2026.",
+    "ref": 8
+   },
    "icon": "datahall",
    "size": {
     "value": 244918,
@@ -347,6 +379,10 @@
    "layer": "hardware",
    "what": "The largest switch of Arista. It is the spine of an AI cluster: the switch that connects all the other switches.",
    "how": "Line cards plug into a chassis. Each packet waits in a queue at the entry until its exit is free. The buffer has a small part on the chip and a deep part in the package.",
+   "check": {
+    "kind": "claim",
+    "text": "Network World gives the same ports and capacity, but no test. We know of no independent test."
+   },
    "icon": "rack",
    "size": {
     "value": 576,
@@ -379,7 +415,8 @@
    ],
    "status": null,
    "refs": [
-    4
+    4,
+    17
    ]
   },
   {
@@ -388,6 +425,10 @@
    "layer": "hardware",
    "what": "Many separate boxes that act as one very large switch for AI. Arista developed it with input from Meta.",
    "how": "Leaf boxes connect the servers and spine boxes connect the leaves. The leaf has a Broadcom Jericho3-AI chip with 16 GB of buffer. The spine has Ramon3 chips.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers come from Arista and from Meta, a customer that helped to develop it. We know of no independent test."
+   },
    "icon": "server",
    "size": {
     "value": 4000,
@@ -441,7 +482,7 @@
    "id": "switch-7060x",
    "name": "7060X switches",
    "layer": "hardware",
-   "what": "Flat switches for AI clusters, with a short delay.",
+   "what": "Flat switches for AI clusters.",
    "how": "The 7060X6 has 64 ports of 800 Gbps. The newer 7060XE7 has 64 ports of 1.6 Tbps, about 100 Tbps in one system.",
    "icon": "server",
    "size": {
@@ -523,7 +564,11 @@
    "name": "XPO liquid-cooled optics",
    "layer": "hardware",
    "what": "A new form of plug-in optical module with liquid cooling. More than 100 organizations support the common specification.",
-   "how": "One module gives four times the port density of today. Liquid at 45 °C cools it, and Arista expects a longer life of the parts.",
+   "how": "Arista says that one module gives four times the port density of today. Liquid at 45 °C cools it, and Arista expects a longer life of the parts.",
+   "check": {
+    "kind": "claim",
+    "text": "Arista leads this group. NAND Research confirms the liquid cooling but gives up to 500 W for one module. We know of no independent test."
+   },
    "icon": "laser",
    "size": {
     "value": 204.8,
@@ -555,7 +600,8 @@
    "links": [],
    "status": null,
    "refs": [
-    4
+    4,
+    18
    ]
   },
   {
@@ -563,7 +609,11 @@
    "name": "EOS operating system",
    "layer": "platform",
    "what": "The operating system on all switches and routers of Arista. The same software image runs on each model.",
-   "how": "EOS runs on Linux. Each function is a separate process that can restart alone. A 2014 paper says that automatic tests run all day on real and emulated switches, without manual tests.",
+   "how": "EOS runs on Linux. Each function is a separate process that can restart alone. A 2014 paper of Arista says that automatic tests run all day on real and emulated switches, without manual tests.",
+   "check": {
+    "kind": "claim",
+    "text": "Arista describes its own software. This page has no independent source for it."
+   },
    "icon": "code",
    "size": null,
    "more": [],
@@ -586,7 +636,11 @@
    "name": "SysDB state database",
    "layer": "platform",
    "what": "The database inside each switch that holds its complete state. The processes of EOS talk to each other only through it.",
-   "how": "A process writes its state, and other processes get a message about the change. A 2014 paper says that a machine writes the code of the database from a description of the data, to lower the risk of mistakes.",
+   "how": "A process writes its state, and other processes get a message about the change. A 2014 paper of Arista says that a machine writes the code of the database from a description of the data, to lower the risk of mistakes.",
+   "check": {
+    "kind": "claim",
+    "text": "Arista describes its own design. This page has no independent source for it."
+   },
    "icon": "database",
    "size": null,
    "more": [],
@@ -711,7 +765,11 @@
    "name": "AI fabric at Meta",
    "layer": "data",
    "what": "A network of AI clusters at Meta that behaves like one large switch. The 7700R4 of Arista has this design, and Meta uses it.",
-   "how": "The leaf switches have Jericho3-AI chips and the spine switches have Ramon3 chips. All GPUs can send at full speed at the same time. Meta runs its own FBOSS software on the boxes.",
+   "how": "The leaf switches have Jericho3-AI chips and the spine switches have Ramon3 chips. Meta says that all GPUs can send at full speed at the same time. Meta runs its own FBOSS software on the boxes.",
+   "check": {
+    "kind": "claim",
+    "text": "Meta describes its own network. This page has no independent source for it."
+   },
    "icon": "datahall",
    "size": {
     "value": 18000,
@@ -746,6 +804,10 @@
    "layer": "product",
    "what": "Hardware for data centers, AI clusters, offices and long-distance links, with the EOS software on it.",
    "how": "Two customers bring 42% of the total revenue: one 26% and one 16%. The annual report does not name them.",
+   "check": {
+    "kind": "claim",
+    "text": "The count of ports comes from a presentation of Arista for investors. This page has no independent source for it."
+   },
    "icon": "router",
    "size": {
     "value": 7576900000,
@@ -1101,10 +1163,46 @@
    "date": "2026-12",
    "supports": "Common interface to switch chips",
    "opened": true
+  },
+  {
+   "title": "Buyer's guide to AI networking technology",
+   "publisher": "Network World",
+   "url": "https://www.networkworld.com/article/4087534/buyers-guide-to-ai-networking-technology.html",
+   "kind": "press",
+   "date": "2025",
+   "supports": "Ports and capacity of the 7800R4",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Cisco and NVIDIA: Optical Ultra-Dense Small Form Factor Pluggable (USFP) Specification",
+   "publisher": "NAND Research",
+   "url": "https://nand-research.com/cisco-and-nvidia-optical-ultra-dense-small-form-factor-pluggable-usfp-specification/",
+   "kind": "report",
+   "date": "2026",
+   "supports": "XPO modules with liquid cooling and up to 500 W",
+   "opened": "2026-12-26"
+  },
+  {
+   "title": "Verification opinion, Arista 2025",
+   "publisher": "TÜV SÜD America",
+   "url": "https://www.arista.com/assets/data/pdf/TUV-SUD-VO-Arista-2025.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Emissions of 2025: 1,656 tonnes from fuel and 23,249 tonnes from bought power. We read the numbers in a search result, because the site refused our program.",
+   "opened": false
+  },
+  {
+   "title": "eGRID2023 summary tables",
+   "publisher": "U.S. EPA",
+   "url": "https://www.epa.gov/system/files/documents/2025-06/summary_tables_rev2.pdf",
+   "kind": "docs",
+   "date": "2025-06",
+   "supports": "Average emissions of the U.S. power grid: 770.9 pounds of CO2e for each MWh, which is 0.34967 tonnes",
+   "opened": "2026-12-26"
   }
  ],
  "gaps": [
-  "Electricity use as one number: the report on arista.com is behind a check that stops automatic readers, and only a third-party copy of total energy was readable.",
+  "The report of Arista is behind a check that stops automatic readers, so we did not read its electricity use. The figure here is our estimate.",
   "The two customers with 26% and 16% of revenue have no name in the annual report.",
   "The public cloud behind CloudVision as a service is not named on the status page.",
   "Total floor area, and the size of the rented data centers, are not public.",
