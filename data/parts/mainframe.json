@@ -1,0 +1,114 @@
+{
+ "id": "mainframe",
+ "asOf": "2026-12-26",
+ "parts": {
+  "Front door": {
+   "why": "Air moves through the machine from front to back, so the front takes in the cool air of the room.",
+   "ref": 0,
+   "fact": {
+    "text": "With its covers, one frame is 624 mm wide and 1,207 mm deep.",
+    "ref": 2
+   }
+  },
+  "Support elements": {
+   "why": "There are two, so one can take over when the other fails. Each has two power supplies of its own.",
+   "ref": 0,
+   "fact": {
+    "text": "The machine has no emergency power switch. Service staff use a task on a support element to imitate one.",
+    "ref": 0
+   }
+  },
+  "I/O drawer": {
+   "why": "Two switch cards feed the adapters. If a cable or one path fails, a single switch card can drive all sixteen adapters.",
+   "ref": 0,
+   "fact": {
+    "text": "A full system has four frames and up to twelve of these drawers.",
+    "ref": 0
+   }
+  },
+  "Cold plates": {
+   "why": "The four plates get their water side by side, not one after another, so each processor stays equally cool.",
+   "ref": 1,
+   "fact": {
+    "text": "The coolant is 40 percent propylene glycol and 60 percent water. The machine leaves the factory already filled.",
+    "ref": 1
+   }
+  },
+  "Processor modules": {
+   "why": "Two chips sit close together in one module, so data passes between them quickly.",
+   "ref": 1,
+   "fact": {
+    "text": "Each chip has 42 billion transistors and measures about 24 by 24 mm. Its cores run at 5.5 GHz.",
+    "ref": 0
+   }
+  },
+  "Processor drawers": {
+   "why": "In a machine with several drawers, one can be taken out for repair while the others go on with the work.",
+   "ref": 0,
+   "fact": {
+    "text": "Two spare processor cores wait in the machine and replace cores that fail. Each drawer runs at full power with one supply broken.",
+    "ref": 0
+   }
+  },
+  "Radiator": {
+   "why": "Water brings the heat of the processors here and fans blow it into the room. So the building does not have to supply cold water.",
+   "ref": 0,
+   "fact": {
+    "text": "Its number of fan units depends on the drawers: three, four or five for one, two or three processor drawers.",
+    "ref": 0
+   }
+  },
+  "Frame": {
+   "why": "It has the standard width of 19 inches, so the machine fits in the usual rows of a data center.",
+   "ref": 0,
+   "fact": {
+    "text": "Without its covers it is 600 mm wide, 1,070 mm deep and 2,015 mm high.",
+    "ref": 2
+   }
+  },
+  "Pumps and hoses": {
+   "why": "A broken pump must not stop the machine, so there are two. One can be replaced while the other keeps running.",
+   "ref": 0,
+   "fact": {
+    "text": "The hoses are made for more than 13 times the pressure that they carry in use.",
+    "ref": 1
+   }
+  },
+  "Power distribution units": {
+   "why": "They work in pairs on separate power feeds. If one is lost, the machine keeps running on the other.",
+   "ref": 0,
+   "fact": {
+    "text": "The machine can switch each outlet by itself and so test whether every power cable is in the right place.",
+    "ref": 0
+   }
+  },
+  "Rear door": {
+   "why": "All cables for power, data and control leave at the back, so nothing hangs in front of the machine.",
+   "ref": 0,
+   "fact": {
+    "text": "The power cords are 4.26 meters long and can leave the frame at the top or at the bottom.",
+    "ref": 0
+   }
+  }
+ },
+ "refs": [
+  {
+   "title": "IBM z17 (9175) Technical Guide, SG24-8579",
+   "publisher": "IBM Redbooks",
+   "url": "https://www.redbooks.ibm.com/redbooks/pdfs/sg248579.pdf",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "IBM Z and IBM LinuxONE 9175 Enterprise-Class Internal Liquid-Cooling System",
+   "publisher": "IBM",
+   "url": "https://www.ibm.com/support/pages/system/files/inline-files/9175%20Internal%20Water%20Cooling%20System.pdf",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "9175 ME1: Physical dimensions",
+   "publisher": "IBM Documentation",
+   "url": "https://www.ibm.com/docs/en/systems-hardware/zsystems/9175-ME1?topic=specifications-physical-dimensions",
+   "read": "2026-12-26"
+  }
+ ]
+}

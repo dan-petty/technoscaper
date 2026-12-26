@@ -1,0 +1,112 @@
+{
+ "id": "cray",
+ "asOf": "2026-12-26",
+ "parts": {
+  "Wire mat": {
+   "why": "A signal needs more time on a longer wire. The columns stand in a circle, so that the distances between the modules stay small.",
+   "ref": 0,
+   "fact": {
+    "text": "More than 60 miles of wire are in the machine, and no piece is longer than 3 feet.",
+    "ref": 2
+   }
+  },
+  "Tower": {
+   "why": "The columns fill only 270 degrees of the circle. The gap lets a slim person step inside and reach the wires.",
+   "ref": 0,
+   "fact": {
+    "text": "The four columns in the center do the computing. The four columns on each side of them hold the memory.",
+    "ref": 1
+   }
+  },
+  "Cold bars": {
+   "why": "The Cray-1 makes about four times as much heat per cubic inch as the CDC 7600 before it, so it needed a new way of cooling.",
+   "ref": 0,
+   "fact": {
+    "text": "It took a year and a half to make the first good cold bar, because cast aluminum is porous and lets Freon leak out.",
+    "ref": 0
+   }
+  },
+  "Circuit modules": {
+   "why": "The whole machine uses one basic construction for its modules: two circuit boards on a copper plate.",
+   "ref": 1,
+   "fact": {
+    "text": "The machine has 1,662 modules of 113 types.",
+    "ref": 0
+   }
+  },
+  "One module": {
+   "why": "Heat flows through the copper plate to the sides of the column. Steel pins press the plate against the cold bar.",
+   "ref": 0,
+   "fact": {
+    "text": "One module can carry up to 288 chip packages, and it gives off about 50 watts on average.",
+    "ref": 1
+   }
+  },
+  "Column cover": {
+   "why": "Behind each cover stand two chassis, one above the other. Each chassis is 28 inches high and has room for 72 modules.",
+   "ref": 0,
+   "fact": {
+    "text": "With the base, the columns are 77 inches high. The circle that they form is 56.5 inches wide.",
+    "ref": 0
+   }
+  },
+  "Bench cushions": {
+   "why": "The seat hides the power supplies and a part of the Freon pipes, which stand right beside the columns that need them.",
+   "ref": 0,
+   "fact": {
+    "text": "In 1976 the newspaper Computerworld called the machine \"the world's most expensive love-seat\".",
+    "ref": 0
+   }
+  },
+  "Power supplies": {
+   "why": "They have no regulation of their own, because the machine draws the same power all the time. Motor generators in front of them keep the voltage steady.",
+   "ref": 1,
+   "fact": {
+    "text": "There are 36 supplies: twenty for 5.2 volts and sixteen for 2 volts.",
+    "ref": 1
+   }
+  },
+  "Bench panel": {
+   "why": "The cabinets at the foot of the columns reach out about two and a half feet. They hold the power supplies and the distribution of the coolant.",
+   "ref": 1,
+   "fact": {
+    "text": "The base is 103.5 inches wide and 19 inches high.",
+    "ref": 0
+   }
+  },
+  "Base and pipes": {
+   "why": "Freon takes the heat out of the columns and gives it to water in a heat exchanger.",
+   "ref": 0,
+   "fact": {
+    "text": "Cooling trouble delayed the first machine by six months: oil leaked out with the Freon and covered the boards until they shorted out.",
+    "ref": 3
+   }
+  }
+ },
+ "refs": [
+  {
+   "title": "The CRAY-1 Computer System (Richard M. Russell)",
+   "publisher": "Computer History Museum",
+   "url": "https://tcm.computerhistory.org/ComputerTimeline/Chap44_cray1_CS2.pdf",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "CRAY-1 Computer System Hardware Reference Manual 2240004, Rev. E",
+   "publisher": "Cray Research, at Bitsavers",
+   "url": "https://bitsavers.org/pdf/cray/CRAY-1/2240004E_Hardware_Reference_197905.pdf",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "The Cray-1 Supercomputer",
+   "publisher": "Computer History Museum",
+   "url": "https://www.computerhistory.org/revolution/supercomputers/10/7",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Cray-1",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cray-1",
+   "read": "2026-12-26"
+  }
+ ]
+}

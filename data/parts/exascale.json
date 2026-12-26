@@ -1,0 +1,132 @@
+{
+ "id": "exascale",
+ "asOf": "2026-12-26",
+ "parts": {
+  "Supply pipes": {
+   "why": "The cooling water runs in a closed loop. A pump unit moves it and passes its heat on to the water of the building.",
+   "ref": 0,
+   "fact": {
+    "text": "The water of the building may be as warm as 32 °C, so many sites need no chillers.",
+    "ref": 0
+   }
+  },
+  "Cabinet": {
+   "why": "The frame brings power, water and network to 64 compute blades, so a blade needs no cooling machine of its own.",
+   "ref": 0,
+   "fact": {
+    "text": "A full cabinet weighs about 8,000 pounds and can use up to 400 kilowatts.",
+    "ref": 1
+   }
+  },
+  "Side panel": {
+   "why": "Water takes the heat away, so the cabinet has no fans and its walls need no openings for air.",
+   "ref": 0,
+   "fact": {
+    "text": "A cabinet of this type is 98 inches high, 46.5 inches wide and 68.5 inches deep.",
+    "ref": 4
+   }
+  },
+  "Chassis": {
+   "why": "Compute blades stand upright and switch blades lie flat. They cross inside an open frame, so each switch can touch every compute blade.",
+   "ref": 0,
+   "fact": {
+    "text": "If the control module of a chassis is pulled out, all blades and switches of that chassis shut down.",
+    "ref": 3
+   }
+  },
+  "Compute blades": {
+   "why": "All blades have the same outer form, so a new type of processor can go into the same cabinet later.",
+   "ref": 0,
+   "fact": {
+    "text": "A Frontier cabinet has 128 nodes: two in each of its 64 blades.",
+    "ref": 1
+   }
+  },
+  "Open blade": {
+   "why": "Accelerators do many calculations at the same time. Each of the four in a node has its own link to the network.",
+   "ref": 1,
+   "fact": {
+    "text": "Each accelerator holds two compute chips, so a program sees eight of them in one node.",
+    "ref": 2
+   }
+  },
+  "Cold plates": {
+   "why": "Water carries heat away right at the chip. Even the memory modules and the network cards are cooled with water.",
+   "ref": 1,
+   "fact": {
+    "text": "The slide of a blade from Oak Ridge shows the power converters between its two nodes.",
+    "ref": 1
+   }
+  },
+  "Blade hoses": {
+   "why": "Quick couplings close without a drip. So one blade can be taken out for repair while the rest of the system runs.",
+   "ref": 0,
+   "fact": {
+    "text": "Four pumps of 350 horsepower move about 6,000 gallons of water through Frontier each minute.",
+    "ref": 5
+   }
+  },
+  "Rectifiers": {
+   "why": "The cabinet gets three-phase alternating current. The rectifiers make direct current of 380 volts, and the blades step it down for their chips.",
+   "ref": 0,
+   "fact": {
+    "text": "Two neighboring chassis share one shelf of rectifiers.",
+    "ref": 3
+   }
+  },
+  "Switch blades": {
+   "why": "A switch plugs straight into the eight compute blades of its chassis, so this part of the network needs no cable.",
+   "ref": 0,
+   "fact": {
+    "text": "The switch chip has 64 ports. Together they carry 12.8 terabits per second.",
+    "ref": 0
+   }
+  },
+  "Network cables": {
+   "why": "Copper is enough for the short ways inside a group of switches. Only the long ways between the groups need optical cables.",
+   "ref": 0,
+   "fact": {
+    "text": "All the cables of Frontier together are 145 kilometers long.",
+    "ref": 5
+   }
+  }
+ },
+ "refs": [
+  {
+   "title": "HPE Cray EX Liquid-Cooled Cabinet for Large-Scale Systems",
+   "publisher": "Hewlett Packard Enterprise",
+   "url": "https://assets.ext.hpe.com/is/content/hpedam/documents/a50002000-2999/a50002389/a50002389enw.pdf",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Frontier's Exascale Architecture (Scott Atchley, 2022)",
+   "publisher": "Oak Ridge National Laboratory",
+   "url": "https://nowlab.cse.ohio-state.edu/static/media/workshops/presentations/exacomm22/01_Keynote_ExaComm22-Frontiers_Exascale_Architecture-final.pdf",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Frontier User Guide",
+   "publisher": "Oak Ridge Leadership Computing Facility",
+   "url": "https://docs.olcf.ornl.gov/systems/frontier_user_guide.html",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Glossary of Cray System Management",
+   "publisher": "Hewlett Packard Enterprise",
+   "url": "https://github.com/Cray-HPE/docs-csm/blob/release/1.7/glossary.md",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Cray EX",
+   "publisher": "Glenn K. Lockwood",
+   "url": "https://www.glennklockwood.com/garden/cray-ex",
+   "read": "2026-12-26"
+  },
+  {
+   "title": "Frontier (supercomputer)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Frontier_(supercomputer)",
+   "read": "2026-12-26"
+  }
+ ]
+}

@@ -10,10 +10,14 @@ export const ABOUT = {
   router: 'passive-optical-network', phone: 'smartphone', towerpc: 'ibm-pc', harddisk: 'winchester-disk', modem: 'modem', manhole: 'submarine-fiber-cable', streetduct: 'optical-fiber', repeater: 'erbium-amplifier', cable: 'submarine-fiber-cable', branch: 'branching-unit',
   processor: 'microprocessor', ssd: 'nvme-ssd', optic: 'fiber-ethernet', tape: 'lto-tape', floppy: 'floppy-disk', corememory: 'core-memory', tube: 'vacuum-tube', oldcable: 'submarine-telegraph-cable',
   booster: 'reusable-rocket', reactor: 'nuclear-power', switch: 'network-switch', robotarm: 'industrial-robot', scanner: 'euv-lithography', cryostat: 'quantum-computer', battery: 'lithium-ion-battery', accelerator: 'gpu-server', memory: 'dram', nic: 'smart-nic',
+  telegraph: 'electric-telegraph', wallphone: 'copper-telephone-line', switchboard: 'manual-switchboard', stepswitch: 'step-by-step-exchange', sparkgap: 'spark-gap-telegraphy', teleprinter: 'teleprinter', relay: 'relay-computer', transistor: 'transistor', tapedrive: 'magnetic-tape-reel',
+  ramac: 'ramac-disk', rubylaser: 'laser', minicomputer: 'minicomputer', system360: 'transistor-mainframe', cray: 'supercomputer', mainframe: 'mainframe-today', exascale: 'supercomputer',
 };
 /** The machine to take apart for a technology. */
 export const APART = { 'submarine-fiber-cable': 'cable', gps: 'gpssat', 'starlink-leo': 'leosat', 'geostationary-relay': 'geosat', modem: 'modem', 'helium-disk': 'harddisk', 'rack-server': 'server', 'cellular-4g': 'cellmast', smartphone: 'phone', 'hyperscale-hall': 'datahall', 'raised-floor-room': 'datahall', 'passive-optical-network': 'router', 'erbium-amplifier': 'repeater', 'branching-unit': 'branch', 'ibm-pc': 'towerpc', 'winchester-disk': 'harddisk', 'optical-fiber': 'streetduct', microprocessor: 'processor', 'nvme-ssd': 'ssd', 'fiber-ethernet': 'optic', 'lto-tape': 'tape', 'floppy-disk': 'floppy', 'core-memory': 'corememory', 'vacuum-tube': 'tube', 'submarine-telegraph-cable': 'oldcable',
-  'reusable-rocket': 'booster', 'nuclear-power': 'reactor', 'network-switch': 'switch', 'industrial-robot': 'robotarm', 'euv-lithography': 'scanner', 'quantum-computer': 'cryostat', 'lithium-ion-battery': 'battery', 'gpu-server': 'accelerator', 'high-bandwidth-memory': 'accelerator', dram: 'memory', 'smart-nic': 'nic' };
+  'reusable-rocket': 'booster', 'nuclear-power': 'reactor', 'network-switch': 'switch', 'industrial-robot': 'robotarm', 'euv-lithography': 'scanner', 'quantum-computer': 'cryostat', 'lithium-ion-battery': 'battery', 'gpu-server': 'accelerator', 'high-bandwidth-memory': 'accelerator', dram: 'memory', 'smart-nic': 'nic',
+  'electric-telegraph': 'telegraph', 'morse-code': 'telegraph-morse-key', 'copper-telephone-line': 'wallphone', 'manual-switchboard': 'switchboard', 'step-by-step-exchange': 'stepswitch', 'spark-gap-telegraphy': 'sparkgap', teleprinter: 'teleprinter', 'relay-computer': 'relay', transistor: 'transistor', 'magnetic-tape-reel': 'tapedrive',
+  'ramac-disk': 'ramac', laser: 'rubylaser', minicomputer: 'minicomputer', 'transistor-mainframe': 'system360', supercomputer: 'cray', 'mainframe-today': 'mainframe' };
 /** Parts of the machines, by their names. */
 export const PARTS = {
   geosat: { 'Solar wing': 'tech:solar-cell' },
@@ -44,6 +48,22 @@ export const PARTS = {
   tube: { Grid: 'tech:vacuum-tube' },
   oldcable: { 'Gutta-percha': 'assembly:cable', 'Copper strand': 'tech:electric-telegraph' },
   branch: { ...all(['Trunk leg', 'Main leg', 'Branch leg'], 'assembly:cable'), 'Relay unit': 'tech:branching-unit' },
+  telegraph: { 'Morse key': 'tech:electric-telegraph', 'Paper strip': 'tech:morse-code', 'Line wire': 'assembly:oldcable' },
+  wallphone: { Backboard: 'tech:copper-telephone-line', 'Hand generator': 'assembly:switchboard' },
+  switchboard: { ...all(['Line wires', 'Line jacks'], 'tech:copper-telephone-line'), 'Head receiver': 'assembly:wallphone', 'Cord pairs': 'assembly:stepswitch' },
+  stepswitch: { Relays: 'assembly:relay', Wipers: 'tech:step-by-step-exchange', 'Contact banks': 'assembly:switchboard' },
+  sparkgap: { 'Morse key': 'assembly:telegraph', 'Spark gap': 'tech:spark-gap-telegraphy', 'Aerial and earth leads': 'tech:alternator-longwave' },
+  relay: { 'Contact springs': 'tech:relay-computer', Armature: 'assembly:stepswitch' },
+  teleprinter: { ...all(['Keyboard', 'Selector'], 'tech:baudot-code'), 'Type basket': 'tech:teletype-33' },
+  transistor: { 'Germanium crystal': 'assembly:processor', 'Gold foil': 'tech:transistor' },
+  tapedrive: { 'Magnetic tape': 'assembly:tape', 'Logic panel': 'assembly:transistor', Cabinet: 'assembly:system360' },
+  ramac: { 'Disk array': 'assembly:harddisk', 'Access arms': 'tech:ramac-disk' },
+  rubylaser: { 'Ruby rod': 'tech:laser' },
+  minicomputer: { 'Core memory': 'assembly:corememory', 'Flip-chip card': 'assembly:transistor', 'Processor modules': 'assembly:processor' },
+  system360: { 'Microprogram store': 'tech:punched-card', 'Core storage': 'assembly:corememory', 'Logic gate A': 'assembly:transistor', 'Channel cables': 'assembly:tapedrive', Frame: 'assembly:mainframe' },
+  mainframe: { 'Processor modules': 'assembly:processor', 'Processor drawers': 'assembly:memory', Frame: 'tech:mainframe-today' },
+  cray: { 'Wire mat': 'tech:twisted-pair-ethernet', Tower: 'assembly:exascale' },
+  exascale: { 'Open blade': 'assembly:accelerator', 'Switch blades': 'assembly:switch', 'Network cables': 'assembly:optic', 'Compute blades': 'tech:blade-server', Cabinet: 'tech:supercomputer' },
 };
 /** Where a part of a machine leads: its own door, or the technology in its note (data/parts). */
 export const into = (id, name, note) => go(PARTS[id]?.[name] || (note?.tech && `tech:${note.tech}`));
@@ -51,7 +71,7 @@ export const into = (id, name, note) => go(PARTS[id]?.[name] || (note?.tech && `
 export const SITE = { datacentre: 'assembly:datahall', exchange: 'assembly:router', substation: 'assembly:transformer', mast: 'assembly:cellmast', cell_mast: 'assembly:cellmast', cable_landing: 'assembly:cable', dish: 'assembly:earthstation', earth_station: 'assembly:earthstation', fab: 'tech:microprocessor', power_plant: 'assembly:generator' };
 /** The machine that the sign of a company part shows, by the sign. A list has the words that must be in the text of the part, because one sign stands for several things: the first match counts, and no match means no machine. */
 export const INSIDE = {
-  datahall: 'datahall', rack: 'rack', server: [[/^.{0,30}memory module/i, 'memory'], [/./, 'server']], wafer: [[/\bEUV\b|High NA/, 'scanner'], [/\bDRAM\b/, 'memory']], router: [[/network cards?|infrastructure processors?/i, 'nic'], [/./, 'switch']], transformer: 'transformer', satellite: 'leosat', chip: [[/^[\w ]*\bCPUs?\b/, 'processor'], [/\bGPUs?\b|AI (chip|accelerator)s\b|\bTPU/i, 'accelerator'], [/\bHBM/, 'accelerator'], [/\bDRAM\b|memory modules?/i, 'memory'], [/network cards?|\bDPU/i, 'nic'], [/./, 'processor']], robot: [[/\brobots\b|service robot/i, 'robotarm']], rocket: [[/\bFalcon\b/, 'booster']], plug: [[/\bbatter(y|ies)\b/i, 'battery'], [/Ethernet adapters|network cards?/i, 'nic']], flask: [[/^.{0,40}quantum computer/i, 'cryostat']],  phone: 'phone', mast: 'cellmast',
+  datahall: 'datahall', rack: [[/^(El Capitan|Frontier|Aurora)\b/, 'exascale'], [/./, 'rack']], server: [[/^.{0,30}memory module/i, 'memory'], [/^IBM z\d+|^Mainframes\b/, 'mainframe'], [/./, 'server']], wafer: [[/\bEUV\b|High NA/, 'scanner'], [/\bDRAM\b/, 'memory']], router: [[/network cards?|infrastructure processors?/i, 'nic'], [/./, 'switch']], transformer: 'transformer', satellite: 'leosat', chip: [[/^[\w ]*\bCPUs?\b/, 'processor'], [/\bGPUs?\b|AI (chip|accelerator)s\b|\bTPU/i, 'accelerator'], [/\bHBM/, 'accelerator'], [/\bDRAM\b|memory modules?/i, 'memory'], [/network cards?|\bDPU/i, 'nic'], [/./, 'processor']], robot: [[/\brobots\b|service robot/i, 'robotarm']], rocket: [[/\bFalcon\b/, 'booster']], plug: [[/\bbatter(y|ies)\b/i, 'battery'], [/Ethernet adapters|network cards?/i, 'nic']], flask: [[/^.{0,40}quantum computer/i, 'cryostat']],  phone: 'phone', mast: 'cellmast',
   cable: [[/subsea|submarine|sea floor|\bPacific\b/i, 'cable'], [/optical/i, 'optic'], [/\bfiber/i, 'streetduct']], drive: [[/flash drive|solid-state/i, 'ssd'], [/./, 'harddisk']], generator: [[/nuclear/i, 'reactor'], [/\bbatter(y|ies)\b/i, 'battery'], [/\bma(ke|de)s? .*electricity|\bturbines?\b/i, 'generator']], dish: [[/\bsites\b/i, 'earthstation']],
   laser: [[/laser terminals/i, 'leosat-laser-terminal'], [/fiber|optic/i, 'optic'], [/recording head|\bdisk\b/i, 'harddisk']],
 };

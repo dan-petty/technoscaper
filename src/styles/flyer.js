@@ -78,7 +78,7 @@ export default {
     // Dark round parts get one hard highlight.
     else if (g.kind == SOLID && g.accent == 0 && g.tone < .72 && abs(dot(g.n, normalize(-uRight + .55 * vec3(uView.x, 0., uView.z))) - .93) < .012) {
       float bend = distance(nAt(ivec2(px - vec2(5. * uPx, 0.))), nAt(ivec2(px + vec2(5. * uPx, 0.))));
-      if (bend > .004 && bend < .7 && !ends(g, px + vec2(0., 7. * uPx)) && !ends(g, px - vec2(0., 7. * uPx))) c = uWhite;
+      if (bend > .004 && bend < .7 && idAt(ivec2(px - vec2(5. * uPx, 0.))) == g.id && idAt(ivec2(px + vec2(5. * uPx, 0.))) == g.id /* two flat parts at an angle are not round */ && !ends(g, px + vec2(0., 7. * uPx)) && !ends(g, px - vec2(0., 7. * uPx))) c = uWhite;
     }
     if (hot(g)) c = mix(base, same(base, uBlue) || same(base, uInk) ? uWhite : uBlue, hatch(a.x + a.y, .4, 11.));
     // Lines, but not on bars that are hardly wider than a line.

@@ -1,0 +1,115 @@
+// Teletype Model 15 sending and receiving page printer (1930), in millimeters. x: width, z: depth, keyboard at +z. The table is y = 0.
+// Width 18 inches and depth 21.5 inches are those of the Teletype list of September 1946; the height of 15.5 inches is that of the set with its table (42) less the table (26.5).
+// The mechanism is in proportion from figure 9 (a cut through the typing unit) and from the photos of Teletype Bulletin 144 of 1931. Levers and small springs are left out; 26 type bars stand for the whole set.
+import { arc, disc, plan } from './plan.js';
+export const meta = {
+  id: 'teleprinter', name: 'Teleprinter', tier: '1930s',
+  caption: 'The Teletype Model 15: it types what arrives over a telegraph line, 60 words a minute, and its keyboard sends.',
+  source: ['https://bitsavers.org/communications/teletype/15/144_Model15_Descr_Feb31.pdf', 'https://deramp.com/downloads/teletype/Model%2015/System%20Catalog.pdf', 'https://en.wikipedia.org/wiki/Teletype_Corporation'],
+  view: { height: 1.42, radius: 1.5, target: [-.05, .31, -.22] },
+};
+export default k => {
+  const { KIND, group, at, turn, box, cyl, slab, washer, revolve, many, weld, tube, bar, helix, extrude, assembly } = k, { flat, part } = plan(k), P = Math.PI;
+  const black = { tone: .1 }, dark = { tone: .26 }, cast = { tone: .72 }, steel = { tone: .85 }, brass = { tone: .6 };
+  /** Shape given in depth and height [z, y], w wide along x, its middle at x = 0. */
+  const side = (pts, w, hint, holes) => { const m = extrude(pts, w, hint, holes); m.geometry.rotateY(-P / 2); return m; };
+  const across = (r, l, hint, seg = 24) => { const m = cyl(r, r, l, hint, seg); m.geometry.translate(0, -l / 2, 0).rotateZ(P / 2); return m; };  // round bar along x, middle at 0
+  const along = (r, l, hint, seg = 24) => { const m = cyl(r, r, l, hint, seg); m.geometry.rotateX(P / 2); return m; };                       // round bar along z, from 0
+  const rot = (o, a) => turn(o, 0, a), cog = (n, r, d) => Array.from({ length: n * 4 }, (_, i) => { const a = (i + .5) * P / (2 * n), q = (i & 3) < 2 ? r + d / 2 : r - d / 2; return [q * Math.cos(a), q * Math.sin(a)]; });
+  const gearX = (n, r, w, hint, bore = 0) => side(cog(n, r, 3.4), w, hint, bore ? [disc(0, 0, bore)] : []), gearY = (n, r, h, hint) => flat(cog(n, r, 3.4), h, hint);
+  const tidy = p => p.filter((v, i, a) => !i || Math.hypot(v[0] - a[i - 1][0], v[1] - a[i - 1][1]) > .05);
+  const band = (p, t, s0 = 1, s1 = -1) => { const edge = s => p.map((v, i) => { const a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [v[0] - s * t * (b[1] - a[1]) / l, v[1] + s * t * (b[0] - a[0]) / l]; }); return [...edge(s0), ...edge(s1).reverse()]; };
+  // A belt over circles { x, y, r, s }: s is 1 when it turns to the left around the circle, -1 to the right. A circle with r = 0 is an end.
+  const belt = c => { const out = []; let into = null; c.forEach((a, i) => { const b = c[i + 1]; let from = into, to = null; if (b) { const dx = b.x - a.x, dy = b.y - a.y, n = Math.atan2(dy, dx) + Math.acos((b.s * b.r - a.s * a.r) / Math.hypot(dx, dy)); to = a.s > 0 ? n + P : n; into = b.s > 0 ? n + P : n; } from ??= to; to ??= from; let d = to - from; while (d * a.s < -1e-6) d += a.s * 2 * P; while (d * a.s > 2 * P) d -= a.s * 2 * P; const m = Math.max(1, Math.ceil(Math.abs(d) / .12)); for (let j = 0; j <= m; j++) out.push([a.x + a.r * Math.cos(from + d * j / m), a.y + a.r * Math.sin(from + d * j / m)]); }); return tidy(out); };
+
+  const PL = [-13, 311], ROLL = [-193, 273], ROD = [-104, 352], SH = [-8, 88], SIDE = 168;      // [z, y] of the platen, the paper roll, the guide rod and the main shaft; the side frames
+
+  // Cover: a bent sheet with side walls, a window at the top and an open front for the keyboard.
+  const skin = [[-271, 4], [-271, 330], ...arc(-211, 332, 60, P, P / 2, 8), [-30, 392], ...arc(20, 332, 60, P / 2, P / 4, 4), [118, 318], ...arc(92, 288, 58, P / 5, 0, 5), [150, 60]], cut = z0 => { const i = skin.findIndex(v => v[0] >= z0), a = skin[i - 1], b = skin[i], t = (z0 - a[0]) / (b[0] - a[0]); return [i, [z0, a[1] + (b[1] - a[1]) * t]]; };
+  const [i0, p0] = cut(-34), [i1, p1] = cut(108), [i2, p2] = cut(28), top = tidy([p0, ...skin.slice(i0, i1), p1]), pane = tidy([p2, ...skin.slice(i2, i1), p1]), rest = [tidy([...skin.slice(0, i0), p0]), tidy([p1, ...skin.slice(i1)])];
+  const wall = [...skin.slice(0, -1), [150, 60], [150, 4]], cover = group(weld(group(rest.map(p => side(band(p, 1.5), 450)), [-1, 1].map(s => at(side(band(top, 1.5), 88), s * 181, 0, 0)), [-1, 1].map(s => at(side(wall, 3, {}, s > 0 ? [[[-190, 90], [-110, 90], [-110, 130], [-190, 130]]] : []), s * 226.5, 0, 0))), { tone: .3 }),
+    side(band(pane, 1), 270, { kind: KIND.glass, tone: .95 }), at(side(band(pane.slice(0, 2), 3), 274, { tone: .6 }), 0, 1, 0), [-1, 1].map(s => at(side(band(top, 2.6), 7, { tone: .6 }), s * 138.5, 0, 0)), at(box(120, 34, 2, { tone: .06 }), -10, 84, 151.5), at(box(104, 9, 1, brass), -10, 98, 153.5), many(box(12, 34, 2), [[-172, 84, 151.5], [172, 84, 151.5]], { tone: .06 }), at(box(300, 8, 14, { tone: .5 }), 0, 200, 158), many(washer(3.4, 0.01, 2, {}, 14).geometry.rotateX(P / 2), [[-200, 230, 151], [200, 230, 151], [-200, 110, 151], [200, 110, 151]], steel),
+    many(box(2, 3, 78), Array.from({ length: 5 }, (_, i) => [228, 94 + i * 7, -150]), dark));
+
+  // Paper: a roll, and one web over the guide rod, behind and under the platen and up through the window.
+  const web = belt([{ x: ROLL[0], y: ROLL[1], r: 60, s: -1 }, { x: ROD[0], y: ROD[1], r: 5.4, s: -1 }, { x: PL[0], y: PL[1], r: 30.8, s: 1 }, { x: 8, y: 372, r: 0, s: 1 }, { x: -22, y: 440, r: 0, s: 1 }]);
+  const lines = []; for (let i = 0; i < 5; i++) lines.push([-88 + (i % 2 ? 80 : 68), 0, i, i % 2 ? 160 : 136]);
+  const paper = group(at(across(60, 216, { tone: .97 }, 72), 0, ROLL[1], ROLL[0]), [24, 34, 44, 53].map(r => at(turn(washer(r + .7, r, .6, { tone: .5 }, 60), 0, 0, -P / 2), 108, ROLL[1], ROLL[0])), at(across(15, 224, { tone: .4 }, 28), 0, ROLL[1], ROLL[0]), at(across(4.5, 2 * SIDE + 4, steel, 16), 0, ROLL[1], ROLL[0]), side(band(web, .5), 216, { tone: .97 }),
+    lines.map(([x, , i, w]) => { const t = .12 + i * .17, z = 8 - 30 * t, y = 372 + 68 * t; return at(turn(box(w, 3, .4, { tone: .1 }), -Math.atan2(30, 68)), x - 4, y, z + .75); }));
+
+  // Platen with its shaft, crank, ratchet and the two fingers that hold the paper flat.
+  const platen = group(across(30, 236, { tone: .16 }, 56), [-1, 1].map(s => at(across(27, 3, steel, 40), s * 119.5, 0, 0)), across(5, 2 * SIDE + 44, steel, 16), at(gearX(28, 22, 5, steel), 134, 0, 0), at(across(14, 8, brass), 146, 0, 0), at(across(16, 14, dark), -140, 0, 0), at(box(6, 40, 11, steel), -188, -34, 0), at(across(6, 22, black, 20), -202, -28, 0),
+    at(across(3, 2 * SIDE + 4, steel, 12), 0, 32, 40), [-84, 84].map(x => at(group(at(side([[-7, -10], [-3.5, -22], [2, -22], [3, 0], [2, 5], [-3, 5]], 13, { tone: .4 }), 0, 32, 40), at(side(band([[36, 12], [32.6, 6], [31.9, -4]], .5), 13, { tone: .4 }), 0, 0, 0)), x, 0, 0)));
+
+  // Type basket: the carriage runs along the paper. Each type bar turns about its own point on an arc around the place where it prints.
+  const N = 26, ang = i => (i - (N - 1) / 2) * .072, piv = a => [66 * Math.sin(a), 311 - 66 * Math.cos(a)], bars = [], heads = [], pulls = [];
+  for (let i = 0; i < N; i++) { const a = ang(i), [x, y] = piv(a), h = [x * 1.16, y + 3, 90]; bars.push(bar([x, y, 24], h, .9, { tone: .9 }, 5)); heads.push([h[0], h[1] - 1, 91, 0, 1, 1, 1]); pulls.push(bar([x * .95, y - 9, 26], [x * .95, 201, 110], .7, { tone: .5 }, 4)); }
+  const seg = [...arc(0, 311, 72, -P / 2 - 1.02, -P / 2 + 1.02, 26), ...arc(0, 311, 58, -P / 2 + 1.02, -P / 2 - 1.02, 26)], spool = x => at(group(cyl(29, 29, 1.4, black, 48), at(cyl(23, 23, 10, { tone: .2 }, 40), 0, 1.4, 0), at(washer(29, 7, 1.4, black, 48), 0, 11.4, 0), many(cyl(3.4, 3.4, .3, {}, 14), Array.from({ length: 5 }, (_, i) => [15 * Math.cos(i * 2 * P / 5), 12.8, 15 * Math.sin(i * 2 * P / 5)]), { tone: .6 }), at(cyl(3, 3, 17, steel, 14), 0, 0, 0), at(cyl(5, 5, 82, steel, 18), 0, -82, 0), at(gearY(16, 11, 5, brass), 0, -48, 0)), x, 286, 62);
+  const ribbon = tidy([...arc(-78, 62, 23.4, P * .5, P * -.18, 1).slice(1), [-24, 24], [-20, 20.5], [20, 20.5], [24, 24], ...arc(78, 62, 23.4, P * 1.18, P, 1).slice(0, 1)]), code = i => { const p = [[-78, 0], [78, 0], [78, 13]]; for (let j = 25; j >= 0; j--) { const x = -75 + j * 6; if ((j * (i + 3) + i) % 3) p.push([x + 4, 13], [x + 4, 9], [x + 1, 9], [x + 1, 13]); } p.push([-78, 13]); return p; };
+  const basket = group(at(extrude(seg, 12, cast), 0, 0, 18), weld(group(bars), { tone: .92, accent: 1 }), many(box(3.2, 7, 5), heads, { tone: .3, accent: 1 }), weld(group(pulls), { tone: .55 }),
+    flat([[-92, -34], [92, -34], [92, 60], [70, 108], [-70, 108], [-92, 60]], 7, cast, [[[-60, 34], [60, 34], [52, 96], [-52, 96]], [[-50, -20], [50, -20], [50, 4], [-50, 4]]]).translateY(197), at(extrude([[-46, 204], [46, 204], [40, 246], [22, 238], [-22, 238], [-40, 246]], 8, cast), 0, 0, 18),
+    [-78, 78].map(spool), at(flat(band(ribbon, .4), 9, { tone: .05 }), 0, 287.6, 0), [-1, 1].map(s => at(box(3, 100, 3, steel), s * 22, 202, 25)), Array.from({ length: 5 }, (_, i) => at(extrude(code(i), 1.8, { tone: i % 2 ? .5 : .85 }), 0, 182, 112 + i * 3.2)), [-1, 1].map(s => at(box(5, 20, 20, cast), s * 81, 180, 118)), [-1, 1].map(s => at(box(9, 8, 40, cast), s * 81, 197, 88)),
+    [-60, 60].map(x => group(at(across(6.6, 8, steel), x, 172.8, 100), at(box(4, 34, 6, cast), x + 7, 170, 97), at(across(2, 16, steel, 12), x, 172.8, 100))), [-56, 56].map(x => group(at(across(5, 7, steel), x, 232, -29), at(box(4, 36, 9, cast), x + 6.5, 202, -33))),
+    at(extrude([[-98, 0], [98, 0], ...Array.from({ length: 49 }, (_, i) => [[98 - i * 4, 7], [96 - i * 4, 10]]).flat(), [-98, 7]], 6, steel), 0, 197, -37));
+
+  // Vanes: six slats across the machine carry the code from the selector to the code bars.
+  const tilt = [1, -1, -1, 1, -1, 1], vanes = group(tilt.map((t, i) => at(turn(at(box(296, 1.8, 30, { tone: i % 2 ? .95 : .75 }), 0, -.9, 0), t * .2), 0, 100 + i * 9, 110)), [-1, 1].map(s => at(side([[92, 90], [130, 90], [130, 152], [92, 152]], 4, cast, [disc(97, 95, 1.6, 10), disc(125, 147, 1.6, 10)]), s * 150, 0, 0)), many(across(2.4, 8, {}, 10).geometry, tilt.flatMap((_, i) => [[-154, 100 + i * 9, 110], [154, 100 + i * 9, 110]]), steel),
+    Array.from({ length: 5 }, (_, i) => { const x = -100 - i * 9, y = 100 + (i + 1) * 9; return group(at(across(4, 5, brass, 16), x, y, 126), bar([x, y, 127], [x + 6, 172, 127], 1.6, { tone: .6 })); }), at(box(52, 5, 5, cast), -112, 170, 125), many(cyl(3, 3, 3, {}, 12).geometry.rotateX(P / 2), Array.from({ length: 5 }, (_, i) => [-94 - i * 9, 172, 129]), steel));
+
+  // Main shaft: selector cams at the left, clutch, cams of the two bails, spacing worm, and the large gear that the motor turns.
+  const on = (x, o) => at(o, x, 0, 0), lobe = (r, a, b = 4) => [...arc(0, 0, r, a, a + 4.6, 20), ...arc(0, 0, r - b, a + 4.8, a + 6.1, 6)], ring = (x, r, w, hint = steel) => on(x, across(r, w, hint, 32));
+  const worm = (x, r, w, hint) => { const n = 14, h = []; for (let i = 0; i < n; i++) { const a = i * 2 * P / n; h.push(bar([x - w / 2, r * Math.cos(a), r * Math.sin(a)], [x + w / 2, r * Math.cos(a + .5), r * Math.sin(a + .5)], 1.7, {}, 5)); } return group(ring(x, r, w, hint), weld(group(h), hint)); };
+  const shaft = group(across(6, 2 * SIDE + 8, steel, 24), Array.from({ length: 6 }, (_, i) => on(-142 + i * 4.6, side(lobe(12, i * 1.05), 3, { tone: i % 2 ? .9 : .6 }))), ring(-145.5, 14, 2.6, dark), on(-113, side(cog(5, 11, 4), 4, brass)), ring(-106, 15, 5, dark), ring(-98, 11, 9), on(-88, side(cog(12, 13, 4), 7, steel)), on(-79, side(cog(12, 13, 4), 7, dark)), on(-68, side(lobe(19, .6, 6), 9, brass)), on(-54, side(lobe(19, 2.4, 6), 9, brass)),
+    worm(-26, 11.5, 26, { tone: .45 }), on(-6, side(cog(16, 16, 3), 5, steel)), ring(1, 20, 2.4, dark), ring(5, 20, 2.4, brass), ring(9, 20, 2.4, dark), ring(20, 12, 15), worm(60, 12.5, 24, { tone: .3 }), ring(84, 10, 10), worm(110, 22.5, 18, { tone: .38 }), on(110, side(disc(0, 0, 15, 32), 24, steel)), ring(140, 9, 14, brass), ring(165, 9, 4, dark));
+
+  // Selector: two electromagnets move one light armature; its plate sits around the left end of the main shaft.
+  const coil = z => group(at(across(15, 4, dark, 32), 0, 0, z), at(across(13.4, 26, { kind: KIND.signal, tone: .5 }, 36), 15, 0, z), many(washer(13.9, 13.2, .7, {}, 36).geometry.rotateZ(P / 2), Array.from({ length: 11 }, (_, i) => [4.4 + i * 2.1, 0, z]), { kind: KIND.signal, tone: .85, eachId: false }), at(across(15, 3, dark, 32), 29.5, 0, z), at(across(5, 38, steel, 20), 16, 0, z));
+  const selector = group(side([[-88, 118], [-60, 158], [-22, 160], [10, 122], [38, 104], [34, 58], [-14, 52], [-40, 66], [-84, 82]], 4, cast, [disc(SH[0], SH[1], 16, 30)]), at(group(coil(-68), coil(-36), at(side([...arc(-37, 0, 8, -P / 2, P / 2, 8), ...arc(-67, 0, 8, P / 2, 1.5 * P, 8)], 3, steel), 36.6, 0, 0), bar([36, 0, -32], [30, -10, -6], 1.8, steel)), 1, 112, 0),
+    bar([16, 134, -46], [16, 158, -62], 2.4, brass), at(turn(helix(3.2, 1.7, 11, .5, steel), -.6), 16, 136, -47), many(across(4, 5, {}, 6).geometry, [[3, 150, -48], [3, 146, -14], [3, 112, 20], [3, 66, 24], [3, 72, -36], [3, 92, -76]], steel), Array.from({ length: 5 }, (_, i) => at(side([[14, 116], [18, 118], [30, 96], [26, 92]], 1.6, { tone: i % 2 ? .5 : .9 }), 8 + i * 4.6, 0, 0)), at(across(2.4, 32, steel, 12), 16, 106, 22),
+    side([[-34, 84], [-34, 60], [-8, 56], [22, 60], [24, 74], [4, 76], [-6, 68], [-20, 72]], 4, { tone: .5 }).translateX(-4.2), at(across(6, 9, brass, 18), -8, 64, 14));
+
+  // Frame of the typing unit: two cast sides, the tracks of the carriage, the spring drum and the upright spacing shaft.
+  const outer = [[-66, 30], [62, 30], [62, 40], [40, 54], [98, 92], [134, 92], [134, 112], [112, 118], [108, 172], [92, 172], [86, 124], [30, 116], [16, 210], [4, 296], [4, 322], [-28, 324], [-34, 300], [-96, 300], [-98, 362], [-110, 362], [-114, 300], [-188, 284], [-202, 284], [-206, 264], [-190, 260], [-104, 268], [-50, 206], [-52, 60], [-66, 42]];
+  const frame = group([-1, 1].map(s => group(at(side(outer, 9, cast, [[[-34, 118], [6, 118], [-4, 196], [-34, 212]], [[-34, 226], [-6, 216], [-14, 272], [-30, 282], [-78, 276]], disc(SH[0], SH[1], 6.6, 20), [[-38, 44], [16, 44], [28, 62], [28, 72], [10, 72], [-26, 70], [-38, 62]]]), s * SIDE, 0, 0), at(box(34, 8, 100, cast), s * 184, 30, 0), many(cyl(7, 7, 11, {}, 20), [[s * 190, 38, -36], [s * 190, 38, 36]], steel), many(cyl(10, 10, 4, {}, 20), [[s * 190, 49, -36], [s * 190, 49, 36]], brass))),
+    at(across(6, 2 * SIDE + 12, steel, 24), 0, 160, 100), at(box(2 * SIDE - 9, 12, 8, steel), 0, 215, -29), at(across(5.2, 2 * SIDE + 12, steel, 18), 0, ROD[1], ROD[0]), at(box(2 * SIDE - 9, 16, 12, cast), 0, 50, -58), at(across(5, 2 * SIDE + 6, steel, 18), 0, 126, 22),
+    side([[18, 122], [26, 122], [34, 158], [44, 166], [42, 170], [28, 164]], 190, { tone: .5 }), at(side([[18, 130], [18, 122], [6, 108], [2, 111]], 5, steel), -54, 0, 0), at(side([[18, 130], [18, 122], [6, 108], [2, 111]], 5, steel), -68, 0, 0),
+    at(group(cyl(4.5, 4.5, 134, steel, 18), at(gearY(26, 19, 7, { tone: .4 }), 0, 13, 0), at(cyl(9, 9, 12, dark, 24), 0, 24, 0), at(gearY(14, 9, 8, brass), 0, 126, 0), at(box(30, 8, 14, cast), 0, 106, 0), at(box(30, 8, 14, cast), 0, 44, 0)), -26, 66, -39), at(box(12, 154, 10, cast), -46, 56, -52),
+    at(group(cyl(23, 23, 12, dark, 40), at(washer(25, 20, 2, steel, 40), 0, 12, 0), at(washer(25, 20, 2, steel, 40), 0, -2, 0), at(cyl(4, 4, 6, steel, 14), 0, 12, 0)), 62, 200, -62), at(box(46, 8, 50, cast), 62, 190, -56), at(box(10, 136, 10, cast), 62, 56, -58),
+    at(revolve([[0, 0], [22, 0], [20, 10], [10, 17], [0, 18]], {}, steel, 40), 118, 60, -62), at(cyl(3, 3, 6, brass, 14), 118, 78, -62));
+
+  // Motor: a synchronous motor on a cradle, with a fan at the back and the pinion at the front.
+  const my = 122, foot = [[-34, 15], [34, 15], [34, 22], [24, 26], [18, 78], ...arc(0, my, 51, -P / 2 + .5, -P / 2 - .5, 8), [-18, 78], [-24, 26], [-34, 22]];
+  const bell = turn(revolve([[0, 0], [30, 0], [46, 10], [50, 24], [50, 112], [46, 126], [26, 140], [12, 142], [12, 152], [0, 152]], { crease: .6 }, { tone: .12 }, 56), P / 2), motor = group(at(bell, 0, my, -226), many(washer(50.6, 49, 2, {}, 56).geometry.rotateX(P / 2), [[0, my, -200], [0, my, -118]], { tone: .4 }), at(turn(washer(46, 10, 4, { tone: .2 }, 48), P / 2), 0, my, -244), at(along(36, 3, { tone: .16 }, 40), 0, my, -229),
+    group(Array.from({ length: 24 }, (_, i) => turn(at(box(1.6, 12, 15, { tone: .35 }), 0, 33, -7), 0, 0, i * P / 12))).translateY(my).translateZ(-234), at(along(4, 82, steel, 18), 0, my, -78), at(along(9.6, 26, brass, 24), 0, my, -21), weld(group(Array.from({ length: 9 }, (_, i) => { const a = i * 2 * P / 9; return bar([9.6 * Math.cos(a), my + 9.6 * Math.sin(a), -21], [9.6 * Math.cos(a + 1.1), my + 9.6 * Math.sin(a + 1.1), 5], 1.5, {}, 5); })), brass),
+    at(extrude(foot, 16, cast), 0, 0, -194), at(extrude(foot, 16, cast), 0, 0, -124), at(box(84, 4, 130, { tone: .5 }), 0, 12, -160), many(cyl(5, 5, 4, {}, 6), [[-30, 22, -194], [30, 22, -194], [-30, 22, -124], [30, 22, -124]], steel), at(turn(box(40, 1, 26, brass), 0, 0, 0), 0, my + 49.6, -160));
+
+  // Keyboard: three rows of round keys on long levers, and the sending cams at the back.
+  const rows = [[60, 198, 10, 0], [52, 220, 10, 9], [44, 242, 11, -6]], keys = rows.flatMap(([y, z, n, dx]) => Array.from({ length: n }, (_, i) => [(i - (n - 1) / 2) * 24 + dx, y, z]));
+  const cap = group(cyl(8.4, 8.4, 3, { tone: .3 }, 24), at(washer(9, 7.8, 4, { tone: .92 }, 24), 0, 0, 0), at(cyl(7.6, 7.6, .8, { tone: .45 }, 24), 0, 3, 0)), letter = keys.map(([x, y, z], i) => [x, y + 3.9, z, 0, 1 + (i % 3) * .4, 1, 1]);
+  const tray = [...arc(153, 261, 12, P / 2, 0, 6), [165, 0], [-165, 0], ...arc(-153, 261, 12, P, P / 2, 6)], well = [[-146, 182], [146, 182], [146, 250], [-146, 250]];
+  const keyboard = group(at(flat(tray, 26, { tone: .13 }, [well]), 0, 10, 0), at(flat([[-165, 2], [165, 2], [165, 168], [-165, 168]], 5, { tone: .2 }), 0, 36, 0), at(flat(well.map(([x, z]) => [x * .99, z < 200 ? z + 1 : z - 1]), 3, black), 0, 10, 0), keys.map(p => at(cap.clone(), ...p)), many(box(3, .3, 6), letter, { tone: .97, eachId: false }),
+    weld(group(keys.map(([x, y, z]) => group(at(cyl(1.6, 1.6, y - 24, {}, 6), x, 24, z), bar([x, 26, z], [x, 26, 178], 1.1, {}, 4)))), { tone: .75 }), at(slab(200, 6, 12, 5, black), 0, 38, 262), many(cyl(2, 2, 3, {}, 8), [[-80, 36, 262], [80, 36, 262]], steel), many(box(2, 10, 6), Array.from({ length: 41 }, (_, i) => [-120 + i * 6, 36, 172]), { tone: .8 }),
+    at(box(58, 1, 22, brass), -84, 41, 116), at(box(50, 1.6, 14, black), -84, 41, 116), at(box(30, 1, 10, brass), -84, 41, 88), Array.from({ length: 5 }, (_, i) => at(side(band([[8, 41], [8, 48], [42, 48], [44, 44]], .7), 7, brass), -130 + i * 14, 0, 0)),
+    at(group(along(5, 134, steel, 18), at(along(11.6, 24, brass, 28), 0, 0, -12), weld(group(Array.from({ length: 10 }, (_, i) => { const a = i * P / 5; return bar([11.6 * Math.cos(a), 11.6 * Math.sin(a), -12], [11.6 * Math.cos(a + .9), 11.6 * Math.sin(a + .9), 12], 1.4, {}, 5); })), brass), at(along(10, 8, dark, 24), 0, 0, 34), Array.from({ length: 7 }, (_, i) => at(extrude(lobe(11.5, i * .9), 4, { tone: i % 2 ? .9 : .55, accent: 3 }), 0, 0, 56 + i * 9))), 60, 62.6, SH[0]),
+    [24, 112].map(z => at(group(at(box(16, 16, 8, cast), 0, 41, 0), at(along(9, 8, cast, 24), 0, 62.6, -4)), 60, 0, z)), Array.from({ length: 6 }, (_, i) => group(at(box(2, 26, 4, brass), 44, 41, 48 + i * 9), at(box(2, 26, 4, steel), 39, 41, 48 + i * 9))), at(box(12, 8, 60, black), 41, 41, 71));
+
+  // Base: a cast tray with two arms, which carries the units and the wiring between them.
+  const u = [[-214, -262], [214, -262], [214, 128], [172, 128], [172, -12], [-172, -12], [-172, 128], [-214, 128]], inn = [[-204, -252], [204, -252], [204, -22], [-204, -22]];
+  const wires = [[-176, -206], [-164, -176], [-152, -146]].map(([x, z], i) => tube([[x, 18, z], [x, 26, z + 8], [-140 + i * 6, 20, -150 + i * 12], [-104, 18, -140 + i * 10], [-84, 24, -168 + i * 14], [-72, 34, -180 + i * 14]], 2.2, { tone: .15 + i * .3 }, 60, 8));
+  const base = group(at(flat(u, 6, { tone: .5 }), 0, 6, 0), at(flat(u, 18, { tone: .55 }, [inn]), 0, 12, 0), many(cyl(13, 11, 6, {}, 24), [[-196, 0, -240], [196, 0, -240], [-194, 0, 108], [194, 0, 108]], black), many(cyl(11, 11, 1.4, {}, 24), [-1, 1].flatMap(s => [[s * 193, 29.4, -36], [s * 193, 29.4, 36]]).filter(([, , z]) => z > 90), steel),
+    at(group(box(74, 56, 58, { tone: .2 }), at(box(66, 2, 50, { tone: .5 }), 0, 56, 0), at(cyl(5, 5, 5, brass, 18), 0, 58, 0)), -34, 12, -170), many(cyl(11, 11, 50, {}, 24).geometry.rotateZ(P / 2), [[30, 23.6, -216], [30, 23.6, -190]], { tone: .8 }), at(box(34, 8, 100, black), -170, 12, -176), many(cyl(3.4, 3.4, 4, {}, 12), Array.from({ length: 7 }, (_, i) => [[-178, 20, -218 + i * 14], [-162, 20, -218 + i * 14]]).flat(), brass), wires, at(box(20, 26, 10, { tone: .6 }), -193, 30, 100), at(across(6, 12, black, 18), -193, 62, 100), at(box(4, 14, 4, steel), -193, 48, 100), [0, 1, 2].map(i => at(box(5, 3, 66, { tone: .75 }), -8 + i * 14, 12, -100)));
+
+  return assembly({ id: 'teleprinter', name: 'Teleprinter', dims: [.457, .394, .546], parts: [
+    part('Cover', 'A metal hood over the whole machine. You read the message through the window at the top.', cover, [0, 0, 0], [0, 560, 0], [380, 560, -380]),
+    part('Paper roll', 'One long sheet comes off the roll, goes around the platen and leaves at the top.', paper, [0, 0, 0], [0, 530, 0]),
+    part('Platen', 'The rubber roller behind the paper. The type strikes against it, and it turns for each new line.', platen, [0, PL[1], PL[0]], [0, 400, 0]),
+    part('Type basket', 'A carriage with a fan of type bars and an ink ribbon. It moves along the line; the paper stays.', basket, [0, 0, 0], [0, 270, 420]),
+    part('Vanes', 'Six slats that tilt. Five of them hand the code of a letter over to the type basket.', vanes, [0, 0, 0], [0, 170, 420]),
+    part('Frame', 'Holds the platen, the shafts and the rails on which the type basket rolls.', frame, [0, 0, 0], [0, 210, 0]),
+    part('Selector', 'Two magnets feel the pulses of the line. Levers turn five pulses into one letter.', selector, [-152, 0, 0], [-300, 250, 0]),
+    part('Main shaft', 'Turns all the time. Its cams and clutches lend power to every movement of the machine.', shaft, [0, SH[1], SH[0]], [330, 210, 0]),
+    part('Motor', 'Runs at a constant speed, so that this machine keeps in step with the one that sends.', motor, [110, 0, 0], [330, 0, 0]),
+    part('Keyboard', 'Three rows of keys. Each key sends its own pattern of five pulses down the line.', keyboard, [0, 0, 0], [0, 0, 400]),
+    part('Base', 'A cast tray that joins the units and holds the relay and the wiring.', base, [0, 0, 0]),
+  ] });
+};
