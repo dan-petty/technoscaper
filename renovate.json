@@ -10,6 +10,27 @@
       "matchFileNames": [".github/workflows/pages.yml"],
       "matchPackageNames": ["dan-petty/github-workflows"],
       "enabled": true
+    },
+    {
+      "description": "The tests draw no picture, so a person looks at the page before a new version of a library that it loads is merged.",
+      "matchManagers": ["custom.regex"],
+      "matchFileNames": [
+        "index.html",
+        "src/**"
+      ],
+      "automerge": false
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "The page has no packages: it names each library with its version in an address of jsDelivr, in index.html and in the modules.",
+      "managerFilePatterns": [
+        "/^index\\.html$/",
+        "/^src/.+\\.js$/"
+      ],
+      "matchStrings": ["cdn\\.jsdelivr\\.net/npm/(?<depName>(?:@[\\w.-]+/)?[\\w.-]+)@(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "datasourceTemplate": "npm"
     }
   ]
 }

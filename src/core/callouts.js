@@ -4,14 +4,14 @@ import { solve, faults, fit, cross } from './labels.js';
 import { wrap } from '../graph/letters.js';
 const NS = 'http://www.w3.org/2000/svg', el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p?.append(e); return e; };
 export class Callouts {
-  constructor(host, engine) { this.host = host; this.eng = engine; this.svg = el('svg', { class: 'callouts', 'aria-hidden': 'true' }, host); this.items = []; this.marked = []; this.level = 'full'; this.busy = false; }
+  constructor(host, engine) { this.host = host; this.eng = engine; this.svg = el('svg', { class: 'callouts', 'aria-hidden': 'true' }, host); this.items = []; this.marked = []; this.level = 'full'; this.busy = false; document.fonts?.addEventListener('loadingdone', () => { this.face = null; this.plan = true; engine.touch(); }); /* the words have a new width */ }
   /** calm: objects with an even surface that a label may stand on. words: () => [[Vector3 x 4]], the corners of names in the drawing: no line may cross them.
    *  items: [{ n, text, sub, at: () => Vector3, also: () => [Vector3], node, inline, row, ring, dir }]. also: other points that name the same thing, such as points along a cable. inline: sub on the line of the text. row: see labels.js. over: for a line that lies on an object: only its points where that object is in view count, rim: with so many pixels around them. keep: the main name of the picture; when there is no room, others go first. ring: an open ring around a very small object instead of a dot on it. node: the object that the label names; the line then ends on a part of it that is in view.
    *  own: () => ({ ids: [[a, z]], top, all: [a, z], r }), for one part of a mesh with many parts, such as a country: its numbers, the number of its even upper side, and the numbers of all parts of its kind. The line ends on a part of it that is in view, and no text of a line stands on a part; where there is room, the text stands on the part itself without a line. r: the parts lie on a globe, at this distance from its middle. spare: only when there is room for it on the part itself, and up to ten labels in all.
    *  dir: the side of the text in radians, clockwise from the right; without it the text goes away from the middle. */
   set(items, signs = [], calm = [], words) {
     this.calm = calm; this.words = words;
-    this.svg.replaceChildren(); this.svg.style.display = ''; const ground = el('g', { class: 'signs' }, this.svg); this.signs = signs.map(s => sign(s, ground)); const under = el('g', {}, this.svg); // all halos lie below all lines
+    this.svg.replaceChildren(); this.svg.style.display = ''; const ground = el('g', { class: 'signs' }, this.svg); this.signs = signs.map(s => ({ ...s, t: el('text', { 'text-anchor': 'middle', ...(s.bare && { class: 'bare' }) }, ground) })); this.face = null; /* bare: beside the models, on the ground of the page */ const under = el('g', {}, this.svg); // all halos lie below all lines
     this.items = items.map(it => { const halo = el('polyline', { class: 'halo' }, under), g = el('g', { class: 'call' }, this.svg), rim = it.ring ? el('circle', { class: 'case', r: 8 }, g) : null, line = el('polyline', { class: 'lead' }, g), end = el('circle', { class: it.ring ? 'end ring' : 'end', r: it.ring ? 8 : 3 }, g), t = el('text', {}, g), n = el('tspan', { class: 'num' }, t); n.textContent = it.n ?? ''; let sub; if (it.text) { const s = el('tspan', { class: 'txt', dx: it.n != null ? 7 : 0 }, t); s.textContent = it.text; } if (it.sub) { sub = it.inline ? el('tspan', { class: 'sub txt', dx: 9 }, t) : el('text', { class: 'sub' }, g); sub.textContent = it.sub; if (it.inline) sub = null; } return { ...it, from: it, note: it.note ?? it.sub, g, halo, casing: rim, line, end, t, sub, off: null }; });
     const hot = this.marked.map(m => m.from); this.marked = []; this.mark(hot); this.plan = true; // a label that was lit stays lit when the labels are made again
   }
@@ -32,6 +32,7 @@ export class Callouts {
   draw(area, still) {
     const E = this.eng, W = this.host.clientWidth, H = this.host.clientHeight, now = performance.now(); this.svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     const on = this.level !== 'off', full = this.level === 'full' && W > 620 && (H > 260 || !this.items?.some(i => i.listed)); /* a row of names needs height; numbers do where a list beside the picture has the names */ this.svg.classList.toggle('short', !full); this.svg.classList.toggle('low', H <= 260); /* one line for each label */ this.svg.style.display = on ? '' : 'none'; if (!on) return;
+    if (this.face !== E.style) { this.face = E.style; for (const s of this.signs || []) measure(s); } // each style has its own type
     for (const s of this.signs || []) lay(s, E);
     const P = []; for (const i of this.items) { const v = i.at(), p = v && (full || i.n != null) ? E.project(i.lead && !this.plan ? v.clone().add(i.lead) : v) : null; if (p && p.x > 0 && p.y > 0 && p.x < W && p.y < H) P.push({ i, p, v }); else i.g.style.display = i.halo.style.display = 'none'; }
     if (this.plan) { this.plan = false; this.since = now; this.place(P, area, W, H, full); } // the picture of this frame is on the canvas
@@ -96,10 +97,10 @@ function clearest(rgb, colors) {
   return colors.filter(Boolean).reduce((a, b) => (ratio(b) > ratio(a) ? b : a));
 }
 /** A name that lies on the ground of the drawing, in the type of the page: sharp in every style. { text, at: () => Vector3 of the middle of its upper edge, right, down: directions in the world, w, h: the space it may fill, big: largest letter height }. */
-function sign(s, g) {
-  const t = el('text', { 'text-anchor': 'middle', ...(s.bare && { class: 'bare' }) }, g); let best; // bare: beside the models, on the ground of the page
-  for (const max of [30, 20, 15, 12, 9]) { const lines = wrap(s.text, max).split('\n'); t.replaceChildren(); lines.forEach((l, i) => { el('tspan', { x: 0, y: 14 + i * 18 }, t).textContent = l; }); const k = Math.min(s.big / 16, s.w / Math.max(1, t.getBBox().width), s.h / (lines.length * 18)); if (!best || k > best.k * 1.06) best = { k, lines }; }
-  t.replaceChildren(); best.lines.forEach((l, i) => { el('tspan', { x: 0, y: 14 + i * 18 }, t).textContent = l; }); return { ...s, t, k: best.k, high: best.lines.length * 18, wide: t.getBBox().width };
+function measure(s) {
+  const { t } = s, put = lines => { t.replaceChildren(); lines.forEach((l, i) => { el('tspan', { x: 0, y: 14 + i * 18 }, t).textContent = l; }); return t.getBBox().width; }; let best; t.style.display = '';
+  for (const max of [30, 20, 15, 12, 9]) { const lines = wrap(s.text, max).split('\n'), k = Math.min(s.big / 16, s.w / Math.max(1, put(lines)), s.h / (lines.length * 18)); if (!best || k > best.k * 1.06) best = { k, lines }; }
+  Object.assign(s, { k: best.k, high: best.lines.length * 18, wide: put(best.lines) });
 }
 /** Put a sign on its plane: the view has no perspective, so one matrix is exact. It turns over when the view comes from behind. */
 function lay({ t, at, right, down, k, high }, E) {

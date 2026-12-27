@@ -14,7 +14,7 @@ test('a door to a part of a machine finds the machine', () => {
 });
 test('every thing with a door exists', () => {
   for (const [id, list] of Object.entries(PARTS)) { const code = text(`src/parts/${id}.js`); for (const k of Object.keys(list)) assert.ok(code.includes(`'${k}'`), `${id} has no part ${k}`); }
-  const media = text('src/core/media.js'), icons = text('src/parts/icons.js').match(/names = \{([^}]*)\}/)[1], groups = json('data/world.json').satGroups.map(g => g.name);
+  const media = text('src/core/media.js'), icons = text('src/parts/icons.js').match(/names = \{([^}]*)\}/)[1], groups = json('data/orbits.json').satGroups.map(g => g.name);
   for (const k of Object.keys(MEDIUM)) assert.match(media, new RegExp(`['\\s]${k}'?: \\{ name`)); for (const k of Object.keys(KIND)) assert.match(icons, new RegExp(`\\b${k}:`), k); assert.deepEqual(groups.filter(g => !ORBIT[g]), []);
 });
 test('a technology leads to a network that the globe has', () => { const nets = new Set(json('data/backbones.json').networks.map(n => n.id)); for (const [t, n] of Object.entries(NET)) { leads(`tech:${t}`, 'NET'); assert.ok(nets.has(n), n); } });

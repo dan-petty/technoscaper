@@ -91,7 +91,7 @@ export const MEDIUM = {
 export const NET = { 'optical-telegraph': 'chappe-1840', 'electric-telegraph': 'us-telegraph-1861', 'copper-telephone-line': 'us-telephone-1915', 'coaxial-cable': 'bell-coaxial-1953', 'microwave-relay': 'att-microwave-1951', arpanet: 'arpanet-1977', 'tcp-ip': 'nsfnet-t1-1988', 'microwave-trading': 'chicago-nj-microwave', 'optical-fiber': 'tea-next' };
 /** The machine that stands for each of the seven ages. */
 export const AGE = ['tech:electric-telegraph', 'tech:vacuum-tube', 'tech:magnetic-tape-reel', 'tech:video-terminal', 'assembly:towerpc', 'assembly:rack', 'tech:starlink-leo'];
-/** Satellites on the globe: names of the groups in data/world.json. */
+/** Satellites on the globe: names of the groups in data/orbits.json. */
 export const ORBIT = { GPS: 'tech:gps', Galileo: 'tech:gps', Geostationary: 'tech:geostationary-relay', Starlink: 'tech:starlink-leo', ISS: 'tech:tdrs', Hubble: 'tech:tdrs' };
 /** Models of a diagram, by their ids in parts/icons.js: only those that stand for one real machine or one technology. */
 export const KIND = {
