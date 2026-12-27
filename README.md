@@ -48,9 +48,11 @@ Open <http://localhost:8000>. The page loads three.js, Mermaid, ELK, the Hershey
 | Right-click, `P`, or the button "Save PNG" | Save the drawing as a PNG picture, with its labels, its address and the credits of its data |
 | `H`, `L`, `C`, `Esc` | Reset the view, show or hide labels, compare styles, go back |
 
+The button "Search", or the key `/`, finds a machine, technology, company, place, cable or site by its name.
+
 ## How it is built
 
-The page is plain JavaScript modules. It has no build step.
+The page is plain JavaScript modules. It has no build step. When the site is published, `tools/pages.mjs` also writes a text page for each machine, technology, company, place and diagram.
 
 | Folder | Contents |
 | --- | --- |
@@ -60,7 +62,7 @@ The page is plain JavaScript modules. It has no build step.
 | `src/parts/` | The models. Code makes each one from its real dimensions |
 | `src/graph/` | Reads and lays out Mermaid text |
 | `src/live/` | Reads the status feeds of the providers and the health of the boxes of a diagram |
-| `assets/` | The picture that a shared link shows |
+| `assets/` | The pictures that a shared link shows: one for the site, and one for each machine, company, place and diagram |
 | `data/` | The data of the world |
 | `tools/` | The local server, the picture tool and the scripts that make the maps, the site list and the status snapshot |
 
@@ -83,6 +85,10 @@ node --test "src/**/*.test.mjs" "tools/**/*.test.mjs"
 `node tools/preload.mjs` writes the list of files that the browser gets at once into `index.html`. Run it after you add or remove an `import`; a test fails when the list is old.
 
 `node tools/ways.mjs` writes `data/ways.json`: the machines, diagrams, companies and places where each technology appears. Run it after you change a door, a diagram, a company or the notes of a part. A test fails when the file is old.
+
+`node tools/search.mjs` writes `data/search.json`: the names that the search finds. Run it after you add, rename or remove a thing. A test fails when the file is old.
+
+A new machine, company, place or diagram has a text page at once. For its own picture in shared links, draw it with `SIZE=1200x630` and `ui=0`, and save it as JPEG in `assets/share/`, for example `machine-cray.jpg`. Without it, the page uses the picture of the site.
 
 `node tools/data/zones.mjs` writes `data/you.json`: a place for each time zone and the network numbers of the backbones.
 

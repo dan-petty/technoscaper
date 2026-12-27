@@ -1,0 +1,8 @@
+/* The text pages: /machine/cray/, /technology/morse-code/ and so on. */
+:root{color-scheme:dark;--paper:#10141a;--ink:#f6f7f8;--soft:#a9b2bd;--signal:#ffd23f}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif}
+a{color:inherit;text-underline-offset:3px}a:hover{text-decoration-color:var(--signal)}:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+header,main,footer{max-width:820px;margin:0 auto;padding:18px 20px}header{display:flex;flex-wrap:wrap;gap:4px 20px;font-weight:600}header a:not(:first-child){font-weight:400;color:var(--soft)}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.1;letter-spacing:-.01em;margin:10px 0 6px}h2{font-size:22px;margin:34px 0 8px}h3{font-size:17px;margin:20px 0 2px}p{margin:0 0 12px}ul,ol{padding-left:22px;margin:0 0 12px}li{margin:5px 0}
+.kind,.soft,footer{color:var(--soft)}.kind{margin:0}.picture{display:block;margin:20px 0;border:1px solid var(--soft)}.picture img{display:block;width:100%;height:auto}.open{display:inline-block;background:var(--signal);color:#10141a;font-weight:600;padding:10px 18px;text-decoration:none;margin:4px 0 8px}
+dl{margin:0}dt{font-weight:600;margin-top:16px}dd{margin:2px 0 0}dd p{margin:0 0 4px}.columns{columns:3 210px;column-gap:28px}footer{border-top:1px solid var(--soft);margin-top:40px;font-size:14px}

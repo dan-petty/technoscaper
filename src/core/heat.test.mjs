@@ -47,7 +47,7 @@ test('two neighbors have the same border', () => {
   for (const [a, b] of [['FRA', 'DEU'], ['USA', 'CAN'], ['IND', 'NPL'], ['BRA', 'BOL'], ['ZAF', 'LSO'], ['TCD', 'NER']]) assert.ok(both(a, b) > 1, `${a} and ${b}`);
 });
 for (const s of styles) test(`the colors of the heat maps in "${s.name}"`, () => {
-  const l = s.heat.ramp.map(light), own = s.ages ? Object.values(s.ages).at(-1) : s, up = light(own.css.paper) < 50 ? 1 : -1; assert.equal(l.length, CLASSES); assert.ok(l.every((v, i) => !i || (v - l[i - 1]) * up >= 7), `each step is lighter or darker than the last one: ${l.map(v => v.toFixed(1))}`); assert.equal(s.heat.blank.length, 2); assert.match(s.heat.quiet, /^#[0-9a-f]{6}$/);
+  const l = s.heat.ramp.map(light), own = s.ages ? Object.values(s.ages).at(-1) : s, up = ['manual', 'phosphor'].includes(own.id) ? 1 : -1; /* these two have one color of light on black, so more light is more */ assert.equal(l.length, CLASSES); assert.ok(l.every((v, i) => !i || (v - l[i - 1]) * up >= 7), `each step is lighter or darker than the last one: ${l.map(v => v.toFixed(1))}`); assert.equal(s.heat.blank.length, 2); assert.match(s.heat.quiet, /^#[0-9a-f]{6}$/);
 });
 test('16-bit uses only its 32 colors', () => { const pal = readFileSync(new URL('../styles/sixteen.js', import.meta.url), 'utf8').match(/const PAL = \[([^\]]+)\]/)[1].match(/[0-9a-f]{6}/g), s = styles.find(s => s.id === 'sixteen'); assert.equal(pal.length, 32); for (const c of [...s.heat.ramp, ...s.heat.blank, s.heat.quiet]) assert.ok(pal.includes(c.slice(1)), c); assert.notEqual(s.heat.quiet, s.css.paper, 'a country that is not lit does not vanish'); });
 test('a style without own colors gets seven from its paper to its ink', () => { const l = ramp({ paper: '#ffffff', signal: '#0066cc', ink: '#111111' }).map(light); assert.ok(l.every((v, i) => !i || v < l[i - 1] - 7), String(l)); });
@@ -60,3 +60,5 @@ test('the globe finds all that it asks of its layers: the heat maps stand betwee
 test('Crimea is part of Ukraine, and the border between the two countries has no gap there', () => {
   for (const p of [[34.1, 45], [33.6, 45.6], [36.3, 45.2]]) assert.deepEqual(['UKR', 'RUS'].map(c => inside(countries[c].rings, p)), [true, false], String(p));
 });
+
+test('low values are cool and quiet, high values are deep red', () => { const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); for (const s of styles.filter(s => !['manual', 'phosphor'].includes(s.id))) { const r = s.heat.ramp.map(rgb); assert.ok(r.slice(1, 3).every(([a, , c]) => c > a), `${s.id}: cool`); assert.ok(r.slice(-3).every(([a, b, c]) => a > b * 1.5 && a > c), `${s.id}: red`); } });

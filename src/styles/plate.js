@@ -1,4 +1,5 @@
 // Architecture plate: hairlines on pale paper, black cut faces, and a black band under every free edge.
+import { COOL_TO_RED } from '../core/heat.js';
 export default {
   id: 'plate', name: 'Axonometric', scheme: 'light', note: 'Hairlines, black cuts and black undersides on pale paper, from architecture school plates',
   css: { edge: '24px', paper: '#f1f1f3', ink: '#111214', soft: '#5a5c64', signal: '#0068c9', bad: '#c8202f', fine: '#009a52', font: 'Archivo, "Helvetica Neue", Arial, sans-serif', label: 'Archivo, "Helvetica Neue", Arial, sans-serif', 'label-size': '13px' },
@@ -9,7 +10,7 @@ export default {
     fibre: { color: '#0078d7', width: 1.8, hidden: .35, pulse: [120, 10, 100], pulseColor: '#111214' }, radio: { color: '#009a52', width: 1.7, dash: [1.7, 3.3], hidden: .2 }, orbit: { color: '#111214', width: .8, alpha: .75, dash: [12, 3], hidden: .2 },
   },
   night: { tint: '#1c2130', amount: .82, lamp: '#ffffff' }, // the side of a globe where the sun is down
-  heat: { ramp: ['#e4eef7', '#bbd7ee', '#8bbbe5', '#4f98d9', '#1270c3', '#0a4b8a', '#07274d'], blank: ['#f1f1f3', '#7c7e86'] },
+  heat: { ramp: COOL_TO_RED, blank: ['#f1f1f3', '#7c7e86'] },
   uniforms: { uPaper: '#f1f1f3', uInk: '#111214', uBlue: '#0078d7', uGreen: '#009a52', uRed: '#e2222d' },
   paint: `
   // Hairlines fixed to the surface at equal steps along a world axis. The step doubles with the zoom, so the
