@@ -31,6 +31,8 @@ const parts = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), cu
 /** Lightness L* of a color, from 0 to 100. */
 export const light = h => 116 * curve(parts(h).map(v => (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0)) - 16;
 const mix = (a, b, t) => { const p = parts(a), q = parts(b); return `#${p.map((v, i) => Math.round((v + (q[i] - v) * t) * 255).toString(16).padStart(2, '0')).join('')}`; };
+/** The seven colors of the heat maps in most styles: light and quiet cool colors for low values, deep red for high ones. Each step is darker, so the order also shows without colors. */
+export const COOL_TO_RED = ['#dbe8ed', '#b8d0dd', '#a9b7ce', '#bd97a1', '#c46d6a', '#a5322f', '#6f0f19'];
 /** Seven colors for a style that gives none: from its paper over its signal color to its ink, in equal steps of lightness. */
 export function ramp({ paper, ink, signal }) {
   const way = Array.from({ length: 201 }, (_, i) => (i < 100 ? mix(paper, signal, i / 100) : mix(signal, ink, (i - 100) / 100))), a = light(way[16]), b = light(way[200]);

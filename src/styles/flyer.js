@@ -2,6 +2,7 @@
 // The page is the same orange at a fifth of its strength, so text stays easy to read, and the full orange is an ink of the drawing.
 // Colour does the drawing. Each material has a light top and two darker sides of one family, and a shadow is never darker than the
 // dark side, so a shape does not run into its shadow. A line appears only where two fields of the same colour meet.
+import { COOL_TO_RED } from '../core/heat.js';
 export default {
   id: 'flyer', name: 'Flat', scheme: 'light', note: 'Flat colours in clear steps and hard edges, from techno record sleeves and club flyers of the mid 1990s',
   ownEdges: true,
@@ -14,7 +15,7 @@ export default {
     fibre: { color: '#ff5000', width: 5, hidden: 1, pulse: [36, 18, 50], pulseColor: '#0c0b1c', edge: '#ffffff', edgeWidth: 1 }, radio: { color: '#1b1f9e', width: 3, dash: [3, 7], hidden: 0 }, orbit: { color: '#a8968d', width: 1.2, hidden: 0 },
   },
   night: { tint: '#0c0b1c', amount: .86, lamp: '#ff5000' }, // the side of a globe where the sun is down
-  heat: { ramp: ['#ffffff', '#ffd2bb', '#ff9e70', '#ff5000', '#c93600', '#7a1f2d', '#170d1b'], blank: ['#cfccc8', '#8d847f'] },
+  heat: { ramp: COOL_TO_RED, blank: ['#cfccc8', '#8d847f'] },
   uniforms: { uPaper: '#e6ddd8', uDrop: '#c9b9b1', uHotC: '#ff5000', uShade: '#c93600', uWhite: '#ffffff', uGrey: '#c2c1cf', uBlue: '#1b1f9e', uInk: '#0c0b1c', uMist: '#999dd0', uSky: '#8a8fdc', uMid: '#5a60c8', uDeep: '#3a3fae' },
   paint: `
   // The light of the fields turns with the view, so a box shows three values from every side.

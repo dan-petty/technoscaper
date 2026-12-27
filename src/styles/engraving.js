@@ -1,5 +1,6 @@
 // Black printing ink on warm paper, from the jet engine cutaway plate: heavy contours, blacks made of dense grain
 // with ragged flecks, bare paper in the light, and a few hatching lines that follow the form.
+import { COOL_TO_RED } from '../core/heat.js';
 export default {
   id: 'engraving', name: 'Engraving', scheme: 'light', note: 'Black ink on warm paper with grainy shadows, from a printed cutaway of a jet engine',
   ownEdges: true, ssMin: 1.6,
@@ -11,7 +12,7 @@ export default {
     fibre: { color: '#d8391f', width: 2.6, hidden: .6, pulse: [120, 12, 90], pulseColor: '#17130f' }, radio: { color: '#d8391f', width: 1.4, dash: [2, 5], hidden: .4 }, orbit: { color: '#17130f', width: .9, alpha: .8, dash: [16, 4], hidden: .15 },
   },
   night: { tint: '#17130f', amount: .74, lamp: '#fff6dc' }, // the side of a globe where the sun is down
-  heat: { ramp: ['#efe1cd', '#e8c0a2', '#de9a78', '#cf6a4b', '#ae3c23', '#782415', '#3c150e'], blank: ['#f4f0e5', '#655d52'], on: 'vec3 heatOn(vec3 c, vec3 h, G g, vec2 px){ return c / uPaper * h; }' },
+  heat: { ramp: COOL_TO_RED, blank: ['#f4f0e5', '#655d52'], on: 'vec3 heatOn(vec3 c, vec3 h, G g, vec2 px){ return c / uPaper * h; }' },
   uniforms: { uPaper: '#f4f0e5', uInk: '#17130f', uSpot: '#de3d22' },
   paint: `
   float css2w(){ return uPx / uPxW; }  // world units in one css pixel

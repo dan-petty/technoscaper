@@ -35,12 +35,14 @@ function words(ctx, from, box) {
   }
   ctx.restore();
 }
+/** The size of the words in the strip below the drawing. On a phone the picture is narrow, so they are 20% smaller there. */
+export const foot = width => (width <= 620 ? .8 : 1);
 /** Returns a canvas. right, bottom: what a panel covers. draw: (scale, use) draws the page once at so many pixels for each css pixel and calls use(canvas). title, link, key, credits: for the strip below. key: the names of the numbers, when the page has no room for them on the drawing. */
 export function picture({ stage, svg, head, right, bottom, draw, css, title, link, key, credits }) {
-  const box = stage.getBoundingClientRect(), W = Math.round(stage.clientWidth - right), H = Math.round(stage.clientHeight - bottom), K = 2, pad = 20, wide = W - 2 * pad, c = document.createElement('canvas'), ctx = c.getContext('2d'), big = `600 15px ${css.font}`, small = `400 11px ${css.font}`;
-  ctx.font = small; const names = lines(key.map(([n, t]) => `${n}\u00a0${t.replace(/\s+/g, '\u00a0')}\u2003`).join(' '), wide, t => ctx.measureText(t).width * 13 / 11), rows = lines(credits.length ? `Data: ${credits.join('. ')}.` : '', wide, t => ctx.measureText(t).width), strip = 48 + names.length * 18 + (names.length ? 8 : 0) + rows.length * 15 + (rows.length ? 10 : 0) + (W < 620 ? 18 : 0);
+  const box = stage.getBoundingClientRect(), W = Math.round(stage.clientWidth - right), H = Math.round(stage.clientHeight - bottom), K = 2, f = foot(W), pad = 20, wide = W - 2 * pad, c = document.createElement('canvas'), ctx = c.getContext('2d'), big = `600 ${15 * f}px ${css.font}`, small = `400 ${11 * f}px ${css.font}`;
+  ctx.font = small; const names = lines(key.map(([n, t]) => `${n}\u00a0${t.replace(/\s+/g, '\u00a0')}\u2003`).join(' '), wide, t => ctx.measureText(t).width * 13 / 11), rows = lines(credits.length ? `Data: ${credits.join('. ')}.` : '', wide, t => ctx.measureText(t).width), strip = Math.ceil(f * (48 + names.length * 18 + (names.length ? 8 : 0) + rows.length * 15 + (rows.length ? 10 : 0) + (f < 1 ? 18 : 0)));
   c.width = W * K; c.height = (H + strip) * K; ctx.scale(K, K); ctx.fillStyle = css.paper; ctx.fillRect(0, 0, W, H + strip);
   draw(K, from => { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(from, 0, 0, stage.clientWidth, stage.clientHeight); labels(ctx, svg); for (const e of head.children) if (e.id !== 'key') words(ctx, e, box); ctx.restore(); });
-  ctx.fillStyle = css.soft; ctx.fillRect(0, H, W, 1); ctx.fillStyle = css.ink; ctx.font = big; ctx.fillText(title, pad, H + 29, wide); ctx.font = `400 13px ${css.font}`; ctx.fillStyle = css.soft; let y = H + 29; if (W < 620) { y += 19; ctx.fillText(link, pad, y, wide); } else { ctx.textAlign = 'right'; ctx.fillText(link, W - pad, y, wide / 2); ctx.textAlign = 'left'; }
-  ctx.fillStyle = css.ink; names.forEach((r, i) => ctx.fillText(r, pad, (y += i ? 18 : 26))); ctx.fillStyle = css.soft; ctx.font = small; rows.forEach((r, i) => ctx.fillText(r, pad, (y += i ? 15 : 21))); return c;
+  ctx.fillStyle = css.soft; ctx.fillRect(0, H, W, 1); ctx.fillStyle = css.ink; ctx.font = big; ctx.fillText(title, pad, H + 29 * f, wide); ctx.font = `400 ${13 * f}px ${css.font}`; ctx.fillStyle = css.soft; let y = H + 29 * f; if (f < 1) { y += 19 * f; ctx.fillText(link, pad, y, wide); } else { ctx.textAlign = 'right'; ctx.fillText(link, W - pad, y, wide / 2); ctx.textAlign = 'left'; }
+  ctx.fillStyle = css.ink; names.forEach((r, i) => ctx.fillText(r, pad, (y += f * (i ? 18 : 26)))); ctx.fillStyle = css.soft; ctx.font = small; rows.forEach((r, i) => ctx.fillText(r, pad, (y += f * (i ? 15 : 21)))); return c;
 }
