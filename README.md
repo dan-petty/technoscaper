@@ -86,7 +86,7 @@ node --test "src/**/*.test.mjs" "tools/**/*.test.mjs"
 
 ## Publish it
 
-`.github/workflows/pages.yml` runs the tests and publishes the page on GitHub Pages after each change of `main`. It also runs each hour, to take a new reading of the status feeds that a browser cannot read. GitHub turns the hourly run off after 60 days with no activity in the repository. Turn it on again on the Actions page. `node tools/site.mjs` makes the same folder on your computer, in `dist/`.
+`.github/workflows/pages.yml` runs the tests and publishes the page on GitHub Pages after each change of `main`. It also runs each hour, to take a new reading of the status feeds that a browser cannot read. Once a day it also takes a new reading of the satellite orbits from CelesTrak. GitHub turns the hourly run off after 60 days with no activity in the repository. Turn it on again on the Actions page. `node tools/site.mjs` makes the same folder on your computer, in `dist/`.
 
 ## What the data can and cannot tell you
 

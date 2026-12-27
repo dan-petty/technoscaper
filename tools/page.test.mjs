@@ -14,3 +14,11 @@ test('the page loads its stylesheet once more when the first load fails', () => 
   assert.ok(href); assert.ok(onerror, 'no onerror'); const link = { href: 'src/app.css' }; link.onerror = Function(onerror);
   link.onerror(); assert.equal(link.href, 'src/app.css?again'); assert.equal(link.onerror, null);
 });
+
+test('a zoom gesture does not zoom the window while the page loads, nor over the drawing', () => {
+  const code = page.match(/<script>(\/\* A zoom gesture.*?)<\/script>/s)[1]; assert.ok(page.indexOf(code) < page.search(/<link rel="(stylesheet|preconnect|modulepreload)"/), 'it waits for another file');
+  const turn = ({ data = { ready: '1' }, scale = 1, over = 'text', ctrlKey = true, deltaY = -5 }) => { let on, held = false, ended = false; const window = { visualViewport: { scale } }; Function('addEventListener', 'window', 'document', code)((_, f, o) => { assert.deepEqual(o, { passive: false, capture: true }); on = f; }, window, { documentElement: { dataset: data } }); on({ ctrlKey, deltaY, target: { closest: () => over === 'drawing' }, preventDefault() { held = true; }, stopImmediatePropagation() { ended = true; } }); return { held, ended }; };
+  const held = { held: true, ended: false }, free = { held: false, ended: false };
+  assert.deepEqual(turn({ data: {} }), held); assert.deepEqual(turn({ over: 'drawing' }), held); assert.deepEqual(turn({}), free); assert.deepEqual(turn({ data: { failed: '1' } }), free); assert.deepEqual(turn({ data: {}, ctrlKey: false }), free);
+  assert.deepEqual(turn({ over: 'drawing', scale: 1.5, deltaY: 5 }), { held: false, ended: true }); assert.deepEqual(turn({ over: 'drawing', scale: 1.5 }), held);
+});

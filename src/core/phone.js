@@ -1,6 +1,6 @@
 // A small screen: how close a drawing starts, where it goes on outside the screen, and when the text folds.
 /** How much closer than "all of it" a drawing starts. w, h: the free room in css pixels; height, aspect: the drawing. A drawing that fills only a strip of the room comes closer. */
-export const closer = (w, h, { height, aspect = 1.35 }, globe) => { if (!(w > 0 && h > 0)) return 1; const a = h / height, b = w / (height * aspect); return globe ? 1.45 : Math.min(1.65, Math.max(1.35, Math.max(a, b) / Math.min(a, b))); };
+export const closer = (w, h, { height, aspect = 1.35 }, globe) => { if (!(w > 0 && h > 0)) return 1; const a = h / height, b = w / (height * aspect); return 1.2 * (globe ? 1.45 : Math.min(1.65, Math.max(1.35, Math.max(a, b) / Math.min(a, b)))); };
 /** At which edges of the free room the drawing goes on: { left, right, top, bottom }. ink: the cells of labels.js; box: { l, t, r, b } in css pixels; points: places that have a label, as { x, y }. */
 export function cut(ink, box, points = []) {
   const { cols, rows, cell, id } = ink, x0 = Math.max(0, Math.floor(box.l / cell)), x1 = Math.min(cols, Math.ceil(box.r / cell)) - 1, y0 = Math.max(0, Math.floor(box.t / cell)), y1 = Math.min(rows, Math.ceil(box.b / cell)) - 1, ends = { left: 0, right: 0, top: 0, bottom: 0 };

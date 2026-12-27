@@ -16,7 +16,7 @@ export const block = () => `<!-- preload: made by tools/preload.mjs -->\n${first
 if (/^(#world.*)?$/.test(location.hash) && !/[?&]scene=(?!world)/.test(location.search)) {
   for (const href of ${JSON.stringify(globe())}) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href }));
   window.early = {}; /* geo.ask takes the answers from here: Safari would load a file twice for <link rel="preload" as="fetch"> */
-  for (const f of ['world.json', 'hubs.json', 'backbones.json', 'status.json', 'earth/index.json', 'places/index.json', 'companies/index.json', ...['wireless', 'wired', 'computing', 'software', 'basics', 'hardware', 'services'].map(f => \`tech/\${f}.json\`), ...['color', 'night'].map(f => \`earth/\${f}\${innerWidth < 900 ? '-s' : ''}.jpg\`)]) (early['data/' + f] = fetch('data/' + f)).catch(() => {});
+  for (const f of ['world.json', 'orbits.json', 'hubs.json', 'backbones.json', 'status.json', 'earth/index.json', 'places/index.json', 'companies/index.json', ...['wireless', 'wired', 'computing', 'software', 'basics', 'hardware', 'services'].map(f => \`tech/\${f}.json\`), ...['color', 'night'].map(f => \`earth/\${f}\${innerWidth < 900 ? '-s' : ''}.jpg\`)]) (early['data/' + f] = fetch('data/' + f)).catch(() => {});
 }
 </script>\n<!-- /preload -->`;
 if (process.argv[1] === fileURLToPath(import.meta.url)) { const s = fs.readFileSync(page, 'utf8'), b = block(), old = /<!-- preload: .*?<!-- \/preload -->/s, out = old.test(s) ? s.replace(old, () => b) : s.replace(/(<script type="importmap">.*?<\/script>\n)/s, (_, a) => `${a}${b}\n`); if (out !== s) fs.writeFileSync(page, out); console.log(`${first().length} files for every page, ${globe().length} more for the globe`); }

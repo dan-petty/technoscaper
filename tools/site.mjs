@@ -1,5 +1,5 @@
 // Makes the folder of the public site: node tools/site.mjs [folder]. The default folder is dist.
-// It copies the files that the page reads, and it takes a new reading of the status feeds. When no feed answers, the stored reading stays.
+// It copies the files that the page reads, and it takes a new reading of the status feeds and, once a day, of the orbits. When no feed answers, the stored reading stays.
 import { cp, readdir, rm } from 'node:fs/promises';
 import { realpathSync } from 'node:fs'; import { spawnSync } from 'node:child_process';
 import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -20,5 +20,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.ar
   const out = path.resolve(process.argv[2] || 'dist'); await site(out);
   const { status } = spawnSync(process.execPath, [path.join(root, 'tools/data/status.mjs'), path.join(out, 'data/status.json')], { stdio: 'inherit', timeout: 120_000 });
   if (status !== 0) { await cp(path.join(root, 'data/status.json'), path.join(out, 'data/status.json')); console.log('::warning title=No new status reading::The site keeps the stored reading.'); }
+  spawnSync(process.execPath, [path.join(root, 'tools/data/orbits.mjs'), path.join(out, 'data/orbits.json')], { stdio: 'inherit', timeout: 480_000 }); // it writes the file only when all went well; until then the stored one stays
   console.log(`The site is in ${out}`);
 }
