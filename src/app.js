@@ -17,7 +17,9 @@ const eng = new Engine($('view'), { maxPixels: Math.max(1e5, +q.get('px') || 7e6
 const app = { eng, calls, kit, geo, scene: null, style: null, content: null, explode: .7, arg: '', trail: [], still, shot };
 app.data = name => (cache[name] ??= geo.ask(`data/${name}.json`).then(r => { if (!r.ok) throw new Error(`data/${name}.json: ${r.status}`); return r.json(); }).catch(e => { delete cache[name]; throw e; }));
 
-const press = (box, id) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
+const press = (box, id) => { for (const b of box.querySelectorAll('button')) { const on = b.dataset.id === id; b.setAttribute('aria-pressed', on); if (on) bring(box, b); } };
+/** On a narrow screen the scenes and the styles are rows that slide: bring the chosen one to the middle. */
+const bring = (box, b) => { if (box.scrollWidth <= box.clientWidth) return; const r = b.getBoundingClientRect(), o = box.getBoundingClientRect(); box.scrollTo({ left: box.scrollLeft + r.left - o.left - (o.width - r.width) / 2, behavior: still || !app.content ? 'auto' : 'smooth' }); };
 function route() { const h = `#${[app.scene.id, app.style.id, app.arg].filter(Boolean).join('-')}`; if (location.hash !== h) try { history.replaceState(null, '', location.search + h); } catch {} /* a sandbox can refuse it */ }
 function setStyle(id) {
   const s = styles.find(x => x.id === id) || styled('manual') || styles[0]; for (const k of Object.keys(app.style?.css || {})) root.style.removeProperty('--' + k); app.style = s; for (const [k, v] of Object.entries(s.css)) root.style.setProperty('--' + k, v); root.style.setProperty('--letters', s.letters || s.css.ink);
@@ -97,8 +99,8 @@ function refresh() {
   const items = app.content.callouts?.(app) || []; calls.set(items, app.content.signs?.(app), app.content.calm, app.content.words); eng.touch(); $('explode').disabled = !app.content.explode || !!app.content.whole;
   calls.list();
 }
-/** The list of the labels on a narrow screen, which shows numbers only. A scene calls it when it gives a label new words. */
-calls.list = () => $('key').replaceChildren(...calls.items.filter(i => i.n != null && i.text).map(i => { const li = document.createElement('li'), b = document.createElement('b'), d = door(i), on = d?.enter || d?.act ? document.createElement('button') : li; b.textContent = i.n; on.append(b, i.text); if (on !== li) { on.onclick = () => follow(d); li.append(on); } return li; }));
+/** The list of the labels: on a narrow screen, which shows numbers only, and on each screen for the Tab key, which cannot reach the drawing. A scene calls it when it gives a label new words. */
+calls.list = () => $('key').replaceChildren(...calls.items.filter(i => i.n != null && i.text).map(i => { const li = document.createElement('li'), b = document.createElement('b'), d = door(i), on = d?.enter || d?.act ? document.createElement('button') : li; b.textContent = i.n; on.append(b, i.text); if (on !== li) { on.onclick = () => follow(d); on.onfocus = () => calls.mark(i); on.onblur = () => calls.mark(null); li.append(on); } return li; }));
 /** Names in the list of a narrow screen are pale when their number is not on the picture. */
 calls.placed = on => { const li = $('key').children; let k = 0; calls.items.forEach((i, n) => { if (i.n != null && i.text) li[k++]?.classList.toggle('gone', !on[n]); }); };
 /** Credits of the data in this scene. Some licences need them on the page. */

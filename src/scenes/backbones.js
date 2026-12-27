@@ -59,7 +59,7 @@ export function backbones({ kit, eng, still, open }, file, { on, dry, ports, nea
   function fill() {
     const now = nets.filter(n => alive(n, year)), these = only?.list || now; rows = these.map(row); list.replaceChildren(); list.scrollTop = 0;
     if (only) { const p = el('p', only.you ? `${only.why} ` : `${only.title}: ${plural(these.length)}. `, { className: 'filter' }); p.append(button(`Show all ${now.length}`, () => { only = one = null; fill(); draw(); changed(); })); list.append(p); if (only.you) { const box = el('div', null, { className: 'tools' }); box.append(...only.tools); list.append(box); } }
-    for (const [k, name] of KINDS) { const r = rows.filter(r => r.net.kind === k); if (r.length) { if (year === NOW && !only) list.append(el('h3', `${name} (${r.length})`)); list.append(...r.map(r => r.row)); } }
+    for (const [k, name] of KINDS) { const r = rows.filter(r => r.net.kind === k); if (r.length) { if (year === NOW && !only) list.append(el('h3', `${name} (${r.length})`, { ariaLevel: 2 })); list.append(...r.map(r => r.row)); } }
   }
 
   /** Points where the lines of a network are far from the lines of all others, so that its name cannot mean another one. */

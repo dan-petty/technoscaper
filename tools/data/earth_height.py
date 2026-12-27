@@ -1,4 +1,4 @@
-"""Global elevation, land and seabed: data/earth/height.png (4096x2048) and height-s.png (2048x1024).
+"""Global elevation, land and seabed: data/earth/height.webp (4096x2048) and height-s.webp (2048x1024).
 
 Sources
   GEBCO_2026 Grid and its type identifier (TID) grid, GeoTIFF, 15 arc-seconds. Public domain, credit asked.
@@ -76,7 +76,7 @@ def save(h, name):
     for below, step in ((-200, 2), (-1000, 4), (-3000, 8)):  # finer than the error of the grid at sea, and a smaller file
         h = np.where(h < below, h // step * step, h)
     v = h + 32768  # Terrarium: metres = r * 256 + g + b / 256 - 32768. Whole metres, so b is 0.
-    Image.fromarray(np.dstack([v >> 8, v & 255, v * 0]).astype('u1')).save(OUT / name, optimize=True)
+    Image.fromarray(np.dstack([v >> 8, v & 255, v * 0]).astype('u1')).save(OUT / name, lossless=True, quality=80)
 
 
 if __name__ == '__main__':
@@ -93,6 +93,6 @@ if __name__ == '__main__':
         print(la, lo, flush=True)
     cells = (Q / N) ** 2
     np.savez_compressed(CACHE / 'earth-sums.npz', land=(total['land'] / cells).astype('f4'), fine=fine, height=heights(cells=cells, **total).astype('i2'))
-    save(heights(cells=cells, **total), 'height.png')
+    save(heights(cells=cells, **total), 'height.webp')
     half = {k: v.reshape(H // 2, 2, W // 2, 2).sum((1, 3)) for k, v in total.items()}
-    save(heights(cells=cells * 4, **half), 'height-s.png')
+    save(heights(cells=cells * 4, **half), 'height-s.webp')

@@ -1,4 +1,4 @@
-"""Earth by day and by night: data/earth/color.jpg, night.jpg (4096x2048) and color-s.jpg, night-s.jpg (2048x1024).
+"""Earth by day and by night: data/earth/color.webp, night.webp (4096x2048) and color-s.webp, night-s.webp (2048x1024).
 
 Sources, all from NASA Global Imagery Browse Services (GIBS), no key: https://nasa-gibs.github.io/gibs-api-docs/
   Land by day: MODIS_Combined_L3_Nadir-BRDF_Daily (MCD43A4: MODIS on Terra and Aqua, 500 m, cloud and view angle corrected), 2026.
@@ -163,7 +163,7 @@ def day(pool):
     land = land * (1 - lake) + sea(np.full((1, 1), 100)) * lake
     a = s['land'][..., None]
     img = land * a + sea(np.maximum(0, -s['height'].astype('f4'))) * (1 - a)
-    save(img, 'color', 93)
+    save(img, 'color', 90)
 
 
 def night_tile(rc, lut):
@@ -188,13 +188,13 @@ def night(pool):
     glow = gaussian_filter(percentile_filter(r, 20, 21, mode='wrap'), 8, mode='wrap')  # snow, haze and aurora are wide and weak
     lat = abs(90 - (np.arange(H) + .5) * 180 / H)[:, None]
     r = np.maximum(0, r - np.minimum(glow, 1) - .15 - np.clip((lat - 60) / 10, 0, 1) * .6) * (lat < 79)
-    save(255 * np.log1p(r / .5) / np.log1p(40 / .5), 'night', 98)  # back to nW/(cm2 sr): 0.5 * (81 ** (v / 255) - 1). 98: below it JPEG adds false light
+    save(255 * np.log1p(r / .5) / np.log1p(40 / .5), 'night', 95)  # back to nW/(cm2 sr): 0.5 * (81 ** (v / 255) - 1). 95: below it WebP adds false light
 
 
 def save(img, name, q):
     im = Image.fromarray(np.clip(np.rint(img), 0, 255).astype('u1'))
-    im.save(OUT / f'{name}.jpg', quality=q, optimize=True, progressive=True, subsampling=0)
-    im.resize((W // 2, H // 2), Image.BOX).save(OUT / f'{name}-s.jpg', quality=q, optimize=True, progressive=True)
+    im.save(OUT / f'{name}.webp', quality=q, method=6)
+    im.resize((W // 2, H // 2), Image.BOX).save(OUT / f'{name}-s.webp', quality=q, method=6)
 
 
 if __name__ == '__main__':

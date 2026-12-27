@@ -4,7 +4,7 @@ import { cp, readdir, rm } from 'node:fs/promises';
 import { realpathSync } from 'node:fs'; import { spawnSync } from 'node:child_process';
 import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const root = fileURLToPath(new URL('..', import.meta.url)), files = ['index.html', 'src', 'data', 'LICENSE', 'SOURCES.md'], skip = /\.test\.mjs$|^data\/earth\/tiles\.json$/, sign = ['index.html', 'src/app.js', 'data/world.json'];
+const root = fileURLToPath(new URL('..', import.meta.url)), files = ['index.html', 'src', 'data', 'assets', 'LICENSE', 'SOURCES.md'], skip = /\.test\.mjs$|^data\/earth\/tiles\.json$/, sign = ['index.html', 'src/app.js', 'data/world.json'];
 
 /** Copies the site into the folder. It replaces an earlier site, and it refuses each other folder that is not empty. */
 export async function site(out) {

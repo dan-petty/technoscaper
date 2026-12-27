@@ -9,9 +9,12 @@ test('the site folder holds the page, its modules and its data, and nothing else
   try {
     await site(out); await writeFile(path.join(out, 'src/old.js'), 'from an earlier run'); await site(out);
     const have = await list(out), names = new Set(have);
-    for (const f of ['index.html', 'src/app.js', 'src/app.css', 'data/world.json', 'data/orbits.json', 'data/status.json', 'LICENSE', 'SOURCES.md']) assert.ok(names.has(f), `${f} is missing`);
-    assert.deepEqual([...new Set(have.map(f => f.split('/')[0]))].sort(), ['LICENSE', 'SOURCES.md', 'data', 'index.html', 'src']);
+    for (const f of ['index.html', 'src/app.js', 'src/app.css', 'data/world.json', 'data/orbits.json', 'data/status.json', 'assets/preview.jpg', 'LICENSE', 'SOURCES.md']) assert.ok(names.has(f), `${f} is missing`);
+    assert.deepEqual([...new Set(have.map(f => f.split('/')[0]))].sort(), ['LICENSE', 'SOURCES.md', 'assets', 'data', 'index.html', 'src']);
     assert.deepEqual(have.filter(f => /\.test\.|\/\.|^\.|old\.js/.test(f)), []);
+    // The picture of a shared link is on the site: its address is in the head of the page.
+    const page = await readFile(path.join(out, 'index.html'), 'utf8'), [, home] = page.match(/rel="canonical" href="([^"]+)"/), [, image] = page.match(/property="og:image" content="([^"]+)"/);
+    assert.ok(image.startsWith(home) && names.has(image.slice(home.length)), `${image} is not on the site`);
     // Each module that a module of the page names is there too.
     for (const f of have.filter(f => /\.m?js$/.test(f))) for (const [, to] of (await readFile(path.join(out, f), 'utf8')).matchAll(/(?:from|import)\s*\(?\s*['"](\.{1,2}\/[^'"$]+\.m?js)['"]/g)) assert.ok(names.has(path.posix.join(path.posix.dirname(f), to)), `${f} needs ${to}`);
   } finally { await rm(dir, { recursive: true, force: true }); }

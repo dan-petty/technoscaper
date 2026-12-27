@@ -6,19 +6,19 @@
   },
   "files": {
     "height": {
-      "file": "height.png", "small": "height-s.png", "what": "Height of land and seabed in metres above mean sea level; the top of the ice in Greenland and Antarctica",
+      "file": "height.webp", "small": "height-s.webp", "what": "Height of land and seabed in metres above mean sea level; the top of the ice in Greenland and Antarctica",
       "encoding": "Terrarium, lossless: metres = r * 256 + g + b / 256 - 32768. Whole metres, b is 0; at sea in steps of 2 m below -200 m, 4 m below -1000 m and 8 m below -3000 m. Decode before you interpolate.",
       "coast": "The value is the mean of the land cells or of the sea cells of a pixel, whichever is the larger share. Above 0 is land, 0 is not used, below 0 is sea, but for dry land below sea level (Caspian lowland, Dead Sea shore, Death Valley, parts of the Netherlands) and lake beds.",
       "sources": ["gebco", "naturalearth"], "script": "tools/data/earth_height.py"
     },
     "color": {
-      "file": "color.jpg", "small": "color-s.jpg", "what": "Land in true color, almost without clouds: small grey specks stay on the wettest mountains (Andes, Borneo, New Guinea, Cameroon). The sea is a tint made from the depth and the large lakes have one tint: they are not photographs. Sea ice is not shown.",
+      "file": "color.webp", "small": "color-s.webp", "what": "Land in true color, almost without clouds: small grey specks stay on the wettest mountains (Andes, Borneo, New Guinea, Cameroon). The sea is a tint made from the depth and the large lakes have one tint: they are not photographs. Sea ice is not shown.",
       "encoding": "sRGB JPEG, no relief shading added, land made a little brighter than the NASA picture (power 0.88); glint and the last clouds replaced by the mean color of the land around them",
       "dates": "2026: 21 days from 2026-01-10 to 2026-12-15. North of the tropics June to September, south of the tropics November to March, near the equator the whole year. Gaps: Blue Marble 2004, in the tone of the land around them.",
       "sources": ["modis", "bluemarble", "gebco", "naturalearth"], "script": "tools/data/earth_imagery.py"
     },
     "night": {
-      "file": "night.jpg", "small": "night-s.jpg", "what": "City lights, black elsewhere. Gas flares, fishing fleets and large fires can show too.",
+      "file": "night.webp", "small": "night-s.webp", "what": "City lights, black elsewhere. Gas flares, fishing fleets and large fires can show too.",
       "encoding": "One channel, log scale: radiance in nW/(cm2 sr) = 0.5 * (81 ^ (v / 255) - 1), from 0 to 40",
       "dates": "2026: median of 10 nights near new moon, 2026-01-18 to 2026-12-09",
       "sources": ["viirs"], "script": "tools/data/earth_imagery.py"
