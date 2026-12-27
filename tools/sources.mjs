@@ -8,6 +8,7 @@ for (const a of read('world.json').attribution) add('The Earth: coasts, satellit
 for (const f of ['site.json', ...files('places').filter(f => !f.endsWith('/index.json'))]) for (const a of read(f).attribution) if (a.layer !== 'this file') add('Places', a.text.replace(/ data (\d{4}(, \d{4})*) \(median of \d Sentinel-2/, ' data 2023 to 2026 (median of up to 5 Sentinel-2'), a);
 for (const s of read('hubs.json').sources) if (!/^No open licence/.test(s.licence || '')) add('Technology sites', s.name, s);
 for (const a of read('backbones.json').attribution) add('Backbones over land', a.text, a);
+for (const a of read('you.json').attribution) add('The visitor', a.text, a);
 const heat = files('heat').map(read).flatMap(f => Object.values(f.refs || {})), map = read('earth/countries.json');
 for (const r of heat) if (r.use === 'data') add('Heat maps of the globe', [r.name, r.notice].filter(Boolean).map(t => t.replace(/\.$/, '')).join('. '), { url: r.url, licence: r.license, licenceUrl: r.licenseUrl });
 add('Heat maps of the globe', map.source, map);

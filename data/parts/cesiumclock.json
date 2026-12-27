@@ -1,0 +1,128 @@
+{
+ "id": "cesiumclock",
+ "asOf": "2026-12-27",
+ "parts": {
+  "Cover": {
+   "why": "The beam tube reacts to strong magnets and the high-voltage supply is dangerous, so all units work inside a closed metal cabinet.",
+   "ref": 0,
+   "fact": {
+    "text": "The whole instrument weighs about 30 kilograms. The clock display and the battery add about three more.",
+    "ref": 0
+   }
+  },
+  "Front panel": {
+   "why": "The person who runs the clock must know that the quartz follows the cesium. One lamp says that it does, another gives the alarm.",
+   "ref": 0,
+   "fact": {
+    "text": "The selector under the meter lets one meter check the beam current, the pump, the ovens, the battery and more.",
+    "ref": 0
+   }
+  },
+  "Chassis": {
+   "why": "It holds the plug-in units that compare the quartz with the cesium and correct it, and the supplies for all voltages.",
+   "ref": 0,
+   "fact": {
+    "text": "The rear panel carries a warning in large letters, because the pump of the beam tube works with 3,500 volts.",
+    "ref": 0
+   }
+  },
+  "Beam tube shell": {
+   "why": "Cesium atoms must fly from one end to the other without hitting gas, so the pump inside works all the time.",
+   "ref": 0,
+   "fact": {
+    "text": "A spare tube keeps for about two years, but its pump must run two or three times a year to hold the vacuum.",
+    "ref": 0
+   }
+  },
+  "Cesium oven": {
+   "why": "The atoms must leave as a thin flat beam. The oven also sets how many of them fly, by its temperature.",
+   "ref": 1,
+   "fact": {
+    "text": "Cesium melts at only 29 degrees Celsius, so a steel sponge and a maze keep the liquid metal inside the oven.",
+    "ref": 1
+   }
+  },
+  "Sorting magnets": {
+   "why": "The first magnet lets only one group of atoms into the cavity. The second one sends the atoms that changed there to the detector.",
+   "ref": 1,
+   "fact": {
+    "text": "Their field reaches about 10,000 gauss, more than 100,000 times the weak field in the cavity between them.",
+    "ref": 1
+   }
+  },
+  "Magnetic shield": {
+   "why": "A magnetic field shifts the frequency of cesium a little. The box keeps outside fields away, so that only the known field of the coil is left.",
+   "ref": 1,
+   "fact": {
+    "text": "In the standard tube the inner shield has the shape of a U, and the coil is wound around its bottom.",
+    "ref": 1
+   }
+  },
+  "Microwave cavity": {
+   "why": "The longer an atom flies between its two meetings with the microwaves, the more sharply the clock can tell the right frequency from a wrong one.",
+   "ref": 1,
+   "fact": {
+    "text": "Early cavities were bent and brazed from Monel waveguide. The improved tube of 1973 used two machined halves of pure copper.",
+    "ref": 1
+   }
+  },
+  "Detector": {
+   "why": "Neutral atoms are hard to count. An atom that touches the hot ribbon leaves it as an ion, and ions can be steered and multiplied.",
+   "ref": 1,
+   "fact": {
+    "text": "The current of the ions is only about a millionth of a millionth of an ampere before the multiplier.",
+    "ref": 1
+   }
+  },
+  "Frequency units": {
+   "why": "The quartz works at 5 megahertz, but cesium answers only near 9,192 megahertz, so the signal is multiplied by 18 and then by 102.",
+   "ref": 0,
+   "fact": {
+    "text": "The last step uses a special diode that switches off in about a tenth of a nanosecond and so makes high harmonics.",
+    "ref": 0
+   }
+  },
+  "Quartz oscillator": {
+   "why": "Quartz gives a clean and steady signal for short times. The cesium beam corrects its slow drift.",
+   "ref": 2,
+   "fact": {
+    "text": "Without the cesium the quartz of the first model, the 5060A, drifts by less than five parts in ten billion a day.",
+    "ref": 2
+   }
+  },
+  "Standby battery": {
+   "why": "A clock that stops loses the time. The cells take over when the mains fails, and a lamp flashes to tell it.",
+   "ref": 0,
+   "fact": {
+    "text": "A full charge keeps the instrument running for at least 30 minutes. In 1964 two clocks went to Switzerland by plane and ran on batteries while they were carried by hand.",
+    "ref": 3
+   }
+  }
+ },
+ "refs": [
+  {
+   "title": "5061A Cesium Beam Frequency Standard: Operating and Service Manual, 1978",
+   "publisher": "Hewlett-Packard, at the Internet Archive",
+   "url": "https://archive.org/details/hp-5061-a-cesium-beam-frequency-standard-operation-and-service-manual-05061-9052-june-1978",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "A High-Performance Beam Tube for Cesium Beam Frequency Standards, September 1973",
+   "publisher": "Hewlett-Packard Journal",
+   "url": "https://www.hparchive.com/Journals/HPJ-1973-09.pdf",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "Frequency and Time Standards, Application Note 52, 1965",
+   "publisher": "Hewlett-Packard, at World Radio History",
+   "url": "https://www.worldradiohistory.com/BOOKSHELF-ARH/Technology/Technology-Radio/Hewlett-Packard-Frequency-and-Time-Standards-1965.pdf",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "A New Performance of the Flying Clock Experiment, July 1964",
+   "publisher": "Hewlett-Packard Journal",
+   "url": "https://www.hparchive.com/Journals/HPJ-1964-07.pdf",
+   "read": "2026-12-27"
+  }
+ ]
+}

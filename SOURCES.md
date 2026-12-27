@@ -57,6 +57,8 @@ All data sets were changed for this project: cut to the area, resampled, simplif
 | Technology sites | [Spanish Wikipedia](https://es.wikipedia.org/wiki/Estaci%C3%B3n_Terrena_Balcarce) | Facts checked in the article: text is CC BY-SA 4.0 and not copied |
 | Technology sites | [English Wikipedia, Andøya Space](https://en.wikipedia.org/wiki/And%C3%B8ya_Space) | Facts checked in the article: text is CC BY-SA 4.0 and not copied |
 | Technology sites | [Portuguese Wikipedia](https://pt.wikipedia.org/wiki/Rua_Santa_Ifig%C3%AAnia) | Facts checked in the article: text is CC BY-SA 4.0 and not copied |
+| The visitor | [IANA Time Zone Database](https://www.iana.org/time-zones) | Public domain |
+| The visitor | [RIPEstat, RIPE NCC](https://stat.ripe.net/) | See the source |
 | Heat maps of the globe | [Measurement Lab, M-Lab Monthly Stats, 2021-01-01 to 2025-12-31](https://www.measurementlab.net/data/monthly-stats/) | [CC0 1.0](https://www.measurementlab.net/data/) |
 | Heat maps of the globe | [World Bank, Digital Progress and Trends Report 2023, table A.3. This is an adaptation of an original work by The World Bank. Views and opinions expressed in the adaptation are the sole responsibility of the author or authors of the adaptation and are not endorsed by The World Bank](https://doi.org/10.1596/978-1-4648-2049-6) | [CC BY 3.0 IGO](https://openknowledge.worldbank.org/server/api/core/bitstreams/8b5d74e4-e98a-4f01-ad30-74036a836f65/content) |
 | Heat maps of the globe | [OECD, Broadband and telecom databases. OECD (2026), Broadband and telecom databases, https://data-explorer.oecd.org/ (accessed on 24 December 2026). Anyone who shares this data again must give the same credit and ask others to do so too](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BB_DATABASE%40DF_BB_TEL_DATABASE&df[ag]=OECD.STI.DEP) | [OECD Terms and Conditions: any use, with credit](https://www.oecd.org/en/about/terms-conditions.html) |
@@ -83,8 +85,8 @@ These records quote single facts, each with a link to its source. No text or tab
 - Backbones over land: 228 references, in `data/backbones.json`. The lines join the cities that the operators name; no map picture is copied.
 - Network cables and wireless protocols: 141 references, in `data/signals/`.
 - Heat maps of the globe: 28 references, in `data/heat/`. Each number of the maps comes from a data set in the table.
-- Parts of the machines: 339 references, in `data/parts/`.
-- Reference diagrams: 571 references, in `data/diagrams/`.
+- Parts of the machines: 520 references, in `data/parts/`.
+- Reference diagrams: 579 references, in `data/diagrams/`.
 - Diagrams at real companies: drawn for this project from the [end user architectures of the CNCF](https://endusers.cncf.io/architectures/), which the companies wrote ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The words are new, and each diagram shows only a part of its source. No picture is copied.
 - Diagrams on AWS: drawn for this project from the [AWS Reference Architecture Diagrams](https://docs.aws.amazon.com/reference-architecture-diagrams/) and the [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). They are changed: the words are new, and each diagram shows only a part of its source. The files `data/diagrams/aws-*.json` are under the same license. No picture and no AWS icon is copied.
 - Icons of the diagrams: 3D models made for this project. The Kubernetes parts stand on a seven-sided plate, as in the [Kubernetes icon set](https://github.com/kubernetes/community/tree/main/icons) (Apache-2.0 or CC BY 4.0). No drawing of that set is copied.

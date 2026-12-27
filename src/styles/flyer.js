@@ -1,8 +1,9 @@
-// Flat: six spot colours and no gradients, from the record sleeves, club flyers and racing games of the mid 1990s.
+// Flat: a few spot colours in clear steps and no gradients, from the record sleeves, club flyers and racing games of the mid 1990s.
 // The page is the same orange at a fifth of its strength, so text stays easy to read, and the full orange is an ink of the drawing.
-// Colour does the drawing. A line appears only where two fields of the same colour meet.
+// Colour does the drawing. Each material has a light top and two darker sides of one family, and a shadow is never darker than the
+// dark side, so a shape does not run into its shadow. A line appears only where two fields of the same colour meet.
 export default {
-  id: 'flyer', name: 'Flat', scheme: 'light', note: 'Six flat colours and hard edges, from techno record sleeves and club flyers of the mid 1990s',
+  id: 'flyer', name: 'Flat', scheme: 'light', note: 'Flat colours in clear steps and hard edges, from techno record sleeves and club flyers of the mid 1990s',
   ownEdges: true,
   css: { paper: '#e6ddd8', ink: '#0c0b1c', soft: '#4f433e', signal: '#1b1f9e', bad: '#ff5000', font: 'Archivo, system-ui, sans-serif', label: 'Archivo, system-ui, sans-serif', 'label-size': '14px', display: 'Michroma, Archivo, sans-serif', 'head-weight': 400 },
   // aoRadius sets the length of the drop shadow here: it is a world size that fits each scene.
@@ -14,12 +15,14 @@ export default {
   },
   night: { tint: '#0c0b1c', amount: .86, lamp: '#ff5000' }, // the side of a globe where the sun is down
   heat: { ramp: ['#ffffff', '#ffd2bb', '#ff9e70', '#ff5000', '#c93600', '#7a1f2d', '#170d1b'], blank: ['#cfccc8', '#8d847f'] },
-  uniforms: { uPaper: '#e6ddd8', uDrop: '#c9b9b1', uHotC: '#ff5000', uShade: '#c93600', uWhite: '#ffffff', uGrey: '#cfccc8', uBlue: '#1b1f9e', uInk: '#0c0b1c' },
+  uniforms: { uPaper: '#e6ddd8', uDrop: '#c9b9b1', uHotC: '#ff5000', uShade: '#c93600', uWhite: '#ffffff', uGrey: '#c2c1cf', uBlue: '#1b1f9e', uInk: '#0c0b1c', uMist: '#999dd0', uSky: '#8a8fdc', uMid: '#5a60c8', uDeep: '#3a3fae' },
   paint: `
   // The light of the fields turns with the view, so a box shows three values from every side.
   float turned(vec3 n){ return dot(n, normalize(-.5 * uRight + vec3(0., .8, 0.) + .25 * normalize(vec3(uView.x, 0., uView.z) + 1e-5))); }
   int side(vec3 n){ float v = turned(n); return v > .68 ? 0 : v > .18 ? 1 : 2; }
-  vec3 ramp(int i){ return i <= 0 ? uWhite : i == 1 ? uGrey : i == 2 ? uBlue : uInk; }
+  // Three materials, light, middle and dark, each with a top and two sides.
+  vec3 ramp(int s, float tone){ return tone > .72 ? (s == 0 ? uWhite : s == 1 ? uGrey : uMist) : tone > .38 ? (s == 0 ? uSky : s == 1 ? uMid : uDeep) : s == 0 ? uDeep : s == 1 ? uBlue : uInk; }
+  bool dim(vec3 c){ return dot(c, vec3(.3, .55, .15)) < .4; } // a line on it is white
   G peek(vec2 px){ ivec2 p = clamp(ivec2(px), ivec2(0), ivec2(uRes) - 1); vec4 a = texelFetch(t0, p, 0); G g; g.id = idAt(p); g.bg = g.id < .5; g.tone = a.r; g.ndl = a.g * 2. - 1.; g.sun = a.b; int k = int(a.a * 255. + .5); g.kind = k >> 4; g.accent = k & 15; g.mark = g.accent == 4; if (g.mark) g.accent = 1; g.n = signAt(p) ? uLevel * nAt(p) : nAt(p); g.z = zAt(p); plateau(g); return g; }
   // The flat colour of a surface, before any pattern.
   vec3 field(G g){
@@ -34,10 +37,10 @@ export default {
     if (g.kind == SIGNAL) return s == 2 || g.accent == 1 ? uInk : uWhite; // accent 1: an arrowhead, dark on a light plate
     if (shade) s = 2; // one flat shadow for each material
     if (g.mark) return s == 1 ? uBlue : uInk; // orange would vanish on the orange land
-    if (g.accent == 1) return s == 2 ? uInk : uHotC;
+    if (g.accent == 1) return s == 2 ? uShade : uHotC;
     if (g.accent == 2) return s == 2 ? uInk : uBlue;
-    if (g.accent == 3) return s == 2 ? uInk : uWhite;
-    return ramp(s + (g.tone > .72 ? 0 : g.tone > .38 ? 1 : 2));
+    if (g.accent == 3) return s == 2 ? uMist : uWhite;
+    return ramp(s, g.tone);
   }
   // True where the surface of g does not reach this pixel.
   bool ends(G g, vec2 px){ G q = peek(px); return q.id != g.id || abs(q.z - g.z) > 14. * uPx / uPxW || dot(q.n, g.n) < .5; }
@@ -80,7 +83,7 @@ export default {
       float bend = distance(nAt(ivec2(px - vec2(5. * uPx, 0.))), nAt(ivec2(px + vec2(5. * uPx, 0.))));
       if (bend > .004 && bend < .7 && idAt(ivec2(px - vec2(5. * uPx, 0.))) == g.id && idAt(ivec2(px + vec2(5. * uPx, 0.))) == g.id /* two flat parts at an angle are not round */ && !ends(g, px + vec2(0., 7. * uPx)) && !ends(g, px - vec2(0., 7. * uPx))) c = uWhite;
     }
-    if (hot(g)) c = mix(base, same(base, uBlue) || same(base, uInk) ? uWhite : uBlue, hatch(a.x + a.y, .4, 11.));
+    if (hot(g)) c = mix(base, dim(base) ? uWhite : uBlue, hatch(a.x + a.y, .4, 11.));
     // Lines, but not on bars that are hardly wider than a line.
     float r = max(uPart * .5, 1.); bool line = false, plain = plainAt(ivec2(px));
     for (int i = 0; i < 8; i += 2) {
@@ -88,6 +91,6 @@ export default {
       line = line || border(g, base, px, u, r, jump, plain) || border(g, base, px, v, r, jump, plain);
     }
     if (line && !g.bg) for (int i = 0; i < 8; i += 2) if (ends(g, px + RING[i] * 2.5 * uPx) && ends(g, px + RING[i + 1] * 2.5 * uPx)) line = false;
-    return !line ? c : g.kind == CUT && !g.bg ? uHotC : same(base, uInk) || same(base, uBlue) ? uWhite : uInk;
+    return !line ? c : g.kind == CUT && !g.bg ? uHotC : dim(base) ? uWhite : uInk;
   }`,
 };

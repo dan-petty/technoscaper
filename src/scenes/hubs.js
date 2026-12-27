@@ -24,7 +24,7 @@ function card(name, when, close, { open, lib }) {
   const list = (title, rows) => { if (!rows.length) return; const ul = el('ul'); for (const r of rows) { const li = el('li'); li.append(...[r].flat()); ul.append(li); } add(el('h3', title), ul); }; return { box, add, go, list, behind: ids => list('Technologies behind it', ids.map(i => lib.get(i)).filter(Boolean).map(t => [go(t.name, () => open({ scene: 'tech', arg: t.id })), ` since ${t.from}`])) };
 }
 const n0 = new Intl.NumberFormat('en');
-export const LAYERS = [['', 'Key places'], ['all', 'All sites'], ['land', 'Backbones over land']];
+export const LAYERS = [['', 'Key places'], ['all', 'All sites'], ['land', 'Backbones over land'], ['you', 'You and your backbones']];
 
 export const LIFT = .07; // the signs are drawn above the cables that cross them or end there
 /** app: the scene arguments. on(lon, lat, r): a point on the globe. places: the slabs that open. */

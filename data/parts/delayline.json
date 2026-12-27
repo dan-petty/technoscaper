@@ -1,0 +1,128 @@
+{
+ "id": "delayline",
+ "asOf": "2026-12-27",
+ "parts": {
+  "Amplifier chassis": {
+   "why": "The signal that arrives is weak, so the first amplifiers sit right on the tank. A spring contact inside a shield picks up the signal there.",
+   "ref": 0,
+   "fact": {
+    "text": "The mercury is not equally warm everywhere, so channels differ a little. A plug-in delay with a colored dot makes up for that.",
+    "ref": 0
+   }
+  },
+  "Amplifier ring": {
+   "why": "Every channel needs its own amplifier. Set around the tank like spokes, all of them are close to the crystals.",
+   "ref": 0,
+   "fact": {
+    "text": "One chassis of most tanks was a spare, and it sat at the bottom, in position 14.",
+    "ref": 0
+   }
+  },
+  "Outer shell": {
+   "why": "It carries the brackets, contacts and terminals for all chassis, and it leaves room for insulation around the inner tank.",
+   "ref": 0,
+   "fact": {
+    "text": "The computer had seven of these tanks. Together they held 1,000 words, and some more channels served input, output and temperature control.",
+    "ref": 0
+   }
+  },
+  "Expansion chamber": {
+   "why": "The tank needs a simple switch for its first heating and a safe stop. The growing mercury itself moves both switches.",
+   "ref": 0,
+   "fact": {
+    "text": "If one tank got too hot, its second switch cut the heating of all tanks and the power of the computer, and a neon lamp showed which one.",
+    "ref": 0
+   }
+  },
+  "Receiving crystals": {
+   "why": "Each crystal faces the sending crystal of its own channel at the other end, so it hears just that one.",
+   "ref": 0,
+   "fact": {
+    "text": "Now and then a crystal cracked and mercury leaked out. One who worked with the machine calls that a real mess.",
+    "ref": 1
+   }
+  },
+  "Insulation": {
+   "why": "The time of the pulses depends on the temperature, so the tank must lose little heat and stay evenly warm.",
+   "ref": 0,
+   "fact": {
+    "text": "The museum gives 149 degrees Fahrenheit for the mercury at work. That is 65 degrees Celsius.",
+    "ref": 2
+   }
+  },
+  "Heating coils": {
+   "why": "Sound changes its speed with the temperature. The heat has to stay exact, or the pulses arrive at the wrong time.",
+   "ref": 3,
+   "fact": {
+    "text": "After a cold start it often took about half an hour until the memory could hold its data.",
+    "ref": 1
+   }
+  },
+  "Inner tank": {
+   "why": "Mercury carries sound almost like quartz does. So little energy is lost, and few echoes arise, where the crystal meets the liquid.",
+   "ref": 3,
+   "fact": {
+    "text": "All 18 channels share one column of mercury, 22 3/4 inches long and 3 3/4 inches wide.",
+    "ref": 0
+   }
+  },
+  "Mercury channels": {
+   "why": "Without the tubes, sound from one channel would reach the crystals of the others. They work as guides for the waves.",
+   "ref": 0,
+   "fact": {
+    "text": "Each channel held 910 bits, which went around once in 404 millionths of a second.",
+    "ref": 1
+   }
+  },
+  "Sending crystals": {
+   "why": "The pulses must become sound, because sound is slow enough to keep many of them on the way at the same time.",
+   "ref": 3,
+   "fact": {
+    "text": "The pulses rode on a wave of 11.25 megahertz, five times the main clock of the computer.",
+    "ref": 1
+   }
+  },
+  "Recirculation chassis": {
+   "why": "Pulses lose their shape on each trip. Tubes form and time them anew, and gates let the computer write new ones or clear the old.",
+   "ref": 0,
+   "fact": {
+    "text": "One chassis served two channels. The addresses of its two halves differed by 100.",
+    "ref": 0
+   }
+  },
+  "Stand": {
+   "why": "A full tank is heavy, so it needs a firm hold at both ends.",
+   "ref": 1,
+   "fact": {
+    "text": "It took two or three people to change a tank, and there was hardly room for three inside the computer.",
+    "ref": 1
+   }
+  }
+ },
+ "refs": [
+  {
+   "title": "UNIVAC I Maintenance Manual, January 1958",
+   "publisher": "Remington Rand Univac, at Bitsavers",
+   "url": "https://bitsavers.org/pdf/univac/univac1/UNIVAC1_Maintenance_Manual_Jan58.pdf",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "UNIVAC I Computer System, Part 1",
+   "publisher": "Allan G. Reiter, at Ed Thelen",
+   "url": "https://ed-thelen.org/comp-hist/Univac1/Univac1.html",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "UNIVAC I mercury memory tank",
+   "publisher": "Computer History Museum",
+   "url": "https://www.computerhistory.org/revolution/early-computer-companies/5/100/1474",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "Delay-line memory",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Delay-line_memory",
+   "read": "2026-12-27"
+  }
+ ]
+}
