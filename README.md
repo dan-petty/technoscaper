@@ -50,6 +50,8 @@ Open <http://localhost:8000>. The page loads three.js, Mermaid, ELK, the Hershey
 
 The button "Search", or the key `/`, finds a machine, technology, company, place, cable or site by its name.
 
+The button "Tours", or the key `T`, opens six guided tours. A tour goes from drawing to drawing with a short text for each. You can leave a stop, look around and come back. The address keeps the stop, for example `?tour=how-computers-remember.3`.
+
 ## How it is built
 
 The page is plain JavaScript modules. It has no build step. When the site is published, `tools/pages.mjs` also writes a text page for each machine, technology, company, place and diagram.
@@ -87,6 +89,8 @@ node --test "src/**/*.test.mjs" "tools/**/*.test.mjs"
 `node tools/ways.mjs` writes `data/ways.json`: the machines, diagrams, companies and places where each technology appears. Run it after you change a door, a diagram, a company or the notes of a part. A test fails when the file is old.
 
 `node tools/search.mjs` writes `data/search.json`: the names that the search finds. Run it after you add, rename or remove a thing. A test fails when the file is old.
+
+`data/tours.json` holds the guided tours. Each stop has a door, such as `assembly:cray`, and a text of 40 to 170 letters. Use only facts that the drawing or its technology page shows with a source. Run `node tools/search.mjs` after a change.
 
 A new machine, company, place or diagram has a text page at once. For its own picture in shared links, draw it with `SIZE=1200x630` and `ui=0`, and save it as JPEG in `assets/share/`, for example `machine-cray.jpg`. Without it, the page uses the picture of the site.
 

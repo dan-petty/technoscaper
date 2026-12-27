@@ -1,0 +1,26 @@
+// Guided tours: a row of drawings with a short text for each stop. The list is a dialog, and the stop is a box under the title of the drawing.
+// A tour takes nothing away: the visitor can go into each drawing and come back. The address keeps the stop: ?tour=how-computers-remember.3
+const el = (t, text, o, ...kids) => { const e = Object.assign(document.createElement(t), text != null && { textContent: text }, o); e.append(...kids); return e; };
+/** data: reads a file of data/. box: the place for the stop. go: opens a scene. replan: the labels look for new places. */
+export function guide({ data, box, go, replan }) {
+  let tour = null, at = 0, dialog = null; const all = () => data('tours').then(d => d.tours);
+  const step = el('small'), text = el('p'), back = el('button', 'Back', { type: 'button', onclick: () => to(at - 1) }), next = el('button', '', { type: 'button', className: 'next', onclick: () => (away() ? to(at) : at === tour.stops.length - 1 ? list() : to(at + 1)) }), end = el('button', 'End tour', { type: 'button', className: 'end', onclick: () => { tour = null; show(); document.getElementById('tours').focus({ preventScroll: true }); } });
+  box.append(step, text, el('div', null, {}, back, next, end)); text.setAttribute('aria-live', 'polite');
+  let here = ''; /* the page on the screen, as a door */ const away = () => { const door = tour.stops[at][0]; return here !== door && !(door.startsWith('assembly:') && here.startsWith(`${door}-`)) /* a part of the machine is still this stop */; };
+  const to = i => { at = i; return go(...tour.stops[i][0].split(':')); };
+  const show = () => {
+    const off = tour && away(), url = new URL(location.href), last = tour && at === tour.stops.length - 1; box.hidden = !tour; box.classList.toggle('at', !!tour && !off);
+    if (tour && !off) url.searchParams.set('tour', `${tour.id}.${at + 1}`); else url.searchParams.delete('tour'); if (url.href !== location.href) try { history.replaceState(null, '', url); } catch { /* a sandbox can refuse it */ }
+    if (tour) { step.textContent = `${tour.name}: ${at + 1} of ${tour.stops.length}`; text.textContent = off ? '' : tour.stops[at][1]; text.hidden = off; back.hidden = off || !at; next.textContent = off ? 'Back to the tour' : last ? 'More tours' : 'Next'; } replan();
+  };
+  const list = async () => {
+    if (!dialog) {
+      const rows = (await all()).map(t => el('li', null, {}, el('button', null, { type: 'button', onclick: () => { dialog.close(); start(t.id); } }, el('b', t.name), el('small', `${t.what} ${t.stops.length}\u00a0stops.`))));
+      dialog = el('dialog', null, { id: 'routes', onclick: e => { if (e.target === dialog) dialog.close(); } }, el('div', null, {}, el('h2', 'Guided tours'), el('button', 'Close', { type: 'button', onclick: () => dialog.close() })), el('ul', null, {}, ...rows)); dialog.setAttribute('aria-label', 'Guided tours'); dialog.addEventListener('keydown', e => e.stopPropagation()); /* the keys of the drawing rest */ document.body.append(dialog);
+    }
+    if (!dialog.open) dialog.showModal();
+  };
+  /** Starts a tour at a stop, counted from 1. Answers false when there is no such tour. */
+  const start = async (id, stop = 1) => { const t = (await all()).find(x => x.id === id); if (!t) return false; tour = t; await to(Math.min(t.stops.length, Math.max(1, Math.trunc(+stop) || 1)) - 1); return true; };
+  return { list, start, moved(scene, arg) { here = `${scene}:${arg}`; if (tour) show(); return !!tour && !away(); } };
+}
