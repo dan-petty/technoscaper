@@ -83,7 +83,7 @@ export function heatmaps({ kit, eng, data, calls }, nets, { near, ground, look, 
   }
   const find = el('select', null, { 'aria-label': 'Choose a country' }), head = el('div'), ranks = el('div'), rest = el('div'); find.onchange = () => { const c = find.value; choose(c || null); if (c) see(c); };
   /** The parts that change with the year or the country. */
-  function fill() { const o = now.order; head.replaceChildren(one ? card(one) : para(file.what.match(/^.+?\.(?= |$)/)[0], { className: 'what' })); ranks.replaceChildren(el('h3', 'Highest'), lines(o.slice(0, 8)), el('h3', 'Lowest'), lines(o.slice(-5))); find.value = one || ''; }
+  function fill() { const o = now.order; head.replaceChildren(one ? card(one) : para(file.what.match(/^.+?\.(?= |$)/)[0], { className: 'what' })); ranks.replaceChildren(el('h3', 'Highest', { ariaLevel: 2 }), lines(o.slice(0, 8)), el('h3', 'Lowest', { ariaLevel: 2 }), lines(o.slice(-5))); find.value = one || ''; }
   /** The parts that stay the same for all years of a map. */
   function notes() {
     const list = (a, c) => { const ul = el('ul', null, { className: c }); ul.append(...a.map(says)); return ul; }, src = el('ul'); for (const r of Object.values(file.refs).sort((a, b) => (b.use === 'data') - (a.use === 'data'))) { const li = el('li'); const terms = r.license[0].toUpperCase() + r.license.slice(1); li.append(link(r.name, r.url), '. ', r.licenseUrl ? link(terms, r.licenseUrl) : terms, r.notice ? `. ${r.notice}` : '.'); src.append(li); }
