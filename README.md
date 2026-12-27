@@ -10,14 +10,14 @@ Technoscaper is a 3D world of technology that you can explore in a browser. It s
 
 | Scene | What it shows |
 | --- | --- |
-| World | The Earth with its present day and night, satellites, sea cables, more than 1,200 technology sites and the status of 35 network providers. Each head office is a small model of what the company makes. A legend explains each sign, and lights or hides a group. The layer "Backbones over land" shows 59 networks, from the telegraph towers of 1840 to today. Five heat maps show each country as a raised plate: electric power, spending on phone, internet and mail, research spending and mobile data per person, and measured internet speed |
+| World | The Earth with its present day and night, satellites, sea cables, more than 1,200 technology sites and the status of 35 network providers. Each head office is a small model of what the company makes. A legend explains each sign, and lights or hides a group. The layer "Backbones over land" shows 59 networks, from the telegraph towers of 1840 to today. The layer "You and your backbones" puts a figure at your rough place and shows the networks that your provider connects to, or those that pass near you. Five heat maps show each country as a raised plate: electric power, spending on phone, internet and mail, research spending and mobile data per person, and measured internet speed |
 | Ages | Seven ages of technology, each in the drawing technique of its time |
 | Technologies | 189 technologies. Click one to see what came before it, what it uses, what uses it, and the machines, diagrams and companies where it appears |
 | Signals | Twelve ways to carry a signal. The pulses move at their real relative speed. Two more pages show 12 network cables, cut open at one scale with the form of their signal, and 13 wireless protocols as blocks in time and frequency |
 | Section | 20 real places and 50 head offices as 3D maps, with their data centers, cables and masts. The map of a head office highlights the buildings of the company |
 | Company | The technology of 50 companies, from public records: the largest by market value in the Nasdaq-100 and in the technology sector of the S&P 500. The area of a block is its published size. An overview compares all companies and shows who works with whom. Click a part to read about it, and click it again to take apart a typical machine of that kind, or to open the page of its technology, if there is one. The text says if an independent source confirms a company claim, if sources differ, or if only the company says it |
-| Assembly | 60 machines that you can take apart, from the telegraph of 1844 to a supercomputer of today, with a list of their parts. Click a part to read what it does, why it is there and one more fact, each with its source. Click it again to go to its own machine or technology, if there is one |
-| Diagram | Your Mermaid flowchart as a 3D drawing, 14 diagrams of how a protocol or a program works, 31 reference diagrams for Kubernetes and the cloud, 13 AWS reference designs, and 13 systems that real companies run, with their sources. Choose a step of "How it works", and its path lights up. For AWS, "Is it well built?" looks at the design through the six pillars of the AWS Well-Architected Framework. Each box has a small model of its device or the usual symbol for it. A list explains each box. "A web shop with a problem" shows the health of each box for one made-up hour. Your own diagram can show the health that your Prometheus server reports |
+| Assembly | 72 machines that you can take apart, from an optical telegraph tower to a supercomputer of today, with a list of their parts. Click a part to read what it does, why it is there and one more fact, each with its source. Click it again to go to its own machine or technology, if there is one |
+| Diagram | Your Mermaid flowchart as a 3D drawing, 14 diagrams of how a protocol or a program works, one that draws itself from your own visit, 31 reference diagrams for Kubernetes and the cloud, 13 AWS reference designs, and 13 systems that real companies run, with their sources. Choose a step of "How it works", and its path lights up. For AWS, "Is it well built?" looks at the design through the six pillars of the AWS Well-Architected Framework. Each box has a small model of its device or the usual symbol for it. A list explains each box. "A web shop with a problem" shows the health of each box for one made-up hour. Your own diagram can show the health that your Prometheus server reports |
 
 ## Run it on your computer
 
@@ -83,6 +83,12 @@ node --test "src/**/*.test.mjs" "tools/**/*.test.mjs"
 `node tools/preload.mjs` writes the list of files that the browser gets at once into `index.html`. Run it after you add or remove an `import`; a test fails when the list is old.
 
 `node tools/ways.mjs` writes `data/ways.json`: the machines, diagrams, companies and places where each technology appears. Run it after you change a door, a diagram, a company or the notes of a part. A test fails when the file is old.
+
+`node tools/data/zones.mjs` writes `data/you.json`: a place for each time zone and the network numbers of the backbones.
+
+## What the page knows about you
+
+The page "You and your request" and the figure on the globe use what your browser already tells each site: its name, your languages, the screen, the time zone and the times of the requests. The values stay in your browser. Only if you press "Look up my public address" or "Look up my network", your browser asks [RIPEstat](https://stat.ripe.net/), which then sees your address.
 
 ## Publish it
 

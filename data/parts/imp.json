@@ -1,0 +1,126 @@
+{
+ "id": "imp",
+ "asOf": "2026-12-27",
+ "parts": {
+  "Front door": {
+   "why": "The door has the full height, with its hinges on the left. All drawers can be reached from this side.",
+   "ref": 3,
+   "fact": {
+    "text": "Nobody was to do anything to the machine without a call to the Network Control Center.",
+    "ref": 2
+   }
+  },
+  "Control panel": {
+   "why": "A person can stop the computer here, look into its registers and start it again. The upper lamps are set by the program.",
+   "ref": 2,
+   "fact": {
+    "text": "The lamps of a register show one word of 16 bits, and below each lamp is a switch for the same bit.",
+    "ref": 2
+   }
+  },
+  "Cabinet": {
+   "why": "A machine that fails harms the whole network. So BBN paid about ten percent more for a rugged cabinet against heat, shock and radio noise.",
+   "ref": 0,
+   "fact": {
+    "text": "With all its parts it weighed 990 pounds, about 450 kilograms.",
+    "ref": 3
+   }
+  },
+  "Power units": {
+   "why": "After a power failure the machine must come back alone. A special circuit turns it on again and restarts the program.",
+   "ref": 0,
+   "fact": {
+    "text": "The whole machine used 2,100 watts.",
+    "ref": 3
+   }
+  },
+  "Processor drawer": {
+   "why": "BBN chose the DDP-516 because it was fast, was proven in use, was good at input and output, and came in a rugged version.",
+   "ref": 0,
+   "fact": {
+    "text": "The first of these machines came to UCLA on August 30, 1969. The first message to a second site followed on October 29.",
+    "ref": 4
+   }
+  },
+  "Memory drawer": {
+   "why": "One drawer holds a unit of 8K words and an extra one of 4K, each with its own cards.",
+   "ref": 2,
+   "fact": {
+    "text": "The computer could fetch a word from its memory and store it again in 0.96 millionths of a second.",
+    "ref": 0
+   }
+  },
+  "Core memory": {
+   "why": "A block of 512 words is protected, so that a faulty program cannot erase the part that repairs it.",
+   "ref": 0,
+   "fact": {
+    "text": "If its program was lost, a machine asked a neighbor for a copy over the telephone line and was back in a few seconds.",
+    "ref": 0
+   }
+  },
+  "Modem and host interfaces": {
+   "why": "A line carries one bit at a time, but the memory works with words of 16 bits. These cards change one into the other.",
+   "ref": 0,
+   "fact": {
+    "text": "The hardware added 24 check bits to each packet, and the next machine used them to find errors.",
+    "ref": 0
+   }
+  },
+  "Expansion drawer": {
+   "why": "Each site had other lines and computers. With free space in the drawers, one design could serve all of them.",
+   "ref": 1,
+   "fact": {
+    "text": "A full machine could serve five modems and two hosts, or four modems and three hosts.",
+    "ref": 0
+   }
+  },
+  "Tape reader": {
+   "why": "It was used only for upkeep, tests and changes. In normal work the program stayed in memory and no tape was needed.",
+   "ref": 0,
+   "fact": {
+    "text": "The reader had to stay switched off except while a tape was being loaded.",
+    "ref": 2
+   }
+  },
+  "Line and host cables": {
+   "why": "All cables meet at one panel at the lower rear, and each modem, the host, the teletype and the tape reader has its own socket there.",
+   "ref": 1,
+   "fact": {
+    "text": "The cable for the host was 30 feet long and held 12 coaxial wires.",
+    "ref": 3
+   }
+  }
+ },
+ "refs": [
+  {
+   "title": "The interface message processor for the ARPA computer network, 1970",
+   "publisher": "F. E. Heart and others, AFIPS Spring Joint Computer Conference",
+   "url": "https://walden-family.com/public/1970-imp-afips.pdf",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "Intermodem Processor System, Instruction Manual, January 1970",
+   "publisher": "Honeywell, at walden-family.com",
+   "url": "https://walden-family.com/impcode/imp-hardware.pdf",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "IMP Operating Manual, Report No. 1877",
+   "publisher": "Bolt Beranek and Newman, at walden-family.com",
+   "url": "https://walden-family.com/impcode/bbn-report-1877.pdf",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "Specifications for the Interconnection of a Host and an IMP, Report No. 1822",
+   "publisher": "Bolt Beranek and Newman, at Telecom Archive",
+   "url": "https://www.telecomarchive.com/docs/bsp-archive/BBN/Report%201822_1976-01.pdf",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "Interface Message Processor",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Interface_Message_Processor",
+   "read": "2026-12-27"
+  }
+ ]
+}

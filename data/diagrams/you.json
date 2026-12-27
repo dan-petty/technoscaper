@@ -1,0 +1,64 @@
+{
+ "id": "you",
+ "name": "You and your request",
+ "group": "you",
+ "asOf": "2026-12-27",
+ "live": "you",
+ "what": "This page drew itself from your own visit. Your browser asked for it, and each request told the servers something about you. Your browser fills in the values here. The page does not store them or send them on.",
+ "text": [
+  "flowchart LR",
+  "  subgraph home [Your side]",
+  "    who[You] --> device[Your device]",
+  "    device --> browser[Your browser]",
+  "  end",
+  "  subgraph way [The way out]",
+  "    link[Your connection] --> addr[Your public address]",
+  "  end",
+  "  browser -->|request| link",
+  "  subgraph hosts [Who answered]",
+  "    site[This site]",
+  "    lib[Drawing library]",
+  "    font[Lettering]",
+  "  end",
+  "  addr -->|page| site",
+  "  addr -->|code| lib",
+  "  addr -->|fonts| font"
+ ],
+ "draw": { "who": "user", "device": "computer", "browser": "browser", "link": "router", "addr": "globe", "site": "server", "lib": "server", "font": "server" },
+ "notes": {
+  "home": { "text": "Everything here is in front of you. A server sees only what the browser tells.", "ref": 0 },
+  "who": { "text": "A request does not carry your name. It carries details of your browser that can still set you apart from others.", "ref": 0 },
+  "device": { "text": "A page can ask the browser about the screen, the processor and the memory.", "ref": 1 },
+  "browser": { "text": "It puts its own name and your languages in the headers of each request.", "ref": 2 },
+  "way": { "text": "Your requests leave your home or office here and enter the network of your provider.", "ref": 3 },
+  "link": { "text": "Some browsers give a page an estimate of the speed. Others keep it to themselves.", "ref": 3 },
+  "addr": { "text": "Each server must know this address to answer you. A page cannot read it by itself.", "ref": 4 },
+  "hosts": { "text": "One page, several companies. Each one received a request from your browser.", "ref": 5 },
+  "site": { "text": "GitHub Pages stores this site, and the edge servers of Fastly deliver it. GitHub logs the address of each visitor for security.", "ref": 4 },
+  "lib": { "text": "The jsDelivr network delivers three.js, the library that draws the models.", "ref": 5 },
+  "font": { "text": "Google Fonts delivers the letters of the drawing styles.", "ref": 5 }
+ },
+ "doors": { "device": "assembly:towerpc", "browser": "tech:world-wide-web", "link": "tech:router", "addr": "tech:tcp-ip", "site": "tech:cdn", "lib": "diagram:cloud-cdn", "font": "tech:client-server" },
+ "how": [
+  { "text": "You opened a link. The browser added headers to the request: its own name, your languages and often the page that you came from.", "ref": 0, "on": ["who", "who>device", "device", "device>browser", "browser"] },
+  { "text": "The request went out through your connection. From there on it carried the public address of that connection.", "ref": 4, "on": ["browser>link", "link", "link>addr", "addr"] },
+  { "text": "An edge server answered. It put its own name in the answer, and that name holds a code for its data center.", "ref": 6, "on": ["addr>site", "site"] },
+  { "text": "The page then asked other companies for its code and its letters. The browser measured each of these requests.", "ref": 5, "on": ["addr>lib", "lib", "addr>font", "font"] }
+ ],
+ "quirks": [
+  { "text": "Chrome writes 0.0.0 in place of its minor version, and it names macOS 10.15.7 on every Mac. This makes visitors look more alike.", "ref": 7 },
+  { "text": "The memory that a page can read is rounded on purpose, so that it says less about you.", "ref": 1 }
+ ],
+ "see": ["how-dns", "how-tls", "how-tcp", "how-bgp", "cloud-cdn"],
+ "tech": ["world-wide-web", "cdn", "tcp-ip", "tls", "dns"],
+ "refs": [
+  { "title": "User-Agent header", "publisher": "MDN", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/User-Agent", "read": "2026-12-27" },
+  { "title": "Navigator: deviceMemory property", "publisher": "MDN", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Navigator/deviceMemory", "read": "2026-12-27" },
+  { "title": "Accept-Language header", "publisher": "MDN", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-Language", "read": "2026-12-27" },
+  { "title": "Network Information API", "publisher": "MDN", "url": "https://developer.mozilla.org/en-US/docs/Web/API/NetworkInformation", "read": "2026-12-27" },
+  { "title": "What is GitHub Pages?", "publisher": "GitHub Docs", "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages", "read": "2026-12-27" },
+  { "title": "Resource Timing", "publisher": "W3C", "url": "https://www.w3.org/TR/resource-timing/", "read": "2026-12-27" },
+  { "title": "X-Served-By header", "publisher": "Fastly", "url": "https://www.fastly.com/documentation/reference/http/http-headers/X-Served-By/", "read": "2026-12-27" },
+  { "title": "User-Agent reduction", "publisher": "MDN", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/User-agent_reduction", "read": "2026-12-27" }
+ ]
+}

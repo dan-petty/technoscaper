@@ -106,7 +106,7 @@ export function heatmaps({ kit, eng, data, calls }, nets, { near, ground, look, 
     get arg() { return !on ? nets.arg : !now ? want : `heat-${conf.id}${year === conf.year ? '' : `-${year}`}`; },
     /** Open the layer of an address, or none. Resolves when a map is on the globe. */
     async set(id, arg = id) {
-      const ask = heatArg(arg), mine = ++job; clearTimeout(still); fault = ''; now = null; nets.set(id === 'land', arg); on = !!ask; nets.root.visible = !on; one = seen = null; band = held = -1; steps.forEach(s => s.setAttribute('aria-pressed', false)); if (!ask) { if (mesh) { mesh.visible = false; mark(); } bare(); return; }
+      const ask = heatArg(arg), mine = ++job; clearTimeout(still); fault = ''; now = null; nets.set(id === 'land' || id === 'you', arg); on = !!ask; nets.root.visible = !on; one = seen = null; band = held = -1; steps.forEach(s => s.setAttribute('aria-pressed', false)); if (!ask) { if (mesh) { mesh.visible = false; mark(); } bare(); return; }
       const wait = text => { box.replaceChildren(para(text, { className: 'what' })); slot.hidden = true; mark(); }; want = arg; wait('Loading\u2026'); /* the plates of the last map stay until the new ones are here */
       try {
         const [i, f, shapes] = await Promise.all([data('heat/index'), data(`heat/${ask.id}`), data('earth/countries')]); if (mine !== job) return; index = i; file = f; conf = index.maps.find(m => m.id === ask.id); if (!mesh) build(shapes);

@@ -1,0 +1,134 @@
+{
+ "id": "airack",
+ "asOf": "2026-12-27",
+ "parts": {
+  "Rack frame": {
+   "why": "The trays push hard against the plugs at the back, with about 2.7 metric tons of force in all. Extra steel of more than 45 kilograms makes the frame strong enough.",
+   "ref": 2,
+   "fact": {
+    "text": "NVIDIA gave the design of this rack and its trays to the Open Compute Project in 2024, so that other companies can build on it.",
+    "ref": 2
+   }
+  },
+  "Management switches": {
+   "why": "Each tray has a small control computer of its own. These two switches connect them, so that people can start, watch and repair a tray from far away.",
+   "ref": 1,
+   "fact": {
+    "text": "They are for control only. The data of the 72 graphics processors takes other ways, through the switch trays and the network cards.",
+    "ref": 1
+   }
+  },
+  "Power shelves": {
+   "why": "The rack needs about 120 kilowatts. Making the low voltage in shelves for the whole rack saves a power supply in every tray.",
+   "ref": 1,
+   "fact": {
+    "text": "Each shelf has six supplies of 5.5 kilowatts. There are twice as many as needed, so the rack can lose half of them and still run.",
+    "ref": 1
+   }
+  },
+  "Compute trays": {
+   "why": "All trays are only one unit high, 44 millimeters. So the processors stand close together and the cables between them stay short.",
+   "ref": 0,
+   "fact": {
+    "text": "One tray has two main processors and four graphics processors, so 18 trays make the 72 of the name.",
+    "ref": 1
+   }
+  },
+  "Switch trays": {
+   "why": "They sit in the middle of the rack, between two groups of compute trays. That keeps the longest cable short.",
+   "ref": 0,
+   "fact": {
+    "text": "Each graphics processor can send and receive 1.8 terabytes in a second, 36 times as fast as a 400-gigabit network.",
+    "ref": 2
+   }
+  },
+  "Open compute tray": {
+   "why": "In this tray, liquid cools only the processors. Small fans blow air over the network cards, the drives and the other parts.",
+   "ref": 1,
+   "fact": {
+    "text": "The front has bays for cards of standard sizes, so each customer can choose other drives or network cards.",
+    "ref": 0
+   }
+  },
+  "Processor boards": {
+   "why": "Main processor and graphics processors sit on one board, side by side, and share a very fast link.",
+   "ref": 0,
+   "fact": {
+    "text": "Each of these graphics processors is really two large chips in one package. One such chip has 104 billion transistors.",
+    "ref": 3
+   }
+  },
+  "Cold plates": {
+   "why": "So much power in a tray 44 millimeters high is too much for air. Liquid takes the heat right at the chips.",
+   "ref": 2,
+   "fact": {
+    "text": "The two couplings at the back can move a little. So they find the pipe by themselves when a person pushes the tray in.",
+    "ref": 2
+   }
+  },
+  "Bus bar": {
+   "why": "One pair of thick rails replaces a power cable to each tray. A tray connects when it slides in.",
+   "ref": 0,
+   "fact": {
+    "text": "It can carry 1,400 amperes, twice as much as the usual bar of such racks. It is no wider, only deeper.",
+    "ref": 2
+   }
+  },
+  "Liquid manifolds": {
+   "why": "Every tray needs its own cool liquid. Two pipes along the whole height supply all trays side by side instead of one after another.",
+   "ref": 1,
+   "fact": {
+    "text": "The pipe is 2.1 meters long and grows by millimeters when it gets warm. It is fixed in the middle, so each end moves only half as far.",
+    "ref": 4
+   }
+  },
+  "Cable cartridges": {
+   "why": "Any graphics processor must reach any other at full speed. Copper does this over the short way inside one rack.",
+   "ref": 2,
+   "fact": {
+    "text": "Before this rack, at most eight graphics processors could work together over such links. Here it is 72.",
+    "ref": 2
+   }
+  },
+  "Rear frame": {
+   "why": "Cables and pipe fittings stick out at the back of the rack. This frame adds 132 millimeters of depth and guards them.",
+   "ref": 2,
+   "fact": {
+    "text": "With this frame the rack is 1.2 meters deep, twice as deep as it is wide.",
+    "ref": 0
+   }
+  }
+ },
+ "refs": [
+  {
+   "title": "Case Study: NVIDIA GB200/300 (Hot Chips 2025 tutorial)",
+   "publisher": "NVIDIA",
+   "url": "https://hc2025.hotchips.org/assets/program/tutorials/HC2025.T1DCRacks.S5.Norton.pdf",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "NVIDIA DGX GB Rack Scale Systems User Guide: Hardware",
+   "publisher": "NVIDIA",
+   "url": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "NVIDIA Contributes NVIDIA GB200 NVL72 Designs to Open Compute Project",
+   "publisher": "NVIDIA Technical Blog",
+   "url": "https://developer.nvidia.com/blog/nvidia-contributes-nvidia-gb200-nvl72-designs-to-open-compute-project/",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "Blackwell (microarchitecture)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Blackwell_(microarchitecture)",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "Hot Chips 2025: NVIDIA GB200 / GB300 NVL72",
+   "publisher": "SimpleTechTrend",
+   "url": "https://www.simpletechtrend.com/en/post/hot-chips-2025-nvidia-gb200-gb300-nvl72-en",
+   "read": "2026-12-27"
+  }
+ ]
+}

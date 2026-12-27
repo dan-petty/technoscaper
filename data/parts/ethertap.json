@@ -1,0 +1,140 @@
+{
+ "id": "ethertap",
+ "asOf": "2026-12-27",
+ "parts": {
+  "Clamp block": {
+   "why": "The pins need steady pressure for good contact. With a clamp nobody has to cut the cable, so the network keeps running during the work.",
+   "ref": 0,
+   "fact": {
+    "text": "DEC sold an installation kit with the drill, the fixture and the hex wrench for this job.",
+    "ref": 0
+   }
+  },
+  "Cable jacket": {
+   "why": "The rings are 2.5 meters apart, so that the small echoes of many taps never add up in step.",
+   "ref": 1,
+   "fact": {
+    "text": "The stiff yellow cable got the joking name \"frozen yellow garden hose\".",
+    "ref": 1
+   }
+  },
+  "Shield": {
+   "why": "Foil covers the foam without gaps, but it is thin. The woven copper wire around it covers a little less and carries current better.",
+   "ref": 2,
+   "fact": {
+    "text": "The cable is heavy: 300 meters of it weigh about 55 kilograms.",
+    "ref": 2
+   }
+  },
+  "Foam": {
+   "why": "The width of the foam and of the wire together set the cable to 50 ohms, and the bubbles of air let the signal run faster.",
+   "ref": 2,
+   "fact": {
+    "text": "Signals move through this cable at 78 percent of the speed of light.",
+    "ref": 2
+   }
+  },
+  "Center wire": {
+   "why": "A thick wire loses less of the signal, so one piece of cable can be 500 meters long and serve 100 stations.",
+   "ref": 1,
+   "fact": {
+    "text": "The 5 in the name 10BASE5 stands for these 500 meters, and the 10 for ten million bits a second.",
+    "ref": 1
+   }
+  },
+  "Terminator": {
+   "why": "Without it the signal bounces back from the end of the cable, and the stations take the echo for a collision.",
+   "ref": 1,
+   "fact": {
+    "text": "Each cable needs two of them, one at each end.",
+    "ref": 1
+   }
+  },
+  "Tap pins": {
+   "why": "The needle must not touch the shield, or the whole network fails. So a tool drills a clean hole first.",
+   "ref": 1,
+   "fact": {
+    "text": "The bite into the cable gave this part its nickname: vampire tap.",
+    "ref": 5
+   }
+  },
+  "Main housing": {
+   "why": "It holds the cable in the exact place where the pins must hit a wire of only 2 millimeters.",
+   "ref": 0,
+   "fact": {
+    "text": "If a tap was taken off, the next one had to sit 10 centimeters beside the old holes.",
+    "ref": 0
+   }
+  },
+  "Circuit board": {
+   "why": "Transformers separate the long cable from the computer, so that no unwanted current runs from one station to another through the network.",
+   "ref": 0,
+   "fact": {
+    "text": "After each message the board tests its collision detector and reports the result to the computer.",
+    "ref": 0
+   }
+  },
+  "Backshell": {
+   "why": "It closes the case over the board. The connector can leave at either end, so the box fits where there is little room.",
+   "ref": 0,
+   "fact": {
+    "text": "The whole transceiver is 30 centimeters long and weighs 1.1 kilograms.",
+    "ref": 0
+   }
+  },
+  "Transceiver cable": {
+   "why": "The tap hangs where the thick cable runs, often far from the computer. This thin cable bridges up to 50 meters.",
+   "ref": 3,
+   "fact": {
+    "text": "The connector has a sliding clip in place of screws. Some users found it awkward and unreliable.",
+    "ref": 4
+   }
+  },
+  "Interface card": {
+   "why": "The computer should not wait for each bit, so the card moves whole packets to and from its memory by itself.",
+   "ref": 3,
+   "fact": {
+    "text": "A small memory chip on the card holds its own station address. Three lamps show if it passed its tests.",
+    "ref": 3
+   }
+  }
+ },
+ "refs": [
+  {
+   "title": "H4000 Ethernet Transceiver Technical Manual, November 1982",
+   "publisher": "Digital Equipment Corporation, at vt100.net",
+   "url": "https://vt100.net/mirror/hcps/h4000tmp.pdf",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "10BASE5",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/10BASE5",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "Thicknet 10BASE5 cable 9880, data sheet",
+   "publisher": "Belden, at Farnell",
+   "url": "https://www.farnell.com/datasheets/2604890.pdf",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "DEQNA Ethernet User's Guide",
+   "publisher": "Digital Equipment Corporation, at the Internet Archive",
+   "url": "https://archive.org/details/h42_DEC_DEQNA_Ethernet_Users_Guide_EK_DEQNA-UG-001",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "Attachment Unit Interface",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Attachment_Unit_Interface",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "Vampire tap",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Vampire_tap",
+   "read": "2026-12-27"
+  }
+ ]
+}

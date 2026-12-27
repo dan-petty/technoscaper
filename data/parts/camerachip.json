@@ -1,0 +1,182 @@
+{
+ "id": "camerachip",
+ "asOf": "2026-12-27",
+ "parts": {
+  "Lenses": {
+   "why": "One simple lens gives a picture with many errors. Several lenses of different forms together correct most of them.",
+   "ref": 3,
+   "fact": {
+    "text": "Such small lenses are not ground but molded. That makes them cheap enough for phones and simple cameras.",
+    "ref": 4
+   }
+  },
+  "Lens barrel": {
+   "why": "The lenses must stand at exact distances, so one black tube holds all of them and moves as a single piece.",
+   "ref": 3,
+   "fact": {
+    "text": "When the camera changes from a far object to one at 10 centimeters, the tip moves out by only 0.24 millimeters.",
+    "ref": 0
+   }
+  },
+  "Motor cover": {
+   "why": "The motor has very little room. With its cap, the camera block is 10.8 millimeters wide and the body is 3.9 millimeters high.",
+   "ref": 0,
+   "fact": {
+    "text": "The tip of the lens stands about 2 millimeters above this cap, so a new camera has a protective film over it.",
+    "ref": 0
+   }
+  },
+  "Upper spring": {
+   "why": "A part that bends has no joint that can rub or wear. So the lens moves smoothly by tiny amounts.",
+   "ref": 6,
+   "fact": {
+    "text": "The motor has a working range of at least 0.31 millimeters forward. It can also pull the lens back a little.",
+    "ref": 0
+   }
+  },
+  "Lens holder with coil": {
+   "why": "The coil sits on the part that moves, because copper wire is light. A current of up to 100 milliamperes sets the position.",
+   "ref": 0,
+   "fact": {
+    "text": "It works like a loudspeaker: there too, a coil moves in the field of a fixed magnet. That is why it is called a voice coil motor.",
+    "ref": 5
+   }
+  },
+  "Magnets": {
+   "why": "A coil can push only against another magnetic field. These magnets give a constant one that needs no power.",
+   "ref": 5,
+   "fact": {
+    "text": "Neodymium magnets are the strongest permanent magnets that one can buy. Two companies found the material separately in 1984.",
+    "ref": 7
+   }
+  },
+  "Motor base": {
+   "why": "It closes the motor from below and brings the current to it. A driver chip beside the sensor controls this current.",
+   "ref": 0,
+   "fact": {
+    "text": "The motor is of the open type: no sensor inside it reports where the lens really is.",
+    "ref": 0
+   }
+  },
+  "Infrared filter": {
+   "why": "Camera chips also react to near infrared light. The filter blocks it and lets visible light pass.",
+   "ref": 8,
+   "fact": {
+    "text": "The same camera is also sold without this filter, under the name NoIR. That one reacts to infrared light.",
+    "ref": 1
+   }
+  },
+  "Image sensor": {
+   "why": "Its picture has 4608 by 2592 cells, each only 1.4 micrometers wide. Extra cells compare two views of a scene to find the focus.",
+   "ref": 1,
+   "fact": {
+    "text": "Machines weld such fine wires to a chip with heat, pressure and ultrasound. The thinnest measure about 10 micrometers.",
+    "ref": 12
+   }
+  },
+  "Sensor corner, enlarged": {
+   "why": "A light cell cannot see color, so each one has a red, green or blue filter. Here four neighbors share a color, and half of all cells are green.",
+   "ref": 10,
+   "fact": {
+    "text": "Moving the wiring behind the cells lets them catch over 90 percent of the light instead of about 60 percent.",
+    "ref": 9
+   }
+  },
+  "Circuit board": {
+   "why": "The sensor block needs 1.1, 1.8 and 2.8 volts, but the computer gives only 3.3 volts. Small regulators on the board make them.",
+   "ref": 2,
+   "fact": {
+    "text": "An oscillator on the board beats 24 million times a second and gives the sensor its rhythm.",
+    "ref": 2
+   }
+  },
+  "Flat cable": {
+   "why": "Its conductors are flat strips in a film of plastic, so the cable is very thin, bends easily and needs no soldering.",
+   "ref": 11,
+   "fact": {
+    "text": "The sensor has four data lanes, but the 15 conductors of this cable have room for only two of them.",
+    "ref": 2
+   }
+  }
+ },
+ "refs": [
+  {
+   "title": "Camera Module 3 sensor assembly, standard lens: data sheet",
+   "publisher": "Raspberry Pi",
+   "url": "https://pip-assets.raspberrypi.com/categories/1207-design-files/documents/RP-009992-DS-1-camera-module-3-sensor-assembly-standard-normalfov-datasheet.pdf",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "Raspberry Pi Camera Module 3: product brief",
+   "publisher": "Raspberry Pi",
+   "url": "https://datasheets.raspberrypi.com/camera/camera-module-3-product-brief.pdf",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "Raspberry Pi Camera Module 3: reference schematic",
+   "publisher": "Raspberry Pi",
+   "url": "https://pip-assets.raspberrypi.com/categories/1207-design-files/documents/RP-008969-SD-3-Raspberry%20Pi%20Camera%20Module%203%20Reference%20Schematic.pdf",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "Camera lens",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Camera_lens",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "Aspheric lens",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Aspheric_lens",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "Voice coil",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Voice_coil",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "Flexure",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Flexure",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "Neodymium magnet",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Neodymium_magnet",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "Infrared cut-off filter",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Infrared_cut-off_filter",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "Back-illuminated sensor",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Back-illuminated_sensor",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "Bayer filter",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bayer_filter",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "Flexible flat cable",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Flexible_flat_cable",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "Wire bonding",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Wire_bonding",
+   "read": "2026-12-27"
+  }
+ ]
+}
