@@ -66,6 +66,10 @@ export default k => {
   // SC plug. Green means a connector with an angled face.
   const fibre = group(at(box(20, 7.4, 9, { tone: .75, accent: 2 }), 0, -3.7, 0), at(box(9, 8.6, 9.8, { tone: .75, accent: 2 }), -7, -4.3, 0), at(turn(cyl(1.25, 1.25, 9, white, 16), 0, 0, P / 2), -9, 0, 0), many(box(1, 7.8, 9.4), [2, 4.4, 6.8].map(x => [x, -3.9, 0]), { tone: .6, accent: 2, eachId: false }), at(turn(cyl(3.6, 2, 24, { tone: .75, accent: 2 }, 20), 0, 0, -P / 2), 10, 0, 0), tube([[32, 0, 0], [48, 0, 0], [66, -4, -4], [84, -8, -22], [90, -10, -54]], 1.5, { tone: .97 }, 60, 8));
 
+  // Power adapters: a small wall block with two pins for each box, and its cord to the round power socket.
+  const block = (x, z) => group(at(slab(44, 28, 62, 6, { tone: .24 }), x, 0, z), at(slab(34, .5, 50, 4, { tone: .4 }), x, 28, z), many(box(2, 7, 16), [x - 6, x + 6].map(q => [q, 11, z - 39]), tin)), plugAt = (x, y, z, ...a) => at(turn(group(cyl(4, 2.6, 15, { tone: .16 }, 20), at(cyl(2.4, 2.4, 6, tin, 16), 0, -5.6, 0)), ...a), x, y, z);
+  const power = group(block(26, -112), plugAt(0, 11, -4, -P / 2), tube([[0, 11, -18], [0, 10, -28], [2, 3, -42], [12, 1.6, -58], [24, 5, -74], [26, 9, -83]], 1.5, { tone: .3 }, 60, 8)), power2 = group(block(172, -112), plugAt(225, 7.6, 42, 0, 0, -P / 2), tube([[239, 7.6, 42], [246, 6, 42], [252, 1.6, 34], [252, 1.6, 0], [240, 1.6, -34], [196, 1.6, -58], [176, 5, -74], [172, 9, -83]], 1.5, { tone: .3 }, 110, 8));
+
   const part = (name, note, node, pos, ...explode) => ({ name, note, node: mm(node), at: m3(pos), explode: explode.map(m3) }), X = 262, Z = -12;
   return assembly({ id: 'router', name: 'Home fiber and Wi-Fi', dims: [.435, .19, .135], parts: [
     part('Router cover', 'Lets the heat out through its slots and shows the status lights.', cover, [0, 13, 0], [0, 60, 0], [-460, 60, 0]),
@@ -79,5 +83,7 @@ export default k => {
     part('Terminal board', 'Turns the signals into normal network traffic.', card, [X, 5, Z], [0, 116, 0]),
     part('Terminal base', 'Stands on a shelf or hangs on the wall.', foot, [X, 2, Z]),
     part('Fiber plug', 'Brings the glass fiber to the module. The green color marks an angled end.', fibre, [X + 46, 12, Z + 22], [95, 0, 0]),
+    part('Power adapters', 'One small power supply for each box changes mains power to a low voltage.', power, [82, 0, -B - 2], [0, -20, 0], [-95, -20, 0], [-95, -20, 342]),
+    { ...part('Power adapters', 'One small power supply for each box changes mains power to a low voltage.', power2, [82, 0, -B - 2], [110, 0, 0], [110, 0, -60]), n: 12, call: false },
   ] });
 };

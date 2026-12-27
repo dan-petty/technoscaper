@@ -64,6 +64,10 @@ export default k => {
     tube([[0, 0, -14], [0, 0, -40], [2, -4, -64], [16, -9, -92]], 4.2, { tone: .72 }));
   const cord = group(at(box(9.6, 6.4, 13, { kind: KIND.glass, tone: .9 }), 0, -3.2, 0), at(box(3, 1.2, 10, { tone: .95 }), 0, 3.4, -1), many(box(.7, .8, 4), [-2.4, -.8, .8, 2.4].map(x => [x, 3, 4.6]), { tone: .97, accent: 3, eachId: false }), tube([[0, 0, -6], [0, 0, -30], [6, -4, -56], [26, -10, -80]], 1.9, { tone: .5 }));
 
+  // Power adapter of that time: a heavy block with a transformer inside, wall pins, and a cord to the round power socket.
+  const brick = group(at(k.slab(58, 40, 46, 5, { tone: .3 }), 138, 0, -28), at(k.slab(50, .6, 38, 4, { tone: .5 }), 138, 40, -28), at(box(30, .4, 16, { tone: .9 }), 138, 40.6, -28), many(box(2, 7, 15), [132, 144].map(x => [x, 16, -56]), tin),
+    at(turn(group(cyl(4.6, 3, 15, { tone: .2 }, 20), at(cyl(2.7, 2.7, 7, tin, 16), 0, -6.6, 0)), -P / 2), 0, 14, -6), tube([[0, 14, -20], [0, 13, -32], [6, 5, -42], [24, 1.9, -48], [52, 1.9, -46], [80, 1.9, -34], [96, 6, -29], [111, 9, -28]], 1.8, { tone: .35 }, 80, 10));
+
   const part = (name, note, node, pos, ...explode) => ({ name, note, node: mm(node), at: m3(pos), explode: explode.map(m3) });
   return assembly({ id: 'modem', name: '56k modem', dims: [.165, .033, .095], parts: [
     part('Top cover', 'Plastic lid with slots for air and holes for the speaker.', cover, [0, 15.4, 0], [0, 60, 0], [-322, 60, 0]),
@@ -78,5 +82,6 @@ export default k => {
     part('Bottom case', 'Holds the board on four posts and stands on rubber feet.', base, [0, 2.4, 0]),
     part('Serial cable', 'Carries data to and from the computer.', hood, [-34, 17.4, -59], [0, 0, -130]),
     part('Phone cord', 'Connects the modem to the telephone line.', cord, [55, 15.4, -44], [0, 0, -130]),
+    part('Power adapter', 'Changes mains power to the low voltage of the modem.', brick, [12, 0, -47], [0, 0, -34], [112, 0, -34]),
   ] });
 };

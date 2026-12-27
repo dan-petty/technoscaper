@@ -1,0 +1,104 @@
+// Herman Hollerith's electric tabulating system as the United States census of 1890 used it, in millimeters.
+// Published sizes: tabulator 56 in high, 38 in wide, 36 in deep; sorter 31 by 29 by 14 in (replica at the Computer History Museum). Card 6 5/8 by 3 1/4 in, 24 by 12 places (Computing Before Computers, 1990).
+// Face of a counter 3 in square, places 1/4 in apart, round holes 3/16 in (Hollerith, 1889). 26 lids (Scientific American, August 30, 1890).
+// The shape of the desk, the sorter and the punch follows the photo on the IBM page and the engravings on the page of the Census Bureau. The press follows figure 4 of Hollerith's article; its scale comes from the 1/4 in between two pins.
+// The battery follows figure 2 of the same article, where it stands under the table; that is the earlier table of 1889, and the text does not say what cells they are. All sizes that are not named above are taken in proportion.
+// The wires from the cups run inside the desk. The relays and the bell are left out, because no source that was read shows where they were.
+// x: along the desk, z: towards the clerk, y = 0 is the floor.
+import { arc, disc, rect, plan } from './plan.js';
+export const meta = {
+  id: 'tabulator', name: 'Punched-card tabulator', tier: '1890s',
+  caption: 'Herman Hollerith’s electric tabulating system. It counted and sorted the cards of the 1890 United States census.',
+  source: ['https://archive.org/details/101772027.nlm.nih.gov', 'https://www.computerhistory.org/revolution/punched-cards/2/2/5', 'https://www.census.gov/about/history/bureau-history/census-innovations/technology/hollerith-machine.html'],
+  view: { height: 2.72, radius: 1.9, target: [.02, .77, .06] },
+};
+export default k => {
+  const { KIND, at, turn, box, cyl, washer, revolve, many, tube, bar, extrude, assembly } = k, { flat, part } = plan(k), group = (...c) => k.group(...c.flat(9)), P = Math.PI;
+  const wood = { tone: .52 }, light = { tone: .62 }, deep = { tone: .4 }, dark = { tone: .1 }, brass = { tone: .84 }, nickel = { tone: .94 }, iron = { tone: .28 }, paper = { tone: .95, accent: 1 };
+  const pinX = (x0, x1, y, z, r, h = nickel, s = 14) => at(turn(cyl(r, r, x1 - x0, h, s), 0, 0, -P / 2), x0, y, z), pinZ = (x, y, z0, z1, r, h = nickel, s = 14) => at(turn(cyl(r, r, z1 - z0, h, s), P / 2), x, y, z0);
+  const side = (zy, w, hint, holes) => turn(extrude(zy, w, hint, holes), 0, -P / 2), frame = (w, h, b, d, hint) => extrude(rect(w, h, 1), d, hint, [rect(w - 2 * b, h - 2 * b, 1)]);
+  const spiral = (z, y, r, a, s, n = 1.4) => Array.from({ length: 25 }, (_, i) => { const t = i / 24, q = r * (1 - .75 * t), b = a + s * t * n * 2 * P; return [0, y + q * Math.sin(b), z + q * Math.cos(b)]; });
+
+  // Desk: a cabinet with the case of the counters above and the table in front, on two carved end boards.
+  const ZB = -457, ZF = -110, TOP = 780, panel = (w, h, x, y, z) => [at(frame(w, h, 9, 8, deep), x, y, z + 3), at(extrude(rect(w - 42, h - 42, 2), 8, light), x, y, z + 3)];
+  const wing = [[ZF, 56], [385, 56], [372, 96], [330, 118], [318, 150], [326, 186], [300, 250], [276, 330], [262, 430], [258, 500], [286, 520], [292, 552], [268, 584], [300, 618], [372, 640], [ZF, 640]];
+  const back = ZF - 100, CY = 1160, ROW = [144, 48, -48, -144].map(y => CY + y), COL = Array.from({ length: 10 }, (_, i) => (i - 4.5) * 77.4);
+  const desk = group(at(box(905, 886, 347 - 12, wood), 0, 0, (ZB + ZF) / 2 + 6 - 6), at(box(940, 70, 347, deep), 0, 0, (ZB + ZF) / 2 + 6), [-1, 0, 1].map(i => panel(262, 470, i * 283, 355, ZF - 2)),
+    at(box(935, 14, 365, light), 0, 880, (ZB + ZF) / 2 + 9), at(box(955, 12, 380, wood), 0, 894, (ZB + ZF) / 2 + 14), at(box(925, 14, 360, light), 0, 906, (ZB + ZF) / 2 + 6), panel(820, 78, 0, 833, ZF - 2),
+    [-1, 1].map(s => at(box(24, 475, 347, wood), s * 440.5, 920, (ZB + ZF) / 2)), at(box(857, 475, 10, deep), 0, 920, ZB + 6), at(box(857, 20, 330, wood), 0, 920, (ZB + ZF) / 2), at(box(905, 14, 347, wood), 0, 1395, (ZB + ZF) / 2), at(box(965, 13, 372, light), 0, 1409, (ZB + ZF) / 2 + 12),
+    at(extrude(rect(905, 475, 1), 18, wood, [rect(784, 392, 2, 0, CY - 1157.5)]), 0, 1157.5, ZF + 9), at(frame(806, 414, 10, 6, light), 0, CY, ZF + 20), [-1, 1].map(s => at(turn(revolve([[0, 0], [5, 0], [5, 8], [12, 13], [13, 20], [8, 26], [0, 27]], {}, brass, 24), P / 2), s * 425, 1290, ZF + 18)),
+    at(box(857, 440, 8, dark), 0, 940, back - 8), ROW.map(y => at(box(857, 5, 60, { tone: .2 }), 0, y - 45, back + 26)), many(box(6, 26, 3), ROW.flatMap(y => COL.flatMap(x => [[x - 22, y + 2, back - 3], [x + 22, y + 2, back - 3]])), brass),
+    at(flat(rect(965, 567, 5), 14, wood), 0, TOP - 14, ZF + 283.5), at(flat(rect(945, 547, 4), 12, light), 0, TOP - 26, ZF + 273.5), at(box(905, 114, 530, wood), 0, 640, ZF + 265), at(frame(600, 92, 7, 6, deep), -140, 697, 422), at(frame(268, 92, 7, 6, deep), 306, 697, 422),
+    at(extrude(rect(582, 74, 1), 7, light), -140, 697, 422), at(extrude(rect(250, 74, 1), 7, light), 306, 697, 422), [-140, 306].map(x => at(turn(revolve([[0, 0], [26, 0], [26, 3], [20, 3], [18, 12], [0, 14]], {}, { tone: .7 }, 28), P / 2), x, 697, 425.5)),
+    [-1, 1].map(s => [at(side(wing, 26, wood), s * 438, 0, 0), at(box(40, 56, 510, deep), s * 438, 0, 150), at(frame(160, 420, 8, 6, deep).rotateY(P / 2), s * 452, 360, 60), at(revolve([[0, 0], [5, 3], [8, 10], [6, 17], [12, 24], [16, 34], [16, 40], [0, 40]], {}, light, 24), s * 432, 600, 400), at(box(34, 114, 8, light), s * 432, 640, 424), tube(spiral(276, 552, 20, 0, 1), 4, light, 50, 6).translateX(s * 452)]),
+    at(box(300, 6, 40, dark), 300, TOP, -84), many(revolve([[0, 0], [4, 0], [4, 6], [2.4, 7], [2.4, 11], [5, 12], [5, 16], [0, 17]], {}, {}, 12), Array.from({ length: 26 }, (_, i) => [300 - 132 + (i % 13) * 22, TOP + 6, i < 13 ? -94 : -74]), brass));
+
+  // Counter: a face 3 inches square with 100 marks and two hands; behind it the wheel, the magnet and the block that plugs into the case.
+  const teeth = Array.from({ length: 160 }, (_, i) => { const a = i * P / 80, r = i % 2 ? 29.5 : 27.5; return [r * Math.cos(a), r * Math.sin(a)]; });
+  const spots = ROW.flatMap(y => COL.map(x => [x, y, 0])), all = (o, hint) => { const g = group(o), out = []; g.updateMatrixWorld(true); g.traverse(m => { if (m.isMesh) out.push(many(m.geometry.clone().applyMatrix4(m.matrixWorld), spots, { ...m.userData, ...hint })); }); return out; };
+  const marks = k.weld(group(Array.from({ length: 100 }, (_, i) => { const l = i % 10 ? (i % 5 ? 3.4 : 5) : 8; return turn(at(k.mesh(new k.T.PlaneGeometry(i % 10 ? .4 : .9, l)), 0, 34.4 - l / 2, 1.65), 0, 0, i * P / 50); })), { tone: .1, eachId: false });
+  const hand = (l, w, z, a, t) => turn(at(extrude([[-w * .6, -9], [w * .6, -9], [w * .5, 0], [w, l - 9], [0, l], [-w, l - 9], [-w * .5, 0]], .8, dark), 0, 0, z), 0, 0, -a * 2 * P);
+  const counters = group(all([at(box(76.2, 76.2, 1.2, brass), 0, -38.1, 0), at(extrude(disc(0, 0, 36, 32), .8, { tone: 1 }), 0, 0, 1.1), pinZ(0, 0, 1.4, 9, 2, brass, 6), pinZ(0, 0, 5, 9, 5, brass, 12), [-1, 1].flatMap(a => [-1, 1].map(b => [pinZ(a * 32, b * 32, -68, -.6, 3, brass, 7), pinZ(a * 32, b * 32, .6, 1.2, 1.8, iron, 6)])),
+    at(box(76, 76, 14, deep), 0, -38, -84), at(box(76, 76, 2, brass), 0, -38, -68), at(extrude(teeth.filter((_, i) => i % 4 < 2), 3, brass, [disc(0, 0, 21, 16)]), 0, 4, -22), at(box(43, 5, 2.4, brass), 0, 1.5, -22), at(box(5, 43, 2.4, brass), 0, -17.5, -22), pinZ(0, 4, -66, -.6, 2, nickel, 5), pinZ(0, 4, -40, -34, 12, brass, 12),
+    [-1, 1].map(s => [pinZ(s * 11, -22, -62, -34, 8, { tone: .35 }, 10), pinZ(s * 11, -22, -64, -62, 9.4, dark, 10), pinZ(s * 11, -22, -34, -32, 9.4, dark, 10)]), at(box(38, 10, 3, iron), 0, -27, -29), at(box(4, 34, 2, nickel), 25, -22, -27)]), many(marks, spots, { tone: .1, eachId: false }),
+    spots.map(([x, y], i) => at(group(hand(31, 1.9, 2.8, (i * 37 % 100) / 100, 0), hand(20, 2.2, 4.2, (i * 13 % 23) / 100, 0)), x, y, 0)));
+
+  // Press, after figure 4. y = 0 is the table and z = 0 the middle of the card. The pin box is up, as when the clerk changes the card.
+  const Q = 6.35, G = Array.from({ length: 288 }, (_, i) => [(i % 24 - 11.5) * Q, (Math.floor(i / 24) - 5.5) * Q]);
+  const post = (x, y, z) => at(revolve([[0, 0], [4, 0], [4, 5], [2, 6], [2, 9], [6, 10], [6, 13], [0, 14]], {}, brass, 16), x, y, z);
+  const cups = group(at(flat(rect(196, 109, 2), 25, dark, G.map(([x, z]) => disc(x, z, 2.5, 8))), 0, 5, 0), many(new k.T.CircleGeometry(2.5, 8).rotateX(-P / 2), G.map(([x, z]) => [x, 26.4, z]), { tone: 1, eachId: false }), at(flat(rect(222, 124, 3), 22, deep, [rect(196.4, 109.4, 2)]), 0, 0, 0), at(flat(rect(210, 116, 2), 5, deep), 0, 0, 0),
+    [-50, 50].map(x => at(side([[-46, 0], [-43, 0], [-43, 10], [-52, 0], [-52, 0]].slice(0, 4), 14, nickel), x, 30, 0)), at(box(3, 4, 14, nickel), -86.3, 30, 10), [-104, 104].map(x => [-40, 40].map(z => at(cyl(3, 3, 1, brass, 14), x, 22, z))), [-90, 90].map(x => pinZ(x, 11, 62, 64, 5, brass, 16)));
+  const zu = u => (629 - u) * .285, yv = v => (1095 - v) * .285, F4 = ([u, v]) => [zu(u), yv(v)], capsule = (a, b, r) => { const t = Math.atan2(b[1] - a[1], b[0] - a[0]); return [...arc(...b, r, t - P / 2, t + P / 2, 8), ...arc(...a, r, t + P / 2, t + 1.5 * P, 8)]; };
+  const hang = F4([690, 478]), fulcrum = F4([997, 668]), low = F4([988, 917]), roller = F4([1320, 868]), start = F4([440, 326]), boxZ = zu(685), X = 113;
+  const lever = group([-1, 1].map(s => [at(side(capsule(roller, start, 9.5), 6, iron), s * (X - 9), 0, 0), at(side([[-62, 4], ...[[880, 1040], [925, 1000], [950, 950], [960, 870], [962, 668]].map(F4), ...arc(...fulcrum, 10, 0, P, 8), ...[[1030, 870], [1022, 960], [980, 1040], [900, 1090]].map(F4), [-62, 0]], 7, iron), s * X, 0, 0), pinX(s * X - 7, s * X + 7, fulcrum[1], fulcrum[0], 5.5, brass), pinX(s * X - 5, s * X + 5, low[1], low[0], 4, brass)]),
+    pinX(-X, X, fulcrum[1], fulcrum[0], 4), pinX(-X + 6, X - 6, roller[1], roller[0], 14, brass, 32), at(turn(box(2 * X - 14, 17, 9, iron), .565), 0, start[1] - 6, start[0] + 1),
+    at(turn(revolve([[0, 0], [8, 0], [8, 22], [9.5, 23], [9.5, 40], [9, 44], [11, 60], [17, 84], [20, 106], [18, 126], [10, 140], [0, 143]], { crease: .8 }, light, 36), P / 2 - .57), 0, start[1] + 2, start[0] + 7), at(turn(washer(10.2, 7, 14, brass, 28), P / 2 - .57), 0, start[1] + 14, start[0] + 26),
+    [-84, 84].map(x => { const a = [x, yv(1050), -64], b = [x, roller[1] - 13, roller[0] + 6], d = [0, 1, 2].map(i => b[i] - a[i]), L = Math.hypot(...d); return at(turn(tube(Array.from({ length: 209 }, (_, i) => [4 * Math.cos(i * P / 4), i * L / 208, 4 * Math.sin(i * P / 4)]), .8, nickel, 208, 5), -P / 2 + Math.atan2(d[1], -d[2])), ...a); }),
+    [-60, 60].map(x => [at(side([[1290, 1080], [1308, 922], [1375, 905], [1430, 800], [1472, 628], [1497, 628], [1450, 860], [1425, 1080]].map(F4), 8, iron), x, 0, 0), at(box(20, 4, 30, brass), x, 0, zu(1358)), at(cyl(4, 4, 2, nickel, 12), x, 4, zu(1290)), post(x, 0, zu(1545))]));
+  const pins = group(at(flat(rect(196, 87, 1), 7, deep), 0, 113, boxZ), at(flat(rect(196, 87, 1), 5, deep), 0, 74, boxZ), [-1, 1].map(s => [at(box(5, 34, 87, light), s * 95.5, 79, boxZ), at(side(capsule([hang[0], 82], hang, 10), 6, brass), s * 101, 0, 0), pinX(s * 101 - 4, s * 101 + 8, hang[1], hang[0], 4), at(side(capsule(low, [zu(850), 78], 6), 5, brass), s * 106.5, 0, 0)]), [-62, 0, 62].map(x => at(box(4, 34, 4, light), x, 79, boxZ + 41)),
+    many(cyl(1.9, 1.9, 34, {}, 6), G.map(([x, z]) => [x, 79, z + boxZ]), brass), many(cyl(.8, .8, 9, {}, 4), G.map(([x, z]) => [x, 66, z + boxZ]), nickel), many(cyl(2, 2.3, 7, {}, 6), G.map(([x, z]) => [x, 120, z + boxZ]), brass));
+  const HOLES = [[0, 1], [1, 9], [2, 4], [3, 10], [5, 2], [6, 6], [8, 0], [9, 8], [10, 3], [11, 11], [12, 5], [14, 1], [15, 9], [16, 7], [18, 3], [19, 10], [21, 6], [22, 2], [23, 8]];
+  const card = group(flat([[-84.1, -41.3], [84.1, -41.3], [84.1, 30], [73, 41.3], [-84.1, 41.3]], .5, paper, HOLES.map(([c, r]) => disc((c - 11.5) * Q, (r - 5.5) * Q, 2.4, 14))));
+
+  // Pantograph punch. z = 0 is the pivot. The knob is always 150 farther from the pivot than the punch, so the rows of the guide plate are curved.
+  const L = 150, map = (x, z, d = L) => { const r = Math.hypot(x, z); return [x * (r + d) / r, z * (r + d) / r]; }, edge = (x0, x1, z, n = 12) => Array.from({ length: n + 1 }, (_, i) => map(x0 + (x1 - x0) * i / n, z)), PZ = r => 176 + r * Q, PX = c => (c - 9.5) * Q;
+  const guide = [...edge(-71, 71, PZ(-1.4)), ...edge(71, -71, PZ(12.4))], where = map(PX(14), PZ(4), 0), knob = map(...where), dir = [knob[0] / Math.hypot(...knob), knob[1] / Math.hypot(...knob)], a = Math.atan2(dir[0], dir[1]), along = (o, y, d) => at(turn(o, 0, a), dir[0] * d, y, dir[1] * d), r0 = Math.hypot(...where);
+  const punch = group(at(flat([[-20, -26], [20, -26], [40, 10], [96, 150], ...edge(74, -74, PZ(13.2)).map(([x, z]) => [x * 1.04, z + 6]), [-96, 150], [-40, 10]], 16, deep), 0, 6, 0), [[-28, 0], [28, 0], [-110, 380], [110, 380]].map(([x, z]) => at(cyl(8, 8, 6, dark, 16), x * .9, 0, z * .95)), at(flat(guide, 3, brass, Array.from({ length: 240 }, (_, i) => disc(...map(PX(i % 20), PZ(Math.floor(i / 20))), 2.6, 8))), 0, 27, 0), at(flat(guide, 5, dark), 0, 22, 0), [[-71, -1], [71, -1], [-71, 12], [71, 12]].map(([x, r]) => { const [u, v] = map(x * .97, PZ(r)); return at(cyl(3, 3, 1, iron, 12), u, 30, v); }),
+    at(flat(rect(176, 94, 2), 8, iron, [rect(150, 74, 1)]), 0, 22, PZ(5.5)), [-1, 1].map(s => at(box(190, 5, 8, nickel), 0, 30.6, PZ(5.5) + s * 41)), at(flat([[-84, -41], [84, -41], [84, 41], [-84, 41]], .6, paper), 0, 30, PZ(5.5)),
+    at(cyl(17, 15, 26, iron, 28), 0, 22, 0), at(cyl(7, 7, 24, nickel, 18), 0, 48, 0), at(box(26, 24, 26, brass).rotateY(a), 0, 54, 0), along(turn(cyl(5, 5, Math.hypot(...knob) + 60, nickel, 16), P / 2), 66, -48), along(cyl(9, 9, 46, brass, 20), 40, r0), along(cyl(2.2, 2.2, 10, nickel, 10), 31, r0), along(cyl(13, 13, 5, nickel, 24), 86, r0), along(box(22, 22, 20, brass), 55, Math.hypot(...knob)), along(cyl(2.2, 2.2, 25, nickel, 10), 30.4, Math.hypot(...knob)), along(revolve([[0, 0], [5, 0], [5, 14], [9, 26], [17, 34], [18, 40], [12, 46], [0, 47]], { crease: .8 }, dark, 28), 77, Math.hypot(...knob)));
+
+  // Sorting box: two rows of 13 places on two carved legs. The front board hangs down on two stays. x = 0 and z = 0 are its middle.
+  const N = 13, IW = 666, pitch = IW / N, sx = i => (i - 6) * pitch, half = [[62, 0], [178, 0], [178, 34], [150, 52], [120, 100], [112, 150], [128, 214], [150, 268], [156, 330], [150, 385]], leg = [...half, ...half.map(([x, y]) => [-x, y]).reverse(), [-40, 34], [0, 48], [40, 34]];
+  const card2 = (i, n, t) => at(turn(box(n, 168, 83, paper), 0, 0, t), sx(i) + (t < 0 ? -10 : 10), 412, 88);
+  const sorter = group([-1, 1].map(s => [at(side(leg, 26, wood), s * 318, 0, 0), [-1, 1].map(z => [tube(spiral(z * 142, 352, 21, z > 0 ? 0 : P, -z), 4, light, 50, 6).translateX(s * 331), at(turn(cyl(10, 10, 4, light, 20), 0, 0, -P / 2), s * 331 - 2, 26, z * 150)]), at(box(12, 294, 324, wood), s * 339, 396, 0), at(box(14, 92, 356, light), s * 361.5, 692, 0), at(box(12, 92, 324, deep), s * 339, 690, 0)]), at(box(720, 14, 350, light), 0, 382, 0),
+    at(box(690, 294, 12, wood), 0, 396, -156), at(box(IW, 380, 6, light), 0, 396, 0), many(box(4, 292, 147), Array.from({ length: N - 1 }, (_, i) => [sx(i + .5), 396, 76.5]).concat(Array.from({ length: N - 1 }, (_, i) => [sx(i + .5), 396, -76.5])), light), [-1, 1].map(s => at(box(709, 92, 14, light), 0, 692, s * 171)), at(box(690, 8, 14, brass), 0, 688, 157),
+    [[0, 9, -.1], [1, 5, -.12], [2, 14, -.08], [4, 7, -.12], [5, 11, -.1], [6, 4, -.13], [7, 16, -.07], [9, 8, -.11], [10, 6, -.12], [12, 10, -.1]].map(c => card2(...c)),
+    at(turn(group(at(frame(690, 282, 32, 14, wood), 0, 141, 0), at(extrude(rect(628, 220, 1), 8, deep), 0, 141, 0), at(turn(cyl(7, 9, 14, brass, 20), -P / 2), 0, 258, -6)), 1.68), 0, 398, 165), [-1, 1].map(s => [bar([s * 345, 600, 150], [s * 349, 384, 370], 3, brass, 8), pinX(s * 345 - 3, s * 345 + 3, 600, 150, 6, brass)]), many(box(26, 3, 12), [-250, 0, 250].map(x => [x, 397, 166]), brass));
+  // Lids: each has a hinge with a spring in the middle and a catch at the outer edge. A magnet below the edge pulls the catch.
+  const OPEN = 7, lid = () => [at(box(pitch - 4, 2, 158, brass), 0, 0, 85), at(turn(cyl(1.5, 1.5, 158, nickel, 8), P / 2), -pitch / 2 + 6, 2.6, 6), at(turn(cyl(1.5, 1.5, 158, nickel, 8), P / 2), pitch / 2 - 6, 2.6, 6), at(box(10, 7, 4, nickel), 0, -4, 160)], works = () => [-7.4, 7.4].flatMap(x => [at(cyl(6, 6, 26, { tone: .3 }, 10), x, 716, 146), at(cyl(7, 7, 2, dark, 10), x, 714, 146), at(cyl(7, 7, 2, dark, 10), x, 742, 146), at(cyl(2.5, 2.5, 4, iron, 8), x, 743, 146)]).concat(at(box(32, 4, 16, iron), 0, 710, 146), at(box(32, 3, 12, iron), 0, 749, 146), at(box(5, 30, 2, nickel), 0, 749, 159), at(box(32, 20, 4, brass), 0, 696, 158));
+  const lids = group([0, P].map(t => turn(group(Array.from({ length: N }, (_, i) => [at(group(works()), sx(i), 0, 0), at(!t && i === OPEN ? turn(group(lid()), -1.2) : group(lid()), sx(i), 782.5, 0)]), at(turn(cyl(2.4, 2.4, IW, nickel, 10), 0, 0, -P / 2), -IW / 2, 784, 5)), 0, t)), at(box(IW, 5, 6, brass), 0, 777, 0));
+
+  // Cable: many covered wires in one sheath, from the block at the side of the desk to the end of the sorting box.
+  const SX = 1085, E = SX - 368.5, cable = group(at(box(30, 44, 110, light), 467.5, 664, 0), many(revolve([[0, 0], [3.4, 0], [3.4, 5], [2, 6], [2, 9], [4.4, 10], [4.4, 14], [0, 15]], {}, {}, 10), Array.from({ length: 12 }, (_, i) => [460 + (i % 2) * 15, 708, -44 + Math.floor(i / 2) * 17.6]), brass), at(turn(revolve([[0, 0], [17, 0], [17, 6], [13, 12], [0, 12]], {}, brass, 24), 0, 0, -P / 2), 482.5, 684, 0),
+    tube([[486, 684, 0], [506, 680, 0], [532, 650, 0], [548, 590, 0], [578, 540, 0], [618, 545, 0], [646, 600, 0], [664, 690, 0], [688, 730, 0], [E - 4, 738, 0]], 10, { tone: .22 }, 90, 14), at(turn(revolve([[0, 0], [28, 0], [28, 5], [18, 9], [16, 16], [0, 16]], {}, brass, 28), 0, 0, P / 2), E, 738, 0));
+
+  // Battery: ten jars in a tray, joined one after another.
+  const J = Array.from({ length: 10 }, (_, i) => { const r = Math.floor(i / 5), c = r ? 4 - i % 5 : i % 5; return [(c - 2) * 94, (r ? -1 : 1) * 48]; }), wire = { tone: .2 };
+  const battery = group(flat(rect(490, 206, 4), 12, wood), [-1, 1].map(s => [at(box(490, 34, 8, wood), 0, 12, s * 99), at(box(8, 34, 190, wood), s * 241, 12, 0)]), many(revolve([[0, 0], [42, 0], [43, 4], [43, 112], [36, 122], [36, 136], [38, 138], [38, 142], [0, 142]], { crease: .8 }, {}, 24), J.map(([x, z]) => [x, 12, z]), { kind: KIND.glass, tone: .9 }), many(cyl(35, 35, 10, {}, 28), J.map(([x, z]) => [x, 152, z]), iron), many(cyl(14, 14, 26, {}, 18), J.map(([x, z]) => [x, 160, z]), dark), many(cyl(3, 3, 14, {}, 10), J.flatMap(([x, z]) => [[x, 184, z], [x + 24, 160, z]]), brass),
+    J.slice(1).map(([x, z], i) => { const [u, v] = J[i]; return tube([[u, 196, v], [(u + x + 24) / 2, 214, (v + z) / 2 + 6], [x + 24, 172, z]], 1.8, wire, 20, 6); }), tube([[J[0][0] + 24, 172, 48], [J[0][0] + 20, 200, 30], [J[0][0] - 34, 210, -40], [-170, 240, -170], [-150, 290, -238]], 2, wire, 50, 6), tube([[J[9][0], 196, -48], [J[9][0] + 8, 215, -90], [-140, 240, -180], [-120, 290, -238]], 2, wire, 40, 6));
+
+  const O = -486, PR = [300 + O, TOP, 262];
+  return assembly({ id: 'tabulator', name: 'Punched-card tabulator', dims: [1.936, 1.422, .914], parts: [
+    part('Desk', 'A wooden desk with a case for the counters. The wires run inside it.', desk, [O, 0, 0]),
+    part('Dial counters', 'Forty clocks that count cards. Each pulse of current moves the long hand one step.', counters, [O, 0, ZF - 119 + 92 + 18], [0, 0, 220], [0, 430, 220]),
+    part('Press lever', 'The clerk pulls it down for each card. Springs lift it again.', lever, PR, [0, 480, 0]),
+    part('Pin box', 'It holds 288 pins on springs. Where the card has a hole, a pin goes through.', pins, PR, [0, 330, 0]),
+    part('Punched card', 'One card for each person. The place of a hole tells a fact, such as age or birthplace.', at(card, 0, 30.1, 0), PR, [0, 210, 0]),
+    part('Mercury cups', 'A pin that dips into the liquid metal closes a circuit.', cups, PR, [0, 90, 0]),
+    part('Card punch', 'The clerk pushes a pin into the guide plate, and the arm punches the same place in the card.', punch, [-225 + O, TOP, 8], [0, 0, 500]),
+    part('Sorting box', 'It has 26 places for cards that were counted. The front opens to empty it.', sorter, [SX + O, 0, 0], [230, 0, 0]),
+    part('Sorting lids', 'A magnet opens the lid of the right place. The clerk drops the card in and shuts the lid.', lids, [SX + O, 0, 0], [230, 0, 0], [230, 260, 0]),
+    part('Cable', 'It carries the current from the desk to the magnets of the sorting box.', cable, [O, 0, 0], [115, 0, 0]),
+    part('Battery', 'Jars with chemicals make the current for all circuits.', battery, [-60 + O, 0, 130], [0, 0, 480]),
+  ] });
+};

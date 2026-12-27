@@ -1,0 +1,152 @@
+{
+ "id": "homecomputer",
+ "asOf": "2026-12-27",
+ "parts": {
+  "Top case": {
+   "why": "To save time, the makers took the case of their earlier VIC-20. They changed its color and its label and made the cartridge slot smaller.",
+   "ref": 1,
+   "fact": {
+    "text": "An outside software maker estimated in 1985 that the plastic case cost only one or two dollars.",
+    "ref": 1
+   }
+  },
+  "Keyboard": {
+   "why": "The keys form a grid. The computer sends a signal through eight lines in turn, and eight return lines tell which key is down.",
+   "ref": 0,
+   "fact": {
+    "text": "The RESTORE key is not read through this grid. It triggers a timer chip, which interrupts the processor.",
+    "ref": 0
+   }
+  },
+  "Shield lid": {
+   "why": "The chip turns nearly 1.5 watts into heat. A small tab on the lid presses on it, so the tin box is also its heat sink.",
+   "ref": 1,
+   "fact": {
+    "text": "Many computers for Europe had only cardboard with metal foil in place of this lid. It also kept the heat of the chips in.",
+    "ref": 4
+   }
+  },
+  "Video chip": {
+   "why": "The engineers first planned this chip for video games. So it moves figures by itself and notices when two of them touch.",
+   "ref": 1,
+   "fact": {
+    "text": "Most of the area of the chip serves the eight moving figures, which programmers call sprites.",
+    "ref": 1
+   }
+  },
+  "Processor": {
+   "why": "The 6510 is a 6502 with an extra port. Lines of this port write to the cassette recorder, sense its play key and switch its motor.",
+   "ref": 0,
+   "fact": {
+    "text": "MOS Technology developed the 6510 in 1979 and 1980. Commodore had taken over this chip maker in 1976.",
+    "ref": 1
+   }
+  },
+  "Sound chip": {
+   "why": "Its designer wanted a real musical instrument on a chip. So each voice has its own control of how a tone starts, holds and fades.",
+   "ref": 6,
+   "fact": {
+    "text": "The engineers built one oscillator and repeated it for each voice, because that was much faster than a design that shares one.",
+    "ref": 1
+   }
+  },
+  "Main board": {
+   "why": "Eight memory chips hold the 64 kilobytes. The head of Commodore bet that such chips would be cheap enough when production started.",
+   "ref": 1,
+   "fact": {
+    "text": "Early boards have a video socket with five contacts. Later boards have one with eight, which carries the color on its own line.",
+    "ref": 0
+   }
+  },
+  "Bottom case": {
+   "why": "Fast circuits give off radio waves. A sheet of metal near them holds part of these waves back, so they disturb other devices less.",
+   "ref": 7,
+   "fact": {
+    "text": "The parts list of Commodore names four things for this half: the case, the feet, the shield plate and the insulation sheet.",
+    "ref": 0
+   }
+  },
+  "Datasette": {
+   "why": "The computer tells short, medium and long pulses apart. The recorder therefore turns the soft signal of the tape back into sharp steps.",
+   "ref": 3,
+   "fact": {
+    "text": "Each program is written on the tape twice. If the first copy has an error, the computer corrects it from the second.",
+    "ref": 3
+   }
+  },
+  "Power supply": {
+   "why": "A separate box saves space in the case. It also made it easier to build versions for different countries.",
+   "ref": 4,
+   "fact": {
+    "text": "An old one can fail and give too much voltage. Above 6 volts, usually the memory chips break first.",
+    "ref": 2
+   }
+  },
+  "Joystick": {
+   "why": "A push to a corner closes two switches at the same time. So four switches are enough for eight directions.",
+   "ref": 5,
+   "fact": {
+    "text": "The joystick shares its lines with the keyboard. A stick in port 1 can make the computer type characters.",
+    "ref": 5
+   }
+  },
+  "Television cable": {
+   "why": "The computer has a small transmitter inside, so it works with any television set. The buyer does not need a special screen.",
+   "ref": 4,
+   "fact": {
+    "text": "On early boards the sound line ran beside the picture line, and the sound picked up an annoying high whine.",
+    "ref": 1
+   }
+  }
+ },
+ "refs": [
+  {
+   "title": "Service Manual, Model C64 Computer (1985)",
+   "publisher": "Commodore, at the Internet Archive",
+   "url": "https://archive.org/details/C64ServiceManual314001-021985Mar",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "Creating the Commodore 64: The Engineers' Story",
+   "publisher": "IEEE Spectrum",
+   "url": "https://spectrum.ieee.org/commodore-64",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "Power Supply",
+   "publisher": "C64-Wiki",
+   "url": "https://www.c64-wiki.com/wiki/Power_Supply",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "Commodore Datasette",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Commodore_Datasette",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "Commodore 64",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Commodore_64",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "Joystick",
+   "publisher": "C64-Wiki",
+   "url": "https://www.c64-wiki.com/wiki/Joystick",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "MOS Technology 6581",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/MOS_Technology_6581",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "Electromagnetic shielding",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Electromagnetic_shielding",
+   "read": "2026-12-27"
+  }
+ ]
+}
