@@ -13,7 +13,7 @@ export function needs(start) {
 /** The styles are loaded by name, and the globe is the first scene. */
 export const first = () => needs(['src/app.js', ...fs.readdirSync(path.join(root, 'src/styles')).filter(f => f !== 'index.js').map(f => `src/styles/${f}`)]), globe = () => { const have = new Set(first()); return needs('src/scenes/world.js').filter(f => !have.has(f)); };
 export const block = () => `<!-- preload: made by tools/preload.mjs -->\n${first().map(f => `<link rel="modulepreload" href="${f}">`).join('\n')}\n<script>/* the first page is the globe: ask for its files too */
-if (/^(#world.*)?$/.test(location.hash) && !/[?&]scene=(?!world)/.test(location.search)) {
+if (/^(#world.*)?$/.test(location.hash) && !/[?&](scene=(?!world)|tour=)/.test(location.search)) {
   for (const href of ${JSON.stringify(globe())}) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href }));
   window.early = {}; /* geo.ask takes the answers from here: Safari would load a file twice for <link rel="preload" as="fetch"> */
   for (const f of ['world.json', 'orbits.json', 'hubs.json', 'backbones.json', 'status.json', 'earth/index.json', 'places/index.json', 'companies/index.json', ...['wireless', 'wired', 'computing', 'software', 'basics', 'hardware', 'services'].map(f => \`tech/\${f}.json\`), ...['color', 'night'].map(f => \`earth/\${f}\${innerWidth < 900 ? '-s' : ''}.webp\`)]) (early['data/' + f] = fetch('data/' + f)).catch(() => {});

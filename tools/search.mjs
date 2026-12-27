@@ -12,6 +12,7 @@ export async function lists() {
   const said = Object.fromEntries(await Promise.all(catalogue.map(async c => [c.id, (await import(`../src/parts/${c.id}.js`)).meta.caption]))); // a machine is often known by a name that only its text has, such as Cray-1
   const { hubs, kinds } = json('hubs'), kind = Object.fromEntries(kinds.map(k => [k.id, k.name])), land = new Intl.DisplayNames('en', { type: 'region' });
   const all = [
+    { name: 'Tour', scene: 'tour', items: json('tours').tours.map(t => row(t.id, t.name, t.what)) },
     { name: 'Machine', scene: 'assembly', items: catalogue.map(c => row(c.id, c.name, there(`parts/${c.id}`) ? Object.keys(json(`parts/${c.id}`).parts) : [], said[c.id])) },
     { name: 'Company', scene: 'stack', items: json('companies/index').companies.map(c => row(c.id, c.name, c.ticker, c.city)) },
     { name: 'Technology', scene: 'tech', items: fs.readdirSync(path.join(root, 'tech')).sort().flatMap(f => json(`tech/${f.slice(0, -5)}`).items.map(x => row(x.id, x.name, x.family, x.what))) },

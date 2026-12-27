@@ -1,0 +1,60 @@
+{"tours":[
+{"id":"telegraph-to-fiber","name":"From the telegraph to fiber","what":"How messages learned to cross a country, and then an ocean.","stops":[
+["assembly:opticaltower", "The forerunner of all networks. From 1794, towers with moving wooden arms passed signals across France by sight, from hill to hill."],
+["assembly:telegraph", "A wire needs no view of the next hill. In 1844, the line between Washington and Baltimore sent messages as pulses of current."],
+["assembly:oldcable", "Then the wire went under the ocean. This is the Atlantic cable of 1865. The first lasting link across the Atlantic opened a year later."],
+["tech:submarine-coax-cable", "Calls followed in 1956. TAT-1 carried 36 of them at the same time, with an amplifier in the cable every 69 km."],
+["tech:optical-fiber", "Next, light took the place of current. From 1977, a glass line under Chicago carried the calls of paying customers."],
+["assembly:repeater", "Light gets weaker on a long way. A housing like this one on the sea floor makes it strong again. Take it apart to see how."],
+["assembly:cable", "Steel, copper and plastic protect a few glass fibers. TAT-8 was the first cable of this kind across the Atlantic, in 1988."],
+["world:cable-marea", "And here is one at work: MAREA, of 2018, runs from Virginia Beach to Sopela in Spain. Turn the globe to find the others."]
+]},
+{"id":"open-a-web-page","name":"What happens when you open a web page","what":"One tap, from the phone in your hand to a server and back.","stops":[
+["assembly:phone", "It starts with a tap on a link. The phone is a computer and a radio in one, and it sends the request through the air."],
+["assembly:router", "At home, the router takes the request from Wi-Fi and hands it to the fiber that comes in from the street."],
+["diagram:how-dns", "You typed a name, but computers reach each other by number. The Domain Name System finds the number."],
+["diagram:how-tcp", "Now both sides can talk. The network may lose parts on the way, so TCP numbers all data and sends lost parts again."],
+["diagram:how-tls", "Nobody on the way may read along. In one exchange, TLS agrees on a secret key, and the server proves its name."],
+["assembly:cable", "If the server is on another continent, the request goes through a cable on the sea floor, as light in glass."],
+["assembly:datahall", "The other end is a hall like this one. It keeps rows of server racks powered, connected and cool."],
+["assembly:server", "One of those machines answers. Click its parts to see what each one does."],
+["diagram:how-lamp", "On the server, programs put the page together at the moment you ask for it. Then the answer goes all the way back to you."]
+]},
+{"id":"how-computers-remember","name":"How computers remember","what":"Holes, sound, magnets and flash, from 1890 to today.","stops":[
+["assembly:tabulator", "Memory began as holes in paper. This machine counted and sorted the cards of the 1890 United States census."],
+["assembly:delayline", "The UNIVAC I of 1951 kept its numbers as sound. The pulses ran through mercury and went around again and again."],
+["assembly:drummemory", "Magnets came next. This drum of 1954 turned 12,500 times a minute and kept 2,000 numbers of ten digits."],
+["assembly:corememory", "Then memory stood still: one tiny magnetic ring for each bit. It was the main computer memory for about twenty years."],
+["assembly:ramac", "The first disk drive on the market, of 1956. A business could look up one record at once, with no search through a tape."],
+["assembly:harddisk", "The same idea, much smaller. A hard disk still keeps data as magnetic marks on spinning platters."],
+["assembly:memory", "The working memory of a server today. It is fast, but it forgets everything soon after the power goes off."],
+["assembly:ssd", "And storage with no moving parts, on a board as large as a stick of chewing gum."]
+]},
+{"id":"spark-to-starlink","name":"From the first spark to Starlink","what":"Radio leaves the ship, climbs the hills and goes to space.","stops":[
+["assembly:sparkgap", "The first working radio. Every spark between the two balls sent a short burst of waves, and the bursts made Morse code."],
+["assembly:radiotower", "By 1950, narrow beams went from hilltop to hilltop. This tower was one link of the chain from New York to Chicago."],
+["assembly:telstar", "In 1962 the tower went to space. Telstar carried live television across the Atlantic and worked for about seven months."],
+["assembly:geosat", "A satellite that turns with the Earth stands still in the sky. One of them covers about a third of the globe."],
+["assembly:gpssat", "Satellites also send the time. From the time signals of four of them, a receiver finds its place."],
+["assembly:cellmast", "On the ground, cell sites connect the phones around them. The antennas divide the circle into three sectors."],
+["assembly:leosat", "Now thousands of small satellites fly close to Earth and bring the internet to a flat dish at home."]
+]},
+{"id":"switch-to-ai","name":"From one switch to a machine that writes","what":"How a glowing tube became a rack of processors that answers questions.","stops":[
+["assembly:tube", "A small voltage controls a stream of electrons. With that, a tube makes a weak signal strong. It glows and it gets hot."],
+["assembly:transistor", "In December 1947, two gold contacts on a piece of germanium did the same job, with no hot wire and no glass."],
+["assembly:processor", "Since 1971, a whole processor fits on one chip. This one is as large as a fingernail, under a metal lid."],
+["assembly:scanner", "This machine prints the finest patterns of a chip. Air and glass stop its light, so it works in a vacuum with mirrors."],
+["assembly:accelerator", "A chip made for the math of artificial intelligence, with its fast memory beside it."],
+["assembly:airack", "In this rack, 72 graphics processors work together like one. It uses about 120 kW, so liquid must cool it."],
+["diagram:how-llm", "And this is what they calculate: how likely each possible next piece of text is. The model picks one and starts again."]
+]},
+{"id":"commit-to-production","name":"From a commit to production","what":"The way of one change through the tools of an operations team.","stops":[
+["diagram:how-git", "A change starts as a commit. Git stores no list of changes: each commit points to a complete picture of the project."],
+["diagram:cloud-delivery", "A pipeline builds the program. It holds no cloud password: each job proves who it is and gets a role for a short time."],
+["diagram:k8s-gitops", "Git also holds the wanted state of the cluster. An agent inside the cluster pulls that state and makes the cluster match it."],
+["diagram:k8s-apply", "Many small workers bring the program to life. They do not call each other: each one watches the API server."],
+["diagram:k8s-pod", "The result is a Pod: a small group of containers that share one address and some storage."],
+["diagram:k8s-traffic", "Now a request from outside finds the new Pod. The solid lines show its path."],
+["diagram:k8s-observability", "Is it healthy? Metrics, logs and traces tell you. Then the next change can start."]
+]}
+]}
