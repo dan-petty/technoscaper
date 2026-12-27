@@ -19,6 +19,11 @@
         "src/**"
       ],
       "automerge": false
+    },
+    {
+      "description": "src/graph/parse.js reads the boxes and lines from mermaidAPI, which Mermaid 13 does not have.",
+      "matchPackageNames": ["mermaid"],
+      "allowedVersions": "<13"
     }
   ],
   "customManagers": [
