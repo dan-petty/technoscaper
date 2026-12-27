@@ -22,7 +22,7 @@
 // `parse.model` has the same field names, and it needs no browser and no queue.
 // Version 13 leaves script and style elements in a label: plain() must then remove them.
 
-const MERMAID = 'https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs';
+const MERMAID = 'https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.esm.min.mjs';
 
 let loading;
 let queue = Promise.resolve();
