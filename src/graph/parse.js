@@ -22,7 +22,8 @@
 // `parse.model` has the same field names, and it needs no browser and no queue.
 // Version 13 leaves script and style elements in a label: plain() must then remove them.
 
-const MERMAID = 'https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.esm.min.mjs';
+// Mermaid 13 is a new program without mermaidAPI, which gives us the boxes and lines of a text. src/graph/version.test.mjs holds the version at 12.
+const MERMAID = 'https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs';
 
 let loading;
 let queue = Promise.resolve();
