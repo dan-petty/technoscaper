@@ -158,6 +158,15 @@ function pass(frag, uniforms, more) {
   const mesh = new T.Mesh(quad, m); mesh.frustumCulled = false; const s = new T.Scene(); s.add(mesh);
   return { m, s, u: uniforms };
 }
+/** A picture in several techniques is painted in tiles of so many pixels. Each painter gets only the tiles that hold its age: the full screen for each painter takes many times longer. */
+const TILE = 32, tileVert = era => `uniform sampler2D tAges; uniform ivec2 uTiles; uniform vec2 uRes; out vec2 vUv;
+  void main(){ vec2 at = position.xy * .5 + .5; vUv = at; gl_Position = vec4(position.xy, 0., 1.); if (uTiles.x == 0) return; /* not measured yet: all of the picture */
+    ivec2 c = ivec2(gl_InstanceID % uTiles.x, gl_InstanceID / uTiles.x); if ((int(texelFetch(tAges, c, 0).r * 255. + .5) >> ${era} & 1) == 0) { gl_Position = vec4(2., 2., 2., 1.); return; }
+    vUv = min((vec2(c) + at) * ${TILE}. / uRes, 1.); gl_Position = vec4(vUv * 2. - 1., 0., 1.); }`;
+function tiled(era, frag, uniforms) {
+  const g = new T.InstancedBufferGeometry(); g.index = quad.index; for (const k in quad.attributes) g.setAttribute(k, quad.attributes[k]); g.instanceCount = 1;
+  const p = pass(frag, { ...uniforms, tAges: { value: null }, uTiles: { value: new T.Vector2() } }, { vertexShader: tileVert(era) }); p.s.children[0].geometry = g; return Object.assign(p, { g });
+}
 const cam0 = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 // Big pixels: each one gets the surface that covers most of it, not the one that happens to lie under its middle. So small parts
 // become clean spots and not noise. The background counts less, so that a thin mast stays. uK: fine samples along a side.
@@ -237,6 +246,7 @@ export class Engine {
     // Average color of a cell, and in alpha how much its pixels differ: that finds lines that are much thinner than a cell.
     this.sift = pass(`precision highp float; uniform sampler2D t; uniform vec2 uCell; in vec2 vUv; out vec4 o; void main(){ vec3 a = vec3(0.), lo = vec3(1.), hi = vec3(0.); for (int i = 0; i < 64; i++) { vec3 c = texture(t, vUv + ((vec2(i % 8, i / 8) + .5) / 8. - .5) * uCell).rgb; a += c / 64.; lo = min(lo, c); hi = max(hi, c); } vec3 d = hi - lo; o = vec4(a, max(d.r, max(d.g, d.b))); }`, { t: { value: null }, uCell: { value: new T.Vector2() } });
     this.most = pass(MOST, { t0: { value: null }, t1: { value: null }, t2: { value: null }, t3: { value: null }, tDepth: { value: null }, uK: { value: 2 } }, { depthTest: true, depthWrite: true, depthFunc: T.AlwaysDepth });
+    this.ages = pass(LIB + `layout(location=0) out vec4 o; void main(){ ivec2 b = ivec2(gl_FragCoord.xy) * ${TILE}; int n = 0; for (int i = 0; i < ${TILE * TILE}; i++) { ivec2 p = b + ivec2(i % ${TILE}, i / ${TILE}); if (p.x >= int(uRes.x) || p.y >= int(uRes.y)) continue; n |= 1 << (int(texelFetch(t2, p, 0).b * 255. + .5) & 7); } o = vec4(float(n) / 255.); }`, { t2: { value: null }, uRes: { value: new T.Vector2() } }); // the ages in each tile, as bits
     this.copy = pass(`precision highp float; uniform sampler2D t; in vec2 vUv; out vec4 o; void main(){ o = texture(t, vUv); }`, { t: { value: null } });
   }
   /** The shader passes of a style. They are made once and kept, because it is slow to compile them. */
@@ -244,7 +254,7 @@ export class Engine {
     const made = this.made.get(s); if (made) return made; const e = { sil: 1.6, part: .9, crease: .7, creaseCos: .8, jump: 5, ...s.edge }, u = { ...this.u, ...uniformsOf(s.uniforms), ...heatSet(s) }; let layers = null;
     if (s.ages) { // a picture in several techniques: each generation of technology is painted by the style of its time
       const own = q => { const z = { sil: 1.6, part: .9, crease: .7, creaseCos: .8, jump: 5, ...q.edge }, set = q.pixel ? this.uLow : this.u, v = { ...set }, k = q.pixel ? 1 : 0; Object.assign(v, { uSil: { value: 1 }, uPart: { value: 1 }, uCrease: { value: 1 }, uCreaseCos: { value: z.creaseCos }, uJump: { value: z.jump } }); return { z, v, low: k }; };
-      layers = Object.entries(s.ages).map(([era, q]) => { const { z, v, low } = own(q); Object.assign(v, uniformsOf(q.uniforms), heatSet(q)); return { era: +era, z, v, low, pass: pass(heatBody(q) + LIB + declare(q.uniforms) + q.paint + heatOn(q) + `layout(location=0) out vec4 o; void main(){ vec2 px = gl_FragCoord.xy; ivec2 p = ivec2(px); if ((int(texelFetch(t2, p, 0).b * 255. + .5) & 63) != ${era} || idAt(p) < .5) discard; G g = sampleG(px); E e = ${q.ownEdges ? 'E(0., 0., 0.)' : 'edges(px, g)'}; o = vec4(heat(g, paint(g, e, px), px), 1.); }`, v) }; });
+      layers = Object.entries(s.ages).map(([era, q]) => { const { z, v, low } = own(q); Object.assign(v, uniformsOf(q.uniforms), heatSet(q)); return { era: +era, z, v, low, pass: tiled(+era, heatBody(q) + LIB + declare(q.uniforms) + q.paint + heatOn(q) + `layout(location=0) out vec4 o; void main(){ vec2 px = gl_FragCoord.xy; ivec2 p = ivec2(px); if ((int(texelFetch(t2, p, 0).b * 255. + .5) & 63) != ${era} || idAt(p) < .5) discard; G g = sampleG(px); E e = ${q.ownEdges ? 'E(0., 0., 0.)' : 'edges(px, g)'}; o = vec4(heat(g, paint(g, e, px), px), 1.); }`, v) }; });
     }
     const dusk = s.night ? { uDusk: s.night.tint, uDuskA: s.night.amount, uLamp: s.night.lamp } : {}, decl = declare(s.uniforms) + declare(dusk); Object.assign(u, uniformsOf(dusk));
     const paint = pass(heatBody(s) + LIB + decl + s.paint + heatOn(s) + `layout(location=0) out vec4 o; void main(){ vec2 px = gl_FragCoord.xy; G g = sampleG(px); E e = ${s.ownEdges ? 'E(0., 0., 0.)' : 'edges(px, g)'}; vec3 c = heat(g, paint(g, e, px), px); ${s.night ? DUSK : ''} o = vec4(c, 1.); }`, u);
@@ -256,7 +266,7 @@ export class Engine {
     const all = { edge: e, paint, final, layers }; this.made.set(s, all); return all;
   }
   /** Compile what the first picture in a style needs, while the page goes on. Without this the browser stands still, on some computers for seconds. */
-  ready(s) { const p = this.passes(s); return (p.ready ??= this.basics().then(() => this.warm([p.paint, ...(p.layers || []).map(l => l.pass), p.final]))); }
+  ready(s) { const p = this.passes(s); return (p.ready ??= this.basics().then(() => this.warm([p.paint, ...(p.layers ? [this.ages, ...p.layers.map(l => l.pass)] : []), p.final]))); }
   /** Compile passes and use each one once, on a single pixel: a graphics driver does the last part of its work at the first use. One at a time, so that the page can move in between. */
   async warm(list) {
     const r = this.r, dot = (this.dot ??= new T.WebGLRenderTarget(1, 1, { depthBuffer: false })); await Promise.all(list.map(q => r.compileAsync(q.s, cam0)));
@@ -396,7 +406,8 @@ export class Engine {
       this.surfaces(low, this.fineLow); [L.t0.value, L.t1.value, L.t2.value, L.t3.value] = low.textures; L.tDepth.value = low.depthTexture; L.tAO.value = this.aoT.texture; L.uRes.value.set(low.width, low.height);
       const k = low.height / this.H; Object.assign(L.uPx, { value: 1 / (this.h / low.height) }); L.uPxW.value = u.uPxW.value * k; L.uAnchor.value.copy(u.uAnchor.value).multiplyScalar(k); for (const n of ['uPhoto', 'uAoR']) L[n].value = u[n].value; r.setRenderTarget(this.inkLow); r.setClearColor(0, 0); r.clear();
     }
-    for (const l of this.layers) { const p = l.low ? L.uPx.value : px, v = l.v; v.uSil.value = l.z.sil * p; v.uPart.value = l.z.part * p; v.uCrease.value = l.z.crease * p; r.setRenderTarget(l.low ? this.inkLow : this.ink); r.render(l.pass.s, cam0); }
+    const tiles = (from, name) => { const w = Math.ceil(from.width / TILE), h = Math.ceil(from.height / TILE); let t = this[name]; if (!t) t = this[name] = new T.WebGLRenderTarget(w, h, { depthBuffer: false, minFilter: T.NearestFilter, magFilter: T.NearestFilter }); t.setSize(w, h); this.ages.u.t2.value = from.textures[2]; this.ages.u.uRes.value.set(from.width, from.height); r.setRenderTarget(t); r.render(this.ages.s, cam0); return t; }, fine = tiles(this.gb, 'tiles'), big = low && tiles(low, 'tilesLow');
+    for (const l of this.layers) { const p = l.low ? L.uPx.value : px, v = l.v, t = l.low ? big : fine; l.pass.u.tAges.value = t.texture; l.pass.u.uTiles.value.set(t.width, t.height); l.pass.g.instanceCount = t.width * t.height; v.uSil.value = l.z.sil * p; v.uPart.value = l.z.part * p; v.uCrease.value = l.z.crease * p; r.setRenderTarget(l.low ? this.inkLow : this.ink); r.render(l.pass.s, cam0); }
     if (low) { this.lay.u.t.value = this.inkLow.texture; r.setRenderTarget(this.ink); r.render(this.lay.s, cam0); }
   }
   /** World position to css pixels of the canvas. */

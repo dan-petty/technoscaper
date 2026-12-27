@@ -92,19 +92,28 @@ export function assembly({ id, name, parts, dims }) {
  * The object must not have a parent yet.
  */
 export function pack(o) {
-  o.updateMatrixWorld(true); const { one } = o, sets = new Map(), old = [], M = new T.Matrix4();
-  o.traverse(m => {
-    if (!m.isMesh || m.isLinks) return; const { kind = 0, accent = 0, tone = .5, cast = true, eachId } = m.userData, key = `${kind},${accent},${cast}`, s = sets.get(key) || sets.set(key, { hint: { kind, accent, cast, tone: 0 }, ids: 0, list: [], back: -sets.size }).get(key);
-    const src = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone(), n = src.attributes.position.count; for (const a of Object.keys(src.attributes)) if (a !== 'position' && a !== 'normal') src.deleteAttribute(a);
-    src.setAttribute('aTone', new T.BufferAttribute(new Float32Array(n).fill(tone), 1));
-    for (let i = 0; i < (m.isInstancedMesh ? m.count : 1); i++) {
-      const g = src.clone(); if (m.isInstancedMesh) { m.getMatrixAt(i, M); g.applyMatrix4(M); if (i && eachId && !one) s.ids++; }
-      g.applyMatrix4(m.matrixWorld).setAttribute('aId', new T.BufferAttribute(new Float32Array(n).fill(one ? s.back : s.ids), 1)); s.list.push(g);
+  o.updateMatrixWorld(true); const { one } = o, sets = new Map(), old = [], M = new T.Matrix4(), N = new T.Matrix3();
+  o.traverse(m => { // first count: the numbers go straight into arrays of the right size
+    if (!m.isMesh || m.isLinks) return; const { kind = 0, accent = 0, tone = .5, cast = true, eachId } = m.userData, key = `${kind},${accent},${cast}`, s = sets.get(key) || sets.set(key, { hint: { kind, accent, cast, tone: 0 }, ids: 0, n: 0, list: [], back: -sets.size }).get(key);
+    const g = m.geometry, copies = m.isInstancedMesh ? m.count : 1, n = g.index ? g.index.count : g.attributes.position.count, first = s.ids; if (m.isInstancedMesh && eachId && !one && copies) s.ids += copies - 1;
+    s.list.push({ m, g, copies, n, tone, id: k => (one ? s.back : m.isInstancedMesh && eachId ? first + k : first) }); s.n += n * copies; if (!one || !s.ids) s.ids++; old.push(m);
+  });
+  const packed = [...sets.values()].map(s => {
+    const P = new Float32Array(s.n * 3), Q = new Float32Array(s.n * 3), tones = new Float32Array(s.n), ids = new Float32Array(s.n); let at = 0;
+    for (const { m, g, copies, n, tone, id } of s.list) {
+      const { position: p, normal: q } = g.attributes, ix = g.index?.array, A = p.array, B = q.array; if (p.isInterleavedBufferAttribute || q.isInterleavedBufferAttribute || p.itemSize !== 3) throw new Error('pack: plain positions only');
+      for (let k = 0; k < copies; k++) {
+        if (m.isInstancedMesh) { m.getMatrixAt(k, M); M.premultiply(m.matrixWorld); } else M.copy(m.matrixWorld); const e = M.elements, f = N.getNormalMatrix(M).elements; tones.fill(tone, at, at + n); ids.fill(id(k), at, at + n);
+        for (let i = 0; i < n; i++, at++) {
+          const v = 3 * (ix ? ix[i] : i), w = 3 * at, x = A[v], y = A[v + 1], z = A[v + 2], a = B[v], b = B[v + 1], c = B[v + 2]; P[w] = e[0] * x + e[4] * y + e[8] * z + e[12]; P[w + 1] = e[1] * x + e[5] * y + e[9] * z + e[13]; P[w + 2] = e[2] * x + e[6] * y + e[10] * z + e[14];
+          const r = f[0] * a + f[3] * b + f[6] * c, t = f[1] * a + f[4] * b + f[7] * c, u = f[2] * a + f[5] * b + f[8] * c, l = Math.sqrt(r * r + t * t + u * u) || 1; Q[w] = r / l; Q[w + 1] = t / l; Q[w + 2] = u / l;
+        }
+      }
     }
-    if (!one || !s.ids) s.ids++; old.push(m);
+    const g = new T.BufferGeometry(); for (const [name, a, size] of [['position', P, 3], ['normal', Q, 3], ['aTone', tones, 1], ['aId', ids, 1]]) g.setAttribute(name, new T.BufferAttribute(a, size)); return mesh(g, { ...s.hint, idSpan: s.ids });
   });
   for (const m of old) m.removeFromParent();
-  return group(o, [...sets.values()].map(s => mesh(mergeGeometries(s.list), { ...s.hint, idSpan: s.ids })));
+  return group(o, packed);
 }
 /** Middle of an object in world space: the point a callout aims at. */
 export function centre(o) { if (o.mesh?.isInstancedMesh) { const m = new T.Matrix4(); o.mesh.getMatrixAt(o.at, m); return new T.Vector3().setFromMatrixPosition(m.premultiply(o.mesh.matrixWorld)); } const b = new T.Box3().setFromObject(o); return b.isEmpty() ? o.getWorldPosition(new T.Vector3()) : b.getCenter(new T.Vector3()); }
