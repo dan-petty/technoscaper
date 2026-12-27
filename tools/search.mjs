@@ -2,13 +2,20 @@
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { catalogue } from '../src/parts/index.js'; import { slugOf } from '../src/core/search.js'; import { MAPS } from '../src/core/heat.js';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data'), json = f => JSON.parse(fs.readFileSync(path.join(root, `${f}.json`), 'utf8')), there = f => fs.existsSync(path.join(root, `${f}.json`)), row = (arg, name, ...more) => { const m = more.flat().filter(Boolean).join(' '); return m ? [arg, name, m] : [arg, name]; };
-export function lists() {
+/** Other names that people use for a thing. */
+export const ALSO = {
+  'stack:alphabet': ['Google', 'YouTube', 'Android'], 'stack:meta': ['Facebook', 'Instagram', 'WhatsApp'], 'stack:amazon': ['AWS'], 'stack:microsoft': ['Azure', 'Windows'],
+  'tech:kubernetes': ['k8s'], 'tech:large-language-model': ['LLM', 'GPT', 'ChatGPT', 'Claude', 'Gemini'], 'tech:relational-database': ['SQL', 'PostgreSQL', 'MySQL'], 'tech:containers': ['Docker'],
+  'assembly:phone': ['iPhone'], 'assembly:cray': ['Cray-1'], 'assembly:system360': ['IBM System/360'], 'assembly:ramac': ['IBM 350', 'RAMAC'],
+};
+export async function lists() {
+  const said = Object.fromEntries(await Promise.all(catalogue.map(async c => [c.id, (await import(`../src/parts/${c.id}.js`)).meta.caption]))); // a machine is often known by a name that only its text has, such as Cray-1
   const { hubs, kinds } = json('hubs'), kind = Object.fromEntries(kinds.map(k => [k.id, k.name])), land = new Intl.DisplayNames('en', { type: 'region' });
-  return [
-    { name: 'Machine', scene: 'assembly', items: catalogue.map(c => row(c.id, c.name, there(`parts/${c.id}`) ? Object.keys(json(`parts/${c.id}`).parts) : [])) },
+  const all = [
+    { name: 'Machine', scene: 'assembly', items: catalogue.map(c => row(c.id, c.name, there(`parts/${c.id}`) ? Object.keys(json(`parts/${c.id}`).parts) : [], said[c.id])) },
     { name: 'Company', scene: 'stack', items: json('companies/index').companies.map(c => row(c.id, c.name, c.ticker, c.city)) },
-    { name: 'Technology', scene: 'tech', items: fs.readdirSync(path.join(root, 'tech')).sort().flatMap(f => json(`tech/${f.slice(0, -5)}`).items.map(x => row(x.id, x.name, x.family))) },
-    { name: 'Diagram', scene: 'diagram', items: json('diagrams/index').diagrams.map(d => row(d.id, d.name)) },
+    { name: 'Technology', scene: 'tech', items: fs.readdirSync(path.join(root, 'tech')).sort().flatMap(f => json(`tech/${f.slice(0, -5)}`).items.map(x => row(x.id, x.name, x.family, x.what))) },
+    { name: 'Diagram', scene: 'diagram', items: json('diagrams/index').diagrams.map(d => row(d.id, d.name, json(`diagrams/${d.id}`).what)) },
     { name: 'Place', scene: 'section', items: json('places/index').map(p => row(p.id === 'marseille' ? '' : p.id, p.name, p.country)) },
     { name: 'Sea cable', scene: 'world', items: json('world').cables.map(c => row(`cable-${slugOf(c.name)}`, c.name, String(c.year), c.landings.map(l => l[0]))) },
     { name: 'Backbone', scene: 'world', items: json('backbones').networks.map(n => row(`net-${n.id}`, n.name, n.operator)) },
@@ -16,6 +23,7 @@ export function lists() {
     { name: 'Map', scene: 'world', items: MAPS.map(([id, name]) => row(`heat-${id}`, name, 'heat map')) },
     { name: 'Site', scene: 'world', items: hubs.map(h => row(`site-${h.id}`, h.name, h.city, h.country && land.of(h.country), kind[h.kind])) },
   ];
+  for (const [door, names] of Object.entries(ALSO)) { const [scene, arg] = door.split(':'), x = all.find(k => k.scene === scene)?.items.find(i => i[0] === arg); if (!x) throw new Error(`ALSO names ${door}, which is not there`); x[2] ??= ''; x[3] = names; } return all;
 }
 export const text = kinds => `{"kinds":[\n${kinds.map(k => `{"name":${JSON.stringify(k.name)},"scene":${JSON.stringify(k.scene)},"items":[\n${k.items.map(i => JSON.stringify(i)).join(',\n')}\n]}`).join(',\n')}\n]}\n`;
-if (process.argv[1] === fileURLToPath(import.meta.url)) { const l = lists(); fs.writeFileSync(path.join(root, 'search.json'), text(l)); console.log(l.map(k => `${k.items.length} ${k.name}`).join(', ')); }
+if (process.argv[1] === fileURLToPath(import.meta.url)) { const l = await lists(); fs.writeFileSync(path.join(root, 'search.json'), text(l)); console.log(l.map(k => `${k.items.length} ${k.name}`).join(', ')); }
