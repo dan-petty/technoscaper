@@ -1,0 +1,132 @@
+{
+ "id": "terminal",
+ "asOf": "2026-12-27",
+ "parts": {
+  "Top cover": {
+   "why": "It comes off without a wrench: four pop fasteners hold it, so a technician reaches every circuit inside.",
+   "ref": 3,
+   "fact": {
+    "text": "The manual asks owners to keep the ventilation slots clear, because the terminal can overheat when things lie on them.",
+    "ref": 2
+   }
+  },
+  "Picture tube": {
+   "why": "The picture fades at once, so the beam must paint it again many times a second. Otherwise the text would flicker.",
+   "ref": 0,
+   "fact": {
+    "text": "The screen shows 24 lines of 80 characters. At 132 characters, the basic model has memory for only 14 lines.",
+    "ref": 0
+   }
+  },
+  "Video monitor board": {
+   "why": "The beam must run evenly from side to side and from top to bottom, so special circuits shape the current in the coils.",
+   "ref": 0,
+   "fact": {
+    "text": "If the drive signal stops, the vertical circuit keeps the beam moving by itself, so the beam does not burn the phosphor.",
+    "ref": 0
+   }
+  },
+  "Monitor chassis": {
+   "why": "One stiff steel frame holds the heavy tube and the high-voltage parts, and the other units fasten to it.",
+   "ref": 4,
+   "fact": {
+    "text": "The transformer in the frame makes 12,000 volts for the tube. Technicians discharge the tube before they touch it.",
+    "ref": 3
+   }
+  },
+  "Power supply": {
+   "why": "It switches the current about 30,000 times a second. At that speed a tiny transformer is enough, and little power turns into heat.",
+   "ref": 0,
+   "fact": {
+    "text": "A selector switch at the rear sets the terminal for wall outlets of about 115 or 230 volts.",
+    "ref": 1
+   }
+  },
+  "Card frame": {
+   "why": "The board slides in along guides at the top and the bottom, so it can be replaced from the rear without opening the case.",
+   "ref": 3,
+   "fact": {
+    "text": "The later VT105 and VT125 had an expansion backplane on this frame for graphics boards.",
+    "ref": 3
+   }
+  },
+  "Terminal controller": {
+   "why": "Everything else in the terminal connects to this board. It manages the screen, the keyboard and the line to the computer.",
+   "ref": 0,
+   "fact": {
+    "text": "Its microprocessor is an Intel 8080, with 8,192 bytes of program memory and 3,072 bytes of working memory.",
+    "ref": 0
+   }
+  },
+  "Access cover": {
+   "why": "All data cables plug in here, and four captive screws hold the cover, so they do not get lost when it is taken off.",
+   "ref": 3,
+   "fact": {
+    "text": "The cable to the computer has a 25-pin connector that meets the RS-232-C standard.",
+    "ref": 2
+   }
+  },
+  "Bottom cover": {
+   "why": "It carries the metal frame and stands on rubber feet. Screens cover the openings in its floor, so air can pass.",
+   "ref": 4,
+   "fact": {
+    "text": "With the keyboard pushed under the front lip, the terminal needs a table only 51.4 cm deep.",
+    "ref": 1
+   }
+  },
+  "Keyboard cover": {
+   "why": "It hides the circuit board and leaves openings for the keys. Labels on it name the lights, such as ON LINE and LOCAL.",
+   "ref": 5,
+   "fact": {
+    "text": "Three of the seven lights have a fixed meaning. Programs on the computer can switch the other four on and off.",
+    "ref": 1
+   }
+  },
+  "Keyboard": {
+   "why": "It is a separate unit on a coiled cord, so users can place it where it suits them. One line in the cord carries data both ways.",
+   "ref": 0,
+   "fact": {
+    "text": "The key click is not mechanical. A small speaker makes it, and the user can turn it off.",
+    "ref": 0
+   }
+  }
+ },
+ "refs": [
+  {
+   "title": "VT100 Technical Manual, chapter 4: Technical description",
+   "publisher": "Digital Equipment Corporation, at VT100.net",
+   "url": "https://vt100.net/docs/vt100-tm/chapter4.html",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "VT100 Technical Manual, chapter 1: Specifications",
+   "publisher": "Digital Equipment Corporation, at VT100.net",
+   "url": "https://vt100.net/docs/vt100-tm/chapter1.html",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "VT100 Technical Manual, chapter 3: Installation and interface",
+   "publisher": "Digital Equipment Corporation, at VT100.net",
+   "url": "https://vt100.net/docs/vt100-tm/chapter3.html",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "VT100 Series Technical Manual, July 1982",
+   "publisher": "Digital Equipment Corporation, at Bitsavers",
+   "url": "https://www.bitsavers.org/pdf/dec/terminal/vt100/EK-VT100-TM-003_VT100_Technical_Manual_Jul82.pdf",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "VT100 Illustrated Parts Breakdown, 1980",
+   "publisher": "Digital Equipment Corporation, at Bitsavers",
+   "url": "https://www.bitsavers.org/pdf/dec/terminal/vt100/EK-VT100-IP-004_VT100_Illustrated_Parts_Breakdown_1980.pdf",
+   "read": "2026-12-27"
+  },
+  {
+   "title": "VT100 User Guide, chapter 1: Operator information",
+   "publisher": "Digital Equipment Corporation, at VT100.net",
+   "url": "https://vt100.net/docs/vt100-ug/chapter1.html",
+   "read": "2026-12-27"
+  }
+ ]
+}

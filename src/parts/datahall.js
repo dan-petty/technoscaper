@@ -46,6 +46,11 @@ export default k => {
   const strand = (z, dz, tone, accent) => tube([[-2.7, .06, z + dz], [-1, .06, z + dz * .8], [1, .06, z + dz], [2.3, .06, z + dz * .9]], .035, { tone, accent }, 30, 8);
   const tray = z => group(at(ladder(5.4, .4), 0, 0, z), strand(z, -.11, .2, 0), strand(z, -.02, .5, 2), strand(z, .08, .35, 0), many(g1(.02, .4, .02), [-2.2, 0, 2.2].map(x => [x, .1, z - .2]), { tone: .5 }), ...[-1.5, .3, 1.5].map(x => tube([[x - .2, .07, z + .12], [x, .09, z + .22], [x + .06, 0, z + .27], [x + .07, -.3, z + .27]], .028, { tone: .4 }, 16, 8)));
 
+  // Power distribution unit: a floor cabinet with two doors of small breakers, a meter, and a duct that takes the power cables up to the trays.
+  const pdu = group(b(1, 1.9, .8, 0, 0, 0, { tone: .7 }), b(1.02, .08, .82, 0, 0, 0, { tone: .2 }), b(1.02, .04, .82, 0, 1.9, 0, { tone: .9 }), many(g1(.46, 1.66, .02), xs.map(i => [i * .245, .14, .41]), { tone: .85 }), many(g1(.34, 1.0, .012), xs.map(i => [i * .245, .24, .424]), { tone: .15 }),
+    many(g1(.13, .035, .02), xs.flatMap(i => [-.08, .08].flatMap(d => each(12, j => [i * .245 + d, .28 + j * .078, .432]))), { tone: .9, eachId: false }), b(.24, .16, .02, -.245, 1.48, .425, { kind: KIND.screen, tone: .2 }), many(g1(.05, .05, .02), each(3, i => [.17 + i * .075, 1.54, .425]), { kind: KIND.signal, tone: .6 }), many(g1(.02, .2, .03), xs.map(i => [i * .035, 1.3, .43]), { tone: .3 }),
+    ...each(3, i => tube([[.24 + i * .09, 1.92, .1], [.24 + i * .09, 2.3, .1], [.24 + i * .09, 2.46, .3], [.24 + i * .09, 2.48, .7], [.42 + i * .05, 2.45, 1.02 + i * .07], [.72, 2.42, 1.1 + i * .07]], .032, { tone: .35, accent: 1 }, 40, 8)));
+
   // Walls: sandwich panels with cut ends.
   const H = TOP - .3, joint = { tone: .5, eachId: false };
   const back = group(at(extrude(rect(X0 - wall, 0, X1, H), wall, { tone: .88 }, [rect(1.7, .62, 3.3, 2.92)]), 0, 0, 0), b(.012, H, wall, X1 + .006, 0, 0, cut), b(X1 - X0 + wall, .012, wall, -wall / 2, H, 0, cut), many(g1(.01, H - .02, .012), each(6, i => [-3 + i * 1.2 - (i > 4 ? .1 : 0), .01, wall / 2 + .004]).filter((_, i) => i !== 4), joint),
@@ -72,6 +77,7 @@ export default k => {
     part(5, 'Cooling units', 'Pull in warm air at the top and blow cool air under the floor.', cool(0), [X0 + .5, FL, 1.4], [X0 + .5, FL + 1, 1.4], [[-5.6, 0, 0], [-5.6, 0, 7.4]]),
     part(5, 'Cooling units', 'Pull in warm air at the top and blow cool air under the floor.', cool(0), [X0 + .5, FL, -1.4], [X0 + .5, FL + 1, -1.4], [[-9.2, 0, 0], [-9.2, 0, 6.4]], false),
     part(6, 'Cable trays', 'Carry network and power cables above the racks.', group(tray(-rz)), [R0, FL + 2.35, 0], [R0, FL + 2.4, -rz], [[0, 7.1, 0], [-2.9, 7.1, 0]]),
+    part(10, 'Power distribution unit', 'Splits one strong feed into many circuits, each with its own breaker, and sends them to the racks.', pdu, [-2.55, FL, -2.3], [-2.55, FL + 1, -2.3], [[0, 0, -5.2], [2.8, 0, -5.2]]),
     part(7, 'Left wall', 'Openings near the top let warm air back to the cooling units.', left, [X0 - wall / 2, .3, 0], [X0 - wall / 2, 2.2, 0], [0, 0, 11.2]),
     part(8, 'Back wall', 'Insulated panels keep heat and dust out.', back, [0, .3, Z0 - wall / 2], [0, 2.2, Z0 - wall / 2], [10.8, 0, 0]),
     part(9, 'Roof', 'Steel beams carry the deck. One corner is cut away.', roof, [0, TOP, 0], [0, TOP + .2, 0], [[0, 3.2, 0], [5.4, 3.2, 0], [5.4, 3.2, -6.5]]),
