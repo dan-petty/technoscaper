@@ -1,0 +1,402 @@
+{
+ "id": "protect",
+ "title": "Protect yourself",
+ "asOf": "2026-12-28",
+ "icons": {
+  "cookies": "cart",
+  "fingerprint": "browser",
+  "pixel": "hospital",
+  "avast": "shield",
+  "flashlight": "gauge",
+  "adid": "badge",
+  "location": "map",
+  "auction": "scale",
+  "friends": "users",
+  "phonenumber": "key",
+  "lookalike": "user",
+  "television": "video",
+  "voice": "speaker",
+  "face": "camera",
+  "car": "car",
+  "room641a": "cable",
+  "calls": "mast"
+ },
+ "steps": [
+  {
+   "id": "cookies",
+   "name": "Block cookies of other sites",
+   "where": "browser",
+   "do": "Choose it in the settings of your browser. Safari and Firefox do it by default.",
+   "ref": 0,
+   "limit": "A site can still know you by your login or by the fingerprint of your browser.",
+   "limitRef": 2,
+   "acts": {
+    "cookies": {
+     "does": "stops",
+     "why": "Without its cookie, the ad company does not get the same number on each site."
+    },
+    "auction": {
+     "does": "helps",
+     "why": "The request has no number from a cookie. The rest stays."
+    },
+    "pixel": {
+     "does": "helps",
+     "why": "The pixel still loads, but brings no cookie along."
+    }
+   }
+  },
+  {
+   "id": "blocker",
+   "name": "Use a tracker blocker",
+   "where": "browser",
+   "do": "Add a blocker that is well tested to your browser. It does not load what trackers put on a page.",
+   "ref": 1,
+   "limit": "A blocker does not catch everything, and it sees every page that you visit. So choose it with care.",
+   "limitRef": 1,
+   "acts": {
+    "cookies": {
+     "does": "stops",
+     "why": "The banner is never loaded, so there is no cookie."
+    },
+    "fingerprint": {
+     "does": "helps",
+     "why": "Most scripts that take a fingerprint do not load."
+    },
+    "pixel": {
+     "does": "helps",
+     "why": "The pixel does not load. The list of buyers still goes out."
+    },
+    "auction": {
+     "does": "helps",
+     "why": "Many auctions on websites never start. Apps still have them."
+    }
+   }
+  },
+  {
+   "id": "gpc",
+   "name": "Say no to the sale of your data",
+   "where": "browser",
+   "do": "Switch on the Global Privacy Control. Firefox, Brave and DuckDuckGo have it. For other browsers there are extensions.",
+   "ref": 3,
+   "limit": "It is a request. In California, businesses under the privacy law must obey it. Elsewhere it depends on the law.",
+   "limitRef": 3,
+   "acts": {
+    "cookies": {
+     "does": "helps",
+     "why": "Where the law applies, the list of visits may not be sold."
+    },
+    "auction": {
+     "does": "helps",
+     "why": "Where the law applies, your data may not be sold."
+    }
+   }
+  },
+  {
+   "id": "vpn",
+   "name": "Hide your address with a VPN",
+   "where": "browser",
+   "do": "A VPN sends your traffic through its own computers. Sites then see the address of the VPN, not yours.",
+   "ref": 8,
+   "limit": "The VPN company can see where you go. Cookies, pixels, GPS and fingerprints work as before.",
+   "limitRef": 8,
+   "acts": {
+    "auction": {
+     "does": "helps",
+     "why": "The request has the address and the place of the VPN."
+    }
+   }
+  },
+  {
+   "id": "adid",
+   "name": "Take away the number for ads",
+   "where": "phone",
+   "do": "On Android 12 or later, delete the advertising ID in the settings. On an iPhone, forbid apps to ask to track you.",
+   "ref": 4,
+   "limit": "One company with several apps can still join what you do in its own apps.",
+   "limitRef": 5,
+   "acts": {
+    "adid": {
+     "does": "stops",
+     "why": "Without the number, the shop and the game do not look like one person."
+    },
+    "location": {
+     "does": "helps",
+     "why": "The places have no number for ads that joins them."
+    },
+    "auction": {
+     "does": "helps",
+     "why": "An app has no number for ads to put into the request."
+    },
+    "pixel": {
+     "does": "helps",
+     "why": "The number for ads is missing in the list of buyers. Mail and phone number are still there."
+    }
+   }
+  },
+  {
+   "id": "place",
+   "name": "Give your place to few apps",
+   "where": "phone",
+   "do": "Allow it only while you use the app. For the weather, a rough place is enough.",
+   "ref": 6,
+   "limit": "The phone company still knows roughly where the phone is, because the phone must reach a mast.",
+   "limitRef": 7,
+   "acts": {
+    "flashlight": {
+     "does": "helps",
+     "why": "The app does not get the place. It still gets the number of the phone."
+    },
+    "location": {
+     "does": "helps",
+     "why": "Fewer apps have a place to pass on."
+    },
+    "auction": {
+     "does": "helps",
+     "why": "The request has only a rough place."
+    }
+   }
+  },
+  {
+   "id": "apps",
+   "name": "Remove what you do not need",
+   "where": "phone",
+   "do": "Delete apps and browser extensions that you do not use, or that want more than they need.",
+   "ref": 1,
+   "limit": "Data that has already left your phone stays where it is.",
+   "limitRef": 1,
+   "acts": {
+    "flashlight": {
+     "does": "stops",
+     "why": "A phone has its own switch for the light. No app is necessary."
+    },
+    "location": {
+     "does": "helps",
+     "why": "Fewer apps carry a hidden building block."
+    },
+    "avast": {
+     "does": "stops",
+     "why": "What is not installed cannot write down your visits."
+    }
+   }
+  },
+  {
+   "id": "mail",
+   "name": "A new mail address for each service",
+   "where": "names",
+   "do": "Some mail services make a random address for each site and send its mail on to you. Apple calls this Hide My Email.",
+   "ref": 9,
+   "limit": "It does not help when the site also has your phone number or your name.",
+   "limitRef": 9,
+   "acts": {
+    "lookalike": {
+     "does": "helps",
+     "why": "The address on the list fits no profile of the ad platform."
+    },
+    "pixel": {
+     "does": "helps",
+     "why": "The address on the list fits no profile. The phone number can still fit."
+    },
+    "phonenumber": {
+     "does": "helps",
+     "why": "An advertiser has another address of yours, so the lists do not match."
+    }
+   }
+  },
+  {
+   "id": "login",
+   "name": "Secure the login without a phone number",
+   "where": "names",
+   "do": "Use an app that makes codes, or a security key. Both are also safer than a code by text message.",
+   "ref": 10,
+   "limit": "Some services accept only a phone number. Even that is better than no second check.",
+   "limitRef": 10,
+   "acts": {
+    "phonenumber": {
+     "does": "stops",
+     "why": "A number that the service does not have cannot go to advertisers."
+    }
+   }
+  },
+  {
+   "id": "tv",
+   "name": "Switch off the eyes of the TV",
+   "where": "things",
+   "do": "Look in the settings for automatic content recognition, or ACR. Each maker has another name for it.",
+   "ref": 11,
+   "limit": "Streaming apps on the TV still know what you watch in them.",
+   "limitRef": 11,
+   "acts": {
+    "television": {
+     "does": "stops",
+     "why": "The TV no longer compares its screen with known films."
+    }
+   }
+  },
+  {
+   "id": "voice",
+   "name": "Delete what you said",
+   "where": "things",
+   "do": "Set the speaker so that it deletes recordings by itself, and forbid that people listen to them.",
+   "ref": 12,
+   "limit": "You must trust the maker that all copies are gone. In the story of 2023, they were not.",
+   "limitRef": 12,
+   "acts": {
+    "voice": {
+     "does": "helps",
+     "why": "There is less to keep, if the company does what it says."
+    }
+   }
+  },
+  {
+   "id": "car",
+   "name": "Ask your car what it tells",
+   "where": "things",
+   "do": "Look in the app and the screen of the car for the sharing of data, and switch it off. You can also ask the maker for your data.",
+   "ref": 13,
+   "limit": "Not every car lets you choose, and the names of the settings differ.",
+   "limitRef": 13,
+   "acts": {
+    "car": {
+     "does": "helps",
+     "why": "Without the feature for driving habits, less goes to the agencies."
+    }
+   }
+  },
+  {
+   "id": "e2e",
+   "name": "Encrypt from end to end",
+   "where": "state",
+   "do": "Use a messenger with end-to-end encryption, such as Signal or WhatsApp, also for calls.",
+   "ref": 14,
+   "limit": "It hides the words, not the fact that you talk: with whom and when can still be seen.",
+   "limitRef": 14,
+   "acts": {
+    "room641a": {
+     "does": "helps",
+     "why": "A copy of the message is of little use. Who sends and who receives can still be seen."
+    },
+    "calls": {
+     "does": "helps",
+     "why": "The call is not on the list of the telephone company. The messenger service can still see it."
+    }
+   }
+  }
+ ],
+ "open": [
+  {
+   "id": "friends",
+   "why": "A friend took the quiz, not you. Only the platform can close this door."
+  },
+  {
+   "id": "face",
+   "why": "You cannot leave your face at home. Only the store, or a law, can switch the cameras off."
+  }
+ ],
+ "refs": [
+  {
+   "title": "HTTP cookie",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/HTTP_cookie",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "How Websites and Apps Collect and Use Your Information",
+   "publisher": "Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/articles/how-websites-and-apps-collect-and-use-your-information",
+   "licence": "Public domain (US government)",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "What Is Fingerprinting?",
+   "publisher": "Electronic Frontier Foundation",
+   "url": "https://ssd.eff.org/module/what-fingerprinting",
+   "licence": "Link only",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Global Privacy Control (GPC)",
+   "publisher": "California Department of Justice",
+   "url": "https://oag.ca.gov/privacy/ccpa/gpc",
+   "licence": "Link only",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "How to Disable Ad ID Tracking on iOS and Android",
+   "publisher": "Electronic Frontier Foundation",
+   "url": "https://www.eff.org/deeplinks/2022/05/how-disable-ad-id-tracking-ios-and-android-and-why-you-should-do-it-now",
+   "licence": "Link only",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "If an app asks to track your activity",
+   "publisher": "Apple",
+   "url": "https://support.apple.com/en-us/102420",
+   "licence": "Link only",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Turn Location Services and GPS on or off",
+   "publisher": "Apple",
+   "url": "https://support.apple.com/en-us/102647",
+   "licence": "Link only",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Mobile Phones: Location Tracking",
+   "publisher": "Electronic Frontier Foundation",
+   "url": "https://ssd.eff.org/module/mobile-phones-location-tracking",
+   "licence": "Link only",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Choosing the VPN That’s Right for You",
+   "publisher": "Electronic Frontier Foundation",
+   "url": "https://ssd.eff.org/module/choosing-vpn-thats-right-you",
+   "licence": "Link only",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Hide My Email",
+   "publisher": "Apple",
+   "url": "https://support.apple.com/en-us/105078",
+   "licence": "Link only",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Use Two-Factor Authentication To Protect Your Accounts",
+   "publisher": "Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts",
+   "licence": "Public domain (US government)",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "How to Turn Off Smart TV Snooping Features",
+   "publisher": "Consumer Reports",
+   "url": "https://www.consumerreports.org/electronics/privacy/how-to-turn-off-smart-tv-snooping-features-a4840102036/",
+   "licence": "Link only",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "How To Secure Your Voice Assistant and Protect Your Privacy",
+   "publisher": "Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/articles/how-secure-your-voice-assistant-protect-your-privacy",
+   "licence": "Public domain (US government)",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "How to Figure Out What Your Car Knows About You",
+   "publisher": "Electronic Frontier Foundation",
+   "url": "https://www.eff.org/deeplinks/2024/03/how-figure-out-what-your-car-knows-about-you-and-opt-out-sharing-when-you-can",
+   "licence": "Link only",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Communicating With Others",
+   "publisher": "Electronic Frontier Foundation",
+   "url": "https://ssd.eff.org/module/communicating-others",
+   "licence": "Link only",
+   "read": "2026-12-28"
+  }
+ ]
+}
