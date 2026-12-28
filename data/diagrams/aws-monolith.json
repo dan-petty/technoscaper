@@ -30,6 +30,7 @@
   "  backup -->|restore| tmp",
   "  cmp -->|difference| alarm[SNS alarm]"
  ],
+ "plan": {"direction":"TB","main":["replay","alarm"],"near":1,"short":["past","replay"],"of":"1d8d81b6"},
  "draw": { "users": "users", "front": "api", "rec": "camera", "old": "server", "olddb": "database", "log": "catalog", "backup": "safe", "flow": "scheduler", "queue": "queue", "new": "function", "tmp": "database", "cmp": "scale", "alarm": "bell" },
  "notes": {
   "users": { "text": "They get every answer from the old application. They do not notice that a test runs.", "ref": 0 },

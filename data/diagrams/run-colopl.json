@@ -27,6 +27,7 @@
   "  director -->|need a server| alloc",
   "  games@{ shape: procs }"
  ],
+ "plan": {"direction":"TB","main":["match","game"],"near":1,"late":true,"short":["match","game"],"of":"0bb9a1bf"},
  "draw": {"player": "phone", "api": "api", "userdata": "database", "front": "gateway", "tickets": "cache", "mmf": "puzzle", "backend": "gear", "director": "controller", "alloc": "balancer", "games": "game", "auto": "scale"},
  "notes": {
   "player": {"text": "The game on the device of a player. It calls the API servers, and it connects directly to a game server to play.", "ref": 0},

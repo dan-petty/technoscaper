@@ -33,6 +33,7 @@
   "  app2 --> cache",
   "  app2 -.->|metrics, logs| monitor"
  ],
+ "plan": {"direction":"TB","main":["lb"],"near":0,"short":["net","app"],"of":"fa0d96b4"},
  "draw": { "edge": "globe", "waf": "wall", "files": "bucket", "lb": "balancer", "app1": "server", "app2": "server", "db": "database", "standby": "database", "cache": "cache", "monitor": "gauge" },
  "notes": {
   "user": { "text": "A person with a browser or an app. The connection ends at the Front Door location closest to that person.", "ref": 2 },

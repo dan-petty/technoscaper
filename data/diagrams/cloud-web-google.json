@@ -32,6 +32,7 @@
   "  app2 --> cache",
   "  app2 -.->|metrics| monitor"
  ],
+ "plan": {"direction":"TB","main":["user","lb"],"near":2,"short":["net"],"of":"9b13ac02"},
  "draw": { "edge": "globe", "waf": "wall", "files": "bucket", "lb": "balancer", "app1": "server", "app2": "server", "db": "database", "standby": "database", "cache": "cache", "monitor": "gauge" },
  "notes": {
   "user": { "text": "A person with a browser or an app. The request arrives at the edge of the Google network, as close to the person as possible.", "ref": 2 },

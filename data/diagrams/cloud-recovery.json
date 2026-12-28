@@ -28,6 +28,7 @@
   "  db -.->|live copy| rep3",
   "  db -.->|live copy| rep4"
  ],
+ "plan": {"direction":"TB","main":["user","srv","main"],"near":2,"late":true,"of":"28224c16"},
  "draw": {"bak": "bucket", "build": "server", "off": "off", "few": "server", "full": "rack", "srv": "server", "user": "users"},
  "notes": {
   "user": {"text": "They use the main region. Only the fourth plan also sends them to the second region on a normal day.", "ref": 1},

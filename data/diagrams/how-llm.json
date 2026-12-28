@@ -21,6 +21,7 @@
   "  end",
   "  ffn -->|last layer| prob"
  ],
+ "plan": {"direction":"LR","main":["model"],"near":3,"late":true,"short":["in"],"of":"aa5b9bbf"},
  "draw": {"prompt": "chat", "split": "puzzle", "emb": "table", "att": "lens", "ffn": "model", "kv": "gpu", "prob": "chart", "pick": "decision", "word": "document"},
  "notes": {
   "in": { "text": "A model calculates with numbers. So the text must become numbers first.", "ref": 0 },

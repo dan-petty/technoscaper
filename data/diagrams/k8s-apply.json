@@ -26,6 +26,7 @@
   "  watch -.->|3 new Pod| sched",
   "  watch -.->|4 Pod has a node| kubelet"
  ],
+ "plan": {"direction":"TB","main":["you","access"],"near":0,"of":"4343796b"},
  "draw": {"access": "lock", "admit": "shield", "etcd": "etcd", "watch": "queue", "dc": "controller", "rc": "controller", "sched": "scheduler", "rs": "document", "pod": "document", "bind": "link", "kubelet": "kubelet", "runtime": "gear", "app": "container"},
  "notes": {
   "you": { "text": "You describe the wanted result in a file, for example three copies of a program. You do not describe the steps.", "ref": 0 },

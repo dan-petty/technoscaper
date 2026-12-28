@@ -34,6 +34,7 @@
   "  regional@{ shape: procs }",
   "  tail@{ shape: procs }"
  ],
+ "plan": {"direction":"TB","main":["backend","tools"],"near":0,"of":"7009cd9b"},
  "draw": {"app": "module", "col": "funnel", "metrics": "gauge", "logs": "document", "global": "globe", "regional": "balancer", "tail": "decision", "store": "bucket", "queue": "queue", "back": "loop", "backend": "database", "tools": "chart"},
  "notes": {
   "work": {"text": "A container, a function or a process. Each one has its own collector, so the application needs no address of a far system.", "ref": 0},

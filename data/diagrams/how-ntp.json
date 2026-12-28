@@ -32,6 +32,7 @@
   "  sat -->|radio| gm[PTP main clock]",
   "  gm -->|PTP| robot[Machine in a factory]"
  ],
+ "plan": {"direction":"LR","main":["s0","s1","s2","you"],"near":0,"short":["s0"],"of":"8dc53b21"},
  "draw": {"cs": "gauge", "sat": "satellite", "p1": "server", "p2": "server", "a": "server", "b": "server", "bad": "warning", "ntp": "computer", "clock": "clock", "gm": "watch", "robot": "robot"},
  "notes": {
   "s0": { "text": "They are called reference clocks. The servers of the first level take their time from them.", "ref": 0 },

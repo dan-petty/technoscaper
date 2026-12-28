@@ -38,6 +38,7 @@
   "  pods --> disk",
   "  job -->|copy| bucket"
  ],
+ "plan": {"direction":"LR","late":true,"short":["api","parts"],"of":"30963b18"},
  "draw": {"crd": "extension", "cr": "document", "watch": "lens", "loop": "controller", "sts": "pods", "svc": "fanout", "job": "clock", "pods": "database", "disk": "volume", "bucket": "bucket"},
  "notes": {
   "dev": {"text": "Writes one short object, for example: a database with 3 copies and a backup each night.", "ref": 0},

@@ -25,6 +25,7 @@
   "  cplug -->|create, attach| sapi",
   "  nplug -->|format, mount| disk"
  ],
+ "plan": {"direction":"LR","main":["node","disk","api","store"],"near":0,"short":["store"],"of":"5ed55da4"},
  "draw": {"pod": "pod", "kubelet": "kubelet", "nplug": "extension", "cplug": "extension", "pvc": "claim", "sc": "catalog", "pv": "volume", "sapi": "api", "disk": "drive", "snap": "camera"},
  "notes": {
   "node": { "text": "The machine that runs the Pod. The disk must be connected here before the Pod can start.", "ref": 0 },

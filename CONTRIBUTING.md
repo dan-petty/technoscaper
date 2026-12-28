@@ -58,6 +58,8 @@ Some files are made from others. Write them again after a change of the data or 
 for t in companies sources ways preload search; do node "tools/$t.mjs"; done
 ```
 
+If you added a diagram or changed its text, also run `node tools/plans.mjs`. It finds the best way to draw it. This takes up to a minute for one diagram.
+
 Run the tests:
 
 ```sh

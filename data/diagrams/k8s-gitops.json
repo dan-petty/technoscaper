@@ -30,6 +30,7 @@
   "  sec -->|write Secret| api",
   "  sec -->|read| vault"
  ],
+ "plan": {"direction":"TB","main":["dev","code"],"near":1,"short":["stores"],"of":"8bb5bf83"},
  "draw": {"code": "branch", "ci": "gear", "config": "branch", "registry": "layers", "ctl": "loop", "reader": "lens", "api": "apiserver", "pods": "pods", "sec": "key", "vault": "safe"},
  "notes": {
   "dev": {"text": "Changes code or configuration only through Git. The history shows who changed what, and when.", "ref": 2},

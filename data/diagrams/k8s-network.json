@@ -20,6 +20,7 @@
   "  net --> filter",
   "  plugin -.->|watches| netpol[NetworkPolicy]"
  ],
+ "plan": {"direction":"LR","main":["node2","netpol"],"near":0,"of":"63bba6c7"},
  "draw": {"slices": "document", "netpol": "shield", "web": "pod", "rules": "fanout", "proxy": "router", "net": "hub", "dns": "dns", "filter": "wall", "plugin": "extension", "shop": "pod"},
  "notes": {
   "slices": { "text": "An object in the API server. It lists the addresses of the Pods behind a Service, with the state of each one.", "ref": 0 },

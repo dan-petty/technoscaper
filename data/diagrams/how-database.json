@@ -28,6 +28,7 @@
   "  wal -.->|replay| redo",
   "  redo -.-> data"
  ],
+ "plan": {"direction":"LR","main":["mem","later","disk"],"near":0,"short":["later","disk"],"of":"33fd2601"},
  "draw": {"app": "card", "worker": "server", "pages": "table", "buf": "chip", "ckpt": "clock", "redo": "wrench", "wal": "document", "data": "drive"},
  "notes": {
   "client": { "text": "It groups its steps into one transaction: all of them happen, or none.", "ref": 0 },

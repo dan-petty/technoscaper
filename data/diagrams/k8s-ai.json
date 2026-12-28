@@ -35,6 +35,7 @@
   "  srv -->|load weights| store",
   "  train -->|save weights| store"
  ],
+ "plan": {"direction":"LR","main":["ctl","nodes","store"],"near":1,"short":["path"],"of":"de55f40b"},
  "draw": {"app": "chat", "eng": "user", "gw": "gateway", "epp": "balancer", "kserve": "controller", "kueue": "queue", "srv": "model", "train": "gear", "gpus": "chip", "store": "bucket"},
  "notes": {
   "app": {"text": "Sends a prompt and gets the answer in small pieces. Many model servers accept the same request format as the OpenAI API.", "ref": 0},

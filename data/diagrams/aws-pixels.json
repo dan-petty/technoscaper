@@ -27,6 +27,7 @@
   "  builds[S3 bucket] -->|game files| fresh",
   "  game -->|video, sound| screen[Screen of the player]"
  ],
+ "plan": {"direction":"LR","main":["api","desk"],"near":2,"of":"e685fe06"},
  "draw": { "player": "user", "screen": "browser", "api": "gateway", "line": "queue", "find": "function", "list": "table", "look": "function", "scaler": "scale", "fresh": "server", "signal": "switch", "game": "chip", "builds": "bucket" },
  "notes": {
   "player": { "text": "A person with a phone or an old laptop. The browser on it sends requests, keys, clicks and touches.", "ref": 1 },

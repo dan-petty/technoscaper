@@ -30,6 +30,7 @@
   "  srv -->|new Pods| sched",
   "  srv@{ shape: procs }"
  ],
+ "plan": {"direction":"LR","main":["data"],"near":0,"short":["training","data","serving","pool"],"of":"f9d81984"},
  "draw": {"tapi": "api", "kueue": "queue", "train": "gear", "gw": "gateway", "srv": "model", "keda": "scale", "prom": "gauge", "sched": "scheduler", "hami": "puzzle", "cards": "chip", "fluid": "cache", "store": "bucket", "reg": "catalog"},
  "notes": {
   "training": {"text": "Long jobs that need many cards at once. They wait in a queue until the capacity is there.", "ref": 0},

@@ -30,6 +30,7 @@
   "  pres -->|online or not| api",
   "  car@{ shape: procs }"
  ],
+ "plan": {"direction":"TB","main":["car"],"near":0,"short":["app","ways"],"of":"8073a988"},
  "draw": { "phone":"phone","api":"api","state":"database","cmd":"decision","answers":"queue","pres":"function","delay":"clock","sms":"chat","broker":"mail","car":"car" },
  "notes": {
   "phone": { "text":"The app of the driver. It keeps one encrypted connection open, a secure WebSocket. Commands go out on it, and news about the car comes in.","ref":0 },

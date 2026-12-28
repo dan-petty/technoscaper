@@ -28,6 +28,7 @@
   "  igw --> net[Internet]",
   "  fw@{ shape: procs }"
  ],
+ "plan": {"direction":"TB","main":["tgw","check"],"near":2,"short":["spokes"],"of":"f1af2159"},
  "draw": { "web": "server", "pay": "server", "tgw": "hub", "ep": "plug", "lb": "balancer", "fw": "wall", "nat": "router", "zone2": "layers", "igw": "gateway", "net": "globe" },
  "notes": {
   "spokes": { "text": "Each application lives in its own private network, a virtual private cloud (VPC). None of them has its own way to the internet.", "ref": 0 },

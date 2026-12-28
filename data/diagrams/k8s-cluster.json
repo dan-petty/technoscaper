@@ -23,6 +23,7 @@
   "  kubelet -.->|watch, report| api",
   "  proxy -.->|watch| api"
  ],
+ "plan": {"direction":"TB","main":["node","plane","cloud"],"near":1,"short":["plane"],"of":"65bc94ca"},
  "draw": {"api": "apiserver", "kubelet": "kubelet", "runtime": "gear", "pods": "pods", "proxy": "router", "rules": "fanout", "sched": "scheduler", "ctrl": "controller", "ccm": "controller", "cloud": "cloud", "etcd": "etcd"},
  "notes": {
   "admin": { "text": "A person or a script. kubectl sends each command to the API server over HTTPS, never directly to a node.", "ref": 1 },
