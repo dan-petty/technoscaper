@@ -1,0 +1,58 @@
+{
+ "id": "net-flood",
+ "name": "A flood of half-open connections",
+ "group": "trouble",
+ "asOf": "2026-12-28",
+ "what": "To open a TCP connection, a server must remember the caller for a moment. An attacker calls again and again and never answers. The list of the server is soon full, and real visitors find no free place.",
+ "text": [
+  "flowchart LR",
+  "  subgraph out [The Internet]",
+  "    bot[Attacker]",
+  "    user[Visitor]",
+  "    none[False addresses]",
+  "  end",
+  "  subgraph srv [Server]",
+  "    tcp[TCP]",
+  "    list[Waiting list]",
+  "    app[Web program]",
+  "    ck[SYN cookie]",
+  "  end",
+  "  bot -->|SYN, false sender| tcp",
+  "  user -->|SYN| tcp",
+  "  tcp -->|SYN and ACK| none",
+  "  tcp -->|half open| list",
+  "  list -->|when it is complete| app",
+  "  ck -.->|needs no list| tcp"
+ ],
+ "draw": {"bot": "robot", "user": "user", "none": "off", "tcp": "gateway", "list": "queue", "app": "browser", "ck": "key"},
+ "notes": {
+  "out": {"text": "Anyone can send a first packet.", "ref": 0},
+  "bot": {"text": "It needs only small packets and no fast line. It aims at the list, not at the cable.", "ref": 0},
+  "user": {"text": "A real person who wants to open the page.", "ref": 0},
+  "none": {"text": "The senders in the packets are false. Nobody there answers.", "ref": 0},
+  "srv": {"text": "It has enough power and enough memory. Only one list is full.", "ref": 0},
+  "tcp": {"text": "The part of the system that opens connections.", "ref": 0},
+  "list": {"text": "Places for connections that wait for the last packet. The system limits their number to protect its memory.", "ref": 0},
+  "app": {"text": "It hears nothing of all this. It gets only complete connections.", "ref": 0},
+  "ck": {"text": "The server puts the facts into the number of its answer, and remembers nothing.", "ref": 0}
+ },
+ "doors": {"tcp": "diagram:how-tcp", "user": "diagram:you", "app": "diagram:how-tls"},
+ "how": [
+  {"text": "Normally a connection opens in three steps: SYN, SYN and ACK, ACK. After the first step, the server reserves a place.", "ref": 0, "on": ["user", "user>tcp", "tcp", "tcp>list", "list"]},
+  {"text": "The attacker sends many first packets with false senders.", "ref": 0, "on": ["bot", "bot>tcp", "tcp"]},
+  {"text": "The server answers each one and waits. No third packet ever comes.", "ref": 0, "on": ["tcp", "tcp>none", "none", "tcp>list", "list"]},
+  {"text": "The list is full. The server ignores new visitors or drops old places.", "ref": 0, "on": ["list", "user", "user>tcp"]},
+  {"text": "With SYN cookies, the server reserves no place. It hides the facts in the sequence number of its answer.", "ref": 0, "on": ["ck", "ck>tcp", "tcp"]},
+  {"text": "A real visitor sends this number back, plus one. The server reads the facts from it and opens the connection.", "ref": 0, "on": ["user", "user>tcp", "tcp", "ck", "list>app", "app"]}
+ ],
+ "quirks": [
+  {"text": "The list used to be short: half a dozen to several dozen places. A place could stay taken for 75 seconds. So a few dozen packets each minute could be enough to block a server.", "ref": 0},
+  {"text": "The attack became widely known in 1996. Today there are many defenses, from filters for false senders to SYN cookies.", "ref": 1}
+ ],
+ "see": ["how-tcp", "how-tls", "net-queue"],
+ "tech": ["tcp-ip", "firewall"],
+ "refs": [
+  {"title": "RFC 4987: TCP SYN Flooding Attacks and Common Mitigations", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc4987", "read": "2026-12-28"},
+  {"title": "SYN flood", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/SYN_flood", "licence": "CC BY-SA 4.0", "read": "2026-12-28"}
+ ]
+}

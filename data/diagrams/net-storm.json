@@ -1,0 +1,63 @@
+{
+ "id": "net-storm",
+ "name": "A broadcast storm",
+ "group": "trouble",
+ "asOf": "2026-12-28",
+ "what": "Someone connects three switches in a ring. One question to all machines then goes around forever, and each turn makes more copies. The network has no room left for anything else.",
+ "text": [
+  "flowchart LR",
+  "  subgraph start [Your desk]",
+  "    pc[Your computer]",
+  "  end",
+  "  subgraph ring [Switches in a ring]",
+  "    s1[Switch 1] -->|copy| s2[Switch 2]",
+  "    s2 -->|copy| s3[Switch 3]",
+  "    s3 -->|copy again| s1",
+  "  end",
+  "  subgraph desk [Other machines]",
+  "    prn[Other computer]",
+  "    srv[Server]",
+  "  end",
+  "  subgraph cure [The cure]",
+  "    tree[Spanning tree]",
+  "  end",
+  "  pc -->|question to all| s1",
+  "  s2 --> srv",
+  "  s3 --> prn",
+  "  tree -.->|blocks one line| s3"
+ ],
+ "draw": {"s1": "switch", "s2": "switch", "s3": "switch", "pc": "computer", "prn": "computer", "srv": "rack", "tree": "branch"},
+ "notes": {
+  "start": {"text": "One normal question is enough to start it.", "ref": 0},
+  "ring": {"text": "A ring looks like a good idea: if one line breaks, there is another way.", "ref": 1},
+  "s1": {"text": "It sends a question to all out on each line, except the one where it came in.", "ref": 0},
+  "s2": {"text": "It does the same with each copy.", "ref": 0},
+  "s3": {"text": "Its copy arrives at switch 1 again, and the next turn starts.", "ref": 0},
+  "desk": {"text": "Each machine receives each copy.", "ref": 0},
+  "pc": {"text": "It asks a normal question to all, for example who has a certain address.", "ref": 0},
+  "prn": {"text": "It must look at each copy, although none is for it.", "ref": 0},
+  "srv": {"text": "It works well but cannot be reached, because the lines are full.", "ref": 0},
+  "cure": {"text": "A protocol that lets the switches use a ring without a loop.", "ref": 1},
+  "tree": {"text": "The switches agree on one of them as the root. Each keeps its best way to the root and blocks the other lines.", "ref": 1}
+ },
+ "doors": {"s1": "tech:network-switch", "s2": "assembly:switch", "s3": "tech:network-switch", "pc": "assembly:towerpc", "srv": "assembly:rack"},
+ "how": [
+  {"text": "Your computer sends a question to all machines, a broadcast. This is normal and happens often.", "ref": 0, "on": ["pc", "pc>s1", "s1"]},
+  {"text": "Switch 1 passes it on to switch 2, and switch 2 passes it on to switch 3.", "ref": 0, "on": ["s1", "s1>s2", "s2", "s2>s3", "s3", "s2>srv", "s3>prn"]},
+  {"text": "Switch 3 sends it to switch 1 again. The switches do not know that they have seen it before.", "ref": 0, "on": ["s3", "s3>s1", "s1"]},
+  {"text": "An IP packet has a counter that ends each loop. The header of Ethernet has none, so the copies can go around forever.", "ref": 0, "on": ["s1>s2", "s2>s3", "s3>s1"]},
+  {"text": "New questions join the old ones. In the end the copies fill the lines, and normal traffic has no room.", "ref": 0, "on": ["ring", "desk"]},
+  {"text": "With the Spanning Tree Protocol, the switches find the ring and block one line. If another line breaks, they open it again.", "ref": 1, "on": ["tree", "tree>s3", "s3"]}
+ ],
+ "quirks": [
+  {"text": "Radia Perlman invented the spanning tree at Digital Equipment Corporation. Later she helped to describe TRILL, which was planned from the start to limit the harm of a loop.", "ref": 2},
+  {"text": "Many switches can also limit the damage: above a set rate, they stop passing broadcasts on. The ring is still there, but you can reach the switch to repair it.", "ref": 0}
+ ],
+ "see": ["net-loop", "net-address", "how-tcp"],
+ "tech": ["network-switch", "ethernet"],
+ "refs": [
+  {"title": "Broadcast storm", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Broadcast_storm", "licence": "CC BY-SA 4.0", "read": "2026-12-28"},
+  {"title": "Spanning Tree Protocol", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Spanning_Tree_Protocol", "licence": "CC BY-SA 4.0", "read": "2026-12-28"},
+  {"title": "RFC 5556: TRILL: Problem and Applicability Statement", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc5556", "read": "2026-12-28"}
+ ]
+}

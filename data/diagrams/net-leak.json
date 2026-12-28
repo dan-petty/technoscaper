@@ -1,0 +1,60 @@
+{
+ "id": "net-leak",
+ "name": "A route leak",
+ "group": "trouble",
+ "asOf": "2026-12-28",
+ "what": "A small company has two providers for safety. By mistake, it tells the second one everything it heard from the first. Suddenly the traffic of a large provider runs through the small line of the company. The AS numbers are examples.",
+ "text": [
+  "flowchart LR",
+  "  subgraph west [Provider 1, AS 64496]",
+  "    p1[Router]",
+  "  end",
+  "  subgraph small [Small company, AS 64500]",
+  "    c[Border router] ",
+  "    line[Small line]",
+  "  end",
+  "  subgraph east [Provider 2, AS 64497]",
+  "    p2[Router]",
+  "    rule[Filter]",
+  "  end",
+  "  site[Video site] -->|I have this block| p1",
+  "  p1 -->|normal news| c",
+  "  p1 -->|direct way| p2",
+  "  c --> line",
+  "  line -->|the leak| p2",
+  "  p2 --> users[Users]",
+  "  rule -.->|should stop it| p2"
+ ],
+ "draw": {"p1": "router", "c": "router", "line": "cable", "p2": "router", "rule": "funnel", "site": "video", "users": "users"},
+ "notes": {
+  "west": {"text": "It sells the company a way to the Internet.", "ref": 1},
+  "p1": {"text": "It tells the company which addresses it can reach. This news is for the company only.", "ref": 1},
+  "small": {"text": "It is a customer of both providers. It should announce only its own addresses.", "ref": 1},
+  "c": {"text": "One missing rule, and it passes on all that it hears.", "ref": 1},
+  "line": {"text": "It is made for one company, not for the traffic between two large networks.", "ref": 1},
+  "east": {"text": "It hears of the same site in two ways: direct, and through its customer.", "ref": 1},
+  "p2": {"text": "Many providers prefer the way through a customer over the way through a partner.", "ref": 1},
+  "rule": {"text": "A list of the addresses that this customer may announce.", "ref": 1},
+  "site": {"text": "The owner of the addresses. It did nothing wrong.", "ref": 0},
+  "users": {"text": "Their videos are slow or do not start.", "ref": 1}
+ },
+ "doors": {"p1": "tech:bgp", "p2": "tech:router", "c": "tech:bgp", "site": "diagram:how-bgp"},
+ "how": [
+  {"text": "The video site announces its addresses. Provider 1 tells its customer, the small company. All is normal.", "ref": 0, "on": ["site", "site>p1", "p1", "p1>c", "c"]},
+  {"text": "The company passes the news on to provider 2. That goes beyond its purpose, and this is the leak.", "ref": 1, "on": ["c", "c>line", "line", "line>p2", "p2"]},
+  {"text": "Provider 2 now knows two ways. It prefers the one through its customer.", "ref": 1, "on": ["p2", "p1>p2", "line>p2"]},
+  {"text": "The packets of its users go through the small company. They can still arrive, but only if the company can carry them.", "ref": 1, "on": ["users", "p2>users", "p2", "line>p2", "line", "c>line", "c", "p1>c", "p1", "site"]},
+  {"text": "If the line is too small, packets get lost, and the site seems to be down.", "ref": 1, "on": ["line", "users"]},
+  {"text": "The repair is a filter at each border: take from a customer only the addresses that belong to it.", "ref": 1, "on": ["rule", "rule>p2", "p2"]}
+ ],
+ "quirks": [
+  {"text": "Telekom Malaysia once leaked about 179,000 address blocks. The large network Level3 believed them and passed them on.", "ref": 1},
+  {"text": "Most such leaks are accidents and not attacks. BGP itself has no rule about who is a customer and who is a partner, so each network must bring its own.", "ref": 1}
+ ],
+ "see": ["how-bgp", "net-loop", "net-queue"],
+ "tech": ["bgp", "router"],
+ "refs": [
+  {"title": "RFC 4271: A Border Gateway Protocol 4 (BGP-4)", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc4271", "read": "2026-12-28"},
+  {"title": "RFC 7908: Problem Definition and Classification of BGP Route Leaks", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc7908", "read": "2026-12-28"}
+ ]
+}
