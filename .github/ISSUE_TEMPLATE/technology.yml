@@ -1,0 +1,31 @@
+name: Suggest a technology
+description: A technology, machine or place that the site should show.
+title: "Suggestion: "
+labels: [enhancement]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: What should the site show?
+      description: Use the search on the site first. It can be there under another name.
+      placeholder: Apple II
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it interesting?
+      description: For example, what it changed, or a surprising fact about it.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Do you know good sources?
+      description: Links to a manual, a museum, a standard or a paper. Drawings with dimensions help most for a machine.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Do you want to help?
+      options:
+        - label: I would like to add it myself.
