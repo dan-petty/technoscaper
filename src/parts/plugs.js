@@ -6,6 +6,8 @@ const JACKET = [[/yellow/i, .82], [/black/i, .14], [/aqua/i, .6], [/blue/i, .36]
 const tone = (name, last) => (last ? shade(name) : /copper wire|strands|core/i.test(name) ? .25 : /foil|braid/i.test(name) ? .55 : /jacket|sheath/i.test(name) ? .7 : .96);
 /** Radius of each layer. A layer without a published size lies between its neighbors. */
 export function radii(layers) { const r = layers.map(l => (l.mm == null ? null : l.mm * MM / 2)); return r.map((v, i) => { if (v != null) return v; const a = r.slice(0, i).findLast(x => x != null) ?? 0, b = r.slice(i).find(x => x != null), n = r.slice(i).findIndex(x => x != null); return a + (b - a) * (a ? .5 : 1 / (n + 1)); }); }
+/** The names of all plugs. */
+export const ENDS = ['tap-n', 'bnc', 'rj45', 'rj45-shielded', 'spe', 'osfp', 'lc', 'mpo', 'rj11', 'sc', 'sfp', 'dsub', 'usbc', 'sata'];
 export function plugs(k) {
   const { T, at, group, turn, cyl, box, slab, bar, tube, many, weld } = k, lie = (r, l, hint, x = 0, y = 0, z = 0, r2 = r, seg = 32) => { const m = cyl(r, r2, l, hint, seg); m.geometry.rotateZ(H); return at(m, x, y, z); }; // from x to x - l
   const block = (l, h, w, hint, x = 0, y = 0, z = 0) => at(box(l, h, w, hint), x - l / 2, y - h / 2, z); // from x to x - l, its middle at y and z
@@ -21,6 +23,13 @@ export function plugs(k) {
     spe: () => group(block(1.15, .4, .4, { tone: .6 }), block(.3, .46, .46, { tone: .25 }, .22), many(box(.3, .03, .05, {}), [-.07, .07].map(z => [-1.2, 0, z]), { tone: .9, accent: 1 }), at(turn(box(.6, .03, .2, { tone: .8 }), 0, 0, -.2), -.55, .23, 0)),
     osfp: () => group(module(), tab()), lc: () => group(lc(.205), lc(-.205)),
     mpo: () => group(block(.95, .5, .8, { tone: .55 }), block(.5, .42, .66, { tone: .92 }, -.95), block(.18, .16, .42, { tone: .3 }, -1.45), block(.4, .3, .36, { tone: .2 }, .34), many(box(.02, .03, .018, {}), Array.from({ length: 12 }, (_, i) => [-1.64, -.015, (i - 5.5) * .032]), { tone: 1, accent: 1 })),
+    // The next ones appear only beside a machine, not on the page of the network cables.
+    rj11: () => group(block(1.2, .46, .56, { tone: .95 }), block(.35, .22, .36, { tone: .7 }, .3), many(box(.36, .03, .045, {}), [-1.5, -.5, .5, 1.5].map(i => [-1, .225, i * .09]), { tone: .3, accent: 1 }), at(turn(box(.7, .035, .18, { tone: .85 }), 0, 0, .3), -.84, -.38, 0)),
+    sc: () => group(block(1.05, .5, .6, { tone: .55 }), block(.4, .4, .48, { tone: .85 }, -1.05), lie(.07, .22, { tone: 1, accent: 1 }, -1.45), lie(.16, .8, { tone: .35 }, .8, 0, 0, .1)),
+    sfp: () => group(block(2, .42, .7, { tone: .75 }), block(.3, .3, .5, { tone: .3 }, .3), many(box(.3, .02, .04, {}), Array.from({ length: 6 }, (_, i) => [-1.85, .22, (i - 2.5) * .09]), { tone: .9, accent: 1 })),
+    dsub: () => group(block(.9, .55, 1.7, { tone: .5 }), block(.12, .62, 1.9, { tone: .8 }, -.9), block(.3, .36, 1.2, { tone: .7 }, -1.02), many(box(.16, .05, .05, {}), Array.from({ length: 9 }, (_, i) => [-1.38, i < 5 ? .06 : -.1, i < 5 ? (i - 2) * .2 : (i - 7 + .5) * .2]), { tone: .95, accent: 1 }), ...[-1, 1].map(s => lie(.07, .5, { tone: .8 }, -.75, 0, s * .82))),
+    usbc: () => group(block(.9, .42, .9, { tone: .3 }), block(.6, .2, .66, { tone: .85 }, -.9), block(.02, .08, .5, { tone: .3, accent: 1 }, -1.5)),
+    sata: () => group(block(.8, .4, 1.2, { tone: .25 }), block(.35, .24, 1, { tone: .15 }, -.8), many(box(.3, .02, .06, {}), Array.from({ length: 7 }, (_, i) => [-1, .125, (i - 3) * .12]), { tone: .9, accent: 1 })),
   };
   /** One end of a cable. spec: a record of data/signals/cables.json. side: -1 left, 1 right. tips: the z of each line that starts here. */
   function end(spec, side, tips) {

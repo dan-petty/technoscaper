@@ -1,0 +1,512 @@
+{
+ "id": "connections",
+ "title": "How machines connect",
+ "asOf": "2026-12-28",
+ "loss": 7,
+ "items": {
+  "router": [
+   {
+    "kind": "radio",
+    "name": "Wi-Fi, 5 GHz",
+    "part": "Antennas",
+    "to": "+z",
+    "hz": 5500000000.0,
+    "dbm": 20,
+    "power": "Home routers send with 15 to 27 dBm. Here: 20 dBm, a tenth of a watt.",
+    "ref": 1,
+    "at": [
+     1,
+     3,
+     10,
+     30,
+     100
+    ],
+    "floor": -85,
+    "note": "This router needs at least -96 dBm for its slowest speed, and -58 dBm for its fastest one.",
+    "noteRef": 0
+   },
+   {
+    "kind": "radio",
+    "name": "Wi-Fi, 2.4 GHz",
+    "part": "Antennas",
+    "to": "+z",
+    "hz": 2440000000.0,
+    "dbm": 20,
+    "power": "Home routers send with 15 to 27 dBm. Here: 20 dBm, a tenth of a watt.",
+    "ref": 1,
+    "at": [
+     1,
+     3,
+     10,
+     30,
+     100
+    ],
+    "floor": -85,
+    "note": "The longer wave arrives about 7 dB stronger at the same distance. That is five times the power.",
+    "noteRef": 7
+   },
+   {
+    "kind": "wire",
+    "name": "Network cable",
+    "plug": "rj45",
+    "part": "Router board",
+    "to": "-z",
+    "speed": "1 Gbit/s",
+    "ref": 0,
+    "reach": "100 m",
+    "reachRef": 8,
+    "note": "The router has five sockets of this kind: one for the terminal and four for the devices at home.",
+    "noteRef": 0,
+    "shift": -0.3
+   },
+   {
+    "kind": "wire",
+    "name": "Glass fiber",
+    "plug": "sc",
+    "part": "Fiber plug",
+    "to": "-z",
+    "speed": "2.4 Gbit/s down. The way up has 1.2 Gbit/s, and all homes on the fiber share both",
+    "ref": 9,
+    "reach": "20 km",
+    "reachRef": 9,
+    "note": "Usually 16 to 64 homes share one fiber.",
+    "noteRef": 9,
+    "shift": 0.2
+   }
+  ],
+  "phone": [
+   {
+    "kind": "radio",
+    "name": "LTE, to the mast",
+    "part": "Main board",
+    "to": "+z",
+    "hz": 1747500000.0,
+    "dbm": 23,
+    "power": "A normal phone sends with at most 23 dBm, a fifth of a watt.",
+    "ref": 2,
+    "at": [
+     10,
+     100,
+     1000,
+     3000,
+     10000
+    ],
+    "floor": -110,
+    "note": "The mast hears the phone at these levels. Near a mast, the phone turns its power down to save the battery.",
+    "noteRef": 1
+   },
+   {
+    "kind": "radio",
+    "name": "Bluetooth",
+    "part": "Main board",
+    "to": "+z",
+    "hz": 2440000000.0,
+    "dbm": 4,
+    "power": "A common strength of small devices is 4 dBm (class 2), made for about 10 meters.",
+    "ref": 4,
+    "at": [
+     0.3,
+     1,
+     3,
+     10,
+     30
+    ],
+    "floor": -80,
+    "note": "The standard allows up to 20 dBm. That is forty times this power.",
+    "noteRef": 3
+   },
+   {
+    "kind": "wire",
+    "name": "USB-C",
+    "plug": "usbc",
+    "part": "USB-C and speaker",
+    "to": "+x",
+    "speed": "Up to 20 Gbit/s. That is USB 3.2, and many phones are slower",
+    "ref": 10,
+    "reach": null,
+    "reachRef": null,
+    "note": "The same socket can carry up to 240 watts of power.",
+    "noteRef": 10
+   }
+  ],
+  "cellmast": [
+   {
+    "kind": "radio",
+    "name": "LTE, to the phones",
+    "part": "Panel antenna",
+    "to": "+z",
+    "hz": 1842500000.0,
+    "dbm": 47,
+    "power": "A tower usually sends about 50 watts in each channel, antenna gain included.",
+    "ref": 1,
+    "at": [
+     10,
+     100,
+     1000,
+     3000,
+     10000
+    ],
+    "floor": -90,
+    "note": "Houses, trees and hills take away much more. So a real cell in a city is far smaller than this curve says.",
+    "noteRef": 7
+   }
+  ],
+  "gpssat": [
+   {
+    "kind": "radio",
+    "name": "GPS signal, 1,575 MHz",
+    "part": "L-band antenna",
+    "to": "+x",
+    "hz": 1575420000.0,
+    "dbm": 55,
+    "power": "Calculated back from the level on the ground, -127.5 dBm.",
+    "ref": 4,
+    "at": [
+     100000.0,
+     1000000.0,
+     5000000.0,
+     20200000.0
+    ],
+    "floor": -137,
+    "note": "On the ground, the signal is weaker than the noise of the receiver. A long known code brings it back.",
+    "noteRef": 4
+   }
+  ],
+  "telstar": [
+   {
+    "kind": "radio",
+    "name": "Television, 4 GHz",
+    "part": "Transmitting antenna",
+    "to": "+z",
+    "hz": 4000000000.0,
+    "dbm": 34.8,
+    "power": "The tube sent a little more than three watts, in all directions.",
+    "ref": 6,
+    "at": [
+     100000.0,
+     952000.0,
+     3000000.0,
+     5933000.0
+    ],
+    "floor": -155,
+    "note": "Its orbit ran between 952 and 5,933 km above the ground.",
+    "noteRef": 5
+   }
+  ],
+  "modem": [
+   {
+    "kind": "wire",
+    "name": "Serial cable",
+    "plug": "dsub",
+    "part": "Serial port",
+    "to": "-z",
+    "speed": "20 kbit/s. That is the standard. Real ports are often faster",
+    "ref": 11,
+    "reach": "15 m",
+    "reachRef": 11,
+    "note": "Each bit is a voltage on one wire, compared with a common ground wire.",
+    "noteRef": 11
+   },
+   {
+    "kind": "wire",
+    "name": "Telephone line",
+    "plug": "rj11",
+    "part": "Phone jacks",
+    "to": "-z",
+    "speed": "Up to 56 kbit/s. The way up is slower: 33.6 kbit/s",
+    "ref": 12,
+    "reach": null,
+    "reachRef": null,
+    "note": "33.6 kbit/s is close to the limit that Shannon calculated for a telephone line.",
+    "noteRef": 12
+   }
+  ],
+  "server": [
+   {
+    "kind": "wire",
+    "name": "Network port, SFP28",
+    "plug": "sfp",
+    "part": "Network cards",
+    "to": "-z",
+    "speed": "Up to 25 Gbit/s for each port",
+    "ref": 13,
+    "reach": null,
+    "reachRef": null,
+    "note": "The port is an empty cage. The module in it decides if the cable is glass or copper, and how far it reaches.",
+    "noteRef": 13
+   }
+  ],
+  "switch": [
+   {
+    "kind": "wire",
+    "name": "Fiber pair, LC",
+    "plug": "lc",
+    "part": "Port cages",
+    "to": "+z",
+    "speed": "400 Gbit/s for each port",
+    "ref": 14,
+    "reach": "6 km with this module",
+    "reachRef": 14,
+    "note": "The same port also takes modules for shorter or longer ways.",
+    "noteRef": 13
+   }
+  ],
+  "nic": [
+   {
+    "kind": "wire",
+    "name": "Fiber ribbon, MPO",
+    "plug": "mpo",
+    "part": "Port cages",
+    "to": "+z",
+    "speed": "100 Gbit/s for each port",
+    "ref": 15,
+    "reach": "100 m",
+    "reachRef": 15,
+    "note": "Four fibers send and four receive, with 25 Gbit/s on each of them.",
+    "noteRef": 15
+   }
+  ],
+  "optic": [
+   {
+    "kind": "wire",
+    "name": "Fiber ribbon, MPO",
+    "plug": "mpo",
+    "part": "Housing",
+    "to": "+x",
+    "speed": "400 Gbit/s",
+    "ref": 16,
+    "reach": null,
+    "reachRef": null,
+    "note": "The plug has room for twelve fibers, and this module uses eight.",
+    "noteRef": 16
+   }
+  ],
+  "harddisk": [
+   {
+    "kind": "wire",
+    "name": "SATA cable",
+    "plug": "sata",
+    "part": "Circuit board",
+    "to": "+x",
+    "speed": "6 Gbit/s",
+    "ref": 17,
+    "reach": "1 m",
+    "reachRef": 17,
+    "note": "Seven wires: two pairs for the data, one for each direction, and three ground wires.",
+    "noteRef": 17
+   }
+  ],
+  "ssd": [
+   {
+    "kind": "wire",
+    "name": "M.2 slot, four PCIe lanes",
+    "plug": "own",
+    "part": "Slot",
+    "to": "+x",
+    "speed": "About 7.9 GB/s each way with PCIe 4.0",
+    "ref": 19,
+    "reach": null,
+    "reachRef": null,
+    "note": "There is no cable. The drive plugs straight into the main board.",
+    "noteRef": 18
+   }
+  ],
+  "memory": [
+   {
+    "kind": "wire",
+    "name": "DDR5 slot, 288 contacts",
+    "plug": "own",
+    "part": "Slot",
+    "to": "+z",
+    "speed": "32 to 70 GB/s",
+    "ref": 20,
+    "reach": null,
+    "reachRef": null,
+    "note": "127 of the 288 contacts are ground. They keep the fast signals apart.",
+    "noteRef": 21
+   }
+  ],
+  "terminal": [
+   {
+    "kind": "wire",
+    "name": "Serial cable, 25 pins",
+    "plug": "dsub",
+    "part": "Access cover",
+    "to": "-z",
+    "speed": "50 bit/s to 19,200 bit/s",
+    "ref": 22,
+    "reach": "15 m",
+    "reachRef": 11,
+    "note": "The socket at the back meets the RS-232-C standard.",
+    "noteRef": 23
+   }
+  ],
+  "ethertap": [
+   {
+    "kind": "wire",
+    "name": "Thick coaxial cable",
+    "plug": "own",
+    "part": "Cable jacket",
+    "to": "+x",
+    "speed": "10 Mbit/s",
+    "ref": 24,
+    "reach": "500 m",
+    "reachRef": 24,
+    "note": "The cable does not end here. It runs through the clamp and on to the next computer.",
+    "noteRef": 24
+   }
+  ]
+ },
+ "refs": [
+  {
+   "title": "Archer AX55, AX3000 Dual Band Gigabit Wi-Fi 6 Router",
+   "publisher": "TP-Link",
+   "url": "https://www.tp-link.com/us/home-networking/wifi-router/archer-ax55/",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Wireless device radiation and health",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Wireless_device_radiation_and_health",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "TS 136 101: LTE radio transmission and reception of phones",
+   "publisher": "ETSI and 3GPP",
+   "url": "https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/18.05.00_60/ts_136101v180500p.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Bluetooth Core Specification 6.2, Low Energy Controller: Radio Physical Layer Specification",
+   "publisher": "Bluetooth SIG",
+   "url": "https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-62/out/en/low-energy-controller/radio-physical-layer-specification.html",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "dBm",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/DBm",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Telstar",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Telstar",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "A General Description of the Telstar Spacecraft (July 1963)",
+   "publisher": "NASA",
+   "url": "https://ntrs.nasa.gov/api/citations/19640000963/downloads/19640000963.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Free-space path loss",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Free-space_path_loss",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "1000BASE-T: Duffer's Guide to Basics and Startup (July 1998)",
+   "publisher": "IEEE 802.3, meeting documents",
+   "url": "https://grouper.ieee.org/groups/802/3/minutes/july98/E2_0798.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "GPON",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/GPON",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "USB-C",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/USB-C",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "RS-232",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/RS-232",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Modem",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Modem",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Small Form-factor Pluggable",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Small_Form-factor_Pluggable",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "400GBASE-LR4-6 Application Overview",
+   "publisher": "TIA Fiber Optics Tech Consortium",
+   "url": "https://www.tiafotc.org/ieee-802-3-ethernet-standards-update/singlemode-standards-update/400gbase-lr4-6/",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "100GBASE-SR4 Application Overview",
+   "publisher": "TIA Fiber Optics Tech Consortium",
+   "url": "https://www.tiafotc.org/ieee-802-3-ethernet-standards-update/multimode-standards-update/100gbase-sr4/",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "400G DR4 transceiver TP2 test",
+   "publisher": "TofuPilot",
+   "url": "https://www.tofupilot.com/templates/400g-dr4-transceiver-tp2-test",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "SATA",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/SATA",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "M.2",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/M.2",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "PCI Express",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/PCI_Express",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "DDR5 SDRAM",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/DDR5_SDRAM",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "DDR5 pinout: 288-pin DIMM and 262-pin SO-DIMM modules",
+   "publisher": "AESTECHNO",
+   "url": "https://www.aestechno.com/en/resources/pinouts/ddr5-dimm-so-dimm/",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "VT100",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/VT100",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "VT100 Series Technical Manual, July 1982",
+   "publisher": "DEC, at bitsavers.org",
+   "url": "https://www.bitsavers.org/pdf/dec/terminal/vt100/EK-VT100-TM-003_VT100_Technical_Manual_Jul82.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "IEEE 802.3 Ethernet (overview, January 2010)",
+   "publisher": "IEEE 802.3 Working Group",
+   "url": "https://www.ieee802.org/misc-docs/GlobeCom2009/IEEE_802d3_Law.pdf",
+   "read": "2026-12-28"
+  }
+ ]
+}

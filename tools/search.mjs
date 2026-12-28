@@ -14,6 +14,7 @@ export async function lists() {
   const all = [
     { name: 'Tour', scene: 'tour', items: json('tours').tours.map(t => row(t.id, t.name, t.what)) },
     { name: 'Machine', scene: 'assembly', items: catalogue.map(c => row(c.id, c.name, there(`parts/${c.id}`) ? Object.keys(json(`parts/${c.id}`).parts) : [], said[c.id])) },
+    { name: 'Connection', scene: 'assembly', items: Object.entries(json('connections').items).map(([id, l]) => row(`${id}-connections`, `${catalogue.find(c => c.id === id).name}: how it connects`, l.map(x => x.name), l.some(x => x.kind === 'radio') ? 'signal strength by distance, dBm, antenna, radio' : 'plug, socket, cable, speed')) },
     { name: 'Comparison', scene: 'pair', items: PAIRS.map(p => row(p.join('-'), p.map(id => catalogue.find(c => c.id === id).name).join(' and '), 'compare size side by side', p.flatMap(id => ALSO[`assembly:${id}`] || []))) },
     { name: 'Company', scene: 'stack', items: json('companies/index').companies.map(c => row(c.id, c.name, c.ticker, c.city)) },
     { name: 'Technology', scene: 'tech', items: fs.readdirSync(path.join(root, 'tech')).sort().flatMap(f => json(`tech/${f.slice(0, -5)}`).items.map(x => row(x.id, x.name, x.family, x.what))) },
