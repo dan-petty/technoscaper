@@ -10,7 +10,7 @@ export function guide({ data, box, go, replan, play }) {
   for (const [k, name] of [['by', 'Carried by'], ['km', 'Way so far'], ['ms', 'At least']]) meter.append(el('div', null, {}, el('dt', name), facts[k] = el('dd')));
   /** The meter of a tour that follows one message. */
   const gauge = on => {
-    const m = on && trip(tour.stops, at); track.style.display = m ? '' : 'none'; meter.hidden = !m; note.hidden = !m || (at > 0 && at < tour.stops.length - 1); if (!m) return; Object.assign(facts.by, { textContent: m.by }); facts.km.textContent = long(m.km); facts.ms.textContent = brief(m.ms); note.textContent = tour.note;
+    const m = on && trip(tour.stops, at); track.style.display = m ? '' : 'none'; meter.hidden = !m; note.hidden = !on || !tour.note || (at > 0 && at < tour.stops.length - 1); note.textContent = tour?.note ?? ''; if (!m) return; Object.assign(facts.by, { textContent: m.by }); facts.km.textContent = long(m.km); facts.ms.textContent = brief(m.ms);
     track.setAttribute('viewBox', `0 0 ${tour.stops.length * 30} 16`); track.replaceChildren(...pieces(tour.stops, 30, 8).map((p, i) => { const l = document.createElementNS('http://www.w3.org/2000/svg', 'polyline'); l.setAttribute('points', p.map(q => q.join()).join(' ')); l.setAttribute('class', i < at ? 'past' : i === at ? 'now' : 'next'); return l; }));
   };
   box.append(step, text, track, meter, note, el('div', null, {}, back, next, end)); text.setAttribute('aria-live', 'polite');
