@@ -30,6 +30,7 @@ const words = {
   mast: 'radio|antennas?|wi ?fi|wireless|cell|masts?|towers?|base station|bluetooth|lora\\w*|[345]g',
   satellite: 'satellites?|gps|gnss|orbit',
   lens: 'search|find|crawler|query|queries|inspect\\w*|scan(ner)?|explore',
+  hospital: 'hospitals?|clinics?|doctors?', megaphone: 'ads?|adverts?|advertis(ing|ement|ements|er|ers)|marketing|campaigns?',
   bank: 'banks?|treasury|acquirer|issuer',
   bucket: 'buckets?|s3|blobs?|object stor\\w*|storage|archive|backups?|images|assets|data lake', volume: 'volumes?|pvs?', claim: 'pvcs?|(persistent ?)?volume ?claims?', drive: 'disks?|drives?|ssd|hdd',
   clock: 'clock|timers?|cron|time|delay|time ?out|wait|deadline|ttl|schedulers?|schedule',

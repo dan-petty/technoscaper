@@ -18,13 +18,15 @@ export function trip(entries) {
   const seen = entries.filter(e => e.responseStart > 0 && e.requestStart > 0), waits = seen.map(e => e.responseStart - e.requestStart).sort((a, b) => a - b), sent = seen.filter(e => e.transferSize > 0);
   return { n: entries.length, protocol: PROTOCOL[entries.find(e => PROTOCOL[e.nextHopProtocol])?.nextHopProtocol] || '', wait: waits.length ? Math.round(waits[waits.length >> 1]) : null, kb: Math.round(sent.reduce((n, e) => n + e.transferSize, 0) / 1000), hidden: entries.length > 0 && !seen.length };
 }
+/** What each page can read at once, without a request. */
+export const browser = (n = navigator) => ({ ua: n.userAgent, ...agent(n.userAgent, n.maxTouchPoints), langs: [...(n.languages || [])], gpc: n.globalPrivacyControl === true, screen: `${screen.width} × ${screen.height}`, zone: Intl.DateTimeFormat().resolvedOptions().timeZone, touch: n.maxTouchPoints > 0, net });
 /** Everything that this browser tells, without a request to anybody new. */
 async function read() {
   const n = navigator, c = n.connection, all = [...performance.getEntriesByType('navigation'), ...performance.getEntriesByType('resource')], at = rx => trip(all.filter(e => { try { return rx.test(new URL(e.name).host); } catch { return false; } }));
   const ask = url => fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(1500) }).then(r => edge(r.headers.get('x-served-by')), () => ''), code = all.find(e => /^https:\/\/cdn\.jsdelivr\.net\/.*three\.module/.test(e.name))?.name;
   const [here, there] = await Promise.all([ask(location.pathname), code ? ask(code) : '']), own = location.host.replace(/[.\\]/g, '\\$&'); let from = ''; try { from = document.referrer && new URL(document.referrer).host; } catch { /* not an address */ }
-  return { ua: n.userAgent, ...agent(n.userAgent, n.maxTouchPoints), langs: [...(n.languages || [])], gpc: n.globalPrivacyControl === true, from, screen: `${screen.width} × ${screen.height}`, dense: devicePixelRatio, cores: n.hardwareConcurrency, memory: n.deviceMemory, zone: Intl.DateTimeFormat().resolvedOptions().timeZone, touch: n.maxTouchPoints > 0,
-    link: c ? { type: c.type, speed: c.effectiveType, rtt: c.rtt } : null, site: { ...at(new RegExp(`^${own}$`)), edge: here }, lib: { ...at(/^cdn\.jsdelivr\.net$/), edge: there }, font: at(/^fonts\.(googleapis|gstatic)\.com$/), net };
+  return { ...browser(n), from, dense: devicePixelRatio, cores: n.hardwareConcurrency, memory: n.deviceMemory,
+    link: c ? { type: c.type, speed: c.effectiveType, rtt: c.rtt } : null, site: { ...at(new RegExp(`^${own}$`)), edge: here }, lib: { ...at(/^cdn\.jsdelivr\.net$/), edge: there }, font: at(/^fonts\.(googleapis|gstatic)\.com$/) };
 }
 const count = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
 /** One line about a trip. */
@@ -71,7 +73,7 @@ export default async function live(d, open) {
   return { ...fill(d, f), panel: again => {
     const box = el('div', null, { className: 'client' }); for (const [title, rows] of tables(f)) { const t = el('table'); t.append(el('caption', title), ...rows.map(([k, v]) => { const tr = el('tr'); tr.append(el('th', k, { scope: 'row' }), el('td', v)); return tr; })); box.append(t); }
     if (!f.net) { const b = el('button', 'Look up my public address', { type: 'button' }), p = el('p', ASKS); b.onclick = async () => { b.disabled = true; b.textContent = 'Asking…'; try { await ask(); again(); } catch { b.disabled = false; b.textContent = 'Try again'; p.textContent = FAILED; } }; box.append(b, p); }
-    const map = el('button', 'See yourself on the globe', { type: 'button' }), row = el('p'); map.onclick = () => open({ scene: 'world', arg: 'you' }); row.append(map); box.append(row);
+    const map = el('button', 'See yourself on the globe', { type: 'button' }), row = el('p'); map.onclick = () => open({ scene: 'world', arg: 'you' }); const ads = el('button', 'See what an ad auction tells about you', { type: 'button' }); ads.onclick = () => open({ scene: 'links', arg: 'privacy-auction' }); row.append(map, ' ', ads); box.append(row);
     const ul = el('ul'); ul.append(...(f.net ? [away('Your address at RIPEstat', `https://stat.ripe.net/resource/${encodeURIComponent(f.net.ip)}`)] : []), ...(f.net?.asn ? [away('Your network at RIPEstat', `https://stat.ripe.net/resource/AS${+f.net.asn}`)] : []), away('Test your browser against trackers: Cover Your Tracks, EFF', 'https://coveryourtracks.eff.org/'), away('How rare is your browser: AmIUnique', 'https://amiunique.org/'), away('Map of the edge network of this site: Fastly', 'https://www.fastly.com/network-map')); box.append(el('h3', 'On the internet'), ul); return box;
   } };
 }
