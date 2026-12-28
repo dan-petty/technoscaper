@@ -84,7 +84,7 @@ These records quote single facts, each with a link to its source. No text or tab
 - Companies: 2094 references, in `data/companies/`.
 - Backbones over land: 228 references, in `data/backbones.json`. The lines join the cities that the operators name; no map picture is copied.
 - Network cables and wireless protocols: 141 references, in `data/signals/`.
-- Protocols, packet headers and addresses: 126 references, in `data/protocols/`.
+- Protocols, packet headers and addresses: 128 references, in `data/protocols/`.
 - Heat maps of the globe: 28 references, in `data/heat/`. Each number of the maps comes from a data set in the table.
 - Parts of the machines: 540 references, in `data/parts/`.
 - Reference diagrams: 579 references, in `data/diagrams/`.

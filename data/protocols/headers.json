@@ -2,6 +2,7 @@
  "id": "headers",
  "title": "Packet headers",
  "asOf": "2026-12-28",
+ "order": 7,
  "items": [
   {
    "id": "ethernet",
@@ -15,6 +16,12 @@
    "what": "Carries data between two machines on the same local network. A router removes this header and writes a new one for the next link.",
    "example": "A laptop sends an IPv4 packet to its router.",
    "hex": "00005e00530100005e00530a0800",
+   "nest": {
+    "in": [],
+    "named": "It is the outermost header on a cable. The machine that receives it reads it first.",
+    "next": "The Type field names the next header: 0x0800 is IPv4, 0x86dd is IPv6 and 0x0806 is ARP.",
+    "ref": 33
+   },
    "fields": [
     {
      "name": "Destination address",
@@ -63,6 +70,12 @@
    "what": "Four bytes inside an Ethernet frame. They split one set of switches into many separate networks.",
    "example": "A frame of a telephone in VLAN 42.",
    "hex": "8100a02a",
+   "nest": {
+    "in": ["ethernet"],
+    "named": "It slides into the Ethernet header, behind the two addresses. The value 0x8100 stands where the type normally is.",
+    "next": "The type of the real content follows, for example 0x0800 for IPv4.",
+    "ref": 1
+   },
    "fields": [
     {
      "name": "Tag type",
@@ -115,6 +128,13 @@
    "what": "Carries data over the air. It needs three addresses, because the access point in the middle has one too.",
    "example": "A laptop sends to the router through an access point.",
    "hex": "08012c0000005e00530200005e00530a00005e005301204d",
+   "low": ["Frame control", "Duration", "Sequence control"],
+   "nest": {
+    "in": [],
+    "named": "It is the outermost header in the air. The access point removes it and writes an Ethernet header for the cable.",
+    "next": "The data, for example an IP packet.",
+    "ref": 3
+   },
    "fields": [
     {
      "name": "Frame control",
@@ -181,6 +201,12 @@
    "what": "Telephone companies cut all traffic into small cells of one size. Each cell carries 48 bytes behind this header.",
    "example": "A cell with a piece of a call on channel 100.",
    "hex": "00000640ec",
+   "nest": {
+    "in": [],
+    "named": "It is the outermost header. A longer message is cut into pieces, and each piece gets its own copy.",
+    "next": "48 bytes of data. The next cell then starts with its own header.",
+    "ref": 4
+   },
    "fields": [
     {
      "name": "Generic flow control",
@@ -247,6 +273,12 @@
    "what": "A short label in front of an IP packet. The routers of a carrier follow the label and do not read the address.",
    "example": "One label of a carrier network.",
    "hex": "05dc113f",
+   "nest": {
+    "in": ["ethernet"],
+    "named": "The Type field of the Ethernet header says 0x8847.",
+    "next": "Another label, or the packet itself after the last label. No field names the kind of packet: the router knows it from the label.",
+    "ref": 5
+   },
    "fields": [
     {
      "name": "Label",
@@ -298,6 +330,12 @@
    "what": "Asks the local network: who has this IP address? The owner answers with the address of its network card.",
    "example": "A laptop looks for its router, 192.0.2.1.",
    "hex": "000108000604000100005e00530ac000020a000000000000c0000201",
+   "nest": {
+    "in": ["ethernet"],
+    "named": "The Type field of the Ethernet header says 0x0806. ARP sits beside IP, not inside it.",
+    "next": "Nothing. The question is complete.",
+    "ref": 33
+   },
    "fields": [
     {
      "name": "Hardware type",
@@ -386,6 +424,12 @@
    "what": "Carries data across many networks. Each router reads the destination and sends the packet one step closer.",
    "example": "A packet without data: the laptop confirms what it received.",
    "hex": "450000281c46400040063245c000020ac6336407",
+   "nest": {
+    "in": ["ethernet"],
+    "named": "The Type field of the Ethernet header says 0x0800.",
+    "next": "The Protocol field names the next header: 1 is ICMP, 6 is TCP and 17 is UDP.",
+    "ref": 32
+   },
    "fields": [
     {
      "name": "Version",
@@ -513,6 +557,12 @@
    "what": "The next version of IP. The addresses are four times as long, and the header has fewer fields.",
    "example": "The same confirmation as in the IPv4 example.",
    "hex": "6003b2a10014064020010db800000000000000000000001020010db8ffff00000000000000000007",
+   "nest": {
+    "in": ["ethernet"],
+    "named": "The Type field of the Ethernet header says 0x86dd.",
+    "next": "The Next header field names what follows, with the same numbers as IPv4: 6 is TCP and 17 is UDP.",
+    "ref": 32
+   },
    "fields": [
     {
      "name": "Version",
@@ -590,6 +640,12 @@
    "what": "Messages of the network about itself. This one is a ping: the other side must send it back.",
    "example": "The first ping, without extra data.",
    "hex": "0800f7f700070001",
+   "nest": {
+    "in": ["ethernet", "ipv4"],
+    "named": "The Protocol field of the IPv4 header says 1. ICMP has no ports, because it speaks for the network and not for a program.",
+    "next": "The data of the ping. The answer must bring the same data back.",
+    "ref": 9
+   },
    "fields": [
     {
      "name": "Type",
@@ -644,6 +700,12 @@
    "what": "Puts a packet of any protocol inside an IP packet. Two routers then act as if a direct cable joined them.",
    "example": "An IPv4 packet inside a tunnel.",
    "hex": "00000800",
+   "nest": {
+    "in": ["ethernet", "ipv4"],
+    "named": "The Protocol field of the IPv4 header says 47.",
+    "next": "A whole second packet with its own IP header. The Protocol type field names it, with the same numbers as Ethernet.",
+    "ref": 11
+   },
    "fields": [
     {
      "name": "Checksum present",
@@ -695,6 +757,12 @@
    "what": "Encrypts an IP packet between two sites or a laptop and its company. Only these two numbers stay readable.",
    "example": "Packet 1,042 of a company tunnel.",
    "hex": "c4a91e0700000412",
+   "nest": {
+    "in": ["ethernet", "ipv4"],
+    "named": "The Protocol field of the IPv4 header says 50.",
+    "next": "The encrypted packet. The field that names its content comes at the end and is encrypted too.",
+    "ref": 12
+   },
    "fields": [
     {
      "name": "Security parameters index",
@@ -728,6 +796,12 @@
    "what": "Puts a whole Ethernet frame inside a UDP packet. Machines in different racks then seem to share one local network.",
    "example": "A frame of virtual network 5001.",
    "hex": "0800000000138900",
+   "nest": {
+    "in": ["ethernet", "ipv4", "udp"],
+    "named": "The UDP header names it by its destination port. The usual one is 4789.",
+    "next": "A whole second Ethernet frame. The order then starts again: Ethernet, IP, TCP.",
+    "ref": 2
+   },
    "fields": [
     {
      "name": "Flags",
@@ -777,6 +851,12 @@
    "example": "A router says hello to its neighbors.",
    "hex": "0201002cc000020100000000789b00000000000000000000",
    "rest": "ffffff00000a020100000028c000020100000000",
+   "nest": {
+    "in": ["ethernet", "ipv4"],
+    "named": "The Protocol field of the IPv4 header says 89. OSPF uses neither TCP nor UDP.",
+    "next": "The message itself, here the hello of a router.",
+    "ref": 13
+   },
    "fields": [
     {
      "name": "Version",
@@ -856,6 +936,12 @@
    "what": "What a computer wrote in front of a message for the ARPANET. The network then found the way and confirmed the delivery.",
    "example": "A message from one computer to another in 1981.",
    "hex": "0d0000004007402101100000",
+   "nest": {
+    "in": [],
+    "named": "It is the outermost header that the computer writes. RFC 802 counts its bits from 1, so its bit 1 is bit 0 here.",
+    "next": "The message for the other computer.",
+    "ref": 14
+   },
    "fields": [
     {
      "name": "Unused",
@@ -967,6 +1053,12 @@
    "what": "Turns packets that can get lost into a stream without gaps. Each side numbers its bytes and confirms what it received.",
    "example": "The confirmation of a laptop to a web server.",
    "hex": "c4ec01bb5a1f3c219e40b7d2501001f50e9f0000",
+   "nest": {
+    "in": ["ethernet", "ipv4"],
+    "named": "The Protocol field of the IPv4 header says 6.",
+    "next": "A piece of the stream. No field names the program, but the destination port gives a hint: 443 is usually HTTPS.",
+    "ref": 32
+   },
    "fields": [
     {
      "name": "Source port",
@@ -1119,6 +1211,12 @@
    "example": "A question for the address of example.com.",
    "hex": "cf840035002548d0",
    "rest": "2b6701000001000000000000076578616d706c6503636f6d0000010001",
+   "nest": {
+    "in": ["ethernet", "ipv4"],
+    "named": "The Protocol field of the IPv4 header says 17.",
+    "next": "One message. No field names the program, but the destination port gives a hint: 53 is usually DNS.",
+    "ref": 32
+   },
    "fields": [
     {
      "name": "Source port",
@@ -1167,6 +1265,12 @@
    "what": "Like TCP, but with several streams in one connection and more than one address on each side. Mobile networks use it.",
    "example": "The last message that opens a connection of a mobile network.",
    "hex": "960c960c7d3e9a101aaf2f180b000004",
+   "nest": {
+    "in": ["ethernet", "ipv4"],
+    "named": "The Protocol field of the IPv4 header says 132.",
+    "next": "After the first 12 bytes come chunks, one behind the other. The drawing shows one chunk, which starts at byte 12.",
+    "ref": 32
+   },
    "fields": [
     {
      "name": "Source port",
@@ -1238,6 +1342,12 @@
    "what": "The transport of HTTP/3. It lives inside UDP and combines the work of TCP and TLS, so that a page starts sooner.",
    "example": "A browser opens a connection to a web server.",
    "hex": "cb00000001088394c8f03e51570800",
+   "nest": {
+    "in": ["ethernet", "ipv4", "udp"],
+    "named": "The UDP header names it by its destination port. The usual one is 443, as for HTTPS.",
+    "next": "Encrypted frames with the pieces of the streams. HTTP/3 is inside them.",
+    "ref": 20
+   },
    "fields": [
     {
      "name": "Header form",
@@ -1323,6 +1433,12 @@
    "what": "Encrypts what TCP carries. An observer sees only these five bytes and the length of the secret part.",
    "example": "An encrypted request for a web page.",
    "hex": "1703030048",
+   "nest": {
+    "in": ["ethernet", "ipv4", "tcp"],
+    "named": "TCP does not name it. The program knows it from the port: 443 usually means HTTP inside TLS.",
+    "next": "The encrypted data. The true type of the content is hidden inside.",
+    "ref": 21
+   },
    "fields": [
     {
      "name": "Content type",
@@ -1365,6 +1481,12 @@
    "what": "A small and modern tunnel. It runs inside UDP and carries whole IP packets, encrypted.",
    "example": "Packet 907 of a tunnel.",
    "hex": "040000004d3c2b1a8b03000000000000",
+   "nest": {
+    "in": ["ethernet", "ipv4", "udp"],
+    "named": "The UDP header names it by its destination port. The usual one is 51820.",
+    "next": "A whole encrypted IP packet with its own IP header. The order then starts again.",
+    "ref": 22
+   },
    "fields": [
     {
      "name": "Type",
@@ -1413,6 +1535,12 @@
    "what": "The secure way to a command line on another computer. Random bytes fill up each packet.",
    "example": "One line that someone typed.",
    "hex": "0000001c0a",
+   "nest": {
+    "in": ["ethernet", "ipv4", "tcp"],
+    "named": "The TCP header names it by its destination port. The usual one is 22.",
+    "next": "The message, random bytes to fill it up, and a check. After the start of a connection all of it is encrypted.",
+    "ref": 23
+   },
    "fields": [
     {
      "name": "Packet length",
@@ -1449,6 +1577,12 @@
    "example": "A server offers a laptop the address 192.0.2.10 for one day.",
    "hex": "020106003903f3260000000000000000c000020a000000000000000000005e00530a00000000000000000000",
    "rest": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000638253633501023604c00002013304000151800104ffffff000304c00002010604c0000235ff",
+   "nest": {
+    "in": ["ethernet", "ipv4", "udp"],
+    "named": "The UDP header names it by its ports: 67 is the server and 68 is the computer that asks.",
+    "next": "More fields of fixed length, then a list of options, such as the router and the time that the address is valid.",
+    "ref": 31
+   },
    "fields": [
     {
      "name": "Operation",
@@ -1570,6 +1704,12 @@
    "example": "A question for the address of example.com.",
    "hex": "2b6701000001000000000000",
    "rest": "076578616d706c6503636f6d0000010001",
+   "nest": {
+    "in": ["ethernet", "ipv4", "udp"],
+    "named": "The UDP header names it by its destination port. The usual one is 53. Over TCP, two bytes with the length come first.",
+    "next": "The questions, and then the answers. The last four fields say how many of each there are.",
+    "ref": 18
+   },
    "fields": [
     {
      "name": "Identifier",
@@ -1696,6 +1836,12 @@
    "what": "Carries many web requests at the same time in one connection. Each one is a stream with a number.",
    "example": "A browser asks for a page.",
    "hex": "00002e010500000001",
+   "nest": {
+    "in": ["ethernet", "ipv4", "tcp", "tls"],
+    "named": "Both sides agree on it while TLS starts. Its name there is \"h2\".",
+    "next": "The content of this frame. Then the next frame starts with its own header.",
+    "ref": 24
+   },
    "fields": [
     {
      "name": "Length",
@@ -1755,6 +1901,12 @@
    "what": "Keeps a web connection open, so that both sides can speak at any time. Chats and live charts use it.",
    "example": "The word \"Hello\" from a browser.",
    "hex": "818537fa213d",
+   "nest": {
+    "in": ["ethernet", "ipv4", "tcp", "tls"],
+    "named": "The connection starts as a normal web request. The server answers with code 101, and both sides change to WebSocket.",
+    "next": "The message, scrambled with the masking key if it comes from the browser.",
+    "ref": 25
+   },
    "fields": [
     {
      "name": "Final fragment",
@@ -1824,6 +1976,12 @@
    "what": "Sets the clock of a computer. Four times in and out let it calculate how long the message was on the way.",
    "example": "A time server answers at noon on December 28, 2026.",
    "hex": "240106ec000000000000001047505300eedccdbd00000000eedccdc000000000eedccdc003126e97eedccdc00353f7ce",
+   "nest": {
+    "in": ["ethernet", "ipv4", "udp"],
+    "named": "The UDP header names it by its destination port. The usual one is 123.",
+    "next": "Usually nothing. The times are the message.",
+    "ref": 26
+   },
    "fields": [
     {
      "name": "Leap indicator",
@@ -1943,6 +2101,12 @@
    "what": "Carries sound and pictures of calls. The receiver puts the pieces in order and plays each one at its time.",
    "example": "20 milliseconds of a telephone call.",
    "hex": "80001267000b80605f3a9c21",
+   "nest": {
+    "in": ["ethernet", "ipv4", "udp"],
+    "named": "It has no fixed port. Both sides agree on the ports before the call starts.",
+    "next": "A piece of sound or picture. The Payload type field names its format.",
+    "ref": 27
+   },
    "fields": [
     {
      "name": "Version",
@@ -2035,6 +2199,12 @@
    "what": "A web request for the smallest devices, such as a sensor with a battery. The header has four bytes.",
    "example": "A lamp is asked for its state.",
    "hex": "40017531",
+   "nest": {
+    "in": ["ethernet", "ipv4", "udp"],
+    "named": "The UDP header names it by its destination port. The usual one is 5683.",
+    "next": "A token of 0 to 8 bytes, then options such as the path, then the data.",
+    "ref": 28
+   },
    "fields": [
     {
      "name": "Version",
@@ -2094,6 +2264,12 @@
    "what": "Sensors send values to a broker, and the broker passes them to all who asked for them.",
    "example": "A sensor reports a temperature.",
    "hex": "3218",
+   "nest": {
+    "in": ["ethernet", "ipv4", "tcp"],
+    "named": "The TCP header names it by its destination port. The usual one is 1883.",
+    "next": "The topic, such as the name of a sensor, and then the value.",
+    "ref": 29
+   },
    "fields": [
     {
      "name": "Packet type",
@@ -2157,6 +2333,12 @@
    "what": "The networks of the Internet tell each other which addresses they can reach. It runs over TCP between two routers.",
    "example": "A router says that it is still there.",
    "hex": "ffffffffffffffffffffffffffffffff001304",
+   "nest": {
+    "in": ["ethernet", "ipv4", "tcp"],
+    "named": "The TCP header names it by its destination port. The usual one is 179.",
+    "next": "The message. This type has none, so the header is all of it.",
+    "ref": 30
+   },
    "fields": [
     {
      "name": "Marker",
@@ -2603,6 +2785,16 @@
    "title": "RFC 2131: Dynamic Host Configuration Protocol",
    "publisher": "RFC Editor",
    "url": "https://www.rfc-editor.org/rfc/rfc2131.txt"
+  },
+  {
+   "title": "Protocol Numbers",
+   "publisher": "IANA",
+   "url": "https://www.iana.org/assignments/protocol-numbers/"
+  },
+  {
+   "title": "IEEE 802 Numbers (EtherTypes)",
+   "publisher": "IANA",
+   "url": "https://www.iana.org/assignments/ieee-802-numbers/"
   }
  ]
 }
