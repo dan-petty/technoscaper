@@ -52,6 +52,22 @@
    "tech": "ethernet"
   },
   {
+   "id": "token-ring",
+   "name": "Token Ring",
+   "layer": "link",
+   "since": 1984,
+   "what": "A short frame, the token, goes around a ring of computers. Only the one that holds it may send, so nothing collides.",
+   "ref": 72
+  },
+  {
+   "id": "can",
+   "name": "CAN bus",
+   "layer": "link",
+   "since": 1986,
+   "what": "The computers of a car on one pair of wires. If two send at once, the more important message continues and the other waits.",
+   "ref": 73
+  },
+  {
    "id": "slip",
    "name": "SLIP",
    "layer": "link",
@@ -79,6 +95,15 @@
    "header": "atm"
   },
   {
+   "id": "stp",
+   "name": "Spanning Tree",
+   "layer": "link",
+   "since": 1990,
+   "what": "Switches agree on which links to block, so that no frame goes around in a loop forever.",
+   "ref": 74,
+   "tech": "network-switch"
+  },
+  {
    "id": "frame-relay",
    "name": "Frame Relay",
    "layer": "link",
@@ -86,6 +111,14 @@
    "what": "Rented links between offices without the slow checks of X.25.",
    "ref": 5,
    "tech": "frame-relay"
+  },
+  {
+   "id": "fibre-channel",
+   "name": "Fibre Channel",
+   "layer": "link",
+   "since": 1994,
+   "what": "Joins servers and disks. Blocks of data arrive in order, and none get lost.",
+   "ref": 75
   },
   {
    "id": "wifi",
@@ -115,6 +148,59 @@
    "what": "Short radio links between small devices, such as a phone and headphones.",
    "ref": 8,
    "tech": "bluetooth"
+  },
+  {
+   "id": "pppoe",
+   "name": "PPPoE",
+   "layer": "link",
+   "since": 1999,
+   "what": "PPP over Ethernet: many computers share one modem, and each has its own session with the provider.",
+   "ref": 76,
+   "tech": "dsl"
+  },
+  {
+   "id": "l2tp",
+   "name": "L2TP",
+   "layer": "link",
+   "since": 1999,
+   "what": "Carries PPP through a tunnel over another network, so the far end can be anywhere.",
+   "ref": 77
+  },
+  {
+   "id": "lacp",
+   "name": "LACP",
+   "layer": "link",
+   "since": 2000,
+   "what": "Two switches join several cables into one link. If a cable fails, the others carry on.",
+   "ref": 78,
+   "tech": "network-switch"
+  },
+  {
+   "id": "ieee802154",
+   "name": "IEEE 802.15.4",
+   "layer": "link",
+   "since": 2003,
+   "what": "Slow radio with little power. Zigbee, Thread and 6LoWPAN all stand on it.",
+   "ref": 79,
+   "tech": "zigbee-thread"
+  },
+  {
+   "id": "nfc",
+   "name": "NFC",
+   "layer": "link",
+   "since": 2003,
+   "what": "Two devices a few centimeters apart exchange data. One of them can be a tag without a battery.",
+   "ref": 80,
+   "tech": "nfc"
+  },
+  {
+   "id": "lldp",
+   "name": "LLDP",
+   "layer": "link",
+   "since": 2005,
+   "what": "Each device tells its direct neighbor its name and port. A map of the network can be made from that.",
+   "ref": 82,
+   "tech": "network-switch"
   },
   {
    "id": "lorawan",
@@ -220,6 +306,24 @@
    "header": "mpls"
   },
   {
+   "id": "zigbee",
+   "name": "Zigbee",
+   "layer": "network",
+   "since": 2005,
+   "what": "Devices in a home pass messages on for each other, so a message can go farther than one radio reaches.",
+   "ref": 81,
+   "tech": "zigbee-thread"
+  },
+  {
+   "id": "sixlowpan",
+   "name": "6LoWPAN",
+   "layer": "network",
+   "since": 2007,
+   "what": "Makes IPv6 packets small enough for the short frames of IEEE 802.15.4.",
+   "ref": 83,
+   "tech": "internet-of-things"
+  },
+  {
    "id": "vxlan",
    "name": "VXLAN",
    "layer": "network",
@@ -229,6 +333,23 @@
    "header": "vxlan",
    "tech": "kubernetes",
    "port": 4789
+  },
+  {
+   "id": "thread",
+   "name": "Thread",
+   "layer": "network",
+   "since": 2015,
+   "what": "A mesh of small home devices where each one has an IPv6 address.",
+   "ref": 84,
+   "tech": "zigbee-thread"
+  },
+  {
+   "id": "geneve",
+   "name": "Geneve",
+   "layer": "network",
+   "since": 2020,
+   "what": "A tunnel for virtual networks like VXLAN, with room for options that come later.",
+   "ref": 85
   },
   {
    "id": "rip",
@@ -271,6 +392,24 @@
    "tech": "router"
   },
   {
+   "id": "eigrp",
+   "name": "EIGRP",
+   "layer": "routing",
+   "since": 1993,
+   "what": "Routers of one maker, Cisco, find the best way together. It opened a part of it to others in 2013.",
+   "ref": 86,
+   "tech": "router"
+  },
+  {
+   "id": "pim",
+   "name": "PIM",
+   "layer": "routing",
+   "since": 1997,
+   "what": "Routers build a tree from one sender to all who listen. It works with any routing protocol below it.",
+   "ref": 87,
+   "tech": "router"
+  },
+  {
    "id": "vrrp",
    "name": "VRRP",
    "layer": "routing",
@@ -289,6 +428,15 @@
    "tech": "router"
   },
   {
+   "id": "rpl",
+   "name": "RPL",
+   "layer": "routing",
+   "since": 2012,
+   "what": "Finds the way through networks of small devices with little power and weak links.",
+   "ref": 88,
+   "tech": "internet-of-things"
+  },
+  {
    "id": "rpki",
    "name": "RPKI",
    "layer": "routing",
@@ -297,6 +445,24 @@
    "ref": 27,
    "tech": "bgp",
    "port": 323
+  },
+  {
+   "id": "evpn",
+   "name": "EVPN",
+   "layer": "routing",
+   "since": 2015,
+   "what": "BGP tells each site which devices are where, so far sites act like one Ethernet.",
+   "ref": 89,
+   "tech": "bgp"
+  },
+  {
+   "id": "srv6",
+   "name": "SRv6",
+   "layer": "routing",
+   "since": 2020,
+   "what": "The sender writes the stops of the way into the IPv6 packet itself.",
+   "ref": 90,
+   "tech": "ipv6"
   },
   {
    "id": "tcp",
@@ -377,6 +543,16 @@
    "header": "esp"
   },
   {
+   "id": "socks",
+   "name": "SOCKS",
+   "layer": "security",
+   "since": 1996,
+   "what": "A helper at the firewall makes connections for the programs behind it.",
+   "ref": 91,
+   "tech": "firewall",
+   "port": 1080
+  },
+  {
    "id": "radius",
    "name": "RADIUS",
    "layer": "security",
@@ -384,6 +560,14 @@
    "what": "A network asks a server whether it may let a user in. Dial-in lines and Wi-Fi use it.",
    "ref": 36,
    "port": 1812
+  },
+  {
+   "id": "ike",
+   "name": "IKE",
+   "layer": "security",
+   "since": 1998,
+   "what": "Two sides agree on the keys for IPsec before the first protected packet.",
+   "ref": 92
   },
   {
    "id": "tls",
@@ -395,6 +579,24 @@
    "header": "tls",
    "tech": "tls",
    "port": 443
+  },
+  {
+   "id": "ieee8021x",
+   "name": "IEEE 802.1X",
+   "layer": "security",
+   "since": 2001,
+   "what": "A network port stays shut until the device or person proves who they are.",
+   "ref": 93,
+   "tech": "network-switch"
+  },
+  {
+   "id": "macsec",
+   "name": "MACsec",
+   "layer": "security",
+   "since": 2006,
+   "what": "Encrypts the frames between two neighbors on an Ethernet.",
+   "ref": 94,
+   "tech": "ethernet"
   },
   {
    "id": "oauth",
@@ -422,6 +624,16 @@
    "what": "Servers get and renew their certificates by themselves.",
    "ref": 40,
    "tech": "tls"
+  },
+  {
+   "id": "whois",
+   "name": "WHOIS",
+   "layer": "services",
+   "since": 1982,
+   "what": "Tells who is behind a name. It began as the address book of the ARPANET.",
+   "ref": 95,
+   "tech": "arpanet",
+   "port": 43
   },
   {
    "id": "dns",
@@ -453,6 +665,15 @@
    "what": "Gave a computer without a disk its address and its system.",
    "ref": 43,
    "port": 67
+  },
+  {
+   "id": "ldap",
+   "name": "LDAP",
+   "layer": "services",
+   "since": 1993,
+   "what": "Looks up people, groups and devices in a directory. It is a lighter way than the one before it, DAP.",
+   "ref": 96,
+   "port": 389
   },
   {
    "id": "syslog",
@@ -495,6 +716,23 @@
    "port": 319
   },
   {
+   "id": "stun",
+   "name": "STUN",
+   "layer": "services",
+   "since": 2003,
+   "what": "Tells a program which public address it has behind NAT.",
+   "ref": 97,
+   "port": 3478
+  },
+  {
+   "id": "netconf",
+   "name": "NETCONF",
+   "layer": "services",
+   "since": 2006,
+   "what": "Reads and changes the settings of network devices as structured data.",
+   "ref": 98
+  },
+  {
    "id": "mdns",
    "name": "Multicast DNS",
    "layer": "services",
@@ -534,6 +772,16 @@
    "port": 21
   },
   {
+   "id": "modbus",
+   "name": "Modbus",
+   "layer": "application",
+   "since": 1979,
+   "what": "Reads and writes the numbers in a machine controller. It is open and free to use, so factories still use it.",
+   "ref": 71,
+   "header": "modbus",
+   "port": 502
+  },
+  {
    "id": "smtp",
    "name": "SMTP",
    "layer": "application",
@@ -542,6 +790,15 @@
    "ref": 52,
    "tech": "smtp-email",
    "port": 25
+  },
+  {
+   "id": "tftp",
+   "name": "TFTP",
+   "layer": "application",
+   "since": 1981,
+   "what": "Copies files with the least effort: one block, one confirmation, then the next block.",
+   "ref": 99,
+   "port": 69
   },
   {
    "id": "nntp",
@@ -584,6 +841,15 @@
    "port": 445
   },
   {
+   "id": "sun-rpc",
+   "name": "Sun RPC",
+   "layer": "application",
+   "since": 1988,
+   "what": "A program calls a function on another computer as if it were its own.",
+   "ref": 100,
+   "tech": "client-server"
+  },
+  {
    "id": "nfs",
    "name": "NFS",
    "layer": "application",
@@ -613,6 +879,23 @@
    "port": 6667
   },
   {
+   "id": "gopher",
+   "name": "Gopher",
+   "layer": "application",
+   "since": 1993,
+   "what": "Documents behind menus, on servers around the world.",
+   "ref": 101,
+   "port": 70
+  },
+  {
+   "id": "bacnet",
+   "name": "BACnet",
+   "layer": "application",
+   "since": 1995,
+   "what": "The heating, air and light of a building talk to each other.",
+   "ref": 102
+  },
+  {
    "id": "rtp",
    "name": "RTP",
    "layer": "application",
@@ -620,6 +903,24 @@
    "what": "Carries the sound and pictures of calls.",
    "ref": 60,
    "header": "rtp"
+  },
+  {
+   "id": "rtsp",
+   "name": "RTSP",
+   "layer": "application",
+   "since": 1998,
+   "what": "The remote control for a stream: play, pause, stop. RTP carries the picture.",
+   "ref": 103,
+   "port": 554
+  },
+  {
+   "id": "rdp",
+   "name": "RDP",
+   "layer": "application",
+   "since": 1998,
+   "what": "Shows the screen of a far Windows computer, and sends your keys and mouse to it.",
+   "ref": 104,
+   "port": 3389
   },
   {
    "id": "sip",
@@ -642,6 +943,14 @@
    "port": 1883
   },
   {
+   "id": "bittorrent",
+   "name": "BitTorrent",
+   "layer": "application",
+   "since": 2001,
+   "what": "A file comes in pieces from many people. Who has a piece gives it to others.",
+   "ref": 105
+  },
+  {
    "id": "xmpp",
    "name": "XMPP",
    "layer": "application",
@@ -649,6 +958,32 @@
    "what": "Chat between servers of different owners, like mail.",
    "ref": 63,
    "port": 5222
+  },
+  {
+   "id": "iscsi",
+   "name": "iSCSI",
+   "layer": "application",
+   "since": 2004,
+   "what": "Commands for disks over TCP: a far disk works like one in the computer.",
+   "ref": 106,
+   "port": 3260
+  },
+  {
+   "id": "amqp",
+   "name": "AMQP",
+   "layer": "application",
+   "since": 2006,
+   "what": "Message queues that work between the programs of different makers.",
+   "ref": 107,
+   "tech": "event-log"
+  },
+  {
+   "id": "opc-ua",
+   "name": "OPC UA",
+   "layer": "application",
+   "since": 2006,
+   "what": "Machines of different makers share their values, with names and types that explain them.",
+   "ref": 108
   },
   {
    "id": "websocket",
@@ -710,12 +1045,30 @@
    "ref": 69
   },
   {
+   "id": "matter",
+   "name": "Matter",
+   "layer": "application",
+   "since": 2022,
+   "what": "Home devices of different brands work with each other.",
+   "ref": 109,
+   "tech": "matter"
+  },
+  {
    "id": "mcp",
    "name": "MCP",
    "layer": "application",
    "since": 2024,
    "what": "Connects language models with tools and data.",
    "ref": 70,
+   "tech": "ai-agents"
+  },
+  {
+   "id": "a2a",
+   "name": "A2A",
+   "layer": "application",
+   "since": 2025,
+   "what": "AI agents of different makers find each other and share a task.",
+   "ref": 110,
    "tech": "ai-agents"
   }
  ],
@@ -1086,6 +1439,227 @@
    "title": "Model Context Protocol",
    "publisher": "Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Model_Context_Protocol",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Modbus",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Modbus",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Token Ring",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Token_Ring",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "CAN bus",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/CAN_bus",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "IEEE 802.1D",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/IEEE_802.1D",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Fibre Channel",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fibre_Channel",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "RFC 2516: A Method for Transmitting PPP Over Ethernet (PPPoE)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc2516.txt"
+  },
+  {
+   "title": "RFC 2661: Layer Two Tunneling Protocol \"L2TP\"",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc2661.txt"
+  },
+  {
+   "title": "Link aggregation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Link_aggregation",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "IEEE 802.15.4",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/IEEE_802.15.4",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Near-field communication",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Near-field_communication",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Zigbee",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Zigbee",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Link Layer Discovery Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Link_Layer_Discovery_Protocol",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "RFC 4944: Transmission of IPv6 Packets over IEEE 802.15.4 Networks",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc4944.txt"
+  },
+  {
+   "title": "Thread (network protocol)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Thread_(network_protocol)",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "RFC 8926: Geneve: Generic Network Virtualization Encapsulation",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc8926.txt"
+  },
+  {
+   "title": "Enhanced Interior Gateway Routing Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Enhanced_Interior_Gateway_Routing_Protocol",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "RFC 2117: Protocol Independent Multicast-Sparse Mode (PIM-SM)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc2117.txt"
+  },
+  {
+   "title": "RFC 6550: RPL: IPv6 Routing Protocol for Low-Power and Lossy Networks",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc6550.txt"
+  },
+  {
+   "title": "RFC 7432: BGP MPLS-Based Ethernet VPN",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc7432.txt"
+  },
+  {
+   "title": "RFC 8754: IPv6 Segment Routing Header (SRH)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc8754.txt"
+  },
+  {
+   "title": "RFC 1928: SOCKS Protocol Version 5",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1928.txt"
+  },
+  {
+   "title": "RFC 2409: The Internet Key Exchange (IKE)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc2409.txt"
+  },
+  {
+   "title": "IEEE 802.1X",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/IEEE_802.1X",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "IEEE 802.1AE",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/IEEE_802.1AE",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "RFC 812: NICNAME/WHOIS",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc812.txt"
+  },
+  {
+   "title": "RFC 1487: X.500 Lightweight Directory Access Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1487.txt"
+  },
+  {
+   "title": "RFC 3489: STUN - Simple Traversal of User Datagram Protocol (UDP) Through Network Address Translators (NATs)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc3489.txt"
+  },
+  {
+   "title": "RFC 4741: NETCONF Configuration Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc4741.txt"
+  },
+  {
+   "title": "RFC 783: The TFTP Protocol (Revision 2)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc783.txt"
+  },
+  {
+   "title": "RFC 1050: RPC: Remote Procedure Call Protocol Specification",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1050.txt"
+  },
+  {
+   "title": "RFC 1436: The Internet Gopher Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1436.txt"
+  },
+  {
+   "title": "BACnet",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/BACnet",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "RFC 2326: Real Time Streaming Protocol (RTSP)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc2326.txt"
+  },
+  {
+   "title": "Remote Desktop Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Remote_Desktop_Protocol",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "BitTorrent",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/BitTorrent",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "RFC 3720: Internet Small Computer Systems Interface (iSCSI)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc3720.txt"
+  },
+  {
+   "title": "Advanced Message Queuing Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Advanced_Message_Queuing_Protocol",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "OPC Unified Architecture",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/OPC_Unified_Architecture",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Matter (standard)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Matter_(standard)",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Agent2Agent",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Agent2Agent",
    "licence": "CC BY-SA 4.0"
   }
  ]

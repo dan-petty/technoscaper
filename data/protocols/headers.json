@@ -2368,6 +2368,71 @@
     "text": "The 16 bytes of ones are left from an old plan for security. Nobody uses them, but each message still has them.",
     "ref": 30
    }
+  },
+  {
+   "id": "modbus",
+   "name": "Modbus TCP message",
+   "short": "Modbus",
+   "layer": "application",
+   "since": 1979,
+   "standard": "Modbus Messaging on TCP/IP",
+   "ref": 34,
+   "what": "A question to the controller of a machine. Modbus began on serial lines; over TCP it has this header in front.",
+   "example": "A control room asks machine 17 for three of its numbers.",
+   "hex": "0001000000061103",
+   "rest": "006b0003",
+   "nest": {
+    "in": ["ethernet", "ipv4", "tcp"],
+    "named": "The TCP header names it by its destination port, 502.",
+    "next": "The data of the function. Here: the number of the first register and how many to read.",
+    "ref": 34
+   },
+   "fields": [
+    {
+     "name": "Transaction ID",
+     "bits": 16,
+     "role": "control",
+     "show": "dec",
+     "means": "The answer repeats it, so that question and answer find each other.",
+     "says": null
+    },
+    {
+     "name": "Protocol ID",
+     "bits": 16,
+     "role": "type",
+     "show": "dec",
+     "means": "Always 0 for Modbus.",
+     "says": null
+    },
+    {
+     "name": "Length",
+     "bits": 16,
+     "role": "size",
+     "show": "dec",
+     "means": "The bytes that follow this field.",
+     "says": null
+    },
+    {
+     "name": "Unit ID",
+     "bits": 8,
+     "role": "address",
+     "show": "dec",
+     "means": "The machine that is asked. 255 stands for none in particular.",
+     "says": null
+    },
+    {
+     "name": "Function code",
+     "bits": 8,
+     "role": "type",
+     "show": "dec",
+     "means": "What the controller must do.",
+     "says": "Read registers"
+    }
+   ],
+   "quirk": {
+    "text": "The TCP form has no checksum of its own, because the layers below already check the data.",
+    "ref": 34
+   }
   }
  ],
  "packets": [
@@ -2795,6 +2860,12 @@
    "title": "IEEE 802 Numbers (EtherTypes)",
    "publisher": "IANA",
    "url": "https://www.iana.org/assignments/ieee-802-numbers/"
+  },
+  {
+   "title": "Modbus",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Modbus",
+   "licence": "CC BY-SA 4.0"
   }
  ]
 }

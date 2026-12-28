@@ -442,6 +442,19 @@
    "max": {
     "Length": 4096
    }
+  },
+  "modbus": {
+   "names": {
+    "Function code": {
+     "1": "Read coils",
+     "3": "Read registers",
+     "5": "Write one coil",
+     "6": "Write one register"
+    }
+   },
+   "must": {
+    "Protocol ID": 0
+   }
   }
  },
  "refs": [
