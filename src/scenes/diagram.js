@@ -1,6 +1,8 @@
 // Mermaid text in, isometric drawing out. Groups are cut slabs, nodes are models on plinths, edges are cables that
 // lie on the slabs and climb their steps. "Take apart" lifts every group off the sheet along dashed lines.
 import { pack, packed, unpack } from '../core/pako.js';
+import { isKube } from '../graph/kube.js';
+import { files } from './kube.js';
 import * as T from 'three';
 import { names } from '../parts/icons.js';
 import { all as icons } from '../parts/icons-tech.js';
@@ -177,7 +179,7 @@ const PILLARS = { operations: 'Operational excellence', security: 'Security', re
 let mine = '';
 /** An address with more letters than this does not survive in many programs. */
 const LONG = 8000;
-const credits = [{ what: 'Diagram text', text: 'Mermaid', url: 'https://mermaid.js.org/', licence: 'MIT' }, { what: 'Layout', text: 'Eclipse Layout Kernel (elkjs)', url: 'https://eclipse.dev/elk/', licence: 'EPL 2.0' }, { what: 'Lettering', text: 'Hershey Fonts, by Dr. A. V. Hershey at the U.S. National Bureau of Standards; data format by James Hurt, Cognition, Inc.' }];
+const credits = [{ what: 'Diagram text', text: 'Mermaid', url: 'https://mermaid.js.org/', licence: 'MIT' }, { what: 'Layout', text: 'Eclipse Layout Kernel (elkjs)', url: 'https://eclipse.dev/elk/', licence: 'EPL 2.0' }, { what: 'Reads Kubernetes files', text: 'js-yaml', url: 'https://github.com/nodeca/js-yaml', licence: 'MIT' }, { what: 'Lettering', text: 'Hershey Fonts, by Dr. A. V. Hershey at the U.S. National Bureau of Standards; data format by James Hurt, Cognition, Inc.' }];
 
 export default {
   async build({ kit, eng, calls: marks, side, rebuild, refresh, arg, setArg, data, open }) {
@@ -186,7 +188,7 @@ export default {
     const q = new URLSearchParams(location.search), pick = document.createElement('select'), area = document.createElement('textarea'), note = document.createElement('p');
     pick.setAttribute('aria-label', 'Example'); for (const [name, list] of [['Examples', samples], ...book.groups.map(g => [g.name, book.diagrams.filter(d => d.group === g.id)])]) { const g = Object.assign(document.createElement('optgroup'), { label: name }); g.append(...list.map(s => new Option(s.name, s.id))); pick.append(g); } pick.append(Object.assign(new Option('Your own text', 'own'), { hidden: true }));
     area.setAttribute('aria-label', 'Mermaid text'); area.spellcheck = false; area.wrap = 'off'; area.style.cssText = `margin:8px 0 0;${innerWidth > 620 ? 'height:min(38vh,340px)' : ''}`; note.setAttribute('role', 'status'); note.style.cssText = 'margin:8px 0 0;overflow-wrap:anywhere';
-    const desk = document.createElement('div'); const trial = document.createElement('div'); desk.append(pick, area, note, trial); side.append(desk);
+    const desk = document.createElement('div'); const trial = document.createElement('div'), yours = files(text => { area.value = text; return typed(); }); desk.append(pick, area, note, yours.box, trial); side.append(desk);
     if (known(arg)) ref = await fetched(arg).catch(() => null); const start = ref || samples.find(s => s.id === arg) || samples[0], given = arg === 'own' ? mine : packed(arg) ? await unpack(arg).catch(e => { console.warn(e.message); broken = true; return ''; }) : q.get('mermaid'); pick.value = given ? 'own' : start.id; if (given) ref = null; area.value = given || start.text; tell(); // ?mermaid=... opens a drawing from a link
     let amount = START;
     /** The page about a reference diagram, under its text. */
@@ -243,7 +245,8 @@ export default {
       catch (err) { if (at === turn) note.textContent = err.message === 'empty' ? 'There is nothing to draw yet. Add a line such as a --> b.' : plain(err, text); return null; }
     };
     const redraw = async () => { const c = await update(); if (!c) return; rebuild(c); if (pick.value === 'own') { const text = area.value, code = await pack(text).catch(() => 'own'); if (area.value === text && pick.value === 'own') setArg(code.length > LONG ? 'own' : code); } }; // the address keeps the text
-    area.oninput = () => { pick.value = 'own'; if (ref) { ref = null; tell(); } mine = area.value; setArg('own'); clearTimeout(timer); timer = setTimeout(redraw, 450); };
+    /** The text is the visitor's own now. */ function typed(wait = 0) { pick.value = 'own'; if (ref) { ref = null; tell(); } mine = area.value; setArg('own'); clearTimeout(timer); if (!wait) return redraw(); timer = setTimeout(async () => { if (!isKube(area.value)) return redraw(); note.textContent = ''; await yours.take(area.value); }, wait); }
+    area.oninput = () => typed(450);
     pick.onchange = async () => { const id = pick.value, s = known(id) ? await fetched(id).catch(() => null) : samples.find(x => x.id === id); if (pick.value !== id) return; if (!s) { note.textContent = 'This diagram did not load. Check the connection.'; return; } ref = known(id) ? s : null; tell(); area.value = s.text; setArg(s.id); redraw(); };
     const first = (await update()) || await make(start.text); if (broken) note.textContent = 'The diagram in this link is damaged, so this is an example. Ask for the link again.'; return first;
   },
