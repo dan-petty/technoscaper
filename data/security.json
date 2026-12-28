@@ -34,6 +34,7 @@
    "kind": "holes",
    "what": "A bill for computer time was wrong by 75 cents. An astronomer looked for the reason and found a spy.",
    "ref": 0,
+   "story": "In 1986 the astronomer Clifford Stoll was asked to explain a difference of 75 cents in the computer bills of a laboratory in Berkeley. He found a hacker who used its computers to look for military ones. Stoll followed him for ten months, printed all that he typed, and set a trap with invented secret files. It worked: the West German post office traced the calls to Markus Hess in Hanover, who sold what he found to the Soviet secret service.",
    "cost": "Military computers in the United States were open to a hacker, who sold what he found to the KGB.",
    "text": [
     "flowchart LR",
@@ -151,6 +152,12 @@
    "kind": "people",
    "what": "A mail with a love letter came from somebody that you knew. The letter was a program.",
    "ref": 1,
+   "story": "On May 4, 2000, millions of people got a mail with a love letter from somebody they knew. Who opened it started a program that wrote over files and sent the same mail to the whole address book. It went around the world within hours, and large companies and offices switched off their mail. The author was a former student in the Philippines. The country had no law against it yet, so he went free.",
+   "quote": {
+    "text": "kindly check the attached LOVELETTER coming from me.",
+    "by": "The text of the mail",
+    "ref": 1
+   },
    "cost": "Tens of millions of computers, about 10 percent of those on the internet, and damage of about 10 billion US dollars.",
    "text": [
     "flowchart LR",
@@ -264,6 +271,12 @@
    "kind": "machines",
    "what": "A program crossed into a plant that was not on the internet. It broke machines, and the screens said that all was well.",
    "ref": 2,
+   "story": "In June 2010 a security company in Belarus found a program that spied on machines and changed them. It had entered the Iranian nuclear plant at Natanz, which was not on the internet, on a USB drive. There it made centrifuges run at wrong speeds until they broke, while the screens showed normal values. Reporters name the United States and Israel as its makers. Neither has said so.",
+   "quote": {
+    "text": "a one-shot weapon",
+    "by": "Ralph Langner, who took the program apart, 2010",
+    "ref": 2
+   },
    "cost": "One institute estimates that up to 1,000 centrifuges broke, about 10 percent of the plant.",
    "text": [
     "flowchart LR",
@@ -365,6 +378,12 @@
    "kind": "supplier",
    "what": "One small company could say who is who on the internet. Somebody broke in and made a false Google.",
    "ref": 3,
+   "story": "DigiNotar was a small Dutch company whose word every browser trusted. In 2011 somebody broke in and made at least 531 false certificates, one of them for Google. With it, somebody could read along between Gmail and its users while the browser showed a safe connection. The main target was about 300,000 people in Iran. DigiNotar saw the break-in in July and told nobody outside. In August the browser Chrome noticed the false certificate, and it all came out. In September the company was bankrupt.",
+   "quote": {
+    "text": "The people affected were primarily located in Iran.",
+    "by": "Heather Adkins of Google, August 29, 2011",
+    "ref": 18
+   },
    "cost": "About 300,000 people in Iran were the main target. The company was bankrupt two months later.",
    "text": [
     "flowchart LR",
@@ -476,6 +495,12 @@
    "kind": "supplier",
    "what": "The attackers came in with the login of a company for heating and cooling. They left with the cards of the customers.",
    "ref": 5,
+   "story": "Before Christmas 2013 attackers stole up to 40 million payment cards from the American stores of Target. They had come in with the login of a small company for heating and cooling. From the portal for suppliers they reached the cash registers and put a program there that copied each card. The alarm system of Target reported it, but nobody acted. The head of the company lost his post five months later.",
+   "quote": {
+    "text": "Target missed a number of opportunities along the kill chain to stop the attackers and prevent the massive data breach.",
+    "by": "Report for a committee of the US Senate, March 2014",
+    "ref": 4
+   },
    "cost": "Up to 40 million payment cards, and the contact data of up to 70 million people.",
    "text": [
     "flowchart LR",
@@ -577,6 +602,12 @@
    "kind": "machines",
    "what": "People far away moved the switches of three power companies.",
    "ref": 7,
+   "story": "On December 23, 2015, operators at three Ukrainian power companies lost control of their computers. People from outside, with real logins, opened the switches of the substations one after the other. About 225,000 customers sat in the dark. The attackers also erased computers and blocked the call center. After one to six hours the power was back. It was the first public case of a power cut by hackers.",
+   "quote": {
+    "text": "The cyber-attack was reportedly synchronized and coordinated, probably following extensive reconnaissance of the victim networks.",
+    "by": "The US government team that helped to investigate, February 2016",
+    "ref": 6
+   },
    "cost": "About 225,000 customers had no power for 1 to 6 hours.",
    "text": [
     "flowchart LR",
@@ -684,6 +715,7 @@
    "kind": "logins",
    "what": "Somebody sent 35 payment orders in the name of a central bank. A spelling mistake helped to stop them.",
    "ref": 8,
+   "story": "In February 2016 thieves got into the computers of the central bank of Bangladesh. On a weekend they sent 35 payment orders to New York, for almost one billion US dollars. Most were stopped for a check, and one because of a spelling mistake. But 81 million dollars reached a bank in Manila and went on into casinos. American prosecutors see possible links to North Korea. The head of the central bank resigned.",
    "cost": "81 million US dollars went to the Philippines. About 15 million came back.",
    "text": [
     "flowchart LR",
@@ -790,6 +822,12 @@
    "kind": "logins",
    "what": "Cameras and home routers still had the password from the factory. Together they took famous websites away.",
    "ref": 9,
+   "story": "On October 21, 2016, Twitter, Netflix, Reddit and many other websites could not be reached for hours. Nobody had attacked them. The target was Dyn, a company that tells browsers where a website is. The attack came from a great number of cameras and home routers. The program Mirai had taken them over, because they still had their password from the factory. Its authors had first used it against servers of the game Minecraft.",
+   "quote": {
+    "text": "When I first go in DDoS industry, I wasn’t planning on staying in it long",
+    "by": "“Anna-senpai”, who published the program, 2016",
+    "ref": 19
+   },
    "cost": "Twitter, GitHub, Netflix, Reddit, Airbnb and many more could not be reached.",
    "text": [
     "flowchart LR",
@@ -889,6 +927,12 @@
    "kind": "holes",
    "what": "The repair was there for two months, but many computers did not have it. Then a program came that needed no click.",
    "ref": 10,
+   "story": "On May 12, 2017, screens in 150 countries showed the same message: pay, or lose your files. The worm WannaCry went from one Windows computer to the next without a click. Its tool came from the American agency NSA, from which it had been stolen. Microsoft had a repair since March, but many had not installed it. A researcher, Marcus Hutchins, found a web address in the worm and registered it. That stopped it.",
+   "quote": {
+    "text": "An equivalent scenario with conventional weapons would be the U.S. military having some of its Tomahawk missiles stolen.",
+    "by": "Brad Smith, president of Microsoft, May 14, 2017",
+    "ref": 20
+   },
    "cost": "More than 300,000 computers in 150 countries.",
    "text": [
     "flowchart LR",
@@ -1000,6 +1044,12 @@
    "kind": "holes",
    "what": "A company that collects data about the debts of people missed one repair.",
    "ref": 12,
+   "story": "Equifax collects data about the debts of people. In March 2017 a repair for one of its programs came out, and the company missed it. From May, attackers used the hole and copied the data of 147.9 million people for 76 days. A device that should have seen it was blind, because its certificate had expired. When a new one was put in, the theft was visible at once. The company later agreed to pay at least 575 million US dollars.",
+   "quote": {
+    "text": "Such a breach was entirely preventable.",
+    "by": "Report of a committee of the US House of Representatives, 2018",
+    "ref": 21
+   },
    "cost": "Private data of 147.9 million Americans and 15.2 million British people.",
    "text": [
     "flowchart LR",
@@ -1116,6 +1166,12 @@
    "kind": "supplier",
    "what": "An update of a program for taxes in Ukraine stopped companies all over the world.",
    "ref": 11,
+   "story": "On June 27, 2017, an update of a tax program that many companies in Ukraine use brought a hidden malware with it. Within hours it stopped whole company networks around the world, also at the shipping company Maersk and the drug maker Merck. It looked like blackmail, but there was no way to get the files back: it was made to destroy. The United States blamed the Russian military.",
+   "quote": {
+    "text": "In June 2017, the Russian military launched the most destructive and costly cyber-attack in history.",
+    "by": "The White House, February 15, 2018",
+    "ref": 22
+   },
    "cost": "More than 10 billion US dollars, says an estimate of the White House.",
    "text": [
     "flowchart LR",
@@ -1219,6 +1275,12 @@
    "kind": "people",
    "what": "Barack Obama, Bill Gates and Apple promised to double your money. A telephone call had opened their accounts.",
    "ref": 13,
+   "story": "On July 15, 2020, the accounts of Barack Obama, Bill Gates, Apple and others promised to send back double for each bitcoin. The attackers had called employees of Twitter, said that they were from the company, and got their logins. With a tool for support they took over 130 accounts. For a time Twitter let no verified account write. The attackers got more than 100,000 US dollars, and three people were charged two weeks later.",
+   "quote": {
+    "text": "We all feel terrible this happened.",
+    "by": "Jack Dorsey, head of Twitter, the same night",
+    "ref": 13
+   },
    "cost": "130 accounts were taken over, and 45 of them sent the false message.",
    "text": [
     "flowchart LR",
@@ -1323,6 +1385,12 @@
    "kind": "supplier",
    "what": "The attackers did not break into the ministries. They broke into the factory of a program that the ministries used.",
    "ref": 14,
+   "story": "In December 2020 the security company FireEye looked for the thief of its own tools, and found a hidden door in Orion, a program that watches networks. The attackers had got into the maker, SolarWinds, and put the door into its official updates. About 18,000 customers installed one. The attackers used it only for a few, among them American ministries, and read their mail for months. The American government names the Russian foreign intelligence service.",
+   "quote": {
+    "text": "As much as anything, this attack provides a moment of reckoning.",
+    "by": "Brad Smith, president of Microsoft, December 17, 2020",
+    "ref": 23
+   },
    "cost": "Mail and documents of American ministries were open for months, also at the Treasury and at Commerce.",
    "text": [
     "flowchart LR",
@@ -1438,6 +1506,12 @@
    "kind": "logins",
    "what": "One old password stopped the pipeline that brings almost half of the fuel to the American East Coast.",
    "ref": 15,
+   "story": "On May 7, 2021, the company that runs the largest fuel pipeline to the American East Coast found a demand for ransom on a screen. Attackers had logged in with an old password and locked its office computers. The company stopped the pumps to be safe. It paid 4.4 million US dollars, but the pipeline stood still for days. People rushed to buy, and many filling stations were empty. The police later got back most of the bitcoins.",
+   "quote": {
+    "text": "Shutting down the pipeline was absolutely the right decision",
+    "by": "Joseph Blount, head of the company, to the US Senate, June 8, 2021",
+    "ref": 24
+   },
    "cost": "4.4 million US dollars of ransom, and empty filling stations in several states.",
    "text": [
     "flowchart LR",
@@ -1538,6 +1612,12 @@
    "kind": "logins",
    "what": "A company in the background handles payments for American medicine. When it stopped, doctors and pharmacies waited for their money.",
    "ref": 17,
+   "story": "Change Healthcare handles payments between American doctors, pharmacies and insurers. On February 21, 2024, attackers locked its systems. They had come in nine days before through a portal that asked only for a password. For weeks many doctors got no money, and some patients had to pay the full price for medicine. The owner, UnitedHealth, paid a ransom. The data of about 192.7 million people was stolen, more than half of the country.",
+   "quote": {
+    "text": "As chief executive officer, the decision to pay a ransom was mine. This was one of the hardest decisions I’ve ever had to make.",
+    "by": "Andrew Witty, head of UnitedHealth, to the US Senate, May 1, 2024",
+    "ref": 25
+   },
    "cost": "The data of about 192.7 million people, says the company. A payment of about 22 million US dollars to the attackers was reported.",
    "text": [
     "flowchart LR",
@@ -1644,6 +1724,12 @@
    "kind": "supplier",
    "what": "A helpful stranger worked for two years on a small free program. The goal was a secret door into Linux servers.",
    "ref": 16,
+   "story": "On March 29, 2024, the developer Andres Freund wrote to a mailing list: a small program that many Linux systems use had a secret door. He had only looked for the reason why logins took half a second longer. A person with the name Jia Tan had helped the project for more than two years, won the trust of its tired maintainer and then hidden the door in a release. It was found weeks later, before the large Linux systems used it.",
+   "quote": {
+    "text": "The upstream xz repository and the xz tarballs have been backdoored.",
+    "by": "Andres Freund, mail of March 29, 2024",
+    "ref": 26
+   },
    "cost": "Almost none. Only test versions of Linux had it when it was found.",
    "text": [
     "flowchart LR",
@@ -1875,6 +1961,60 @@
    "publisher": "Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Change_Healthcare",
    "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "An update on attempted man-in-the-middle attacks",
+   "publisher": "Google Security Blog",
+   "url": "https://security.googleblog.com/2011/08/update-on-attempted-man-in-middle.html",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Source Code for IoT Botnet ‘Mirai’ Released",
+   "publisher": "Krebs on Security",
+   "url": "https://krebsonsecurity.com/2016/10/source-code-for-iot-botnet-mirai-released/",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "The need for urgent collective action to keep people safe online",
+   "publisher": "Microsoft",
+   "url": "https://blogs.microsoft.com/on-the-issues/2017/05/14/need-urgent-collective-action-keep-people-safe-online-lessons-last-weeks-cyberattack/",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "The Equifax Data Breach",
+   "publisher": "US House Committee on Oversight",
+   "url": "https://oversight.house.gov/wp-content/uploads/2018/12/Equifax-Report.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Statement from the Press Secretary",
+   "publisher": "The White House, National Archives",
+   "url": "https://trumpwhitehouse.archives.gov/briefings-statements/statement-press-secretary-25/",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "A moment of reckoning",
+   "publisher": "Microsoft",
+   "url": "https://blogs.microsoft.com/on-the-issues/2020/12/17/cyberattacks-cybersecurity-solarwinds-fireeye/",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Testimony of Joseph Blount",
+   "publisher": "US Senate Committee on Homeland Security",
+   "url": "https://www.hsgac.senate.gov/wp-content/uploads/imo/media/doc/Testimony-Blount-2021-06-08.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Testimony of Andrew Witty",
+   "publisher": "US Senate Committee on Finance",
+   "url": "https://www.finance.senate.gov/imo/media/doc/0501_witty_testimony.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "backdoor in upstream xz/liblzma leading to ssh server compromise",
+   "publisher": "oss-security mailing list, at Openwall",
+   "url": "https://www.openwall.com/lists/oss-security/2024/03/29/4",
    "read": "2026-12-28"
   }
  ]

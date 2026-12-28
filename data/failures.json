@@ -33,6 +33,12 @@
    "kind": "numbers",
    "what": "The first American probe to Venus flew for less than five minutes. One sign was missing in the rules for its guidance.",
    "ref": 0,
+   "story": "In July 1962 NASA launched its first probe to Venus. A hardware failure upset the radio guidance of the Atlas rocket, and the computer on the ground had to help. But its program had a mistake: a line over one letter, which meant “smoothed”, had been lost in the formula. So the program took each small jump for a real change and steered against it. The rocket left its path, toward busy shipping lanes. After less than five minutes a safety officer destroyed it.",
+   "quote": {
+    "text": "For Want of Hyphen, Venus Rocket is Lost",
+    "by": "Headline in The New York Times, 1962",
+    "ref": 0
+   },
    "cost": "The rocket and the probe. There was no crew.",
    "text": [
     "flowchart LR",
@@ -112,6 +118,12 @@
    "kind": "networks",
    "what": "The whole network was down for hours. Three false copies of one short message chased each other around, and each looked newer than the last.",
    "ref": 1,
+   "story": "On October 27, 1980, almost no machine on the ARPANET could reach another one for several hours. A faulty machine had lost single bits in a status message, and three versions of it were on the way. By the rule for “newer”, each one was newer than the last, in a circle. So all machines passed them on without end and had no time for anything else. The network ran again when the engineers made all machines ignore every message from the faulty one.",
+   "quote": {
+    "text": "For a period of several hours, the network appeared to be unusable, due to what was later diagnosed as a high priority software process running out of control.",
+    "by": "Eric Rosen, who wrote the report, 1981",
+    "ref": 1
+   },
    "cost": "Several hours without a network.",
    "text": [
     "flowchart LR",
@@ -206,6 +218,12 @@
    "kind": "timing",
    "what": "A machine for radiation therapy gave some patients about 100 times the planned dose. The cause was old software without its old safety parts.",
    "ref": 2,
+   "story": "The Therac-25 was a machine that treated cancer with radiation. Between 1985 and 1987 it gave at least six patients a massive overdose, and several of them died. A quick correction at the keyboard could bring two parts of its program out of step, and the beam then fired with full force. Older machines had safety parts in the hardware against this. The new one trusted its software. The maker first answered the hospitals that an overdose was impossible.",
+   "quote": {
+    "text": "After careful consideration, we are of the opinion that this damage could not have been produced by any malfunction of the Therac-25 or by any operator error.",
+    "by": "The maker AECL, letter to a hospital, 1986",
+    "ref": 20
+   },
    "cost": "Six known accidents from 1985 to 1987. Several patients died.",
    "text": [
     "flowchart LR",
@@ -298,6 +316,7 @@
    "kind": "doors",
    "what": "A student wanted to find out how large the internet was. His program copied itself too often, and thousands of machines stopped.",
    "ref": 3,
+   "story": "On November 2, 1988, Robert Morris, a student at Cornell, let a program loose that copied itself from machine to machine. He started it from another university. It used known holes and simple passwords. To be safe it copied itself again in one case of seven, even where it already was. That was far too often: the machines slowed down until they were of no use. For days, networks cut themselves off to clean up. Morris got three years of probation and a fine.",
    "cost": "About 6,000 machines is the usual number, but it is a guess.",
    "text": [
     "flowchart LR",
@@ -383,6 +402,7 @@
    "kind": "numbers",
    "what": "A defense system lost track of time by a third of a second after 100 hours. A missile got through and hit a barracks.",
    "ref": 5,
+   "story": "On February 25, 1991, during the Gulf War, a Scud missile hit a barracks in Dhahran in Saudi Arabia and killed 28 American soldiers. A Patriot battery stood there to stop such missiles. It had run for 100 hours, and its clock had a tiny error that grew with each hour. By then it was a third of a second. The radar saw the missile, looked for it next in the wrong place, and dropped it as a false alarm. Israel had reported the problem two weeks before.",
    "cost": "28 soldiers were killed.",
    "text": [
     "flowchart LR",
@@ -470,6 +490,12 @@
    "kind": "numbers",
    "what": "A new processor divided wrongly in rare cases. A professor of mathematics found it while he counted prime numbers.",
    "ref": 6,
+   "story": "In 1994 the mathematician Thomas Nicely found that his new computer divided wrongly. The fault was in the Pentium itself: five numbers were missing from a table inside the chip. Intel had known for months. It said that most people would never notice, and at first replaced chips only for those who could show that they needed it. The anger grew, also in the newspapers. In December Intel offered a new chip to everybody. It cost the company 475 million US dollars.",
+   "quote": {
+    "text": "It appears that there is a bug in the floating point unit (numeric coprocessor) of many, and perhaps all, Pentium processors.",
+    "by": "Thomas Nicely, mail of October 30, 1994",
+    "ref": 21
+   },
    "cost": "475 million US dollars for the maker.",
    "text": [
     "flowchart LR",
@@ -547,6 +573,12 @@
    "kind": "numbers",
    "what": "A new rocket broke up less than a minute after its start. One number was too large for its place in the memory.",
    "ref": 7,
+   "story": "On June 4, 1996, the first Ariane 5 took off with four research satellites. After 37 seconds it turned sharply, broke up and destroyed itself. Its guidance software came from the older and slower Ariane 4. One number for the sideways speed became too large for its place in the memory, and the guidance computer stopped. The reserve ran the same program and stopped too. The part that failed was not even needed after the start.",
+   "quote": {
+    "text": "This loss of information was due to specification and design errors in the software of the inertial reference system.",
+    "by": "The inquiry board, July 1996",
+    "ref": 22
+   },
    "cost": "More than 370 million US dollars. There was no crew.",
    "text": [
     "flowchart LR",
@@ -636,6 +668,12 @@
    "kind": "networks",
    "what": "One router told the internet that it knew the best way to almost everywhere. The internet believed it and sent it all the traffic.",
    "ref": 8,
+   "story": "On April 25, 1997, a router of a small American provider told its neighbors that it had the best way to a large part of the internet. It had received the routes from a customer and, by a fault, cut them into smaller pieces under its own number. In BGP the more exact route wins, so traffic from everywhere went there and got lost. The provider pulled the plug on the router, but the wrong routes stayed in other networks for a while.",
+   "quote": {
+    "text": "Not having a filter imposed on the inbound side was our error.",
+    "by": "Vincent Bono of the provider, mail of the next day",
+    "ref": 23
+   },
    "cost": "Trouble on the whole internet.",
    "text": [
     "flowchart LR",
@@ -723,6 +761,12 @@
    "kind": "numbers",
    "what": "One team used pounds, and the other used newtons. The probe came too close to Mars and was lost.",
    "ref": 9,
+   "story": "In September 1999 the Mars Climate Orbiter reached Mars after a flight of nine months. It went behind the planet and never came back. A program of the maker gave the push of its thrusters in pounds, and the program of NASA read the numbers as newtons. So the path was calculated wrongly for months. The probe came down to about 57 km, where the air was too thick for it. Two navigators had seen the signs, but nobody followed them up.",
+   "quote": {
+    "text": "The MCO MIB has determined that the root cause for the loss of the MCO spacecraft was the failure to use metric units in the coding of a ground software file",
+    "by": "The investigation board of NASA, November 1999",
+    "ref": 24
+   },
    "cost": "The orbiter and its sister, the lander, cost 327.6 million US dollars together.",
    "text": [
     "flowchart LR",
@@ -808,6 +852,12 @@
    "kind": "doors",
    "what": "A program of 376 bytes went around the world in ten minutes. The repair for its hole was six months old.",
    "ref": 10,
+   "story": "On January 25, 2003, a worm that fits into one single packet hit database servers of Microsoft. It doubled every few seconds and found most of its 75,000 victims within ten minutes. It stayed in the memory and wrote nothing to the disk. But each victim sent copies as fast as its line allowed, so routers crashed and the internet became slow around the world. A repair had been there for six months. Many had not installed it.",
+   "quote": {
+    "text": "The Sapphire Worm was the fastest computer worm in history.",
+    "by": "Seven researchers who measured it, 2003. Sapphire is another name for Slammer",
+    "ref": 25
+   },
    "cost": "About 75,000 victims.",
    "text": [
     "flowchart LR",
@@ -883,6 +933,12 @@
    "kind": "timing",
    "what": "An alarm system stopped without a word. For more than an hour, nobody in the control room saw that power lines were failing.",
    "ref": 11,
+   "story": "On a hot afternoon in August 2003, power lines in Ohio sagged into trees and switched off. The alarm program of the company FirstEnergy had stopped because of a fault, and nobody in the control room knew. So for more than an hour nobody acted, while more lines failed. Then the network broke down step by step. About 55 million people in eight American states and in Ontario lost their power. Most had it back by midnight.",
+   "quote": {
+    "text": "for over an hour no one in FE’s control room grasped that their computer systems were not operating properly",
+    "by": "The task force of the United States and Canada, 2004. FE is FirstEnergy",
+    "ref": 26
+   },
    "cost": "About 55 million people without power.",
    "text": [
     "flowchart LR",
@@ -970,6 +1026,7 @@
    "kind": "change",
    "what": "A trading company put new software on seven of its eight servers. The eighth one bought and sold without end.",
    "ref": 12,
+   "story": "On August 1, 2012, the trading company Knight Capital used new software for the first time. A technician had copied it to only seven of its eight servers. On the eighth, a switch with a new meaning started an old, forgotten function that bought and sold without end. In about 45 minutes it made four million trades. Knight lost 440 million US dollars, more than it could bear. Investors saved it, and a rival bought it.",
    "cost": "A loss of 440 million US dollars.",
    "text": [
     "flowchart LR",
@@ -1053,6 +1110,12 @@
    "kind": "doors",
    "what": "A small extra of a security program gave away what was in the memory of the server: passwords, and even secret keys.",
    "ref": 13,
+   "story": "On April 7, 2014, a mistake in OpenSSL became public. This free program protects a large part of the web. Anybody could ask a server for more than there was to send, and the server answered with what lay next in its memory: passwords, and even its secret key. The mistake had been there for two years. About half a million websites had to get the repair and new keys.",
+   "quote": {
+    "text": "“Catastrophic” is the right word. On the scale of 1 to 10, this is an 11.",
+    "by": "Bruce Schneier, security expert, April 2014",
+    "ref": 27
+   },
    "cost": "About 17% of the secure web servers, half a million.",
    "text": [
     "flowchart LR",
@@ -1137,6 +1200,12 @@
    "kind": "change",
    "what": "A programmer deleted a tiny package after a quarrel about a name. Programs around the world could no longer be built.",
    "ref": 14,
+   "story": "In March 2016 the programmer Azer Koçulu lost a quarrel with the company Kik about the name of one of his packages. In protest he took all 273 of his packages out of the store npm. One of them, left-pad, had eleven lines and put spaces in front of a text. Thousands of projects needed it without knowing, and they could no longer be built. After about two hours npm put the package back, and later changed its rules.",
+   "quote": {
+    "text": "It was abrupt unpublishing, not our resolution policy, that led to yesterday’s disruptions.",
+    "by": "The company npm, March 2016",
+    "ref": 28
+   },
    "cost": "About two hours, until the package was put back.",
    "text": [
     "flowchart LR",
@@ -1222,6 +1291,12 @@
    "kind": "change",
    "what": "Late at night, an engineer deleted the wrong folder. Then it turned out that the backups had not worked.",
    "ref": 15,
+   "story": "On the evening of January 31, 2017, the second database of GitLab.com could no longer follow the first. An engineer wanted to empty the second one, but was on the first one, and deleted 300 GB of live data within seconds. Then the team found out that none of its backups worked. A copy for tests, made by chance six hours before, saved the rest. GitLab worked on the repair in public, with a live video.",
+   "quote": {
+    "text": "So in other words, out of five backup/replication techniques deployed none are working reliably or set up in the first place.",
+    "by": "The team of GitLab, notes of the next day",
+    "ref": 29
+   },
    "cost": "About 18 hours offline, and six hours of data were lost.",
    "text": [
     "flowchart LR",
@@ -1318,6 +1393,12 @@
    "kind": "networks",
    "what": "One command cut the lines between all data centers of Facebook. Then its name servers took themselves off the internet.",
    "ref": 16,
+   "story": "On October 4, 2021, Facebook, Instagram and WhatsApp disappeared from the internet for six to seven hours. A command during normal work cut all lines between the data centers, and a tool that should have stopped it had a fault. The name servers then withdrew themselves, so nobody could find the company any more. Its own staff could not get in either, because their tools used the same network. Engineers had to go to the machines in person.",
+   "quote": {
+    "text": "a command was issued with the intention to assess the availability of global backbone capacity, which unintentionally took down all the connections in our backbone network",
+    "by": "Santosh Janardhan of Facebook, one day later",
+    "ref": 16
+   },
    "cost": "Six to seven hours without Facebook, Instagram and WhatsApp.",
    "text": [
     "flowchart LR",
@@ -1412,6 +1493,12 @@
    "kind": "change",
    "what": "A security program got a faulty file. 8.5 million Windows computers crashed and could not start again.",
    "ref": 18,
+   "story": "On July 19, 2024, the security company CrowdStrike sent a small file with new rules to its customers. It made the program read outside its memory, and the program runs in the core of Windows. So 8.5 million computers crashed and crashed again at each start. Airlines, hospitals and banks stood still. The good file was out after 78 minutes, but people had to go to most computers and repair them by hand.",
+   "quote": {
+    "text": "I want to sincerely apologize directly to all of you for today’s outage.",
+    "by": "George Kurtz, head of CrowdStrike, July 19, 2024",
+    "ref": 30
+   },
    "cost": "5,078 flights were cancelled in one day. The damage is estimated at tens of billions of dollars.",
    "text": [
     "flowchart LR",
@@ -1493,6 +1580,12 @@
    "kind": "change",
    "what": "A change of rights in a database doubled the length of a file. The programs that read it stopped, and with them a large part of the web.",
    "ref": 19,
+   "story": "On November 18, 2025, large websites around the world showed an error of Cloudflare, the company in front of them. A change in a database had made a list twice as long as normal. The programs that check visitors had room for 200 entries, did not expect more, and ended. The errors came and went at first, so the team thought of an attack. After about three hours it put back an old list. After almost six hours all was normal.",
+   "quote": {
+    "text": "On behalf of the entire team at Cloudflare, I would like to apologize for the pain we caused the Internet today.",
+    "by": "Matthew Prince, head of Cloudflare, on the same day",
+    "ref": 19
+   },
    "cost": "About three hours with many errors, and almost six until all worked again.",
    "text": [
     "flowchart LR",
@@ -1708,6 +1801,72 @@
    "title": "Cloudflare outage on November 18, 2025",
    "publisher": "Cloudflare",
    "url": "https://blog.cloudflare.com/18-november-2025-outage/",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "An Investigation of the Therac-25 Accidents",
+   "publisher": "Nancy Leveson and Clark Turner, IEEE Computer",
+   "url": "https://www.cs.columbia.edu/~junfeng/08fa-e6998/sched/readings/therac25.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Original Pentium FDIV flaw e-mail",
+   "publisher": "Thomas Nicely, copy at the Internet Archive",
+   "url": "https://web.archive.org/web/20190516101025/http://www.trnicely.net/pentbug/bugmail1.html",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Ariane 5, Flight 501 Failure: Report by the Inquiry Board",
+   "publisher": "Copy at the University of Minnesota",
+   "url": "https://www-users.cse.umn.edu/~arnold/disasters/ariane5rep.html",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "7007 Explanation and Apology",
+   "publisher": "NANOG mailing list, at Seclists",
+   "url": "https://seclists.org/nanog/1997/Apr/444",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Mars Climate Orbiter Mishap Investigation Board, Phase I Report",
+   "publisher": "NASA",
+   "url": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "The Spread of the Sapphire/Slammer Worm",
+   "publisher": "CAIDA",
+   "url": "https://www.caida.org/catalog/papers/2003_sapphire/",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Final Report on the August 14, 2003 Blackout",
+   "publisher": "U.S.-Canada Power System Outage Task Force",
+   "url": "https://www.energy.gov/sites/prod/files/oeprod/DocumentsandMedia/BlackoutFinal-Web.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Heartbleed",
+   "publisher": "Schneier on Security",
+   "url": "https://www.schneier.com/blog/archives/2014/04/heartbleed.html",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "kik, left-pad, and npm",
+   "publisher": "npm",
+   "url": "https://blog.npmjs.org/post/141577284765/kik-left-pad-and-npm",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "GitLab.com database incident",
+   "publisher": "GitLab",
+   "url": "https://about.gitlab.com/blog/2017/02/01/gitlab-dot-com-database-incident/",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "To Our Customers and Partners",
+   "publisher": "CrowdStrike",
+   "url": "https://www.crowdstrike.com/blog/to-our-customers-and-partners/",
    "read": "2026-12-28"
   }
  ]

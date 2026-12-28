@@ -77,7 +77,7 @@ export class Callouts {
       place();
       for (let k = 0; k < 30 && list.length > 1; k++) {
         let bad = set.map((c, j) => ({ j, cost: c.cost, keep: !!list[j].o.i.keep })).filter(b => b.cost > 1200).sort((a, b) => a.keep - b.keep || b.cost - a.cost || b.j - a.j);
-        if (!bad.length && parts.size) bad = set.map((c, j) => ({ j, c })).filter(({ j, c }) => long(c) || set.some((d, i) => i < j && meet(c, d, shelf))).slice(-1); // between many countries, a crossing or a line across the whole map leads the eye to the wrong one
+        if (!bad.length && parts.size) bad = set.map((c, j) => ({ j, c })).filter(({ j, c }) => (long(c) && !list[j].o.i.keep) || set.some((d, i) => i < j && meet(c, d, shelf))).slice(-1); // between many countries, a crossing or a line across the whole map leads the eye to the wrong one
         if (!bad.length) break; const out = new Set(bad.slice(0, Math.max(1, bad.length >> 2)).map(b => b.j)); /* many at once when many have no room: each round takes time */ for (const j of out) list[j].o.i.off = null; list = list.filter((_, j) => !out.has(j)); place();
       } // no room: one label less is better than two on top of each other
     }; fill(); if (spare.length && list.length < 10) { list.push(...spare.slice(0, 10 - list.length)); fill(); }

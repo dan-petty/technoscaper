@@ -14,12 +14,14 @@ const WORDS = {
 export async function page(app, id, first) {
   const file = await app.data(id), one = file.items.find(x => x.id === first), lib = await library(app.data).catch(() => new Map()); return one ? story(app, file, lib, one) : overview(app, file, lib);
 }
+/** What happened, from the start to the end, and what somebody said about it, word for word. */
+const told = (x, line) => { const all = [line('p', x.story, x.ref)]; if (x.quote) { const q = el('blockquote'); q.append(el('p', `\u201c${x.quote.text.replace(/\u201c/g, '\u2018').replace(/\u201d/g, '\u2019')}\u201d`), line('cite', x.quote.by, x.quote.ref)); all.push(q); } return all; };
 /** All failures by kind and decade. */
 function overview(app, file, lib) {
   const door = d => ({ scene: 'links', arg: `${file.id}-${d.id}` }), W = WORDS[file.id], all = { ...file, layers: file.kinds, items: file.items.map(d => ({ ...d, since: d.year, layer: d.kind })) };
   return terraces(app, all, lib, null, {
     id: file.id, plain: true, title: W.title, caption: `${W.caption(file.items.length)} Time runs to the right. A second click shows how it went through the system.`, early: W.early, over: 3.4, trend: W.trend, bright: () => true, enter: door,
-    body: (d, { line, door: link }) => [line('p', d.what, d.ref), list('facts', line('li', ['Date', d.when ?? day(d.date)]), line('li', ['Harm', d.cost])), link('See how it happened', 'links', `${file.id}-${d.id}`)],
+    body: (d, { line, door: link }) => [...told(d, line), list('facts', line('li', ['Date', d.when ?? day(d.date)]), line('li', ['Harm', d.cost])), link('See how it happened', 'links', `${file.id}-${d.id}`)],
   });
 }
 const PACE = 2600; // milliseconds for each cause: the time to read its name and follow its cable
@@ -48,14 +50,14 @@ async function story(app, file, lib, x) {
     const b = swaps[i] = c.stop ? el('button', null, { type: 'button', className: 'line', onclick: () => swap(i) }) : null; return { n: i + 1, name: c.name, nodes: () => real.filter(r => touched(c).includes(r.id)).map(r => r.o), body: [line('p', c.text, c.ref), ...(c.stop ? [list('facts', line('li', ['What would stop it', c.stop])), b] : [])] };
   }));
   const pick = el('select', null, { id: 'failure', onchange: () => open({ scene: 'links', arg: `${file.id}-${pick.value}`, swap: true }) }); pick.append(...[...file.items].sort((a, b) => (a.date < b.date ? -1 : 1)).map(f => new Option(`${f.name}, ${f.year}`, f.id, f === x, f === x))); side.append(tag('failure', W.one), pick);
-  const top = el('section', null, { className: 'trend' }); top.append(line('p', x.what, x.ref), list('facts', line('li', ['Date', x.when ?? day(x.date)]), line('li', ['Harm', x.cost]))); const play = el('section', null, { className: 'trend' }); play.append(says, push);
+  const top = el('section', null, { className: 'trend' }); top.append(...told(x, line), list('facts', line('li', ['Date', x.when ?? day(x.date)]), line('li', ['Harm', x.cost]))); const play = el('section', null, { className: 'trend' }); play.append(says, push);
   const more = el('section', null, { className: 'trend' }), note = [x.after, x.quirk].filter(Boolean); more.append(...(note.length ? [list('quirks', ...note.map(q => line('li', q.text, q.ref)))] : []), ...x.doors.map(([to, name]) => { const i = to.indexOf(':'); return door(name, to.slice(0, i), to.slice(i + 1)); }), door(W.all, 'links', file.id), el('p', 'The drawing is simplified. It and "What would stop it" are conclusions of this page from the sources.'));
   panel.append(top, play, ...li.rows, more); side.append(panel); show();
   /** The cause that a click on this box opens: the next one after the open row that touches it. */
   const cause = q => { const b = id(q?.node); if (!b) return null; const all = causes(b), o = li.rows.findIndex(r => r.open); return (all.find(i => i > o) ?? all[0]) + 1; }, part = q => { const k = cause(q); return k ? { n: k } : null; };
   return {
     root: d.root, title: x.name, caption: `${x.name}, ${x.year}. ${W.goes} through the system in ${n} steps.`, ...sheet.view, slides: true, beside: true, start: sheet.amount, explode: t => { sheet.amount = t; sheet.lay(); }, ...li.ways, point: q => li.ways.point(li.rows.some(r => r.open) ? null : part(q)), hint: q => (part(q) ? W.hint : null), choose: q => { const k = part(q); if (!k) return false; clock = null; return li.ways.choose(k); },
-    credits: [...credits(file.refs.filter((_, i) => [x.ref, x.after?.ref, x.quirk?.ref, ...x.chain.map(c => c.ref)].includes(i))), ...made],
+    credits: [...credits(file.refs.filter((_, i) => [x.ref, x.quote?.ref, x.after?.ref, x.quirk?.ref, ...x.chain.map(c => c.ref)].includes(i))), ...made],
     tick() { sheet.tick(); if (clock == null) return; if (performance.now() - clock >= PACE) turn(at + 1); eng.touch(); },
     callouts: () => [...labels.map(l => Object.assign(l, { n: document.getElementById('stage').clientWidth <= 620 ? first(l.box.id) + 1 : undefined })), ...sheet.spare(eng.style.pixel > 1)], calm: d.areas.filter(a => a.skin).map(a => a.skin), words: () => (eng.style.pixel > 1 ? [] : d.words()),
   };
