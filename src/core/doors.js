@@ -128,5 +128,7 @@ export const box = (text, kind, group) => { if (/^users?$/.test(kind)) return go
 
 /** What the browser does with the address of a page. A page that the visitor opens becomes a step of the Back button. All else changes the address of the present step: the first page, a page that Back or a typed address opened, a slider, a style, and a drawing on the page of another site, whose Back button is not ours. */
 export const step = ({ hash, now, opened, embed }) => (hash === now ? null : opened && !embed ? 'push' : 'replace');
+/** The part of an address after the ?, without the stopped boxes of a diagram: they belong to one page. */
+export const unstopped = search => { const rest = search.replace(/^\?/, '').split('&').filter(x => x && !/^stopped=/.test(x)).join('&'); return rest && `?${rest}`; };
 /** The way back out, as the browser can keep it with a step. */
 export const kept = trail => trail.map(({ scene, arg, title }) => ({ scene, arg, title }));

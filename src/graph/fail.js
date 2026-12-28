@@ -2,6 +2,9 @@
 const ends = e => { const on = e.toEnd !== 'none', back = e.fromEnd && e.fromEnd !== 'none'; return [...(on || !back ? [[e.from, e.to]] : []), ...(back || !on ? [[e.to, e.from]] : [])]; }; // a line without a head leads both ways
 /** The boxes in a group, also those of the groups in it. A box is its own only member. */
 export const members = ({ nodes, groups = [] }, id) => (nodes.some(n => n.id === id) ? [id] : [...nodes.filter(n => n.group === id).map(n => n.id), ...groups.filter(g => g.parent === id).flatMap(g => members({ nodes, groups }, g.id))]);
+/** Stopped boxes as words of an address, and back. The address goes to a server, so a diagram of the visitor (own) gives only the numbers of its boxes and not their names. */
+export const words = (nodes, down, own) => nodes.flatMap((n, i) => (down.has(n.id) ? [own ? String(i) : n.id] : []));
+export const boxes = (nodes, list, own) => nodes.filter((n, i) => list.includes(own ? String(i) : n.id)).map(n => n.id);
 /**
  * graph: { nodes: [{ id, group }], groups: [{ id, parent }], edges: [{ from, to, fromEnd, toEnd }] }, as parse.js gives it. stopped: ids of boxes and groups.
  * Returns { stopped, lost: boxes that no way leads to any more, less: boxes that go on and have an arrow to a stopped one, dead: the edges that carry nothing now }.

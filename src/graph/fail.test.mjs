@@ -1,4 +1,4 @@
-import test from 'node:test'; import assert from 'node:assert/strict'; import { fail, members } from './fail.js';
+import test from 'node:test'; import assert from 'node:assert/strict'; import { boxes, fail, members, words } from './fail.js';
 /** 'a>b', 'a-b' without a head, 'a=b' with two heads. groups: { g: ['a'] }. */
 const graph = (text, groups = {}, up = {}) => { const edges = text.split(' ').map(t => { const [, from, k, to] = t.match(/(\w+)([>=-])(\w+)/); return { from, to, fromEnd: k === '=' ? 'point' : 'none', toEnd: k === '-' ? 'none' : 'point' }; }), names = new Set([...edges.flatMap(e => [e.from, e.to]), ...Object.values(groups).flat()].filter(x => !groups[x])); return { nodes: [...names].map(id => ({ id, group: Object.keys(groups).find(g => groups[g].includes(id)) })), groups: Object.keys(groups).map(id => ({ id, parent: up[id] })), edges }; };
 const says = (g, ...stop) => { const r = fail(g, stop); return [r.lost.join(), r.less.join(), r.dead.map(e => e.from + e.to).join()]; };
@@ -13,3 +13,7 @@ test('a group stands for its boxes', () => {
 });
 test('nothing stopped, nothing lost', () => { assert.deepEqual(says(graph('a>b b>c c>a x>y')), ['', '', '']); });
 test('a box that starts again brings the others back', () => { const g = graph('a>b b>c'); assert.equal(fail(g, ['b']).lost.length, 1); assert.equal(fail(g, []).lost.length, 0); });
+test('the address keeps the stopped boxes, and gives no name from a diagram of the visitor', () => {
+  const nodes = ['web', 'secret-db', 'cache'].map(id => ({ id })), down = new Set(['secret-db', 'cache']); assert.deepEqual(words(nodes, down, false), ['secret-db', 'cache']); assert.deepEqual(words(nodes, down, true), ['1', '2']);
+  for (const own of [true, false]) assert.deepEqual(boxes(nodes, words(nodes, down, own), own), ['secret-db', 'cache']); assert.deepEqual(boxes(nodes, ['none', '9', ''], true), []); assert.deepEqual(boxes(nodes, ['none', '1'], false), []);
+});

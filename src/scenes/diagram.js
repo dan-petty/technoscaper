@@ -12,7 +12,7 @@ import { choose } from '../graph/choose.js';
 import { turn, against } from '../graph/face.js';
 import { letter, letterable, wrap } from '../graph/letters.js';
 import { samples } from '../graph/samples.js';
-import { box as doorOf, go, says } from '../core/doors.js';
+import { box as doorOf, go, says, unstopped } from '../core/doors.js';
 import { library } from '../core/tech.js';
 import { watches } from '../live/health.js';
 import { whatIf } from './whatif.js';
@@ -182,7 +182,7 @@ const LONG = 8000;
 const credits = [{ what: 'Diagram text', text: 'Mermaid', url: 'https://mermaid.js.org/', licence: 'MIT' }, { what: 'Layout', text: 'Eclipse Layout Kernel (elkjs)', url: 'https://eclipse.dev/elk/', licence: 'EPL 2.0' }, { what: 'Reads Kubernetes files', text: 'js-yaml', url: 'https://github.com/nodeca/js-yaml', licence: 'MIT' }, { what: 'Lettering', text: 'Hershey Fonts, by Dr. A. V. Hershey at the U.S. National Bureau of Standards; data format by James Hurt, Cognition, Inc.' }];
 
 export default {
-  async build({ kit, eng, calls: marks, side, rebuild, refresh, arg, setArg, data, open }) {
+  async build({ kit, eng, calls: marks, side, rebuild, refresh, arg, setArg, data, open, typed }) {
     const el = (t, text, o = {}) => Object.assign(document.createElement(t), text == null ? {} : { textContent: text }, o), cite = (i, full) => { const r = ref?.refs[i]; return r ? [' ', el('a', full ? r.title : r.publisher, { href: r.url, target: '_blank', rel: 'noopener', title: r.title })] : []; }, para = (t, text, i, o, full) => { const p = el(t, text, o); p.append(...cite(i, full)); return p; }; // cite: the link to a source of this diagram; full: with its title
     const book = await data('diagrams/index').catch(() => ({ groups: [], diagrams: [] })), lib = await library(data), known = id => book.diagrams.find(d => d.id === id), fetched = id => data(`diagrams/${id}`).then(d => ({ ...d, text: d.text.join('\n') })).then(async d => (d.live ? (await import(`../live/${d.live}.js`)).default(d, open) : d)) /* live: a module puts the values of this moment in */; let broken = false /* the diagram of a link that nobody can read */, ref = null, page = null, boxes = null, steps = [], pillars = [], ward = null, care = null; // ward: the panel of the health; care: what draws it. boxes: the place on the page for the list of all boxes; steps: the rows of 'How it works'; pillars: the rows of 'Is it well built?'
     const q = new URLSearchParams(location.search), pick = document.createElement('select'), area = document.createElement('textarea'), note = document.createElement('p');
@@ -190,7 +190,8 @@ export default {
     area.setAttribute('aria-label', 'Mermaid text'); area.spellcheck = false; area.wrap = 'off'; area.style.cssText = `margin:8px 0 0;${innerWidth > 620 ? 'height:min(38vh,340px)' : ''}`; note.setAttribute('role', 'status'); note.style.cssText = 'margin:8px 0 0;overflow-wrap:anywhere';
     const desk = document.createElement('div'); const trial = document.createElement('div'), yours = files(text => { area.value = text; return typed(); }); desk.append(label('example', 'Diagram'), pick, area, note, yours.box, trial); side.append(desk);
     if (known(arg)) ref = await fetched(arg).catch(() => null); const start = ref || samples.find(s => s.id === arg) || samples[0], given = arg === 'own' ? mine : packed(arg) ? await unpack(arg).catch(e => { console.warn(e.message); broken = true; return ''; }) : q.get('mermaid'); pick.value = given ? 'own' : start.id; if (given) ref = null; area.value = given || start.text; tell(); // ?mermaid=... opens a drawing from a link
-    let amount = START;
+    let amount = START, stops = typed ? new URLSearchParams(location.search).getAll('stopped') : []; /* only a link and the Back button bring stopped boxes */
+    const keep = list => { const rest = unstopped(location.search), add = list.map(x => `stopped=${encodeURIComponent(x)}`).join('&'), search = add ? `${rest ? `${rest}&` : '?'}${add}` : rest; if (search !== location.search) try { history.replaceState(history.state, '', location.pathname + search + location.hash); } catch { /* a sandbox can refuse it */ } };
     /** The page about a reference diagram, under its text. */
     function tell() {
       page?.remove(); ward?.remove(); page = boxes = ward = null; steps = []; pillars = []; area.hidden = !!ref && innerWidth <= 620; area.style.height = innerWidth > 620 ? (ref ? '132px' : 'min(38vh,340px)') : ''; if (!ref) return;
@@ -221,7 +222,7 @@ export default {
       const V = (x, y, z) => new kit.T.Vector3(x, y, z);
       const calls = d.nodes.filter(n => n.label).map(n => { const [text, ...more] = wrap(n.label, 26).split('\n'); return { text, sub: clip([...more, ...(n.planned && ref ? [n.ended ? `ended ${n.ended}` : 'planned'] : [])].join(' '), 40), node: n.model, at: () => n.model.localToWorld(n.aim.clone().setY(n.aim.y - n.foot)) }; });
       const own = shelf || nurse ? rows(d, calls) : new Map(); shelf?.replaceChildren(...[...own.values()].map(r => r.row)); /** A finger opens the row of a box first; the next tap goes through its door. */ const choose = (x, touch) => { const r = own.get(x.node)?.row; if (!r || (x.enter && (!touch || r.open))) return false; r.open = !r.open; if (r.open) r.scrollIntoView({ block: 'nearest' }); return true; };
-      const test = nurse ? null : whatIf({ kit, eng }, { d, groups: placed.groups, calls, box: trial, relay: () => d.lay(amount), relabel: () => refresh() }); trial.hidden = !!nurse; // the frames of the health have the same place
+      const test = nurse ? null : whatIf({ kit, eng }, { d, groups: placed.groups, calls, box: trial, relay: () => d.lay(amount), relabel: () => refresh(), own: pick.value === 'own', from: stops, keep }); stops = []; trial.hidden = !!nurse; // the frames of the health have the same place
       let mind = null; if (nurse) {
         mind = await (await import('./health.js')).monitor({ kit, eng, data }, { d, calls, watched, wrong, file: ref?.health, light: runs => { own.rest = runs; own.now(); }, pick: n => { const r = own.get(n.o)?.row; if (r) { r.open = true; r.scrollIntoView({ block: 'nearest' }); } else own.show(n.o, calls.find(c => c.node === n.model)); }, relabel: () => refresh() });
         ward?.remove(); if (page) { ward = mind.box; page.querySelector('h2 + p').after(ward); } else { ward = el('section', null, { id: 'part-panel' }); ward.append(mind.box); desk.append(ward); }
@@ -244,7 +245,7 @@ export default {
       try { const c = await make(text); if (at !== turn) { c.end(); return null; } note.textContent = ''; return c; }
       catch (err) { if (at === turn) note.textContent = err.message === 'empty' ? 'There is nothing to draw yet. Add a line such as a --> b.' : plain(err, text); return null; }
     };
-    const redraw = async () => { const c = await update(); if (!c) return; rebuild(c); if (pick.value === 'own') { const text = area.value, code = await pack(text).catch(() => 'own'); if (area.value === text && pick.value === 'own') setArg(code.length > LONG ? 'own' : code); } }; // the address keeps the text
+    const redraw = async () => { const c = await update(); if (!c) return; keep([]); rebuild(c); if (pick.value === 'own') { const text = area.value, code = await pack(text).catch(() => 'own'); if (area.value === text && pick.value === 'own') setArg(code.length > LONG ? 'own' : code); } }; // the address keeps the text
     /** The text is the visitor's own now. */ function typed(wait = 0) { pick.value = 'own'; if (ref) { ref = null; tell(); } mine = area.value; setArg('own'); clearTimeout(timer); if (!wait) return redraw(); timer = setTimeout(async () => { if (!isSystem(area.value)) return redraw(); note.textContent = ''; await yours.take(area.value); }, wait); }
     area.oninput = () => typed(450);
     pick.onchange = async () => { const id = pick.value, s = known(id) ? await fetched(id).catch(() => null) : samples.find(x => x.id === id); if (pick.value !== id) return; if (!s) { note.textContent = 'This diagram did not load. Check the connection.'; return; } ref = known(id) ? s : null; tell(); area.value = s.text; setArg(s.id); redraw(); };
