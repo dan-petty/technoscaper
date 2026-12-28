@@ -1,8 +1,8 @@
 // Guided tours: a row of drawings with a short text for each stop. The list is a dialog, and the stop is a box under the title of the drawing.
 // A tour takes nothing away: the visitor can go into each drawing and come back. The address keeps the stop: ?tour=how-computers-remember.3
 const el = (t, text, o, ...kids) => { const e = Object.assign(document.createElement(t), text != null && { textContent: text }, o); e.append(...kids); return e; };
-/** data: reads a file of data/. box: the place for the stop. go: opens a scene. replan: the labels look for new places. */
-export function guide({ data, box, go, replan }) {
+/** data: reads a file of data/. box: the place for the stop. go: opens a scene. play: starts the game. replan: the labels look for new places. */
+export function guide({ data, box, go, replan, play }) {
   let tour = null, at = 0, dialog = null; const all = () => data('tours').then(d => d.tours);
   const step = el('small'), text = el('p'), back = el('button', 'Back', { type: 'button', onclick: () => to(at - 1) }), next = el('button', '', { type: 'button', className: 'next', onclick: () => (away() ? to(at) : at === tour.stops.length - 1 ? list() : to(at + 1)) }), end = el('button', 'End tour', { type: 'button', className: 'end', onclick: () => { tour = null; show(); document.getElementById('tours').focus({ preventScroll: true }); } });
   box.append(step, text, el('div', null, {}, back, next, end)); text.setAttribute('aria-live', 'polite');
@@ -16,7 +16,7 @@ export function guide({ data, box, go, replan }) {
   const list = async () => {
     if (!dialog) {
       const rows = (await all()).map(t => el('li', null, {}, el('button', null, { type: 'button', onclick: () => { dialog.close(); start(t.id); } }, el('b', t.name), el('small', `${t.what} ${t.stops.length}\u00a0stops.`))));
-      dialog = el('dialog', null, { id: 'routes', onclick: e => { if (e.target === dialog) dialog.close(); } }, el('div', null, {}, el('h2', 'Guided tours'), el('button', 'Close', { type: 'button', onclick: () => dialog.close() })), el('ul', null, {}, ...rows)); dialog.setAttribute('aria-label', 'Guided tours'); dialog.addEventListener('keydown', e => e.stopPropagation()); /* the keys of the drawing rest */ document.body.append(dialog);
+      dialog = el('dialog', null, { id: 'routes', onclick: e => { if (e.target === dialog) dialog.close(); } }, el('div', null, {}, el('h2', 'Guided tours'), el('button', 'Close', { type: 'button', onclick: () => dialog.close() })), el('ul', null, {}, ...rows, el('li', null, {}, el('button', null, { type: 'button', onclick: () => { dialog.close(); play(); } }, el('b', 'Play a game'), el('small', 'Find three places on the globe and three parts of machines.'))))); dialog.setAttribute('aria-label', 'Guided tours'); dialog.addEventListener('keydown', e => e.stopPropagation()); /* the keys of the drawing rest */ document.body.append(dialog);
     }
     if (!dialog.open) dialog.showModal();
   };
