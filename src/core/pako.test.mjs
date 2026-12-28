@@ -1,0 +1,5 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import zlib from 'node:zlib'; import { pack, unpack, packed } from './pako.js';
+const code = (o, opt) => `pako:${zlib.deflateSync(typeof o === 'string' ? o : JSON.stringify(o), opt).toString('base64url')}`;
+test('a diagram comes back from its address as it was', async () => { for (const t of ['flowchart LR\n  a --> b', 'flowchart TB\n  ä["日本 <b>&"] -->|50%| b', 'x-y '.repeat(5000)]) { const p = await pack(t); assert.ok(packed(p)); assert.match(p, /^pako:[\w-]+$/); assert.equal(await unpack(p), t); } });
+test('a code of the Mermaid live editor opens', async () => assert.equal(await unpack(code({ code: 'graph TD\n A-->B', mermaid: '{"theme":"default"}', autoSync: true }, { level: 9 })), 'graph TD\n A-->B'));
+test('a damaged, foreign or huge code is refused', async () => { for (const c of ['pako:', 'pako:%%%', 'pako:abcd', code('no json'), code({ text: 1 }), code({ code: 7 }), code({ code: 'a'.repeat(5e6) })]) await assert.rejects(unpack(c), c.slice(0, 30)); });

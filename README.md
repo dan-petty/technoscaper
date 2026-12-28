@@ -52,6 +52,8 @@ The button "Search", or the key `/`, finds a machine, technology, company, place
 
 The button "Tours", or the key `T`, opens six guided tours. A tour goes from drawing to drawing with a short text for each. You can leave a stop, look around and come back. The address keeps the stop, for example `?tour=how-computers-remember.3`.
 
+The button "Share", or the key `S`, gives a link to the drawing and the code that puts it on another web page (`?embed=1`). When you write your own diagram, the address holds its text in compressed form after the `#`. The browser does not send that part to a server. The form is the `pako:` form of the Mermaid live editor, so a code from there opens here too: `#diagram-flyer-pako:...`.
+
 ## How it is built
 
 The page is plain JavaScript modules. It has no build step. When the site is published, `tools/pages.mjs` also writes a text page for each machine, technology, company, place and diagram.
