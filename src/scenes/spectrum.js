@@ -25,9 +25,10 @@ export async function page(app, id, first) {
   };
   const ground = new Map(layers.map(l => [l.id, floor(l)])); for (const [k, m] of ground) { m.visible = k === layer; root.add(m); }
 
+  const way = d => (lib.has(d.tech) ? { scene: 'tech', arg: d.tech } : undefined);
   // The radios. The stand of each one is as wide as its band.
   const nodes = items.map((d, i) => {
-    const w = Math.max(.12, x(d.highHz) - x(d.lowHz)), g = kit.group(kit.box(w, STAND, D * .72, { tone: d.open ? .97 : .3 }), kit.at(kit.box(.86, .05, .86, { tone: d.open ? .97 : .3 }), 0, STAND, 0), kit.at((all[d.icon] || all.module)(kit), 0, STAND + .05, 0)); kit.at(g, x(middle(d)), 0, z(rows[i])); g.traverse(o => { if (o.isMesh) o.userData.cast = false; }); g.userData.part = { n: i + 1, name: `${d.name}, ${span(d)}`, note: d.harm }; root.add(g); return g;
+    const w = Math.max(.12, x(d.highHz) - x(d.lowHz)), g = kit.group(kit.box(w, STAND, D * .72, { tone: d.open ? .97 : .3 }), kit.at(kit.box(.86, .05, .86, { tone: d.open ? .97 : .3 }), 0, STAND, 0), kit.at((all[d.icon] || all.module)(kit), 0, STAND + .05, 0)); kit.at(g, x(middle(d)), 0, z(rows[i])); g.traverse(o => { if (o.isMesh) o.userData.cast = false; }); g.userData.part = { n: i + 1, name: `${d.name}, ${span(d)}`, note: d.harm, enter: way(d) }; /* the first click opens its row, the next one its technology */ root.add(g); return g;
   });
 
   // The panel: the choice of the floor, its steps, and a row for each radio.
@@ -51,7 +52,7 @@ export async function page(app, id, first) {
   const phone = eng.w <= 620, boxes = [new T.Box3(V(-X / 2, -.12, -deep / 2), V(X / 2, 1.5, deep / 2 + 1.7))], pad = phone ? [.3, .3, .3] : [1.2, 1.6, .8], sight = az => kit.framing(boxes, az, ISO, pad), v = sight(Math.PI / 4), flat = { bare: true, right: V(1, 0, 0), down: V(0, 0, 1) };
   return {
     root, title: 'Who uses which frequency', caption: `${items.length} radios on the radio spectrum. The floor shows how busy a band is, or what disturbs it.`, radius: 34, view: { target: v.target, height: v.height * (phone ? .72 : 1), aspect: v.aspect }, aim: az => sight(az).target, ...li.ways, credits: credits(file.refs),
-    callouts: () => items.map((d, i) => ({ n: i + 1, text: d.short, node: nodes[i], at: () => V(x(middle(d)), STAND + .6, z(rows[i])) })),
+    callouts: () => items.map((d, i) => ({ n: i + 1, text: d.short, node: nodes[i], enter: way(d), at: () => V(x(middle(d)), STAND + .6, z(rows[i])) })),
     signs: () => [...[1e6, 1e7, 1e8, 1e9, 2e9, 5e9, 1e10, 1e11].map(hz => ({ ...flat, text: hertz(hz), at: () => V(x(hz), -.11, deep / 2 + .15), w: 2, h: .6, big: .48 })), ...BANDS.map(([a, b, n]) => ({ ...flat, text: n, at: () => V((x(a) + x(b)) / 2, -.11, deep / 2 + .85), w: x(b) - x(a), h: .6, big: .4 }))],
   };
 }
