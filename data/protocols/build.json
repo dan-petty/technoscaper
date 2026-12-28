@@ -1,0 +1,464 @@
+{
+ "id": "build",
+ "title": "What the bits of a header mean",
+ "asOf": "2026-12-28",
+ "tables": {
+  "ethertype": {
+   "ref": 0,
+   "of": {
+    "2048": "IPv4",
+    "2054": "ARP",
+    "25944": "A whole Ethernet frame",
+    "33024": "A VLAN tag",
+    "34525": "IPv6",
+    "34887": "MPLS"
+   }
+  },
+  "protocol": {
+   "ref": 1,
+   "of": {
+    "1": "ICMP",
+    "4": "A second IPv4 packet",
+    "6": "TCP",
+    "17": "UDP",
+    "41": "An IPv6 packet",
+    "47": "GRE",
+    "50": "ESP",
+    "58": "ICMP for IPv6",
+    "89": "OSPF",
+    "132": "SCTP"
+   }
+  },
+  "port": {
+   "ref": 2,
+   "of": {
+    "22": "SSH",
+    "25": "Mail (SMTP)",
+    "53": "DNS",
+    "67": "DHCP server",
+    "68": "DHCP client",
+    "80": "HTTP",
+    "123": "NTP",
+    "179": "BGP",
+    "443": "HTTPS",
+    "1883": "MQTT",
+    "4789": "VXLAN",
+    "5683": "CoAP"
+   }
+  }
+ },
+ "headers": {
+  "ethernet": {
+   "names": {
+    "Type": "ethertype"
+   }
+  },
+  "vlan": {
+   "must": {
+    "Tag type": 33024
+   },
+   "max": {
+    "VLAN number": 4094
+   }
+  },
+  "atm": {
+   "names": {
+    "Cell loss priority": {
+     "0": "Keep it",
+     "1": "Drop it first"
+    }
+   },
+   "sum": "Header check"
+  },
+  "mpls": {
+   "names": {
+    "Bottom of stack": {
+     "0": "Another label follows",
+     "1": "Last label"
+    }
+   },
+   "min": {
+    "Time to live": 1
+   }
+  },
+  "arp": {
+   "names": {
+    "Hardware type": {
+     "1": "Ethernet"
+    },
+    "Protocol type": "ethertype",
+    "Operation": {
+     "1": "Question",
+     "2": "Answer"
+    }
+   },
+   "must": {
+    "Hardware length": 6,
+    "Protocol length": 4
+   }
+  },
+  "ipv4": {
+   "names": {
+    "Protocol": "protocol"
+   },
+   "must": {
+    "Version": 4
+   },
+   "min": {
+    "Header length": 5,
+    "Time to live": 1
+   },
+   "sum": "Header checksum"
+  },
+  "ipv6": {
+   "names": {
+    "Next header": "protocol"
+   },
+   "must": {
+    "Version": 6
+   },
+   "min": {
+    "Hop limit": 1
+   }
+  },
+  "icmp": {
+   "names": {
+    "Type": {
+     "0": "Echo reply",
+     "3": "Destination unreachable",
+     "4": "Slow down",
+     "5": "Take another way",
+     "8": "Echo request",
+     "11": "Time exceeded",
+     "12": "Parameter problem",
+     "13": "Time request",
+     "14": "Time reply"
+    },
+    "Code": {
+     "with": "Type",
+     "0.0": "None",
+     "8.0": "None",
+     "3.0": "The network",
+     "3.1": "The machine",
+     "3.2": "The protocol",
+     "3.3": "The port",
+     "3.4": "It is too large and must not be cut",
+     "3.5": "The given route failed",
+     "11.0": "On the way",
+     "11.1": "While the pieces were put together"
+    }
+   },
+   "sum": "Checksum"
+  },
+  "gre": {
+   "names": {
+    "Protocol type": "ethertype"
+   },
+   "must": {
+    "Version": 0
+   }
+  },
+  "esp": {
+   "min": {
+    "Security parameters index": 1
+   }
+  },
+  "vxlan": {
+   "must": {
+    "Flags": 8
+   }
+  },
+  "ospf": {
+   "names": {
+    "Type": {
+     "1": "Hello",
+     "2": "Description of the database",
+     "3": "Request for links",
+     "4": "Update of links",
+     "5": "Confirmation"
+    },
+    "Authentication type": {
+     "0": "None",
+     "1": "Simple password",
+     "2": "Cryptographic"
+    }
+   },
+   "must": {
+    "Version": 2
+   },
+   "sum": "Checksum"
+  },
+  "arpanet": {
+   "must": {
+    "Format flag": 13
+   }
+  },
+  "tcp": {
+   "names": {
+    "Destination port": "port"
+   },
+   "min": {
+    "Data offset": 5
+   },
+   "sum": "Checksum"
+  },
+  "udp": {
+   "names": {
+    "Destination port": "port"
+   },
+   "min": {
+    "Length": 8
+   },
+   "sum": "Checksum"
+  },
+  "sctp": {
+   "names": {
+    "Chunk type": {
+     "0": "Data",
+     "1": "Opening",
+     "2": "Opening confirmed",
+     "3": "Data confirmed",
+     "4": "Heartbeat",
+     "5": "Heartbeat confirmed",
+     "6": "Abort",
+     "7": "Shutdown",
+     "8": "Shutdown confirmed",
+     "9": "Error",
+     "10": "Cookie",
+     "11": "Cookie confirmed",
+     "14": "Shutdown complete"
+    }
+   },
+   "min": {
+    "Chunk length": 4
+   },
+   "sum": "Checksum"
+  },
+  "quic": {
+   "names": {
+    "Header form": {
+     "0": "Short",
+     "1": "Long"
+    },
+    "Packet type": {
+     "0": "Initial",
+     "1": "0-RTT",
+     "2": "Handshake",
+     "3": "Retry"
+    },
+    "Version": {
+     "0": "Negotiation of the version",
+     "1": "QUIC version 1"
+    }
+   },
+   "must": {
+    "Header form": 1,
+    "Fixed bit": 1
+   },
+   "max": {
+    "Destination ID length": 20
+   }
+  },
+  "tls": {
+   "names": {
+    "Content type": {
+     "20": "Change of the cipher",
+     "21": "Alert",
+     "22": "Handshake",
+     "23": "Application data"
+    },
+    "Version": {
+     "769": "TLS 1.0",
+     "771": "TLS 1.2"
+    }
+   }
+  },
+  "wireguard": {
+   "names": {
+    "Type": {
+     "1": "Opening",
+     "2": "Answer to the opening",
+     "3": "Cookie",
+     "4": "Data"
+    }
+   }
+  },
+  "ssh": {
+   "min": {
+    "Padding length": 4
+   }
+  },
+  "dhcp": {
+   "names": {
+    "Operation": {
+     "1": "From the computer",
+     "2": "From the server"
+    },
+    "Hardware type": {
+     "1": "Ethernet"
+    }
+   },
+   "must": {
+    "Hardware length": 6
+   }
+  },
+  "dns": {
+   "names": {
+    "Response": {
+     "0": "Question",
+     "1": "Answer"
+    },
+    "Operation": {
+     "0": "Standard",
+     "1": "Inverse",
+     "2": "Server status"
+    },
+    "Response code": {
+     "0": "No error",
+     "1": "Format error",
+     "2": "Server failure",
+     "3": "There is no such name",
+     "4": "Not implemented",
+     "5": "Refused"
+    }
+   }
+  },
+  "http2": {
+   "names": {
+    "Type": {
+     "0": "Data",
+     "1": "Headers of a request",
+     "2": "Priority",
+     "3": "End of a stream",
+     "4": "Settings",
+     "5": "Push promise",
+     "6": "Ping",
+     "7": "Goodbye",
+     "8": "More room for data",
+     "9": "More headers"
+    }
+   }
+  },
+  "websocket": {
+   "names": {
+    "Opcode": {
+     "0": "Continuation",
+     "1": "Text",
+     "2": "Binary data",
+     "8": "Close",
+     "9": "Ping",
+     "10": "Pong"
+    },
+    "Mask": {
+     "0": "Not scrambled",
+     "1": "Scrambled"
+    }
+   }
+  },
+  "ntp": {
+   "names": {
+    "Mode": {
+     "1": "Symmetric, active",
+     "2": "Symmetric, passive",
+     "3": "Client",
+     "4": "Server",
+     "5": "Broadcast"
+    }
+   }
+  },
+  "rtp": {
+   "names": {
+    "Payload type": {
+     "0": "Telephone sound (PCMU)"
+    }
+   },
+   "must": {
+    "Version": 2
+   }
+  },
+  "coap": {
+   "names": {
+    "Type": {
+     "0": "Confirm it",
+     "1": "No confirmation needed",
+     "2": "Confirmed",
+     "3": "Reset"
+    },
+    "Code": {
+     "0": "Empty",
+     "1": "GET",
+     "2": "POST",
+     "3": "PUT",
+     "4": "DELETE",
+     "69": "Content",
+     "132": "Not found"
+    }
+   },
+   "must": {
+    "Version": 1
+   },
+   "max": {
+    "Token length": 8
+   }
+  },
+  "mqtt": {
+   "names": {
+    "Packet type": {
+     "1": "Connect",
+     "2": "Connection confirmed",
+     "3": "Publish",
+     "4": "Publish confirmed",
+     "8": "Subscribe",
+     "9": "Subscription confirmed",
+     "12": "Ping",
+     "13": "Answer to a ping",
+     "14": "Disconnect"
+    },
+    "Quality of service": {
+     "0": "At most once",
+     "1": "At least once",
+     "2": "Exactly once"
+    }
+   },
+   "max": {
+    "Quality of service": 2
+   }
+  },
+  "bgp": {
+   "names": {
+    "Type": {
+     "1": "Open",
+     "2": "Update",
+     "3": "Notification",
+     "4": "I am still here"
+    }
+   },
+   "must": {
+    "Marker": "ones"
+   },
+   "min": {
+    "Length": 19
+   },
+   "max": {
+    "Length": 4096
+   }
+  }
+ },
+ "refs": [
+  {
+   "title": "IEEE 802 Numbers (EtherTypes)",
+   "publisher": "IANA",
+   "url": "https://www.iana.org/assignments/ieee-802-numbers/"
+  },
+  {
+   "title": "Protocol Numbers",
+   "publisher": "IANA",
+   "url": "https://www.iana.org/assignments/protocol-numbers/"
+  },
+  {
+   "title": "Service Name and Transport Protocol Port Number Registry",
+   "publisher": "IANA",
+   "url": "https://www.iana.org/assignments/service-names-port-numbers/"
+  }
+ ]
+}
