@@ -1,15 +1,15 @@
-// The text pages of the site, one for each machine, technology, company, place, diagram, signal topic and packet header, and a list of all pages. tools/site.mjs calls it when it makes the site folder.
+// The text pages of the site, one for each machine, technology, company, place, diagram, signal topic, packet header and tour, and a list of all pages. tools/site.mjs calls it when it makes the site folder.
 // A search engine and a shared link see one address for each thing. Each page has the words and the sources of its drawing, and a link to the drawing.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { catalogue } from '../src/parts/index.js'; import { FOLDER, pageOf, mistake } from '../src/core/pages.js'; import { APART, ABOUT, go } from '../src/core/doors.js'; import { library, years } from '../src/core/tech.js'; import { fields, text } from '../src/core/bits.js';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), at = f => path.join(root, f), json = f => JSON.parse(fs.readFileSync(at(`data/${f}.json`), 'utf8')), there = f => fs.existsSync(at(f));
 export const HOME = fs.readFileSync(at('index.html'), 'utf8').match(/rel="canonical" href="([^"]+)"/)[1];
 const SUITS = Object.fromEntries([...fs.readFileSync(at('src/scenes/index.js'), 'utf8').matchAll(/id: '(\w+)', name: '[^']+', suits: '(\w+)'/g)].map(([, id, s]) => [id, s]));
-const KIND = { assembly: ['Machine', 'Machines'], tech: ['Technology', 'Technologies'], stack: ['Company', 'Companies'], section: ['Place', 'Places'], diagram: ['Diagram', 'Diagrams'], links: ['Signals', 'Signals'] };
+const KIND = { assembly: ['Machine', 'Machines'], tech: ['Technology', 'Technologies'], stack: ['Company', 'Companies'], section: ['Place', 'Places'], diagram: ['Diagram', 'Diagrams'], links: ['Signals', 'Signals'], tour: ['Tour', 'Tours'] };
 const LAYERS = [['product', 'Products'], ['data', 'Models and data'], ['platform', 'Platform software'], ['hardware', 'Hardware'], ['sites', 'Sites'], ['network', 'Network'], ['energy', 'Energy']], PROOF = { confirmed: 'Checked by others.', differs: 'Sources differ.', claim: 'Company claim, not confirmed.' };
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const url = u => { if (!/^https?:\/\//.test(u || '')) throw new Error(`not a web address: ${u}`); return esc(u); };
-const drawing = (scene, arg) => `#${[scene, SUITS[scene], arg].filter(Boolean).join('-')}`, up = '../../';
+const drawing = (scene, arg) => scene === 'tour' ? `?tour=${arg}` : `#${[scene, SUITS[scene], arg].filter(Boolean).join('-')}`, up = '../../';
 /** A link to the text page of a door, or to its drawing when it has no page. */
 const link = (door, name) => { const { scene, arg } = go(door), p = pageOf(scene, arg), spot = scene === 'links' && p && !p.includes('headers-') && arg.includes('-') ? `#${arg.slice(arg.indexOf('-') + 1)}` : ''; return `<a href="${up}${esc(p ? p + spot : drawing(scene, arg))}">${esc(name)}</a>`; };
 const p = s => (s ? `<p>${esc(s)}</p>` : ''), list = l => (l.length ? `<ul>\n${l.map(x => `<li>${x}</li>`).join('\n')}\n</ul>` : ''), part = (title, body) => (body ? `<h2>${title}</h2>\n${body}` : '');
@@ -58,7 +58,14 @@ export async function things() {
     const d = json(`diagrams/${id}`); if (d.live) continue;
     put('diagram', id, d.name, d.what, picture('diagram', id), `${part('How it works', d.how?.length ? `<ol>\n${d.how.map(h => `<li>${esc(h.text)}</li>`).join('\n')}\n</ol>` : '')}${part('Good to know', list((d.quirks || []).map(q => esc(q.text))))}${part('Technologies in it', list((d.tech || []).filter(t => lib.has(t)).map(t => link(`tech:${t}`, lib.get(t).name))))}${part('See also', list((d.see || []).filter(s => known.has(s)).map(s => link(`diagram:${s}`, known.get(s)))))}${sources(d.refs || [])}`);
   }
-  signals(put, lib); return out;
+  signals(put, lib);
+  // A tour: its stops in order. Each has its text, a link to the stop in the 3D drawing, and a link to the text page of what it shows.
+  const page = new Map(out.map(t => [t.path, t]));
+  for (const t of json('tours').tours) {
+    const seen = t.stops.map(([d]) => { const { scene, arg } = go(d); return page.get(pageOf(scene, arg)); });
+    put('tour', t.id, t.name, t.what, seen.find(x => x?.image)?.image || null, part(`Its ${t.stops.length} stops`, `<ol>\n${t.stops.map(([d, says], i) => `<li>${p(says)}<p><a href="${up}${esc(drawing('tour', `${t.id}.${i + 1}`))}">Open stop ${i + 1}</a>${seen[i] ? ` \u00b7 ${link(d, `Read about: ${seen[i].name}`)}` : ''}</p></li>`).join('\n')}\n</ol>`));
+  }
+  return out;
 }
 const frame = ({ title, about, address, image, up: to, body }) => `<!DOCTYPE html>
 <html lang="en">
@@ -91,9 +98,9 @@ ${body}
 /** The files of all text pages: Map of path -> text. */
 export async function pages() {
   const all = await things(), out = new Map();
-  for (const t of all) { const to = drawing(t.scene, t.arg), open = `${up}${esc(to)}`, kind = KIND[t.scene][0]; out.set(`${t.path}index.html`, frame({ title: `${t.name} \u00b7 Technoscaper`, about: short(t.what), address: t.path, image: t.image || 'assets/preview.jpg', up, body: `<p class="kind">${kind}</p>\n<h1>${esc(t.name)}</h1>\n${p(t.what)}\n${t.image ? `<a class="picture" href="${open}"><img src="${up}${t.image}" width="1200" height="630" alt="3D drawing: ${esc(t.name)}"></a>\n` : ''}<a class="open" href="${open}">Open the 3D drawing</a>\n${t.body}` })); }
+  for (const t of all) { const to = drawing(t.scene, t.arg), open = `${up}${esc(to)}`, kind = KIND[t.scene][0]; out.set(`${t.path}index.html`, frame({ title: `${t.name} \u00b7 Technoscaper`, about: short(t.what), address: t.path, image: t.image || 'assets/preview.jpg', up, body: `<p class="kind">${kind}</p>\n<h1>${esc(t.name)}</h1>\n${p(t.what)}\n${t.image ? `<a class="picture" href="${open}"><img src="${up}${t.image}" width="1200" height="630" alt="3D drawing: ${esc(t.name)}"></a>\n` : ''}<a class="open" href="${open}">${t.scene === 'tour' ? 'Start the tour' : 'Open the 3D drawing'}</a>\n${t.body}` })); }
   const lists = Object.entries(KIND).map(([scene, [, name]]) => `<h2>${name}</h2>\n<ul class="columns">\n${all.filter(t => t.scene === scene).sort((a, b) => a.name.localeCompare(b.name, 'en')).map(t => `<li><a href="../${t.path}">${esc(t.name)}</a></li>`).join('\n')}\n</ul>`).join('\n');
-  out.set('contents/index.html', frame({ title: 'All pages \u00b7 Technoscaper', about: `${all.length} text pages about machines, technologies, companies, places, diagrams and signals, each with its sources and a 3D drawing.`, address: 'contents/', image: 'assets/preview.jpg', up: '../', body: `<h1>All pages</h1>\n<p>Each page has the words and the sources of one drawing.</p>\n${lists}` }));
+  out.set('contents/index.html', frame({ title: 'All pages \u00b7 Technoscaper', about: `${all.length} text pages about machines, technologies, companies, places, diagrams, signals and tours, each with its sources and a 3D drawing.`, address: 'contents/', image: 'assets/preview.jpg', up: '../', body: `<h1>All pages</h1>\n<p>Each page has the words and the sources of one drawing.</p>\n${lists}` }));
   out.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'contents/', ...all.map(t => t.path)].map(a => `<url><loc>${HOME}${a}</loc></url>`).join('\n')}\n</urlset>\n`);
   out.set('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${HOME}sitemap.xml\n`); return out;
 }
