@@ -1,5 +1,6 @@
 // Mermaid text in, isometric drawing out. Groups are cut slabs, nodes are models on plinths, edges are cables that
 // lie on the slabs and climb their steps. "Take apart" lifts every group off the sheet along dashed lines.
+import { pack, packed, unpack } from '../core/pako.js';
 import * as T from 'three';
 import { names } from '../parts/icons.js';
 import { all as icons } from '../parts/icons-tech.js';
@@ -173,17 +174,19 @@ const PILLARS = { operations: 'Operational excellence', security: 'Security', re
 
 // The text that was typed last, so that it is still there after a visit to another drawing.
 let mine = '';
+/** An address with more letters than this does not survive in many programs. */
+const LONG = 8000;
 const credits = [{ what: 'Diagram text', text: 'Mermaid', url: 'https://mermaid.js.org/', licence: 'MIT' }, { what: 'Layout', text: 'Eclipse Layout Kernel (elkjs)', url: 'https://eclipse.dev/elk/', licence: 'EPL 2.0' }, { what: 'Lettering', text: 'Hershey Fonts, by Dr. A. V. Hershey at the U.S. National Bureau of Standards; data format by James Hurt, Cognition, Inc.' }];
 
 export default {
   async build({ kit, eng, calls: marks, side, rebuild, refresh, arg, setArg, data, open }) {
     const el = (t, text, o = {}) => Object.assign(document.createElement(t), text == null ? {} : { textContent: text }, o), cite = (i, full) => { const r = ref?.refs[i]; return r ? [' ', el('a', full ? r.title : r.publisher, { href: r.url, target: '_blank', rel: 'noopener', title: r.title })] : []; }, para = (t, text, i, o, full) => { const p = el(t, text, o); p.append(...cite(i, full)); return p; }; // cite: the link to a source of this diagram; full: with its title
-    const book = await data('diagrams/index').catch(() => ({ groups: [], diagrams: [] })), lib = await library(data), known = id => book.diagrams.find(d => d.id === id), fetched = id => data(`diagrams/${id}`).then(d => ({ ...d, text: d.text.join('\n') })).then(async d => (d.live ? (await import(`../live/${d.live}.js`)).default(d, open) : d)) /* live: a module puts the values of this moment in */; let ref = null, page = null, boxes = null, steps = [], pillars = [], ward = null, care = null; // ward: the panel of the health; care: what draws it. boxes: the place on the page for the list of all boxes; steps: the rows of 'How it works'; pillars: the rows of 'Is it well built?'
+    const book = await data('diagrams/index').catch(() => ({ groups: [], diagrams: [] })), lib = await library(data), known = id => book.diagrams.find(d => d.id === id), fetched = id => data(`diagrams/${id}`).then(d => ({ ...d, text: d.text.join('\n') })).then(async d => (d.live ? (await import(`../live/${d.live}.js`)).default(d, open) : d)) /* live: a module puts the values of this moment in */; let broken = false /* the diagram of a link that nobody can read */, ref = null, page = null, boxes = null, steps = [], pillars = [], ward = null, care = null; // ward: the panel of the health; care: what draws it. boxes: the place on the page for the list of all boxes; steps: the rows of 'How it works'; pillars: the rows of 'Is it well built?'
     const q = new URLSearchParams(location.search), pick = document.createElement('select'), area = document.createElement('textarea'), note = document.createElement('p');
     pick.setAttribute('aria-label', 'Example'); for (const [name, list] of [['Examples', samples], ...book.groups.map(g => [g.name, book.diagrams.filter(d => d.group === g.id)])]) { const g = Object.assign(document.createElement('optgroup'), { label: name }); g.append(...list.map(s => new Option(s.name, s.id))); pick.append(g); } pick.append(Object.assign(new Option('Your own text', 'own'), { hidden: true }));
     area.setAttribute('aria-label', 'Mermaid text'); area.spellcheck = false; area.wrap = 'off'; area.style.cssText = `margin:8px 0 0;${innerWidth > 620 ? 'height:min(38vh,340px)' : ''}`; note.setAttribute('role', 'status'); note.style.cssText = 'margin:8px 0 0;overflow-wrap:anywhere';
     const desk = document.createElement('div'); desk.append(pick, area, note); side.append(desk);
-    if (known(arg)) ref = await fetched(arg).catch(() => null); const start = ref || samples.find(s => s.id === arg) || samples[0], given = arg === 'own' ? mine : q.get('mermaid'); pick.value = given ? 'own' : start.id; if (given) ref = null; area.value = given || start.text; tell(); // ?mermaid=... opens a drawing from a link
+    if (known(arg)) ref = await fetched(arg).catch(() => null); const start = ref || samples.find(s => s.id === arg) || samples[0], given = arg === 'own' ? mine : packed(arg) ? await unpack(arg).catch(e => { console.warn(e.message); broken = true; return ''; }) : q.get('mermaid'); pick.value = given ? 'own' : start.id; if (given) ref = null; area.value = given || start.text; tell(); // ?mermaid=... opens a drawing from a link
     let amount = START;
     /** The page about a reference diagram, under its text. */
     function tell() {
@@ -237,9 +240,9 @@ export default {
       try { const c = await make(text); if (at !== turn) { c.end(); return null; } note.textContent = ''; return c; }
       catch (err) { if (at === turn) note.textContent = err.message === 'empty' ? 'There is nothing to draw yet. Add a line such as a --> b.' : plain(err, text); return null; }
     };
-    const redraw = async () => { const c = await update(); if (c) rebuild(c); };
+    const redraw = async () => { const c = await update(); if (!c) return; rebuild(c); if (pick.value === 'own') { const text = area.value, code = await pack(text).catch(() => 'own'); if (area.value === text && pick.value === 'own') setArg(code.length > LONG ? 'own' : code); } }; // the address keeps the text
     area.oninput = () => { pick.value = 'own'; if (ref) { ref = null; tell(); } mine = area.value; setArg('own'); clearTimeout(timer); timer = setTimeout(redraw, 450); };
     pick.onchange = async () => { const id = pick.value, s = known(id) ? await fetched(id).catch(() => null) : samples.find(x => x.id === id); if (pick.value !== id) return; if (!s) { note.textContent = 'This diagram did not load. Check the connection.'; return; } ref = known(id) ? s : null; tell(); area.value = s.text; setArg(s.id); redraw(); };
-    return (await update()) || make(start.text);
+    const first = (await update()) || await make(start.text); if (broken) note.textContent = 'The diagram in this link is damaged, so this is an example. Ask for the link again.'; return first;
   },
 };
