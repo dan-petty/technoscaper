@@ -25,6 +25,7 @@
   "  ship -->|book transport| carrier[Parcel company]",
   "  dead -.->|alert| ops[On-call engineer]"
  ],
+ "plan": {"direction":"TB","main":["user","shop","topic","broker"],"near":2,"short":["consumers"],"of":"51ee5c4f"},
  "draw": {"user": "phone", "shop": "api", "topic": "fanout", "billsub": "queue", "shipsub": "queue", "lakesub": "queue", "dead": "warning", "bill": "function", "ship": "function", "lake": "table", "invoices": "database", "carrier": "truck", "ops": "user"},
  "notes": {
   "user": { "text": "A person who buys something in the web shop. The order is complete before the bill and the parcel are ready.", "ref": 0 },

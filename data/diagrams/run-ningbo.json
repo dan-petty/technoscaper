@@ -39,6 +39,7 @@
   "  nm --> nc",
   "  nh -->|allocate| nc"
  ],
+ "plan": {"direction":"TB","main":["units","platform"],"near":2,"late":true,"short":["higress"],"of":"b3b31fbf"},
  "draw": {"units": "users", "apps": "chat", "catalog": "catalog", "entry": "gateway", "choice": "decision", "weight": "balancer", "health": "gauge", "gm": "model", "nm": "model", "gh": "puzzle", "nh": "puzzle", "gc": "chip", "nc": "chip", "kueue": "queue"},
  "planned": ["kueue"],
  "notes": {

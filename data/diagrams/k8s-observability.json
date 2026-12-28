@@ -35,6 +35,7 @@
   "  am -->|notify| eng[On-call engineer]",
   "  graf -->|dashboards| eng"
  ],
+ "plan": {"direction":"TB","main":["eng"],"near":1,"of":"e281684d"},
  "draw": {"app": "pods", "kubelet": "kubelet", "ksm": "lens", "otel": "funnel", "prom": "gauge", "loki": "document", "tempo": "clock", "graf": "chart", "am": "bell"},
  "notes": {
   "cluster": {"text": "Everything here produces data all the time: the applications, the nodes and the Kubernetes objects.", "ref": 0},

@@ -10,7 +10,7 @@ import { layout } from '../graph/layout.js';
 import { cuts, heights, hidden, trace, beside } from '../graph/cables.js';
 import { choose } from '../graph/choose.js';
 import { turn, against } from '../graph/face.js';
-import { letter, letterable, wrap } from '../graph/letters.js';
+import { letter, letterable, wrap, words, title, sizes, TILE, NAME, NOTE, RIM } from '../graph/letters.js';
 import { samples } from '../graph/samples.js';
 import { box as doorOf, go, says, unstopped } from '../core/doors.js';
 import { library } from '../core/tech.js';
@@ -20,7 +20,7 @@ import { room } from '../core/room.js';
 import { tag as label } from '../core/notes.js';
 import { button as briefButton } from '../brief.js';
 
-const TILE = 1.16, FOOT = .07, SLAB = .2, SKIN = .035, EPS = .014, NAME = .23, NOTE = .19, TAG = .03, RIM = .085, START = .7;
+const FOOT = .07, SLAB = .2, SKIN = .035, EPS = .014, TAG = .03, START = .7;
 const UP_XZ = 1 / Math.sqrt(3), UP_Y = Math.sqrt(2 / 3), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const role = e => ({ dotted: 'radio', thick: 'signal' })[e.line] || 'fibre';
 const clip = (s, n) => (s.length > n ? s.slice(0, n - 1).trimEnd() + '\u2026' : s);
@@ -187,9 +187,9 @@ const credits = [{ what: 'Diagram text', text: 'Mermaid', url: 'https://mermaid.
  *  Returns { d: the drawing, groups, amount, lay(), spare(every): names for the letters of the page, view: { aim, view, radius }, tick() }. */
 export async function place({ kit, eng, refresh }, text, ref, paged, amount) {
   const g = await parse(text); if (!g.nodes.length && !g.groups.length) throw new Error('empty');
-  for (const a of g.groups) a.title = letterable(a.label) ? wrap(a.label, 28) : ''; for (const e of g.edges) e.text = e.label && letterable(e.label) ? wrap(clip(e.label, 60), /[TB]/.test(g.direction) ? 10 : 18) : '';
-  const placed = await layout(g, { tile: TILE, label: e => { const t = e.text && letter(e.text, NOTE); return t ? { width: t.width + 2 * RIM, height: t.height + 2 * RIM } : null; }, title: a => (a.title ? letter(a.title, NAME) : { width: 0, height: 0 }), ref });
-  const own = { amount, lay: () => d.lay(own.amount) }, d = draw(kit, { ...placed, direction: g.direction }, eng, ref), { aim, ...f } = frame(d, placed, paged); own.lay();
+  
+  const placed = await layout(g, sizes(ref)); for (const e of placed.edges) e.text = words(e, placed.direction); for (const a of placed.groups) a.title = title(a, a.short);
+  const own = { amount, lay: () => d.lay(own.amount) }, d = draw(kit, placed, eng, ref), { aim, ...f } = frame(d, placed, paged); own.lay();
   const V = (x, y, z) => new kit.T.Vector3(x, y, z);
   // Names that the plotter letters cannot show: other scripts, and every name when the style draws in big pixels.
   const spare = every => [...d.areas.filter(a => !a.loose && a.label && (every || !a.title)).map(a => ({ text: a.label, at: () => V(a.x0 + .4, a.top, a.z1 - .2) })), ...d.runs.filter(({ e, list }) => e.label && list.length && (every || !e.text)).map(({ e, list }) => { const [run, a, b] = list.flatMap(r => r.pts.slice(1).map((q, i) => [r, r.pts[i], q])).reduce((p, q) => (Math.hypot(q[2][0] - q[1][0], q[2][1] - q[1][1]) > Math.hypot(p[2][0] - p[1][0], p[2][1] - p[1][1]) ? q : p)); return { text: e.label, at: () => { const x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2; return V(x, run.y(x, z), z); } }; })]; // at the middle of the longest straight piece
@@ -202,7 +202,7 @@ export async function place({ kit, eng, refresh }, text, ref, paged, amount) {
     // shift: how far the reader has moved the view
     const shift = eng.ctl.target.clone().sub(aim(was)).applyAxisAngle(V(0, 1, 0), now - was), move = aim(now).add(shift).sub(eng.ctl.target); eng.ctl.target.add(move); eng.cam.position.add(move); eng.touch();
   };
-  return Object.assign(own, { d, groups: placed.groups, direction: g.direction, heading: g.title, spare, tick, view: { aim, ...f } });
+  return Object.assign(own, { d, groups: placed.groups, direction: placed.direction, heading: g.title, spare, tick, view: { aim, ...f } });
 }
 export { credits as made };
 

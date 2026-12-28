@@ -33,6 +33,7 @@
   "  app2 --> cache",
   "  app2 -.->|metrics, logs| monitor"
  ],
+ "plan": {"direction":"TB","main":["lb"],"near":0,"short":["net","app"],"of":"02b3c20b"},
  "draw": { "edge": "globe", "waf": "wall", "files": "bucket", "lb": "balancer", "app1": "server", "app2": "server", "db": "database", "standby": "database", "cache": "cache", "monitor": "gauge" },
  "notes": {
   "user": { "text": "A person with a browser or an app. DNS, the name system of the internet, leads the browser to a nearby CloudFront location.", "ref": 1 },

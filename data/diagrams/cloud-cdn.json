@@ -25,6 +25,7 @@
   "  build -->|upload| bucket",
   "  build -.->|invalidate| pop"
  ],
+ "plan": {"direction":"TB","main":["visitor","pop","edge","bucket","home"],"near":0,"of":"b3699fa1"},
  "draw": {"visitor": "browser", "dns": "dns", "pop": "cache", "fn": "function", "regional": "rack", "cert": "certificate", "bucket": "bucket", "author": "user", "build": "gear", "logs": "bucket"},
  "notes": {
   "visitor": { "text": "The browser asks DNS, the name system of the internet, for the address. Then it asks the nearest CloudFront site for the page.", "ref": 1 },

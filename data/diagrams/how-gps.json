@@ -26,6 +26,7 @@
   "  s3 -->|time and orbit| rx",
   "  s4 -->|removes clock error| rx"
  ],
+ "plan": {"direction":"TB","main":["ground"],"near":1,"short":["ground","sky"],"of":"a523c3f4"},
  "draw": {"mon": "gauge", "mcs": "building", "ant": "dish", "s1": "satellite", "s2": "satellite", "s3": "satellite", "s4": "satellite", "rx": "phone", "calc": "clock", "map": "map"},
  "notes": {
   "ground": { "text": "Stations on Earth that follow the satellites and send them data and commands.", "ref": 0 },

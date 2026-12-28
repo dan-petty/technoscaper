@@ -1,4 +1,4 @@
-import test from 'node:test'; import assert from 'node:assert/strict'; import { flows, guests, guest, joints, cost, along, islands, extent, direct, slack, room, tee } from './flows.js';
+import test from 'node:test'; import assert from 'node:assert/strict'; import { flows, split, turns, guests, guest, joints, cost, along, islands, extent, direct, slack, room, tee } from './flows.js';
 /** A graph from a short text: 'a>b b>c', with the group of a box as { box: group } and the group of a group as { group: group }. */
 const graph = (arrows, inside = {}, over = {}) => { const edges = arrows.split(' ').map(s => { const [from, to] = s.split('>'); return { from, to }; }), groups = [...new Set([...Object.values(inside), ...Object.values(over)])].map(id => ({ id, parent: over[id] })), gs = new Set(groups.map(g => g.id)); return { edges, groups, nodes: [...new Set(edges.flatMap(e => [e.from, e.to]))].filter(id => !gs.has(id)).map(id => ({ id, group: inside[id] })) }; };
 const names = f => [[...f.main].sort().join(''), ...f.sides.map(s => [...s].sort().join(''))], block = (x0, z0, x1, z1) => ({ x0, z0, x1, z1 });
@@ -58,4 +58,13 @@ test('the size of a drawing is its size on the screen: the same plan needs less 
 test('joined cables from two sides do not meet a straight one at one point', () => {
   const on = [[0, 5], [6, 5]], left = [[0, 8], [4, 8], [4, 5], [6, 5]], right = [[0, 2], [4, 2], [4, 5], [6, 5]]; assert.deepEqual(tee(right, [on, left], []), [[0, 2], [3.7, 2], [3.7, 5], [6, 5]]); assert.equal(tee(left, [on, right], []), left, 'one of the two moves'); assert.equal(tee(right, [on], []), right); assert.equal(tee(right, [left], []), right, 'without the straight one it is no crossing');
   assert.equal(tee(right, [on, left], [[[3.74, 0], [3.74, 4]]]), right, 'another cable is there'); const short = [[3.6, 2], ...right.slice(1)]; assert.equal(tee(short, [on, left], []), short, 'too close to its box'); assert.deepEqual(tee([[2, 0], [2, 4], [5, 4], [5, 6]], [[[5, 0], [5, 6]], [[8, 0], [8, 4], [5, 4], [5, 6]]], []), [[2, 0], [2, 3.7], [5, 3.7], [5, 6]]);
+});
+test('any blocks can be the main flow, and what comes before and after them stands beside it', () => {
+  const g = graph('a>b b>c c>d c>e k>c'), f = split(g, ['b', 'c']); assert.deepEqual(names(f), ['bc', 'a', 'd', 'e', 'k']); assert.deepEqual(f.out, [false, true, true, false]);
+  assert.deepEqual(names(split(graph('a>b b>c d>c c>e e>f'), ['b', 'c'])), ['bc', 'a', 'd', 'ef'], 'connected blocks stay together'); assert.deepEqual(names(split(graph('a>b x>y'), ['a'])), ['axy', 'b'], 'a part with no line to the main flow');
+  assert.equal(split(g, ['gone']), null, 'a plan for another text'); assert.equal(split(g, []), null); assert.equal(split(g, ['a', 'b', 'c', 'd', 'e', 'k']), null, 'nothing is left');
+});
+test('a long way turns a corner: each piece of it is tried as the main flow, the most even parts first', () => {
+  const all = turns(graph('a>b b>c c>d d>e')); assert.equal(all.length, 14, 'each piece but the whole way'); assert.equal(Math.abs(all[0].main.size - Math.max(...all[0].sides.map(s => s.size))), 0); assert.ok(all.every(f => f.sides.length === f.out.length));
+  assert.deepEqual(turns(graph('a>b b>a')).map(f => names(f).join()), ['a,b', 'b,a'], 'a ring ends'); assert.deepEqual(turns({ nodes: [], groups: [], edges: [] }), []);
 });

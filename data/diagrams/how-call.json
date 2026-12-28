@@ -24,6 +24,7 @@
   "  upf -.->|call setup, SIP| cscf",
   "  amf -.->|paging| mb"
  ],
+ "plan": {"direction":"LR","main":["here"],"near":0,"short":["core","ims","there"],"of":"2ad33d1a"},
  "draw": {"pa": "phone", "ma": "mast", "upf": "gateway", "amf": "map", "cscf": "switch", "reg": "database", "mb": "mast", "pb": "phone"},
  "notes": {
   "here": { "text": "Only the last part of the way is radio.", "ref": 0 },

@@ -33,6 +33,7 @@
   "  dbx@{ shape: procs }",
   "  b@{ shape: procs }"
  ],
+ "plan": {"direction":"TB","main":["bus","scale"],"near":3,"short":["stores"],"of":"5ddcd777"},
  "draw": {"door": "gateway", "a": "module", "da": "plug", "bus": "queue", "dbx": "plug", "b": "module", "keda": "gauge", "hpa": "scale", "cosmos": "database", "blob": "bucket", "redis": "cache"},
  "notes": {
   "door": {"text": "Brings requests from outside to the right service. ZEISS wants to replace it, because the Kubernetes project ends the work on it.", "ref": 0},

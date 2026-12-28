@@ -26,6 +26,7 @@
   "  svc --> newpods",
   "  kubelet[kubelet] -->|readiness probe| start"
  ],
+ "plan": {"direction":"LR","main":["you","plan","old","new"],"near":2,"of":"06466b71"},
  "draw": {"users": "users", "dep": "document", "ctrl": "controller", "oldrs": "pods", "newrs": "pods", "oldpods": "pod", "newpods": "pod", "start": "clock", "svc": "fanout", "kubelet": "kubelet"},
  "notes": {
   "you": { "text": "You change only the Pod template of the Deployment, for example the image. Everything after that is automatic.", "ref": 0 },

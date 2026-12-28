@@ -19,6 +19,29 @@ export function flows(graph, start) {
     return { top, main, sides };
   }).filter(f => f.sides.length);
 }
+/** The outermost blocks of a graph: { top(id) => block, blocks: [id], links: [[from, to]], each once, between two blocks }. */
+function outline(graph) {
+  const up = new Map([...graph.groups.map(g => [g.id, g.parent]), ...graph.nodes.map(n => [n.id, n.group])]), top = id => { while (up.get(id)) id = up.get(id); return id; }, seen = new Set();
+  return { top, blocks: [...new Set([...graph.nodes, ...graph.groups].map(x => top(x.id)))], links: graph.edges.filter(e => up.has(e.from) && up.has(e.to)).map(e => [top(e.from), top(e.to)]).filter(l => l[0] !== l[1] && !seen.has(l.join('\0')) && seen.add(l.join('\0'))) };
+}
+/**
+ * The graph with these blocks as its main flow. Each connected set of other blocks stands beside it: what comes before the main flow, and what comes after it. So the drawing turns a corner there, and a block can have cables on all its sides.
+ * Returns the same as one of flows(), with out: for each side flow, does the main flow lead to it? Returns null when nothing stands beside the main flow or when a block is not there.
+ */
+export function split(graph, ids, { top, blocks, links } = outline(graph)) {
+  if (!ids.length || !ids.every(id => blocks.includes(id))) return null; const main = new Set(ids), sets = [];
+  const near = from => { const seen = new Set([from]); for (const x of seen) for (const [a, b] of links) { if (a === x && !main.has(b)) seen.add(b); if (b === x && !main.has(a)) seen.add(a); } return seen; }; for (const b of blocks) if (!main.has(b) && !sets.some(s => s.has(b))) sets.push(near(b));
+  const count = (s, out) => links.filter(([a, b]) => (out ? main.has(a) && s.has(b) : s.has(a) && main.has(b))).length, sides = sets.filter(s => count(s, true) + count(s, false)), out = sides.map(s => count(s, true) > count(s, false));
+  for (const s of sets) if (!sides.includes(s)) for (const b of s) main.add(b); // a part with no line to the main flow stands beside it
+  return sides.length ? { top, main, sides, out } : null;
+}
+/** Other main flows to try: each piece of the longest way through the blocks. The pieces that hold about as many blocks as the largest side flow come first, because their drawings are closest to a square. */
+export function turns(graph) {
+  const all = outline(graph), { blocks, links } = all; let steps = 4000; /* a net of many blocks has very many ways */ const long = seen => { let best = seen; for (const [a, b] of links) if (a === seen.at(-1) && !seen.includes(b) && steps-- > 0) { const way = long([...seen, b]); if (way.length > best.length) best = way; } return best; };
+  const way = blocks.map(b => long([b])).reduce((a, b) => (b.length > a.length ? b : a), []), found = new Map();
+  for (let i = 0; i < way.length; i++) for (let j = i + 1; j <= way.length; j++) { const f = split(graph, way.slice(i, j), all); if (f) found.set([...f.main].sort().join('\0'), f); }
+  const uneven = f => Math.abs(f.main.size - Math.max(...f.sides.map(s => s.size))); return [...found.values()].sort((a, b) => uneven(a) - uneven(b));
+}
 /**
  * The boxes that the main flow does not lead to and that have one arrow, into a box of their own group or of a group in it. Returns [{ id, to, edge, homes: the groups around it, the inner one first, block: what stands in homes[0] and is or holds the target }, ...].
  */

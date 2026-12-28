@@ -104,6 +104,8 @@ node --test "src/**/*.test.mjs" "tools/**/*.test.mjs"
 
 `node tools/search.mjs` writes `data/search.json`: the names that the search finds. Run it after you add, rename or remove a thing. A test fails when the file is old.
 
+`node tools/plans.mjs` finds the best way to draw each diagram: which part is the main flow, and what turns a corner and stands beside it. It writes the result into the file of the diagram as `plan`, so that the page draws only this one way. Run it after you change the text of a diagram. A test fails when the plan is old.
+
 `data/tours.json` holds the guided tours. Each stop has a door, such as `assembly:cray`, and a text of 40 to 170 letters. Use only facts that the drawing or its technology page shows with a source. Run `node tools/search.mjs` after a change.
 
 A new machine, company, place or diagram has a text page at once. For its own picture in shared links, draw it with `SIZE=1200x630` and `ui=0`, and save it as JPEG in `assets/share/`, for example `machine-cray.jpg`. Without it, the page uses the picture of the site.

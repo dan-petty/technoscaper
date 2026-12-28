@@ -27,6 +27,7 @@
   "  node -.->|watch, report| api",
   "  admin[Your team] -->|kubectl| api"
  ],
+ "plan": {"direction":"TB","main":["user","lb","yours","plane"],"near":0,"short":["plane"],"of":"546ba63f"},
  "draw": {"api": "apiserver", "etcd": "etcd", "ctrl": "controller", "scaler": "scale", "image": "layers", "node": "server", "lb": "balancer", "rules": "key", "app": "pods", "data": "bucket", "admin": "users"},
  "notes": {
   "user": { "text": "A person who uses your application. The requests go to your Pods on the worker nodes, not to the control plane.", "ref": 7 },

@@ -27,6 +27,7 @@
   "  end",
   "  read -.-> logs[CloudWatch Logs]"
  ],
+ "plan": {"direction":"LR","main":["gate","write","queue","front","code"],"near":2,"short":["later"],"of":"46b34974"},
  "draw": {"user": "phone", "login": "lock", "gate": "api", "read": "function", "write": "function", "table": "table", "queue": "queue", "worker": "function", "files": "bucket", "logs": "document"},
  "notes": {
   "user": { "text": "A web page or a mobile app that calls the API over HTTPS.", "ref": 0 },

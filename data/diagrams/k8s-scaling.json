@@ -33,6 +33,7 @@
   "  auto -->|add or remove| cloud",
   "  cloud -->|new machine| nodes"
  ],
+ "plan": {"direction":"TB","main":["podloop","queue","place"],"near":1,"of":"d73328c8"},
  "draw": {"keda": "extension", "hpa": "scale", "deploy": "document", "pods": "pods", "sched": "scheduler", "auto": "scale", "nodes": "server", "queue": "queue", "metrics": "gauge"},
  "notes": {
   "queue": {"text": "Any source of events, for example a message queue. Its length shows how much work waits.", "ref": 1},

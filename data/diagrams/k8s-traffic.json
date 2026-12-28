@@ -27,6 +27,7 @@
   "  gwc -.->|controllerName| ctrl",
   "  slice -.->|Pod addresses| ctrl"
  ],
+ "plan": {"direction":"LR","main":["client","entry"],"near":2,"of":"d9f78a28"},
  "draw": {"client": "browser", "dns": "dns", "lb": "balancer", "proxy": "router", "ctrl": "controller", "pod1": "pod", "pod2": "pod", "route": "decision", "gw": "gateway", "gwc": "catalog", "svc": "fanout", "slice": "document"},
  "notes": {
   "client": { "text": "A browser or another program outside the cluster.", "ref": 0 },

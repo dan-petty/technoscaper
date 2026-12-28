@@ -22,3 +22,12 @@ export function letter(text, size = 1) {
 }
 /** Break long text at spaces so that no line is much longer than max characters. */
 export function wrap(text, max = 22) { return text.split('\n').flatMap(line => { const out = ['']; for (const w of line.split(/\s+/)) { if (out.at(-1) && (out.at(-1) + ' ' + w).length > max) out.push(w); else out[out.length - 1] = (out.at(-1) + ' ' + w).trim(); } return out; }).join('\n'); }
+
+/** The sizes of the lettering on a diagram, in world units: TILE a box, NAME the name of a group, NOTE the name of a line, RIM the room around it. */
+export const TILE = 1.16, NAME = .23, NOTE = .19, RIM = .085;
+/** The name of a line, in rows. In a drawing that runs down, the rows are shorter. */
+export const words = (e, direction) => { const s = e.label && letterable(e.label) ? (e.label.length > 60 ? e.label.slice(0, 59).trimEnd() + '\u2026' : e.label) : ''; return s && wrap(s, /[TB]/.test(direction) ? 10 : 18); };
+/** The name of a group, in rows. short: its slab is narrow, so the name stands in two rows that are about as long. */
+export const title = (g, short) => { if (!letterable(g.label)) return ''; if (short) for (let n = 8; n < 28; n++) { const s = wrap(g.label, n); if (s.split('\n').length < 3) return s; } return wrap(g.label, 28); };
+/** What layout() needs to know about the sizes. ref: the reference diagram, or nothing. */
+export const sizes = ref => ({ tile: TILE, ref, label: (e, direction) => { const s = words(e, direction), t = s && letter(s, NOTE); return t ? { width: t.width + 2 * RIM, height: t.height + 2 * RIM } : null; }, title: (g, short) => (letterable(g.label) ? letter(title(g, short), NAME) : { width: 0, height: 0 }) });

@@ -37,6 +37,7 @@
   "  ctl -.-> way",
   "  ctl -.->|configure| n1"
  ],
+ "plan": {"direction":"LR","late":true,"short":["node1","podA"],"of":"65a53d67"},
  "draw": {"ctl": "controller", "shop": "store", "px1": "gateway", "px2": "gateway", "cart": "cart", "order": "parcel", "n1": "router", "way": "balancer", "n2": "router", "pay": "card"},
  "notes": {
   "ctl": {"text": "The control plane, named istiod in Istio. It sends rules and short-lived certificates to all proxies. No application traffic passes it.", "ref": 0},

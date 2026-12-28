@@ -26,6 +26,7 @@
   "  fw --> net[Internet]",
   "  gw ---|line or VPN| office[Office]"
  ],
+ "plan": {"direction":"LR","main":["shop","fw","hub","office"],"near":1,"short":["pay","test","hub"],"of":"d9118278"},
  "draw": {"shopweb": "server", "payapp": "module", "testapp": "flask", "fw": "wall", "gw": "gateway", "dns": "dns", "logs": "document", "net": "globe", "office": "building"},
  "notes": {
   "shop": {"text": "A separate private network for one application. Its team can work in it without risk to the other spokes.", "ref": 0},

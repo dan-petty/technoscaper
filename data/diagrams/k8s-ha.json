@@ -26,6 +26,7 @@
   "  etcd1 -.->|copy| etcd2",
   "  etcd1 -.->|copy| etcd3"
  ],
+ "plan": {"direction":"TB","main":["admin","lb"],"near":2,"of":"3766d65b"},
  "draw": {"workers": "server", "lb": "balancer", "api1": "apiserver", "api2": "apiserver", "api3": "apiserver", "etcd1": "etcd", "etcd2": "etcd", "etcd3": "etcd", "ctrl1": "controller", "ctrl2": "controller", "ctrl3": "controller"},
  "notes": {
   "admin": { "text": "Uses one address for the cluster: the address of the load balancer.", "ref": 0 },

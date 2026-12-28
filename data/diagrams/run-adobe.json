@@ -29,6 +29,7 @@
   "  reloc -.->|stop| cd1",
   "  reloc -.->|start| cd2"
  ],
+ "plan": {"direction":"LR","main":["remote"],"near":0,"short":["front","box1"],"of":"6f11febc"},
  "draw": {"gh": "branch", "redir": "router", "db": "table", "reloc": "truck", "ev1": "bell", "ev2": "bell", "prov1": "wrench", "prov2": "wrench", "wf1": "gear", "wf2": "gear", "cd1": "loop", "cd2": "loop", "remote": "rack"},
  "notes": {
   "gh": {"text": "Holds two repositories for each service: one for the code, and one for the pipeline and the Kubernetes settings. It sends an event for each change.", "ref": 0},

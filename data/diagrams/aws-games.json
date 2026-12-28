@@ -29,6 +29,7 @@
   "  players@{ shape: procs }",
   "  fleet@{ shape: procs }"
  ],
+ "plan": {"direction":"TB","main":["players","api","slow"],"near":2,"short":["slow"],"of":"71180323"},
  "draw": { "players": "game", "id": "user", "api": "gateway", "logic": "function", "skills": "table", "tickets": "claim", "note": "function", "topic": "fanout", "match": "puzzle", "queue": "queue", "fleet": "server", "watch": "gauge" },
  "notes": {
   "players": { "text": "The program on the computer of each player. It measures the delay to several AWS Regions and sends the results with its request.", "ref": 0 },

@@ -32,6 +32,7 @@
   "  enc -->|encrypt data key| kms",
   "  web -->|token| authn"
  ],
+ "plan": {"direction":"LR","main":["user","authn","checks"],"near":2,"short":["net"],"of":"c28213bc"},
  "draw": {"authn": "lock", "authz": "decision", "admit": "lens", "rbac": "link", "vap": "document", "pss": "shield", "enc": "lock", "kms": "safe", "etcd": "etcd", "web": "pod", "wall": "wall", "db": "database"},
  "notes": {
   "user": {"text": "A person or an outside program. Kubernetes keeps no user objects; it trusts a certificate, or a token from another system.", "ref": 1},

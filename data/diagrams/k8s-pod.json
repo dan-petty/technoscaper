@@ -23,6 +23,7 @@
   "  clients[Service] -->|requests| app",
   "  sidecar -->|sends logs| logs[Log store]"
  ],
+ "plan": {"direction":"LR","main":["node","pod","logs"],"near":0,"of":"c83cf0f8"},
  "draw": {"kubelet": "kubelet", "runtime": "gear", "pause": "pause", "setup": "container", "sidecar": "container", "app": "container", "files": "volume", "clients": "fanout", "logs": "document"},
  "notes": {
   "node": { "text": "Two programs that run on each node, outside of all Pods.", "ref": 0 },

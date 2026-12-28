@@ -24,6 +24,7 @@
   "  repo -.->|new version| gitops",
   "  reg --> app"
  ],
+ "plan": {"direction":"LR","main":["dev","repo","hub"],"near":2,"short":["acct","prod"],"of":"87e7dec1"},
  "draw": {"dev": "user", "repo": "branch", "job": "gear", "issuer": "key", "sign": "certificate", "sts": "lock", "reg": "layers", "scan": "lens", "check": "shield", "app": "container", "gitops": "loop"},
  "notes": {
   "dev": {"text": "Sends code only. The developer needs no cloud password for a delivery.", "ref": 0},
