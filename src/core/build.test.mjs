@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { fields } from './bits.js'; import { flip, put, sum, meaning, result, faults, repair } from './build.js';
+import { fields } from './bits.js'; import { flip, put, sum, meaning, result, faults, repair, turned } from './build.js';
 const read = f => JSON.parse(fs.readFileSync(new URL(`../../data/protocols/${f}.json`, import.meta.url))), H = read('headers'), R = read('build'), head = Object.fromEntries(H.items.map(h => [h.id, h])), wrong = (h, hex) => faults(h, hex, R, head.ipv4);
 test('the examples themselves have no fault, and keep their meaning', () => { for (const h of H.items) { assert.deepEqual(wrong(h, h.hex), [], h.id); meaning(h, h.hex, R).forEach((f, i) => { if (h.fields[i].says) assert.equal(f.says, h.fields[i].says); else if (f.known) assert.ok(f.says, `${h.id}: ${f.name}`); }); } });
 test('the names and rules belong to fields that exist, and agree with the examples', () => {
@@ -18,3 +18,4 @@ test('rules: versions, reserved bits, sizes, flags', () => {
   const h = head.tcp, syn = put(h, h.hex, 'SYN', 1); assert.equal(result(h, meaning(h, syn, R))[0][1], 'Agrees to open a connection'); assert.match(wrong(h, put(h, syn, 'FIN', 1)).map(f => f.text).join(' '), /Both at once/);
   for (const g of H.items) for (const f of fields(g)) for (const fault of wrong(g, flip(g.hex, f.from))) if (fault.fix != null) assert.ok(!wrong(g, repair(g, flip(g.hex, f.from), fault)).some(x => x.from === fault.from && x.name !== R.headers[g.id]?.sum), `${g.id} ${f.name}`);
 });
+test('a wrong check names the bits that must change', () => { const h = head.icmp, hex = flip(h.hex, 4), bad = wrong(h, hex).find(w => w.sum), f = fields({ ...h, hex }).find(x => x.from === bad.from), bits = turned(f, bad.fix); assert.ok(bits.length); assert.deepEqual(wrong(h, bits.reduce((x, i) => flip(x, f.from + i), hex)), []); assert.ok(!wrong(head.ipv4, put(head.ipv4, head.ipv4.hex, 'Reserved', 1)).find(w => w.name === 'Reserved').sum); });
