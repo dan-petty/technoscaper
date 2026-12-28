@@ -40,6 +40,7 @@ These records quote single facts, each with a link to its source. No text or tab
 - Protocols, packet headers and addresses: ${rules} references, in \`data/protocols/\`.
 - Heat maps of the globe: ${quoted} references, in \`data/heat/\`. Each number of the maps comes from a data set in the table.
 - Parts of the machines: ${parts} references, in \`data/parts/\`.
+- Plugs and radio signals of the machines: ${read('connections.json').refs.length} references, in \`data/connections.json\`. The signal levels are calculated.
 - Reference diagrams: ${plans} references, in \`data/diagrams/\`.
 - Diagrams at real companies: drawn for this project from the [end user architectures of the CNCF](https://endusers.cncf.io/architectures/), which the companies wrote ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The words are new, and each diagram shows only a part of its source. No picture is copied.
 - Diagrams on AWS: drawn for this project from the [AWS Reference Architecture Diagrams](https://docs.aws.amazon.com/reference-architecture-diagrams/) and the [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). They are changed: the words are new, and each diagram shows only a part of its source. The files \`data/diagrams/aws-*.json\` are under the same license. No picture and no AWS icon is copied.
