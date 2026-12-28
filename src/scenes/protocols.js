@@ -3,7 +3,7 @@ import { lanes } from '../core/lanes.js';
 import { rowsOf } from '../core/rows.js';
 import { dots, bars, table } from '../core/plot.js';
 import { library } from '../core/tech.js';
-import { el, eraOf, writer, credits } from '../core/notes.js';
+import { el, tag, eraOf, writer, credits } from '../core/notes.js';
 import { fields, pieces, text, many as big, room, size } from '../core/bits.js';
 const PAGES = { protocols, packets, headers, addresses }, ISO = Math.acos(1 / Math.sqrt(3));
 export async function page(app, id, first) { const data = await app.data(`protocols/${id === 'packets' ? 'headers' : id}`), lib = await library(app.data).catch(() => new Map()); return PAGES[id](app, data, lib, first); }
@@ -38,8 +38,8 @@ function headers(app, file, lib, first) {
     g.userData.part = { n: i + 1, name: `${f.name}: ${text(f)}`, note: `${f.bits === 1 ? 'One bit' : `${f.bits} bits`}. ${f.says ? `${f.says}. ` : ''}${f.means}` }; root.add(g); return g;
   });
   root.add(at(bed(kit, eng, short * U + .5, rows * D + .5), X(short / 2), -.1, 0));
-  const pick = el('select', null, { id: 'header', ariaLabel: 'Header', onchange: () => open({ scene: 'links', arg: `headers-${pick.value}`, swap: true }) }), LAYER = { link: 'Local links', network: 'Network', transport: 'Transport', security: 'Security', application: 'Applications' };
-  pick.append(...Object.entries(LAYER).map(([k, name]) => { const g = el('optgroup', null, { label: name }); g.append(...file.items.filter(x => x.layer === k).map(x => new Option(x.name, x.id, x === h, x === h))); return g; })); side.append(pick);
+  const pick = el('select', null, { id: 'header', onchange: () => open({ scene: 'links', arg: `headers-${pick.value}`, swap: true }) }), LAYER = { link: 'Local links', network: 'Network', transport: 'Transport', security: 'Security', application: 'Applications' };
+  pick.append(...Object.entries(LAYER).map(([k, name]) => { const g = el('optgroup', null, { label: name }); g.append(...file.items.filter(x => x.layer === k).map(x => new Option(x.name, x.id, x === h, x === h))); return g; })); side.append(tag('header', 'Header'), pick);
   const panel = el('div', null, { id: 'part-panel', className: 'parts' }), rowsL = rowsOf({ eng, calls, panel, changed: n => setArg(`headers-${h.id}${n == null ? '' : `-${n}`}`) }, all.map((f, i) => ({ n: i + 1, name: f.name, nodes: () => [nodes[i]], body: [line('p', f.means), list('facts', line('li', ['Here', `${text(f)}${f.says ? ` (${f.says})` : ''}`]), line('li', ['Size', f.bits === 1 ? '1 bit' : f.bits % 8 ? `${f.bits} bits` : `${f.bits} bits (${f.bits / 8} ${f.bits === 8 ? 'byte' : 'bytes'})`]), line('li', ['Kind', ROLE[f.role]]))] })));
   const intro = el('section', null, { className: 'trend' }), inside = file.packets.filter(p => p.parts.some(q => q[0] === h.id));
   intro.append(line('p', h.what, h.ref), list('facts', line('li', ['Example', h.example]), line('li', ['Length', `${h.hex.length / 2} bytes`]), line('li', ['Rules', h.standard]), line('li', ['Since', h.since])), list('quirks', line('li', h.quirk.text, h.quirk.ref)), ...(h.tail ? [line('p', h.tail.means)] : []));
