@@ -31,7 +31,7 @@ let job = 0;
 /** Until the visitor picks a style, each scene opens in the one that suits it best. */
 let picked = !!(location.hash || q.get('style')); const styled = id => styles.find(s => s.id === id), suits = s => (!picked && styled(s.suits)) || app.style;
 /** A style can draw at once when its shaders are compiled and its letters are here. Letters that take long do not hold up the picture. */
-const ready = s => Promise.all([eng.ready(s), Promise.race([Promise.all(['font', 'label', 'display'].filter(k => s.css[k]).flatMap(k => [400, 600].map(w => document.fonts.load(`${w} 14px ${s.css[k]}`).catch(() => {})))), new Promise(r => setTimeout(r, 700))])]);
+const ready = async s => { if (!eng.parallel && !eng.warmed(s)) { say('Drawing\u2026', true); await new Promise(r => setTimeout(r, 40)); } /* the word must be on the screen before the page stands still */ return Promise.all([eng.ready(s), Promise.race([Promise.all(['font', 'label', 'display'].filter(k => s.css[k]).flatMap(k => [400, 600].map(w => document.fonts.load(`${w} 14px ${s.css[k]}`).catch(() => {})))), new Promise(r => setTimeout(r, 700))])]); };
 /** Change the page in one step. The browser keeps the old picture on the screen until the new one is complete, and then moves from one to the other: 'in', 'out' or 'side'. */
 function swap(how, change) {
   if (still || !app.content || document.hidden || !document.startViewTransition || document.activeElement?.tagName === 'TEXTAREA') return change();
@@ -67,7 +67,7 @@ async function open({ scene, arg = '', swap: level }, at) {
 /** Go back out. When the way in is not finished yet, stay on the page that is shown. */
 async function back(i) { const way = (next || app).trail, k = i ?? way.length - 1, t = way[k]; if (!t) return; if (t.page === app.page) return stay(); root.style.setProperty('--at', '50% 50%'); await setScene(t.scene, t.arg, { how: 'out', trail: way.slice(0, k) }); }
 /** Change the style: first compile it, then draw. */
-async function restyle(id) { compare(false); const s = styled(id), mine = (restyle.n = (restyle.n || 0) + 1); press($('styles'), id); await ready(s); if (mine === restyle.n) { if (next) next.style = s; await swap('side', () => { setStyle(id); if (app.content) settle(); }); } }
+async function restyle(id) { compare(false); const s = styled(id), mine = (restyle.n = (restyle.n || 0) + 1); press($('styles'), id); await ready(s); if (!next && app.content) say(app.content.caption || ''); if (mine === restyle.n) { if (next) next.style = s; await swap('side', () => { setStyle(id); if (app.content) settle(); }); } }
 /** The way back. A long way folds: the first page and the last ones stay in at most three rows, and a button shows the others. */
 function crumbs(all = false) {
   const n = $('trail'), way = app.trail.map((t, i) => { const b = document.createElement('button'); b.textContent = t.title; b.onclick = () => back(i); return b; }); n.hidden = !way.length; n.classList.toggle('all', all); n.replaceChildren(...way, app.content?.title || app.scene.name); if (way.length < 3) return;
@@ -164,7 +164,13 @@ function what(x, y, finger) {
 let techs, places; const title = ({ scene, arg }) => ({ tech: () => techs?.get(arg)?.name, assembly: () => machineOf(arg)?.name, section: () => places?.find(p => p.id === (arg || 'marseille'))?.name }[scene]?.());
 const learn = () => { library(app.data).then(l => (techs = l), () => {}); app.data('places/index').then(l => (places = l), () => {}); };
 /** While the visitor looks at the first picture: get the other scenes and their styles, one at a time, so that they open at once. */
-const calm = async () => { do await new Promise(r => (window.requestIdleCallback ? requestIdleCallback(r, { timeout: 4000 }) : setTimeout(r, 200))).then(() => new Promise(r => setTimeout(r, 60))); while (calls.busy); /* not while the picture is turned by hand */ }, prepare = async () => { if (navigator.connection?.saveData) return; for (const s of scenes) { await calm(); await s.load().catch(() => {}); if (styled(s.suits)) await eng.ready(styled(s.suits)).catch(() => {}); } };
+const calm = async () => { do await new Promise(r => (window.requestIdleCallback ? requestIdleCallback(r, { timeout: 4000 }) : setTimeout(r, 200))).then(() => new Promise(r => setTimeout(r, 60))); while (calls.busy); /* not while the picture is turned by hand */ }, prepare = async () => {
+  if (navigator.connection?.saveData) return; for (const s of scenes) { await calm(); await s.load().catch(() => {}); }
+  if (!eng.parallel) return; /* here the page would stand still for each style, in Firefox for 13 seconds in all: a style is compiled when it is chosen */
+  for (const s of scenes) { await calm(); if (!styled(s.suits) || await stall(() => eng.ready(styled(s.suits)).catch(() => {})) > 120) return; }
+};
+/** The longest time in ms between two pictures of the browser while a job runs. */
+const stall = async job => { let on = true, last = performance.now(), most = 0; const beat = t => { most = Math.max(most, t - last); last = t; if (on) requestAnimationFrame(beat); }; requestAnimationFrame(t => { last = t; requestAnimationFrame(beat); }); await job(); await new Promise(r => setTimeout(r, 50)); on = false; return most; };
 /** The pointer rests on a door: ask for the files behind it. A scene says in `ahead` which files those are. */
 const ahead = d => { if (d === ahead.at) return; ahead.at = d; clearTimeout(ahead.t); if (d) ahead.t = setTimeout(() => scenes.find(s => s.id === d.scene)?.load().then(m => m.default.ahead?.(d.arg || '', app)).catch(() => {}), 60); };
 /** A click that opens a text also shows it. */ const act = d => { const was = $('part-panel'); d.act?.(); if ($('part-panel') !== was) fold(false); else name(); };
