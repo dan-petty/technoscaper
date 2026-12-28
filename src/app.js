@@ -14,7 +14,13 @@ import { pageOf, mistake } from './core/pages.js';
 
 const $ = i => document.getElementById(i), q = new URLSearchParams(location.search), stage = $('stage'), root = document.documentElement;
 const shot = q.has('shot'), still = shot || matchMedia('(prefers-reduced-motion: reduce)').matches; if (still) root.dataset.still = ''; // shot: for a picture that must look the same each time
-const eng = new Engine($('view'), { maxPixels: Math.max(1e5, +q.get('px') || 7e6), check: shot }), calls = new Callouts(stage, eng), cache = {};
+/** A browser without 3D graphics cannot draw anything here. Say so, and lead to the same page as text: the pages with text need no 3D. */
+function flat() {
+  const [scene, , ...arg] = location.hash.slice(1).split('-'), page = pageOf(scene || q.get('scene'), arg.join('-') || q.get('arg') || q.get('part') || ''), link = (href, text) => Object.assign(document.createElement('a'), { href, textContent: text });
+  root.dataset.flat = root.dataset.failed = '1'; $('cap').replaceChildren('Your browser could not start 3D graphics, and all drawings here need them. An update of the browser can help, or its setting for hardware acceleration.', ...(page ? [link(page, 'Read this page as text')] : []), link('contents/', 'See all pages as text'));
+}
+const start = () => { try { return new Engine($('view'), { maxPixels: Math.max(1e5, +q.get('px') || 7e6), check: shot }); } catch (e) { flat(); throw e; } };
+const eng = start(), calls = new Callouts(stage, eng), cache = {};
 const app = { eng, calls, kit, geo, scene: null, style: null, content: null, explode: .7, arg: '', trail: [], still, shot };
 app.data = name => (cache[name] ??= geo.ask(`data/${name}.json`).then(r => { if (!r.ok) throw new Error(`data/${name}.json: ${r.status}`); return r.json(); }).catch(e => { delete cache[name]; throw e; }));
 
