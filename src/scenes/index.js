@@ -7,6 +7,7 @@ export const scenes = [
   { id: 'stack', name: 'Company', suits: 'flyer', load: () => import('./stack.js') },
   { id: 'assembly', name: 'Assembly', suits: 'manual', load: () => import('./assembly.js') },
   { id: 'diagram', name: 'Diagram', suits: 'phosphor', load: () => import('./diagram.js') },
+  { id: 'pair', name: 'Comparison', suits: 'ages', within: 'assembly', load: () => import('./pair.js') }, // within: not in the menu; the button of that scene lights up
 ];
 const test = new URLSearchParams(location.search).get('scene'); // two scenes for tests, not in the menu
 if (test === 'bench') scenes.push({ id: 'bench', name: 'Bench', load: () => import('./bench.js') });

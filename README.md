@@ -50,6 +50,8 @@ Open <http://localhost:8000>. The page loads three.js, Mermaid, ELK, the Hershey
 
 The button "Search", or the key `/`, finds a machine, technology, company, place, cable or site by its name.
 
+The button "Compare with" on an assembly page puts two machines side by side. They stand at the same scale, or both equally large with a ruler for each. In the style "By age", each one is drawn in the technique of its own time. The address keeps the pair, for example `#pair-ages-cray-exascale`.
+
 The button "Tours", or the key `T`, opens six guided tours. A tour goes from drawing to drawing with a short text for each. You can leave a stop, look around and come back. The address keeps the stop, for example `?tour=how-computers-remember.3`.
 
 The button "Share", or the key `S`, gives a link to the drawing and the code that puts it on another web page (`?embed=1`). When you write your own diagram, the address holds its text in compressed form after the `#`. The browser does not send that part to a server. The form is the `pako:` form of the Mermaid live editor, so a code from there opens here too: `#diagram-flyer-pako:...`.
