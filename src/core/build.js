@@ -28,9 +28,9 @@ export function result(h, list) {
   if (h.id === 'tcp') { const on = n => !!list.find(f => f.name === n).value, hit = FLAGS.find(([names]) => names.every(on)); out.unshift(['Flags', hit ? hit[1] : 'None that a connection uses']); }
   return out;
 }
-/** What is wrong: [{ name, text, fix }]. fix: the value that makes it right again, where it is clear. */
+/** What is wrong: [{ name, text, fix, sum }]. fix: the value that makes it right again, where it is clear. sum: the check over the bytes does not fit. */
 export function faults(h, hex, rules, ip) {
-  const own = rules.headers[h.id] || {}, list = meaning(h, hex, rules), out = [], of = n => list.find(f => f.name === n), on = n => !!of(n)?.value, add = (f, t, fix) => out.push({ name: f.name, from: f.from, text: t, fix });
+  const own = rules.headers[h.id] || {}, list = meaning(h, hex, rules), out = [], of = n => list.find(f => f.name === n), on = n => !!of(n)?.value, add = (f, t, fix, sum) => out.push({ name: f.name, from: f.from, text: t, fix, ...(sum && { sum }) });
   for (const f of list) {
     const must = own.must?.[f.name], min = own.min?.[f.name], max = own.max?.[f.name], right = must === 'ones' ? (1n << BigInt(f.bits)) - 1n : must;
     if (right != null) { if (f.value !== BigInt(right)) add(f, must === 'ones' ? `All bits of ${f.name} must be 1.` : `${f.name} must be ${text({ ...f, value: BigInt(right), raw: BigInt(right).toString(2).padStart(f.bits, '0') })} here.`, right); }
@@ -41,8 +41,10 @@ export function faults(h, hex, rules, ip) {
   }
   if (h.id === 'tcp' && on('SYN') && on('FIN')) add(of('SYN'), 'SYN opens a connection and FIN ends it. Both at once make no sense.');
   if (h.id === 'ipv4' && on('Do not fragment') && on('More fragments')) add(of('More fragments'), 'The packet must not be cut, but it says that more pieces follow.');
-  if (own.sum) { const f = of(own.sum), right = BigInt(sum(h, hex, own.sum, ip)); if (f.value !== right && !(h.id === 'udp' && !f.value)) add(f, `${f.name} must be ${text({ ...f, value: right, raw: right.toString(2).padStart(f.bits, '0') })}. A receiver throws the packet away.`, right); }
+  if (own.sum) { const f = of(own.sum), right = BigInt(sum(h, hex, own.sum, ip)); if (f.value !== right && !(h.id === 'udp' && !f.value)) add(f, `${f.name} must be ${text({ ...f, value: right, raw: right.toString(2).padStart(f.bits, '0') })}. A receiver throws the packet away.`, right, true); }
   return out;
 }
+/** The bits of a field, counted from its left, that a repair turns over. */
+export const turned = (f, fix) => [...BigInt(fix).toString(2).padStart(f.bits, '0')].flatMap((b, i) => (b === f.raw[i] ? [] : [i]));
 /** The header with one fault repaired. A repair goes by place, because two fields can have the same name. */
-export function repair(h, hex, { from, fix }) { let out = hex; const f = fields({ ...h, hex }).find(x => x.from === from), want = BigInt(fix).toString(2).padStart(f.bits, '0'); for (let i = 0; i < f.bits; i++) if (f.raw[i] !== want[i]) out = flip(out, from + i); return out; }
+export function repair(h, hex, { from, fix }) { return turned(fields({ ...h, hex }).find(x => x.from === from), fix).reduce((out, i) => flip(out, from + i), hex); }

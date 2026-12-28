@@ -1,0 +1,64 @@
+{
+ "id": "spec-agree",
+ "name": "One spec, two makers",
+ "group": "spec",
+ "asOf": "2026-12-28",
+ "what": "Two companies that never spoke to each other build two devices, and the devices understand each other. They can do so because both follow the same text, down to each bit.",
+ "text": [
+  "flowchart LR",
+  "  subgraph rules [The shared rules]",
+  "    spec[The spec]",
+  "    list[List of numbers]",
+  "  end",
+  "  subgraph one [Maker A]",
+  "    pa[Program of A] --> da[Laptop of A]",
+  "  end",
+  "  subgraph two [Maker B]",
+  "    pb[Program of B] --> db[Server of B]",
+  "  end",
+  "  subgraph line [On the wire]",
+  "    pkt[The same bits]",
+  "  end",
+  "  spec --> pa",
+  "  spec --> pb",
+  "  list --> pa",
+  "  list --> pb",
+  "  da -->|sends| pkt",
+  "  pkt -->|is understood| db"
+ ],
+ "draw": {"spec": "document", "list": "table", "pa": "code", "pb": "code", "da": "computer", "db": "rack", "pkt": "parcel"},
+ "notes": {
+  "rules": {"text": "Everyone can read these texts. Neither maker needs the plans of the other one.", "ref": 0},
+  "spec": {"text": "It says which bits stand where, what they mean, and what each side must do.", "ref": 1},
+  "list": {"text": "A central record of numbers, so that no number has two meanings.", "ref": 2},
+  "one": {"text": "A decides alone how its device works inside.", "ref": 3},
+  "pa": {"text": "Written from the spec, not from the program of B.", "ref": 3},
+  "da": {"text": "It writes each field in the place and order of the spec.", "ref": 1},
+  "two": {"text": "B may use another language, another chip and another design.", "ref": 3},
+  "pb": {"text": "It must be ready for each message that the spec allows.", "ref": 3},
+  "db": {"text": "It reads the fields in the same place and order.", "ref": 1},
+  "line": {"text": "Only this part has to be the same for all makers.", "ref": 1},
+  "pkt": {"text": "For example an IPv4 header: 32 bits in each row, and the destination in the fifth row.", "ref": 1}
+ },
+ "doors": {"pa": "tech:git", "da": "assembly:towerpc", "db": "assembly:rack", "pkt": "tech:tcp-ip", "spec": "diagram:spec-path"},
+ "how": [
+  {"text": "The spec fixes the form. In IPv4, the first 4 bits are the version, and bytes 13 to 16 are the address of the sender.", "ref": 1, "on": ["spec", "pkt"]},
+  {"text": "It fixes the behavior with a few strong words. MUST is an absolute rule. SHOULD allows an exception for a good reason. MAY is a free choice.", "ref": 3, "on": ["spec", "spec>pa", "spec>pb"]},
+  {"text": "The list of numbers gives the values a meaning. In the protocol field of IPv4, 6 means TCP for every maker.", "ref": 4, "on": ["list", "list>pa", "list>pb"]},
+  {"text": "Each maker writes its own program from these texts.", "ref": 3, "on": ["one", "two"]},
+  {"text": "A sends a message. B has never seen this device, but it knows the form and the numbers.", "ref": 1, "on": ["da", "da>pkt", "pkt", "pkt>db", "db"]},
+  {"text": "A has an option that B does not have? Then the two must still work together, only without that option.", "ref": 3, "on": ["pa", "pb", "pkt"]}
+ ],
+ "quirks": [
+  {"text": "The words MUST, SHOULD and MAY have a spec of their own. It has three pages and dates from 1997, and many later specs refer to it.", "ref": 3}
+ ],
+ "see": ["spec-path", "spec-choose", "spec-grow", "spec-test", "how-tcp"],
+ "tech": ["tcp-ip", "router"],
+ "refs": [
+  {"title": "RFC 2026: The Internet Standards Process", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc2026", "read": "2026-12-28"},
+  {"title": "RFC 791: Internet Protocol", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc791", "read": "2026-12-28"},
+  {"title": "RFC 8126: Guidelines for Writing an IANA Considerations Section", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc8126", "read": "2026-12-28"},
+  {"title": "RFC 2119: Key words for use in RFCs", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc2119", "read": "2026-12-28"},
+  {"title": "Protocol Numbers", "publisher": "IANA", "url": "https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml", "read": "2026-12-28"}
+ ]
+}
