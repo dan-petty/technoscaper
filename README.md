@@ -60,7 +60,7 @@ The button "What if a part stops?" beside a diagram lets you stop boxes. The dra
 
 The button "Compare with" on an assembly page puts two machines side by side. They stand at the same scale, or both equally large with a ruler for each. In the style "By age", each one is drawn in the technique of its own time. The address keeps the pair, for example `#pair-ages-cray-exascale`.
 
-The button "Tours", or the key `T`, opens eight guided tours. "Follow one message" also shows what carries an e-mail at each stop, how far it has come and the least time that this takes. A tour goes from drawing to drawing with a short text for each. You can leave a stop, look around and come back. The address keeps the stop, for example `?tour=how-computers-remember.3`.
+The button "Tours", or the key `T`, opens nine guided tours. "Follow one message" also shows what carries an e-mail at each stop, how far it has come and the least time that this takes. A tour goes from drawing to drawing with a short text for each. You can leave a stop, look around and come back. The address keeps the stop, for example `?tour=how-computers-remember.3`.
 
 The button "Play", or the key `G`, starts a game with six questions. You find three places on an empty globe and three parts in machines without labels. A phone has the game at the end of the list of tours. The address keeps the questions, for example `?game=demo`, so two people can answer the same ones. Your best result stays in your browser. `src/core/game.js` makes the questions from the technologies and the notes of the parts. It leaves out each text that contains its own answer.
 
