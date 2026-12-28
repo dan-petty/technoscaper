@@ -1,6 +1,6 @@
 // Writes data/search.json: the names that the search box finds, with their addresses: node tools/search.mjs   (a test fails when the file is old)
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import { catalogue } from '../src/parts/index.js'; import { slugOf } from '../src/core/search.js'; import { MAPS } from '../src/core/heat.js';
+import { catalogue } from '../src/parts/index.js'; import { slugOf } from '../src/core/search.js'; import { PAIRS } from '../src/core/pair.js'; import { MAPS } from '../src/core/heat.js';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data'), json = f => JSON.parse(fs.readFileSync(path.join(root, `${f}.json`), 'utf8')), there = f => fs.existsSync(path.join(root, `${f}.json`)), row = (arg, name, ...more) => { const m = more.flat().filter(Boolean).join(' '); return m ? [arg, name, m] : [arg, name]; };
 /** Other names that people use for a thing. */
 export const ALSO = {
@@ -14,6 +14,7 @@ export async function lists() {
   const all = [
     { name: 'Tour', scene: 'tour', items: json('tours').tours.map(t => row(t.id, t.name, t.what)) },
     { name: 'Machine', scene: 'assembly', items: catalogue.map(c => row(c.id, c.name, there(`parts/${c.id}`) ? Object.keys(json(`parts/${c.id}`).parts) : [], said[c.id])) },
+    { name: 'Comparison', scene: 'pair', items: PAIRS.map(p => row(p.join('-'), p.map(id => catalogue.find(c => c.id === id).name).join(' and '), 'compare size side by side', p.flatMap(id => ALSO[`assembly:${id}`] || []))) },
     { name: 'Company', scene: 'stack', items: json('companies/index').companies.map(c => row(c.id, c.name, c.ticker, c.city)) },
     { name: 'Technology', scene: 'tech', items: fs.readdirSync(path.join(root, 'tech')).sort().flatMap(f => json(`tech/${f.slice(0, -5)}`).items.map(x => row(x.id, x.name, x.family, x.what))) },
     { name: 'Diagram', scene: 'diagram', items: json('diagrams/index').diagrams.map(d => row(d.id, d.name, json(`diagrams/${d.id}`).what)) },

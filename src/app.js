@@ -37,14 +37,14 @@ function swap(how, change) {
   root.style.setProperty('--near', getComputedStyle(stage).scale.replace('none', '1')); root.dataset.go = how; const v = swap.now = document.startViewTransition(change); v.ready.catch(() => {}); v.finished.catch(() => {}).then(() => { if (swap.now === v) delete root.dataset.go; }); return v.updateCallbackDone;
 }
 /** The page that is on its way. The page that is shown stays in use until then, and also when the new one does not load. */
-let next = null; const stay = text => { job++; next = null; stage.classList.remove('in'); if (app.scene) press($('scenes'), app.scene.id); say(text ?? app.content?.caption ?? ''); };
+let next = null; const stay = text => { job++; next = null; stage.classList.remove('in'); if (app.scene) press($('scenes'), app.scene.within || app.scene.id); say(text ?? app.content?.caption ?? ''); };
 /** The picture of the page that is shown holds still while the next one is on its way, unless the visitor turns it. */
 const held = () => !!(next && !next.free && frame.done);
 /** The line under the title. wait: a short word in its place that keeps its height. */
 const say = (text, wait) => { const c = $('cap'); c.style.minHeight = wait ? `${c.getBoundingClientRect().height}px` : ''; c.textContent = text; };
 /** Open a scene. arg names what it shows: a place, a component or a sample. trail: the pages that lead back out. */
 async function setScene(id, arg = '', { how = 'side', style, trail = [] } = {}) {
-  const s = scenes.find(x => x.id === id) || scenes[0], mine = ++job, page = (next = { scene: s, arg, trail, style: style || suits(s) }), here = () => app.page === page; compare(false); press($('scenes'), s.id); $('tip').hidden = true; if (how !== 'in') stage.classList.remove('in');
+  const s = scenes.find(x => x.id === id) || scenes[0], mine = ++job, page = (next = { scene: s, arg, trail, style: style || suits(s) }), here = () => app.page === page; compare(false); press($('scenes'), s.within || s.id); $('tip').hidden = true; if (how !== 'in') stage.classList.remove('in');
   const slow = setTimeout(() => { if (mine === job) say('Drawing\u2026', true); }, 350), side = document.createElement('div'); let content;
   try {
     const mod = (await s.load()).default; if (mine !== job) return;
@@ -113,7 +113,7 @@ calls.placed = on => { const li = $('key').children; let k = 0; calls.items.forE
 function sources(list = []) { const link = (text, url) => { const u = document.createElement(/^https:/.test(url || '') ? 'a' : 'span'); if (u.href !== undefined) u.href = url; u.textContent = text; return u; }; $('sources').hidden = !list.length; $('credits').replaceChildren(...list.map(c => { const li = document.createElement('li'); li.append(...[c.what && `${c.what}: `, link(c.text.replace(/\.$/, ''), c.url), c.licence && ', ', c.licence && link(c.licence, c.licenceUrl)].filter(Boolean)); return li; })); }
 function explode(t) { app.explode = t; if (!app.content?.explode) return; app.content.explode(t); eng.touch(); clearTimeout(explode.t); explode.t = setTimeout(() => calls.replan(), 160); }
 
-const tag = text => `<span class="tag" aria-hidden="true">${text}</span>`; $('scenes').innerHTML = tag('Scene') + scenes.map(s => `<button data-id="${s.id}">${s.name}</button>`).join(''); $('styles').innerHTML = tag('Style') + styles.map(s => `<button data-id="${s.id}" title="${s.note}">${s.name}</button>`).join('');
+const tag = text => `<span class="tag" aria-hidden="true">${text}</span>`; $('scenes').innerHTML = tag('Scene') + scenes.filter(s => !s.within).map(s => `<button data-id="${s.id}">${s.name}</button>`).join(''); $('styles').innerHTML = tag('Style') + styles.map(s => `<button data-id="${s.id}" title="${s.note}">${s.name}</button>`).join('');
 $('scenes').onclick = e => { const i = e.target.dataset.id; if (i) setScene(i); }; $('styles').onclick = e => { const i = e.target.dataset.id; if (i) { picked = true; restyle(i); } };
 $('explode').oninput = e => explode(e.target.value / 100); $('left').onclick = () => eng.turn(-Math.PI / 2); $('right').onclick = () => eng.turn(Math.PI / 2); $('home').onclick = () => { app.content.home?.(); eng.home(); aim.of = null; calls.replan(); };
 $('unfold').onclick = () => { kept = $('side').classList.contains('low') ? 'open' : 'low'; store.set(kept); fold(); }; $('side').addEventListener('toggle', name, true);
