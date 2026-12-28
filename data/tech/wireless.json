@@ -2831,9 +2831,615 @@
     104,
     105
    ]
+  },
+  {
+   "id": "am-radio",
+   "name": "AM radio",
+   "generation": 2,
+   "from": 1920,
+   "to": null,
+   "family": "broadcast",
+   "medium": "none",
+   "what": "One station talks and a whole region listens, each with a simple box at home.",
+   "how": "The transmitter sends one steady wave and makes it stronger and weaker in step with the sound. The receiver only follows the height of the wave to get the sound back. Static from lightning also changes the height, so the listener hears it too.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Low end of the band",
+      "value": 530,
+      "unit": "kHz"
+     },
+     {
+      "name": "High end of the band",
+      "value": 1700,
+      "unit": "kHz"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Many of the first receivers at home had no battery and no power cord. A crystal set works from the energy of the radio wave alone, just enough for headphones.",
+     "ref": 131
+    },
+    {
+     "text": "At night an AM station can be heard far beyond its own region. After dark its waves come back down from the upper air.",
+     "ref": 114
+    },
+    {
+     "text": "In September 1920 a department store in Pittsburgh advertised radio receivers. On November 2, station KDKA read out the results of the US presidential election.",
+     "ref": 115
+    }
+   ],
+   "links": {
+    "earlier": [
+     "spark-gap-telegraphy",
+     "alternator-longwave"
+    ],
+    "later": [
+     "fm-radio",
+     "television"
+    ],
+    "instead": [
+     "hf-shortwave"
+    ],
+    "madeOf": [
+     "vacuum-tube"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Pittsburgh, Pennsylvania",
+     "lat": 40.44,
+     "lon": -79.99,
+     "why": "KDKA broadcast the election results of November 2, 1920.",
+     "year": 1920
+    }
+   ],
+   "look": "A wooden table radio with an arched top. Cloth covers the loudspeaker and a small dial glows below it.",
+   "refs": [
+    114,
+    115,
+    131
+   ]
+  },
+  {
+   "id": "fm-radio",
+   "name": "FM radio",
+   "generation": 2,
+   "from": 1941,
+   "to": null,
+   "family": "broadcast",
+   "medium": "none",
+   "what": "Radio almost without static, good enough for music.",
+   "how": "The wave keeps the same height all the time. The sound moves its frequency a little up and down, by up to 75 kHz. The receiver ignores changes in height, and most static is a change in height.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Largest swing",
+      "value": 75,
+      "unit": "kHz"
+     },
+     {
+      "name": "Reach in the tests of 1934 and 1935",
+      "value": 130,
+      "unit": "km"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Edwin Armstrong tested FM from the 85th floor of the Empire State Building in 1934 and 1935. The signal reached up to 130 km.",
+     "ref": 117
+    },
+    {
+     "text": "In 1945 the US regulator moved FM to other frequencies. The old band closed in January 1949, and about 395,000 receivers became useless.",
+     "ref": 117
+    },
+    {
+     "text": "In 2017 Norway became the first country to switch FM radio over to digital.",
+     "ref": 116
+    }
+   ],
+   "links": {
+    "earlier": [
+     "am-radio"
+    ],
+    "later": [],
+    "instead": [
+     "am-radio"
+    ],
+    "madeOf": [
+     "vacuum-tube",
+     "transistor"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Empire State Building, New York",
+     "lat": 40.7484,
+     "lon": -73.9857,
+     "why": "Armstrong tested FM from the 85th floor in 1934 and 1935.",
+     "year": 1934
+    }
+   ],
+   "look": "A portable radio with a handle, a long tuning scale and a telescopic antenna pulled out at an angle.",
+   "refs": [
+    116,
+    117
+   ]
+  },
+  {
+   "id": "television",
+   "name": "Television",
+   "generation": 2,
+   "from": 1936,
+   "to": null,
+   "family": "broadcast",
+   "medium": "none",
+   "what": "Moving pictures sent by radio to everybody at once.",
+   "how": "A camera reads the picture line by line and turns light into a signal. In the set, a beam of electrons draws the same lines on a glass screen, so fast that the eye sees one moving picture. Digital television sends the picture as data instead.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Lines in a picture, London 1936",
+      "value": 405,
+      "unit": "lines"
+     },
+     {
+      "name": "Lines in a picture, United States 1941",
+      "value": 525,
+      "unit": "lines"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "John Logie Baird showed television in a London store in 1925 with the head of a dummy. Real faces had too little contrast for his machine.",
+     "ref": 118
+    },
+    {
+     "text": "Philo Farnsworth sent his first electronic picture on September 7, 1927 in San Francisco. It was a single straight line.",
+     "ref": 118
+    },
+    {
+     "text": "A weak analog signal gives a picture with snow. A digital picture stays good for longer, and then it is gone.",
+     "ref": 119
+    }
+   ],
+   "links": {
+    "earlier": [
+     "am-radio"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "vacuum-tube",
+     "transistor"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Alexandra Palace, London",
+     "lat": 51.594,
+     "lon": -0.13,
+     "why": "The BBC began regular high-definition television here.",
+     "year": 1936
+    },
+    {
+     "name": "202 Green Street, San Francisco",
+     "lat": 37.801,
+     "lon": -122.402,
+     "why": "Farnsworth sent his first electronic picture in 1927.",
+     "year": 1927
+    }
+   ],
+   "look": "A wooden set of the 1950s on four thin legs. A curved glass screen, two knobs and a pair of antennas like rabbit ears.",
+   "refs": [
+    118,
+    119
+   ]
+  },
+  {
+   "id": "radar",
+   "name": "Radar",
+   "generation": 2,
+   "from": 1935,
+   "to": null,
+   "family": "tracking",
+   "medium": "none",
+   "what": "Radio that listens for its own echo to find things in fog, rain and darkness.",
+   "how": "An antenna sends a short pulse and then listens. The time until the echo returns gives the distance, and the direction of the antenna gives the direction. If the object moves toward the radar or away from it, the frequency of the echo shifts a little, and that gives its speed.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Echo from 150 km away",
+      "value": 1,
+      "unit": "ms"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "In 1904 Christian Hülsmeyer could show a ship in dense fog with radio waves, but not how far away it was.",
+     "ref": 120
+    },
+    {
+     "text": "The British test of February 26, 1935 used no radar transmitter. A shortwave station of the BBC sent the waves, a bomber flew through them, and a receiver in a van saw the echo.",
+     "ref": 121
+    },
+    {
+     "text": "The word is short for \"radio detection and ranging\". The US Navy coined it in 1940.",
+     "ref": 120
+    }
+   ],
+   "links": {
+    "earlier": [
+     "hf-shortwave"
+    ],
+    "later": [
+     "microwave-oven"
+    ],
+    "instead": [],
+    "madeOf": [
+     "vacuum-tube"
+    ],
+    "usedBy": [
+     "air-traffic-control"
+    ]
+   },
+   "places": [
+    {
+     "name": "Daventry, England",
+     "lat": 52.257,
+     "lon": -1.16,
+     "why": "The BBC shortwave station here lit up a bomber in the test of 1935.",
+     "year": 1935
+    }
+   ],
+   "look": "A curved net antenna turns on a short tower. Beside it a round green screen shows a line that sweeps like a clock hand.",
+   "refs": [
+    120,
+    121
+   ]
+  },
+  {
+   "id": "microwave-oven",
+   "name": "Microwave oven",
+   "generation": 2,
+   "from": 1947,
+   "to": null,
+   "family": "heating",
+   "medium": "none",
+   "what": "A metal box that heats food with radio waves.",
+   "how": "A magnetron, a tube that came from radar, sends waves of about 2.45 GHz into the box. Water molecules in the food try to turn with the field, many times each second, and that warms the food. The metal walls and the fine net in the door keep the waves inside.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Frequency",
+      "value": 2.45,
+      "unit": "GHz"
+     },
+     {
+      "name": "Length of the wave",
+      "value": 12.2,
+      "unit": "cm"
+     },
+     {
+      "name": "Price of the first countertop model, 1967",
+      "value": 495,
+      "unit": "US$"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "In 1945 Percy Spencer stood near a working radar magnetron and noticed that a candy bar in his pocket had melted. Then he tried popcorn. An egg came next and exploded in the face of a colleague.",
+     "ref": 122
+    },
+    {
+     "text": "The frequency is not a special one for water. Water also takes up waves of other frequencies.",
+     "ref": 122
+    }
+   ],
+   "links": {
+    "earlier": [
+     "radar"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "vacuum-tube"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "New York City",
+     "lat": 40.7565,
+     "lon": -73.9743,
+     "why": "Raytheon showed two Radarange ovens to the press at the Waldorf-Astoria in 1946.",
+     "year": 1946
+    }
+   ],
+   "look": "A white box with its door open. A fine metal net covers the window of the door, and food stands on a glass plate inside.",
+   "refs": [
+    122
+   ]
+  },
+  {
+   "id": "rfid",
+   "name": "RFID tags",
+   "generation": 4,
+   "from": 1973,
+   "to": null,
+   "family": "tag",
+   "medium": "none",
+   "what": "A tag without a battery that tells a reader who it is.",
+   "how": "The reader sends a radio wave. The antenna of the tag collects a little energy from it, just enough to wake up a tiny chip. The chip answers with its number by reflecting the wave more or less strongly.",
+   "specs": {
+    "bitrate": {
+     "value": 640000,
+     "counts": "from tag to reader, fastest mode of UHF Gen2",
+     "year": 2024
+    },
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Memory of the tag of 1971",
+      "value": 16,
+      "unit": "bit"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "In 1945 Leon Theremin built a listening device for the Soviet Union that had no battery. It worked only while a radio wave from outside hit it, as an RFID tag does.",
+     "ref": 123
+    },
+    {
+     "text": "Mario Cardullo showed a tag with 16 bits of memory to the New York Port Authority in 1971. It was meant for paying tolls.",
+     "ref": 123
+    },
+    {
+     "text": "A passive tag needs a signal roughly a thousand times stronger than a tag with a battery, because the signal is also its power.",
+     "ref": 123
+    }
+   ],
+   "links": {
+    "earlier": [
+     "radar"
+    ],
+    "later": [
+     "nfc"
+    ],
+    "instead": [],
+    "madeOf": [
+     "transistor"
+    ],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "A flat clear label with a zigzag metal antenna and a chip like a grain of sand in the middle. A reader panel stands behind it.",
+   "refs": [
+    123,
+    124
+   ]
+  },
+  {
+   "id": "nfc",
+   "name": "NFC",
+   "generation": 5,
+   "from": 2004,
+   "to": null,
+   "family": "tag",
+   "medium": "none",
+   "what": "A link that works only when two things almost touch, so it is good for paying.",
+   "how": "The phone or the terminal has a coil with an alternating current. A second coil in the card comes near, and the field drives a current in it. That is the same idea as in a transformer, only with air between the coils. It powers the card, and both sides talk through it.",
+   "specs": {
+    "bitrate": {
+     "value": 848000,
+     "counts": "one link, fastest of the common speeds",
+     "year": 2026
+    },
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Frequency",
+      "value": 13.56,
+      "unit": "MHz"
+     },
+     {
+      "name": "Slowest speed",
+      "value": 106,
+      "unit": "kbit/s"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Two competitors, Sony and Philips, agreed on it in 2002. With Nokia they founded the NFC Forum in 2004.",
+     "ref": 125
+    },
+    {
+     "text": "The Nokia 6131 of 2006 was the first phone with NFC.",
+     "ref": 125
+    },
+    {
+     "text": "A card needs no battery. It lives on the field of the reader.",
+     "ref": 125
+    }
+   ],
+   "links": {
+    "earlier": [
+     "rfid"
+    ],
+    "later": [],
+    "instead": [
+     "bluetooth"
+    ],
+    "madeOf": [
+     "microprocessor"
+    ],
+    "usedBy": [
+     "smartphone"
+    ]
+   },
+   "places": [],
+   "look": "A bank card floats over a payment terminal. Its coil shows as a few thin loops along the edge.",
+   "refs": [
+    125
+   ]
+  },
+  {
+   "id": "zigbee-thread",
+   "name": "Zigbee and Thread",
+   "generation": 5,
+   "from": 2004,
+   "to": null,
+   "family": "wlan",
+   "medium": "none",
+   "what": "Small home networks in which lamps, plugs and sensors pass messages on for each other.",
+   "how": "Each device has a small radio that needs little power. If two devices are too far apart, a third one between them passes the message on. This is a mesh. Zigbee and Thread use the same kind of radio, but Thread gives each device its own internet address (IPv6).",
+   "specs": {
+    "bitrate": {
+     "value": 250000,
+     "counts": "one channel at 2.4 GHz, shared by all",
+     "year": 2026
+    },
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Channels at 2.4 GHz",
+      "value": 16,
+      "unit": "channels"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The name Zigbee comes from the waggle dance that honey bees do when they return to the hive.",
+     "ref": 126
+    },
+    {
+     "text": "A Zigbee network has one coordinator that starts it. Thread is made so that no single device can stop the network when it fails.",
+     "ref": 127
+    },
+    {
+     "text": "Smart home devices that carry the Matter sign can use Thread below it.",
+     "ref": 127
+    }
+   ],
+   "links": {
+    "earlier": [
+     "bluetooth"
+    ],
+    "later": [],
+    "instead": [
+     "wifi",
+     "bluetooth",
+     "lora"
+    ],
+    "madeOf": [
+     "microprocessor"
+    ],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "A lamp, a wall plug, a door sensor and a small hub stand on a floor plan. Thin lines join each one to its neighbors.",
+   "refs": [
+    126,
+    127
+   ]
+  },
+  {
+   "id": "ultra-wideband",
+   "name": "Ultra-wideband",
+   "generation": 5,
+   "from": 2002,
+   "to": null,
+   "family": "tag",
+   "medium": "none",
+   "what": "Radio that measures how far away something is.",
+   "how": "The radio sends very short pulses. A short pulse has a sharp start, so the receiver can tell its arrival time very exactly. Two devices send pulses back and forth, and the travel time gives the distance. The power is spread so thin that other radios hardly notice it.",
+   "specs": {
+    "bitrate": {
+     "value": 31200000,
+     "counts": "one channel, mode with a high pulse rate",
+     "year": 2022
+    },
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Width of most channels",
+      "value": 499.2,
+      "unit": "MHz"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The first radio transmitters, with their sparks, also filled a very wide band. Treaties banned them because they disturbed everybody. In 2002 the US regulator allowed wide pulses again, at very low power.",
+     "ref": 128
+    },
+    {
+     "text": "A signal counts as ultra-wideband when it is wider than 500 MHz, or wider than 20% of its middle frequency.",
+     "ref": 128
+    },
+    {
+     "text": "Apple put it into the AirTag of 2021, so that a phone can point to lost keys.",
+     "ref": 128
+    }
+   ],
+   "links": {
+    "earlier": [
+     "spark-gap-telegraphy",
+     "radar"
+    ],
+    "later": [],
+    "instead": [
+     "bluetooth",
+     "gps"
+    ],
+    "madeOf": [
+     "microprocessor"
+    ],
+    "usedBy": [
+     "smartphone"
+    ]
+   },
+   "places": [],
+   "look": "A small round tag sends rings of pulses toward a phone. The phone shows an arrow and a distance.",
+   "refs": [
+    128,
+    129,
+    130
+   ]
   }
  ],
  "external": [
+  "air-traffic-control",
   "arpanet",
   "atomic-clock",
   "coaxial-cable",
@@ -3654,6 +4260,132 @@
    "url": "https://en.wikipedia.org/wiki/Grimeton_Radio_Station",
    "year": null,
    "supports": "Grimeton Radio Station, Sweden, 1924"
+  },
+  {
+   "title": "AM broadcasting",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/AM_broadcasting",
+   "year": null,
+   "supports": "Early broadcasts, crystal sets, range by day and by night"
+  },
+  {
+   "title": "KDKA (AM)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/KDKA_(AM)",
+   "year": null,
+   "supports": "Election broadcast of November 2, 1920 and the receivers in a department store"
+  },
+  {
+   "title": "FM broadcasting",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/FM_broadcasting",
+   "year": null,
+   "supports": "US FM band from January 1, 1941; frequency swing of 75 kHz; Norway 2017"
+  },
+  {
+   "title": "Edwin Howard Armstrong",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Edwin_Howard_Armstrong",
+   "year": null,
+   "supports": "Static, tests from the Empire State Building, the move of the FM band"
+  },
+  {
+   "title": "History of television",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/History_of_television",
+   "year": null,
+   "supports": "Nipkow, Baird, Farnsworth and the service from Alexandra Palace"
+  },
+  {
+   "title": "Analog television",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Analog_television",
+   "year": null,
+   "supports": "How an analog picture is sent; weak signals; color beside black and white"
+  },
+  {
+   "title": "Radar",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Radar",
+   "year": null,
+   "supports": "Principle, the name, Hülsmeyer in 1904, uses, Doppler effect"
+  },
+  {
+   "title": "Chain Home",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chain_Home",
+   "year": null,
+   "supports": "The Daventry experiment of February 26, 1935"
+  },
+  {
+   "title": "Microwave oven",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Microwave_oven",
+   "year": null,
+   "supports": "Percy Spencer, the Radarange, the first countertop model, heating at 2.45 GHz"
+  },
+  {
+   "title": "Radio-frequency identification",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Radio-frequency_identification",
+   "year": null,
+   "supports": "The Thing, the tag of Cardullo, passive and active tags"
+  },
+  {
+   "title": "EPC Radio-Frequency Identity Generation-2 UHF RFID Standard, release 3.0.1",
+   "publisher": "GS1",
+   "url": "https://ref.gs1.org/standards/gen2/3.0.1/",
+   "year": null,
+   "supports": "Up to 640 kbit/s from tag to reader"
+  },
+  {
+   "title": "Near-field communication",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Near-field_communication",
+   "year": null,
+   "supports": "Two coils, 2002 and 2004, first phone, speeds, range"
+  },
+  {
+   "title": "Zigbee",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Zigbee",
+   "year": null,
+   "supports": "Mesh, coordinator, 250 kbit/s, the name"
+  },
+  {
+   "title": "Thread (network protocol)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Thread_(network_protocol)",
+   "year": null,
+   "supports": "IPv6 mesh on IEEE 802.15.4, border routers, Matter"
+  },
+  {
+   "title": "Ultra-wideband",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ultra-wideband",
+   "year": null,
+   "supports": "Width of the band, FCC decision of 2002, spark gaps, products"
+  },
+  {
+   "title": "An Overview of UWB Standards and Organizations (IEEE 802.15.4, FiRa, Apple): Interoperability Aspects and Future Research Directions",
+   "publisher": "arXiv",
+   "url": "https://arxiv.org/pdf/2202.02190",
+   "year": 2022,
+   "supports": "Channels, most of them 499.2 MHz wide"
+  },
+  {
+   "title": "802.15.4 HRP UWB Setup (N7610 help)",
+   "publisher": "Keysight",
+   "url": "https://helpfiles.keysight.com/csg/n7610/Content/Main/Setup%20802.15.4%20HRP%20UWB.htm",
+   "year": null,
+   "supports": "6.81 Mbit/s and 31.2 Mbit/s"
+  },
+  {
+   "title": "Crystal radio",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Crystal_radio",
+   "year": null,
+   "supports": "A receiver that works from the power of the radio wave alone"
   }
  ]
 }

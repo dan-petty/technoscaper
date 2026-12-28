@@ -1,0 +1,452 @@
+{
+ "id": "connect",
+ "title": "Connect it",
+ "asOf": "2026-12-28",
+ "masts": [
+  2,
+  5,
+  10,
+  20,
+  30
+ ],
+ "radios": [
+  {
+   "id": "ble",
+   "name": "Bluetooth Low Energy",
+   "hz": 2440000000.0,
+   "dbm": 4,
+   "battery": true,
+   "steps": [
+    {
+     "dbm": -70,
+     "bps": 2000000.0
+    }
+   ],
+   "text": "Small and thrifty. A common sender has 2.5 mW, and each receiver must work at -70 dBm.",
+   "ref": 6,
+   "door": [
+    "links",
+    "wireless-bluetooth-le"
+   ]
+  },
+  {
+   "id": "lora",
+   "name": "LoRaWAN",
+   "hz": 915000000.0,
+   "dbm": 14,
+   "battery": true,
+   "steps": [
+    {
+     "dbm": -136,
+     "bps": 250
+    }
+   ],
+   "text": "Slow chirps that a receiver can still hear at -136 dBm. A sensor can run for up to 10 years on its battery.",
+   "ref": 3,
+   "ref2": 4,
+   "door": [
+    "tech",
+    "lora"
+   ]
+  },
+  {
+   "id": "wifi",
+   "name": "Wi-Fi, 5 GHz",
+   "hz": 5500000000.0,
+   "dbm": 20,
+   "steps": [
+    {
+     "dbm": -67,
+     "bps": 433000000.0
+    },
+    {
+     "dbm": -91,
+     "bps": 32000000.0
+    }
+   ],
+   "text": "A router with a tenth of a watt. Speeds for one antenna and a channel of 80 MHz.",
+   "ref": 7,
+   "ref2": 8,
+   "door": [
+    "links",
+    "wireless-wifi-7"
+   ]
+  },
+  {
+   "id": "lte",
+   "name": "LTE mast, 1.8 GHz",
+   "hz": 1842500000.0,
+   "dbm": 47,
+   "steps": [
+    {
+     "dbm": -91,
+     "bps": 10000000.0
+    }
+   ],
+   "text": "The mast sends about 50 W with its antenna gain. A phone needs -91 dBm for the slow test signal of the standard, about 10 Mbit/s in 20 MHz.",
+   "ref": 9,
+   "ref2": 8,
+   "door": [
+    "assembly",
+    "cellmast"
+   ]
+  },
+  {
+   "id": "mm",
+   "name": "5G mmWave, 28 GHz",
+   "hz": 28000000000.0,
+   "dbm": 54,
+   "steps": [
+    {
+     "dbm": -79.3,
+     "bps": 236000000.0
+    }
+   ],
+   "text": "A small box on a pole that aims its beams at phones. A phone needs -79.3 dBm for the test signal of the standard, about 236 Mbit/s in 400 MHz.",
+   "ref": 11,
+   "ref2": 10,
+   "door": [
+    "links",
+    "wireless-5g-mmwave"
+   ]
+  },
+  {
+   "id": "d5",
+   "name": "Pair of dishes, 5 GHz",
+   "hz": 5500000000.0,
+   "dbm": 47,
+   "gain": 23,
+   "aimed": true,
+   "steps": [
+    {
+     "dbm": -57,
+     "bps": 640000000.0,
+     "less": 8
+    },
+    {
+     "dbm": -64,
+     "bps": 512000000.0,
+     "less": 4
+    },
+    {
+     "dbm": -71,
+     "bps": 384000000.0,
+     "less": 2
+    },
+    {
+     "dbm": -78,
+     "bps": 256000000.0
+    },
+    {
+     "dbm": -84,
+     "bps": 128000000.0
+    },
+    {
+     "dbm": -87,
+     "bps": 64000000.0
+    }
+   ],
+   "text": "A dish at each end, aimed at the other one. Rain takes almost nothing at 5 GHz.",
+   "ref": 12,
+   "door": [
+    "tech",
+    "microwave-relay"
+   ]
+  },
+  {
+   "id": "d24",
+   "name": "Pair of dishes, 24 GHz",
+   "hz": 24100000000.0,
+   "dbm": 33,
+   "gain": 38,
+   "aimed": true,
+   "steps": [
+    {
+     "dbm": -66,
+     "bps": 760000000.0
+    },
+    {
+     "dbm": -72,
+     "bps": 507000000.0
+    },
+    {
+     "dbm": -78,
+     "bps": 253000000.0
+    },
+    {
+     "dbm": -80,
+     "bps": 127000000.0
+    },
+    {
+     "dbm": -87,
+     "bps": 31700000.0
+    }
+   ],
+   "text": "Narrower beams and more speed on a dry day. Heavy rain takes about 4 dB on each kilometer.",
+   "ref": 12,
+   "ref2": 2,
+   "door": [
+    "tech",
+    "microwave-relay"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "id": "makaha",
+   "place": "makaha",
+   "name": "Water meters in two valleys",
+   "where": "Makaha, Hawaii",
+   "story": "A water company wants to read four meters from its desk. They are in two valleys, with a ridge of several hundred meters between them. Nobody wants to climb there to change a battery.",
+   "need": {
+    "bps": 100,
+    "battery": true
+   },
+   "needs": [
+    "A few bytes a day are enough",
+    "A battery must last for years"
+   ],
+   "hill": true,
+   "sites": [
+    {
+     "name": "Meter in Makaha Valley",
+     "icon": "gauge",
+     "x": 2400,
+     "z": -1050,
+     "up": 1
+    },
+    {
+     "name": "Meter in the village",
+     "icon": "gauge",
+     "x": -700,
+     "z": -350,
+     "up": 1
+    },
+    {
+     "name": "Meter in Waianae Valley",
+     "icon": "gauge",
+     "x": 2700,
+     "z": 1250,
+     "up": 1
+    },
+    {
+     "name": "Meter on the north slope",
+     "icon": "gauge",
+     "x": -1900,
+     "z": -1500,
+     "up": 1
+    }
+   ],
+   "tip": "Two radios are thrifty enough, and only one of them reaches farther than a street. Its long wave also bends a little around hills. Find ground from which both valleys are open.",
+   "after": "The slowest radio wins here. A receiver that takes its time can hear a signal far below the level that a phone needs, and a sensor that says little can sleep for most of the day.",
+   "answer": "lora-3300-4575-10"
+  },
+  {
+   "id": "hongkong",
+   "place": "hongkong",
+   "name": "A bridge of radio over the bay",
+   "where": "Hong Kong",
+   "story": "A sea cable is cut, and a data center in Tseung Kwan O needs a second way to the telephone exchange in Chai Wan. A hill stands in the direct line. You have one relay: put it where it sees both ends.",
+   "need": {
+    "bps": 250000000.0,
+    "wet": true,
+    "roof": true
+   },
+   "needs": [
+    "250 Mbit/s to each end",
+    "It must also work in heavy rain"
+   ],
+   "sites": [
+    {
+     "name": "Data center, Tseung Kwan O",
+     "icon": "datahall",
+     "x": 1480,
+     "z": -917,
+     "up": 5
+    },
+    {
+     "name": "Chai Wan Exchange",
+     "icon": "building",
+     "x": -2398,
+     "z": 1373,
+     "up": 5
+    }
+   ],
+   "tip": "The relay must see both roofs. High ground helps, and so does the slope behind one of the ends. Then compare the two pairs of dishes in the rain.",
+   "after": "One relay turns a blocked path into two free ones. That is how whole continents were connected before glass fiber. The higher frequency has more room for data, but its waves are only 12 mm long, and drops of rain take power from them.",
+   "answer": "d5-5025-1275-10"
+  },
+  {
+   "id": "cornwall",
+   "place": "cornwall",
+   "name": "Phones below the cliffs",
+   "where": "Land's End, England",
+   "story": "Walkers on the coast path want to call for help from the beach at Sennen, from Land's End and from the bay of Nanjizal. The cliffs hide the beaches from most of the land.",
+   "need": {
+    "bps": 5000000.0,
+    "moves": true
+   },
+   "needs": [
+    "5 Mbit/s, for a call and a map",
+    "Phones in the hands of walkers"
+   ],
+   "sites": [
+    {
+     "name": "Beach at Sennen",
+     "icon": "phone",
+     "x": -900,
+     "z": -1480,
+     "up": 1.5
+    },
+    {
+     "name": "Land's End",
+     "icon": "phone",
+     "x": -1950,
+     "z": -117,
+     "up": 1.5
+    },
+    {
+     "name": "Bay of Nanjizal",
+     "icon": "phone",
+     "x": -1400,
+     "z": 900,
+     "up": 1.5
+    }
+   ],
+   "tip": "The edge of a cliff throws a shadow of radio on the beach below it. Look for a place far enough back, or high enough, to see over all the edges. A taller mast helps.",
+   "after": "A mast right above the beach would be the wrong place, because the cliff hides the phones. Long waves bend a little over an edge, and this is why the countryside uses low frequencies.",
+   "answer": "lte-2050-2050-20"
+  },
+  {
+   "id": "newyork",
+   "place": "newyork",
+   "name": "Fast phones between tall houses",
+   "where": "Washington Square, New York",
+   "story": "Around Washington Square, visitors want to send video in the best quality, all at the same time. The towers around the park block fast radio.",
+   "need": {
+    "bps": 200000000.0,
+    "moves": true
+   },
+   "needs": [
+    "200 Mbit/s for each phone",
+    "Phones in the hands of visitors"
+   ],
+   "sites": [
+    {
+     "name": "South side of the square",
+     "icon": "phone",
+     "x": 390,
+     "z": -930,
+     "up": 1.5
+    },
+    {
+     "name": "North side of the square",
+     "icon": "phone",
+     "x": 600,
+     "z": -1030,
+     "up": 1.5
+    },
+    {
+     "name": "Toward Sixth Avenue",
+     "icon": "phone",
+     "x": 300,
+     "z": -1160,
+     "up": 1.5
+    }
+   ],
+   "tip": "Only one radio gives this speed to phones at such a distance. Its short waves do not go around a corner, so stand where all three phones are in sight.",
+   "after": "A wave of one centimeter does not bend around a house. So this kind of 5G lives on lamp posts and corners, with many small stations in place of one tall mast.",
+   "answer": "mm-500-670-10",
+   "part": {
+    "x": 440,
+    "z": -1050,
+    "wide": 1200
+   }
+  }
+ ],
+ "refs": [
+  {
+   "title": "Recommendation P.526-16: Propagation by diffraction (November 2025)",
+   "publisher": "ITU-R",
+   "url": "https://www.itu.int/rec/R-REC-P.526-16-202511-I/en",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Free-space path loss",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Free-space_path_loss",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Recommendation P.838-3: Specific attenuation model for rain",
+   "publisher": "ITU-R",
+   "url": "https://www.itu.int/rec/R-REC-P.838/en",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "SX1276/77/78/79 data sheet",
+   "publisher": "Semtech, copy at Adafruit",
+   "url": "https://cdn-shop.adafruit.com/product-files/3179/sx1276_77_78_79.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "LoRa and LoRaWAN (application note AN1200.86)",
+   "publisher": "Semtech",
+   "url": "https://www.semtech.com/uploads/technology/LoRa/lora-and-lorawan.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "RP002-1.0.3 LoRaWAN Regional Parameters",
+   "publisher": "LoRa Alliance",
+   "url": "https://lora-alliance.org/wp-content/uploads/2021/05/RP002-1.0.3-FINAL-1.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Bluetooth Core Specification 6.2, Low Energy Controller: Radio Physical Layer Specification",
+   "publisher": "Bluetooth SIG",
+   "url": "https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-62/out/en/low-energy-controller/radio-physical-layer-specification.html",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Archer AX55, AX3000 Dual Band Gigabit Wi-Fi 6 Router",
+   "publisher": "TP-Link",
+   "url": "https://www.tp-link.com/us/home-networking/wifi-router/archer-ax55/",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Wireless device radiation and health",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Wireless_device_radiation_and_health",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "TS 136 101: LTE radio transmission and reception of phones",
+   "publisher": "ETSI and 3GPP",
+   "url": "https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/18.05.00_60/ts_136101v180500p.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "TS 138 101-2: 5G radio transmission and reception of phones above 24 GHz",
+   "publisher": "ETSI and 3GPP",
+   "url": "https://www.etsi.org/deliver/etsi_ts/138100_138199/13810102/18.05.00_60/ts_13810102v180500p.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Aurora M56, outdoor millimeter wave base station",
+   "publisher": "Baicells",
+   "url": "https://www.baicells.com/aurora6449m",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "airFiber data sheet: AF-5 and AF-24",
+   "publisher": "Ubiquiti",
+   "url": "https://dl.ubnt.com/datasheets/airfiber/airFiber_DS.pdf",
+   "read": "2026-12-28"
+  }
+ ],
+ "calc": {
+  "free": 1,
+  "edge": 0,
+  "rain": 2
+ }
+}
