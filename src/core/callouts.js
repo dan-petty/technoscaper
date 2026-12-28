@@ -89,7 +89,7 @@ export class Callouts {
 /** Do the lines of two labels cross or touch, with the short level parts at their texts? Each line counts as 3 px longer at both ends. */
 const meet = (a, b, shelf) => { const long = (p, q) => { const l = Math.hypot(q.x - p.x, q.y - p.y) || 1, x = (q.x - p.x) * 3 / l, y = (q.y - p.y) * 3 / l; return [{ x: p.x - x, y: p.y - y }, { x: q.x + x, y: q.y + y }]; }, [p, q] = [a, b].map(c => (c.flat ? [] : [long(c.t, c.e), long(c.e, { x: c.e.x + (c.right ? shelf : -shelf), y: c.e.y })])); return p.some(l => q.some(m => cross(...l, ...m))); };
 /** The corners of a name on the ground. */
-const corners = s => { const o = s.at(), W = s.wide * s.k / 2, H = s.high * s.k, P = (u, v) => o.clone().addScaledVector(s.right, u).addScaledVector(s.down, v); return [P(-W, 0), P(W, 0), P(W, H), P(-W, H)]; };
+const corners = s => { const o = s.at(), W = s.wide * s.k / 2, H = s.high * s.k, down = s.mid ? (s.h - H) / 2 : 0, P = (u, v) => o.clone().addScaledVector(s.right, u).addScaledVector(s.down, v + down); return [P(-W, 0), P(W, 0), P(W, H), P(-W, H)]; };
 /** Is a point of the stage inside a flat shape of the world? The corners go around it. */
 export const inside = (E, shape, x, y) => { const p = shape.map(v => E.project(v)), side = p.map((a, i) => { const b = p[(i + 1) % p.length]; return (b.x - a.x) * (y - a.y) - (b.y - a.y) * (x - a.x) > 0; }); return side.every(s => s === side[0]); };
 /** The text color that stands out most on a surface of this color (0..255). */
@@ -103,10 +103,10 @@ function measure(s) {
   for (const max of [30, 20, 15, 12, 9]) { const lines = wrap(s.text, max).split('\n'), k = Math.min(s.big / 16, s.w / Math.max(1, put(lines)), s.h / (lines.length * 18)); if (!best || k > best.k * 1.06) best = { k, lines }; }
   Object.assign(s, { k: best.k, high: best.lines.length * 18, wide: put(best.lines) });
 }
-/** Put a sign on its plane: the view has no perspective, so one matrix is exact. It turns over when the view comes from behind. */
-function lay({ t, at, right, down, k, high }, E) {
+/** Put a sign on its plane: the view has no perspective, so one matrix is exact. It turns over when the view comes from behind. mid: in the middle of its height h. */
+function lay({ t, at, right, down, k, high, h, mid }, E) {
   const o = at(), p = E.project(o), a = E.project(o.clone().add(right)), b = E.project(o.clone().add(down)), f = a.x < p.x ? -1 : 1, m = [a.x - p.x, a.y - p.y, b.x - p.x, b.y - p.y].map(v => v * k * f), size = Math.sqrt(Math.abs(m[0] * m[3] - m[1] * m[2])) * 16;
-  t.style.display = size < 6.5 ? 'none' : ''; const q = f < 0 ? high * k : 0; t.setAttribute('transform', `matrix(${m.map(v => v.toFixed(4)).join(' ')} ${p.x + (b.x - p.x) * q} ${p.y + (b.y - p.y) * q})`);
+  t.style.display = size < 6.5 ? 'none' : ''; const q = (f < 0 ? high * k : 0) + (mid ? (h - high * k) / 2 : 0); t.setAttribute('transform', `matrix(${m.map(v => v.toFixed(4)).join(' ')} ${p.x + (b.x - p.x) * q} ${p.y + (b.y - p.y) * q})`);
 }
 /** Good points of each object for a line to end on: inside its visible part, near its middle and near each side. list: [{ ids, p }]. One pass over the picture serves all objects. */
 function seen(ink, list) {
