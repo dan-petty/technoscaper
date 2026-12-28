@@ -50,6 +50,8 @@ Open <http://localhost:8000>. The page loads three.js, Mermaid, ELK, the Hershey
 
 The button "Search", or the key `/`, finds a machine, technology, company, place, cable or site by its name.
 
+The button "What if a part stops?" beside a diagram lets you stop boxes. The drawing marks each stopped box, and each box that no way of arrows leads to any more. The rule is in `src/graph/fail.js`. It knows only the arrows of the drawing. It works with your own diagrams too.
+
 The button "Compare with" on an assembly page puts two machines side by side. They stand at the same scale, or both equally large with a ruler for each. In the style "By age", each one is drawn in the technique of its own time. The address keeps the pair, for example `#pair-ages-cray-exascale`.
 
 The button "Tours", or the key `T`, opens six guided tours. A tour goes from drawing to drawing with a short text for each. You can leave a stop, look around and come back. The address keeps the stop, for example `?tour=how-computers-remember.3`.

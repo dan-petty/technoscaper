@@ -7,11 +7,11 @@ const SIGNS = [['ok', 'no problem'], ['warning', 'warning'], ['problem', 'proble
 // What the visitor chose last, so that it is still there after a change of the text. The address stays in the memory of this page: it is not in the link and not in the storage of the browser.
 const kept = { from: 'example', address: '', minute: null, last: null }; // last: the last answer of the server, for a drawing that changes before the next one
 
-/** Frames for these nodes. Returns set(id, level). */
+/** Frames for these nodes. Returns set(id, level); no level: no frame. */
 export function frames({ T, KIND, mesh, roundRect }, nodes) {
   const shape = r => { const s = roundRect(OUT * 2, OUT * 2, .06); s.holes = [roundRect(r * 2, r * 2, .03, new T.Path())]; return new T.ExtrudeGeometry(s, { depth: 1, bevelEnabled: false, curveSegments: 4 }).rotateX(-Math.PI / 2); }, wide = shape(IN), narrow = shape(NARROW), looks = LOOKS(KIND).map((l, i) => (i === 2 ? { ...l, accent: 3 } : l)) /* accent 3: a problem on a white slab */, all = new Map();
   for (const n of nodes) all.set(n.id, [wide, narrow, wide].map((g, i) => { const m = mesh(g, { ...looks[i], cast: false, swells: true }); m.position.y = n.foot; m.visible = false; n.o.add(m); return m; }));
-  return (id, level) => all.get(id)?.forEach((m, i) => { m.visible = i === (bad(level) ? 2 : level === 'ok' ? 0 : 1); m.scale.y = HIGH[level]; });
+  return (id, level) => all.get(id)?.forEach((m, i) => { m.visible = !!level && i === (bad(level) ? 2 : level === 'ok' ? 0 : 1); if (level) m.scale.y = HIGH[level]; });
 }
 
 /**
