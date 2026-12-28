@@ -368,9 +368,11 @@ export class Engine {
     const box = new T.Box3(), [r, b, t] = this.inset || [0, 0, 0]; for (const o of [this.wish || []].flat()) box.expandByObject(o); this.wish = null; if (this.globe || box.isEmpty()) return;
     const p = this.project(box.getCenter(V(0, 0, 0))), m = Math.min(40, (this.h - b - t) / 5); if (p.x > m && p.x < this.w - r - m && p.y > t + m && p.y < this.h - b - m) return; return this.pan(p.x - (this.w - r) / 2, p.y - (t + this.h - b) / 2, ms);
   }
+  /** World units per css pixel at which a drawing of this size fits into the free space. */
+  need({ height, aspect = 1.35 }) { const { w, h, inset: [r, b, t, gap = 0] = [0, 0, 0] } = this; return Math.max(height / (h - b - t), height * aspect / (w - r - gap)); }
   /** Fit the view. inset: css pixels [right, bottom, top] that text or a panel covers, and a margin; the picture stands in the middle of the rest, with half the margin on each side. */
   fit() {
-    if (!this.view) return; const { w, h, view: { height, aspect = 1.35 }, inset: [r, b, t, gap = 0] = [0, 0, 0] } = this, hh = Math.max(height / (h - b - t), height * aspect / (w - r - gap)) * h / 2; Object.assign(this.cam, { top: hh, bottom: -hh, left: -hh * w / h, right: hh * w / h });
+    if (!this.view) return; const { w, h, inset: [r, b, t] = [0, 0, 0] } = this, hh = this.need(this.view) * h / 2; Object.assign(this.cam, { top: hh, bottom: -hh, left: -hh * w / h, right: hh * w / h });
     if (r || b || t) this.cam.setViewOffset(w, h, r / 2, (b - t) / 2, w, h); else this.cam.clearViewOffset(); this.cam.updateProjectionMatrix();
   }
   touch() { this.dirty = true; }
