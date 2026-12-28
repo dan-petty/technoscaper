@@ -270,7 +270,14 @@
     ],
     "usedBy": []
    },
-   "places": [],
+   "places": [
+    {
+     "name": "MIT, Cambridge, Massachusetts",
+     "lat": 42.36,
+     "lon": -71.09,
+     "why": "The IBM 7094 here ran a special job deck to work out the handicaps of racing yachts"
+    }
+   ],
    "look": "A hopper full of punched cards beside a tape drive, with a neat stack of printed results at the far end. A colored job card sticks out between the decks to show where one job ends.",
    "refs": [
     157,
@@ -677,7 +684,14 @@
      "atm-cash-machine"
     ]
    },
-   "places": [],
+   "places": [
+    {
+     "name": "Ottawa, Canada",
+     "lat": 45.42,
+     "lon": -75.7,
+     "why": "Control center of Datapac, the packet network of Canada"
+    }
+   ],
    "look": "A small beige Minitel terminal with a folding keyboard, tied to a row of identical exchange cabinets. A colored thread runs through each cabinet to show the one fixed path of the call.",
    "refs": [
     29,
@@ -687,7 +701,8 @@
     32,
     28,
     159,
-    160
+    160,
+    174
    ]
   },
   {
@@ -953,7 +968,21 @@
     ],
     "usedBy": []
    },
-   "places": [],
+   "places": [
+    {
+     "name": "Marina del Rey, California",
+     "lat": 33.98,
+     "lon": -118.45,
+     "why": "Jonathan Postel wrote the SMTP rules of 1982 at the institute here",
+     "year": 1982
+    },
+    {
+     "name": "Research Triangle, North Carolina",
+     "lat": 35.9,
+     "lon": -78.86,
+     "why": "Home of the server that could not send mail farther than 500 miles"
+    }
+   ],
    "look": "A gray street mailbox on a server rack, with envelopes that carry one postmark for each stop. The postmarks stack from bottom to top.",
    "refs": [
     48,
@@ -1082,7 +1111,14 @@
      "lamp-stack"
     ]
    },
-   "places": [],
+   "places": [
+    {
+     "name": "Mountain View, California",
+     "lat": 37.39,
+     "lon": -122.08,
+     "why": "Sun Microsystems designed its Network File System here"
+    }
+   ],
    "look": "One tall cabinet and a half circle of small desktop computers around it, each with one line to the cabinet. On each line a card goes out and a card comes back.",
    "refs": [
     163,
@@ -1304,7 +1340,15 @@
      "hyperscale-hall"
     ]
    },
-   "places": [],
+   "places": [
+    {
+     "name": "Knoxville, Tennessee",
+     "lat": 35.96,
+     "lon": -83.92,
+     "why": "The first author of the rules of 1988 worked at the university here",
+     "year": 1988
+    }
+   ],
    "look": "A wall of small round dials and mechanical counters, one under each network box. One counter is just turning from 9999 to 0000.",
    "refs": [
     69,
@@ -1364,7 +1408,15 @@
      "internet-exchange"
     ]
    },
-   "places": [],
+   "places": [
+    {
+     "name": "Menlo Park, California",
+     "lat": 37.45,
+     "lon": -122.18,
+     "why": "Address of Cisco in the first BGP document, of 1989",
+     "year": 1989
+    }
+   ],
    "look": "A table with a paper napkin and a pen sketch of circles and arrows on it. The sketch rises from the paper and becomes a map of islands joined by bridges, with a number on each island.",
    "refs": [
     72,
@@ -1556,13 +1608,22 @@
      "world-wide-web"
     ]
    },
-   "places": [],
+   "places": [
+    {
+     "name": "Toronto, Canada",
+     "lat": 43.65,
+     "lon": -79.38,
+     "why": "The choice for the next Internet Protocol was presented at a meeting here in July 1994",
+     "year": 1994
+    }
+   ],
    "look": "Two parallel roads, an old narrow one and a new very wide one, with a bridge between them here and there. House numbers on the new road are absurdly long.",
    "refs": [
     85,
     86,
     83,
-    84
+    84,
+    175
    ]
   },
   {
@@ -1623,14 +1684,22 @@
      "quic-http3"
     ]
    },
-   "places": [],
+   "places": [
+    {
+     "name": "Mountain View, California",
+     "lat": 37.39,
+     "lon": -122.08,
+     "why": "Home of Netscape, which made SSL; it was renamed TLS later"
+    }
+   ],
    "look": "A steel tube around a data line with a padlock and a paper seal. Next to it stands a glass case with a chain of numbered pages that nobody can take out.",
    "refs": [
     90,
     87,
     91,
     88,
-    89
+    89,
+    176
    ]
   },
   {
@@ -1687,7 +1756,14 @@
      "event-log"
     ]
    },
-   "places": [],
+   "places": [
+    {
+     "name": "Stanford, California",
+     "lat": 37.43,
+     "lon": -122.17,
+     "why": "Raft, a way to agree that is easier to understand, comes from the university here"
+    }
+   ],
    "look": "Five stone seats in a half circle with a small ledger on each, and a raised hand at three of them. The third hand is the one that turns the lamp in the middle on.",
    "refs": [
     92,
@@ -3983,6 +4059,27 @@
    "url": "https://en.wikipedia.org/wiki/Linus_Torvalds",
    "year": null,
    "supports": "Beaverton, Oregon, 2005"
+  },
+  {
+   "title": "Datapac",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Datapac",
+   "year": null,
+   "supports": "Nodes in Calgary, Toronto, Ottawa and Montreal; network operations center in Ottawa"
+  },
+  {
+   "title": "RFC 1752: The Recommendation for the IP Next Generation Protocol",
+   "publisher": "IETF",
+   "url": "https://www.rfc-editor.org/rfc/rfc1752.txt",
+   "year": 1995,
+   "supports": "Toronto IETF meeting, July 1994"
+  },
+  {
+   "title": "Netscape",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Netscape",
+   "year": null,
+   "supports": "Headquarters in Mountain View, California; developed SSL, later renamed TLS"
   }
  ]
 }
