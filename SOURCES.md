@@ -80,7 +80,7 @@ All data sets were changed for this project: cut to the area, resampled, simplif
 These records quote single facts, each with a link to its source. No text or table of a source is copied.
 
 - Technology sites: 236 more sources, in `data/hubs.json`.
-- Technologies: 747 references, in `data/tech/`.
+- Technologies: 758 references, in `data/tech/`.
 - Companies: 2094 references, in `data/companies/`.
 - Backbones over land: 228 references, in `data/backbones.json`. The lines join the cities that the operators name; no map picture is copied.
 - Network cables and wireless protocols: 141 references, in `data/signals/`.
