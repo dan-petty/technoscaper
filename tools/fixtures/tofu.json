@@ -1,0 +1,475 @@
+{
+ "about": "Output of OpenTofu for a small configuration of terraform_data resources, for src/graph/tofu.test.mjs",
+ "graph": [
+  "digraph {",
+  "\tcompound = \"true\"",
+  "\tnewrank = \"true\"",
+  "\tsubgraph \"root\" {",
+  "\t\t\"[root] module.net.module.dns.terraform_data.record (expand)\" [label = \"module.net.module.dns.terraform_data.record\", shape = \"box\"]",
+  "\t\t\"[root] module.net.terraform_data.subnet (expand)\" [label = \"module.net.terraform_data.subnet\", shape = \"box\"]",
+  "\t\t\"[root] module.net.terraform_data.vpc (expand)\" [label = \"module.net.terraform_data.vpc\", shape = \"box\"]",
+  "\t\t\"[root] module.zone.module.dns.terraform_data.record (expand)\" [label = \"module.zone.module.dns.terraform_data.record\", shape = \"box\"]",
+  "\t\t\"[root] module.zone.terraform_data.subnet (expand)\" [label = \"module.zone.terraform_data.subnet\", shape = \"box\"]",
+  "\t\t\"[root] module.zone.terraform_data.vpc (expand)\" [label = \"module.zone.terraform_data.vpc\", shape = \"box\"]",
+  "\t\t\"[root] provider[\\\"terraform.io/builtin/terraform\\\"]\" [label = \"provider[\\\"terraform.io/builtin/terraform\\\"]\", shape = \"diamond\"]",
+  "\t\t\"[root] terraform_data.base (expand)\" [label = \"terraform_data.base\", shape = \"box\"]",
+  "\t\t\"[root] terraform_data.dns (expand)\" [label = \"terraform_data.dns\", shape = \"box\"]",
+  "\t\t\"[root] terraform_data.web (expand)\" [label = \"terraform_data.web\", shape = \"box\"]",
+  "\t\t\"[root] var.size\" [label = \"var.size\", shape = \"note\"]",
+  "\t\t\"[root] local.tag (expand)\" -> \"[root] terraform_data.base (expand)\"",
+  "\t\t\"[root] module.net (close)\" -> \"[root] module.net.module.dns (close)\"",
+  "\t\t\"[root] module.net (close)\" -> \"[root] module.net.output.id (expand)\"",
+  "\t\t\"[root] module.net.module.dns (close)\" -> \"[root] module.net.module.dns.terraform_data.record (expand)\"",
+  "\t\t\"[root] module.net.module.dns (expand)\" -> \"[root] module.net (expand)\"",
+  "\t\t\"[root] module.net.module.dns.terraform_data.record (expand)\" -> \"[root] module.net.module.dns.var.up (expand, reference)\"",
+  "\t\t\"[root] module.net.module.dns.var.up (expand, input)\" -> \"[root] module.net.module.dns (expand)\"",
+  "\t\t\"[root] module.net.module.dns.var.up (expand, input)\" -> \"[root] module.net.terraform_data.subnet (expand)\"",
+  "\t\t\"[root] module.net.module.dns.var.up (expand, reference)\" -> \"[root] module.net.module.dns.var.up (expand, input)\"",
+  "\t\t\"[root] module.net.output.id (expand)\" -> \"[root] module.net.terraform_data.subnet (expand)\"",
+  "\t\t\"[root] module.net.terraform_data.subnet (expand)\" -> \"[root] module.net.terraform_data.vpc (expand)\"",
+  "\t\t\"[root] module.net.terraform_data.vpc (expand)\" -> \"[root] module.net.var.tag (expand, reference)\"",
+  "\t\t\"[root] module.net.var.tag (expand, input)\" -> \"[root] local.tag (expand)\"",
+  "\t\t\"[root] module.net.var.tag (expand, input)\" -> \"[root] module.net (expand)\"",
+  "\t\t\"[root] module.net.var.tag (expand, reference)\" -> \"[root] module.net.var.tag (expand, input)\"",
+  "\t\t\"[root] module.zone (close)\" -> \"[root] module.zone.module.dns (close)\"",
+  "\t\t\"[root] module.zone (close)\" -> \"[root] module.zone.output.id (expand)\"",
+  "\t\t\"[root] module.zone.module.dns (close)\" -> \"[root] module.zone.module.dns.terraform_data.record (expand)\"",
+  "\t\t\"[root] module.zone.module.dns (expand)\" -> \"[root] module.zone (expand)\"",
+  "\t\t\"[root] module.zone.module.dns.terraform_data.record (expand)\" -> \"[root] module.zone.module.dns.var.up (expand, reference)\"",
+  "\t\t\"[root] module.zone.module.dns.var.up (expand, input)\" -> \"[root] module.zone.module.dns (expand)\"",
+  "\t\t\"[root] module.zone.module.dns.var.up (expand, input)\" -> \"[root] module.zone.terraform_data.subnet (expand)\"",
+  "\t\t\"[root] module.zone.module.dns.var.up (expand, reference)\" -> \"[root] module.zone.module.dns.var.up (expand, input)\"",
+  "\t\t\"[root] module.zone.output.id (expand)\" -> \"[root] module.zone.terraform_data.subnet (expand)\"",
+  "\t\t\"[root] module.zone.terraform_data.subnet (expand)\" -> \"[root] module.zone.terraform_data.vpc (expand)\"",
+  "\t\t\"[root] module.zone.terraform_data.vpc (expand)\" -> \"[root] module.zone.var.tag (expand, reference)\"",
+  "\t\t\"[root] module.zone.terraform_data.vpc (expand)\" -> \"[root] provider[\\\"terraform.io/builtin/terraform\\\"]\"",
+  "\t\t\"[root] module.zone.var.tag (expand, input)\" -> \"[root] module.zone (expand)\"",
+  "\t\t\"[root] module.zone.var.tag (expand, reference)\" -> \"[root] module.zone.var.tag (expand, input)\"",
+  "\t\t\"[root] output.o (expand)\" -> \"[root] terraform_data.dns (expand)\"",
+  "\t\t\"[root] provider[\\\"terraform.io/builtin/terraform\\\"] (close)\" -> \"[root] module.net.module.dns.terraform_data.record (expand)\"",
+  "\t\t\"[root] provider[\\\"terraform.io/builtin/terraform\\\"] (close)\" -> \"[root] terraform_data.dns (expand)\"",
+  "\t\t\"[root] root\" -> \"[root] module.net (close)\"",
+  "\t\t\"[root] root\" -> \"[root] output.o (expand)\"",
+  "\t\t\"[root] root\" -> \"[root] provider[\\\"terraform.io/builtin/terraform\\\"] (close)\"",
+  "\t\t\"[root] terraform_data.base (expand)\" -> \"[root] provider[\\\"terraform.io/builtin/terraform\\\"]\"",
+  "\t\t\"[root] terraform_data.dns (expand)\" -> \"[root] module.zone (close)\"",
+  "\t\t\"[root] terraform_data.dns (expand)\" -> \"[root] terraform_data.web (expand)\"",
+  "\t\t\"[root] terraform_data.web (expand)\" -> \"[root] module.net.output.id (expand)\"",
+  "\t\t\"[root] terraform_data.web (expand)\" -> \"[root] var.size (expand, reference)\"",
+  "\t\t\"[root] var.size (expand, reference)\" -> \"[root] var.size\"",
+  "\t}",
+  "}"
+ ],
+ "state": {
+  "version": 4,
+  "terraform_version": "1.13.13",
+  "resources": [
+   {
+    "mode": "managed",
+    "type": "terraform_data",
+    "name": "base",
+    "instances": [
+     {
+      "attributes": {
+       "input": "hunter2"
+      }
+     }
+    ]
+   },
+   {
+    "mode": "managed",
+    "type": "terraform_data",
+    "name": "dns",
+    "instances": [
+     {
+      "attributes": {
+       "input": "hunter2"
+      },
+      "dependencies": [
+       "module.net.terraform_data.subnet",
+       "module.net.terraform_data.vpc",
+       "module.zone.module.dns.terraform_data.record",
+       "module.zone.terraform_data.subnet",
+       "module.zone.terraform_data.vpc",
+       "terraform_data.base",
+       "terraform_data.web"
+      ]
+     }
+    ]
+   },
+   {
+    "mode": "managed",
+    "type": "terraform_data",
+    "name": "web",
+    "instances": [
+     {
+      "index_key": 0,
+      "attributes": {
+       "input": "hunter2"
+      },
+      "dependencies": [
+       "module.net.terraform_data.subnet",
+       "module.net.terraform_data.vpc",
+       "terraform_data.base"
+      ]
+     },
+     {
+      "index_key": 1,
+      "attributes": {
+       "input": "hunter2"
+      },
+      "dependencies": [
+       "module.net.terraform_data.subnet",
+       "module.net.terraform_data.vpc",
+       "terraform_data.base"
+      ]
+     },
+     {
+      "index_key": 2,
+      "attributes": {
+       "input": "hunter2"
+      },
+      "dependencies": [
+       "module.net.terraform_data.subnet",
+       "module.net.terraform_data.vpc",
+       "terraform_data.base"
+      ]
+     }
+    ]
+   },
+   {
+    "module": "module.net",
+    "mode": "managed",
+    "type": "terraform_data",
+    "name": "subnet",
+    "instances": [
+     {
+      "attributes": {
+       "input": "hunter2"
+      },
+      "dependencies": [
+       "module.net.terraform_data.vpc",
+       "terraform_data.base"
+      ]
+     }
+    ]
+   },
+   {
+    "module": "module.net",
+    "mode": "managed",
+    "type": "terraform_data",
+    "name": "vpc",
+    "instances": [
+     {
+      "attributes": {
+       "input": "hunter2"
+      },
+      "dependencies": [
+       "terraform_data.base"
+      ]
+     }
+    ]
+   },
+   {
+    "module": "module.net.module.dns",
+    "mode": "managed",
+    "type": "terraform_data",
+    "name": "record",
+    "instances": [
+     {
+      "attributes": {
+       "input": "hunter2"
+      },
+      "dependencies": [
+       "module.net.terraform_data.subnet",
+       "module.net.terraform_data.vpc",
+       "terraform_data.base"
+      ]
+     }
+    ]
+   },
+   {
+    "module": "module.zone[\"a\"]",
+    "mode": "managed",
+    "type": "terraform_data",
+    "name": "subnet",
+    "instances": [
+     {
+      "attributes": {
+       "input": "hunter2"
+      },
+      "dependencies": [
+       "module.zone.terraform_data.vpc"
+      ]
+     }
+    ]
+   },
+   {
+    "module": "module.zone[\"a\"]",
+    "mode": "managed",
+    "type": "terraform_data",
+    "name": "vpc",
+    "instances": [
+     {
+      "attributes": {
+       "input": "hunter2"
+      }
+     }
+    ]
+   },
+   {
+    "module": "module.zone[\"a\"].module.dns",
+    "mode": "managed",
+    "type": "terraform_data",
+    "name": "record",
+    "instances": [
+     {
+      "attributes": {
+       "input": "hunter2"
+      },
+      "dependencies": [
+       "module.zone.terraform_data.subnet",
+       "module.zone.terraform_data.vpc"
+      ]
+     }
+    ]
+   },
+   {
+    "module": "module.zone[\"b\"]",
+    "mode": "managed",
+    "type": "terraform_data",
+    "name": "subnet",
+    "instances": [
+     {
+      "attributes": {
+       "input": "hunter2"
+      },
+      "dependencies": [
+       "module.zone.terraform_data.vpc"
+      ]
+     }
+    ]
+   },
+   {
+    "module": "module.zone[\"b\"]",
+    "mode": "managed",
+    "type": "terraform_data",
+    "name": "vpc",
+    "instances": [
+     {
+      "attributes": {
+       "input": "hunter2"
+      }
+     }
+    ]
+   },
+   {
+    "module": "module.zone[\"b\"].module.dns",
+    "mode": "managed",
+    "type": "terraform_data",
+    "name": "record",
+    "instances": [
+     {
+      "attributes": {
+       "input": "hunter2"
+      },
+      "dependencies": [
+       "module.zone.terraform_data.subnet",
+       "module.zone.terraform_data.vpc"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "show": {
+  "format_version": "1.0",
+  "terraform_version": "1.13.13",
+  "values": {
+   "root_module": {
+    "resources": [
+     {
+      "address": "terraform_data.base",
+      "mode": "managed",
+      "values": {
+       "input": "hunter2"
+      }
+     },
+     {
+      "address": "terraform_data.dns",
+      "mode": "managed",
+      "depends_on": [
+       "module.net.terraform_data.subnet",
+       "module.net.terraform_data.vpc",
+       "module.zone.module.dns.terraform_data.record",
+       "module.zone.terraform_data.subnet",
+       "module.zone.terraform_data.vpc",
+       "terraform_data.base",
+       "terraform_data.web"
+      ],
+      "values": {
+       "input": "hunter2"
+      }
+     },
+     {
+      "address": "terraform_data.web[0]",
+      "mode": "managed",
+      "depends_on": [
+       "module.net.terraform_data.subnet",
+       "module.net.terraform_data.vpc",
+       "terraform_data.base"
+      ],
+      "values": {
+       "input": "hunter2"
+      }
+     },
+     {
+      "address": "terraform_data.web[1]",
+      "mode": "managed",
+      "depends_on": [
+       "module.net.terraform_data.subnet",
+       "module.net.terraform_data.vpc",
+       "terraform_data.base"
+      ],
+      "values": {
+       "input": "hunter2"
+      }
+     },
+     {
+      "address": "terraform_data.web[2]",
+      "mode": "managed",
+      "depends_on": [
+       "module.net.terraform_data.subnet",
+       "module.net.terraform_data.vpc",
+       "terraform_data.base"
+      ],
+      "values": {
+       "input": "hunter2"
+      }
+     }
+    ],
+    "child_modules": [
+     {
+      "resources": [
+       {
+        "address": "module.net.terraform_data.subnet",
+        "mode": "managed",
+        "depends_on": [
+         "module.net.terraform_data.vpc",
+         "terraform_data.base"
+        ],
+        "values": {
+         "input": "hunter2"
+        }
+       },
+       {
+        "address": "module.net.terraform_data.vpc",
+        "mode": "managed",
+        "depends_on": [
+         "terraform_data.base"
+        ],
+        "values": {
+         "input": "hunter2"
+        }
+       }
+      ],
+      "child_modules": [
+       {
+        "resources": [
+         {
+          "address": "module.net.module.dns.terraform_data.record",
+          "mode": "managed",
+          "depends_on": [
+           "module.net.terraform_data.subnet",
+           "module.net.terraform_data.vpc",
+           "terraform_data.base"
+          ],
+          "values": {
+           "input": "hunter2"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "resources": [
+       {
+        "address": "module.zone[\"a\"].terraform_data.subnet",
+        "mode": "managed",
+        "depends_on": [
+         "module.zone.terraform_data.vpc"
+        ],
+        "values": {
+         "input": "hunter2"
+        }
+       },
+       {
+        "address": "module.zone[\"a\"].terraform_data.vpc",
+        "mode": "managed",
+        "values": {
+         "input": "hunter2"
+        }
+       }
+      ],
+      "child_modules": [
+       {
+        "resources": [
+         {
+          "address": "module.zone[\"a\"].module.dns.terraform_data.record",
+          "mode": "managed",
+          "depends_on": [
+           "module.zone.terraform_data.subnet",
+           "module.zone.terraform_data.vpc"
+          ],
+          "values": {
+           "input": "hunter2"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "resources": [
+       {
+        "address": "module.zone[\"b\"].terraform_data.subnet",
+        "mode": "managed",
+        "depends_on": [
+         "module.zone.terraform_data.vpc"
+        ],
+        "values": {
+         "input": "hunter2"
+        }
+       },
+       {
+        "address": "module.zone[\"b\"].terraform_data.vpc",
+        "mode": "managed",
+        "values": {
+         "input": "hunter2"
+        }
+       }
+      ],
+      "child_modules": [
+       {
+        "resources": [
+         {
+          "address": "module.zone[\"b\"].module.dns.terraform_data.record",
+          "mode": "managed",
+          "depends_on": [
+           "module.zone.terraform_data.subnet",
+           "module.zone.terraform_data.vpc"
+          ],
+          "values": {
+           "input": "hunter2"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}
