@@ -155,7 +155,7 @@ export default {
   float spot(vec2 px, vec2 q){
     ivec2 p = ivec2(px + vec2(-1.5, 1.1) * uPx); float id = idAt(p); if (id < .5) return 0.; int k = int(texelFetch(t0, clamp(p, ivec2(0), ivec2(uRes) - 1), 0).a * 255. + .5), a = k & 15;
     if (((k >> 4) == SIGNAL || a == 1 || a == 4) != (lit(id) && k >> 4 != HEAT)) return 1.; // a lit part changes its ink
-    return a == 2 ? hatch(q.x + q.y, .5, 5.) : a == 3 ? stipple(px, .4, 4.) : 0.;
+    return a == 2 ? hatch(q.x + q.y, .5, 5.) : a == 3 ? max(hatch(q.x * .5 + q.y, .24, 6.), hatch(q.x * .5 - q.y, .24, 6.)) : 0.; // 2: lines one way, 3: crossed lines along both level axes of the drawing
   }
 
   vec3 paint(G g0, E e0, vec2 px0){
