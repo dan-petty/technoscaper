@@ -1,0 +1,125 @@
+# A small shop, made up for Technoscaper. Open it with "Kubernetes files" in the Diagram scene.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata: { name: shop, namespace: shop }
+spec:
+  rules:
+    - host: shop.example.com
+      http:
+        paths:
+          - { path: /, pathType: Prefix, backend: { service: { name: storefront, port: { number: 80 } } } }
+          - { path: /api, pathType: Prefix, backend: { service: { name: orders-api, port: { number: 80 } } } }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: storefront, namespace: shop }
+spec:
+  replicas: 3
+  selector: { matchLabels: { app: storefront } }
+  template:
+    metadata: { labels: { app: storefront } }
+    spec:
+      containers:
+        - name: web
+          image: registry.example.com/storefront:1.4
+          env:
+            - { name: API_URL, value: "http://orders-api" }
+            - { name: SEARCH_URL, value: "http://search:9200" }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: storefront, namespace: shop }
+spec: { selector: { app: storefront }, ports: [{ port: 80 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: orders-api, namespace: shop }
+spec:
+  selector: { matchLabels: { app: orders-api } }
+  template:
+    metadata: { labels: { app: orders-api } }
+    spec:
+      containers:
+        - name: api
+          image: registry.example.com/orders-api:2.0
+          envFrom: [{ configMapRef: { name: orders-settings } }, { secretRef: { name: orders-database } }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: orders-api, namespace: shop }
+spec: { selector: { app: orders-api }, ports: [{ port: 80 }] }
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: { name: orders-api, namespace: shop }
+spec: { minReplicas: 2, maxReplicas: 10, scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: orders-api } }
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: orders-settings, namespace: shop }
+data:
+  DATABASE_HOST: postgres
+  CACHE_ADDR: "session-cache:6379"
+  QUEUE_URL: "amqp://order-queue.messaging.svc:5672"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: search, namespace: shop }
+spec:
+  selector: { matchLabels: { app: search } }
+  template: { metadata: { labels: { app: search } }, spec: { containers: [{ name: search, image: registry.example.com/search:7 }] } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: search, namespace: shop }
+spec: { selector: { app: search }, ports: [{ port: 9200 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: session-cache, namespace: shop }
+spec:
+  selector: { matchLabels: { app: session-cache } }
+  template: { metadata: { labels: { app: session-cache } }, spec: { containers: [{ name: cache, image: registry.example.com/valkey:9 }] } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: session-cache, namespace: shop }
+spec: { selector: { app: session-cache }, ports: [{ port: 6379 }] }
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: { name: postgres, namespace: shop }
+spec:
+  serviceName: postgres
+  selector: { matchLabels: { app: postgres } }
+  template: { metadata: { labels: { app: postgres } }, spec: { containers: [{ name: postgres, image: registry.example.com/postgres:18 }] } }
+  volumeClaimTemplates: [{ metadata: { name: data }, spec: { accessModes: [ReadWriteOnce], resources: { requests: { storage: 20Gi } } } }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: postgres, namespace: shop }
+spec: { clusterIP: None, selector: { app: postgres }, ports: [{ port: 5432 }] }
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: { name: order-queue, namespace: messaging }
+spec:
+  serviceName: order-queue
+  replicas: 3
+  selector: { matchLabels: { app: order-queue } }
+  template: { metadata: { labels: { app: order-queue } }, spec: { containers: [{ name: queue, image: registry.example.com/rabbitmq:4 }] } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: order-queue, namespace: messaging }
+spec: { selector: { app: order-queue }, ports: [{ port: 5672 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: mail-worker, namespace: messaging }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: mail-worker } }
+  template:
+    metadata: { labels: { app: mail-worker } }
+    spec: { containers: [{ name: worker, image: registry.example.com/mail-worker:1, args: ["--queue=order-queue:5672"] }] }

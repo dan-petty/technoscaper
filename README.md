@@ -52,6 +52,8 @@ The button "Help", or the key `?`, shows this list on the page.
 
 The button "Search", or the key `/`, finds a machine, technology, company, place, cable or site by its name.
 
+The button "Your Kubernetes files" beside a diagram makes a diagram from YAML or JSON files, or from text that you paste. The browser reads them and sends nothing. The drawing shows what runs, the ways in, the volumes, and which program has the address of which service in its settings. It never uses the value of a Secret. The rules are in `src/graph/kube.js`.
+
 The button "What if a part stops?" beside a diagram lets you stop boxes. The drawing marks each stopped box, and each box that no way of arrows leads to any more. The rule is in `src/graph/fail.js`. It knows only the arrows of the drawing. It works with your own diagrams too.
 
 The button "Compare with" on an assembly page puts two machines side by side. They stand at the same scale, or both equally large with a ruler for each. In the style "By age", each one is drawn in the technique of its own time. The address keeps the pair, for example `#pair-ages-cray-exascale`.
