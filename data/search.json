@@ -657,6 +657,7 @@
 ["headers-tls","TLS record","header RFC 8446 (TLS 1.0: RFC 2246) Content type Version Length"],
 ["headers-wireguard","WireGuard packet","header WireGuard protocol Type Reserved Receiver index Counter"],
 ["headers-ssh","SSH packet","header RFC 4253 (2006) Packet length Padding length"],
+["headers-dhcp","DHCP offer","header RFC 2131 (first RFC 1531) Operation Hardware type Hardware length Hops Transaction ID Seconds Flags Client IP address Your IP address Next server address Relay address Client hardware address Unused part"],
 ["headers-dns","DNS message","header RFC 1035 (first RFC 883) Identifier Response Operation Authoritative Truncated Recursion desired Recursion available Reserved Response code Questions Answers Authorities Additional entries"],
 ["headers-http2","HTTP/2 frame","header RFC 9113 (first RFC 7540) Length Type Flags Reserved Stream identifier"],
 ["headers-websocket","WebSocket frame","header RFC 6455 Final fragment Reserved Opcode Mask Payload length Masking key"],
