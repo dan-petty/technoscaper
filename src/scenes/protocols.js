@@ -28,7 +28,7 @@ let reading = false; // the tip stays open from one header to the next
 /** How to read a header, and where it sits in a packet. */
 function tip(file, h, { line, door }) {
   const d = el('details', null, { open: reading, ontoggle: () => { reading = d.open; } }), s = el('summary'), short = id => file.items.find(x => x.id === id).short, at = h.nest.in;
-  s.append(el('b', '?'), el('span', 'How to read this header')); d.append(s, list('facts', ...guide(h).map((g, i) => line('li', g, ...(i ? [] : [file.order]))), line('li', ['Place in a packet', [...at.map(short), h.short, 'its content'].join(' › ')]), line('li', ['Before it', h.nest.named], h.nest.ref), line('li', ['After it', h.nest.next])), ...at.map(id => door(`Open the ${short(id)} header`, 'links', `headers-${id}`)), door('See packets inside packets', 'links', 'packets')); return d;
+  s.append(el('b', '?'), el('span', 'How to read this header')); d.append(s, list('facts', ...guide(h).map((g, i) => line('li', g, ...(i ? [] : [file.order]))), line('li', ['Place in a packet', [...at.map(short), h.short, 'its content'].join(' › ')]), line('li', ['Before it', h.nest.named], h.nest.ref), line('li', ['After it', h.nest.next])), ...at.map(id => door(`Open the ${short(id)} header`, 'links', `headers-${id}`)), door('See packets inside packets', 'links', 'packets'), door('How a spec joins two makers', 'diagram', 'spec-agree')); return d;
 }
 let form = 'hex', viewing = null; // the byte viewer keeps its form, and whether it is open
 /** The bytes of the example as hexadecimal, binary or decimal digits. A digit and its field show each other. */

@@ -1,0 +1,60 @@
+{
+ "id": "spec-choose",
+ "name": "How two devices agree on a mode",
+ "group": "spec",
+ "asOf": "2026-12-28",
+ "what": "A new laptop meets an old switch. Before the first data, the two tell each other what they can do. Then both choose the best mode that both know.",
+ "text": [
+  "flowchart LR",
+  "  subgraph new [The new device]",
+  "    la[1000, 100 and 10 Mbit/s] --> a[New laptop]",
+  "  end",
+  "  subgraph old [The old device]",
+  "    lb[100 and 10 Mbit/s] --> b[Old switch]",
+  "  end",
+  "  subgraph start [The first moments]",
+  "    both[Both lists]",
+  "    rule[Order of the modes]",
+  "  end",
+  "  subgraph res [The result]",
+  "    link[Both run at 100 Mbit/s]",
+  "  end",
+  "  a -->|what I can do| both",
+  "  b -->|what I can do| both",
+  "  both --> link",
+  "  rule --> link"
+ ],
+ "draw": {"a": "computer", "la": "catalog", "both": "cable", "rule": "scale", "b": "switch", "lb": "catalog", "link": "gauge"},
+ "notes": {
+  "new": {"text": "A device of maker A, built this year.", "ref": 0},
+  "a": {"text": "It does not know what is at the other end of the cable.", "ref": 0},
+  "la": {"text": "What this device can do: its speeds, and if it can send and receive at once.", "ref": 0},
+  "start": {"text": "This happens on the bare wire, before the first Ethernet frame.", "ref": 0},
+  "both": {"text": "Short pulses carry the lists, one in each direction. Older devices use similar pulses to show that a cable is connected.", "ref": 0},
+  "rule": {"text": "The spec ranks the modes: the higher speed first, then two-way traffic before one-way.", "ref": 0},
+  "old": {"text": "A device of maker B, many years older.", "ref": 0},
+  "b": {"text": "It knows nothing of modes that were invented later.", "ref": 0},
+  "lb": {"text": "Its own list is shorter.", "ref": 0},
+  "res": {"text": "Nobody had to set anything.", "ref": 0},
+  "link": {"text": "The best mode that is on both lists.", "ref": 0}
+ },
+ "doors": {"a": "assembly:towerpc", "b": "assembly:switch", "link": "tech:twisted-pair-ethernet", "both": "tech:ethernet"},
+ "how": [
+  {"text": "You plug in the cable. Each side sends a list of what it can do.", "ref": 0, "on": ["a", "a>both", "both", "b", "b>both"]},
+  {"text": "Each side now knows both lists.", "ref": 0, "on": ["la", "la>a", "lb", "lb>b", "both"]},
+  {"text": "Both use the same order from the spec. So both choose the same mode, and no one has to decide.", "ref": 0, "on": ["rule", "rule>link", "both>link"]},
+  {"text": "Here it is 100 Mbit/s. The new device goes down to what the old one can do.", "ref": 0, "on": ["link", "lb"]},
+  {"text": "TLS does the same for the lock in your browser. The browser sends a list of versions and ciphers, and the server chooses one of them.", "ref": 1, "on": ["a", "both", "b"]},
+  {"text": "If one side has this turned off, the other can find the speed, but not if traffic may flow both ways at once. It must guess one-way traffic.", "ref": 0, "on": ["b", "link"]}
+ ],
+ "quirks": [
+  {"text": "The first version of this rule, from 1995, was not clear enough. Makers understood it in different ways, and many people set the speed by hand. A better text came in 1998. For gigabit Ethernet over copper, the method is mandatory.", "ref": 0},
+  {"text": "A wrong guess is hard to find: the ping works, but large transfers are very slow.", "ref": 0}
+ ],
+ "see": ["spec-agree", "spec-grow", "how-tls", "net-mtu"],
+ "tech": ["twisted-pair-ethernet", "ethernet", "tls"],
+ "refs": [
+  {"title": "Autonegotiation", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Autonegotiation", "licence": "CC BY-SA 4.0", "read": "2026-12-28"},
+  {"title": "RFC 8446: TLS 1.3", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc8446", "read": "2026-12-28"}
+ ]
+}

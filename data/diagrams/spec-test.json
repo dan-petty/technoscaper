@@ -1,0 +1,71 @@
+{
+ "id": "spec-test",
+ "name": "How makers test together",
+ "group": "spec",
+ "asOf": "2026-12-28",
+ "what": "A text can be read in two ways. So makers bring their devices to one place and let each talk to all others. For some standards, only a device that passes may carry the logo.",
+ "text": [
+  "flowchart LR",
+  "  subgraph make [The makers]",
+  "    a[Device of A]",
+  "    b[Device of B]",
+  "    c[Device of C]",
+  "  end",
+  "  subgraph lab [The test]",
+  "    net[All with all]",
+  "    hard[Difficult cases]",
+  "  end",
+  "  subgraph out [What comes out of it]",
+  "    fix[Repaired programs]",
+  "    text[A clearer spec]",
+  "    logo[Logo on the box]",
+  "  end",
+  "  subgraph shop [In the shop]",
+  "    you[Buyer]",
+  "  end",
+  "  a & b & c --> net",
+  "  hard --> net",
+  "  net -->|a fault| fix",
+  "  net -->|an unclear rule| text",
+  "  net -->|passed| logo",
+  "  logo --> you"
+ ],
+ "draw": {"a": "computer", "b": "router", "c": "phone", "net": "hub", "hard": "flask", "fix": "wrench", "text": "document", "logo": "certificate", "you": "user"},
+ "notes": {
+  "make": {"text": "Each one says that it follows the spec.", "ref": 0},
+  "a": {"text": "It works well with other devices of A. That proves little.", "ref": 0},
+  "b": {"text": "Written by other people from the same text.", "ref": 0},
+  "c": {"text": "The more makers there are, the more pairs there are to test.", "ref": 0},
+  "lab": {"text": "In the early days of TCP, this was the only way to find out if a program was correct.", "ref": 0},
+  "net": {"text": "Each device opens connections to each other device.", "ref": 0},
+  "hard": {"text": "Lost, damaged and swapped packets, and messages with as many options as possible.", "ref": 0},
+  "out": {"text": "In those days, a test could change the spec as easily as the program.", "ref": 0},
+  "fix": {"text": "A maker repairs its program and tries again.", "ref": 0},
+  "text": {"text": "If two good engineers read a rule in different ways, the rule is at fault.", "ref": 0},
+  "logo": {"text": "Only tested devices may carry the \"Wi-Fi Certified\" logo.", "ref": 1},
+  "shop": {"text": "The buyer does not know the spec.", "ref": 1},
+  "you": {"text": "The logo says: this device was tested with devices of other makers.", "ref": 1}
+ },
+ "doors": {"b": "tech:router", "c": "tech:smartphone", "a": "assembly:towerpc", "logo": "tech:wifi", "text": "diagram:spec-path"},
+ "how": [
+  {"text": "Each maker brings its device. All of them were built from the same text.", "ref": 0, "on": ["a", "b", "c"]},
+  {"text": "Each device talks to each other one: open, send, close, and all of it again.", "ref": 0, "on": ["a>net", "b>net", "c>net", "net"]},
+  {"text": "Then come the difficult cases. In the first TCP tests, a special gateway lost, damaged and reordered packets on purpose.", "ref": 0, "on": ["hard", "hard>net", "net"]},
+  {"text": "A fault shows up. The makers find out if the program or the text is wrong.", "ref": 0, "on": ["net>fix", "fix", "net>text", "text"]},
+  {"text": "For Wi-Fi, this became a fixed service. Its tests ask three things: does it work with others, does it follow the standard, and is it fast enough?", "ref": 1, "on": ["net>logo", "logo"]},
+  {"text": "The logo is a trademark. So a maker that skips the test may not use it.", "ref": 1, "on": ["logo", "logo>you", "you"]}
+ ],
+ "quirks": [
+  {"text": "The TCP \"bake off\" of 1980 gave points. You got 2 points for opening a connection to someone else, and 30 points if the other program crashed on messages that the spec allows.", "ref": 0},
+  {"text": "In 1990, a toaster on the internet was on show at Interop, a fair for devices that work together. The bread went in by hand. A small crane, also controlled over the internet, did that job too.", "ref": 2},
+  {"text": "USB has the same system. Each maker needs a number for its devices, and the logo needs a licence. Both cost money.", "ref": 3}
+ ],
+ "see": ["spec-path", "spec-agree", "spec-choose"],
+ "tech": ["wifi", "tcp-ip", "smartphone"],
+ "refs": [
+  {"title": "RFC 1025: TCP and IP Bake Off", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc1025", "read": "2026-12-28"},
+  {"title": "Wi-Fi Alliance", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Wi-Fi_Alliance", "licence": "CC BY-SA 4.0", "read": "2026-12-28"},
+  {"title": "Interop", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Interop", "licence": "CC BY-SA 4.0", "read": "2026-12-28"},
+  {"title": "USB Implementers Forum", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/USB_Implementers_Forum", "licence": "CC BY-SA 4.0", "read": "2026-12-28"}
+ ]
+}
