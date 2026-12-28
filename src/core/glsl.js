@@ -1,4 +1,4 @@
-// Shared shader library: read the buffers, find the edges, and lay down ink (hatch, stipple, dither).
+// Shared shader library: read the buffers, find the edges, and lay down ink (hatch, dither).
 export const LIB = `
 precision highp float; precision highp int; precision highp sampler2D;
 uniform sampler2D t0, t1, t2, t3, tDepth, tAO; uniform vec2 uRes, uNearFar, uAnchor; uniform mat4 uInvVP;
@@ -84,12 +84,6 @@ float bayer(vec2 p){ ivec2 q = ivec2(mod(p, 8.)); int v = 0; for (int i = 0; i <
 
 // Screen patterns are anchored to the world origin, so they do not slide when the view pans.
 vec2 anchored(vec2 px){ return (px - uAnchor) / uPx; } // css pixels
-// Ink coverage of round dots at jittered places. dark: 0 no ink .. 1 full. cell: css pixels between dots.
-float stipple(vec2 px, float dark, float cell){
-  if (dark <= .01) return 0.; vec2 q = anchored(px) / cell, c = floor(q); float ink = 0.;
-  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 k = c + vec2(x, y), r = hash2(k); float rad = mix(.16, .78, dark) * step(hash(k + 7.7), min(1., dark * 1.7)); float d = length(q - k - .5 - (r - .5) * .85); ink = max(ink, smoothstep(rad + .5 / (cell * uPx), rad - .5 / (cell * uPx), d) * step(.01, rad)); }
-  return ink;
-}
 // Ink coverage of parallel lines. s: position across the lines in css pixels. Line width grows with dark.
 float hatch(float s, float dark, float gap){ float w = gap * clamp(dark, 0., 1.); if (w < .15) return 0.; float d = abs(fract(s / gap) - .5) * gap; return smoothstep(w * .5 + .5 / uPx, w * .5 - .5 / uPx, d); }
 // Screen direction of hatching that follows the surface: lines of equal height on walls, along the slope on tops.
