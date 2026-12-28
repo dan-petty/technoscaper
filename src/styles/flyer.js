@@ -16,7 +16,7 @@ export default {
   },
   night: { tint: '#0c0b1c', amount: .86, lamp: '#ff5000' }, // the side of a globe where the sun is down
   heat: { ramp: COOL_TO_RED, blank: ['#cfccc8', '#8d847f'] },
-  uniforms: { uPaper: '#e6ddd8', uDrop: '#c9b9b1', uHotC: '#ff5000', uShade: '#c93600', uWhite: '#ffffff', uGrey: '#c2c1cf', uBlue: '#1b1f9e', uInk: '#0c0b1c', uMist: '#999dd0', uSky: '#8a8fdc', uMid: '#5a60c8', uDeep: '#3a3fae' },
+  uniforms: { uPaper: '#e6ddd8', uDrop: '#c9b9b1', uHotC: '#ff5000', uWarm: '#e84800', uShade: '#c93600', uWhite: '#ffffff', uGrey: '#c2c1cf', uBlue: '#1b1f9e', uInk: '#0c0b1c', uMist: '#999dd0', uSky: '#8a8fdc', uMid: '#5a60c8', uDeep: '#3a3fae' },
   paint: `
   // The light of the fields turns with the view, so a box shows three values from every side.
   float turned(vec3 n){ return dot(n, normalize(-.5 * uRight + vec3(0., .8, 0.) + .25 * normalize(vec3(uView.x, 0., uView.z) + 1e-5))); }
@@ -38,7 +38,7 @@ export default {
     if (g.kind == SIGNAL) return s == 2 || g.accent == 1 ? uInk : uWhite; // accent 1: an arrowhead, dark on a light plate
     if (shade) s = 2; // one flat shadow for each material
     if (g.mark) return s == 1 ? uBlue : uInk; // orange would vanish on the orange land
-    if (g.accent == 1) return s == 2 ? uShade : uHotC;
+    if (g.accent == 1) return s == 2 ? uShade : s == 1 ? uWarm : uHotC;
     if (g.accent == 2) return s == 2 ? uInk : uBlue;
     if (g.accent == 3) return s == 2 ? uMist : uWhite;
     return ramp(s, g.tone);
@@ -46,6 +46,7 @@ export default {
   // True where the surface of g does not reach this pixel.
   bool ends(G g, vec2 px){ G q = peek(px); return q.id != g.id || abs(q.z - g.z) > 14. * uPx / uPxW || dot(q.n, g.n) < .5; }
   bool same(vec3 a, vec3 b){ return distance(a, b) < .02; }
+  bool orange(vec3 c){ return same(c, uHotC) || same(c, uWarm); }
   // A line belongs here when a border runs through and the field goes on in the same colour behind it.
   bool border(G g, vec3 base, vec2 px, vec2 dir, float r, bool jump, bool plain){
     vec2 at = px + dir * r; float id = idAt(ivec2(at)); // read as little as possible: most pixels have no border
@@ -78,7 +79,7 @@ export default {
       if (same(base, uHotC) && t > .15 && length(fract(q) - .5) < t * .5) c = uShade;
     }
     // A small orange part would get lost on orange ground, so it turns white.
-    else if (same(base, uHotC)) { for (int i = 0; i < 4; i += 2) { G p = peek(px + RING[i] * 7. * uPx), q = peek(px + RING[i + 1] * 7. * uPx); if (p.id != g.id && q.id != g.id && same(field(p), uHotC) && same(field(q), uHotC)) c = uWhite; } }
+    else if (orange(base)) { for (int i = 0; i < 4; i += 2) { G p = peek(px + RING[i] * 7. * uPx), q = peek(px + RING[i + 1] * 7. * uPx); if (p.id != g.id && q.id != g.id && orange(field(p)) && orange(field(q))) c = uWhite; } }
     // Dark round parts get one hard highlight.
     else if (g.kind == SOLID && g.accent == 0 && g.tone < .72 && abs(dot(g.n, normalize(-uRight + .55 * vec3(uView.x, 0., uView.z))) - .93) < .012) {
       float bend = distance(nAt(ivec2(px - vec2(5. * uPx, 0.))), nAt(ivec2(px + vec2(5. * uPx, 0.))));
