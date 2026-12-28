@@ -1,0 +1,388 @@
+{
+ "id": "interference",
+ "title": "Noise, errors and their fixes",
+ "asOf": "2026-12-28",
+ "kinds": [
+  {
+   "id": "wire",
+   "name": "Noise on the wire"
+  },
+  {
+   "id": "air",
+   "name": "Others on the air"
+  },
+  {
+   "id": "bits",
+   "name": "Wrong bits"
+  },
+  {
+   "id": "lost",
+   "name": "Lost pieces"
+  }
+ ],
+ "items": [
+  {
+   "id": "coax",
+   "kind": "wire",
+   "since": 1880,
+   "name": "Coaxial cable",
+   "what": "A metal wall around the wire keeps the signal in and noise out. Oliver Heaviside patented it in 1880 against signals that cross from one cable to the next.",
+   "ref": 0,
+   "tech": "coaxial-cable"
+  },
+  {
+   "id": "twisted",
+   "kind": "wire",
+   "since": 1881,
+   "name": "Twisted pair",
+   "what": "Two wires wind around each other, so noise from outside hits both almost the same. The receiver looks only at the difference, and the noise is gone. Alexander Graham Bell invented it.",
+   "ref": 1,
+   "more": {
+    "text": "In a cable with a few pairs, each pair has its own twist rate. With equal twists, the same two wires would lie side by side again and again.",
+    "ref": 1
+   },
+   "tech": "twisted-pair-ethernet"
+  },
+  {
+   "id": "regenerate",
+   "kind": "wire",
+   "since": 1962,
+   "name": "Digital repeater",
+   "what": "An amplifier lifts the noise together with the signal. A digital repeater only asks whether a pulse is there, and sends a clean new one. The T1 telephone line used this from 1962.",
+   "ref": 2,
+   "tech": "t1-e1-line"
+  },
+  {
+   "id": "fiber",
+   "kind": "wire",
+   "since": 1977,
+   "name": "Glass fiber",
+   "what": "Light in glass does not feel electric noise from motors, power lines or other cables. A telephone line in Chicago used it for paying customers from 1977.",
+   "ref": 3,
+   "tech": "optical-fiber"
+  },
+  {
+   "id": "fm",
+   "kind": "air",
+   "since": 1933,
+   "name": "Wideband FM",
+   "what": "Thunderstorms and electric machines change the strength of a radio wave. FM puts the sound into the frequency instead, so most of this noise is not heard. Edwin Armstrong got five patents on it on December 26, 1933.",
+   "ref": 4,
+   "go": [
+    "links:spectrum-fm",
+    "See FM on the radio spectrum"
+   ]
+  },
+  {
+   "id": "hopping",
+   "kind": "air",
+   "since": 1942,
+   "name": "Frequency hopping",
+   "what": "The radio jumps from frequency to frequency in an order that only the receiver knows. Noise on one frequency hits only a short piece. The actress Hedy Lamarr and the composer George Antheil got a patent on it in 1942.",
+   "ref": 5,
+   "more": {
+    "text": "Their version used a piano roll, the paper strip of a player piano, to jump between 88 frequencies.",
+    "ref": 5
+   },
+   "tech": "bluetooth",
+   "go": [
+    "links:wireless-bluetooth-le",
+    "See Bluetooth hop"
+   ]
+  },
+  {
+   "id": "ofdm",
+   "kind": "air",
+   "since": 1966,
+   "name": "Many slow carriers (OFDM)",
+   "what": "Echoes from walls smear fast symbols into each other. OFDM splits the data over many slow carriers side by side, so an echo is short next to a symbol. Robert Chang of Bell Labs introduced it in 1966.",
+   "ref": 6,
+   "more": {
+    "text": "In 1971 a short pause before each symbol was added. Echoes die out in it.",
+    "ref": 6
+   },
+   "tech": "cellular-4g",
+   "go": [
+    "links:wireless-lte",
+    "See the carriers of LTE"
+   ]
+  },
+  {
+   "id": "aloha",
+   "kind": "air",
+   "since": 1971,
+   "name": "Wait a random time",
+   "what": "On the network of the University of Hawaii, all computers sent on one radio channel. When two messages hit each other, no answer came back, and each sender tried again after a random time.",
+   "ref": 7,
+   "more": {
+    "text": "This simple rule can use only 18.4% of the channel. If everybody starts at the beat of a common clock, it is 36.8%.",
+    "ref": 7
+   },
+   "tech": "ethernet"
+  },
+  {
+   "id": "code",
+   "kind": "air",
+   "since": 1978,
+   "name": "A code under the noise",
+   "what": "A GPS satellite sends a known pattern of 1,023 steps. The receiver adds up many repeats of it, and the signal rises out of the noise.",
+   "ref": 8,
+   "tech": "gps",
+   "go": [
+    "links:spectrum-gps",
+    "See GPS on the radio spectrum"
+   ]
+  },
+  {
+   "id": "listen",
+   "kind": "air",
+   "since": 1997,
+   "name": "Listen before you talk",
+   "what": "A Wi-Fi device sends only when the channel is quiet, and then waits for a short random time. It is the rule of a polite conversation.",
+   "ref": 9,
+   "tech": "wifi"
+  },
+  {
+   "id": "hamming",
+   "kind": "bits",
+   "since": 1950,
+   "name": "Hamming code",
+   "what": "A few check bits show not only that a bit is wrong, but which one. So the receiver turns it back, and nobody has to send again. Richard Hamming of Bell Labs published it in 1950.",
+   "ref": 10,
+   "more": {
+    "text": "He worked on weekends, when nobody watched the computer. At each error it dropped his job and took the next one. He was tired of starting again.",
+    "ref": 10
+   },
+   "lab": "hamming"
+  },
+  {
+   "id": "parity",
+   "kind": "bits",
+   "since": 1951,
+   "name": "Parity bit",
+   "what": "One extra bit makes the number of ones even. If a bit turns over, the number is odd, and the receiver knows that something is wrong. The first magnetic tape for data had a parity track in 1951.",
+   "ref": 11,
+   "more": {
+    "text": "Two wrong bits hide each other: the number is even again.",
+    "ref": 11
+   },
+   "lab": "parity"
+  },
+  {
+   "id": "reed",
+   "kind": "bits",
+   "since": 1960,
+   "name": "Reed-Solomon code",
+   "what": "It works with whole groups of bits, so it does not matter how many bits in a group are wrong. That is good against scratches. Irving Reed and Gustave Solomon wrote it down in 1960.",
+   "ref": 12,
+   "more": {
+    "text": "Voyager got it in 1977. The compact disc brought it into homes in 1982.",
+    "ref": 12
+   },
+   "tech": "optical-disc"
+  },
+  {
+   "id": "ldpc",
+   "kind": "bits",
+   "since": 1960,
+   "name": "LDPC code",
+   "what": "Each check looks at only a few bits, and the checks help each other in many rounds. Robert Gallager described it in his doctoral thesis at MIT in 1960.",
+   "ref": 13,
+   "more": {
+    "text": "Today 5G uses it for its data, and it is a fixed part of Wi-Fi 6.",
+    "ref": 13
+   },
+   "tech": "cellular-5g"
+  },
+  {
+   "id": "crc",
+   "kind": "bits",
+   "since": 1961,
+   "name": "Cyclic checksum (CRC)",
+   "what": "The sender divides the message by a fixed number and adds the rest. If the receiver gets another rest, the message is damaged. W. Wesley Peterson proposed it in 1961.",
+   "ref": 14,
+   "more": {
+    "text": "Each Ethernet frame ends with a CRC of 32 bits. The network card calculates it.",
+    "ref": 14
+   },
+   "tech": "ethernet",
+   "lab": "crc",
+   "go": [
+    "links:headers-ethernet",
+    "See the header of Ethernet"
+   ]
+  },
+  {
+   "id": "viterbi",
+   "kind": "bits",
+   "since": 1967,
+   "name": "Viterbi decoder",
+   "what": "The sender mixes each bit with the bits before it. The receiver then looks for the most likely path through all that arrived. Andrew Viterbi showed how in 1967.",
+   "ref": 15,
+   "more": {
+    "text": "Voyager used such a code to call home from deep space.",
+    "ref": 15
+   }
+  },
+  {
+   "id": "turbo",
+   "kind": "bits",
+   "since": 1993,
+   "name": "Turbo code",
+   "what": "Two simple decoders look at the same data and tell each other their best guess, again and again. It was the first practical code to come close to the limit that Claude Shannon had calculated.",
+   "ref": 16,
+   "tech": "cellular-3g"
+  },
+  {
+   "id": "polar",
+   "kind": "bits",
+   "since": 2009,
+   "name": "Polar code",
+   "what": "It makes some places in a message very safe and others very unsafe, and puts data only into the safe ones. Erdal Arıkan published it in 2009.",
+   "ref": 17,
+   "more": {
+    "text": "5G uses it for its control channels.",
+    "ref": 13
+   },
+   "tech": "cellular-5g"
+  },
+  {
+   "id": "ack",
+   "kind": "lost",
+   "since": 1974,
+   "name": "Say that it arrived",
+   "what": "The receiver confirms what it got. If the sender hears nothing for some time, it sends the piece again. TCP was described in 1974, and most of the web still works this way.",
+   "ref": 18,
+   "go": [
+    "links:headers-tcp",
+    "See the header of TCP"
+   ]
+  },
+  {
+   "id": "interleave",
+   "kind": "lost",
+   "since": 1982,
+   "name": "Mix the order",
+   "what": "A scratch or a burst of noise hits many bits in a row. So the sender mixes the order first. After sorting, the damage is spread thin, and the code repairs each small piece. The compact disc does this.",
+   "ref": 12,
+   "tech": "optical-disc",
+   "lab": "mixed"
+  }
+ ],
+ "refs": [
+  {
+   "title": "Coaxial cable",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Coaxial_cable",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Twisted pair",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Twisted_pair",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "T-carrier",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/T-carrier",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Optical fiber",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Optical_fiber",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Edwin Howard Armstrong",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Edwin_Howard_Armstrong",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Frequency-hopping spread spectrum",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Frequency-hopping_spread_spectrum",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Orthogonal frequency-division multiplexing",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Orthogonal_frequency-division_multiplexing",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "ALOHAnet",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/ALOHAnet",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Low Power Global Navigation Satellite System (GNSS) Signal Detection and Processing (ION GPS 2000)",
+   "publisher": "Stanford University",
+   "url": "https://web.stanford.edu/group/scpnt/gpslab/pubs/papers/Akos_IONGPS_2000_LowPowerGNSS.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Carrier-sense multiple access",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Carrier-sense_multiple_access",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Hamming code",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hamming_code",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Parity bit",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Parity_bit",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Reed–Solomon error correction",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Low-density parity-check code",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Low-density_parity-check_code",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Cyclic redundancy check",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cyclic_redundancy_check",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Convolutional code",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Convolutional_code",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Turbo code",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Turbo_code",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Polar code (coding theory)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Polar_code_(coding_theory)",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Transmission Control Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Transmission_Control_Protocol",
+   "read": "2026-12-28"
+  }
+ ]
+}
