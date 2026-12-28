@@ -4,7 +4,7 @@ import { COOL_TO_RED } from '../core/heat.js';
 export default {
   id: 'engraving', name: 'Engraving', scheme: 'light', note: 'Black ink on warm paper with grainy shadows, from a printed cutaway of a jet engine',
   ownEdges: true, ssMin: 1.6,
-  css: { 'sign-weight': 700, paper: '#f4f0e5', ink: '#17130f', soft: '#655d52', signal: '#c92f17', font: '"Old Standard TT", Georgia, "Times New Roman", serif', label: '"Old Standard TT", Georgia, "Times New Roman", serif', 'label-size': '16px' },
+  css: { 'sign-weight': 700, 'letters-edge': '#f4f0e5' /* the accents 2 and 3 are lines and dots here */, paper: '#f4f0e5', ink: '#17130f', soft: '#655d52', signal: '#c92f17', font: '"Old Standard TT", Georgia, "Times New Roman", serif', label: '"Old Standard TT", Georgia, "Times New Roman", serif', 'label-size': '16px' },
   ss: 2, ao: 1, aoRadius: .05, glow: 0, edge: { sil: 1.4, part: 1.3, crease: 1.1, creaseCos: .82, jump: 5 }, light: [-.52, .78, .2],
   roles: {
     ink: { color: '#17130f', width: 1.3 }, ghost: { color: '#17130f', width: .9, alpha: .55, dash: [5, 3], hidden: .3 },

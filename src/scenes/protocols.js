@@ -60,14 +60,14 @@ function viewer(h, all, wide, { row, point, edit }) {
 }
 /** One header, 32 bits to a row, as in the specifications. Each bit of a real example stands as a pin: high is 1, low is 0. */
 function headers(app, file, lib, first) {
-  const { kit, eng, calls, side, setArg, open } = app, { T, box, at, group, many } = kit, [id, open1] = (first || '').split('-'), h = file.items.find(x => x.id === id) || file.items.find(x => x.id === 'ipv4'), U = .5, D = 1.7, GAP = .05, HIGH = .3, FOUR = .24; /* FOUR: the space between two groups of four bits, that is, two digits of a hexadecimal number */
+  const { kit, eng, calls, side, setArg, open } = app, { T, box, at, group, many } = kit, [id, open1] = (first || '').split('-'), h = file.items.find(x => x.id === id) || file.items.find(x => x.id === 'ipv4'), U = .5, D = 1.98, GAP = .05, HIGH = .3, FOUR = .24; /* FOUR: the space between two groups of four bits, that is, two digits of a hexadecimal number */
   let all = fields(h); const rows = Math.ceil(h.hex.length * 4 / 32), root = new T.Group(), P = b => (b - 16) * U + (Math.floor(b / 4) - 3.5) * FOUR /* the left side of a bit */, X = b => P(b) - (b % 4 ? 0 : FOUR / 2) /* the edge of a field: in the middle of a space */, Z = r => (r - rows / 2) * D, names = [], short = Math.min(32, h.hex.length * 4), { line, door, about } = tools(app, lib, file);
   const fill = (g, f, i) => {
     const cut = pieces(f), [accent, tone] = LOOK[f.role], best = cut.reduce((a, b) => (b.bits * b.rows > a.bits * a.rows ? b : a)); let bit = 0; const on = [], off = [];
     for (const p of cut) {
       const a = X(p.from), e = X(p.from + p.bits), w = e - a - GAP, d = p.rows * D - GAP, x = (a + e) / 2, z = Z(p.row) + p.rows * D / 2; g.add(at(box(w, HIGH, d, { tone, accent }), x, 0, z));
       for (let k = 0; k < p.bits * p.rows; k++, bit++) (f.raw[bit] === '1' ? on : off).push([P(p.from + k % p.bits) + U / 2, HIGH, Z(p.row + Math.floor(k / p.bits) + 1) - .24]);
-      if (p === best) { const wide = p.bits > 3, depth = D - .5, put = (t, share, most) => names.push({ ...face(kit, t, { x, y: HIGH + .01, z: Z(p.row) + depth / 2 + .04, w, d: depth, share, big: most }), deep: accent === 2 }); if (wide) { put(f.mark && p.bits < 7 ? f.mark : f.name, [0, .58], .52); put(text(f), [.58, 1], .4); } else put(f.mark || f.name, [0, 1], .36); }
+      if (p === best) { const wide = p.bits > 3, depth = D - .78, put = (t, share, most) => names.push({ ...face(kit, t, { x, y: HIGH + .01, z: Z(p.row) + depth / 2 + .04, w, d: depth, share, big: most }), deep: accent === 2, lined: accent > 1 }); if (wide) { put(f.mark && p.bits < 7 ? f.mark : f.name, [0, .58], .52); put(text(f), [.58, 1], .4); } else put(f.mark || f.name, [0, 1], .36); }
     }
     if (on.length) g.add(many(box(.28, .2, .22), on, { tone: .12, eachId: false })); if (off.length) g.add(many(box(.28, .035, .22), off, { tone: .97, eachId: false }));
     g.userData.part = { n: i + 1, name: `${f.name}: ${text(f)}`, note: `${f.bits === 1 ? 'One bit' : `${f.bits} bits`}. ${f.says ? `${f.says}. ` : ''}${f.means}` }; return g;
@@ -106,7 +106,7 @@ function packets(app, file, lib, first) {
   const sum = p => [...p.parts, p.data, ...p.tail.map(t => [t[0], t[2]])].reduce((n, q) => n + q[1], 0), S = 2 * L / Math.max(...file.packets.map(sum)), rows = [];
   file.packets.forEach((p, i) => {
     const g = new T.Group(), names = []; let a = 0, z = sum(p), left = [...p.tail]; const all = z, X = b => -L + b * S;
-    const put = (from, to, k, look, words, wide, node) => { const w = (to - from) * S; const m = at(box(w - .03, STEP, DEEP - .3 - k * .02, look), X(from) + w / 2, k * STEP, 0); m.userData = { ...m.userData, ...node }; g.add(m); if (words) names.push({ deep: look.accent === 2, words, x: X(from) + wide * S / 2, y: (k + 1) * STEP + .01, w: wide * S - .06 }); };
+    const put = (from, to, k, look, words, wide, node) => { const w = (to - from) * S; const m = at(box(w - .03, STEP, DEEP - .3 - k * .02, look), X(from) + w / 2, k * STEP, 0); m.userData = { ...m.userData, ...node }; g.add(m); if (words) names.push({ deep: look.accent === 2, lined: look.accent > 1, words, x: X(from) + wide * S / 2, y: (k + 1) * STEP + .01, w: wide * S - .06 }); };
     p.parts.forEach(([id, n], k) => {
       const h = head[id], last = k === p.parts.findIndex(q => q[0] === id) && left.length && left.at(-1)[1] === id ? left.pop() : null, [accent, tone] = { link: [0, .45], network: [1, .55], transport: [2, .6], security: [3, .6], application: [0, .8] }[h.layer], from = a, to = z;
       put(from, to, k, { accent, tone }, h.short, n, { part: { n: i + 1, name: `${h.short}: ${bytes(n)}`, note: `${h.what}${last ? ` At the end: ${last[0]}, ${bytes(last[2])}.` : ''}` }, enter: { scene: 'links', arg: `headers-${id}` } }); a += n; if (last) z -= last[2];
@@ -120,7 +120,7 @@ function packets(app, file, lib, first) {
   return {
     root, title: 'Packets inside packets', caption: 'Six messages at one scale. Each step is one protocol: its header lies free at the left, and all that stands on it is its load. The shapes at the right are seals and checks.', radius: 30, view: l.view, aim: l.aim, tick: l.tick, ...li.ways, credits: credits(file.refs),
     callouts: () => rows.map((r, i) => ({ n: i + 1, text: r.p.name, sub: `${r.all} bytes`, inline: true, listed: true, ...(eng.w > 620 ? { row: 'lanes' } : {}), act: () => {}, at: l.label(r) })),
-    signs: () => rows.flatMap(r => r.names.map(n => { const s = face(kit, n.words, { x: n.x, y: n.y, z: 0, w: n.w, d: DEEP - .45, big: .4 }), p = s.at(); return { ...s, deep: n.deep, at: () => p.clone().setZ(p.z + r.g.position.z) }; })),
+    signs: () => rows.flatMap(r => r.names.map(n => { const s = face(kit, n.words, { x: n.x, y: n.y, z: 0, w: n.w, d: DEEP - .45, big: .4 }), p = s.at(); return { ...s, deep: n.deep, lined: n.lined, at: () => p.clone().setZ(p.z + r.g.position.z) }; })),
   };
 }
 
@@ -156,7 +156,7 @@ function addresses(app, file, lib, first) {
       const w = d.open ? Math.max(.5, p.text.length * .3) : p.n * Math.log2(p.of) * B, mid = x + w / 2, node = { part: { n: i + 1, name: `${d.name}: ${p.name.trim()}`, note: d.open ? `Here: ${p.text}. No fixed length.` : `Here: ${p.text}. ${p.n} ${p.of === 2 ? 'bits' : p.of === 10 ? (p.n === 1 ? 'digit' : 'digits') : 'letters'}.` } };
       if (d.open) { const a = x + .03, b = x + w - .03, f = DEEP / 2 - .2, t = HIGH, o = box(w - .06, .02, 2 * f, { tone: .97 }); g.add(at(o, mid, 0, 0), new Links([[[a, t, f], [b, t, f], [b, t, -f], [a, t, -f], [a, t, f]], [[a, 0, f], [a, t, f]], [[b, 0, f], [b, t, f]], [[b, 0, -f], [b, t, -f]]], 'guide')); o.userData.part = node.part; lit.push(o); }
       else { const o = at(box(w - .03, HIGH, DEEP - .4, { accent: [1, 0, 2][k % 3], tone: .6 }), mid, 0, 0), n = Math.min(p.n, 64), pins = many(box(Math.min(.2, w / n * .5), .08, .14), Array.from({ length: n }, (_, j) => [x + w * (j + .5) / n, HIGH, DEEP / 2 - .32]), { tone: .15, eachId: false }); o.userData.part = pins.userData.part = node.part; g.add(o, pins); lit.push(o, pins); }
-      names.push({ deep: !d.open && k % 3 === 2, words: p.text, x: mid, y: (d.open ? .03 : HIGH + .01), w: w - .06 }); x += w;
+      names.push({ deep: !d.open && k % 3 === 2, lined: !d.open && k % 3 === 2, words: p.text, x: mid, y: (d.open ? .03 : HIGH + .01), w: w - .06 }); x += w;
     });
     if (!d.open) names.push({ words: big(room(d.parts)), x: x + 1.5, y: .01, w: 2.6, count: true }); g.add(strip(kit, eng, L, x + L + (d.open ? 0 : 2.8), DEEP)); g.userData = { era: eraOf(d.since), part: { n: i + 1, name: d.name, note: d.what } }; root.add(g); rows.push({ d, g, names, lit, end: x + (d.open ? .3 : 3.1), high: HIGH + .1, deep: DEEP });
   });
@@ -167,6 +167,6 @@ function addresses(app, file, lib, first) {
   return {
     root, title: 'Addresses over time', caption: `${rows.length} ways to say where a message goes, the oldest at the back. Each one is as long as its bits: one more bit means twice as many addresses. Behind it stands their number. A dotted outline has no fixed length.`, radius: 34, view: l.view, aim: l.aim, tick: l.tick, ...li.ways, credits: credits(file.refs),
     callouts: () => [],
-    signs: () => [...rows.map(r => { const s = l.side; return { text: `${r.d.short}, ${r.d.since}`.replace(/ 1879,/, ','), bare: true, at: () => new T.Vector3(-s * (L + 3.1), .01, r.g.position.z - s * .4), right: new T.Vector3(s, 0, 0), down: new T.Vector3(0, 0, s), w: 4.2, h: 1, big: .52 }; }), ...rows.flatMap(r => r.names.map(n => { const s = face(kit, n.words, { x: n.x, y: n.y, z: -.08, w: n.w, d: DEEP - (n.count ? .3 : .55), big: n.count ? .4 : .46 }), p = s.at(); return { ...s, deep: n.deep, ...(n.count && { bare: true }), at: () => p.clone().setZ(p.z + r.g.position.z) }; })), ...[0, 32, 64, 96, 128].map(b => { const s = l.side; return { text: `${b} bits`, bare: true, at: () => new T.Vector3(-L + b * B, .01, s * (l.deep / 2 + DEEP / 2 + .28)), right: new T.Vector3(s, 0, 0), down: new T.Vector3(0, 0, s), w: 1.9, h: .5, big: .44 }; })],
+    signs: () => [...rows.map(r => { const s = l.side; return { text: `${r.d.short}, ${r.d.since}`.replace(/ 1879,/, ','), bare: true, at: () => new T.Vector3(-s * (L + 3.1), .01, r.g.position.z - s * .4), right: new T.Vector3(s, 0, 0), down: new T.Vector3(0, 0, s), w: 4.2, h: 1, big: .52 }; }), ...rows.flatMap(r => r.names.map(n => { const s = face(kit, n.words, { x: n.x, y: n.y, z: -.08, w: n.w, d: DEEP - (n.count ? .3 : .55), big: n.count ? .4 : .46 }), p = s.at(); return { ...s, deep: n.deep, lined: n.lined, ...(n.count && { bare: true }), at: () => p.clone().setZ(p.z + r.g.position.z) }; })), ...[0, 32, 64, 96, 128].map(b => { const s = l.side; return { text: `${b} bits`, bare: true, at: () => new T.Vector3(-L + b * B, .01, s * (l.deep / 2 + DEEP / 2 + .28)), right: new T.Vector3(s, 0, 0), down: new T.Vector3(0, 0, s), w: 1.9, h: .5, big: .44 }; })],
   };
 }
