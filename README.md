@@ -48,6 +48,8 @@ Open <http://localhost:8000>. The page loads three.js, Mermaid, ELK, the Hershey
 | Right-click, `P`, or the button "Save PNG" | Save the drawing as a PNG picture, with its labels, its address and the credits of its data |
 | `H`, `L`, `C`, `Esc` | Reset the view, show or hide labels, compare styles, go back |
 
+The button "Help", or the key `?`, shows this list on the page.
+
 The button "Search", or the key `/`, finds a machine, technology, company, place, cable or site by its name.
 
 The button "What if a part stops?" beside a diagram lets you stop boxes. The drawing marks each stopped box, and each box that no way of arrows leads to any more. The rule is in `src/graph/fail.js`. It knows only the arrows of the drawing. It works with your own diagrams too.
