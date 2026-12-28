@@ -56,7 +56,7 @@ export async function things() {
   for (const s of json('places/index')) put('section', s.id === 'marseille' ? '' : s.id, s.name, s.why, picture('section', s.id), `<p class="soft">${esc(s.country)}. The map shows ${s.size.map(n => n / 1000).join(' by ')} km.</p>`, s.id);
   for (const { id } of json('diagrams/index').diagrams) if (pageOf('diagram', id)) {
     const d = json(`diagrams/${id}`); if (d.live) continue;
-    put('diagram', id, d.name, d.what, picture('diagram', id), `${part('How it works', d.how?.length ? `<ol>\n${d.how.map(h => `<li>${esc(h.text)}</li>`).join('\n')}\n</ol>` : '')}${part('Good to know', list((d.quirks || []).map(q => esc(q.text))))}${part('Technologies in it', list((d.tech || []).filter(t => lib.has(t)).map(t => link(`tech:${t}`, lib.get(t).name))))}${part('See also', list((d.see || []).filter(s => known.has(s)).map(s => link(`diagram:${s}`, known.get(s)))))}${sources(d.refs || [])}`);
+    put('diagram', id, d.name, d.what, picture('diagram', id), `${part(d.group === 'trouble' ? 'What goes wrong, and the repair' : 'How it works', d.how?.length ? `<ol>\n${d.how.map(h => `<li>${esc(h.text)}</li>`).join('\n')}\n</ol>` : '')}${part('Good to know', list((d.quirks || []).map(q => esc(q.text))))}${part('Technologies in it', list((d.tech || []).filter(t => lib.has(t)).map(t => link(`tech:${t}`, lib.get(t).name))))}${part('See also', list((d.see || []).filter(s => known.has(s)).map(s => link(`diagram:${s}`, known.get(s)))))}${sources(d.refs || [])}`);
   }
   signals(put, lib);
   // A tour: its stops in order. Each has its text, a link to the stop in the 3D drawing, and a link to the text page of what it shows.

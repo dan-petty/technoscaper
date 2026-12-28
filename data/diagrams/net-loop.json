@@ -1,0 +1,57 @@
+{
+ "id": "net-loop",
+ "name": "A routing loop",
+ "group": "trouble",
+ "asOf": "2026-12-28",
+ "what": "A packet goes around in a circle, because each router believes that the next one knows the way. Such a loop can start when a line breaks and the routers do not learn of it at the same time.",
+ "text": [
+  "flowchart LR",
+  "  subgraph home [Your side]",
+  "    pc[Your computer]",
+  "  end",
+  "  subgraph net [The provider]",
+  "    a[Router A] -->|next is B| b[Router B]",
+  "    b -->|next is C| c[Router C]",
+  "    c -->|next is A| a",
+  "  end",
+  "  subgraph far [The other side]",
+  "    d[Router D] --> srv[Server]",
+  "  end",
+  "  pc -->|packet| a",
+  "  b -.->|broken line| d",
+  "  a -->|Time exceeded| pc"
+ ],
+ "draw": {"pc": "computer", "a": "router", "b": "router", "c": "router", "d": "router", "srv": "rack"},
+ "notes": {
+  "home": {"text": "Here the packet starts, and here the error message arrives.", "ref": 2},
+  "pc": {"text": "It only sees that the server does not answer.", "ref": 2},
+  "net": {"text": "Three routers. Each one has a table with the next router for each destination.", "ref": 0},
+  "a": {"text": "Its table still says that router B is the way to the server.", "ref": 0},
+  "b": {"text": "It lost its own line to router D and now believes router C.", "ref": 0},
+  "c": {"text": "It learned its way from A before the line broke. That way is gone, but C does not know it yet.", "ref": 0},
+  "far": {"text": "The server is fine. Only the way to it is wrong.", "ref": 0},
+  "d": {"text": "It still has its line to the server, but nothing arrives from B.", "ref": 0},
+  "srv": {"text": "The destination of the packet.", "ref": 1}
+ },
+ "doors": {"pc": "diagram:how-tcp", "a": "tech:router", "b": "tech:router", "c": "tech:router", "srv": "assembly:rack"},
+ "how": [
+  {"text": "The line between routers B and D breaks. B notices it first.", "ref": 0, "on": ["b", "b>d", "d"]},
+  {"text": "C and A do not know it yet. They still tell their neighbors that they can reach the server. So B sends the packet to C.", "ref": 0, "on": ["b", "b>c", "c"]},
+  {"text": "C sends it to A, and A sends it back to B. The circle is closed.", "ref": 0, "on": ["c", "c>a", "a", "a>b", "b"]},
+  {"text": "Each packet has a counter, the time to live. Each router must lower it by at least one. This stops a packet that would go around without end.", "ref": 1, "on": ["a>b", "b", "b>c", "c", "c>a", "a"]},
+  {"text": "At zero, the router throws the packet away. It can send the message \"Time exceeded\" to the sender.", "ref": 2, "on": ["a", "a>pc", "pc"]},
+  {"text": "The routers go on correcting each other until all know the truth. One rule helps: never offer a way to the neighbor from whom you learned it.", "ref": 0, "on": ["a", "b", "c"]},
+  {"text": "Traceroute finds a loop. It makes each router on the way answer, so a loop shows the same routers again and again.", "ref": 3, "on": ["pc", "pc>a", "a", "a>b", "b", "b>c", "c", "c>a", "a>pc"]}
+ ],
+ "quirks": [
+  {"text": "In the old protocol RIP, two routers could correct each other upward step by step: 4 steps to the server, 5, 6, 7. The end was \"infinity\", and in RIP infinity is 16. So a RIP network can have no way of more than 15 steps.", "ref": 0}
+ ],
+ "see": ["how-bgp", "net-storm", "net-leak", "how-tcp"],
+ "tech": ["router", "tcp-ip"],
+ "refs": [
+  {"title": "RFC 2453: RIP Version 2", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc2453", "read": "2026-12-28"},
+  {"title": "RFC 791: Internet Protocol", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc791", "read": "2026-12-28"},
+  {"title": "RFC 792: Internet Control Message Protocol", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc792", "read": "2026-12-28"},
+  {"title": "RFC 1393: Traceroute Using an IP Option", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc1393", "read": "2026-12-28"}
+ ]
+}

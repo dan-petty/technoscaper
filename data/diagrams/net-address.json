@@ -1,0 +1,57 @@
+{
+ "id": "net-address",
+ "name": "Two machines with one address",
+ "group": "trouble",
+ "asOf": "2026-12-28",
+ "what": "A camera has a fixed address that someone typed in by hand. Later, a laptop gets the same address from the network. Now the packets for the laptop sometimes go to the camera.",
+ "text": [
+  "flowchart LR",
+  "  subgraph gate [Way out]",
+  "    rt[Router]",
+  "    tab[ARP table]",
+  "  end",
+  "  subgraph lan [Local network]",
+  "    sw[Switch]",
+  "    lap[Laptop, 192.0.2.10]",
+  "    cam[Camera, 192.0.2.10]",
+  "    dhcp[DHCP server]",
+  "  end",
+  "  rt -->|who has 192.0.2.10?| sw",
+  "  sw --> lap",
+  "  sw --> cam",
+  "  lap -->|I have it| tab",
+  "  cam -->|I have it| tab",
+  "  tab -->|the last answer| rt",
+  "  dhcp -->|you get 192.0.2.10| lap"
+ ],
+ "draw": {"rt": "router", "tab": "table", "sw": "switch", "lap": "computer", "cam": "camera", "dhcp": "parcel"},
+ "notes": {
+  "gate": {"text": "All traffic from outside comes through the router.", "ref": 1},
+  "rt": {"text": "It knows the IP address and needs the address of the network card.", "ref": 1},
+  "tab": {"text": "Here the router keeps the answers. A newer answer for the same IP address replaces the older one.", "ref": 1},
+  "lan": {"text": "On one local network, each address may exist only once.", "ref": 0},
+  "sw": {"text": "It carries the question to all machines.", "ref": 1},
+  "lap": {"text": "Its address comes from the DHCP server.", "ref": 2},
+  "cam": {"text": "Its address was typed in by hand. The DHCP server does not know it.", "ref": 0},
+  "dhcp": {"text": "It lends addresses from a list. It should check first whether an address is free.", "ref": 2}
+ },
+ "doors": {"rt": "tech:router", "sw": "tech:network-switch", "tab": "tech:ethernet", "lap": "diagram:how-tcp"},
+ "how": [
+  {"text": "The DHCP server lends the laptop an address. The camera already uses it, but the server does not know.", "ref": 2, "on": ["dhcp", "dhcp>lap", "lap", "cam"]},
+  {"text": "The router has a packet for this address and asks all machines: who has it?", "ref": 1, "on": ["rt", "rt>sw", "sw", "sw>lap", "sw>cam"]},
+  {"text": "Both answer. Each gives the address of its own network card.", "ref": 0, "on": ["lap", "lap>tab", "cam", "cam>tab", "tab"]},
+  {"text": "The newer answer stays in the table. All packets now go to this machine.", "ref": 1, "on": ["tab", "tab>rt", "rt"]},
+  {"text": "When the other machine speaks up, the table changes again. Connections break, and later they seem to work.", "ref": 0, "on": ["lap", "cam", "tab"]},
+  {"text": "The repair: ask before you use an address. If someone answers, take another one. Give fixed addresses only outside the list of the DHCP server.", "ref": 0, "on": ["lap", "sw", "cam", "dhcp"]}
+ ],
+ "quirks": [
+  {"text": "A machine may defend its address, but only once in 10 seconds. If the other one insists, it must give the address up. Without this rule, both would defend it forever.", "ref": 0}
+ ],
+ "see": ["net-storm", "how-dns", "how-tcp"],
+ "tech": ["ethernet", "tcp-ip"],
+ "refs": [
+  {"title": "RFC 5227: IPv4 Address Conflict Detection", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc5227", "read": "2026-12-28"},
+  {"title": "RFC 826: An Ethernet Address Resolution Protocol", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc826", "read": "2026-12-28"},
+  {"title": "RFC 2131: Dynamic Host Configuration Protocol", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc2131", "read": "2026-12-28"}
+ ]
+}

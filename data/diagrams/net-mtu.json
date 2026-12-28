@@ -1,0 +1,57 @@
+{
+ "id": "net-mtu",
+ "name": "Large packets vanish",
+ "group": "trouble",
+ "asOf": "2026-12-28",
+ "what": "The connection opens, but the page never loads. Small packets get through, and large ones disappear without a word. The cause is often a firewall that blocks the wrong messages.",
+ "text": [
+  "flowchart LR",
+  "  subgraph dc [Data center]",
+  "    srv[Web server] -->|large packets| fw[Firewall]",
+  "    fw --> r1[Router]",
+  "    bin[Thrown away]",
+  "  end",
+  "  subgraph way [The way]",
+  "    tun[Tunnel]",
+  "  end",
+  "  subgraph home [Your side]",
+  "    r2[Router] --> pc[Your computer]",
+  "  end",
+  "  r1 -->|smaller limit| tun",
+  "  tun --> r2",
+  "  r1 -.->|message: too large| fw",
+  "  fw -.-> bin"
+ ],
+ "draw": {"srv": "rack", "fw": "wall", "r1": "router", "bin": "off", "tun": "link", "r2": "router", "pc": "computer"},
+ "notes": {
+  "dc": {"text": "The side of the web site.", "ref": 0},
+  "srv": {"text": "It sends packets as large as its own network allows, and marks them \"do not fragment\".", "ref": 1},
+  "fw": {"text": "Someone told it to block all messages of the protocol ICMP.", "ref": 0},
+  "r1": {"text": "The next line takes only smaller packets. The router may not cut these, so it throws them away and reports it.", "ref": 1},
+  "bin": {"text": "Here the message ends that could have saved the connection.", "ref": 0},
+  "way": {"text": "Each line has a largest packet size, the MTU.", "ref": 1},
+  "tun": {"text": "A tunnel packs each packet into another one. So less room is left for the content.", "ref": 0},
+  "home": {"text": "Your side sees an open connection without data.", "ref": 0},
+  "r2": {"text": "It passes on what comes out of the tunnel.", "ref": 1},
+  "pc": {"text": "It waits until the connection times out.", "ref": 0}
+ },
+ "doors": {"srv": "assembly:rack", "fw": "tech:firewall", "r1": "tech:router", "r2": "tech:router", "pc": "diagram:how-tcp"},
+ "how": [
+  {"text": "The connection opens. These packets are small and pass everywhere.", "ref": 0, "on": ["srv", "srv>fw", "fw", "fw>r1", "r1", "r1>tun", "tun", "tun>r2", "r2", "r2>pc", "pc"]},
+  {"text": "The server sends the page in large packets that nobody may cut.", "ref": 1, "on": ["srv", "srv>fw", "fw", "fw>r1", "r1"]},
+  {"text": "They do not fit into the tunnel. The router throws them away and sends a message with the size that fits.", "ref": 1, "on": ["r1", "r1>tun", "r1>fw"]},
+  {"text": "The firewall throws this message away, too. The server never learns the reason.", "ref": 0, "on": ["r1>fw", "fw", "fw>bin", "bin"]},
+  {"text": "The server sends the same large packets again and again, until the connection times out.", "ref": 0, "on": ["srv", "srv>fw", "fw", "fw>r1", "r1"]},
+  {"text": "The repair: let the message \"fragmentation needed\" pass. Or let TCP find the size itself. It tries larger and smaller packets and watches which ones arrive.", "ref": 2, "on": ["fw", "r1>fw", "srv"]}
+ ],
+ "quirks": [
+  {"text": "This fault is hard to find because a ping works, and so does a command line. Only the first large packet gets stuck. Engineers call it a black hole.", "ref": 0}
+ ],
+ "see": ["how-tcp", "how-tls", "net-loop"],
+ "tech": ["firewall", "tcp-ip"],
+ "refs": [
+  {"title": "RFC 2923: TCP Problems with Path MTU Discovery", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc2923", "read": "2026-12-28"},
+  {"title": "RFC 1191: Path MTU Discovery", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc1191", "read": "2026-12-28"},
+  {"title": "RFC 4821: Packetization Layer Path MTU Discovery", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc4821", "read": "2026-12-28"}
+ ]
+}

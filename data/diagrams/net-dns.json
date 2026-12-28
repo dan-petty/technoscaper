@@ -1,0 +1,64 @@
+{
+ "id": "net-dns",
+ "name": "A name with an outdated address",
+ "group": "trouble",
+ "asOf": "2026-12-28",
+ "what": "A web site moves to a new server, and the name now points there. Some visitors see the new site. Others see an error, because their provider still remembers the old address.",
+ "text": [
+  "flowchart LR",
+  "  subgraph own [The owner]",
+  "    adm[Administrator] -->|new address| zone[DNS server of the site]",
+  "  end",
+  "  subgraph res [Providers]",
+  "    r1[Resolver A] ",
+  "    r2[Resolver B]",
+  "  end",
+  "  subgraph vis [Visitors]",
+  "    u1[Visitor A]",
+  "    u2[Visitor B]",
+  "  end",
+  "  subgraph site [Servers]",
+  "    old[Old server, off]",
+  "    new[New server]",
+  "  end",
+  "  zone -->|new address| r1",
+  "  zone -.->|not asked yet| r2",
+  "  r1 --> u1",
+  "  r2 -->|old address| u2",
+  "  u1 --> new",
+  "  u2 -->|no answer| old"
+ ],
+ "draw": {"adm": "user", "zone": "dns", "r1": "cache", "r2": "cache", "u1": "computer", "u2": "computer", "old": "off", "new": "rack"},
+ "notes": {
+  "own": {"text": "Here the change is done, and here it looks finished.", "ref": 0},
+  "adm": {"text": "This person changes one line and turns the old server off.", "ref": 0},
+  "zone": {"text": "It knows the truth. With each answer it says how long others may keep it.", "ref": 0},
+  "res": {"text": "Each provider runs its own resolver and remembers answers, to save time.", "ref": 0},
+  "r1": {"text": "It asked after the change. So it has the new address.", "ref": 0},
+  "r2": {"text": "It asked shortly before the change. It may keep the old address until its time runs out.", "ref": 0},
+  "vis": {"text": "Two people, one name, two results.", "ref": 0},
+  "u1": {"text": "This one sees the new site.", "ref": 0},
+  "u2": {"text": "This one sees an error, although nothing is broken.", "ref": 0},
+  "site": {"text": "The old address and the new one.", "ref": 0},
+  "old": {"text": "Turned off too early.", "ref": 0},
+  "new": {"text": "It works, but not everybody knows it yet.", "ref": 0}
+ },
+ "doors": {"zone": "tech:dns", "r1": "diagram:how-dns", "r2": "tech:dns", "new": "assembly:rack"},
+ "how": [
+  {"text": "The administrator enters the new address. The DNS server of the site knows it at once.", "ref": 0, "on": ["adm", "adm>zone", "zone"]},
+  {"text": "Resolver A has no answer in memory. It asks and gets the new address.", "ref": 0, "on": ["zone", "zone>r1", "r1", "r1>u1", "u1", "u1>new", "new"]},
+  {"text": "Resolver B still has the old answer. It may use it until its time to live runs out, so it does not ask.", "ref": 0, "on": ["zone>r2", "r2"]},
+  {"text": "Its visitors go to the old server, and nobody is there.", "ref": 0, "on": ["r2", "r2>u2", "u2", "u2>old", "old"]},
+  {"text": "The repair is time. When the old answer expires, resolver B asks again and gets the new address.", "ref": 0, "on": ["r2", "zone>r2", "zone"]},
+  {"text": "The better way: shorten this time before you move. Leave the old server on until the last old answer has expired.", "ref": 0, "on": ["adm", "zone", "old", "new"]}
+ ],
+ "quirks": [
+  {"text": "Resolvers also remember that a name does not exist. If you look up a new name too early, your resolver can say \"no such name\" for a while, although the name is there now.", "ref": 1}
+ ],
+ "see": ["how-dns", "cloud-cdn", "net-loop"],
+ "tech": ["dns", "cdn"],
+ "refs": [
+  {"title": "RFC 1034: Domain Names: Concepts and Facilities", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc1034", "read": "2026-12-28"},
+  {"title": "RFC 2308: Negative Caching of DNS Queries (DNS NCACHE)", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc2308", "read": "2026-12-28"}
+ ]
+}

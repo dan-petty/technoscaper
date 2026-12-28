@@ -1,0 +1,62 @@
+{
+ "id": "net-queue",
+ "name": "A queue that is too long",
+ "group": "trouble",
+ "asOf": "2026-12-28",
+ "what": "Someone at home starts a large upload, and the video call of another person breaks up. No packet is lost, but each one waits too long. This is called bufferbloat.",
+ "text": [
+  "flowchart LR",
+  "  subgraph home [Your home]",
+  "    up[Large upload]",
+  "    vid[Video call]",
+  "  end",
+  "  subgraph box [Home router]",
+  "    rt[Router] --> q[One long queue]",
+  "    fair[Fair queues]",
+  "  end",
+  "  subgraph far [Internet]",
+  "    isp[Provider]",
+  "    friend[Your friend]",
+  "  end",
+  "  up -->|many packets| rt",
+  "  vid -->|few packets| rt",
+  "  q -->|slow line| isp",
+  "  isp --> friend",
+  "  rt -.->|better| fair",
+  "  fair -.-> isp"
+ ],
+ "draw": {"up": "drive", "vid": "camera", "rt": "router", "q": "queue", "fair": "funnel", "isp": "building", "friend": "phone"},
+ "notes": {
+  "home": {"text": "The home network is fast. The line out of the house is slower.", "ref": 0},
+  "up": {"text": "It sends as fast as the network lets it.", "ref": 0},
+  "vid": {"text": "It needs little room, but each packet must arrive soon.", "ref": 1},
+  "box": {"text": "Queues form where a fast line meets a slow one.", "ref": 0},
+  "rt": {"text": "Packets come in faster than they can go out.", "ref": 0},
+  "q": {"text": "On some routers it can hold several seconds of data.", "ref": 3},
+  "fair": {"text": "Each connection has its own queue. A small one does not wait behind a large one.", "ref": 1},
+  "far": {"text": "The slow line decides how fast all goes.", "ref": 0},
+  "isp": {"text": "It receives the packets in the order of the queue.", "ref": 0},
+  "friend": {"text": "Sound and picture arrive late.", "ref": 3}
+ },
+ "doors": {"rt": "tech:router", "vid": "diagram:how-call", "up": "diagram:how-tcp"},
+ "how": [
+  {"text": "The upload fills the line. More packets arrive at the router than the line can carry.", "ref": 0, "on": ["up", "up>rt", "rt"]},
+  {"text": "The router keeps them all in one queue. A short queue is good, because it fills small gaps.", "ref": 0, "on": ["rt", "rt>q", "q"]},
+  {"text": "TCP slows down when packets get lost. But the long queue loses none, so the upload does not slow down, and the queue stays full.", "ref": 0, "on": ["up", "up>rt", "rt>q", "q"]},
+  {"text": "Each packet of the call waits behind the whole upload.", "ref": 3, "on": ["vid", "vid>rt", "rt", "rt>q", "q", "q>isp", "isp", "isp>friend", "friend"]},
+  {"text": "The rule CoDel measures how long packets wait. If the wait stays too long, it drops some packets early. The upload then slows down.", "ref": 0, "on": ["q", "rt", "up"]},
+  {"text": "With a queue for each connection, the call goes past the upload.", "ref": 1, "on": ["vid", "vid>rt", "rt", "rt>fair", "fair", "fair>isp", "isp", "friend"]}
+ ],
+ "quirks": [
+  {"text": "You can test it: send a ping without end, start a large download and watch the time. If it jumps up, your queue is too long.", "ref": 3},
+  {"text": "Already in 1984, John Nagle described the worst case. All senders repeat packets that only wait. The network is full of copies, almost nothing gets through, and it stays that way. He called it congestion collapse.", "ref": 2}
+ ],
+ "see": ["how-tcp", "how-call", "net-flood"],
+ "tech": ["router", "tcp-ip"],
+ "refs": [
+  {"title": "RFC 8289: Controlled Delay Active Queue Management", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc8289", "read": "2026-12-28"},
+  {"title": "RFC 8290: The Flow Queue CoDel Packet Scheduler and Active Queue Management Algorithm", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc8290", "read": "2026-12-28"},
+  {"title": "RFC 896: Congestion Control in IP/TCP Internetworks", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc896", "read": "2026-12-28"},
+  {"title": "Bufferbloat", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Bufferbloat", "licence": "CC BY-SA 4.0", "read": "2026-12-28"}
+ ]
+}
