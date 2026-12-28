@@ -717,13 +717,453 @@
     50,
     53
    ]
+  },
+  {
+   "id": "x10-home",
+   "group": "wired",
+   "name": "X10 home automation",
+   "generation": 4,
+   "from": 1975,
+   "to": null,
+   "family": "control",
+   "medium": "power",
+   "what": "A box by the sofa that switches lamps in the whole house, with no new wires.",
+   "how": "The controller sends short bursts at 120 kHz into the power wires of the house. It sends them at the moment when the mains voltage passes through zero, because the wire is quiet then. Each lamp module listens for its own address and switches.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Addresses in one house",
+      "value": 256,
+      "unit": "addresses"
+     },
+     {
+      "name": "Bits in each moment of zero voltage",
+      "value": 1,
+      "unit": "bit"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "X10 was simply the tenth project of Pico Electronics, a small company in Scotland.",
+     "ref": 55
+    },
+    {
+     "text": "Each command goes out twice, because a power wire is a noisy place.",
+     "ref": 55
+    },
+    {
+     "text": "A neighbor can have the same addresses and switch your lamps. A filter in the wires can keep the signals of a house inside.",
+     "ref": 55
+    }
+   ],
+   "links": {
+    "earlier": [
+     "power-line-communication"
+    ],
+    "later": [
+     "zigbee-thread",
+     "internet-of-things"
+    ],
+    "instead": [],
+    "madeOf": [
+     "transistor"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Glenrothes, Scotland",
+     "lat": 56.195,
+     "lon": -3.173,
+     "why": "Pico Electronics developed X10 here.",
+     "year": 1975
+    }
+   ],
+   "look": "A brown and beige control box with rows of buttons. Two wall plugs with round code dials hang on one power line, and a lamp shines at its end.",
+   "refs": [
+    55
+   ]
+  },
+  {
+   "id": "smart-meter",
+   "group": "computing",
+   "name": "Smart meter",
+   "generation": 4,
+   "from": 1977,
+   "to": null,
+   "family": "operations",
+   "medium": "none",
+   "what": "An electricity meter that reads itself and reports to the power company.",
+   "how": "A sensor measures how much energy the house uses. The meter stores the values and sends them in short intervals by radio, by the power line or over the phone network. The link works both ways, so the company can also send something to the meter.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Smart meters in Europe, end of 2008",
+      "value": 39000000,
+      "unit": "meters"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The idea came from the telephone. Theodore Paraskevakos had worked on the system that shows who is calling, and used it in 1972 to read sensors from far away.",
+     "ref": 56
+    },
+    {
+     "text": "His company Metretek of 1977 had no internet to use. It ran the system on a minicomputer of IBM.",
+     "ref": 56
+    }
+   ],
+   "links": {
+    "earlier": [
+     "copper-telephone-line"
+    ],
+    "later": [
+     "internet-of-things"
+    ],
+    "instead": [],
+    "madeOf": [
+     "microprocessor",
+     "minicomputer"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Huntsville, Alabama",
+     "lat": 34.73,
+     "lon": -86.586,
+     "why": "Paraskevakos developed his sensor system here in 1972.",
+     "year": 1972
+    }
+   ],
+   "look": "A round glass meter on a wall plate. A small screen shows digits where the old dials were, and an antenna sits on top.",
+   "refs": [
+    56
+   ]
+  },
+  {
+   "id": "smartwatch",
+   "group": "computing",
+   "name": "Smartwatch",
+   "generation": 4,
+   "from": 1982,
+   "to": null,
+   "family": "computer",
+   "medium": "none",
+   "what": "A small computer on the wrist.",
+   "how": "A chip, a battery and a screen fit into the case of a watch. Sensors on the back shine light into the skin or feel the current of the heart. For most tasks the watch talks to a phone by Bluetooth.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Memory of the Pulsar watch, 1982",
+      "value": 24,
+      "unit": "digits"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "A Pulsar watch of 1982 was probably the first that could store data for its owner. It kept 24 digits, enough for two or three phone numbers.",
+     "ref": 57
+    },
+    {
+     "text": "In 1998 Steve Mann built the first wristwatch that ran Linux.",
+     "ref": 57
+    },
+    {
+     "text": "The Apple Watch of 2018 was the first consumer device that could take an electrocardiogram.",
+     "ref": 58
+    }
+   ],
+   "links": {
+    "earlier": [
+     "microprocessor"
+    ],
+    "later": [],
+    "instead": [
+     "smartphone"
+    ],
+    "madeOf": [
+     "microprocessor",
+     "bluetooth",
+     "lithium-ion-battery"
+    ],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "A square watch with round corners on an upright strap. The screen shows rings and a pulse line.",
+   "refs": [
+    57,
+    58
+   ]
+  },
+  {
+   "id": "internet-of-things",
+   "group": "software",
+   "name": "Internet of things",
+   "generation": 5,
+   "from": 1999,
+   "to": null,
+   "family": "network",
+   "medium": "none",
+   "what": "Everyday things with a sensor or a motor that report and obey over a network.",
+   "how": "A small computer in the thing reads a sensor. It sends short messages by radio to a gateway, and this passes them on to a program. The program decides and sends a command back, for example to a valve or a lamp. Many things sleep most of the time so that a battery lasts for years.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Things on the internet for each person, 2003",
+      "value": 0.08,
+      "unit": "things"
+     },
+     {
+      "name": "Things on the internet for each person, 2010",
+      "value": 1.84,
+      "unit": "things"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "In 1982 sensors in a Coca-Cola machine at Carnegie Mellon University were put on the network. It is an early example of a smart device.",
+     "ref": 59
+    },
+    {
+     "text": "The name was found twice. Peter T. Lewis used it in a speech in 1985, and Kevin Ashton coined it again in 1999.",
+     "ref": 59
+    },
+    {
+     "text": "In 2016 the Mirai malware took over about 65,000 of these devices in 20 hours. Later they attacked a DNS provider together, and large web sites went down.",
+     "ref": 59
+    },
+    {
+     "text": "MQTT, a protocol that many of these things speak, was written in 1999 to watch oil pipelines.",
+     "ref": 64
+    }
+   ],
+   "links": {
+    "earlier": [
+     "tcp-ip",
+     "rfid",
+     "x10-home",
+     "smart-meter"
+    ],
+    "later": [
+     "edge-computing",
+     "smart-speaker",
+     "matter"
+    ],
+    "instead": [],
+    "madeOf": [
+     "microprocessor",
+     "lora",
+     "zigbee-thread",
+     "wifi"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Pittsburgh, Pennsylvania",
+     "lat": 40.4433,
+     "lon": -79.9436,
+     "why": "The Coca-Cola machine of 1982 stood at Carnegie Mellon University.",
+     "year": 1982
+    }
+   ],
+   "look": "A vending machine, a valve on a pipe, a lamp and a thermometer stand around one small gateway. A thin line joins each of them to it.",
+   "refs": [
+    59,
+    64
+   ]
+  },
+  {
+   "id": "edge-computing",
+   "group": "computing",
+   "name": "Edge computing",
+   "generation": 6,
+   "from": 2009,
+   "to": null,
+   "family": "operations",
+   "medium": "none",
+   "what": "Computing close to the place where the data starts, not in a data center far away.",
+   "how": "A small server stands in the shop, in the factory or at the foot of a radio mast. It answers at once what cannot wait. Only the result goes on to the cloud, so less data travels and private pictures can stay in the building.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Longest delay for augmented reality",
+      "value": 16,
+      "unit": "ms"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The idea is older than its name for servers. In the 1990s, content delivery networks put copies of web pages near their readers.",
+     "ref": 60
+    },
+    {
+     "text": "In 2009 four researchers called it a cloudlet: a data center in a box, in the best case only one wireless hop away.",
+     "ref": 61
+    },
+    {
+     "text": "What stays at the edge does not travel to the cloud, and that can protect privacy. But the data now moves between many small sites, so the security of a cloud does not simply fit.",
+     "ref": 60
+    }
+   ],
+   "links": {
+    "earlier": [
+     "cdn",
+     "public-cloud"
+    ],
+    "later": [],
+    "instead": [
+     "public-cloud"
+    ],
+    "madeOf": [
+     "containers",
+     "rack-server"
+    ],
+    "usedBy": [
+     "cellular-5g"
+    ]
+   },
+   "places": [],
+   "look": "A small cabinet at the foot of a radio mast, with its door open and two servers inside. A cloud floats far behind it on a thin line.",
+   "refs": [
+    60,
+    61
+   ]
+  },
+  {
+   "id": "smart-speaker",
+   "group": "computing",
+   "name": "Smart speaker",
+   "generation": 6,
+   "from": 2014,
+   "to": null,
+   "family": "computer",
+   "medium": "none",
+   "what": "A loudspeaker that listens for its name and then does what you say.",
+   "how": "A ring of microphones finds out where the voice comes from and removes the music that the speaker plays itself. The device waits for one word, the wake word. After it, the recording goes to a program in the cloud that turns speech into text and finds an answer.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "The Amazon Echo of 2014 was the first one in shops.",
+     "ref": 62
+    },
+    {
+     "text": "To hear its wake word, the speaker must listen all the time. That is why many people worry about their privacy.",
+     "ref": 62
+    },
+    {
+     "text": "A study of 2020 tested the speech programs of large companies. They misunderstood more words of Black people than of white people.",
+     "ref": 62
+    }
+   ],
+   "links": {
+    "earlier": [
+     "neural-network",
+     "internet-of-things"
+    ],
+    "later": [],
+    "instead": [
+     "smartphone"
+    ],
+    "madeOf": [
+     "wifi",
+     "public-cloud"
+    ],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "A dark cylinder with a ring of light on top. Seven small holes for microphones sit inside the ring, and sound holes cover the lower half.",
+   "refs": [
+    62
+   ]
+  },
+  {
+   "id": "matter",
+   "group": "software",
+   "name": "Matter",
+   "generation": 7,
+   "from": 2022,
+   "to": null,
+   "family": "control",
+   "medium": "none",
+   "what": "One language for smart home devices of all makers.",
+   "how": "Each device speaks the Internet Protocol (IP), over Wi-Fi, Ethernet or Thread. Matter says what a lamp, a lock or a thermostat must understand. A controller in the house, for example in a speaker, joins the devices and sends the commands. This also works without the cloud.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "It began in 2019 as a project of companies that usually compete, among them Amazon, Apple and Google.",
+     "ref": 63
+    },
+    {
+     "text": "Its first name was Project Connected Home over IP, or CHIP.",
+     "ref": 63
+    },
+    {
+     "text": "Matter always allows local control. A lamp must not need a server on another continent to switch on.",
+     "ref": 63
+    }
+   ],
+   "links": {
+    "earlier": [
+     "zigbee-thread",
+     "internet-of-things",
+     "x10-home"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "ipv6",
+     "wifi",
+     "zigbee-thread"
+    ],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "A lamp, a door lock and a thermostat of three different makers stand on one plate. The same three-armed sign lies between them.",
+   "refs": [
+    63
+   ]
   }
  ],
  "external": [
   "atm-cash-machine",
+  "bluetooth",
   "cable-tv-coax",
   "cdn",
+  "cellular-5g",
   "containers",
+  "copper-telephone-line",
   "distributed-database",
   "dns",
   "dram",
@@ -731,16 +1171,22 @@
   "gpu-server",
   "helium-disk",
   "infrastructure-as-code",
+  "ipv6",
   "iridium",
   "kubernetes",
   "lamp-stack",
   "large-language-model",
+  "lithium-ion-battery",
+  "lora",
   "lto-tape",
   "microprocessor",
+  "minicomputer",
   "optical-disc",
+  "power-line-communication",
   "public-cloud",
   "rack-server",
   "relational-database",
+  "rfid",
   "router",
   "serverless",
   "service-mesh",
@@ -751,8 +1197,10 @@
   "tcp-ip",
   "tensor-processor",
   "transistor",
+  "wifi",
   "winchester-disk",
-  "world-wide-web"
+  "world-wide-web",
+  "zigbee-thread"
  ],
  "refs": [
   {
@@ -1139,6 +1587,76 @@
    "url": "https://en.wikipedia.org/wiki/Xilinx",
    "year": null,
    "supports": "San Jose, California, 1985"
+  },
+  {
+   "title": "X10 (industry standard)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/X10_(industry_standard)",
+   "year": null,
+   "supports": "Pico Electronics, 1975; 120 kHz bursts at the zero crossing; 256 addresses; stores in 1978"
+  },
+  {
+   "title": "Smart meter",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Smart_meter",
+   "year": null,
+   "supports": "Paraskevakos, 1972 to 1977; two-way communication; 39 million meters in Europe in 2008"
+  },
+  {
+   "title": "Smartwatch",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Smartwatch",
+   "year": null,
+   "supports": "Pulsar of 1982 with 24 digits, Linux watch of 1998, Ruputer"
+  },
+  {
+   "title": "Apple Watch",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Apple_Watch",
+   "year": null,
+   "supports": "First consumer device that takes an electrocardiogram, 2018"
+  },
+  {
+   "title": "Internet of things",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Internet_of_things",
+   "year": null,
+   "supports": "Coca-Cola machine of 1982, Lewis in 1985, Ashton in 1999, Mirai in 2016, things and people"
+  },
+  {
+   "title": "Edge computing",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Edge_computing",
+   "year": null,
+   "supports": "Definition, content delivery networks of the 1990s, privacy, latency"
+  },
+  {
+   "title": "Cloudlet",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cloudlet",
+   "year": null,
+   "supports": "The paper of 2009, one wireless hop away, less than 16 ms for augmented reality"
+  },
+  {
+   "title": "Smart speaker",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Smart_speaker",
+   "year": null,
+   "supports": "Amazon Echo of 2014, wake word, far-field microphones, study of 2020 on errors"
+  },
+  {
+   "title": "Matter (standard)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Matter_(standard)",
+   "year": null,
+   "supports": "Project Connected Home over IP of 2019, version 1.0 of October 4, 2022, local control"
+  },
+  {
+   "title": "MQTT",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/MQTT",
+   "year": null,
+   "supports": "Written in 1999 to watch oil pipelines"
   }
  ]
 }
