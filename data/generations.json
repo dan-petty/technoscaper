@@ -1,0 +1,830 @@
+{
+ "id": "generations",
+ "asOf": "2026-12-28",
+ "families": [
+  {
+   "id": "wifi",
+   "name": "Wi-Fi",
+   "shows": [
+    "wifi",
+    "wifi-7"
+   ],
+   "what": "The number on the box came late. Only the versions from Wi-Fi 4 on have an official number, and the older ones are known by the letters of their standard.",
+   "unit": "bit/s",
+   "counts": "Highest link rate in the standard. Real speeds are much lower.",
+   "items": [
+    {
+     "name": "802.11",
+     "year": 1997,
+     "value": 2000000,
+     "new": "The first standard, at 2.4 GHz",
+     "ref": 0,
+     "tech": "wifi"
+    },
+    {
+     "name": "802.11b",
+     "year": 1999,
+     "value": 11000000,
+     "new": "More than five times faster in the same band",
+     "ref": 0
+    },
+    {
+     "name": "802.11a",
+     "year": 1999,
+     "value": 54000000,
+     "new": "Uses the 5 GHz band",
+     "ref": 0
+    },
+    {
+     "name": "802.11g",
+     "year": 2003,
+     "value": 54000000,
+     "new": "Brings that speed to 2.4 GHz",
+     "ref": 0
+    },
+    {
+     "name": "Wi-Fi 4",
+     "year": 2009,
+     "value": 600000000,
+     "new": "More than one antenna sends at the same time",
+     "ref": 1
+    },
+    {
+     "name": "Wi-Fi 5",
+     "year": 2013,
+     "value": 6933000000,
+     "new": "Works only at 5 GHz, with wider channels",
+     "ref": 0
+    },
+    {
+     "name": "Wi-Fi 6",
+     "year": 2021,
+     "value": 9608000000,
+     "new": "Its version 6E adds the 6 GHz band",
+     "ref": 0
+    },
+    {
+     "name": "Wi-Fi 7",
+     "year": 2024,
+     "value": 23059000000,
+     "new": "All three bands, 2.4, 5 and 6 GHz",
+     "ref": 0,
+     "tech": "wifi-7"
+    }
+   ]
+  },
+  {
+   "id": "bluetooth",
+   "name": "Bluetooth",
+   "shows": [
+    "bluetooth"
+   ],
+   "what": "Bluetooth did not grow by speed. Its large steps were an easier way to pair, a very small use of energy, and now the distance to the other device.",
+   "items": [
+    {
+     "name": "1.0",
+     "year": 1999,
+     "new": "The first version. Products of different makers often did not work together",
+     "ref": 2
+    },
+    {
+     "name": "2.0",
+     "year": 2004,
+     "new": "Up to 3 Mbit/s instead of 1",
+     "ref": 2
+    },
+    {
+     "name": "2.1",
+     "year": 2007,
+     "new": "Simple pairing",
+     "ref": 2
+    },
+    {
+     "name": "3.0",
+     "year": 2009,
+     "new": "Hands large files to a Wi-Fi radio, up to 24 Mbit/s",
+     "ref": 2
+    },
+    {
+     "name": "4.0",
+     "year": 2010,
+     "new": "Low Energy, for things with a small battery",
+     "ref": 2
+    },
+    {
+     "name": "5",
+     "year": 2016,
+     "new": "Low Energy with twice the speed or four times the range",
+     "ref": 2
+    },
+    {
+     "name": "6.0",
+     "year": 2024,
+     "new": "Channel sounding: devices measure how far apart they are",
+     "ref": 2
+    }
+   ]
+  },
+  {
+   "id": "ddr",
+   "name": "DDR memory",
+   "shows": [
+    "dram"
+   ],
+   "what": "Each generation needs a lower voltage and moves data faster.",
+   "unit": "B/s",
+   "counts": "Highest speed of one memory module",
+   "items": [
+    {
+     "name": "DDR",
+     "year": 1998,
+     "value": 3200000000,
+     "new": "Data moves twice in each beat of the clock. 2.5 volts",
+     "ref": 3
+    },
+    {
+     "name": "DDR2",
+     "year": 2003,
+     "value": 8500000000,
+     "new": "Fetches four bits at once instead of two. 1.8 volts",
+     "ref": 3
+    },
+    {
+     "name": "DDR3",
+     "year": 2007,
+     "value": 17000000000,
+     "new": "Doubles the bits per fetch again. 1.5 volts",
+     "ref": 3
+    },
+    {
+     "name": "DDR4",
+     "year": 2014,
+     "value": 25600000000,
+     "new": "Memory banks in groups that take turns. 1.2 volts",
+     "ref": 5
+    },
+    {
+     "name": "DDR5",
+     "year": 2020,
+     "value": 70400000000,
+     "new": "Two separate channels on one module, and chips that repair their own errors. 1.1 volts",
+     "ref": 4
+    }
+   ]
+  },
+  {
+   "id": "hbm",
+   "name": "high-bandwidth memory",
+   "shows": [
+    "high-bandwidth-memory"
+   ],
+   "what": "At first the stack got higher and each wire got faster. The newest type has twice as many data wires instead.",
+   "unit": "B/s",
+   "counts": "Highest speed of one stack in the standard or of the first products",
+   "items": [
+    {
+     "name": "HBM",
+     "year": 2013,
+     "value": 128000000000,
+     "new": "Four chips in a stack",
+     "ref": 6
+    },
+    {
+     "name": "HBM2",
+     "year": 2016,
+     "value": 307000000000,
+     "new": "Up to eight chips",
+     "ref": 6
+    },
+    {
+     "name": "HBM2E",
+     "year": 2019,
+     "value": 461000000000,
+     "new": "Up to twelve chips",
+     "ref": 6
+    },
+    {
+     "name": "HBM3",
+     "year": 2022,
+     "value": 819000000000,
+     "new": "Sixteen narrow channels instead of eight wide ones",
+     "ref": 6
+    },
+    {
+     "name": "HBM3E",
+     "year": 2023,
+     "value": 1229000000000,
+     "new": "Up to sixteen chips and 48 GB",
+     "ref": 6
+    },
+    {
+     "name": "HBM4",
+     "year": 2025,
+     "value": 2048000000000,
+     "new": "Twice as many data wires: 2,048",
+     "ref": 6
+    }
+   ]
+  },
+  {
+   "id": "lto",
+   "name": "LTO tape",
+   "shows": [
+    "lto-tape"
+   ],
+   "what": "The cartridge has kept its size since 2000, but it holds 400 times as much.",
+   "unit": "B",
+   "counts": "One cartridge, without compression",
+   "items": [
+    {
+     "name": "LTO-1",
+     "year": 2000,
+     "value": 100000000000,
+     "new": "The first cartridge, at 20 MB/s",
+     "ref": 7
+    },
+    {
+     "name": "LTO-2",
+     "year": 2003,
+     "value": 200000000000,
+     "new": "Twice the room, at 40 MB/s",
+     "ref": 7
+    },
+    {
+     "name": "LTO-3",
+     "year": 2005,
+     "value": 400000000000,
+     "new": "Tapes that can be written only once",
+     "ref": 7
+    },
+    {
+     "name": "LTO-4",
+     "year": 2007,
+     "value": 800000000000,
+     "new": "The drive encrypts the data",
+     "ref": 7
+    },
+    {
+     "name": "LTO-5",
+     "year": 2010,
+     "value": 1500000000000,
+     "new": "A tape can have two parts, so it can hold a list of its files",
+     "ref": 7
+    },
+    {
+     "name": "LTO-6",
+     "year": 2012,
+     "value": 2500000000000,
+     "new": "A better way to compress",
+     "ref": 7
+    },
+    {
+     "name": "LTO-7",
+     "year": 2015,
+     "value": 6000000000000,
+     "new": "More than twice the room, at 300 MB/s",
+     "ref": 7
+    },
+    {
+     "name": "LTO-8",
+     "year": 2017,
+     "value": 12000000000000,
+     "new": "Twice the room, at 360 MB/s",
+     "ref": 7
+    },
+    {
+     "name": "LTO-9",
+     "year": 2021,
+     "value": 18000000000000,
+     "new": "Half as much room again, at 400 MB/s",
+     "ref": 7
+    },
+    {
+     "name": "LTO-10",
+     "year": 2025,
+     "value": 30000000000000,
+     "new": "The first drive that reads no older tape. A 40 TB cartridge followed in 2026",
+     "ref": 7
+    }
+   ]
+  },
+  {
+   "id": "pcie",
+   "name": "PCI Express",
+   "shows": [
+    "nvme-ssd",
+    "gpu-server"
+   ],
+   "what": "These are the lanes between a processor and its drives and cards. The speed doubles almost every time.",
+   "unit": "B/s",
+   "counts": "Sixteen lanes, one direction",
+   "items": [
+    {
+     "name": "1.0",
+     "year": 2003,
+     "value": 4000000000,
+     "new": "Separate lanes instead of one shared bus",
+     "ref": 8
+    },
+    {
+     "name": "2.0",
+     "year": 2007,
+     "value": 8000000000,
+     "new": "Twice as fast",
+     "ref": 8
+    },
+    {
+     "name": "3.0",
+     "year": 2010,
+     "value": 15754000000,
+     "new": "A better code: 1.5% of the bits are overhead instead of 20%",
+     "ref": 8
+    },
+    {
+     "name": "4.0",
+     "year": 2017,
+     "value": 31508000000,
+     "new": "Twice as fast",
+     "ref": 8
+    },
+    {
+     "name": "5.0",
+     "year": 2019,
+     "value": 63015000000,
+     "new": "Twice as fast after only two years",
+     "ref": 8
+    },
+    {
+     "name": "6.0",
+     "year": 2022,
+     "value": 121000000000,
+     "new": "Four signal levels instead of two, and a code that repairs errors",
+     "ref": 8
+    },
+    {
+     "name": "7.0",
+     "year": 2025,
+     "value": 242000000000,
+     "new": "Twice as fast. The standard is ready, products are not",
+     "ref": 8
+    }
+   ]
+  },
+  {
+   "id": "infiniband",
+   "name": "InfiniBand",
+   "shows": [
+    "infiniband"
+   ],
+   "what": "The names count up in letters: single, double and quad data rate, and then fourteen, enhanced, high, next and extended.",
+   "unit": "bit/s",
+   "counts": "A usual link of four lanes, one direction, data only",
+   "items": [
+    {
+     "name": "SDR",
+     "year": 2001,
+     "value": 8000000000,
+     "new": "The first products",
+     "ref": 9,
+     "tech": "infiniband"
+    },
+    {
+     "name": "DDR",
+     "year": 2005,
+     "value": 16000000000,
+     "new": "Twice as fast",
+     "ref": 9
+    },
+    {
+     "name": "QDR",
+     "year": 2007,
+     "value": 32000000000,
+     "new": "Twice as fast again",
+     "ref": 9
+    },
+    {
+     "name": "FDR",
+     "year": 2011,
+     "value": 54540000000,
+     "new": "A better code with less overhead",
+     "ref": 9
+    },
+    {
+     "name": "EDR",
+     "year": 2014,
+     "value": 100000000000,
+     "new": "25 Gbit/s on each lane",
+     "ref": 9
+    },
+    {
+     "name": "HDR",
+     "year": 2018,
+     "value": 200000000000,
+     "new": "Four signal levels instead of two",
+     "ref": 9
+    },
+    {
+     "name": "NDR",
+     "year": 2022,
+     "value": 400000000000,
+     "new": "100 Gbit/s on each lane",
+     "ref": 9
+    },
+    {
+     "name": "XDR",
+     "year": 2024,
+     "value": 800000000000,
+     "new": "200 Gbit/s on each lane",
+     "ref": 9
+    }
+   ]
+  },
+  {
+   "id": "ethernet",
+   "name": "Ethernet",
+   "shows": [
+    "ethernet",
+    "twisted-pair-ethernet",
+    "fiber-ethernet"
+   ],
+   "what": "The name stayed and almost everything else changed: the shared cable, the wire, the light and the speed.",
+   "unit": "bit/s",
+   "counts": "One link or one shared cable, one direction",
+   "items": [
+    {
+     "name": "10 Mbit/s",
+     "year": 1983,
+     "value": 10000000,
+     "new": "The first IEEE standard, on thick coax cable",
+     "ref": 10,
+     "tech": "ethernet"
+    },
+    {
+     "name": "100 Mbit/s",
+     "year": 1995,
+     "value": 100000000,
+     "new": "Both ends agree on the speed by themselves",
+     "ref": 10,
+     "tech": "twisted-pair-ethernet"
+    },
+    {
+     "name": "1 Gbit/s",
+     "year": 1998,
+     "value": 1000000000,
+     "new": "First over fiber, one year later over twisted pairs",
+     "ref": 10,
+     "tech": "fiber-ethernet"
+    },
+    {
+     "name": "10 Gbit/s",
+     "year": 2002,
+     "value": 10000000000,
+     "new": "Over fiber first",
+     "ref": 10
+    },
+    {
+     "name": "100 Gbit/s",
+     "year": 2010,
+     "value": 100000000000,
+     "new": "Several lanes side by side",
+     "ref": 10
+    },
+    {
+     "name": "400 Gbit/s",
+     "year": 2017,
+     "value": 400000000000,
+     "new": "Over optical fiber",
+     "ref": 10
+    },
+    {
+     "name": "800 Gbit/s",
+     "year": 2024,
+     "value": 800000000000,
+     "new": "Lanes of 100 Gbit/s",
+     "ref": 10
+    },
+    {
+     "name": "1.6 Tbit/s",
+     "year": 2026,
+     "value": 1600000000000,
+     "new": "Lanes of 200 Gbit/s",
+     "ref": 11
+    }
+   ]
+  },
+  {
+   "id": "cellular",
+   "name": "cell phone networks",
+   "shows": [
+    "cellular-1g",
+    "cellular-2g",
+    "cellular-3g",
+    "cellular-4g",
+    "cellular-5g"
+   ],
+   "what": "A new generation comes about every ten years, and each one was made for another kind of traffic.",
+   "items": [
+    {
+     "name": "1G",
+     "year": 1979,
+     "new": "Analog voice",
+     "ref": 12,
+     "tech": "cellular-1g"
+    },
+    {
+     "name": "2G",
+     "year": 1991,
+     "new": "Digital voice and text messages",
+     "ref": 13,
+     "tech": "cellular-2g"
+    },
+    {
+     "name": "3G",
+     "year": 2001,
+     "new": "Data and video calls",
+     "ref": 14,
+     "tech": "cellular-3g"
+    },
+    {
+     "name": "4G",
+     "year": 2009,
+     "new": "Only data packets. A call is data too",
+     "ref": 15,
+     "tech": "cellular-4g"
+    },
+    {
+     "name": "5G",
+     "year": 2019,
+     "new": "Bands up to 71 GHz, besides the lower ones",
+     "ref": 16,
+     "tech": "cellular-5g"
+    }
+   ]
+  },
+  {
+   "id": "disc",
+   "name": "optical discs",
+   "shows": [
+    "optical-disc"
+   ],
+   "what": "All of them are 12 cm wide. What changed is the color of the laser: a shorter wave reads smaller marks.",
+   "unit": "B",
+   "counts": "One layer; for BDXL three layers",
+   "items": [
+    {
+     "name": "CD",
+     "year": 1982,
+     "value": 681574400,
+     "new": "Sound without wear, read with infrared light",
+     "ref": 17,
+     "tech": "optical-disc"
+    },
+    {
+     "name": "DVD",
+     "year": 1996,
+     "value": 4700000000,
+     "new": "A whole film on one disc",
+     "ref": 18
+    },
+    {
+     "name": "Blu-ray",
+     "year": 2006,
+     "value": 25000000000,
+     "new": "Film in high definition, with a violet laser",
+     "ref": 19
+    },
+    {
+     "name": "BDXL",
+     "year": 2010,
+     "value": 100000000000,
+     "new": "Three or four layers",
+     "ref": 19
+    }
+   ]
+  },
+  {
+   "id": "http",
+   "name": "HTTP",
+   "shows": [
+    "world-wide-web",
+    "quic-http3"
+   ],
+   "what": "Each version finds a new way not to wait.",
+   "items": [
+    {
+     "name": "0.9",
+     "year": 1991,
+     "new": "One method, GET, and only HTML pages. Its text has fewer than 700 words",
+     "ref": 20,
+     "tech": "world-wide-web"
+    },
+    {
+     "name": "1.0",
+     "year": 1996,
+     "new": "Headers, and POST to send something",
+     "ref": 20
+    },
+    {
+     "name": "1.1",
+     "year": 1997,
+     "new": "One connection for many requests",
+     "ref": 20
+    },
+    {
+     "name": "2",
+     "year": 2015,
+     "new": "Many requests at the same time on one connection",
+     "ref": 20
+    },
+    {
+     "name": "3",
+     "year": 2022,
+     "new": "QUIC instead of TCP",
+     "ref": 20,
+     "tech": "quic-http3"
+    }
+   ]
+  },
+  {
+   "id": "tls",
+   "name": "SSL and TLS",
+   "shows": [
+    "tls"
+   ],
+   "what": "Most versions are dead. A secure protocol has to be replaced when somebody finds a way around it.",
+   "items": [
+    {
+     "name": "SSL 2.0",
+     "year": 1995,
+     "new": "The first public version. Version 1.0 had serious flaws and never came out. Given up in 2011",
+     "ref": 21,
+     "tech": "tls"
+    },
+    {
+     "name": "SSL 3.0",
+     "year": 1996,
+     "new": "A new design. Given up in 2015, after the POODLE attack",
+     "ref": 21
+    },
+    {
+     "name": "TLS 1.0",
+     "year": 1999,
+     "new": "A small change with a new name. Given up in 2021",
+     "ref": 21
+    },
+    {
+     "name": "TLS 1.1",
+     "year": 2006,
+     "new": "Protection against a known attack. Given up in 2021",
+     "ref": 21
+    },
+    {
+     "name": "TLS 1.2",
+     "year": 2008,
+     "new": "Replaces two weak hash functions. Still in use",
+     "ref": 21
+    },
+    {
+     "name": "TLS 1.3",
+     "year": 2018,
+     "new": "A stolen server key no longer opens old recordings",
+     "ref": 21
+    }
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "title": "Template: Wi-Fi generations",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Template:Wi-Fi_generations",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Wi-Fi",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Wi-Fi",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Bluetooth",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bluetooth",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "DDR SDRAM",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/DDR_SDRAM",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "DDR5 SDRAM",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/DDR5_SDRAM",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "DDR4 SDRAM",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/DDR4_SDRAM",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "High Bandwidth Memory",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/High_Bandwidth_Memory",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Linear Tape-Open",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Linear_Tape-Open",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "PCI Express",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/PCI_Express",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "InfiniBand",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/InfiniBand",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "IEEE 802.3",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/IEEE_802.3",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "IEEE 802.3dj-2026 Std Approved!",
+   "publisher": "IEEE 802.3",
+   "url": "https://www.ieee802.org/3/B400G/email/msg02026.html",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "1G",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/1G",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "2G",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2G",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "3G",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/3G",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "4G",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/4G",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "5G",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/5G",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Compact disc",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Compact_disc",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "DVD",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/DVD",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Blu-ray",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Blu-ray",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "HTTP",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/HTTP",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Transport Layer Security",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Transport_Layer_Security",
+   "read": "2026-12-28"
+  }
+ ]
+}
