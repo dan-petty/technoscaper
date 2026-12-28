@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { fields, pieces, text, ip6, checksum, many, room, size } from './bits.js';
+import { fields, pieces, text, dump, groups, guide, reading, ip6, checksum, many, room, size } from './bits.js';
 const read = f => JSON.parse(fs.readFileSync(new URL(`../../data/${f}.json`, import.meta.url))), H = read('protocols/headers'), P = read('protocols/protocols'), A = read('protocols/addresses'), head = Object.fromEntries(H.items.map(h => [h.id, h]));
 const techs = new Set(fs.readdirSync(new URL('../../data/tech/', import.meta.url)).flatMap(f => read(`tech/${f.slice(0, -5)}`).items?.map(t => t.id) ?? read(`tech/${f.slice(0, -5)}`).technologies.map(t => t.id))), bytes = h => h.match(/../g)?.map(b => parseInt(b, 16)) ?? [], all = h => [...bytes(h.hex), ...bytes(h.rest || '')];
 const of = (id, name) => { const f = fields(head[id]).find(x => x.name === name); assert.ok(f, `${id}: ${name}`); return f; }, words = s => s.split(/\s+/).length;
@@ -31,3 +31,15 @@ test('each packet is made of known headers of their length', () => {
 });
 test('protocols: known layers and headers, and each header has a protocol', () => { const L = new Set(P.layers.map(l => l.id)); for (const d of P.items) { assert.ok(L.has(d.layer), d.id); assert.ok(!d.header || head[d.header], d.id); assert.ok(d.name.length <= 16, d.name); } const to = new Set(P.items.map(d => d.header)); assert.deepEqual(H.items.filter(h => !to.has(h.id)).map(h => h.id), []); });
 test('room for addresses', () => { const r = id => room(A.items.find(d => d.id === id).parts); assert.equal(r('ipv4'), 2 ** 32); assert.equal(r('callsign'), 17576); assert.equal(r('arpanet'), 256); assert.equal(size(A.items.find(d => d.id === 'ipv6').parts), 128); assert.equal(many(2 ** 32), '4.3 billion'); assert.equal(many(2 ** 128), '3.4 × 10³⁸'); assert.equal(many(17576), '17,576'); for (const d of A.items) for (const p of d.parts) assert.equal(!!d.open, p.of == null, d.id); });
+test('the tip reads a header as the drawing shows it', () => {
+  assert.equal(reading(head.icmp), 'Type is 0000 1000. The high pin is worth 8, so the value is 8.'); assert.equal(groups(of('vlan', 'VLAN number')), '0000 0010 1010'); assert.equal(groups(of('vlan', 'Priority')), '101');
+  for (const h of H.items) { const g = Object.fromEntries(guide(h)); assert.ok(g.Order && g.Values && !/undefined|NaN/.test(Object.values(g).join()), h.id); assert.equal(!!g.Exception, ['wifi', 'wireguard'].includes(h.id), h.id); for (const n of h.low ?? []) of(h.id, n); if (h.id !== 'wifi') assert.ok(g.Here, h.id); }
+});
+test('each header has its place in a packet, as the example packets have it', () => {
+  assert.ok(H.refs[H.order]); for (const h of H.items) { const { in: at, named, next } = h.nest; if (at.length) assert.deepEqual(at.slice(0, -1), head[at.at(-1)].nest.in, h.id); for (const t of [named, next]) assert.ok(words(t) <= 30 && /\.$/.test(t), h.id); }
+  for (const p of H.packets) p.parts.forEach(([id], i) => { const before = p.parts[i - 1]?.[0]; if (!['wireguard', 'vxlan'].includes(before)) assert.equal(before, head[id].nest.in.at(-1), `${p.id}: ${id}`); });
+});
+test('the byte viewer shows the same bytes in each form', () => {
+  const say = m => dump('0800f7f74750', m).map(r => r.map(b => b.cells.map(c => c.text).join('')).join(' ')); assert.deepEqual(say('hex'), ['08 00 f7 f7', '47 50']); assert.deepEqual(say('dec'), ['8 0 247 247', '71 80']); assert.equal(say('bin')[1], '01000111 01010000'); assert.equal(dump('4750', 'hex')[0].map(b => b.sign).join(''), 'GP');
+  for (const h of H.items) for (const m of ['bin', 'hex', 'dec']) { let at = 0; for (const c of dump(h.hex, m).flat().flatMap(b => b.cells)) { assert.equal(c.bit, at); at += c.bits; } assert.equal(at, h.hex.length * 4, h.id); }
+});

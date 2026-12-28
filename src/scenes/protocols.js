@@ -4,7 +4,7 @@ import { rowsOf } from '../core/rows.js';
 import { dots, bars, table } from '../core/plot.js';
 import { library } from '../core/tech.js';
 import { el, tag, eraOf, writer, credits } from '../core/notes.js';
-import { fields, pieces, text, many as big, room, size } from '../core/bits.js';
+import { fields, pieces, text, dump, guide, groups, many as big, room, size } from '../core/bits.js';
 const PAGES = { protocols, packets, headers, addresses }, ISO = Math.acos(1 / Math.sqrt(3));
 export async function page(app, id, first) { const data = await app.data(`protocols/${id === 'packets' ? 'headers' : id}`), lib = await library(app.data).catch(() => new Map()); return PAGES[id](app, data, lib, first); }
 
@@ -23,6 +23,28 @@ const frame = (kit, boxes, pad) => { const v = kit.framing(boxes, Math.PI / 4, I
 /** The look of a field, by its role: [accent, tone]. */
 const LOOK = { address: [1, .55], type: [2, .6], size: [0, .62], check: [3, .6], control: [0, .92], other: [0, .4] }, ROLE = { address: 'Address or number', type: 'What it is', size: 'Size or count', check: 'Check', control: 'Control', other: 'Reserved' };
 
+let reading = false; // the tip stays open from one header to the next
+/** How to read a header, and where it sits in a packet. */
+function tip(file, h, { line, door }) {
+  const d = el('details', null, { open: reading, ontoggle: () => { reading = d.open; } }), s = el('summary'), short = id => file.items.find(x => x.id === id).short, at = h.nest.in;
+  s.append(el('b', '?'), el('span', 'How to read this header')); d.append(s, list('facts', ...guide(h).map((g, i) => line('li', g, ...(i ? [] : [file.order]))), line('li', ['Place in a packet', [...at.map(short), h.short, 'its content'].join(' › ')]), line('li', ['Before it', h.nest.named], h.nest.ref), line('li', ['After it', h.nest.next])), ...at.map(id => door(`Open the ${short(id)} header`, 'links', `headers-${id}`)), door('See packets inside packets', 'links', 'packets')); return d;
+}
+let form = 'hex', viewing = null; // the byte viewer keeps its form, and whether it is open
+/** The bytes of the example as hexadecimal, binary or decimal digits. A digit and its field show each other. */
+function viewer(h, all, wide, { row, point }) {
+  const d = el('details', null, { className: 'bytes', open: viewing ?? wide }), s = el('summary'), pick = el('div', null, { className: 'forms', role: 'group', ariaLabel: 'Form of the bytes' }), grid = el('div', null, { className: 'grid' }), of = bit => all.findIndex(f => bit >= f.from && bit < f.from + f.bits); let cells = [];
+  s.append(el('b', '01'), el('span', 'The bytes of the example')); d.ontoggle = () => { viewing = d.open; };
+  const mark = i => { const f = all[i]; for (const [n, c] of cells) n.classList.toggle('on', !!f && c.bit < f.from + f.bits && c.bit + c.bits > f.from); };
+  const draw = () => {
+    cells = []; grid.className = `grid ${form}`; for (const b of pick.children) b.ariaPressed = `${b.value === form}`;
+    grid.replaceChildren(...dump(h.hex, form).flatMap((r, i) => [el('i', `${i * 4}`), ...Array.from({ length: 4 }, (_, k) => {
+      const b = r[k]; if (!b) return el('span'); const n = el('button', null, { type: 'button', ariaLabel: `Byte ${b.at}: ${b.cells.map(c => c.text).join('')}, ${all[of(b.at * 8)].name}` });
+      n.append(...b.cells.map(c => { const e = el('span', c.text); e.dataset.bit = c.bit; cells.push([e, c]); return e; })); n.onclick = e => { const x = row(of(+(e.target.dataset.bit ?? b.at * 8))); x.open = !x.open; }; return n;
+    }), el('span', form === 'bin' ? '' : r.map(b => b.sign).join(''), { className: 'signs' })]));
+  };
+  pick.append(...[['hex', 'Hexadecimal'], ['bin', 'Binary'], ['dec', 'Decimal']].map(([value, name]) => el('button', name, { type: 'button', value, onclick: () => { form = value; draw(); point(null); } })));
+  grid.onpointerover = e => point(e.target.dataset.bit == null ? null : of(+e.target.dataset.bit)); grid.onpointerleave = () => point(null); draw(); d.append(s, pick, grid); return { d, mark };
+}
 /** One header, 32 bits to a row, as in the specifications. Each bit of a real example stands as a pin: high is 1, low is 0. */
 function headers(app, file, lib, first) {
   const { kit, eng, calls, side, setArg, open } = app, { T, box, at, group, many } = kit, [id, open1] = (first || '').split('-'), h = file.items.find(x => x.id === id) || file.items.find(x => x.id === 'ipv4'), U = .5, D = 1.7, GAP = .05, HIGH = .3, FOUR = .24; /* FOUR: the space between two groups of four bits, that is, two digits of a hexadecimal number */
@@ -40,14 +62,16 @@ function headers(app, file, lib, first) {
   root.add(at(bed(kit, eng, X(short) - X(0) + .5, rows * D + .5), X(short / 2), -.1, 0));
   const pick = el('select', null, { id: 'header', onchange: () => open({ scene: 'links', arg: `headers-${pick.value}`, swap: true }) }), LAYER = { link: 'Local links', network: 'Network', transport: 'Transport', security: 'Security', application: 'Applications' };
   pick.append(...Object.entries(LAYER).map(([k, name]) => { const g = el('optgroup', null, { label: name }); g.append(...file.items.filter(x => x.layer === k).map(x => new Option(x.name, x.id, x === h, x === h))); return g; })); side.append(tag('header', 'Header'), pick);
-  const panel = el('div', null, { id: 'part-panel', className: 'parts' }), rowsL = rowsOf({ eng, calls, panel, changed: n => setArg(`headers-${h.id}${n == null ? '' : `-${n}`}`) }, all.map((f, i) => ({ n: i + 1, name: f.name, nodes: () => [nodes[i]], body: [line('p', f.means), list('facts', line('li', ['Here', `${text(f)}${f.says ? ` (${f.says})` : ''}`]), line('li', ['Size', f.bits === 1 ? '1 bit' : f.bits % 8 ? `${f.bits} bits` : `${f.bits} bits (${f.bits / 8} ${f.bits === 8 ? 'byte' : 'bytes'})`]), line('li', ['Kind', ROLE[f.role]]))] })));
+  const panel = el('div', null, { id: 'part-panel', className: 'parts' }), rowsL = rowsOf({ eng, calls, panel, changed: n => { setArg(`headers-${h.id}${n == null ? '' : `-${n}`}`); sync(); } }, all.map((f, i) => ({ n: i + 1, name: f.name, nodes: () => [nodes[i]], body: [line('p', f.means), list('facts', line('li', ['Here', `${text(f)}${f.says ? ` (${f.says})` : ''}`]), line('li', ['Size', f.bits === 1 ? '1 bit' : f.bits % 8 ? `${f.bits} bits` : `${f.bits} bits (${f.bits / 8} ${f.bits === 8 ? 'byte' : 'bytes'})`]), ...(f.bits > 1 && f.bits <= 32 ? [line('li', ['Pins', groups(f)])] : []), line('li', ['Kind', ROLE[f.role]]))] })));
   const intro = el('section', null, { className: 'trend' }), inside = file.packets.filter(p => p.parts.some(q => q[0] === h.id));
   intro.append(line('p', h.what, h.ref), list('facts', line('li', ['Example', h.example]), line('li', ['Length', h.length || `${h.hex.length / 2} bytes`]), line('li', ['Rules', h.standard]), line('li', ['Since', h.since])), list('quirks', line('li', h.quirk.text, h.quirk.ref)), ...(h.tail ? [line('p', h.tail.means)] : []));
-  const more = el('section', null, { className: 'trend' }); more.append(...inside.map(p => door(`See it in: ${p.name}`, 'links', `packets-${p.id}`)), ...about(h.tech), table('The bytes of the example', ['Byte', 'Hexadecimal'], h.hex.match(/.{1,8}/g).map((r, i) => [i * 4, r.match(/../g).join(' ')])));
-  panel.append(intro, ...rowsL.rows, more); side.append(panel); if (rowsL.rows[open1 - 1]) rowsL.rows[open1 - 1].open = true;
+  const more = el('section', null, { className: 'trend' }); more.append(...inside.map(p => door(`See it in: ${p.name}`, 'links', `packets-${p.id}`)), ...about(h.tech));
+  const bytes = viewer(h, all, eng.w > 620, { row: i => rowsL.rows[i], point: i => { rowsL.ways.point(i == null ? null : { n: i + 1 }); sync(); } }), sync = () => bytes.mark(rowsL.rows.findIndex(r => r.classList.contains('on')));
+  for (const r of rowsL.rows) for (const k of ['pointerenter', 'pointerleave']) r.querySelector('summary').addEventListener(k, () => sync());
+  panel.append(intro, tip(file, h, { line, door }), bytes.d, ...rowsL.rows, more); side.append(panel); if (rowsL.rows[open1 - 1]) rowsL.rows[open1 - 1].open = true;
   const V = (x, y, z) => new T.Vector3(x, y, z), half = rows * D / 2, f = frame(kit, [new T.Box3(V(X(0) - .9, -.1, -half - .8), V(X(short) + .3, .6, half + .3))], [.3, .3, .3]);
   return {
-    root, title: h.name, caption: 'A real example. Each row has 32 bits: a high pin is a 1, a low one is a 0.', radius: 26, ...f, ...rowsL.ways, credits: credits(file.refs.filter((_, i) => [h.ref, h.quirk.ref].includes(i))), callouts: () => [],
+    root, title: h.name, caption: 'A real example. Each row has 32 bits: a high pin is a 1, a low one is a 0. The numbers count bits from the left.', radius: 26, ...f, ...rowsL.ways, point: d => { rowsL.ways.point(d); sync(); }, credits: credits(file.refs.filter((_, i) => [h.ref, h.quirk.ref, h.nest.ref, file.order].includes(i))), callouts: () => [],
     signs: () => [...names, ...[0, 8, 16, 24, 31].filter(b => b < short).map(b => ({ text: `${b}`, bare: true, at: () => V(P(b) + U / 2, .01, -half - .72), right: V(1, 0, 0), down: V(0, 0, 1), w: 1, h: .5, big: .36 })), ...Array.from({ length: rows }, (_, r) => ({ text: `${r * 4}`, bare: true, at: () => V(X(0) - .62, .01, Z(r) + .5), right: V(1, 0, 0), down: V(0, 0, 1), w: .8, h: .5, big: .36 }))],
   };
 }
