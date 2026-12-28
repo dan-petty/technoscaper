@@ -3,7 +3,6 @@
 import { pack, packed, unpack } from '../core/pako.js';
 import { files, isSystem } from './kube.js';
 import * as T from 'three';
-import { lie } from '../core/lie.js';
 import { names } from '../parts/icons.js';
 import { all as icons } from '../parts/icons-tech.js';
 import { parse } from '../graph/parse.js';
@@ -78,7 +77,7 @@ function draw(k, g, eng, ref) {
   // A model looks along the first cable that leaves its box towards the viewer, or to where a cable comes from, or along the flow of the drawing.
   const flow = { RL: [-1, 0], TB: [0, 1], TD: [0, 1], BT: [0, -1] }[g.direction] || [1, 0], toward = (p, q) => [0, 1].map(i => Math.sign(Math.round((q[i] - p[i]) * 100))), drawn = g.edges.filter(e => e.line !== 'invisible');
   for (const n of nodes) { const out = drawn.filter(e => e.from === n.id).map(e => toward(...e.path)), from = drawn.filter(e => e.to === n.id).map(e => toward(e.path.at(-1), e.path.at(-2))); n.out = out[0] || flow; n.turn = (kind, view) => turn(kind, n.out, [...out, ...from, flow], view); }
-  const stand = view => { for (const n of nodes) { lie(n.model, false); const q = n.turn(n.kind, view); n.model.rotation.y = q * Math.PI / 2; if (n.kind === 'queue') n.model.scale.x = against(q, n.out) ? -1 : 1; if (n.kind === 'users') n.model.children.forEach((o, i) => { o.visible = i === Math.abs((n.turn('user', view) - q) % 2); }); } }; stand([1, 1]);
+  const stand = view => { for (const n of nodes) { k.lie(n.model, false); const q = n.turn(n.kind, view); n.model.rotation.y = q * Math.PI / 2; if (n.kind === 'queue') n.model.scale.x = against(q, n.out) ? -1 : 1; if (n.kind === 'users') n.model.children.forEach((o, i) => { o.visible = i === Math.abs((n.turn('user', view) - q) % 2); }); } }; stand([1, 1]);
 
   for (const a of order) a.top = topOf(a.up) + (a.loose ? 0 : SLAB) + a.lift * START; // the heights when the drawing opens: a raised box hides more
   const rims = areas.filter(a => !a.loose).flatMap(a => { const w = a.x1 - a.x0, h = a.z1 - a.z0, t = a.title ? letter(a.title, NAME) : { width: 0, height: 0 }; return [[a.x0, a.z0, w, 0], [a.x0, a.z1, w, 0], [a.x0, a.z0, 0, h], [a.x1, a.z0, 0, h], [a.word, a.z1 - .22 - t.height, t.width, t.height]].map(([x, z, w, h]) => ({ x, z, w, h })); }); // the edges and the names of the slabs: no tag moves onto them
@@ -129,7 +128,7 @@ function draw(k, g, eng, ref) {
   let bright = [], framed = [], view = [1, 1], plan = false; /** The corner that the viewer looks from. Cables take the heights that are in view from there. */ const look = az => { const v = [Math.sin(az), Math.cos(az)].map((q, i) => (Math.abs(q) < 1e-3 ? view[i] : Math.sign(q))); if (v.every((q, i) => q === view[i]) && plan === !!eng.flat) return false; view = v; plan = !!eng.flat; stand(v); return true; };
   const begin = ({ list, from }) => (from?.loose || !list.length ? from?.top ?? 0 : list[0].floor());
   const lay = t => {
-    for (const n of nodes) lie(n.model, false);
+    for (const n of nodes) k.lie(n.model, false);
     const steep = Math.tan(eng.style?.pol ?? Math.acos(UP_XZ)) / Math.SQRT2, corner = view.map(q => q * steep); // some styles look from a little lower, and then a height moves a point farther on the screen
     for (const a of order) a.top = topOf(a.up) + (a.loose ? 0 : SLAB) + a.lift * t; const tall = nodes.filter(n => n.kind !== 'junction').map(n => ({ x: n.x, z: n.z, top: topOf(n.on) })); heights(runs.map(r => ({ start: begin(r), pieces: r.list.map(s => ({ pts: s.pts, on: s.on, soon: s.soon, floor: s.floor(), by: s.tag && ((low, y) => (hidden(s.tag, low, tall, TILE, corner) && !hidden(s.tag, y, tall, TILE, corner) ? s.tag.at : null)) })) })), areas, SLAB, corner).forEach((row, i) => row.forEach((h, k) => Object.assign(runs[i].list[k], { level: h.y, low: h.low, wait: h.wait }))); for (const [i, r] of runs.entries()) for (const s of r.list) s.line = bridge(i, s); for (const [o, y] of rise) o.position.y = y();
     const paths = { fibre: [], signal: [], radio: [] }, still = [], falls = [], prints = [];
@@ -140,7 +139,7 @@ function draw(k, g, eng, ref) {
     for (const [q, w] of Object.entries(wires)) w.set(paths[q]); broken.set(still);
     if (t > .02) for (const a of areas) { const y0 = topOf(a.up) + EPS, q = [[a.x0, a.z0], [a.x1, a.z0], [a.x1, a.z1], [a.x0, a.z1]]; for (const [x, z] of q) falls.push([[x, a.top - (a.loose ? 0 : SLAB), z], [x, y0, z]]); prints.push([...q, q[0]].map(([x, z]) => [x, y0, z])); }
     if (flat) for (const n of nodes) { const y = t * .55; n.model.position.y = n.foot + y; if (t > .02 && n.kind !== 'junction') for (const [x, z] of [[-.42, -.42], [.42, -.42], [.42, .42], [-.42, .42]]) falls.push([[n.x + x, n.foot + y, n.z + z], [n.x + x, n.foot, n.z + z]]); }
-    if (plan) for (const n of nodes) if (n.kind !== 'junction') lie(n.model, true, TILE * .92); drops.set(falls); foot.set(prints); light(bright, framed);
+    if (plan) for (const n of nodes) if (n.kind !== 'junction') k.lie(n.model, true, TILE * .92); drops.set(falls); foot.set(prints); light(bright, framed);
   };
   /** Draw these cables as lit, on top of all others, and a frame around these slabs: a slab in the lit color would hide its own name and the lit cables on it. */ const light = (list, slabs = []) => { bright = list; framed = slabs; lit.set([...list.map(r => r.path).filter(Boolean), ...slabs.map(a => [[a.x0, a.z0], [a.x1, a.z0], [a.x1, a.z1], [a.x0, a.z1], [a.x0, a.z0]].map(([x, z]) => [x, a.top + EPS, z]))]); for (const w of Object.values(wires)) w.opt = list.length || slabs.length ? { hidden: .2, alpha: .45 } : { hidden: .4 }; };
   return { root, nodes, areas, runs, plates, lay, look, light, face, flat, words, cut: edges => { dead = new Set(edges); } };

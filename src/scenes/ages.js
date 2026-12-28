@@ -1,5 +1,4 @@
 // Seven generations of one job, moving a message, side by side. Each stands on its own plinth and is drawn in the technique of its time.
-import { lie } from '../core/lie.js';
 import { AGES } from '../styles/ages.js';
 import { all } from '../parts/icons-tech.js';
 import { go, AGE } from '../core/doors.js';
@@ -29,6 +28,6 @@ export default {
     const show = [own.telegraph(kit), own.valve(kit), own.reel(kit), all.computer(kit), own.pc(kit), await part('rack'), own.leo(kit)], name = ['Morse key', 'Vacuum tube', 'Tape drive', 'Video terminal', 'Tower PC', 'Server rack', 'Broadband satellite'], P = 2.15, spots = []; // one line along an axis of the drawing: time runs to the upper right, as on the page of all technologies
     AGES.forEach((a, i) => { const g = at(group(box(1.5, .22 + i * .16, 1.5, { tone: i === 4 ? .5 : .75 }), at(show[i], 0, .22 + i * .16, 0)), 0, 0, (3 - i) * P); g.children[1].scale.multiplyScalar(1.08); g.userData = { era: a.era, enter: go(AGE[i]), part: { name: name[i], note: `${a.name}, ${a.years}. Drawn as a ${a.look}.` } }; root.add(g); spots.push(g); });
     const f = kit.framing(spots.map(g => new T.Box3().setFromObject(g)), Math.PI / 4, Math.acos(1 / Math.sqrt(3)), [.5, .9, .5]);
-    return { root, plan: on => { for (const g of spots) lie(g.children[1], on, 1.3); }, title: 'Seven ages', caption: 'Seven ages of moving a message. Each is drawn in the technique of its own time. Click a machine for its story, or a name for its whole age.', radius: 13, view: { target: f.target, height: f.height, aspect: f.aspect }, callouts: () => spots.map((g, i) => ({ n: i + 1, text: AGES[i].name, sub: AGES[i].years, row: 'ages', enter: { scene: 'tech', arg: `age-${i + 1}` }, at: () => new T.Vector3(g.position.x + .75, .1, g.position.z) })) };
+    return { root, plan: on => { for (const g of spots) kit.lie(g.children[1], on, 1.3); }, title: 'Seven ages', caption: 'Seven ages of moving a message. Each is drawn in the technique of its own time. Click a machine for its story, or a name for its whole age.', radius: 13, view: { target: f.target, height: f.height, aspect: f.aspect }, callouts: () => spots.map((g, i) => ({ n: i + 1, text: AGES[i].name, sub: AGES[i].years, row: 'ages', enter: { scene: 'tech', arg: `age-${i + 1}` }, at: () => new T.Vector3(g.position.x + .75, .1, g.position.z) })) };
   },
 };

@@ -123,3 +123,11 @@ export function framing(boxes, az, pol, [side, over, under] = [0, 0, 0]) {
   for (const { min: a, max: b } of boxes) for (const x of [a.x, b.x]) for (const y of [a.y, b.y]) for (const z of [a.z, b.z]) for (const [s, v] of [[X, dot(r, x, y, z)], [Y, dot(u, x, y, z)]]) { s[0] = Math.min(s[0], v); s[1] = Math.max(s[1], v); }
   X[0] -= side; X[1] += side; Y[0] -= under; Y[1] += over; const cx = (X[0] + X[1]) / 2, cy = (Y[0] + Y[1]) / 2, height = Y[1] - Y[0]; return { target: r.map((v, i) => v * cx + u[i] * cy), height, aspect: (X[1] - X[0]) / height };
 }
+
+// From above an icon shows only its top. For that view it lies on its back in the middle of its place, with its front up.
+/** Lay an object down (on), or put it back as it stood. size: the largest side that it may have on the floor. Calling it twice changes nothing. */
+export function lie(o, on, size = Infinity) {
+  const d = o.userData; if (!!d.stood === !!on) return; if (!on) { o.position.copy(d.stood.p); o.rotation.copy(d.stood.r); o.scale.copy(d.stood.s); d.stood = null; return; }
+  d.stood = { p: o.position.clone(), r: o.rotation.clone(), s: o.scale.clone() }; const up = o.parent; o.parent = null; o.position.set(0, 0, 0); o.rotation.set(-Math.PI / 2, 0, 0); o.updateMatrixWorld(true);
+  const b = new T.Box3().setFromObject(o), s = b.getSize(new T.Vector3()), c = b.getCenter(new T.Vector3()), k = Math.min(1, size / Math.max(s.x, s.z)); o.parent = up; o.scale.multiplyScalar(k); o.position.set(d.stood.p.x - c.x * k, d.stood.p.y - b.min.y * k, d.stood.p.z - c.z * k);
+}

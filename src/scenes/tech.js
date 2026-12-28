@@ -1,7 +1,6 @@
 // All technologies. Wide: a walk through seven ages, one plinth for each technology. Deep: one technology in the middle and
 // its relations around it: before it and after it on one line, what uses it above, what it uses below, instead of it behind, and its signal path.
 import { dots, table } from '../core/plot.js';
-import { lie } from '../core/lie.js';
 import { crown } from '../core/seams.js';
 import { lift } from '../core/clear.js';
 import { library, years, plan, PX, GAP, GROUPS } from '../core/tech.js';
@@ -48,7 +47,7 @@ export default {
     /** The sign of a technology that comes apart or has a packet header: a rim in the signal color around its base. */
     const rim = era => { const w = PAD + 2 * RIM, ink = m => Object.defineProperty(m, 'userData', { value: { tone: .85, cast: false, get accent() { const s = eng.style?.ages?.[era] || eng.style; return s?.id === 'flyer' ? 1 : 4; } } }) /* 4 stands out on a dark plate, and Flat has its orange in 1 */, sq = v => [[-v, -v], [v, -v], [v, v], [-v, v]]; return at(turn(ink(extrude(sq(w / 2), .1, {}, [sq(PAD / 2)])), Math.PI / 2), 0, .05, 0); /* one piece: two pieces would show a line where they meet */ };
     /** One technology on its plinth. A technology that is still in use stands on a solid block; a retired one on a flat sheet with a dashed edge. */
-    const models_ = [], down = on => { for (const m of models_) lie(m, on, PAD * .84); }, tile = (x, k = 1, enter = true) => { const live = !x.to, h = live ? .16 : .03, g = group(box(PAD, h, PAD, { tone: live ? .85 : .6, cast: live })); let m; try { m = make[x.id]?.(kit); } catch (e) { console.error(`${x.id}: ${e.message}`); } g.add(at(m ??= box(.7, .5, .7, { tone: .7 }), 0, h, 0)); models_.push(m); if (inner(x.id)) g.add(rim(x.generation)); g.scale.setScalar(k); g.userData = { era: x.generation, tech: x, part: { name: x.name, note: note(x), ...(enter && { enter: { scene: 'tech', arg: x.id } }) } }; return g; };
+    const models_ = [], down = on => { for (const m of models_) kit.lie(m, on, PAD * .84); }, tile = (x, k = 1, enter = true) => { const live = !x.to, h = live ? .16 : .03, g = group(box(PAD, h, PAD, { tone: live ? .85 : .6, cast: live })); let m; try { m = make[x.id]?.(kit); } catch (e) { console.error(`${x.id}: ${e.message}`); } g.add(at(m ??= box(.7, .5, .7, { tone: .7 }), 0, h, 0)); models_.push(m); if (inner(x.id)) g.add(rim(x.generation)); g.scale.setScalar(k); g.userData = { era: x.generation, tech: x, part: { name: x.name, note: note(x), ...(enter && { enter: { scene: 'tech', arg: x.id } }) } }; return g; };
     /** Names fade out when they are too small to read. */
     const ink = era => ({ get color() { return inkOf(eng, era); }, get alpha() { return Math.max(0, Math.min(1, (eng.pxW * .17 - 4.5) / 1.5)); }, hidden: 0, get width() { return eng.style?.roles.letter?.width || 1.15; } });
     const edge = (cx, y, cz, wide = 0) => { const q = PAD / 2 + wide + .03; return [[-q, -q], [q, -q], [q, q], [-q, q], [-q, -q]].map(([a, b]) => [cx + a, y, cz + b]); };

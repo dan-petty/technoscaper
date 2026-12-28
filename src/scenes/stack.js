@@ -1,7 +1,6 @@
 // A company under its headquarters: one plate for each layer, from the products at the surface down to the energy.
 // Data: data/companies/<id>.json. A block area is in proportion to a published figure. No figure: a dashed outline.
 import { cut, line, table } from '../core/plot.js';
-import { lie } from '../core/lie.js';
 import { runs } from '../core/heat.js';
 import { icon } from '../parts/icons-tech.js';
 import { slab } from './place.js';
@@ -44,7 +43,7 @@ function model(kit, d, hq) {
   const top = p => { const v = p.node.position.clone().add(p.node.parent.position); v.y += .5; return v; };
   root.traverse(o => { if (o.isMesh && !o.isLinks) o.userData.cast = false; }); // area is data here: a shadow on a plate would look like a share of it
   const m = {
-    root, plates, parts, top, pin, turn: [1, -1], down(on) { for (const [o, size] of icons) lie(o, on, size); },
+    root, plates, parts, top, pin, turn: [1, -1], down(on) { for (const [o, size] of icons) kit.lie(o, on, size); },
     /** The plates go apart to the left and to the right of the picture, whatever the direction of the view. */
     follow(az) { const u = Math.SQRT2 * Math.cos(az), v = -Math.SQRT2 * Math.sin(az); if (Math.hypot(u - m.turn[0], v - m.turn[1]) < .004) return false; m.turn = [u, v]; m.explode(m.at ?? 1); return true; },
     /** Icons are thin outlines from far away; the layer that you look at gets all its detail. */
@@ -121,6 +120,7 @@ export default {
     const mark = on => { const p = chosen && m.parts.get(chosen), to = on && p && machine(p.c), about = on && p && subject(p.c); if (p) p.node.userData.part.enter = to ? { scene: 'assembly', arg: to } : lib.has(about) ? { scene: 'tech', arg: about } : undefined; }; // the first click chooses a part, the next one opens its machine, or else the page of its technology
     const choose = cid => { mark(false); chosen = m.parts.has(cid) ? cid : null; mark(true); m.wire(chosen); eng.wish = chosen && m.parts.get(chosen).node; eng.touch(); slot.replaceChildren(...(chosen ? [panel(d, m.parts.get(chosen).c, { go: open, pick: choose, live, lib, close: () => choose(null) })] : [facts])); setArg(chosen ? `${who}-${chosen}` : who); if (chosen && layer >= 0 && layer !== m.parts.get(chosen).n) focus(m.parts.get(chosen).n); refresh(); };
     const focus = n => { layer = n; m.detail(n); const v = new T.Vector3(); m.plates[n].g.getWorldPosition(v); eng.fly({ target: v.clone().setY(v.y + .4), zoom: content.view.height / 13 }, still ? 0 : 700).then(refresh); };
+    const rim = v => new T.Vector3(v.x + (v.x < 0 ? -1 : 1) * W / 2, 0, v.z + (v.z < 0 ? -1 : 1) * W / 2); // the corner on the outside, so that no line crosses a plate
     const content = {
       root: m.root, end: () => stop.abort(), title: d.name, caption: d.summary, start: 1, slides: true, radius: 40, view: { target: [0, 0, 0], height: 34, aspect: 1.05 },
       plan(on) { m.plan = on; m.down(on); }, explode(t) { m.explode(t); if (m.plan) return; const y = m.plates.at(-1).g.position.y, top = m.roof ? m.roof.position.y : 0, mid = (y + top) / 2; content.view.target = [0, mid, 0]; content.view.height = (top - y) * .82 + 11; if (eng.content === content && layer < 0) { eng.view.height = content.view.height; eng.ctl.target.set(0, mid, 0); eng.fit(); eng.place(eng.ctl.getAzimuthalAngle(), eng.ctl.getPolarAngle()); } },
@@ -129,8 +129,8 @@ export default {
       act(o) { const { part, label } = o.userData; return part ? () => choose(part.id) : label?.layer != null ? () => focus(label.layer) : undefined; }, click() { const is = !!chosen; if (is) choose(null); return is; },
       callouts() {
         if (layer >= 0) return m.plates[layer].list.map(c => ({ text: c.name, sub: c.size ? amount(c.size) : 'no size given', node: m.parts.get(c.id).node, at: () => m.top(m.parts.get(c.id)) }));
-        const list = m.plates.map((p, i) => ({ n: i + 1, text: p.name, sub: `${p.list.length} parts`, node: p.g.children[0], at: () => p.g.position.clone().add(new T.Vector3(i % 2 ? W / 2 : -W / 2, 0, i % 2 ? -W / 2 : W / 2)) }));
-        if (m.roof) list.unshift({ n: 0, text: d.hq.name, sub: d.hq.city, ring: true, enter: { scene: 'section', arg: `hq-${d.id}` }, at: () => m.pin.children[1].getWorldPosition(new T.Vector3()) });
+        const list = m.plates.map((p, i) => ({ n: i + 1, text: p.name, sub: `${p.list.length} parts`, node: p.g.children[0], at: () => (m.plan ? rim(p.g.position) : p.g.position.clone().add(new T.Vector3(i % 2 ? W / 2 : -W / 2, 0, i % 2 ? -W / 2 : W / 2))) }));
+        if (m.roof) list.unshift({ n: 0, text: d.hq.name, sub: d.hq.city, ring: true, enter: { scene: 'section', arg: `hq-${d.id}` }, at: () => (m.plan ? rim(m.roof.position) : m.pin.children[1].getWorldPosition(new T.Vector3())) });
         if (chosen) { list.length = 0; const s = new Set([chosen, ...(m.parts.get(chosen).c.links || []).map(l => l.to), ...d.components.filter(o => o.links?.some(l => l.to === chosen)).map(o => o.id)]); for (const x of s) if (m.parts.has(x)) list.push({ text: m.parts.get(x).c.name, node: m.parts.get(x).node, at: () => m.top(m.parts.get(x)) }); }
         return list;
       },
