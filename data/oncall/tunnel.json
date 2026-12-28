@@ -1,0 +1,51 @@
+{
+ "id": "tunnel",
+ "name": "Small things work, large pages hang",
+ "at": "09:05",
+ "alert": "The office can log in to the wiki in the cloud, but its pages never finish loading.",
+ "graph": {"name": "Pages that finish", "unit": "%", "values": [100, 100, 99, 100, 100, 100, 100, 3, 2, 4, 2, 3, 2, 3, 2, 2], "span": "the last 4 hours"},
+ "what": "An office and a cloud network, joined by a tunnel through the internet. A new firewall protects the servers since this morning.",
+ "text": [
+  "flowchart LR",
+  "  subgraph cloud [Cloud network]",
+  "    srv[Wiki server]",
+  "    fw[Firewall]",
+  "    cr[Cloud router]",
+  "  end",
+  "  subgraph net [Internet]",
+  "    tun[Tunnel]",
+  "  end",
+  "  subgraph office [Office]",
+  "    or[Office router]",
+  "    pc[Your computer]",
+  "    dns[DNS server]",
+  "  end",
+  "  srv --> fw",
+  "  fw --> cr",
+  "  cr --> tun",
+  "  tun --> or",
+  "  or --> pc",
+  "  pc --> dns"
+ ],
+ "plan": {"direction": "TB", "main": ["office"], "near": 1, "of": "6d9df817"},
+ "draw": {"srv": "server", "fw": "wall", "cr": "router", "tun": "lock", "pc": "computer", "dns": "dns", "or": "router"},
+ "checks": {
+  "pc": {"tool": "ping and curl", "out": ["ping wiki.example.com: 0% loss, 21 ms", "curl: connected, request sent", "      0 bytes received in 60 s"], "says": "The way is open. Small packets come back, the page does not.", "min": 2, "odd": true},
+  "dns": {"tool": "dig +short wiki.example.com", "out": ["198.51.100.20"], "says": "The right address, at once.", "min": 2},
+  "or": {"tool": "state of the office router", "out": ["line: up, load 6%", "errors: 0"], "says": "Plenty of room on the line.", "min": 3},
+  "tun": {"tool": "ip link show tunnel", "out": ["state UP  mtu 1400", "errors 0  dropped 0"], "says": "The tunnel is up. Its packets must be a little smaller than usual, because it adds its own header. That is normal.", "min": 3},
+  "cr": {"tool": "counters of the cloud router", "out": ["too large for the tunnel: 4812", "sent \"fragmentation needed, 1400\"", "     to 198.51.100.20: 4812"], "says": "It throws large packets away, and says so to the sender each time.", "min": 4, "odd": true},
+  "fw": {"tool": "rules and counters", "out": ["accept  tcp port 443          91204", "accept  icmp echo-request       310", "drop    icmp, all other        4812"], "says": "It lets the web and ping pass, and drops all other messages of the network.", "min": 4, "odd": true},
+  "srv": {"tool": "ss -ti", "out": ["mss 1460  retrans 14", "sends the same packet again and again"], "says": "It repeats its large packets and gets no answer. Nobody told it why.", "min": 3, "odd": true}
+ },
+ "cause": "fw",
+ "near": {"cr": "The router does its duty: it throws the large packet away and tells the sender. Does the message arrive?", "tun": "A smaller limit in a tunnel is normal. The sender only has to know about it.", "srv": "The server sends too much, but only because it does not know better. What should have told it?"},
+ "fixes": [
+  {"text": "Rent a faster line for the tunnel", "says": "The packets are still too large, only faster."},
+  {"text": "Let the message \"fragmentation needed\" pass", "says": "The next message reaches the server. It sends smaller packets, and the page is there.", "ok": true},
+  {"text": "Turn the firewall off", "says": "The page loads. So does everything else, for everybody. It was only one message that was missing."}
+ ],
+ "after": {"text": "A server learns the largest packet of a way by trying, and from the error messages of the routers. Without the messages, its packets vanish without a word. The name for this is a black hole.", "ref": 4},
+ "lesson": {"text": "Do not block all ICMP. Small packets pass and large ones hang: think of the packet size first.", "ref": 4},
+ "doors": [["Large packets vanish", "diagram:net-mtu"], ["The IPv4 header, bit by bit", "links:headers-ipv4"]]
+}

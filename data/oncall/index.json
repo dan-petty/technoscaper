@@ -1,0 +1,136 @@
+{
+ "id": "oncall",
+ "title": "On call",
+ "asOf": "2026-12-28",
+ "cases": [
+  {
+   "id": "certificate",
+   "name": "Every second visitor sees a warning",
+   "at": "02:10",
+   "alert": "Failed connections to the shop: 50%. It began at 02:00 sharp."
+  },
+  {
+   "id": "endpoints",
+   "name": "The shop is up, and nobody can enter",
+   "at": "16:42",
+   "alert": "Every page of the shop answers 503. Release 14 went out at 16:40."
+  },
+  {
+   "id": "tunnel",
+   "name": "Small things work, large pages hang",
+   "at": "09:05",
+   "alert": "The office can log in to the wiki in the cloud, but its pages never finish loading."
+  },
+  {
+   "id": "address",
+   "name": "A laptop that comes and goes",
+   "at": "11:20",
+   "alert": "One laptop loses its connection every few minutes. The others in the room are fine."
+  },
+  {
+   "id": "storm",
+   "name": "The whole office stands still",
+   "at": "13:31",
+   "alert": "No machine in the office reaches any other. All lamps of the switches blink like mad."
+  },
+  {
+   "id": "disk",
+   "name": "The disk is full by morning",
+   "at": "21:15",
+   "alert": "Disk of the database: 96% full, and growing by 3 GB an hour. The shop still works."
+  },
+  {
+   "id": "clock",
+   "name": "The right password is refused",
+   "at": "08:03",
+   "alert": "Nobody can open the shared files. The login itself works, and so does the mail."
+  },
+  {
+   "id": "prefix",
+   "name": "Gone for half of the world",
+   "at": "18:50",
+   "alert": "Visits from Asia are at zero, and falling elsewhere. All your own machines are green."
+  }
+ ],
+ "refs": [
+  {
+   "title": "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc8446",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Certbot User Guide",
+   "publisher": "Certbot",
+   "url": "https://eff-certbot.readthedocs.io/en/stable/using.html",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Controlling nginx",
+   "publisher": "nginx",
+   "url": "https://nginx.org/en/docs/control.html",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Debug Services",
+   "publisher": "Kubernetes",
+   "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "RFC 2923: TCP Problems with Path MTU Discovery",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc2923",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "RFC 5227: IPv4 Address Conflict Detection",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc5227",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "RFC 2131: Dynamic Host Configuration Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc2131",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Switching loop",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Switching_loop",
+   "read": "2026-12-28",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Log-Shipping Standby Servers",
+   "publisher": "PostgreSQL",
+   "url": "https://www.postgresql.org/docs/current/warm-standby.html",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Monitoring Disk Usage",
+   "publisher": "PostgreSQL",
+   "url": "https://www.postgresql.org/docs/current/diskusage.html",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "RFC 4120: The Kerberos Network Authentication Service (V5)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc4120",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "chronyc: command-line interface for chrony daemon",
+   "publisher": "chrony",
+   "url": "https://chrony-project.org/doc/4.6/chronyc.html",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "YouTube Hijacking: A RIPE NCC RIS case study",
+   "publisher": "RIPE NCC",
+   "url": "https://www.ripe.net/about-us/news/youtube-hijacking-a-ripe-ncc-ris-case-study/",
+   "read": "2026-12-28"
+  }
+ ]
+}

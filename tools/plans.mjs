@@ -16,7 +16,7 @@ async function work(ids, dir) {
 }
 const FILES = ['src/graph/layout.js', 'src/graph/letters.js'], name = url => (url.includes('elkjs') ? 'elk.mjs' : url.split('/').pop().replace(/\.js$/, '.mjs'));
 async function main(names) {
-  const ids = read('index').diagrams.map(d => d.id), todo = names[0] === 'all' ? ids : names.length ? names : ids.filter(id => { const { plan, text } = read(id); return plan?.of !== stamp(text); }); if (!todo.length) return console.log('All plans are up to date.');
+  const ids = [...read('index').diagrams.map(d => d.id), ...read('../oncall/index').cases.map(c => `../oncall/${c.id}`)] /* also the drawings of the on-call game */, todo = names[0] === 'all' ? ids : names.length ? names : ids.filter(id => { const { plan, text } = read(id); return plan?.of !== stamp(text); }); if (!todo.length) return console.log('All plans are up to date.');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'plans-'));
   try {
     for (const url of FILES.flatMap(f => [...fs.readFileSync(path.join(root, '..', '..', f), 'utf8').matchAll(/from '(https:[^']+)'/g)].map(m => m[1]))) { const r = await fetch(url.replace(/\/\+esm$/, '')); if (!r.ok) throw new Error(`${url}: ${r.status}`); const elk = name(url) === 'elk.mjs'; fs.writeFileSync(path.join(dir, elk ? 'elk.cjs' : name(url)), await r.text()); if (elk) fs.writeFileSync(path.join(dir, 'elk.mjs'), "import { createRequire } from 'node:module'; const E = createRequire(import.meta.url)('./elk.cjs'); export default E.default || E;\n"); }

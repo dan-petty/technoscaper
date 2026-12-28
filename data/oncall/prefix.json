@@ -1,0 +1,53 @@
+{
+ "id": "prefix",
+ "name": "Gone for half of the world",
+ "at": "18:50",
+ "alert": "Visits from Asia are at zero, and falling elsewhere. All your own machines are green.",
+ "graph": {"name": "Visits, against a normal day", "unit": "%", "values": [100, 101, 99, 100, 100, 98, 100, 99, 100, 71, 52, 46, 41, 38, 36, 35], "span": "the last 6 minutes"},
+ "what": "Your network has its own block of addresses. Two providers tell the rest of the internet the way to it.",
+ "text": [
+  "flowchart LR",
+  "  subgraph you [Your network]",
+  "    web[Web servers]",
+  "    br[Border router]",
+  "  end",
+  "  subgraph prov [Providers]",
+  "    p1[Provider 1]",
+  "    p2[Provider 2]",
+  "  end",
+  "  subgraph world [Visitors]",
+  "    ua[Visitors in Europe]",
+  "    ub[Visitors in Asia]",
+  "  end",
+  "  subgraph other [Elsewhere]",
+  "    x[Unknown network]",
+  "  end",
+  "  web --> br",
+  "  br --> p1",
+  "  br --> p2",
+  "  p1 --> ua",
+  "  p2 --> ub",
+  "  x --> p2"
+ ],
+ "plan": {"direction": "LR", "main": ["you", "prov", "world"], "near": 0, "of": "604894ec"},
+ "draw": {"web": "rack", "br": "router", "p1": "cloud", "p2": "cloud", "ua": "users", "ub": "users", "x": "globe"},
+ "checks": {
+  "web": {"tool": "state of the web servers", "out": ["CPU 9%, errors 0", "requests: 35% of a normal day"], "says": "Healthy, and rather bored.", "min": 3},
+  "br": {"tool": "show bgp summary", "out": ["provider 1: up for 94 days", "provider 2: up for 61 days", "you announce: 198.18.4.0/22"], "says": "You tell the world your block of 1024 addresses, as always.", "min": 3},
+  "p1": {"tool": "its public route viewer", "out": ["198.18.4.0/22  from AS64500 (you)"], "says": "It knows one way to you, and it is the right one.", "min": 4},
+  "p2": {"tool": "its public route viewer", "out": ["198.18.4.0/22  from AS64500 (you)", "198.18.5.0/24  from AS64511"], "says": "It knows a second way, for a quarter of your block.", "min": 4, "odd": true},
+  "ua": {"tool": "traceroute from Europe", "out": ["... provider 1, border router, 198.18.5.20"], "says": "They reach you.", "min": 2},
+  "ub": {"tool": "traceroute from Asia", "out": ["... provider 2, AS64511, * * *"], "says": "They reach somebody else, and nobody answers there.", "min": 2, "odd": true},
+  "x": {"tool": "who is AS64511?", "out": ["a provider in another country", "announces 198.18.5.0/24 since 18:47"], "says": "It tells the world that a part of your addresses is there.", "min": 4, "odd": true}
+ },
+ "cause": "x",
+ "near": {"p2": "Provider 2 believes what it hears, and passes it on. Who says it first?", "br": "Your router says the truth. But somebody else says something more exact."},
+ "fixes": [
+  {"text": "Announce 198.18.5.0/24 yourself, and call its provider", "says": "Your exact route brings a part of the visitors back at once. Then the provider of the other network drops the wrong one.", "ok": true},
+  {"text": "Start your border router again", "says": "For minutes nobody at all finds you. Then all is as before."},
+  {"text": "Move the web site to a larger server", "says": "The visitors do not even reach the small one."}
+ ],
+ "after": {"text": "In BGP the more exact route wins: 256 addresses beat 1024. This happened to YouTube on February 24, 2008. Pakistan Telecom announced a part of its block, and visitors from everywhere went there.", "ref": 12},
+ "lesson": {"text": "YouTube answered after 80 minutes with exact routes of its own. The wrong routes ended after 2 hours and 14 minutes, when the provider of the other network withdrew them.", "ref": 12},
+ "doors": [["How networks find a route", "diagram:how-bgp"], ["AS 7007", "links:failures-as7007"], ["Route changes, live", "links:live-routes"]]
+}

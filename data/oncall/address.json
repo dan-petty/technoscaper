@@ -1,0 +1,52 @@
+{
+ "id": "address",
+ "name": "A laptop that comes and goes",
+ "at": "11:20",
+ "alert": "One laptop loses its connection every few minutes. The others in the room are fine.",
+ "graph": {"name": "Lost packets", "unit": "%", "values": [0, 0, 0, 100, 100, 0, 0, 100, 100, 100, 0, 0, 100, 0, 0, 100], "span": "the last 30 minutes"},
+ "what": "A small office network. The router lends out the way to the internet, and a DHCP server gives each machine its address.",
+ "text": [
+  "flowchart LR",
+  "  subgraph out [Internet]",
+  "    web[Web sites]",
+  "  end",
+  "  subgraph gate [Cabinet]",
+  "    rt[Router]",
+  "    dhcp[DHCP server]",
+  "    sw[Switch]",
+  "  end",
+  "  subgraph room [Office]",
+  "    lap[Laptop]",
+  "    pc[Computer]",
+  "    cam[New camera]",
+  "  end",
+  "  web --> rt",
+  "  rt --> sw",
+  "  dhcp --> sw",
+  "  sw --> lap",
+  "  sw --> pc",
+  "  sw --> cam"
+ ],
+ "plan": {"direction": "TB", "main": ["gate", "room"], "near": 0, "late": true, "of": "3cbc768d"},
+ "draw": {"web": "globe", "rt": "router", "dhcp": "server", "sw": "switch", "lap": "computer", "pc": "computer", "cam": "camera"},
+ "checks": {
+  "web": {"tool": "ping from another network", "out": ["0% loss"], "says": "The internet is fine.", "min": 2},
+  "rt": {"tool": "ip neigh show 192.0.2.10, twice", "out": ["11:20  lladdr 02:00:00:00:00:0a", "11:23  lladdr 02:00:00:00:00:7c"], "says": "Three minutes later, the same address belongs to another network card.", "min": 4, "odd": true},
+  "dhcp": {"tool": "list of the lent addresses", "out": ["range: 192.0.2.10 to 192.0.2.99", "192.0.2.10  02:00:00:00:00:0a  laptop", "192.0.2.11  02:00:00:00:00:0b  computer"], "says": "Two machines asked for an address, and two got one.", "min": 3},
+  "sw": {"tool": "state of the ports", "out": ["port 1 up, errors 0", "port 2 up, errors 0", "port 3 up, errors 0  (since yesterday)"], "says": "Three machines, three good cables.", "min": 3},
+  "lap": {"tool": "ip addr; ping 192.0.2.1", "out": ["inet 192.0.2.10/24", "link/ether 02:00:00:00:00:0a", "42% packet loss"], "says": "It has an address and a good signal. For minutes at a time, no answer arrives.", "min": 2, "odd": true},
+  "pc": {"tool": "ip addr; ping 192.0.2.1", "out": ["inet 192.0.2.11/24", "0% packet loss"], "says": "No problem at all, on the same switch.", "min": 2},
+  "cam": {"tool": "settings page of the camera", "out": ["address: fixed, 192.0.2.10", "link/ether 02:00:00:00:00:7c"], "says": "Somebody typed this address by hand yesterday.", "min": 3, "odd": true}
+ },
+ "cause": "cam",
+ "near": {"rt": "The router believes the last answer that it hears. Who else answers for this address?", "dhcp": "The server did its job: it lends each address once. But not every machine asked it.", "lap": "The laptop uses the address that it was given. Somebody else uses it too."},
+ "fixes": [
+  {"text": "Give the camera an address outside the range", "says": "The laptop keeps 192.0.2.10, the camera gets 192.0.2.200. The losses stop.", "ok": true},
+  {"text": "Start the router again", "says": "Its table is empty for a moment. Then both machines answer again."},
+  {"text": "Give the laptop a new cable", "says": "A fine new cable, and the same trouble."}
+ ],
+ "after": {"text": "Two machines used one address. The router sent all packets for it to the one that had answered last, so the laptop and the camera took turns.", "ref": 5},
+ "lesson": {"text": "Give fixed addresses only outside the range of the DHCP server. A machine should ask if an address is in use before it takes it.", "ref": 5},
+ "more": {"text": "The DHCP server should test an address before it lends it, for example with a ping. But it cannot see a machine that takes the address later.", "ref": 6},
+ "doors": [["Two machines with one address", "diagram:net-address"], ["The ARP header, bit by bit", "links:headers-arp"]]
+}
