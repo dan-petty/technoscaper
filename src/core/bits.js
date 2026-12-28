@@ -53,3 +53,8 @@ export function guide(h) {
     ...(it ? [['Here', it]] : []), ...(low.length ? [['Exception', `${and} ${low.length > 1 ? 'send their' : 'sends its'} smallest byte first. Turn the order of the bytes around, but not the bits in a byte.`]] : []),
   ];
 }
+/** The example in rows of four bytes for a viewer: each byte as cells of 1, 4 or 8 bits. mode: bin, hex or dec. */
+export function dump(hex, mode) {
+  const size = { bin: 1, hex: 4, dec: 8 }[mode], bytes = hex.match(/../g).map((x, i) => { const v = parseInt(x, 16), b = v.toString(2).padStart(8, '0'); return { at: i, sign: v > 32 && v < 127 ? String.fromCharCode(v) : '·', cells: Array.from({ length: 8 / size }, (_, k) => ({ bit: i * 8 + k * size, bits: size, text: mode === 'dec' ? `${v}` : parseInt(b.slice(k * size, (k + 1) * size), 2).toString(16) })) }; });
+  return Array.from({ length: Math.ceil(bytes.length / 4) }, (_, r) => bytes.slice(r * 4, r * 4 + 4));
+}
