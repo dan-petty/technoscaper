@@ -22,9 +22,9 @@ export function line({ from: a, to: z, lines, year, say, go, short }) {
 export const country = (file, code, year, more) => line({ from: file.years[0], to: file.years.at(-1), year, lines: [{ runs: runs(file, code) }, ...(file.world ? [{ look: 'world', runs: runs({ years: file.years, values: { W: file.world } }, 'W') }] : [])], ...more });
 
 /** Things that cannot be joined by a line, each one a dot at its year; each line of the grid is a thousand times the one below it. items: [{ id, name, year, value }], one: the id of the marked dot. go: a click on a dot. Returns the chart and the line of text under it. */
-export function dots({ items, one, go, short, marks }) {
+export function dots({ items, one, go, short, marks, what = 'speeds' }) {
   const W = 320, H = 150, L = 6, R = 314, Y0 = 126, Y1 = 10, g = Math.log10, [a, z] = [Math.min, Math.max].map(m => m(...items.map(i => i.year))), lo = Math.floor(g(Math.min(...items.map(i => i.value)))), hi = Math.ceil(g(Math.max(...items.map(i => i.value)))), x = y => L + (y - a) / (z - a || 1) * (R - L), y = v => Y0 - (g(v) - lo) / (hi - lo || 1) * (Y0 - Y1);
-  const [svg, add] = sheet(W, H, `${items.length} speeds from ${a} to ${z}, from ${short(10 ** lo)} to ${short(10 ** hi)}`, 'line-chart dots'), out = el('p', null, { className: 'when read' }), mine = items.find(i => i.id === one);
+  const [svg, add] = sheet(W, H, `${items.length} ${what} from ${a} to ${z}, from ${short(10 ** lo)} to ${short(10 ** hi)}`, 'line-chart dots'), out = el('p', null, { className: 'when read' }), mine = items.find(i => i.id === one);
   for (const m of marks) if (g(m) >= lo && g(m) <= hi) { add('line', { class: 'grid', x1: L, x2: R, y1: y(m), y2: y(m) }); add('text', { x: L, y: y(m) - 3 }, short(m)); }
   add('line', { class: 'base', x1: L, x2: R, y1: Y0, y2: Y0 }); add('text', { x: L, y: H - 8 }, a); add('text', { x: R, y: H - 8, 'text-anchor': 'end' }, z); for (const i of items) if (i !== mine) add('circle', { class: 'dot', cx: x(i.year), cy: y(i.value), r: 3 });
   const at = add('circle', { class: 'at', r: 5 }), near = e => { const b = svg.getBoundingClientRect(), u = (e.clientX - b.left) / b.width * W, v = (e.clientY - b.top) / b.height * H, far = i => (x(i.year) - u) ** 2 + (y(i.value) - v) ** 2; return items.reduce((p, q) => (far(q) < far(p) ? q : p)); };

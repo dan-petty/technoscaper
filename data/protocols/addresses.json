@@ -1,0 +1,566 @@
+{
+ "id": "addresses",
+ "title": "Addresses over time",
+ "asOf": "2026-12-28",
+ "items": [
+  {
+   "id": "telephone",
+   "name": "First telephone numbers",
+   "short": "Telephone 1879",
+   "tech": "manual-switchboard",
+   "since": 1879,
+   "who": "A line of one exchange",
+   "example": "214",
+   "parts": [
+    {
+     "text": "214",
+     "name": "Line",
+     "of": 10,
+     "n": 3
+    }
+   ],
+   "what": "Before 1879 a caller asked the operator for a name. Lowell, Massachusetts, was the first town that gave its telephones numbers.",
+   "note": "Three digits were enough for the 200 subscribers.",
+   "ref": 0,
+   "quirk": {
+    "text": "The reason was an illness. A doctor feared that measles would stop all four operators, and that new ones could not learn 200 names.",
+    "ref": 0
+   }
+  },
+  {
+   "id": "telegraph",
+   "name": "Telegraph office code",
+   "short": "Telegraph code",
+   "tech": "electric-telegraph",
+   "since": 1905,
+   "who": "A telegraph office on one line",
+   "example": "TS",
+   "parts": [
+    {
+     "text": "TS",
+     "name": "Office",
+     "of": 26,
+     "n": 2
+    }
+   ],
+   "what": "Many offices shared one wire and heard every message. The sender tapped the code letters of an office, and only that one answered.",
+   "note": "Offices used such codes before this card. Two letters are the example here.",
+   "ref": 1,
+   "quirk": {
+    "text": "The rule card of 1905 lets a clerk send the code three times and no more. Then come the letters of the calling office.",
+    "ref": 1
+   }
+  },
+  {
+   "id": "callsign",
+   "name": "Radio call sign",
+   "short": "Call sign",
+   "tech": "spark-gap-telegraphy",
+   "since": 1912,
+   "who": "A ship or a coast station",
+   "example": "ABC",
+   "parts": [
+    {
+     "text": "ABC",
+     "name": "Station",
+     "of": 26,
+     "n": 3
+    }
+   ],
+   "what": "Everybody hears a radio. So each station needs a name that no other station in the world has.",
+   "ref": 2,
+   "quirk": {
+    "text": "The convention of London came less than three months after the Titanic sank. It asks for groups of three letters, all different.",
+    "ref": 2
+   }
+  },
+  {
+   "id": "nanp",
+   "name": "Area codes",
+   "short": "Area codes",
+   "tech": "step-by-step-exchange",
+   "since": 1947,
+   "who": "A telephone in North America",
+   "example": "212 555 0123",
+   "parts": [
+    {
+     "text": "212",
+     "name": "Area",
+     "of": 10,
+     "n": 3
+    },
+    {
+     "text": "555",
+     "name": "Exchange",
+     "of": 10,
+     "n": 3
+    },
+    {
+     "text": "0123",
+     "name": "Line",
+     "of": 10,
+     "n": 4
+    }
+   ],
+   "what": "With an area code, an operator could dial a telephone in a distant city directly. Later the callers did it themselves.",
+   "note": "Not all of these numbers are allowed.",
+   "ref": 3,
+   "quirk": {
+    "text": "On the dial, a 1 was quick and a 0 was slow. New York got 212, one of the fastest codes.",
+    "ref": 3
+   }
+  },
+  {
+   "id": "zip",
+   "name": "ZIP code",
+   "short": "ZIP code",
+   "since": 1963,
+   "who": "A post office",
+   "example": "12345",
+   "parts": [
+    {
+     "text": "1",
+     "name": "Region",
+     "of": 10,
+     "n": 1
+    },
+    {
+     "text": "23",
+     "name": "Area",
+     "of": 10,
+     "n": 2
+    },
+    {
+     "text": "45",
+     "name": "Post office",
+     "of": 10,
+     "n": 2
+    }
+   ],
+   "what": "A number that a sorting clerk, and later a machine, can read without knowing the town.",
+   "ref": 4,
+   "quirk": {
+    "text": "The first digit goes from 0 in the east to 9 in the west. Since 1983 four more digits can name a street.",
+    "ref": 4
+   }
+  },
+  {
+   "id": "arpanet",
+   "name": "ARPANET host number",
+   "short": "ARPANET",
+   "tech": "arpanet",
+   "since": 1971,
+   "who": "A computer on the ARPANET",
+   "example": "65",
+   "parts": [
+    {
+     "text": "01",
+     "name": "Host",
+     "of": 2,
+     "n": 2
+    },
+    {
+     "text": "000001",
+     "name": "IMP",
+     "of": 2,
+     "n": 6
+    }
+   ],
+   "what": "Two bits for the computer and six for the packet switch (IMP) that it was connected to. This is the UCLA36 machine in the list of 1971.",
+   "ref": 5,
+   "quirk": {
+    "text": "The network was full at 63 switches with four computers each. A plan of 1975 made the address three times as long.",
+    "ref": 6
+   }
+  },
+  {
+   "id": "email",
+   "name": "E-mail address",
+   "short": "E-mail",
+   "tech": "smtp-email",
+   "since": 1971,
+   "who": "A person",
+   "example": "ann@example.com",
+   "open": true,
+   "parts": [
+    {
+     "text": "ann",
+     "name": "Person"
+    },
+    {
+     "text": "@",
+     "name": " at"
+    },
+    {
+     "text": "example.com",
+     "name": "Place of the mailbox"
+    }
+   ],
+   "what": "The first address for a person and not for a machine. Ray Tomlinson used the @ sign to part the person from the computer.",
+   "ref": 7,
+   "quirk": {
+    "text": "He took the @ because it was on the keyboard and in no name. It already meant \"at\".",
+    "ref": 7
+   }
+  },
+  {
+   "id": "x121",
+   "name": "X.25 data number",
+   "short": "X.25 number",
+   "tech": "x25",
+   "since": 1978,
+   "who": "A computer on a public data network",
+   "example": "3106 0012345678",
+   "parts": [
+    {
+     "text": "310",
+     "name": "Country",
+     "of": 10,
+     "n": 3
+    },
+    {
+     "text": "6",
+     "name": "Net",
+     "of": 10,
+     "n": 1
+    },
+    {
+     "text": "0012345678",
+     "name": "Computer",
+     "of": 10,
+     "n": 10
+    }
+   ],
+   "what": "The telephone numbers of the data networks. Three digits named the country and one the network in it.",
+   "ref": 8,
+   "quirk": {
+    "text": "One digit for the network leaves room for only ten networks behind each country number.",
+    "ref": 9
+   }
+  },
+  {
+   "id": "mac",
+   "name": "Ethernet address (MAC)",
+   "short": "MAC address",
+   "tech": "ethernet",
+   "since": 1980,
+   "who": "A network card",
+   "example": "00:00:5e:00:53:0a",
+   "parts": [
+    {
+     "text": "00:00:5e",
+     "name": "Maker",
+     "of": 2,
+     "n": 24
+    },
+    {
+     "text": "00:53:0a",
+     "name": "Card",
+     "of": 2,
+     "n": 24
+    }
+   ],
+   "what": "The factory gives it to the card. It says who the card is, but not where it is.",
+   "ref": 10,
+   "quirk": {
+    "text": "One of the 48 bits marks addresses that nobody assigned. Phones now make up such an address, so that nobody can follow them.",
+    "ref": 11
+   }
+  },
+  {
+   "id": "ipv4",
+   "name": "IPv4 address",
+   "short": "IPv4",
+   "tech": "tcp-ip",
+   "since": 1981,
+   "who": "A place in the Internet",
+   "example": "192.0.2.10",
+   "parts": [
+    {
+     "text": "192.0.2",
+     "name": "Network",
+     "of": 2,
+     "n": 24
+    },
+    {
+     "text": "10",
+     "name": "Host",
+     "of": 2,
+     "n": 8
+    }
+   ],
+   "what": "It says where a computer is. If you carry a laptop to another network, it gets another address.",
+   "ref": 12,
+   "quirk": {
+    "text": "At first the border between network and host had three fixed places. Since 1993 it can stand anywhere, here after 24 bits.",
+    "ref": 13
+   }
+  },
+  {
+   "id": "domain",
+   "name": "Domain name",
+   "short": "Domain name",
+   "tech": "dns",
+   "since": 1983,
+   "who": "A name that people can keep in mind",
+   "example": "www.example.com",
+   "open": true,
+   "parts": [
+    {
+     "text": "www",
+     "name": "Host"
+    },
+    {
+     "text": "example",
+     "name": "Domain"
+    },
+    {
+     "text": "com",
+     "name": "Top level"
+    }
+   ],
+   "what": "A name for people, which DNS turns into an address. The machine behind it can change, and the name stays.",
+   "ref": 14,
+   "quirk": {
+    "text": "You read it from the left, but the tree starts at the right. The full length is limited to 255 bytes.",
+    "ref": 15
+   }
+  },
+  {
+   "id": "asn",
+   "name": "Network number (AS)",
+   "short": "AS number",
+   "tech": "bgp",
+   "since": 1989,
+   "who": "A whole network of the Internet",
+   "example": "64496",
+   "parts": [
+    {
+     "text": "64496",
+     "name": "Network",
+     "of": 2,
+     "n": 16
+    }
+   ],
+   "what": "Each network that takes part in BGP has one. The way through the Internet is a list of these numbers.",
+   "ref": 16,
+   "quirk": {
+    "text": "Sixteen bits were too few. Since 2007 the numbers have 32 bits.",
+    "ref": 17
+   }
+  },
+  {
+   "id": "url",
+   "name": "Web address (URL)",
+   "short": "Web address",
+   "tech": "world-wide-web",
+   "since": 1994,
+   "who": "A thing on the web",
+   "example": "https://example.com/ages#1",
+   "open": true,
+   "parts": [
+    {
+     "text": "https",
+     "name": "Protocol"
+    },
+    {
+     "text": "example.com",
+     "name": "Machine"
+    },
+    {
+     "text": "/ages#1",
+     "name": "Page and place"
+    }
+   ],
+   "what": "It names the protocol, the machine and the page in one line. So one page can point to any other.",
+   "ref": 18,
+   "quirk": {
+    "text": "A URL can carry an address of any other kind, even a telephone number or a mailbox.",
+    "ref": 19
+   }
+  },
+  {
+   "id": "ipv6",
+   "name": "IPv6 address",
+   "short": "IPv6",
+   "tech": "ipv6",
+   "since": 1995,
+   "who": "A place in the Internet",
+   "example": "2001:db8:0:1::10",
+   "parts": [
+    {
+     "text": "2001:db8:0",
+     "name": "Site",
+     "of": 2,
+     "n": 48
+    },
+    {
+     "text": "1",
+     "name": "Subnet",
+     "of": 2,
+     "n": 16
+    },
+    {
+     "text": "::10",
+     "name": "Interface",
+     "of": 2,
+     "n": 64
+    }
+   ],
+   "what": "Four times as long as IPv4. Each single network gets 64 bits for its machines, far more than it can ever use.",
+   "ref": 20,
+   "quirk": {
+    "text": "At first a computer put its card number in the last 64 bits. This told every website which device it was, so now they are random.",
+    "ref": 21
+   }
+  },
+  {
+   "id": "e164",
+   "name": "World telephone number",
+   "short": "World telephone",
+   "tech": "copper-telephone-line",
+   "since": 1997,
+   "who": "A telephone or a mobile phone",
+   "example": "+44 20 7946 0018",
+   "parts": [
+    {
+     "text": "44",
+     "name": "Country",
+     "of": 10,
+     "n": 2
+    },
+    {
+     "text": "20 7946 0018",
+     "name": "Number in the country",
+     "of": 10,
+     "n": 13
+    }
+   ],
+   "what": "All telephone networks agreed on one form. The whole number has at most 15 digits, with the country code.",
+   "note": "The example has 12 digits. The drawing shows the room for 15.",
+   "ref": 22,
+   "quirk": {
+    "text": "The plus sign is no digit. It stands for the digits that start a call to another country, which differ from place to place.",
+    "ref": 22
+   }
+  }
+ ],
+ "refs": [
+  {
+   "title": "On This Day in Telephone History, December 9th 1879",
+   "publisher": "The Telephone Museum",
+   "url": "https://telephone-museum.org/telephone-history-5/"
+  },
+  {
+   "title": "The Morse Code, rule card of the Post Office Telegraphs (1905)",
+   "publisher": "British Telephones",
+   "url": "https://www.britishtelephones.com/cto/documents/morse_rules_card_1905.pdf"
+  },
+  {
+   "title": "International Radiotelegraph Convention, London, July 5, 1912",
+   "publisher": "ITU",
+   "url": "https://search.itu.int/history/HistoryDigitalCollectionDocLibrary/4.37.43.en.100.pdf"
+  },
+  {
+   "title": "The NANP (North American Numbering Plan) Turns 56, by Mark Cuccia",
+   "publisher": "Telephone Collectors International",
+   "url": "https://www.telephonecollectors.info/index.php/browse/historian-s-corner/14188-nanpa-turns-56-in-2003/file"
+  },
+  {
+   "title": "Introduction of the ZIP Code",
+   "publisher": "U.S. Postal Service",
+   "url": "https://facts.usps.com/decoding-the-zip-code/"
+  },
+  {
+   "title": "RFC 226: Standardization of Host Mnemonics",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc226.txt"
+  },
+  {
+   "title": "RFC 687: IMP/Host and Host/IMP Protocol Changes",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc687.txt"
+  },
+  {
+   "title": "Ray Tomlinson",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ray_Tomlinson",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Recommendation X.121: International numbering plan for public data networks",
+   "publisher": "ITU",
+   "url": "https://www.itu.int/ITU-T/recommendations/rec.aspx?rec=X.121"
+  },
+  {
+   "title": "Numbering plan for data networks (X.121)",
+   "publisher": "Swiss Federal Office of Communications",
+   "url": "https://www.bakom.admin.ch/en/numbering-plan-for-data-networks-x121"
+  },
+  {
+   "title": "RFC 9542: IANA Considerations and IETF Protocol and Documentation Usage for IEEE 802 Parameters",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc9542.txt"
+  },
+  {
+   "title": "RFC 9724: Randomized and Changing MAC Address State of Affairs",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc9724.txt"
+  },
+  {
+   "title": "RFC 791: Internet Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc791.txt"
+  },
+  {
+   "title": "RFC 1519: Classless Inter-Domain Routing (CIDR)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1519.txt"
+  },
+  {
+   "title": "RFC 882: Domain Names: Concepts and Facilities",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc882.txt"
+  },
+  {
+   "title": "RFC 1035: Domain Names: Implementation and Specification",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1035.txt"
+  },
+  {
+   "title": "RFC 1105: Border Gateway Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1105.txt"
+  },
+  {
+   "title": "RFC 4893: BGP Support for Four-octet AS Number Space",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc4893.txt"
+  },
+  {
+   "title": "RFC 1738: Uniform Resource Locators (URL)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1738.txt"
+  },
+  {
+   "title": "RFC 3966: The tel URI for Telephone Numbers",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc3966.txt"
+  },
+  {
+   "title": "RFC 1883: Internet Protocol, Version 6 (IPv6)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1883.txt"
+  },
+  {
+   "title": "RFC 8981: Temporary Address Extensions for Stateless Address Autoconfiguration in IPv6",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc8981.txt"
+  },
+  {
+   "title": "Recommendation E.164 (May 1997): The international public telecommunication numbering plan",
+   "publisher": "ITU",
+   "url": "https://www.itu.int/ITU-T/worksem/ip-telecoms/e164/e164.pdf"
+  }
+ ]
+}

@@ -1,0 +1,2482 @@
+{
+ "id": "headers",
+ "title": "Packet headers",
+ "asOf": "2026-12-28",
+ "items": [
+  {
+   "id": "ethernet",
+   "name": "Ethernet frame",
+   "short": "Ethernet",
+   "layer": "link",
+   "tech": "ethernet",
+   "since": 1980,
+   "standard": "Ethernet version 2 (1982)",
+   "ref": 0,
+   "what": "Carries data between two machines on the same local network. A router removes this header and writes a new one for the next link.",
+   "example": "A laptop sends an IPv4 packet to its router.",
+   "hex": "00005e00530100005e00530a0800",
+   "fields": [
+    {
+     "name": "Destination address",
+     "bits": 48,
+     "role": "address",
+     "show": "mac",
+     "means": "The network card that must take the frame. All ones means everybody.",
+     "says": "The router"
+    },
+    {
+     "name": "Source address",
+     "bits": 48,
+     "role": "address",
+     "show": "mac",
+     "means": "The network card that sent the frame. Switches read it to learn who is where.",
+     "says": "The laptop"
+    },
+    {
+     "name": "Type",
+     "bits": 16,
+     "role": "type",
+     "show": "hex",
+     "means": "Which protocol is inside.",
+     "says": "IPv4"
+    }
+   ],
+   "quirk": {
+    "text": "The destination comes first on purpose: a switch can choose the way out before the rest of the frame has arrived.",
+    "ref": 0
+   },
+   "tail": {
+    "name": "Frame check sequence",
+    "bits": 32,
+    "means": "Four more bytes follow the data: a checksum of the whole frame. A damaged frame is thrown away."
+   }
+  },
+  {
+   "id": "vlan",
+   "name": "VLAN tag (802.1Q)",
+   "short": "VLAN tag",
+   "layer": "link",
+   "tech": "network-switch",
+   "since": 1998,
+   "standard": "IEEE 802.1Q",
+   "ref": 1,
+   "what": "Four bytes inside an Ethernet frame. They split one set of switches into many separate networks.",
+   "example": "A frame of a telephone in VLAN 42.",
+   "hex": "8100a02a",
+   "fields": [
+    {
+     "name": "Tag type",
+     "bits": 16,
+     "role": "type",
+     "show": "hex",
+     "means": "Stands where the type of an untagged frame is, so that a switch sees the tag.",
+     "says": "A VLAN tag"
+    },
+    {
+     "name": "Priority",
+     "bits": 3,
+     "role": "control",
+     "show": "dec",
+     "means": "From 0 to 7. A switch can send important frames first.",
+     "says": null,
+     "mark": "Prio"
+    },
+    {
+     "name": "Drop eligible",
+     "bits": 1,
+     "role": "control",
+     "show": "dec",
+     "means": "A switch may throw this frame away first when there is too much traffic.",
+     "says": "No",
+     "mark": "Drop"
+    },
+    {
+     "name": "VLAN number",
+     "bits": 12,
+     "role": "address",
+     "show": "dec",
+     "means": "The separate network that this frame belongs to."
+    }
+   ],
+   "quirk": {
+    "text": "Twelve bits give 4,096 numbers, and two are reserved. Large clouds ran out of them, so VXLAN has 24 bits.",
+    "ref": 2
+   }
+  },
+  {
+   "id": "wifi",
+   "name": "Wi-Fi data frame",
+   "short": "Wi-Fi",
+   "layer": "link",
+   "tech": "wifi",
+   "since": 1997,
+   "standard": "IEEE 802.11",
+   "ref": 3,
+   "what": "Carries data over the air. It needs three addresses, because the access point in the middle has one too.",
+   "example": "A laptop sends to the router through an access point.",
+   "hex": "08012c0000005e00530200005e00530a00005e005301204d",
+   "fields": [
+    {
+     "name": "Frame control",
+     "bits": 16,
+     "role": "type",
+     "show": "hex",
+     "means": "The kind of frame, and the direction: to or from the access point.",
+     "says": "Data, to the access point"
+    },
+    {
+     "name": "Duration",
+     "bits": 16,
+     "role": "control",
+     "show": "le",
+     "means": "For so many microseconds the other stations stay quiet.",
+     "says": "44 microseconds"
+    },
+    {
+     "name": "Receiver",
+     "bits": 48,
+     "role": "address",
+     "show": "mac",
+     "means": "The radio that must take the frame now.",
+     "says": "The access point"
+    },
+    {
+     "name": "Sender",
+     "bits": 48,
+     "role": "address",
+     "show": "mac",
+     "means": "The radio that sends the frame now.",
+     "says": "The laptop"
+    },
+    {
+     "name": "Final destination",
+     "bits": 48,
+     "role": "address",
+     "show": "mac",
+     "means": "The machine behind the access point.",
+     "says": "The router"
+    },
+    {
+     "name": "Sequence control",
+     "bits": 16,
+     "role": "control",
+     "show": "hex",
+     "means": "A number for each frame, so that a repeated one is seen as a copy.",
+     "says": "Frame 1234"
+    }
+   ],
+   "quirk": {
+    "text": "Wi-Fi sends the low byte of a number first. The Internet protocols send the high byte first.",
+    "ref": 3
+   }
+  },
+  {
+   "id": "atm",
+   "name": "ATM cell",
+   "short": "ATM",
+   "layer": "link",
+   "since": 1989,
+   "standard": "ITU-T I.361 (user side)",
+   "ref": 4,
+   "what": "Telephone companies cut all traffic into small cells of one size. Each cell carries 48 bytes behind this header.",
+   "example": "A cell with a piece of a call on channel 100.",
+   "hex": "00000640ec",
+   "fields": [
+    {
+     "name": "Generic flow control",
+     "bits": 4,
+     "role": "control",
+     "show": "dec",
+     "means": "Made for flow control at the edge of the network. In practice it stayed zero.",
+     "says": null,
+     "mark": "Flow"
+    },
+    {
+     "name": "Virtual path",
+     "bits": 8,
+     "role": "address",
+     "show": "dec",
+     "means": "The bundle of channels. Switches in the middle look only at this number."
+    },
+    {
+     "name": "Virtual channel",
+     "bits": 16,
+     "role": "address",
+     "show": "dec",
+     "means": "The channel inside the bundle. The number may change at each switch."
+    },
+    {
+     "name": "Payload type",
+     "bits": 3,
+     "role": "type",
+     "show": "dec",
+     "means": "User data or a message of the network itself.",
+     "says": "User data",
+     "mark": "Type"
+    },
+    {
+     "name": "Cell loss priority",
+     "bits": 1,
+     "role": "control",
+     "show": "dec",
+     "means": "With a 1, this cell is lost first in a jam.",
+     "says": "Keep it",
+     "mark": "Loss"
+    },
+    {
+     "name": "Header check",
+     "bits": 8,
+     "role": "check",
+     "show": "hex",
+     "means": "A checksum of the header alone. It can repair one wrong bit."
+    }
+   ],
+   "quirk": {
+    "text": "The payload of 48 bytes is a compromise: one side wanted 64 bytes for data, the other wanted 32 for voice without echo.",
+    "ref": 4
+   }
+  },
+  {
+   "id": "mpls",
+   "name": "MPLS label",
+   "short": "MPLS",
+   "layer": "link",
+   "since": 2001,
+   "standard": "RFC 3032",
+   "ref": 5,
+   "what": "A short label in front of an IP packet. The routers of a carrier follow the label and do not read the address.",
+   "example": "One label of a carrier network.",
+   "hex": "05dc113f",
+   "fields": [
+    {
+     "name": "Label",
+     "bits": 20,
+     "role": "address",
+     "show": "dec",
+     "means": "The path to follow. Each router replaces it with the label of the next step."
+    },
+    {
+     "name": "Traffic class",
+     "bits": 3,
+     "role": "control",
+     "show": "dec",
+     "means": "How urgent the packet is. The first text calls these bits experimental.",
+     "says": null,
+     "mark": "Class"
+    },
+    {
+     "name": "Bottom of stack",
+     "bits": 1,
+     "role": "control",
+     "show": "dec",
+     "means": "A 1 marks the last label. After it comes the packet.",
+     "says": "Last label",
+     "mark": "S"
+    },
+    {
+     "name": "Time to live",
+     "bits": 8,
+     "role": "control",
+     "show": "dec",
+     "means": "Goes down by one at each router. At zero the packet is thrown away."
+    }
+   ],
+   "quirk": {
+    "text": "Labels can be stacked: one for the customer, one for the way through the network. The S bit marks the last one.",
+    "ref": 5
+   }
+  },
+  {
+   "id": "arp",
+   "name": "ARP request",
+   "short": "ARP",
+   "layer": "link",
+   "tech": "ethernet",
+   "since": 1982,
+   "standard": "RFC 826",
+   "ref": 6,
+   "what": "Asks the local network: who has this IP address? The owner answers with the address of its network card.",
+   "example": "A laptop looks for its router, 192.0.2.1.",
+   "hex": "000108000604000100005e00530ac000020a000000000000c0000201",
+   "fields": [
+    {
+     "name": "Hardware type",
+     "bits": 16,
+     "role": "type",
+     "show": "dec",
+     "means": "The kind of network.",
+     "says": "Ethernet"
+    },
+    {
+     "name": "Protocol type",
+     "bits": 16,
+     "role": "type",
+     "show": "hex",
+     "means": "The kind of address that is looked up.",
+     "says": "IPv4"
+    },
+    {
+     "name": "Hardware length",
+     "bits": 8,
+     "role": "size",
+     "show": "dec",
+     "means": "Bytes in a hardware address."
+    },
+    {
+     "name": "Protocol length",
+     "bits": 8,
+     "role": "size",
+     "show": "dec",
+     "means": "Bytes in a protocol address."
+    },
+    {
+     "name": "Operation",
+     "bits": 16,
+     "role": "type",
+     "show": "dec",
+     "means": "1 is a question, 2 is an answer.",
+     "says": "Question"
+    },
+    {
+     "name": "Sender hardware address",
+     "bits": 48,
+     "role": "address",
+     "show": "mac",
+     "means": "The network card that asks.",
+     "says": "The laptop"
+    },
+    {
+     "name": "Sender IP address",
+     "bits": 32,
+     "role": "address",
+     "show": "ip4",
+     "means": "The IP address of the one who asks."
+    },
+    {
+     "name": "Target hardware address",
+     "bits": 48,
+     "role": "address",
+     "show": "mac",
+     "means": "Empty in a question: this is what the sender wants to know.",
+     "says": "Unknown"
+    },
+    {
+     "name": "Target IP address",
+     "bits": 32,
+     "role": "address",
+     "show": "ip4",
+     "means": "The IP address that is looked up.",
+     "says": "The router"
+    }
+   ],
+   "quirk": {
+    "text": "Nothing proves an answer. A machine that lies can pull the traffic of its neighbors to itself.",
+    "ref": 6
+   }
+  },
+  {
+   "id": "ipv4",
+   "name": "IPv4 packet",
+   "short": "IPv4",
+   "layer": "network",
+   "tech": "tcp-ip",
+   "since": 1981,
+   "standard": "RFC 791",
+   "ref": 7,
+   "what": "Carries data across many networks. Each router reads the destination and sends the packet one step closer.",
+   "example": "A packet without data: the laptop confirms what it received.",
+   "hex": "450000281c46400040063245c000020ac6336407",
+   "fields": [
+    {
+     "name": "Version",
+     "bits": 4,
+     "role": "type",
+     "show": "dec",
+     "means": "The version of the Internet Protocol."
+    },
+    {
+     "name": "Header length",
+     "bits": 4,
+     "role": "size",
+     "show": "dec",
+     "means": "Length of this header in words of 32 bits.",
+     "says": "20 bytes",
+     "mark": "Length"
+    },
+    {
+     "name": "Type of service",
+     "bits": 8,
+     "role": "control",
+     "show": "dec",
+     "means": "How urgent the packet is. Today it also carries a warning of a jam."
+    },
+    {
+     "name": "Total length",
+     "bits": 16,
+     "role": "size",
+     "show": "dec",
+     "means": "All bytes of the packet, with this header.",
+     "says": "40 bytes"
+    },
+    {
+     "name": "Identification",
+     "bits": 16,
+     "role": "control",
+     "show": "hex",
+     "means": "If a packet is cut into pieces, all pieces keep this number."
+    },
+    {
+     "name": "Reserved",
+     "bits": 1,
+     "role": "other",
+     "show": "dec",
+     "means": "Always zero.",
+     "says": null,
+     "mark": "Res"
+    },
+    {
+     "name": "Do not fragment",
+     "bits": 1,
+     "role": "control",
+     "show": "dec",
+     "means": "Routers must not cut this packet into pieces.",
+     "says": "Yes",
+     "mark": "DF"
+    },
+    {
+     "name": "More fragments",
+     "bits": 1,
+     "role": "control",
+     "show": "dec",
+     "means": "A 1 says that more pieces follow.",
+     "says": "No",
+     "mark": "MF"
+    },
+    {
+     "name": "Fragment offset",
+     "bits": 13,
+     "role": "control",
+     "show": "dec",
+     "means": "The place of this piece in the whole packet, in steps of 8 bytes."
+    },
+    {
+     "name": "Time to live",
+     "bits": 8,
+     "role": "control",
+     "show": "dec",
+     "means": "Goes down by one at each router. At zero the packet is thrown away, so nothing circles forever."
+    },
+    {
+     "name": "Protocol",
+     "bits": 8,
+     "role": "type",
+     "show": "dec",
+     "means": "What is inside.",
+     "says": "TCP"
+    },
+    {
+     "name": "Header checksum",
+     "bits": 16,
+     "role": "check",
+     "show": "hex",
+     "means": "Protects only this header. Each router must calculate it again, because the time to live changes."
+    },
+    {
+     "name": "Source address",
+     "bits": 32,
+     "role": "address",
+     "show": "ip4",
+     "means": "Who sent the packet."
+    },
+    {
+     "name": "Destination address",
+     "bits": 32,
+     "role": "address",
+     "show": "ip4",
+     "means": "Where the packet goes."
+    }
+   ],
+   "quirk": {
+    "text": "The time to live was meant in seconds. Because each router must take off at least one, it became a count of routers.",
+    "ref": 7
+   }
+  },
+  {
+   "id": "ipv6",
+   "name": "IPv6 packet",
+   "short": "IPv6",
+   "layer": "network",
+   "tech": "ipv6",
+   "since": 1995,
+   "standard": "RFC 8200 (first RFC 1883)",
+   "ref": 8,
+   "what": "The next version of IP. The addresses are four times as long, and the header has fewer fields.",
+   "example": "The same confirmation as in the IPv4 example.",
+   "hex": "6003b2a10014064020010db800000000000000000000001020010db8ffff00000000000000000007",
+   "fields": [
+    {
+     "name": "Version",
+     "bits": 4,
+     "role": "type",
+     "show": "dec",
+     "means": "The version of the Internet Protocol."
+    },
+    {
+     "name": "Traffic class",
+     "bits": 8,
+     "role": "control",
+     "show": "dec",
+     "means": "How urgent the packet is, and a warning of a jam."
+    },
+    {
+     "name": "Flow label",
+     "bits": 20,
+     "role": "control",
+     "show": "hex",
+     "means": "The same number for all packets of one conversation, so that routers keep them on one path."
+    },
+    {
+     "name": "Payload length",
+     "bits": 16,
+     "role": "size",
+     "show": "dec",
+     "means": "Bytes after this header.",
+     "says": "20 bytes"
+    },
+    {
+     "name": "Next header",
+     "bits": 8,
+     "role": "type",
+     "show": "dec",
+     "means": "What comes next.",
+     "says": "TCP"
+    },
+    {
+     "name": "Hop limit",
+     "bits": 8,
+     "role": "control",
+     "show": "dec",
+     "means": "Goes down by one at each router. It is the time to live with an honest name."
+    },
+    {
+     "name": "Source address",
+     "bits": 128,
+     "role": "address",
+     "show": "ip6",
+     "means": "Who sent the packet."
+    },
+    {
+     "name": "Destination address",
+     "bits": 128,
+     "role": "address",
+     "show": "ip6",
+     "means": "Where the packet goes."
+    }
+   ],
+   "quirk": {
+    "text": "The header has no checksum. Links and the layers above already check, and so a router has less work.",
+    "ref": 8
+   }
+  },
+  {
+   "id": "icmp",
+   "name": "ICMP echo (ping)",
+   "short": "ICMP",
+   "layer": "network",
+   "tech": "tcp-ip",
+   "since": 1981,
+   "standard": "RFC 792",
+   "ref": 9,
+   "what": "Messages of the network about itself. This one is a ping: the other side must send it back.",
+   "example": "The first ping, without extra data.",
+   "hex": "0800f7f700070001",
+   "fields": [
+    {
+     "name": "Type",
+     "bits": 8,
+     "role": "type",
+     "show": "dec",
+     "means": "The kind of message. 0 is the answer to a ping.",
+     "says": "Echo request"
+    },
+    {
+     "name": "Code",
+     "bits": 8,
+     "role": "type",
+     "show": "dec",
+     "means": "More detail for some types."
+    },
+    {
+     "name": "Checksum",
+     "bits": 16,
+     "role": "check",
+     "show": "hex",
+     "means": "Protects the whole message."
+    },
+    {
+     "name": "Identifier",
+     "bits": 16,
+     "role": "control",
+     "show": "dec",
+     "means": "Tells two running pings apart."
+    },
+    {
+     "name": "Sequence number",
+     "bits": 16,
+     "role": "control",
+     "show": "dec",
+     "means": "Counts the pings, so that a lost one is seen."
+    }
+   ],
+   "quirk": {
+    "text": "Traceroute needs no protocol of its own. It sends packets that expire early, and ICMP messages come back from each router.",
+    "ref": 10
+   }
+  },
+  {
+   "id": "gre",
+   "name": "GRE tunnel",
+   "short": "GRE",
+   "layer": "network",
+   "since": 1994,
+   "standard": "RFC 2784 (first RFC 1701)",
+   "ref": 11,
+   "what": "Puts a packet of any protocol inside an IP packet. Two routers then act as if a direct cable joined them.",
+   "example": "An IPv4 packet inside a tunnel.",
+   "hex": "00000800",
+   "fields": [
+    {
+     "name": "Checksum present",
+     "bits": 1,
+     "role": "control",
+     "show": "dec",
+     "means": "A 1 says that a checksum follows.",
+     "says": "No",
+     "mark": "C"
+    },
+    {
+     "name": "Reserved",
+     "bits": 12,
+     "role": "other",
+     "show": "dec",
+     "means": "Must be zero."
+    },
+    {
+     "name": "Version",
+     "bits": 3,
+     "role": "type",
+     "show": "dec",
+     "means": "Always 0 here.",
+     "says": null,
+     "mark": "Ver"
+    },
+    {
+     "name": "Protocol type",
+     "bits": 16,
+     "role": "type",
+     "show": "hex",
+     "means": "What is inside, with the same numbers as Ethernet.",
+     "says": "IPv4"
+    }
+   ],
+   "quirk": {
+    "text": "GRE hides nothing. Who needs secrecy puts it inside IPsec.",
+    "ref": 11
+   }
+  },
+  {
+   "id": "esp",
+   "name": "IPsec ESP",
+   "short": "IPsec",
+   "layer": "network",
+   "since": 1995,
+   "standard": "RFC 4303 (first RFC 1827)",
+   "ref": 12,
+   "what": "Encrypts an IP packet between two sites or a laptop and its company. Only these two numbers stay readable.",
+   "example": "Packet 1,042 of a company tunnel.",
+   "hex": "c4a91e0700000412",
+   "fields": [
+    {
+     "name": "Security parameters index",
+     "bits": 32,
+     "role": "address",
+     "show": "hex",
+     "means": "Tells the receiver which key and rules belong to this packet."
+    },
+    {
+     "name": "Sequence number",
+     "bits": 32,
+     "role": "control",
+     "show": "dec",
+     "means": "Never repeats with the same key. An old packet that is sent again is refused."
+    }
+   ],
+   "quirk": {
+    "text": "The kind of data inside stands at the end, in the encrypted part. An observer does not learn even that.",
+    "ref": 12
+   }
+  },
+  {
+   "id": "vxlan",
+   "name": "VXLAN header",
+   "short": "VXLAN",
+   "layer": "network",
+   "tech": "kubernetes",
+   "since": 2014,
+   "standard": "RFC 7348",
+   "ref": 2,
+   "what": "Puts a whole Ethernet frame inside a UDP packet. Machines in different racks then seem to share one local network.",
+   "example": "A frame of virtual network 5001.",
+   "hex": "0800000000138900",
+   "fields": [
+    {
+     "name": "Flags",
+     "bits": 8,
+     "role": "control",
+     "show": "hex",
+     "means": "One bit says that the network number is valid.",
+     "says": "Number is valid"
+    },
+    {
+     "name": "Reserved",
+     "bits": 24,
+     "role": "other",
+     "show": "dec",
+     "means": "Must be zero."
+    },
+    {
+     "name": "Network identifier",
+     "bits": 24,
+     "role": "address",
+     "show": "dec",
+     "means": "One of about 16 million separate networks. A VLAN tag allows 4,094."
+    },
+    {
+     "name": "Reserved",
+     "bits": 8,
+     "role": "other",
+     "show": "dec",
+     "means": "Must be zero."
+    }
+   ],
+   "quirk": {
+    "text": "The sender mixes the inner addresses into its UDP source port. So routers spread the conversations over all their links.",
+    "ref": 2
+   }
+  },
+  {
+   "id": "ospf",
+   "name": "OSPF packet",
+   "short": "OSPF",
+   "layer": "network",
+   "tech": "router",
+   "since": 1989,
+   "standard": "RFC 2328 (first RFC 1131)",
+   "ref": 13,
+   "what": "Routers of one organization tell each other about their links. Each router then draws the same map and finds the shortest ways.",
+   "example": "A router says hello to its neighbors.",
+   "hex": "0201002cc000020100000000789b00000000000000000000",
+   "rest": "ffffff00000a020100000028c000020100000000",
+   "fields": [
+    {
+     "name": "Version",
+     "bits": 8,
+     "role": "type",
+     "show": "dec",
+     "means": "Version 2 is for IPv4."
+    },
+    {
+     "name": "Type",
+     "bits": 8,
+     "role": "type",
+     "show": "dec",
+     "means": "One of five kinds of message.",
+     "says": "Hello"
+    },
+    {
+     "name": "Packet length",
+     "bits": 16,
+     "role": "size",
+     "show": "dec",
+     "means": "All bytes with this header.",
+     "says": "44 bytes"
+    },
+    {
+     "name": "Router ID",
+     "bits": 32,
+     "role": "address",
+     "show": "ip4",
+     "means": "The name of the router that speaks."
+    },
+    {
+     "name": "Area ID",
+     "bits": 32,
+     "role": "address",
+     "show": "ip4",
+     "means": "The part of the network. Area 0 is the backbone.",
+     "says": "Backbone"
+    },
+    {
+     "name": "Checksum",
+     "bits": 16,
+     "role": "check",
+     "show": "hex",
+     "means": "Protects the packet, without the authentication."
+    },
+    {
+     "name": "Authentication type",
+     "bits": 16,
+     "role": "type",
+     "show": "dec",
+     "means": "How the routers prove who they are.",
+     "says": "None"
+    },
+    {
+     "name": "Authentication",
+     "bits": 64,
+     "role": "check",
+     "show": "hex",
+     "means": "Room for a password or a signature."
+    }
+   ],
+   "quirk": {
+    "text": "The checksum leaves out the 64 bits of authentication. Each router checks those on its own.",
+    "ref": 13
+   }
+  },
+  {
+   "id": "arpanet",
+   "name": "ARPANET leader (1822L)",
+   "short": "ARPANET",
+   "layer": "network",
+   "tech": "arpanet",
+   "since": 1981,
+   "standard": "RFC 802",
+   "ref": 14,
+   "what": "What a computer wrote in front of a message for the ARPANET. The network then found the way and confirmed the delivery.",
+   "example": "A message from one computer to another in 1981.",
+   "hex": "0d0000004007402101100000",
+   "fields": [
+    {
+     "name": "Unused",
+     "bits": 4,
+     "role": "other",
+     "show": "dec",
+     "means": "Must be zero."
+    },
+    {
+     "name": "Format flag",
+     "bits": 4,
+     "role": "type",
+     "show": "dec",
+     "means": "The number 13 marks this kind of leader.",
+     "says": "1822L",
+     "mark": "Flag"
+    },
+    {
+     "name": "Handling type",
+     "bits": 8,
+     "role": "control",
+     "show": "dec",
+     "means": "The first bit makes a message urgent."
+    },
+    {
+     "name": "Unused",
+     "bits": 4,
+     "role": "other",
+     "show": "dec",
+     "means": "Must be zero."
+    },
+    {
+     "name": "Trace",
+     "bits": 1,
+     "role": "control",
+     "show": "dec",
+     "means": "A 1 asks the network to report the way of this message.",
+     "says": "No"
+    },
+    {
+     "name": "Leader flags",
+     "bits": 3,
+     "role": "control",
+     "show": "dec",
+     "means": "One bit for the destination, two for later use.",
+     "says": null,
+     "mark": "Flags"
+    },
+    {
+     "name": "Message type",
+     "bits": 8,
+     "role": "type",
+     "show": "dec",
+     "means": "Type 0 carries data between hosts.",
+     "says": "Regular"
+    },
+    {
+     "name": "Source host",
+     "bits": 16,
+     "role": "address",
+     "show": "dec",
+     "means": "The name of the computer that sends."
+    },
+    {
+     "name": "Destination host",
+     "bits": 16,
+     "role": "address",
+     "show": "dec",
+     "means": "The name of the computer that receives."
+    },
+    {
+     "name": "Message ID",
+     "bits": 12,
+     "role": "control",
+     "show": "dec",
+     "means": "The network repeats it when it confirms the message."
+    },
+    {
+     "name": "Sub-type",
+     "bits": 4,
+     "role": "type",
+     "show": "dec",
+     "means": "How careful the network must be.",
+     "says": "Standard",
+     "mark": "Sub"
+    },
+    {
+     "name": "Unused",
+     "bits": 16,
+     "role": "other",
+     "show": "dec",
+     "means": "Must be zero."
+    }
+   ],
+   "quirk": {
+    "text": "Host names had 16 bits and room for more than 49,000 hosts. A name could follow a computer to another place.",
+    "ref": 15
+   }
+  },
+  {
+   "id": "tcp",
+   "name": "TCP segment",
+   "short": "TCP",
+   "layer": "transport",
+   "tech": "tcp-ip",
+   "since": 1981,
+   "standard": "RFC 9293 (first RFC 793)",
+   "ref": 16,
+   "what": "Turns packets that can get lost into a stream without gaps. Each side numbers its bytes and confirms what it received.",
+   "example": "The confirmation of a laptop to a web server.",
+   "hex": "c4ec01bb5a1f3c219e40b7d2501001f50e9f0000",
+   "fields": [
+    {
+     "name": "Source port",
+     "bits": 16,
+     "role": "address",
+     "show": "dec",
+     "means": "The program that sends. The computer chose this number for one connection."
+    },
+    {
+     "name": "Destination port",
+     "bits": 16,
+     "role": "address",
+     "show": "dec",
+     "means": "The program that receives.",
+     "says": "HTTPS"
+    },
+    {
+     "name": "Sequence number",
+     "bits": 32,
+     "role": "control",
+     "show": "dec",
+     "means": "The number of the first byte in this segment."
+    },
+    {
+     "name": "Acknowledgment number",
+     "bits": 32,
+     "role": "control",
+     "show": "dec",
+     "means": "The next byte that the sender waits for. All bytes before it have arrived."
+    },
+    {
+     "name": "Data offset",
+     "bits": 4,
+     "role": "size",
+     "show": "dec",
+     "means": "Length of this header in words of 32 bits.",
+     "says": "20 bytes",
+     "mark": "Offset"
+    },
+    {
+     "name": "Reserved",
+     "bits": 4,
+     "role": "other",
+     "show": "dec",
+     "means": "For later use.",
+     "says": null,
+     "mark": "Res"
+    },
+    {
+     "name": "CWR",
+     "bits": 1,
+     "role": "control",
+     "show": "dec",
+     "means": "The sender has slowed down after a warning of a jam.",
+     "says": "No"
+    },
+    {
+     "name": "ECE",
+     "bits": 1,
+     "role": "control",
+     "show": "dec",
+     "means": "Passes on a warning of a jam from a router.",
+     "says": "No"
+    },
+    {
+     "name": "URG",
+     "bits": 1,
+     "role": "control",
+     "show": "dec",
+     "means": "The urgent pointer counts.",
+     "says": "No"
+    },
+    {
+     "name": "ACK",
+     "bits": 1,
+     "role": "control",
+     "show": "dec",
+     "means": "The acknowledgment number counts.",
+     "says": "Yes"
+    },
+    {
+     "name": "PSH",
+     "bits": 1,
+     "role": "control",
+     "show": "dec",
+     "means": "Give the data to the program now.",
+     "says": "No"
+    },
+    {
+     "name": "RST",
+     "bits": 1,
+     "role": "control",
+     "show": "dec",
+     "means": "Stop: this connection is broken or refused.",
+     "says": "No"
+    },
+    {
+     "name": "SYN",
+     "bits": 1,
+     "role": "control",
+     "show": "dec",
+     "means": "Opens a connection.",
+     "says": "No"
+    },
+    {
+     "name": "FIN",
+     "bits": 1,
+     "role": "control",
+     "show": "dec",
+     "means": "The sender has no more data.",
+     "says": "No"
+    },
+    {
+     "name": "Window",
+     "bits": 16,
+     "role": "size",
+     "show": "dec",
+     "means": "How much more the receiver can take. The two sides may agree on a factor for it."
+    },
+    {
+     "name": "Checksum",
+     "bits": 16,
+     "role": "check",
+     "show": "hex",
+     "means": "Protects the header, the data and the IP addresses."
+    },
+    {
+     "name": "Urgent pointer",
+     "bits": 16,
+     "role": "control",
+     "show": "dec",
+     "means": "Where urgent data ends. New programs do not use it."
+    }
+   ],
+   "quirk": {
+    "text": "The checksum also covers the IP addresses, which are not part of TCP. A segment that went to the wrong machine is caught.",
+    "ref": 16
+   }
+  },
+  {
+   "id": "udp",
+   "name": "UDP datagram",
+   "short": "UDP",
+   "layer": "transport",
+   "tech": "tcp-ip",
+   "since": 1980,
+   "standard": "RFC 768",
+   "ref": 17,
+   "what": "Sends one message and forgets it. Nothing is confirmed or repeated, so it suits calls, games and short questions.",
+   "example": "A question for the address of example.com.",
+   "hex": "cf840035002548d0",
+   "rest": "2b6701000001000000000000076578616d706c6503636f6d0000010001",
+   "fields": [
+    {
+     "name": "Source port",
+     "bits": 16,
+     "role": "address",
+     "show": "dec",
+     "means": "The program that sends and waits for the answer."
+    },
+    {
+     "name": "Destination port",
+     "bits": 16,
+     "role": "address",
+     "show": "dec",
+     "means": "The program that receives.",
+     "says": "DNS"
+    },
+    {
+     "name": "Length",
+     "bits": 16,
+     "role": "size",
+     "show": "dec",
+     "means": "Bytes with this header.",
+     "says": "37 bytes"
+    },
+    {
+     "name": "Checksum",
+     "bits": 16,
+     "role": "check",
+     "show": "hex",
+     "means": "Protects the header, the data and the IP addresses."
+    }
+   ],
+   "quirk": {
+    "text": "The specification is three pages long. The checksum may be left out over IPv4: then the field is zero.",
+    "ref": 17
+   }
+  },
+  {
+   "id": "sctp",
+   "name": "SCTP packet",
+   "short": "SCTP",
+   "layer": "transport",
+   "since": 2000,
+   "standard": "RFC 9260 (first RFC 2960)",
+   "ref": 19,
+   "what": "Like TCP, but with several streams in one connection and more than one address on each side. Mobile networks use it.",
+   "example": "The last message that opens a connection of a mobile network.",
+   "hex": "960c960c7d3e9a101aaf2f180b000004",
+   "fields": [
+    {
+     "name": "Source port",
+     "bits": 16,
+     "role": "address",
+     "show": "dec",
+     "means": "The program that sends."
+    },
+    {
+     "name": "Destination port",
+     "bits": 16,
+     "role": "address",
+     "show": "dec",
+     "means": "The program that receives.",
+     "says": "5G core network"
+    },
+    {
+     "name": "Verification tag",
+     "bits": 32,
+     "role": "check",
+     "show": "hex",
+     "means": "A random number from the opening. A stranger who does not know it cannot send into the connection."
+    },
+    {
+     "name": "Checksum",
+     "bits": 32,
+     "role": "check",
+     "show": "hex",
+     "means": "A stronger checksum than in TCP."
+    },
+    {
+     "name": "Chunk type",
+     "bits": 8,
+     "role": "type",
+     "show": "dec",
+     "means": "One packet can carry several chunks. This is the first one.",
+     "says": "Cookie confirmed"
+    },
+    {
+     "name": "Chunk flags",
+     "bits": 8,
+     "role": "control",
+     "show": "dec",
+     "means": "Their meaning depends on the type."
+    },
+    {
+     "name": "Chunk length",
+     "bits": 16,
+     "role": "size",
+     "show": "dec",
+     "means": "Bytes of this chunk.",
+     "says": "4 bytes"
+    }
+   ],
+   "quirk": {
+    "text": "The four messages that open a connection keep no state at the server before the third one. A flood of fake openings does little harm.",
+    "ref": 19
+   }
+  },
+  {
+   "id": "quic",
+   "name": "QUIC first packet",
+   "short": "QUIC",
+   "layer": "transport",
+   "tech": "quic-http3",
+   "since": 2021,
+   "standard": "RFC 9000",
+   "ref": 20,
+   "what": "The transport of HTTP/3. It lives inside UDP and combines the work of TCP and TLS, so that a page starts sooner.",
+   "example": "A browser opens a connection to a web server.",
+   "hex": "cb00000001088394c8f03e51570800",
+   "fields": [
+    {
+     "name": "Header form",
+     "bits": 1,
+     "role": "type",
+     "show": "dec",
+     "means": "A 1 is the long header of the opening, a 0 the short one of later packets.",
+     "says": "Long",
+     "mark": "Form"
+    },
+    {
+     "name": "Fixed bit",
+     "bits": 1,
+     "role": "other",
+     "show": "dec",
+     "means": "Always 1, so that QUIC can share a port with other protocols.",
+     "says": null,
+     "mark": "Fixed"
+    },
+    {
+     "name": "Packet type",
+     "bits": 2,
+     "role": "type",
+     "show": "dec",
+     "means": "The step of the opening.",
+     "says": "Initial",
+     "mark": "Type"
+    },
+    {
+     "name": "Protected bits",
+     "bits": 4,
+     "role": "control",
+     "show": "bits",
+     "means": "Hidden: only the two sides can read them.",
+     "says": null,
+     "mark": "Hidden"
+    },
+    {
+     "name": "Version",
+     "bits": 32,
+     "role": "type",
+     "show": "dec",
+     "means": "The version of QUIC."
+    },
+    {
+     "name": "Destination ID length",
+     "bits": 8,
+     "role": "size",
+     "show": "dec",
+     "means": "Bytes in the next field.",
+     "says": "8 bytes"
+    },
+    {
+     "name": "Destination connection ID",
+     "bits": 64,
+     "role": "address",
+     "show": "hex",
+     "means": "The number of the connection. It does not depend on the IP address."
+    },
+    {
+     "name": "Source ID length",
+     "bits": 8,
+     "role": "size",
+     "show": "dec",
+     "means": "Bytes in the ID of the sender.",
+     "says": "None"
+    }
+   ],
+   "quirk": {
+    "text": "A connection has a number of its own. A phone can change from Wi-Fi to the mobile network and go on.",
+    "ref": 20
+   }
+  },
+  {
+   "id": "tls",
+   "name": "TLS record",
+   "short": "TLS",
+   "layer": "security",
+   "tech": "tls",
+   "since": 1999,
+   "standard": "RFC 8446 (TLS 1.0: RFC 2246)",
+   "ref": 21,
+   "what": "Encrypts what TCP carries. An observer sees only these five bytes and the length of the secret part.",
+   "example": "An encrypted request for a web page.",
+   "hex": "1703030048",
+   "fields": [
+    {
+     "name": "Content type",
+     "bits": 8,
+     "role": "type",
+     "show": "dec",
+     "means": "In TLS 1.3 the real type is inside the encrypted part.",
+     "says": "Application data"
+    },
+    {
+     "name": "Version",
+     "bits": 16,
+     "role": "type",
+     "show": "hex",
+     "means": "Frozen for old equipment.",
+     "says": "TLS 1.2"
+    },
+    {
+     "name": "Length",
+     "bits": 16,
+     "role": "size",
+     "show": "dec",
+     "means": "Bytes that follow, with the seal at the end.",
+     "says": "72 bytes"
+    }
+   ],
+   "quirk": {
+    "text": "The header says version 1.2 and \"data\" even for TLS 1.3. Old boxes in the network blocked what they did not know.",
+    "ref": 21
+   }
+  },
+  {
+   "id": "wireguard",
+   "name": "WireGuard packet",
+   "short": "WireGuard",
+   "layer": "security",
+   "since": 2015,
+   "standard": "WireGuard protocol",
+   "ref": 22,
+   "what": "A small and modern tunnel. It runs inside UDP and carries whole IP packets, encrypted.",
+   "example": "Packet 907 of a tunnel.",
+   "hex": "040000004d3c2b1a8b03000000000000",
+   "fields": [
+    {
+     "name": "Type",
+     "bits": 8,
+     "role": "type",
+     "show": "dec",
+     "means": "One of four kinds of message.",
+     "says": "Data"
+    },
+    {
+     "name": "Reserved",
+     "bits": 24,
+     "role": "other",
+     "show": "dec",
+     "means": "Must be zero."
+    },
+    {
+     "name": "Receiver index",
+     "bits": 32,
+     "role": "address",
+     "show": "le",
+     "means": "A random number that tells the receiver which key to use."
+    },
+    {
+     "name": "Counter",
+     "bits": 64,
+     "role": "control",
+     "show": "le",
+     "means": "Counts the packets of one key. It never goes back."
+    }
+   ],
+   "quirk": {
+    "text": "There is no choice of ciphers. If one breaks, the protocol gets a new version and all sides change.",
+    "ref": 22
+   }
+  },
+  {
+   "id": "ssh",
+   "name": "SSH packet",
+   "short": "SSH",
+   "layer": "security",
+   "tech": "ssh",
+   "since": 1995,
+   "standard": "RFC 4253 (2006)",
+   "ref": 23,
+   "what": "The secure way to a command line on another computer. Random bytes fill up each packet.",
+   "example": "One line that someone typed.",
+   "hex": "0000001c0a",
+   "fields": [
+    {
+     "name": "Packet length",
+     "bits": 32,
+     "role": "size",
+     "show": "dec",
+     "means": "Bytes that follow, without the seal.",
+     "says": "28 bytes"
+    },
+    {
+     "name": "Padding length",
+     "bits": 8,
+     "role": "size",
+     "show": "dec",
+     "means": "Random bytes at the end of the packet.",
+     "says": "10 bytes"
+    }
+   ],
+   "quirk": {
+    "text": "Each packet has at least four random bytes at the end, so the same command never looks the same twice.",
+    "ref": 23
+   }
+  },
+  {
+   "id": "dns",
+   "name": "DNS message",
+   "short": "DNS",
+   "layer": "application",
+   "tech": "dns",
+   "since": 1983,
+   "standard": "RFC 1035 (first RFC 883)",
+   "ref": 18,
+   "what": "Asks for the address that belongs to a name. Question and answer use the same header.",
+   "example": "A question for the address of example.com.",
+   "hex": "2b6701000001000000000000",
+   "rest": "076578616d706c6503636f6d0000010001",
+   "fields": [
+    {
+     "name": "Identifier",
+     "bits": 16,
+     "role": "control",
+     "show": "hex",
+     "means": "A random number. The answer must repeat it."
+    },
+    {
+     "name": "Response",
+     "bits": 1,
+     "role": "type",
+     "show": "dec",
+     "means": "0 is a question, 1 is an answer.",
+     "says": "Question",
+     "mark": "QR"
+    },
+    {
+     "name": "Operation",
+     "bits": 4,
+     "role": "type",
+     "show": "dec",
+     "means": "The kind of question.",
+     "says": "Standard",
+     "mark": "Op"
+    },
+    {
+     "name": "Authoritative",
+     "bits": 1,
+     "role": "control",
+     "show": "dec",
+     "means": "The answer comes from the server in charge.",
+     "says": "No",
+     "mark": "AA"
+    },
+    {
+     "name": "Truncated",
+     "bits": 1,
+     "role": "control",
+     "show": "dec",
+     "means": "The answer was too long and was cut.",
+     "says": "No",
+     "mark": "TC"
+    },
+    {
+     "name": "Recursion desired",
+     "bits": 1,
+     "role": "control",
+     "show": "dec",
+     "means": "Please ask the other servers for me.",
+     "says": "Yes",
+     "mark": "RD"
+    },
+    {
+     "name": "Recursion available",
+     "bits": 1,
+     "role": "control",
+     "show": "dec",
+     "means": "The server can do that.",
+     "says": "No",
+     "mark": "RA"
+    },
+    {
+     "name": "Reserved",
+     "bits": 3,
+     "role": "other",
+     "show": "dec",
+     "means": "Zero in the first text. Two of these bits now belong to signed answers.",
+     "says": null,
+     "mark": "Z"
+    },
+    {
+     "name": "Response code",
+     "bits": 4,
+     "role": "type",
+     "show": "dec",
+     "means": "0 is no error, 3 is: there is no such name.",
+     "says": "No error",
+     "mark": "Code"
+    },
+    {
+     "name": "Questions",
+     "bits": 16,
+     "role": "size",
+     "show": "dec",
+     "means": "How many questions follow."
+    },
+    {
+     "name": "Answers",
+     "bits": 16,
+     "role": "size",
+     "show": "dec",
+     "means": "How many answers follow."
+    },
+    {
+     "name": "Authorities",
+     "bits": 16,
+     "role": "size",
+     "show": "dec",
+     "means": "How many entries name the servers in charge."
+    },
+    {
+     "name": "Additional entries",
+     "bits": 16,
+     "role": "size",
+     "show": "dec",
+     "means": "How many entries give extra help."
+    }
+   ],
+   "quirk": {
+    "text": "A question over UDP was limited to 512 bytes. A longer answer sets the TC bit, and the client asks again over TCP.",
+    "ref": 18
+   }
+  },
+  {
+   "id": "http2",
+   "name": "HTTP/2 frame",
+   "short": "HTTP/2",
+   "layer": "application",
+   "tech": "world-wide-web",
+   "since": 2015,
+   "standard": "RFC 9113 (first RFC 7540)",
+   "ref": 24,
+   "what": "Carries many web requests at the same time in one connection. Each one is a stream with a number.",
+   "example": "A browser asks for a page.",
+   "hex": "00002e010500000001",
+   "fields": [
+    {
+     "name": "Length",
+     "bits": 24,
+     "role": "size",
+     "show": "dec",
+     "means": "Bytes that follow this header.",
+     "says": "46 bytes"
+    },
+    {
+     "name": "Type",
+     "bits": 8,
+     "role": "type",
+     "show": "dec",
+     "means": "What the frame carries.",
+     "says": "Headers of a request"
+    },
+    {
+     "name": "Flags",
+     "bits": 8,
+     "role": "control",
+     "show": "hex",
+     "means": "Their meaning depends on the type.",
+     "says": "Request complete"
+    },
+    {
+     "name": "Reserved",
+     "bits": 1,
+     "role": "other",
+     "show": "dec",
+     "means": "Must be zero.",
+     "says": null,
+     "mark": "R"
+    },
+    {
+     "name": "Stream identifier",
+     "bits": 31,
+     "role": "address",
+     "show": "dec",
+     "means": "The request that this frame belongs to. Browsers use the odd numbers."
+    }
+   ],
+   "quirk": {
+    "text": "HTTP/1.1 was plain text that a person can read. HTTP/2 is binary, and this header has nine bytes.",
+    "ref": 24
+   }
+  },
+  {
+   "id": "websocket",
+   "name": "WebSocket frame",
+   "short": "WebSocket",
+   "layer": "application",
+   "tech": "world-wide-web",
+   "since": 2011,
+   "standard": "RFC 6455",
+   "ref": 25,
+   "what": "Keeps a web connection open, so that both sides can speak at any time. Chats and live charts use it.",
+   "example": "The word \"Hello\" from a browser.",
+   "hex": "818537fa213d",
+   "fields": [
+    {
+     "name": "Final fragment",
+     "bits": 1,
+     "role": "control",
+     "show": "dec",
+     "means": "This is the last piece of the message.",
+     "says": "Yes",
+     "mark": "FIN"
+    },
+    {
+     "name": "Reserved",
+     "bits": 3,
+     "role": "other",
+     "show": "dec",
+     "means": "For extensions, such as compression.",
+     "says": null,
+     "mark": "RSV"
+    },
+    {
+     "name": "Opcode",
+     "bits": 4,
+     "role": "type",
+     "show": "dec",
+     "means": "What the frame carries.",
+     "says": "Text"
+    },
+    {
+     "name": "Mask",
+     "bits": 1,
+     "role": "control",
+     "show": "dec",
+     "means": "A 1 from the browser, a 0 from the server.",
+     "says": "Scrambled",
+     "mark": "Mask"
+    },
+    {
+     "name": "Payload length",
+     "bits": 7,
+     "role": "size",
+     "show": "dec",
+     "means": "126 and 127 say that a longer number follows.",
+     "says": "5 bytes"
+    },
+    {
+     "name": "Masking key",
+     "bits": 32,
+     "role": "check",
+     "show": "hex",
+     "means": "The random key. It is no secret: it stands right here."
+    }
+   ],
+   "quirk": {
+    "text": "A browser must scramble its data with a random key. It stops a page from writing words that an old proxy takes for a request.",
+    "ref": 25
+   }
+  },
+  {
+   "id": "ntp",
+   "name": "NTP answer",
+   "short": "NTP",
+   "layer": "application",
+   "tech": "ntp",
+   "since": 1985,
+   "standard": "RFC 5905 (first RFC 958)",
+   "ref": 26,
+   "what": "Sets the clock of a computer. Four times in and out let it calculate how long the message was on the way.",
+   "example": "A time server answers at noon on December 28, 2026.",
+   "hex": "240106ec000000000000001047505300eedccdbd00000000eedccdc000000000eedccdc003126e97eedccdc00353f7ce",
+   "fields": [
+    {
+     "name": "Leap indicator",
+     "bits": 2,
+     "role": "control",
+     "show": "dec",
+     "means": "Warns of a leap second at the end of the month.",
+     "says": "None",
+     "mark": "Leap"
+    },
+    {
+     "name": "Version",
+     "bits": 3,
+     "role": "type",
+     "show": "dec",
+     "means": "The version of NTP.",
+     "says": null,
+     "mark": "Ver"
+    },
+    {
+     "name": "Mode",
+     "bits": 3,
+     "role": "type",
+     "show": "dec",
+     "means": "Who is speaking.",
+     "says": "Server"
+    },
+    {
+     "name": "Stratum",
+     "bits": 8,
+     "role": "control",
+     "show": "dec",
+     "means": "Steps from a reference clock. 1 is a server with its own."
+    },
+    {
+     "name": "Poll",
+     "bits": 8,
+     "role": "control",
+     "show": "dec",
+     "means": "The pause between two questions, as a power of two.",
+     "says": "64 seconds"
+    },
+    {
+     "name": "Precision",
+     "bits": 8,
+     "role": "control",
+     "show": "s8",
+     "means": "The smallest step of the clock, as a power of two.",
+     "says": "About 1 microsecond"
+    },
+    {
+     "name": "Root delay",
+     "bits": 32,
+     "role": "control",
+     "show": "fix16",
+     "means": "The way to the reference clock and back.",
+     "says": "0 seconds"
+    },
+    {
+     "name": "Root dispersion",
+     "bits": 32,
+     "role": "control",
+     "show": "fix16",
+     "means": "The largest error that the server expects.",
+     "says": "0.24 milliseconds"
+    },
+    {
+     "name": "Reference ID",
+     "bits": 32,
+     "role": "address",
+     "show": "ascii",
+     "means": "The source of the time.",
+     "says": "A GPS receiver"
+    },
+    {
+     "name": "Reference timestamp",
+     "bits": 64,
+     "role": "control",
+     "show": "ntp",
+     "means": "When the clock was last set."
+    },
+    {
+     "name": "Origin timestamp",
+     "bits": 64,
+     "role": "control",
+     "show": "ntp",
+     "means": "When the question left, by the clock of the client."
+    },
+    {
+     "name": "Receive timestamp",
+     "bits": 64,
+     "role": "control",
+     "show": "ntp",
+     "means": "When the question arrived."
+    },
+    {
+     "name": "Transmit timestamp",
+     "bits": 64,
+     "role": "control",
+     "show": "ntp",
+     "means": "When the answer left."
+    }
+   ],
+   "quirk": {
+    "text": "The seconds count from 1900 in 32 bits. In 2036 they start again at zero.",
+    "ref": 26
+   }
+  },
+  {
+   "id": "rtp",
+   "name": "RTP packet",
+   "short": "RTP",
+   "layer": "application",
+   "since": 1996,
+   "standard": "RFC 3550 (first RFC 1889)",
+   "ref": 27,
+   "what": "Carries sound and pictures of calls. The receiver puts the pieces in order and plays each one at its time.",
+   "example": "20 milliseconds of a telephone call.",
+   "hex": "80001267000b80605f3a9c21",
+   "fields": [
+    {
+     "name": "Version",
+     "bits": 2,
+     "role": "type",
+     "show": "dec",
+     "means": "The version of RTP.",
+     "says": null,
+     "mark": "Ver"
+    },
+    {
+     "name": "Padding",
+     "bits": 1,
+     "role": "control",
+     "show": "dec",
+     "means": "Fill bytes at the end.",
+     "says": "No",
+     "mark": "Pad"
+    },
+    {
+     "name": "Extension",
+     "bits": 1,
+     "role": "control",
+     "show": "dec",
+     "means": "An extra header follows.",
+     "says": "No",
+     "mark": "Ext"
+    },
+    {
+     "name": "Source count",
+     "bits": 4,
+     "role": "size",
+     "show": "dec",
+     "means": "How many voices a mixer has joined.",
+     "says": null,
+     "mark": "Count"
+    },
+    {
+     "name": "Marker",
+     "bits": 1,
+     "role": "control",
+     "show": "dec",
+     "means": "For example, the start of speech after silence.",
+     "says": "No",
+     "mark": "Mark"
+    },
+    {
+     "name": "Payload type",
+     "bits": 7,
+     "role": "type",
+     "show": "dec",
+     "means": "How the sound is coded.",
+     "says": "Telephone sound (PCMU)"
+    },
+    {
+     "name": "Sequence number",
+     "bits": 16,
+     "role": "control",
+     "show": "dec",
+     "means": "Goes up by one. A gap shows a lost packet."
+    },
+    {
+     "name": "Timestamp",
+     "bits": 32,
+     "role": "control",
+     "show": "dec",
+     "means": "When this piece must play, in steps of the sound."
+    },
+    {
+     "name": "Source (SSRC)",
+     "bits": 32,
+     "role": "address",
+     "show": "hex",
+     "means": "A random number for each voice in the call."
+    }
+   ],
+   "quirk": {
+    "text": "A piece that comes too late is worth nothing. So a lost one is not sent again: you hear a tiny gap.",
+    "ref": 27
+   }
+  },
+  {
+   "id": "coap",
+   "name": "CoAP message",
+   "short": "CoAP",
+   "layer": "application",
+   "since": 2014,
+   "standard": "RFC 7252",
+   "ref": 28,
+   "what": "A web request for the smallest devices, such as a sensor with a battery. The header has four bytes.",
+   "example": "A lamp is asked for its state.",
+   "hex": "40017531",
+   "fields": [
+    {
+     "name": "Version",
+     "bits": 2,
+     "role": "type",
+     "show": "dec",
+     "means": "The version of CoAP.",
+     "says": null,
+     "mark": "Ver"
+    },
+    {
+     "name": "Type",
+     "bits": 2,
+     "role": "type",
+     "show": "dec",
+     "means": "0 asks for a confirmation.",
+     "says": "Confirm it"
+    },
+    {
+     "name": "Token length",
+     "bits": 4,
+     "role": "size",
+     "show": "dec",
+     "means": "Bytes of a token that joins question and answer.",
+     "says": null,
+     "mark": "Token"
+    },
+    {
+     "name": "Code",
+     "bits": 8,
+     "role": "type",
+     "show": "code",
+     "means": "What the message wants.",
+     "says": "GET"
+    },
+    {
+     "name": "Message ID",
+     "bits": 16,
+     "role": "control",
+     "show": "dec",
+     "means": "The confirmation repeats it."
+    }
+   ],
+   "quirk": {
+    "text": "The code reads like the web: 4.04 means \"not found\", as 404 does there.",
+    "ref": 28
+   }
+  },
+  {
+   "id": "mqtt",
+   "name": "MQTT message",
+   "short": "MQTT",
+   "layer": "application",
+   "since": 1999,
+   "standard": "MQTT 3.1.1 (2014)",
+   "ref": 29,
+   "what": "Sensors send values to a broker, and the broker passes them to all who asked for them.",
+   "example": "A sensor reports a temperature.",
+   "hex": "3218",
+   "fields": [
+    {
+     "name": "Packet type",
+     "bits": 4,
+     "role": "type",
+     "show": "dec",
+     "means": "One of 14 kinds.",
+     "says": "Publish",
+     "mark": "Type"
+    },
+    {
+     "name": "Duplicate",
+     "bits": 1,
+     "role": "control",
+     "show": "dec",
+     "means": "This is a second try.",
+     "says": "No",
+     "mark": "DUP"
+    },
+    {
+     "name": "Quality of service",
+     "bits": 2,
+     "role": "control",
+     "show": "dec",
+     "means": "How sure the delivery must be: 0, 1 or 2.",
+     "says": "At least once",
+     "mark": "QoS"
+    },
+    {
+     "name": "Retain",
+     "bits": 1,
+     "role": "control",
+     "show": "dec",
+     "means": "The broker keeps the value for those who come later.",
+     "says": "No",
+     "mark": "Keep"
+    },
+    {
+     "name": "Remaining length",
+     "bits": 8,
+     "role": "size",
+     "show": "dec",
+     "means": "Bytes that follow. Long messages use up to four bytes here.",
+     "says": "24 bytes"
+    }
+   ],
+   "quirk": {
+    "text": "A complete sign of life has two bytes: this header with nothing behind it.",
+    "ref": 29
+   }
+  },
+  {
+   "id": "bgp",
+   "name": "BGP message",
+   "short": "BGP",
+   "layer": "application",
+   "tech": "bgp",
+   "since": 1989,
+   "standard": "RFC 4271 (first RFC 1105)",
+   "ref": 30,
+   "what": "The networks of the Internet tell each other which addresses they can reach. It runs over TCP between two routers.",
+   "example": "A router says that it is still there.",
+   "hex": "ffffffffffffffffffffffffffffffff001304",
+   "fields": [
+    {
+     "name": "Marker",
+     "bits": 128,
+     "role": "other",
+     "show": "hex",
+     "means": "All ones, for old versions."
+    },
+    {
+     "name": "Length",
+     "bits": 16,
+     "role": "size",
+     "show": "dec",
+     "means": "Bytes with this header.",
+     "says": "19 bytes"
+    },
+    {
+     "name": "Type",
+     "bits": 8,
+     "role": "type",
+     "show": "dec",
+     "means": "One of four kinds in the first text.",
+     "says": "I am still here"
+    }
+   ],
+   "quirk": {
+    "text": "The 16 bytes of ones are left from an old plan for security. Nobody uses them, but each message still has them.",
+    "ref": 30
+   }
+  }
+ ],
+ "packets": [
+  {
+   "id": "web",
+   "name": "Web page",
+   "what": "A browser asks for a page over HTTP/2.",
+   "parts": [
+    [
+     "ethernet",
+     14
+    ],
+    [
+     "ipv4",
+     20
+    ],
+    [
+     "tcp",
+     32
+    ],
+    [
+     "tls",
+     5
+    ],
+    [
+     "http2",
+     9
+    ]
+   ],
+   "data": [
+    "The request",
+    46
+   ],
+   "tail": [
+    [
+     "TLS seal",
+     "tls",
+     17
+    ],
+    [
+     "Frame check",
+     "ethernet",
+     4
+    ]
+   ],
+   "ref": 24
+  },
+  {
+   "id": "web3",
+   "name": "Web page over HTTP/3",
+   "what": "The same request over QUIC. Encryption is part of the transport.",
+   "parts": [
+    [
+     "ethernet",
+     14
+    ],
+    [
+     "ipv4",
+     20
+    ],
+    [
+     "udp",
+     8
+    ],
+    [
+     "quic",
+     13,
+     "short header"
+    ]
+   ],
+   "data": [
+    "The request",
+    50
+   ],
+   "tail": [
+    [
+     "QUIC seal",
+     "quic",
+     16
+    ],
+    [
+     "Frame check",
+     "ethernet",
+     4
+    ]
+   ],
+   "ref": 20
+  },
+  {
+   "id": "name",
+   "name": "Name lookup",
+   "what": "A question for the address of example.com.",
+   "parts": [
+    [
+     "ethernet",
+     14
+    ],
+    [
+     "ipv4",
+     20
+    ],
+    [
+     "udp",
+     8
+    ],
+    [
+     "dns",
+     12
+    ]
+   ],
+   "data": [
+    "example.com, type, class",
+    17
+   ],
+   "tail": [
+    [
+     "Frame check",
+     "ethernet",
+     4
+    ]
+   ],
+   "ref": 18
+  },
+  {
+   "id": "call",
+   "name": "Telephone call",
+   "what": "20 milliseconds of sound at 64 kbit/s.",
+   "parts": [
+    [
+     "ethernet",
+     14
+    ],
+    [
+     "ipv4",
+     20
+    ],
+    [
+     "udp",
+     8
+    ],
+    [
+     "rtp",
+     12
+    ]
+   ],
+   "data": [
+    "Sound",
+    160
+   ],
+   "tail": [
+    [
+     "Frame check",
+     "ethernet",
+     4
+    ]
+   ],
+   "ref": 27
+  },
+  {
+   "id": "tunnel",
+   "name": "Ping in a tunnel",
+   "what": "WireGuard carries a whole IP packet and hides it.",
+   "parts": [
+    [
+     "ethernet",
+     14
+    ],
+    [
+     "ipv4",
+     20
+    ],
+    [
+     "udp",
+     8
+    ],
+    [
+     "wireguard",
+     16
+    ],
+    [
+     "ipv4",
+     20
+    ],
+    [
+     "icmp",
+     8
+    ]
+   ],
+   "data": [
+    "Ping data",
+    56
+   ],
+   "tail": [
+    [
+     "Filling and seal",
+     "wireguard",
+     28
+    ],
+    [
+     "Frame check",
+     "ethernet",
+     4
+    ]
+   ],
+   "ref": 22
+  },
+  {
+   "id": "cluster",
+   "name": "Request between two pods",
+   "what": "VXLAN carries a whole Ethernet frame from one node of a cluster to another.",
+   "parts": [
+    [
+     "ethernet",
+     14
+    ],
+    [
+     "ipv4",
+     20
+    ],
+    [
+     "udp",
+     8
+    ],
+    [
+     "vxlan",
+     8
+    ],
+    [
+     "ethernet",
+     14
+    ],
+    [
+     "ipv4",
+     20
+    ],
+    [
+     "tcp",
+     32
+    ]
+   ],
+   "data": [
+    "The request",
+    78
+   ],
+   "tail": [
+    [
+     "Frame check",
+     "ethernet",
+     4
+    ]
+   ],
+   "ref": 2
+  }
+ ],
+ "refs": [
+  {
+   "title": "The Ethernet: A Local Area Network, Data Link Layer and Physical Layer Specifications, Version 2.0 (1982)",
+   "publisher": "Digital Equipment Corporation, Intel and Xerox",
+   "url": "http://decnet.ipv7.net/docs/dundas/aa-k759b-tk.pdf"
+  },
+  {
+   "title": "IEEE 802.1Q",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/IEEE_802.1Q",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "RFC 7348: Virtual eXtensible Local Area Network (VXLAN)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc7348.txt"
+  },
+  {
+   "title": "include/linux/ieee80211.h (struct ieee80211_hdr_3addr)",
+   "publisher": "Linux kernel",
+   "url": "https://github.com/torvalds/linux/blob/master/include/linux/ieee80211.h",
+   "licence": "GPL-2.0"
+  },
+  {
+   "title": "Asynchronous Transfer Mode",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Asynchronous_Transfer_Mode",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "RFC 3032: MPLS Label Stack Encoding",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc3032.txt"
+  },
+  {
+   "title": "RFC 826: An Ethernet Address Resolution Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc826.txt"
+  },
+  {
+   "title": "RFC 791: Internet Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc791.txt"
+  },
+  {
+   "title": "RFC 8200: Internet Protocol, Version 6 (IPv6) Specification",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc8200.txt"
+  },
+  {
+   "title": "RFC 792: Internet Control Message Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc792.txt"
+  },
+  {
+   "title": "RFC 1393: Traceroute Using an IP Option",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1393.txt"
+  },
+  {
+   "title": "RFC 2784: Generic Routing Encapsulation (GRE)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc2784.txt"
+  },
+  {
+   "title": "RFC 4303: IP Encapsulating Security Payload (ESP)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc4303.txt"
+  },
+  {
+   "title": "RFC 2328: OSPF Version 2",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc2328.txt"
+  },
+  {
+   "title": "RFC 802: The ARPANET 1822L Host Access Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc802.txt"
+  },
+  {
+   "title": "RFC 878: The ARPANET 1822L Host Access Protocol (1983)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc878.txt"
+  },
+  {
+   "title": "RFC 9293: Transmission Control Protocol (TCP)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc9293.txt"
+  },
+  {
+   "title": "RFC 768: User Datagram Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc768.txt"
+  },
+  {
+   "title": "RFC 1035: Domain Names: Implementation and Specification",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1035.txt"
+  },
+  {
+   "title": "RFC 9260: Stream Control Transmission Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc9260.txt"
+  },
+  {
+   "title": "RFC 9000: QUIC: A UDP-Based Multiplexed and Secure Transport",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc9000.txt"
+  },
+  {
+   "title": "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc8446.txt"
+  },
+  {
+   "title": "Protocol and Cryptography",
+   "publisher": "WireGuard",
+   "url": "https://www.wireguard.com/protocol/"
+  },
+  {
+   "title": "RFC 4253: The Secure Shell (SSH) Transport Layer Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc4253.txt"
+  },
+  {
+   "title": "RFC 9113: HTTP/2",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc9113.txt"
+  },
+  {
+   "title": "RFC 6455: The WebSocket Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc6455.txt"
+  },
+  {
+   "title": "RFC 5905: Network Time Protocol Version 4",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc5905.txt"
+  },
+  {
+   "title": "RFC 3550: RTP: A Transport Protocol for Real-Time Applications",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc3550.txt"
+  },
+  {
+   "title": "RFC 7252: The Constrained Application Protocol (CoAP)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc7252.txt"
+  },
+  {
+   "title": "MQTT Version 3.1.1",
+   "publisher": "OASIS",
+   "url": "https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html"
+  },
+  {
+   "title": "RFC 4271: A Border Gateway Protocol 4 (BGP-4)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc4271.txt"
+  }
+ ]
+}

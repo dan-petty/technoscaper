@@ -1,0 +1,124 @@
+// Four pages beside Signals about the rules of a network: its protocols, packets inside packets, one packet header bit by bit, and addresses over time.
+import { lanes } from '../core/lanes.js';
+import { rowsOf } from '../core/rows.js';
+import { dots, bars, table } from '../core/plot.js';
+import { library } from '../core/tech.js';
+import { el, eraOf, writer, credits } from '../core/notes.js';
+import { fields, pieces, text, many as big, room, size } from '../core/bits.js';
+const PAGES = { protocols, packets, headers, addresses }, ISO = Math.acos(1 / Math.sqrt(3));
+export async function page(app, id, first) { const data = await app.data(`protocols/${id === 'packets' ? 'headers' : id}`), lib = await library(app.data).catch(() => new Map()); return PAGES[id](app, data, lib, first); }
+
+/** What a page needs for its list: buttons that lead on, and lines with sources. */
+const tools = ({ open }, lib, file) => { const door = (name, scene, arg) => el('button', name, { type: 'button', className: 'line', onclick: () => open({ scene, arg }) }); return { line: writer(file.refs), door, about(id) { const t = id && lib.get(id); return t ? [door(`Read about: ${t.name}`, 'tech', t.id)] : []; } }; };
+const list = (cls, ...items) => { const u = el('ul', null, { className: cls }); u.append(...items); return u; };
+/** A name on a level face: along x, or along the depth where the face is narrow. x, z: the middle of the face; w, d: its size; share: [from, to] of the depth for this line. */
+function face({ T }, words, { x, y, z, w, d, big: most = .4, share = [0, 1] }) {
+  const V = (a, b, c) => new T.Vector3(a, b, c), [a, b] = share; if (w >= 1.3 || w >= d) { const h = d * (b - a); return { text: words, at: () => V(x, y, z - d / 2 + d * a), right: V(1, 0, 0), down: V(0, 0, 1), w: w * .88, h, big: Math.min(most, h * .8) }; }
+  return { text: words, at: () => V(x - w / 2 + w * .06, y, z), right: V(0, 0, -1), down: V(1, 0, 0), w: d * .9, h: w * .88, big: Math.min(most, w * .75) };
+}
+/** The ground of a lane, from its left end as far as w. */
+const strip = (kit, eng, L, w, d) => { const b = bed(kit, eng, w + .8 + .3, d); b.position.x = -L - .8 + (w + 1.1) / 2; return b; };
+const bed = (kit, eng, w, d) => { const b = kit.box(w, .1, d, { cast: false }); Object.defineProperty(b.userData, 'tone', { get: () => (eng.style?.letters ? .2 : .85) }); return kit.at(b, 0, -.1, 0); };
+const frame = (kit, boxes, pad) => { const v = kit.framing(boxes, Math.PI / 4, ISO, pad); return { view: { target: v.target, height: v.height, aspect: v.aspect }, aim: az => kit.framing(boxes, az, ISO, pad).target }; };
+/** The look of a field, by its role: [accent, tone]. */
+const LOOK = { address: [1, .55], type: [2, .6], size: [0, .62], check: [3, .6], control: [0, .92], other: [0, .4] }, ROLE = { address: 'Address or number', type: 'What it is', size: 'Size or count', check: 'Check', control: 'Control', other: 'Reserved' };
+
+/** One header, 32 bits to a row, as in the specifications. Each bit of a real example stands as a pin: high is 1, low is 0. */
+function headers(app, file, lib, first) {
+  const { kit, eng, calls, side, setArg, open } = app, { T, box, at, group, many } = kit, [id, open1] = (first || '').split('-'), h = file.items.find(x => x.id === id) || file.items.find(x => x.id === 'ipv4'), U = .5, D = 1.7, GAP = .05, HIGH = .3;
+  const all = fields(h), rows = Math.ceil(h.hex.length * 4 / 32), root = new T.Group(), X = b => (b - 16) * U, Z = r => (r - rows / 2) * D, names = [], short = Math.min(32, h.hex.length * 4), { line, door, about } = tools(app, lib, file);
+  const nodes = all.map((f, i) => {
+    const g = new T.Group(), cut = pieces(f), [accent, tone] = LOOK[f.role], best = cut.reduce((a, b) => (b.bits * b.rows > a.bits * a.rows ? b : a)); let bit = 0; const on = [], off = [];
+    for (const p of cut) {
+      const w = p.bits * U - GAP, d = p.rows * D - GAP, x = X(p.from) + p.bits * U / 2, z = Z(p.row) + p.rows * D / 2; g.add(at(box(w, HIGH, d, { tone, accent }), x, 0, z));
+      for (let k = 0; k < p.bits * p.rows; k++, bit++) (f.raw[bit] === '1' ? on : off).push([X(p.from + k % p.bits) + U / 2, HIGH, Z(p.row + Math.floor(k / p.bits) + 1) - .24]);
+      if (p === best) { const wide = p.bits > 3, depth = D - .5, put = (t, share, most) => names.push({ ...face(kit, t, { x, y: HIGH + .01, z: Z(p.row) + depth / 2 + .04, w, d: depth, share, big: most }), deep: accent === 2 }); if (wide) { put(f.mark && p.bits < 7 ? f.mark : f.name, [0, .58], .52); put(text(f), [.58, 1], .4); } else put(f.mark || f.name, [0, 1], .36); }
+    }
+    if (on.length) g.add(many(box(.28, .2, .22), on, { tone: .12, eachId: false })); if (off.length) g.add(many(box(.28, .035, .22), off, { tone: .97, eachId: false }));
+    g.userData.part = { n: i + 1, name: `${f.name}: ${text(f)}`, note: `${f.bits === 1 ? 'One bit' : `${f.bits} bits`}. ${f.says ? `${f.says}. ` : ''}${f.means}` }; root.add(g); return g;
+  });
+  root.add(at(bed(kit, eng, short * U + .5, rows * D + .5), X(short / 2), -.1, 0));
+  const pick = el('select', null, { id: 'header', ariaLabel: 'Header', onchange: () => open({ scene: 'links', arg: `headers-${pick.value}`, swap: true }) }), LAYER = { link: 'Local links', network: 'Network', transport: 'Transport', security: 'Security', application: 'Applications' };
+  pick.append(...Object.entries(LAYER).map(([k, name]) => { const g = el('optgroup', null, { label: name }); g.append(...file.items.filter(x => x.layer === k).map(x => new Option(x.name, x.id, x === h, x === h))); return g; })); side.append(pick);
+  const panel = el('div', null, { id: 'part-panel', className: 'parts' }), rowsL = rowsOf({ eng, calls, panel, changed: n => setArg(`headers-${h.id}${n == null ? '' : `-${n}`}`) }, all.map((f, i) => ({ n: i + 1, name: f.name, nodes: () => [nodes[i]], body: [line('p', f.means), list('facts', line('li', ['Here', `${text(f)}${f.says ? ` (${f.says})` : ''}`]), line('li', ['Size', f.bits === 1 ? '1 bit' : f.bits % 8 ? `${f.bits} bits` : `${f.bits} bits (${f.bits / 8} ${f.bits === 8 ? 'byte' : 'bytes'})`]), line('li', ['Kind', ROLE[f.role]]))] })));
+  const intro = el('section', null, { className: 'trend' }), inside = file.packets.filter(p => p.parts.some(q => q[0] === h.id));
+  intro.append(line('p', h.what, h.ref), list('facts', line('li', ['Example', h.example]), line('li', ['Length', `${h.hex.length / 2} bytes`]), line('li', ['Rules', h.standard]), line('li', ['Since', h.since])), list('quirks', line('li', h.quirk.text, h.quirk.ref)), ...(h.tail ? [line('p', h.tail.means)] : []));
+  const more = el('section', null, { className: 'trend' }); more.append(...inside.map(p => door(`See it in: ${p.name}`, 'links', `packets-${p.id}`)), ...about(h.tech), table('The bytes of the example', ['Byte', 'Hexadecimal'], h.hex.match(/.{1,8}/g).map((r, i) => [i * 4, r.match(/../g).join(' ')])));
+  panel.append(intro, ...rowsL.rows, more); side.append(panel); if (rowsL.rows[open1 - 1]) rowsL.rows[open1 - 1].open = true;
+  const V = (x, y, z) => new T.Vector3(x, y, z), half = rows * D / 2, f = frame(kit, [new T.Box3(V(X(0) - .9, -.1, -half - .8), V(X(short) + .3, .6, half + .3))], [.3, .3, .3]);
+  return {
+    root, title: h.name, caption: 'A real example. Each row has 32 bits: a high pin is a 1, a low one is a 0.', radius: 26, ...f, ...rowsL.ways, credits: credits(file.refs.filter((_, i) => [h.ref, h.quirk.ref].includes(i))), callouts: () => [],
+    signs: () => [...names, ...[0, 8, 16, 24, 31].filter(b => b < short).map(b => ({ text: `${b}`, bare: true, at: () => V(X(b) + U / 2, .01, -half - .72), right: V(1, 0, 0), down: V(0, 0, 1), w: 1, h: .5, big: .36 })), ...Array.from({ length: rows }, (_, r) => ({ text: `${r * 4}`, bare: true, at: () => V(X(0) - .62, .01, Z(r) + .5), right: V(1, 0, 0), down: V(0, 0, 1), w: .8, h: .5, big: .36 }))],
+  };
+}
+
+/** Six messages at one scale. Each step of a stair is one protocol: its header is the free part at the left, and all that stands on it is its load. */
+function packets(app, file, lib, first) {
+  const { kit, eng, calls, side, refresh, still, setArg, open } = app, { T, box, at } = kit, head = Object.fromEntries(file.items.map(h => [h.id, h])), root = new T.Group(), L = 8, DEEP = 1.7, STEP = .24, { line, door } = tools(app, lib, file), bytes = n => `${n} ${n === 1 ? 'byte' : 'bytes'}`;
+  const sum = p => [...p.parts, p.data, ...p.tail.map(t => [t[0], t[2]])].reduce((n, q) => n + q[1], 0), S = 2 * L / Math.max(...file.packets.map(sum)), rows = [];
+  file.packets.forEach((p, i) => {
+    const g = new T.Group(), names = []; let a = 0, z = sum(p), left = [...p.tail]; const all = z, X = b => -L + b * S;
+    const put = (from, to, k, look, words, wide, node) => { const w = (to - from) * S; const m = at(box(w - .03, STEP, DEEP - .3 - k * .02, look), X(from) + w / 2, k * STEP, 0); m.userData = { ...m.userData, ...node }; g.add(m); if (words) names.push({ deep: look.accent === 2, words, x: X(from) + wide * S / 2, y: (k + 1) * STEP + .01, w: wide * S - .06 }); };
+    p.parts.forEach(([id, n], k) => {
+      const h = head[id], last = k === p.parts.findIndex(q => q[0] === id) && left.length && left.at(-1)[1] === id ? left.pop() : null, [accent, tone] = { link: [0, .45], network: [1, .55], transport: [2, .6], security: [3, .6], application: [0, .8] }[h.layer], from = a, to = z;
+      put(from, to, k, { accent, tone }, h.short, n, { part: { n: i + 1, name: `${h.short}: ${bytes(n)}`, note: `${h.what}${last ? ` At the end: ${last[0]}, ${bytes(last[2])}.` : ''}` }, enter: { scene: 'links', arg: `headers-${id}` } }); a += n; if (last) z -= last[2];
+    });
+    put(a, z, p.parts.length, { tone: .97 }, `${p.data[0]}, ${bytes(p.data[1])}`, z - a, { part: { n: i + 1, name: `${p.data[0]}: ${bytes(p.data[1])}`, note: 'The load itself. All the rest is there to bring it to the right place.' } });
+    const ground = strip(kit, eng, L, all * S, DEEP); g.add(ground); g.userData = { era: 5, part: { n: i + 1, name: p.name, note: p.what } }; root.add(g); rows.push({ p, g, names, ground, all, end: -L + all * S + .3, high: (p.parts.length + 1) * STEP, deep: DEEP });
+  });
+  const l = lanes({ kit, eng, refresh, still }, rows, { L, SPACE: .5, left: 3.2 }), panel = el('div', null, { id: 'part-panel', className: 'parts' }), share = r => Math.round(r.p.data[1] / r.all * 100);
+  const li = rowsOf({ eng, calls, panel, changed: n => setArg(n == null ? 'packets' : `packets-${rows[n - 1].p.id}`) }, rows.map((r, i) => ({ n: i + 1, name: r.p.name, nodes: () => [r.ground], body: [line('p', r.p.what, r.p.ref), list('facts', line('li', ['On the wire', bytes(r.all)]), line('li', ['Load', `${bytes(r.p.data[1])}, ${share(r)}% of it`])), ...r.p.parts.map(([id, n, note]) => door(`${head[id].short}: ${bytes(n)}${note ? ` (${note})` : ''}`, 'links', `headers-${id}`)), list('facts', ...r.p.tail.map(t => line('li', [t[0], bytes(t[2])])))] })));
+  panel.append(table('How much is load?', ['Message', 'On the wire', 'Load', 'Share'], rows.map((r, i) => [el('button', r.p.name, { type: 'button', onclick: () => { li.rows[i].open = true; } }), r.all, r.p.data[1], `${share(r)}%`])), ...li.rows); side.append(panel); const at1 = rows.findIndex(r => r.p.id === first); if (at1 >= 0) li.rows[at1].open = true;
+  return {
+    root, title: 'Packets inside packets', caption: 'Six messages at one scale. Each step is one protocol: its header lies free at the left, and all that stands on it is its load. The shapes at the right are seals and checks.', radius: 30, view: l.view, aim: l.aim, tick: l.tick, ...li.ways, credits: credits(file.refs),
+    callouts: () => rows.map((r, i) => ({ n: i + 1, text: r.p.name, sub: `${r.all} bytes`, inline: true, listed: true, ...(eng.w > 620 ? { row: 'lanes' } : {}), act: () => {}, at: l.label(r) })),
+    signs: () => rows.flatMap(r => r.names.map(n => { const s = face(kit, n.words, { x: n.x, y: n.y, z: 0, w: n.w, d: DEEP - .45, big: .4 }), p = s.at(); return { ...s, deep: n.deep, at: () => p.clone().setZ(p.z + r.g.position.z) }; })),
+  };
+}
+
+/** All protocols on terraces: one for each layer, from the local link in front up to the applications at the back. Time runs to the right. */
+function protocols(app, file, lib, first) {
+  const { kit, eng, calls, side, setArg, open } = app, { T, box, at } = kit, phone = app.eng.w <= 620, W = 2.3, D = 1.02, RISE = .32, root = new T.Group(), { line, door, about } = tools(app, lib, file), names = [], bare = [], V = (x, y, z) => new T.Vector3(x, y, z);
+  const decade = d => Math.max(1970, Math.floor(d.since / 10) * 10), years = [...new Set(file.items.map(decade))].sort(), of = (l, y) => file.items.filter(d => d.layer === l.id && decade(d) === y).sort((a, b) => a.since - b.since), cols = years.map(y => (Math.max(...file.layers.map(l => of(l, y).length)) > 3 ? 2 : 1)), wide = cols.reduce((s, n) => s + n * W + .35, 0), left = i => cols.slice(0, i).reduce((s, n) => s + n * W + .35, -wide / 2);
+  const deep = file.layers.map(l => Math.max(...years.map((y, i) => Math.ceil(of(l, y).length / cols[i]))) * D + .35), long = deep.reduce((a, b) => a + b); let z = -long / 2; const order = [], node = new Map();
+  file.layers.forEach((l, k) => {
+    const y = (file.layers.length - 1 - k) * RISE; root.add(at(box(wide + .3, y + .12, deep[k], { tone: k % 2 ? .72 : .84, cast: false }), 0, -.12, z + deep[k] / 2)); bare.push({ text: l.name, bare: true, at: () => V(wide / 2 + 1.95, -.11, z0 + .1), right: V(1, 0, 0), down: V(0, 0, 1), w: 2.9, h: 1, big: .44 }); const z0 = z;
+    years.forEach((yr, i) => of(l, yr).forEach((d, j) => {
+      const x = left(i) + .175 + (j % cols[i] + .5) * W, zz = z + .175 + (Math.floor(j / cols[i]) + .5) * D, g = at(kit.group(box(W - .14, .2, D - .14, { tone: d.header ? .55 : .97, accent: d.header ? 1 : 0 })), x, y, zz); const n = order.push(d); g.userData = { era: eraOf(d.since), part: { n, name: `${d.name}, ${d.since}`, note: d.what }, ...(d.header || d.tech ? { enter: d.header ? { scene: 'links', arg: `headers-${d.header}` } : { scene: 'tech', arg: d.tech } } : {}) };
+      root.add(g); node.set(d, g); names.push(face(kit, d.name, { x, y: y + .21, z: zz, w: W - .2, d: D - .2, big: .6 }));
+    })); z += deep[k];
+  });
+  years.forEach((y, i) => bare.push({ text: y === 1970 ? 'Before 1980' : `${y}s`, bare: true, at: () => V(left(i) + .175 + cols[i] * W / 2, -.11, long / 2 + .2), right: V(1, 0, 0), down: V(0, 0, 1), w: 2, h: .7, big: .5 }));
+  const panel = el('div', null, { id: 'part-panel', className: 'parts' }), li = rowsOf({ eng, calls, panel, changed: n => setArg(n == null ? 'protocols' : `protocols-${order[n - 1].id}`) }, order.map((d, i) => ({ n: i + 1, name: d.name, nodes: () => [node.get(d)], body: [line('p', d.what, d.ref), list('facts', line('li', ['Since', d.since]), line('li', ['Layer', file.layers.find(l => l.id === d.layer).name]), ...(d.port ? [line('li', ['Usual port', d.port])] : [])), ...(d.header ? [door('See its header, bit by bit', 'links', `headers-${d.header}`)] : []), ...about(d.tech)] })));
+  const go = d => { const r = li.rows[order.indexOf(d)]; r.open = true; }, trend = el('section', null, { className: 'trend' }), one = order.find(d => d.id === first); trend.append(el('h3', 'New protocols on this page, by decade', { ariaLevel: 2 }), bars({ items: years.map(y => ({ from: y, n: file.items.filter(d => decade(d) === y).length })), year: one?.since, go: y => { const d = order.filter(x => decade(x) === y).sort((a, b) => a.since - b.since)[0]; if (d) go(d); } }));
+  const head = name => { const s = el('section', null, { className: 'trend' }); s.append(el('h3', name, { ariaLevel: 2 })); return s; };
+  panel.append(trend, ...file.layers.flatMap(l => [head(l.name), ...li.rows.filter((_, i) => order[i].layer === l.id)])); side.append(panel); if (one) go(one);
+  const top = file.layers.length * RISE;
+  const sight = frame(kit, [new T.Box3(V(-wide / 2, -.1, -long / 2), V(wide / 2 + .3, top, long / 2 + .9)), new T.Box3(V(wide / 2, 0, -long / 2), V(wide / 2 + 3.4, 0, long / 2))], phone ? [.3, .3, .3] : [.3, 1.9, .3]);
+  if (phone) sight.view.height *= .72; // the names need larger letters; the arrows at the edges show that there is more
+  return { root, title: 'Network protocols', caption: `${order.length} rules for how machines talk. Each layer uses the ones in front of it. Time runs to the right. A second click on a colored one opens its header.`, radius: 34, ...sight, ...li.ways, credits: credits(file.refs), callouts: () => [], signs: () => [...names, ...bare] };
+}
+
+/** Kinds of addresses, each one as long as its bits. A form without a fixed length has a dotted outline. */
+function addresses(app, file, lib, first) {
+  const { kit, eng, calls, side, refresh, still, setArg } = app, { T, Links, box, at, many } = kit, L = 8, B = (2 * L - 2.8) / 128, DEEP = 1.4, HIGH = .3, root = new T.Group(), rows = [], { line, about } = tools(app, lib, file);
+  file.items.forEach((d, i) => {
+    const g = new T.Group(), names = [], lit = []; let x = -L;
+    d.parts.forEach((p, k) => {
+      const w = d.open ? Math.max(.5, p.text.length * .3) : p.n * Math.log2(p.of) * B, mid = x + w / 2, node = { part: { n: i + 1, name: `${d.name}: ${p.name.trim()}`, note: d.open ? `Here: ${p.text}. No fixed length.` : `Here: ${p.text}. ${p.n} ${p.of === 2 ? 'bits' : p.of === 10 ? (p.n === 1 ? 'digit' : 'digits') : 'letters'}.` } };
+      if (d.open) { const a = x + .03, b = x + w - .03, f = DEEP / 2 - .2, t = HIGH, o = box(w - .06, .02, 2 * f, { tone: .97 }); g.add(at(o, mid, 0, 0), new Links([[[a, t, f], [b, t, f], [b, t, -f], [a, t, -f], [a, t, f]], [[a, 0, f], [a, t, f]], [[b, 0, f], [b, t, f]], [[b, 0, -f], [b, t, -f]]], 'guide')); o.userData.part = node.part; lit.push(o); }
+      else { const o = at(box(w - .03, HIGH, DEEP - .4, { accent: [1, 0, 2][k % 3], tone: .6 }), mid, 0, 0), n = Math.min(p.n, 64), pins = many(box(Math.min(.2, w / n * .5), .08, .14), Array.from({ length: n }, (_, j) => [x + w * (j + .5) / n, HIGH, DEEP / 2 - .32]), { tone: .15, eachId: false }); o.userData.part = pins.userData.part = node.part; g.add(o, pins); lit.push(o, pins); }
+      names.push({ deep: !d.open && k % 3 === 2, words: p.text, x: mid, y: (d.open ? .03 : HIGH + .01), w: w - .06 }); x += w;
+    });
+    if (!d.open) names.push({ words: big(room(d.parts)), x: x + 1.5, y: .01, w: 2.6, count: true }); g.add(strip(kit, eng, L, x + L + (d.open ? 0 : 2.8), DEEP)); g.userData = { era: eraOf(d.since), part: { n: i + 1, name: d.name, note: d.what } }; root.add(g); rows.push({ d, g, names, lit, end: x + (d.open ? .3 : 3.1), high: HIGH + .1, deep: DEEP });
+  });
+  const l = lanes({ kit, eng, refresh, still }, rows, { L, SPACE: .22, left: 4.4, front: .9 }), panel = el('div', null, { id: 'part-panel', className: 'parts' }), fixed = file.items.filter(d => !d.open), show = i => { li.rows[i].open = true; }, amount = d => (d.open ? 'No fixed number' : big(room(d.parts)));
+  const li = rowsOf({ eng, calls, panel, changed: n => setArg(n == null ? 'addresses' : `addresses-${rows[n - 1].d.id}`) }, rows.map(({ d, lit }, i) => ({ n: i + 1, name: d.name, nodes: () => lit, body: [line('p', `${d.what} Since ${d.since}.`, d.ref), list('facts', line('li', ['Names', d.who.toLowerCase()]), line('li', ['Example', d.example]), line('li', ['Different ones', d.open ? 'no fixed number' : `${amount(d)}${d.note ? `. ${d.note}` : ''}`]), ...(d.open ? [] : [line('li', ['Size', `${+size(d.parts).toFixed(1)} bits`])]), ...d.parts.map(p => line('li', [p.name.trim(), p.text]))), list('quirks', line('li', d.quirk.text, d.quirk.ref)), ...about(d.tech)] })));
+  const pace = el('section', null, { className: 'trend' }), short = v => (v < 1e15 ? big(v).replace(' thousand', 'k') : big(v)); pace.append(el('h3', 'How many different addresses?', { ariaLevel: 2 }), ...dots({ what: 'kinds of addresses', items: fixed.map(d => ({ id: file.items.indexOf(d), name: d.name, year: d.since, value: room(d.parts) })), go: show, short, marks: [1e3, 1e9, 1e18, 1e27, 1e36] }), table('The same numbers as a table', ['Name', 'Since', 'Different ones', 'Bits'], file.items.map((d, i) => [el('button', d.name, { type: 'button', onclick: () => show(i) }), d.since, amount(d), d.open ? '' : +size(d.parts).toFixed(1)])));
+  panel.append(pace, ...li.rows); side.append(panel); const at1 = rows.findIndex(r => r.d.id === first); if (at1 >= 0) show(at1);
+  return {
+    root, title: 'Addresses over time', caption: `${rows.length} ways to say where a message goes, the oldest at the back. Each one is as long as its bits: one more bit means twice as many addresses. Behind it stands their number. A dotted outline has no fixed length.`, radius: 34, view: l.view, aim: l.aim, tick: l.tick, ...li.ways, credits: credits(file.refs),
+    callouts: () => [],
+    signs: () => [...rows.map(r => { const s = l.side; return { text: `${r.d.short}, ${r.d.since}`.replace(/ 1879,/, ','), bare: true, at: () => new T.Vector3(-s * (L + 3.1), .01, r.g.position.z - s * .4), right: new T.Vector3(s, 0, 0), down: new T.Vector3(0, 0, s), w: 4.2, h: 1, big: .52 }; }), ...rows.flatMap(r => r.names.map(n => { const s = face(kit, n.words, { x: n.x, y: n.y, z: -.08, w: n.w, d: DEEP - (n.count ? .3 : .55), big: n.count ? .4 : .46 }), p = s.at(); return { ...s, deep: n.deep, ...(n.count && { bare: true }), at: () => p.clone().setZ(p.z + r.g.position.z) }; })), ...[0, 32, 64, 96, 128].map(b => { const s = l.side; return { text: `${b} bits`, bare: true, at: () => new T.Vector3(-L + b * B, .01, s * (l.deep / 2 + DEEP / 2 + .28)), right: new T.Vector3(s, 0, 0), down: new T.Vector3(0, 0, s), w: 1.9, h: .5, big: .44 }; })],
+  };
+}

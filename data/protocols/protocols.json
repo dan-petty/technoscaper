@@ -1,0 +1,1091 @@
+{
+ "id": "protocols",
+ "title": "Network protocols",
+ "asOf": "2026-12-28",
+ "layers": [
+  {
+   "id": "application",
+   "name": "Applications"
+  },
+  {
+   "id": "services",
+   "name": "Names, time and care"
+  },
+  {
+   "id": "security",
+   "name": "Security"
+  },
+  {
+   "id": "transport",
+   "name": "Transport"
+  },
+  {
+   "id": "routing",
+   "name": "Finding the way"
+  },
+  {
+   "id": "network",
+   "name": "Network"
+  },
+  {
+   "id": "link",
+   "name": "Local links"
+  }
+ ],
+ "items": [
+  {
+   "id": "hdlc",
+   "name": "HDLC",
+   "layer": "link",
+   "since": 1979,
+   "what": "Marks where a frame starts and ends on a line. Many later protocols use its flag byte.",
+   "ref": 0
+  },
+  {
+   "id": "ethernet",
+   "name": "Ethernet",
+   "layer": "link",
+   "since": 1980,
+   "what": "Joins the machines of one place. Its frame has kept nearly the same form since 1980.",
+   "ref": 1,
+   "header": "ethernet",
+   "tech": "ethernet"
+  },
+  {
+   "id": "slip",
+   "name": "SLIP",
+   "layer": "link",
+   "since": 1988,
+   "what": "IP over a telephone line, as simple as possible: one special byte marks the end of a packet.",
+   "ref": 2,
+   "tech": "modem"
+  },
+  {
+   "id": "ppp",
+   "name": "PPP",
+   "layer": "link",
+   "since": 1989,
+   "what": "IP over a telephone line, with a password and an agreement about the line. It replaced SLIP.",
+   "ref": 3,
+   "tech": "modem"
+  },
+  {
+   "id": "atm",
+   "name": "ATM",
+   "layer": "link",
+   "since": 1989,
+   "what": "Cells of 53 bytes for voice and data together. Telephone companies chose it for their fast networks.",
+   "ref": 4,
+   "header": "atm"
+  },
+  {
+   "id": "frame-relay",
+   "name": "Frame Relay",
+   "layer": "link",
+   "since": 1991,
+   "what": "Rented links between offices without the slow checks of X.25.",
+   "ref": 5,
+   "tech": "frame-relay"
+  },
+  {
+   "id": "wifi",
+   "name": "Wi-Fi",
+   "layer": "link",
+   "since": 1997,
+   "what": "Ethernet without the cable. Each station waits until the air is quiet, then speaks.",
+   "ref": 6,
+   "header": "wifi",
+   "tech": "wifi"
+  },
+  {
+   "id": "vlan",
+   "name": "VLAN",
+   "layer": "link",
+   "since": 1998,
+   "what": "Splits one set of switches into many separate networks.",
+   "ref": 7,
+   "header": "vlan",
+   "tech": "network-switch"
+  },
+  {
+   "id": "bluetooth",
+   "name": "Bluetooth",
+   "layer": "link",
+   "since": 1999,
+   "what": "Short radio links between small devices, such as a phone and headphones.",
+   "ref": 8,
+   "tech": "bluetooth"
+  },
+  {
+   "id": "lorawan",
+   "name": "LoRaWAN",
+   "layer": "link",
+   "since": 2015,
+   "what": "A few bytes over kilometers with little power, for sensors in fields and cities.",
+   "ref": 9,
+   "tech": "lora"
+  },
+  {
+   "id": "ncp",
+   "name": "ARPANET NCP",
+   "layer": "network",
+   "since": 1970,
+   "what": "The first way for programs on two ARPANET computers to talk. It ended on January 1, 1983.",
+   "ref": 10,
+   "header": "arpanet",
+   "tech": "arpanet"
+  },
+  {
+   "id": "x25",
+   "name": "X.25",
+   "layer": "network",
+   "since": 1976,
+   "what": "Data networks of the telephone companies. Each step on the way checks and repeats the data.",
+   "ref": 11,
+   "tech": "x25"
+  },
+  {
+   "id": "ipv4",
+   "name": "IPv4",
+   "layer": "network",
+   "since": 1981,
+   "what": "Carries packets across many networks. Most of the Internet still uses it.",
+   "ref": 12,
+   "header": "ipv4",
+   "tech": "tcp-ip"
+  },
+  {
+   "id": "icmp",
+   "name": "ICMP",
+   "layer": "network",
+   "since": 1981,
+   "what": "Messages of the network about itself, such as \"not reachable\". Ping uses it.",
+   "ref": 13,
+   "header": "icmp",
+   "tech": "tcp-ip"
+  },
+  {
+   "id": "arp",
+   "name": "ARP",
+   "layer": "network",
+   "since": 1982,
+   "what": "Finds the network card that belongs to an IP address.",
+   "ref": 14,
+   "header": "arp",
+   "tech": "ethernet"
+  },
+  {
+   "id": "igmp",
+   "name": "IGMP",
+   "layer": "network",
+   "since": 1989,
+   "what": "A computer tells its router that it wants a group stream, for example television.",
+   "ref": 15
+  },
+  {
+   "id": "gre",
+   "name": "GRE",
+   "layer": "network",
+   "since": 1994,
+   "what": "Puts a packet inside another packet, as a tunnel between two routers.",
+   "ref": 16,
+   "header": "gre"
+  },
+  {
+   "id": "nat",
+   "name": "NAT",
+   "layer": "network",
+   "since": 1994,
+   "what": "Many computers share one public address. It gave IPv4 decades of extra life.",
+   "ref": 17,
+   "tech": "router"
+  },
+  {
+   "id": "ipv6",
+   "name": "IPv6",
+   "layer": "network",
+   "since": 1995,
+   "what": "The next IP, with addresses of 128 bits.",
+   "ref": 18,
+   "header": "ipv6",
+   "tech": "ipv6"
+  },
+  {
+   "id": "mpls",
+   "name": "MPLS",
+   "layer": "network",
+   "since": 2001,
+   "what": "Carriers send packets along prepared paths with a short label.",
+   "ref": 19,
+   "header": "mpls"
+  },
+  {
+   "id": "vxlan",
+   "name": "VXLAN",
+   "layer": "network",
+   "since": 2014,
+   "what": "Puts Ethernet frames inside UDP, for virtual networks in data centers.",
+   "ref": 20,
+   "header": "vxlan",
+   "tech": "kubernetes",
+   "port": 4789
+  },
+  {
+   "id": "rip",
+   "name": "RIP",
+   "layer": "routing",
+   "since": 1988,
+   "what": "Routers count the steps to each network. Fifteen is the most that it can count.",
+   "ref": 21,
+   "tech": "router",
+   "port": 520
+  },
+  {
+   "id": "ospf",
+   "name": "OSPF",
+   "layer": "routing",
+   "since": 1989,
+   "what": "Each router knows the whole map of its organization and calculates the shortest ways.",
+   "ref": 22,
+   "header": "ospf",
+   "tech": "router"
+  },
+  {
+   "id": "bgp",
+   "name": "BGP",
+   "layer": "routing",
+   "since": 1989,
+   "what": "The networks of the Internet tell each other what they can reach.",
+   "ref": 23,
+   "header": "bgp",
+   "tech": "bgp",
+   "port": 179
+  },
+  {
+   "id": "isis",
+   "name": "IS-IS",
+   "layer": "routing",
+   "since": 1990,
+   "what": "Does the work of OSPF without using IP itself. Large carriers like it.",
+   "ref": 24,
+   "tech": "router"
+  },
+  {
+   "id": "vrrp",
+   "name": "VRRP",
+   "layer": "routing",
+   "since": 1998,
+   "what": "Two routers share one address. If one fails, the other takes over.",
+   "ref": 25,
+   "tech": "router"
+  },
+  {
+   "id": "bfd",
+   "name": "BFD",
+   "layer": "routing",
+   "since": 2010,
+   "what": "Two routers send each other quick signs of life, and so notice a dead link in less than a second.",
+   "ref": 26,
+   "tech": "router"
+  },
+  {
+   "id": "rpki",
+   "name": "RPKI",
+   "layer": "routing",
+   "since": 2013,
+   "what": "Routers learn from signed records who may announce an address. It stops many wrong routes.",
+   "ref": 27,
+   "tech": "bgp",
+   "port": 323
+  },
+  {
+   "id": "tcp",
+   "name": "TCP",
+   "layer": "transport",
+   "since": 1974,
+   "what": "Makes a stream without gaps out of packets that can get lost. The first text is from 1974.",
+   "ref": 28,
+   "header": "tcp",
+   "tech": "tcp-ip"
+  },
+  {
+   "id": "udp",
+   "name": "UDP",
+   "layer": "transport",
+   "since": 1980,
+   "what": "Sends one message and does not ask if it arrived.",
+   "ref": 29,
+   "header": "udp",
+   "tech": "tcp-ip"
+  },
+  {
+   "id": "sctp",
+   "name": "SCTP",
+   "layer": "transport",
+   "since": 2000,
+   "what": "Several streams in one connection. Mobile networks use it for their signals.",
+   "ref": 30,
+   "header": "sctp"
+  },
+  {
+   "id": "mptcp",
+   "name": "Multipath TCP",
+   "layer": "transport",
+   "since": 2013,
+   "what": "One connection over Wi-Fi and the mobile network at the same time.",
+   "ref": 31,
+   "tech": "tcp-ip"
+  },
+  {
+   "id": "quic",
+   "name": "QUIC",
+   "layer": "transport",
+   "since": 2021,
+   "what": "TCP and TLS in one, on top of UDP. It carries HTTP/3.",
+   "ref": 32,
+   "header": "quic",
+   "tech": "quic-http3",
+   "port": 443
+  },
+  {
+   "id": "kerberos",
+   "name": "Kerberos",
+   "layer": "security",
+   "since": 1993,
+   "what": "One login for a whole company. A ticket proves to each service who you are.",
+   "ref": 33,
+   "port": 88
+  },
+  {
+   "id": "ssh",
+   "name": "SSH",
+   "layer": "security",
+   "since": 1995,
+   "what": "A command line on another computer, encrypted. A stolen password on the network led to it.",
+   "ref": 34,
+   "header": "ssh",
+   "tech": "ssh",
+   "port": 22
+  },
+  {
+   "id": "ipsec",
+   "name": "IPsec",
+   "layer": "security",
+   "since": 1995,
+   "what": "Encrypts IP packets between two sites.",
+   "ref": 35,
+   "header": "esp"
+  },
+  {
+   "id": "radius",
+   "name": "RADIUS",
+   "layer": "security",
+   "since": 1997,
+   "what": "A network asks a server whether it may let a user in. Dial-in lines and Wi-Fi use it.",
+   "ref": 36,
+   "port": 1812
+  },
+  {
+   "id": "tls",
+   "name": "TLS",
+   "layer": "security",
+   "since": 1999,
+   "what": "The lock of the web. It encrypts a connection and proves the name of the server.",
+   "ref": 37,
+   "header": "tls",
+   "tech": "tls",
+   "port": 443
+  },
+  {
+   "id": "oauth",
+   "name": "OAuth",
+   "layer": "security",
+   "since": 2010,
+   "what": "Lets one website use your data at another one, without your password.",
+   "ref": 38
+  },
+  {
+   "id": "wireguard",
+   "name": "WireGuard",
+   "layer": "security",
+   "since": 2015,
+   "what": "A small modern tunnel for whole IP packets.",
+   "ref": 39,
+   "header": "wireguard",
+   "port": 51820
+  },
+  {
+   "id": "acme",
+   "name": "ACME",
+   "layer": "security",
+   "since": 2019,
+   "what": "Servers get and renew their certificates by themselves.",
+   "ref": 40,
+   "tech": "tls"
+  },
+  {
+   "id": "dns",
+   "name": "DNS",
+   "layer": "services",
+   "since": 1983,
+   "what": "Finds the address that belongs to a name.",
+   "ref": 41,
+   "header": "dns",
+   "tech": "dns",
+   "port": 53
+  },
+  {
+   "id": "ntp",
+   "name": "NTP",
+   "layer": "services",
+   "since": 1985,
+   "what": "Sets the clock of a computer to within a few milliseconds.",
+   "ref": 42,
+   "header": "ntp",
+   "tech": "ntp",
+   "port": 123
+  },
+  {
+   "id": "bootp",
+   "name": "BOOTP",
+   "layer": "services",
+   "since": 1985,
+   "what": "Gave a computer without a disk its address and its system.",
+   "ref": 43,
+   "port": 67
+  },
+  {
+   "id": "syslog",
+   "name": "Syslog",
+   "layer": "services",
+   "since": 2001,
+   "what": "Sends messages of machines to one place. It is older than its first text of 2001.",
+   "ref": 44,
+   "port": 514
+  },
+  {
+   "id": "snmp",
+   "name": "SNMP",
+   "layer": "services",
+   "since": 1988,
+   "what": "Asks routers and switches for their counters.",
+   "ref": 45,
+   "tech": "snmp",
+   "port": 161
+  },
+  {
+   "id": "dhcp",
+   "name": "DHCP",
+   "layer": "services",
+   "since": 1993,
+   "what": "Gives a computer its address when it joins a network.",
+   "ref": 46,
+   "tech": "router",
+   "port": 67
+  },
+  {
+   "id": "ptp",
+   "name": "PTP",
+   "layer": "services",
+   "since": 2002,
+   "what": "Sets clocks to less than a microsecond, for power grids, factories and trading.",
+   "ref": 47,
+   "tech": "ptp",
+   "port": 319
+  },
+  {
+   "id": "mdns",
+   "name": "Multicast DNS",
+   "layer": "services",
+   "since": 2013,
+   "what": "Finds a printer or a speaker on the local network without a server.",
+   "ref": 48,
+   "tech": "dns",
+   "port": 5353
+  },
+  {
+   "id": "doh",
+   "name": "DNS over HTTPS",
+   "layer": "services",
+   "since": 2018,
+   "what": "Hides the questions for names inside normal web traffic.",
+   "ref": 49,
+   "tech": "dns",
+   "port": 443
+  },
+  {
+   "id": "telnet",
+   "name": "Telnet",
+   "layer": "application",
+   "since": 1969,
+   "what": "A terminal on another computer. All of it is readable on the way, so SSH replaced it.",
+   "ref": 50,
+   "tech": "arpanet",
+   "port": 23
+  },
+  {
+   "id": "ftp",
+   "name": "FTP",
+   "layer": "application",
+   "since": 1971,
+   "what": "Copies files between computers. It uses one connection for commands and one for data.",
+   "ref": 51,
+   "port": 21
+  },
+  {
+   "id": "smtp",
+   "name": "SMTP",
+   "layer": "application",
+   "since": 1981,
+   "what": "Carries mail from server to server.",
+   "ref": 52,
+   "tech": "smtp-email",
+   "port": 25
+  },
+  {
+   "id": "nntp",
+   "name": "NNTP",
+   "layer": "application",
+   "since": 1986,
+   "what": "Carries the discussions of Usenet.",
+   "ref": 53,
+   "tech": "usenet",
+   "port": 119
+  },
+  {
+   "id": "imap",
+   "name": "IMAP",
+   "layer": "application",
+   "since": 1988,
+   "what": "Reads mail that stays on the server, so that all devices show the same.",
+   "ref": 54,
+   "tech": "smtp-email",
+   "port": 143
+  },
+  {
+   "id": "pop3",
+   "name": "POP3",
+   "layer": "application",
+   "since": 1988,
+   "what": "Fetches mail from the server to one computer.",
+   "ref": 55,
+   "tech": "smtp-email",
+   "port": 110
+  },
+  {
+   "id": "smb",
+   "name": "SMB",
+   "layer": "application",
+   "since": 1983,
+   "what": "Shares files and printers in an office.",
+   "ref": 56,
+   "tech": "client-server",
+   "port": 445
+  },
+  {
+   "id": "nfs",
+   "name": "NFS",
+   "layer": "application",
+   "since": 1989,
+   "what": "Uses a disk of another computer as if it were in your own.",
+   "ref": 57,
+   "tech": "client-server",
+   "port": 2049
+  },
+  {
+   "id": "http",
+   "name": "HTTP",
+   "layer": "application",
+   "since": 1991,
+   "what": "Fetches web pages. The first version had one command: GET.",
+   "ref": 58,
+   "tech": "world-wide-web",
+   "port": 80
+  },
+  {
+   "id": "irc",
+   "name": "IRC",
+   "layer": "application",
+   "since": 1993,
+   "what": "Chat rooms as lines of text.",
+   "ref": 59,
+   "port": 6667
+  },
+  {
+   "id": "rtp",
+   "name": "RTP",
+   "layer": "application",
+   "since": 1996,
+   "what": "Carries the sound and pictures of calls.",
+   "ref": 60,
+   "header": "rtp"
+  },
+  {
+   "id": "sip",
+   "name": "SIP",
+   "layer": "application",
+   "since": 1999,
+   "what": "Lets a telephone ring over the Internet. RTP then carries the voice.",
+   "ref": 61,
+   "port": 5060
+  },
+  {
+   "id": "mqtt",
+   "name": "MQTT",
+   "layer": "application",
+   "since": 1999,
+   "what": "Small messages of sensors, sorted by a broker.",
+   "ref": 62,
+   "header": "mqtt",
+   "tech": "event-log",
+   "port": 1883
+  },
+  {
+   "id": "xmpp",
+   "name": "XMPP",
+   "layer": "application",
+   "since": 2004,
+   "what": "Chat between servers of different owners, like mail.",
+   "ref": 63,
+   "port": 5222
+  },
+  {
+   "id": "websocket",
+   "name": "WebSocket",
+   "layer": "application",
+   "since": 2011,
+   "what": "Keeps a web connection open in both directions.",
+   "ref": 64,
+   "header": "websocket",
+   "tech": "world-wide-web",
+   "port": 443
+  },
+  {
+   "id": "coap",
+   "name": "CoAP",
+   "layer": "application",
+   "since": 2014,
+   "what": "A tiny web for devices with a battery.",
+   "ref": 65,
+   "header": "coap",
+   "port": 5683
+  },
+  {
+   "id": "http2",
+   "name": "HTTP/2",
+   "layer": "application",
+   "since": 2015,
+   "what": "Many web requests at once in one connection.",
+   "ref": 66,
+   "header": "http2",
+   "tech": "world-wide-web",
+   "port": 443
+  },
+  {
+   "id": "grpc",
+   "name": "gRPC",
+   "layer": "application",
+   "since": 2016,
+   "what": "Programs call functions of each other over HTTP/2.",
+   "ref": 67,
+   "tech": "client-server"
+  },
+  {
+   "id": "http3",
+   "name": "HTTP/3",
+   "layer": "application",
+   "since": 2022,
+   "what": "The web over QUIC. One lost packet no longer stops all requests.",
+   "ref": 68,
+   "tech": "quic-http3",
+   "port": 443
+  },
+  {
+   "id": "webrtc",
+   "name": "WebRTC",
+   "layer": "application",
+   "since": 2021,
+   "what": "Video calls from browser to browser.",
+   "ref": 69
+  },
+  {
+   "id": "mcp",
+   "name": "MCP",
+   "layer": "application",
+   "since": 2024,
+   "what": "Connects language models with tools and data.",
+   "ref": 70,
+   "tech": "ai-agents"
+  }
+ ],
+ "refs": [
+  {
+   "title": "RFC 1662: PPP in HDLC-like Framing",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1662.txt"
+  },
+  {
+   "title": "Ethernet",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ethernet",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "RFC 1055: Nonstandard for transmission of IP datagrams over serial lines: SLIP",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1055.txt"
+  },
+  {
+   "title": "RFC 1134: Point-to-Point Protocol: A proposal for multi-protocol transmission of datagrams over Point-to-Point links",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1134.txt"
+  },
+  {
+   "title": "Asynchronous Transfer Mode",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Asynchronous_Transfer_Mode",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "StrataCom, Inc.",
+   "publisher": "Encyclopedia.com",
+   "url": "https://www.encyclopedia.com/books/politics-and-business-magazines/stratacom-inc"
+  },
+  {
+   "title": "IEEE 802.11",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/IEEE_802.11",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "IEEE 802.1Q",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/IEEE_802.1Q",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Bluetooth",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bluetooth",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "What are LoRa and LoRaWAN?",
+   "publisher": "The Things Network",
+   "url": "https://www.thethingsnetwork.org/docs/lorawan/what-is-lorawan/"
+  },
+  {
+   "title": "RFC 33: New Host-Host Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc33.txt"
+  },
+  {
+   "title": "X.25",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/X.25",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "RFC 791: Internet Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc791.txt"
+  },
+  {
+   "title": "RFC 792: Internet Control Message Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc792.txt"
+  },
+  {
+   "title": "RFC 826: An Ethernet Address Resolution Protocol: Or Converting Network Protocol Addresses to 48.bit Ethernet Address for Transmission on Ethernet Hardware",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc826.txt"
+  },
+  {
+   "title": "RFC 1112: Host extensions for IP multicasting",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1112.txt"
+  },
+  {
+   "title": "RFC 1701: Generic Routing Encapsulation (GRE)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1701.txt"
+  },
+  {
+   "title": "RFC 1631: The IP Network Address Translator (NAT)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1631.txt"
+  },
+  {
+   "title": "RFC 1883: Internet Protocol, Version 6 (IPv6) Specification",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1883.txt"
+  },
+  {
+   "title": "RFC 3031: Multiprotocol Label Switching Architecture",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc3031.txt"
+  },
+  {
+   "title": "RFC 7348: Virtual eXtensible Local Area Network (VXLAN): A Framework for Overlaying Virtualized Layer 2 Networks over Layer 3 Networks",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc7348.txt"
+  },
+  {
+   "title": "RFC 1058: Routing Information Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1058.txt"
+  },
+  {
+   "title": "RFC 1131: OSPF specification",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1131.txt"
+  },
+  {
+   "title": "RFC 1105: Border Gateway Protocol (BGP)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1105.txt"
+  },
+  {
+   "title": "RFC 1142: OSI IS-IS Intra-domain Routing Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1142.txt"
+  },
+  {
+   "title": "RFC 2338: Virtual Router Redundancy Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc2338.txt"
+  },
+  {
+   "title": "RFC 5880: Bidirectional Forwarding Detection (BFD)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc5880.txt"
+  },
+  {
+   "title": "RFC 6810: The Resource Public Key Infrastructure (RPKI) to Router Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc6810.txt"
+  },
+  {
+   "title": "RFC 675: Specification of Internet Transmission Control Program",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc675.txt"
+  },
+  {
+   "title": "RFC 768: User Datagram Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc768.txt"
+  },
+  {
+   "title": "RFC 2960: Stream Control Transmission Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc2960.txt"
+  },
+  {
+   "title": "RFC 6824: TCP Extensions for Multipath Operation with Multiple Addresses",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc6824.txt"
+  },
+  {
+   "title": "RFC 9000: QUIC: A UDP-Based Multiplexed and Secure Transport",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc9000.txt"
+  },
+  {
+   "title": "RFC 1510: The Kerberos Network Authentication Service (V5)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1510.txt"
+  },
+  {
+   "title": "SSH Port, by Tatu Ylonen",
+   "publisher": "SSH Communications Security",
+   "url": "https://www.ssh.com/academy/ssh/port"
+  },
+  {
+   "title": "RFC 1825: Security Architecture for the Internet Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1825.txt"
+  },
+  {
+   "title": "RFC 2058: Remote Authentication Dial In User Service (RADIUS)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc2058.txt"
+  },
+  {
+   "title": "RFC 2246: The TLS Protocol Version 1.0",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc2246.txt"
+  },
+  {
+   "title": "RFC 5849: The OAuth 1.0 Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc5849.txt"
+  },
+  {
+   "title": "WireGuard",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/WireGuard",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "RFC 8555: Automatic Certificate Management Environment (ACME)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc8555.txt"
+  },
+  {
+   "title": "RFC 882: Domain names: Concepts and facilities",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc882.txt"
+  },
+  {
+   "title": "RFC 958: Network Time Protocol (NTP)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc958.txt"
+  },
+  {
+   "title": "RFC 951: Bootstrap Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc951.txt"
+  },
+  {
+   "title": "RFC 3164: The BSD Syslog Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc3164.txt"
+  },
+  {
+   "title": "RFC 1067: Simple Network Management Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1067.txt"
+  },
+  {
+   "title": "RFC 1531: Dynamic Host Configuration Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1531.txt"
+  },
+  {
+   "title": "Precision Time Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Precision_Time_Protocol",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "RFC 6762: Multicast DNS",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc6762.txt"
+  },
+  {
+   "title": "RFC 8484: DNS Queries over HTTPS (DoH)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc8484.txt"
+  },
+  {
+   "title": "RFC 15: Network subsystem for time sharing hosts",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc15.txt"
+  },
+  {
+   "title": "RFC 114: File Transfer Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc114.txt"
+  },
+  {
+   "title": "RFC 788: Simple Mail Transfer Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc788.txt"
+  },
+  {
+   "title": "RFC 977: Network News Transfer Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc977.txt"
+  },
+  {
+   "title": "RFC 1064: Interactive Mail Access Protocol: Version 2",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1064.txt"
+  },
+  {
+   "title": "RFC 1081: Post Office Protocol: Version 3",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1081.txt"
+  },
+  {
+   "title": "Server Message Block",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Server_Message_Block",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "RFC 1094: NFS: Network File System Protocol specification",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1094.txt"
+  },
+  {
+   "title": "HTTP",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/HTTP",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "RFC 1459: Internet Relay Chat Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1459.txt"
+  },
+  {
+   "title": "RFC 1889: RTP: A Transport Protocol for Real-Time Applications",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1889.txt"
+  },
+  {
+   "title": "RFC 2543: SIP: Session Initiation Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc2543.txt"
+  },
+  {
+   "title": "MQTT",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/MQTT",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "RFC 3920: Extensible Messaging and Presence Protocol (XMPP): Core",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc3920.txt"
+  },
+  {
+   "title": "RFC 6455: The WebSocket Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc6455.txt"
+  },
+  {
+   "title": "RFC 7252: The Constrained Application Protocol (CoAP)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc7252.txt"
+  },
+  {
+   "title": "RFC 7540: Hypertext Transfer Protocol Version 2 (HTTP/2)",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc7540.txt"
+  },
+  {
+   "title": "GRPC",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/GRPC",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "RFC 9114: HTTP/3",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc9114.txt"
+  },
+  {
+   "title": "RFC 8825: Overview: Real-Time Protocols for Browser-Based Applications",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc8825.txt"
+  },
+  {
+   "title": "Model Context Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Model_Context_Protocol",
+   "licence": "CC BY-SA 4.0"
+  }
+ ]
+}

@@ -6,10 +6,8 @@ import { dots, table } from '../core/plot.js';
 import { library } from '../core/tech.js';
 import { row, pack, cell } from '../core/linecode.js';
 import { plugs, MM } from '../parts/plugs.js';
-import { AGES } from '../styles/ages.js';
+import { el, eraOf, writer, credits } from '../core/notes.js';
 const L = 8, W = 4.9; // half the length of a lane; half the length of the open piece in the middle
-const el = (t, text, o) => Object.assign(document.createElement(t), text == null ? {} : { textContent: text }, o);
-const eraOf = year => AGES.findLast(a => year >= parseInt(a.years))?.era ?? 1;
 const unit = (v, list) => { const [k, u] = list.find(([k]) => v >= k) || list.at(-1); return `${+(v / k).toPrecision(3)} ${u}`; }, rate = b => unit(b, [[1e12, 'Tbit/s'], [1e9, 'Gbit/s'], [1e6, 'Mbit/s'], [1e3, 'kbit/s'], [1, 'bit/s']]);
 const metres = m => (m < 1 ? `${+(m * 100).toPrecision(2)} cm` : m < 1000 ? `${m} m` : `${(m / 1000).toLocaleString('en-US')} km`);
 /** What a reach is. The numbers come from different kinds of sources, so the page says which kind each one is. */ const REACH = { typical: 'Usual reach', product: 'Reach of a product', design: 'Reach in the design', measured: 'Reach in one test', calculated: 'Calculated reach', height: 'Height of the sender' }, LOOSE = ['measured', 'calculated'];
@@ -29,7 +27,7 @@ export async function page(app, id, first) {
     g.userData = { era: eraOf(d.since), part: { n: i + 1, name: d.name, note: d.what } }; root.add(g); rows.push({ d, g, deep, high, tick, piece, lit: [bar, ...parts.filter(p => !p.isLinks)] });
   });
   const l = lanes({ kit, eng, refresh, still }, rows, { L, SPACE: .28, left: P.left, front: .9 }), panel = el('div', null, { id: 'part-panel', className: 'parts' }), about = i => rows[i].d.tech && lib.get(rows[i].d.tech);
-  const cite = i => { const r = file.refs[i]; return r ? [' ', el('a', r.publisher, { href: r.url, target: '_blank', rel: 'noopener', title: r.title })] : []; }, line = (t, text, ...refs) => { const p = el(t); p.append(...(Array.isArray(text) ? [el('b', `${text[0]}: `), text[1]] : [text]), ...refs.flatMap(cite)); return p; };
+  const line = writer(file.refs);
   const list = rowsOf({ eng, calls, panel, changed: n => setArg(n == null ? id : `${id}-${rows[n - 1].d.id}`) }, rows.map(({ d }, i) => {
     const facts = el('ul', null, { className: 'facts' }), quirks = el('ul', null, { className: 'quirks' }), t = about(i), b = t && el('button', `Read about: ${t.name}`, { type: 'button', className: 'line', onclick: () => open({ scene: 'tech', arg: t.id }) });
     facts.append(...FACTS[id](d, rows[i].piece).filter(Boolean).map(f => line('li', ...f))); quirks.append(...d.quirks.map(q => line('li', q.text, q.ref)));
@@ -38,7 +36,7 @@ export async function page(app, id, first) {
   panel.append(pace, ...list.rows); side.append(panel); const open1 = rows.findIndex(r => r.d.id === first); if (open1 >= 0) list.rows[open1].open = true;
   return {
     root, title: P.title, caption: P.caption(COUNT[rows.length] || rows.length), radius: 34, view: l.view, aim: l.aim, ...list.ways,
-    credits: file.refs.map(r => ({ text: `${r.publisher}: ${r.title}`, url: r.url, ...(r.licence && { licence: r.licence }) })),
+    credits: credits(file.refs),
     tick(dt) { l.tick(dt); if (dt && !still) { let on = false; for (const r of rows) on = r.tick?.(eng.time) || on; if (on) eng.touch(); } },
     callouts: () => rows.map((r, i) => ({ n: i + 1, text: r.d.short, sub: rate(r.d.speed.bps), inline: true, listed: true, ...(eng.w > 620 ? { row: 'lanes' } : { also: () => [new T.Vector3(l.side * (L + 1.1), 0, r.g.position.z)] }), act: () => {}, at: l.label(r) })), // a click opens the row in the list
     signs: () => Array.from({ length: hi - lo + 1 }, (_, k) => k).filter(k => (hi - lo < 8 || k % 2 === 0)).map(k => { const s = l.side, m = 10 ** (lo + k); return { text: metres(m), bare: true, at: () => new T.Vector3(x(m), .01, s * (l.deep / 2 + rows.at(-1).deep / 2 + .28)), right: new T.Vector3(s, 0, 0), down: new T.Vector3(0, 0, s), w: 1.9, h: .5, big: .46 }; }),
