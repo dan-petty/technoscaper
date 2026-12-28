@@ -1,0 +1,51 @@
+{
+ "id": "endpoints",
+ "name": "The shop is up, and nobody can enter",
+ "at": "16:42",
+ "alert": "Every page of the shop answers 503. Release 14 went out at 16:40.",
+ "graph": {"name": "Answers with an error", "unit": "%", "values": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 100, 100, 100, 100], "span": "the last 10 minutes"},
+ "what": "A shop on Kubernetes. The ingress takes the visitors, the Service finds the Pods, and a Deployment keeps the Pods alive.",
+ "text": [
+  "flowchart LR",
+  "  subgraph out [Internet]",
+  "    u[Visitors]",
+  "  end",
+  "  subgraph kube [The cluster]",
+  "    ing[Ingress]",
+  "    svc[Service]",
+  "    dep[Deployment]",
+  "    p1[Pod 1]",
+  "    p2[Pod 2]",
+  "  end",
+  "  subgraph data [Data]",
+  "    db[Database]",
+  "  end",
+  "  u --> ing",
+  "  ing --> svc",
+  "  svc --> p1 & p2",
+  "  dep --> p1 & p2",
+  "  p1 --> db",
+  "  p2 --> db"
+ ],
+ "plan": {"direction": "TB", "main": ["out"], "near": 1, "of": "fed56f15"},
+ "draw": {"u": "users", "ing": "gateway", "svc": "balancer", "dep": "gear", "p1": "pod", "p2": "pod", "db": "database"},
+ "checks": {
+  "u": {"tool": "curl -I https://shop.example.com", "out": ["HTTP/1.1 503 Service Unavailable"], "says": "Every try fails, for everybody.", "min": 2, "odd": true},
+  "ing": {"tool": "kubectl logs ingress", "out": ["GET /  503  upstream: none"], "says": "The ingress runs. It has no place to send the visitors to.", "min": 3, "odd": true},
+  "svc": {"tool": "kubectl describe service shop", "out": ["Selector:   app=webshp", "Port:       80", "Endpoints:  <none>"], "says": "The Service exists and has an address, but the list behind it is empty.", "min": 3, "odd": true},
+  "dep": {"tool": "kubectl rollout status deployment shop", "out": ["deployment \"shop\" successfully rolled out", "replicas: 2 wanted, 2 ready"], "says": "The release went through without an error.", "min": 3},
+  "p1": {"tool": "kubectl get pod --show-labels", "out": ["shop-1   1/1   Running   app=webshop"], "says": "Healthy. It waits for visitors, and none come.", "min": 3},
+  "p2": {"tool": "kubectl get pod --show-labels", "out": ["shop-2   1/1   Running   app=webshop"], "says": "Healthy. It waits for visitors, and none come.", "min": 3},
+  "db": {"tool": "open connections", "out": ["connections: 4 of 200"], "says": "Nearly idle. It could do much more.", "min": 3}
+ },
+ "cause": "svc",
+ "near": {"ing": "The ingress only tells you the truth: it asked for a Pod and got none. Who keeps that list?"},
+ "fixes": [
+  {"text": "Start all Pods again", "says": "The new Pods are healthy too, and have the same label. The list stays empty."},
+  {"text": "Run ten Pods instead of two", "says": "Now ten healthy Pods wait for visitors."},
+  {"text": "Correct the selector to app=webshop", "says": "The list fills within seconds: two addresses. The first visitor is in.", "ok": true}
+ ],
+ "after": {"text": "A Service finds its Pods only by their labels. One letter was missing in the selector, so it matched nothing. Kubernetes does not call that an error.", "ref": 3},
+ "lesson": {"text": "When a Service does not answer, look at its endpoints first. The Kubernetes guide names this typo as a common mistake.", "ref": 3},
+ "doors": [["The way of a request to a Pod", "diagram:k8s-traffic"], ["A rolling update", "diagram:k8s-rollout"]]
+}

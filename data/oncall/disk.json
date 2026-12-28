@@ -1,0 +1,51 @@
+{
+ "id": "disk",
+ "name": "The disk is full by morning",
+ "at": "21:15",
+ "alert": "Disk of the database: 96% full, and growing by 3 GB an hour. The shop still works.",
+ "graph": {"name": "Disk of the database", "unit": "%", "values": [31, 35, 40, 44, 49, 53, 58, 62, 67, 71, 76, 80, 85, 89, 93, 96], "span": "the last 6 days"},
+ "what": "A shop with a PostgreSQL database. A second server for reports copied its data until last week.",
+ "text": [
+  "flowchart LR",
+  "  subgraph shop [The shop]",
+  "    web[Shop]",
+  "    pay[Orders]",
+  "    cache[Cache]",
+  "  end",
+  "  subgraph data [Database]",
+  "    db[Database]",
+  "    disk[Its disk]",
+  "  end",
+  "  subgraph copies [Copies]",
+  "    rep[Slot for the report server]",
+  "    bak[Backup]",
+  "  end",
+  "  web --> cache",
+  "  web --> pay",
+  "  pay --> db",
+  "  db --> disk",
+  "  disk --> rep",
+  "  disk --> bak"
+ ],
+ "plan": {"direction": "LR", "main": ["data", "copies"], "near": 1, "of": "fc889fc0"},
+ "draw": {"web": "store", "pay": "cart", "cache": "cache", "db": "database", "disk": "drive", "rep": "queue", "bak": "safe"},
+ "checks": {
+  "web": {"tool": "answers of the shop", "out": ["200 OK, 80 ms"], "says": "No visitor notices anything yet.", "min": 2},
+  "pay": {"tool": "orders in an hour", "out": ["today: 2140", "a week ago: 2090"], "says": "A normal evening. There is no flood of orders.", "min": 3},
+  "cache": {"tool": "hit rate", "out": ["94%"], "says": "Normal.", "min": 2},
+  "db": {"tool": "size of the tables", "out": ["all tables: 52 GB", "long queries: 0"], "says": "The data itself is small, and hardly grows.", "min": 3},
+  "disk": {"tool": "du -sh", "out": ["tables    52 GB", "pg_wal   428 GB", "free      20 GB"], "says": "The log of all changes takes nearly the whole disk. Normally, old pieces are deleted.", "min": 3, "odd": true},
+  "rep": {"tool": "select * from pg_replication_slots", "out": ["slot_name | active | wal_status", "reports   | f      | extended"], "says": "A bookmark for a reader. Nobody has read here for a week.", "min": 4, "odd": true},
+  "bak": {"tool": "last backup", "out": ["done at 03:00, 52 GB", "test of the restore: good"], "says": "A good copy of this morning.", "min": 3}
+ },
+ "cause": "rep",
+ "near": {"disk": "The disk is only the place where it shows. Who needs all these old pieces of the log?", "db": "The database keeps the log because it was told to. By whom?"},
+ "fixes": [
+  {"text": "Delete the old files in pg_wal by hand", "says": "The database may need these files to start again. Now you may need that backup."},
+  {"text": "Start the database again", "says": "It comes back, reads its bookmarks, and keeps everything."},
+  {"text": "Drop the slot of the report server", "says": "The database deletes the old pieces at its next checkpoint. 420 GB are free.", "ok": true}
+ ],
+ "after": {"text": "A replication slot keeps the log until its reader has it. The report server was switched off, but its slot stayed. So the database kept a week of changes for a reader that would never come.", "ref": 8},
+ "lesson": {"text": "Set max_slot_wal_keep_size, and remove the slot together with its server. When the disk with the log is full, the database can stop.", "ref": 9},
+ "doors": [["A safe write in a database", "diagram:how-database"], ["GitLab loses its database", "links:failures-gitlab"]]
+}
