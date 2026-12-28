@@ -265,6 +265,9 @@ export class Engine {
         o = vec4(finish(c, gl, gl_FragCoord.xy), 1.); }`, { ...u, tInk: { value: null }, uGlow: { value: s.glow || 0 } });
     const all = { edge: e, paint, final, layers }; this.made.set(s, all); return all;
   }
+  /** True if the browser compiles beside the page. Else the page stands still at the first use of each program. */
+  get parallel() { return !!this.r.getContext().getExtension('KHR_parallel_shader_compile'); }
+  warmed(s) { return !!this.made.get(s)?.ready; }
   /** Compile what the first picture in a style needs, while the page goes on. Without this the browser stands still, on some computers for seconds. */
   ready(s) { const p = this.passes(s); return (p.ready ??= this.basics().then(() => this.warm([p.paint, ...(p.layers ? [this.ages, ...p.layers.map(l => l.pass)] : []), p.final]))); }
   /** Compile passes and use each one once, on a single pixel: a graphics driver does the last part of its work at the first use. One at a time, so that the page can move in between. */
