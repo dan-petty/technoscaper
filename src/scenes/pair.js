@@ -1,6 +1,5 @@
 // Two machines side by side, at the same scale or equally large. The models are in meters, so nothing needs a factor for the true sizes.
 import { catalogue, machineOf } from '../parts/index.js';
-import { into } from '../core/doors.js';
 import { FAR, PAIRS, PIECE, ageOf, metres, read, round, times } from '../core/pair.js';
 import { table } from '../core/plot.js';
 const PERSON = 1.7, /* the one length that says most about a machine */ tall = o => (PIECE.includes(o.id) ? `${metres(o.long)} thick` : o.size.y > .6 * o.long ? `${metres(o.size.y)} high` : `${metres(o.long)} long`), el = (tag, text, o, ...kids) => { const e = Object.assign(document.createElement(tag), text != null && { textContent: text }, o); e.append(...kids); return e; };
@@ -10,7 +9,7 @@ export default {
     const { T, Links } = kit, now = read(arg, catalogue), panel = el('div', null, { id: 'part-panel', className: 'pair' });
     /** A closed machine that stands on the ground with its middle at 0. */
     const stand = async id => {
-      const [mod, notes] = await Promise.all([import(`../parts/${id}.js`), data(`parts/${id}`).catch(() => ({ parts: {}, refs: [] }))]), m = mod.default(kit).explode(0), g = new T.Group(), b = new T.Box3(); for (const p of m.parts) p.enter = into(id, p.name, notes.parts[p.name]); m.updateMatrixWorld(true); m.traverse(o => { if (o.isMesh && !o.isLinks) b.expandByObject(o, true); });
+      const [mod, notes] = await Promise.all([import(`../parts/${id}.js`), data(`parts/${id}`).catch(() => ({ parts: {}, refs: [] }))]), m = mod.default(kit).explode(0), g = new T.Group(), b = new T.Box3(); m.updateMatrixWorld(true); m.traverse(o => { if (o.isMesh && !o.isLinks) b.expandByObject(o, true); });
       const s = b.getSize(new T.Vector3()), c = b.getCenter(new T.Vector3()); m.position.set(-c.x, -b.min.y, -c.z); g.add(m); g.userData = { era: ageOf(id, mod.meta.tier), enter: { scene: 'assembly', arg: id } };
       return { id, name: machineOf(id).name, meta: mod.meta, refs: notes.refs, g, size: s, k: 1, long: PIECE.includes(id) ? [s.x, s.y, s.z].sort((p, q) => p - q)[1] : Math.max(s.x, s.y, s.z) };
     };
@@ -33,13 +32,13 @@ export default {
       /** The machines stay side by side on the screen: when the view turns, each one turns in its own place. */
       const lay = az => { if (at === az) return false; at = az; const r = [Math.cos(az), -Math.sin(az)], f = [Math.sin(az), Math.cos(az)], gap = total(az) * .09; let x = -(total(az) + gap * (all.length - 1)) / 2; for (const o of all) { const w = wide(o, az); o.x = x + w; o.g.position.set(r[0] * o.x, 0, r[1] * o.x); x += 2 * w + gap; }
         for (const q of ruler) { const m = q.of.reduce((s, o) => s + o.x, 0) / q.of.length, d = Math.max(...q.of.map(o => deep(o, az))) + total(az) * .05; q.at = [r[0] * m + f[0] * d, r[1] * m + f[1] * d]; q.g.position.set(q.at[0], 0, q.at[1]); q.g.rotation.y = az; q.right.set(r[0], 0, r[1]); q.down.set(f[0], 0, f[1]); } root.updateMatrixWorld(true); return true; };
-      lay(ISO + Math.PI / 2); const other = total(ISO + Math.PI / 2); lay(ISO); const W = total(ISO), pol = Math.acos(1 / Math.sqrt(3)), view = kit.framing([...all.map(o => new T.Box3().setFromObject(o.g)), ...ruler.map(q => new T.Box3(new T.Vector3(q.at[0], 0, q.at[1]), new T.Vector3(q.at[0], 0, q.at[1])))], ISO, pol, [W * .04, W * .08, W * .14]), mid = view.target.reduce((s, v, i) => s + v * [-Math.SQRT1_2 * Math.cos(pol), Math.sin(pol), -Math.SQRT1_2 * Math.cos(pol)][i], 0); view.target = [0, mid / Math.sin(pol), 0]; /* on the axis of the turn, so that the drawing stays in the middle */ view.aspect *= Math.max(1, other / W);
+      lay(ISO + Math.PI / 2); const other = total(ISO + Math.PI / 2); lay(ISO); const W = total(ISO), pol = Math.acos(1 / Math.sqrt(3)), view = kit.framing([...all.map(o => new T.Box3().setFromObject(o.g)), ...ruler.map(q => new T.Box3(new T.Vector3(q.at[0], 0, q.at[1]), new T.Vector3(q.at[0], 0, q.at[1])))], ISO, pol, [W * .04, W * .08, W * .2]), mid = view.target.reduce((s, v, i) => s + v * [-Math.SQRT1_2 * Math.cos(pol), Math.sin(pol), -Math.SQRT1_2 * Math.cos(pol)][i], 0); view.target = [0, mid / Math.sin(pol), 0]; /* on the axis of the turn, so that the drawing stays in the middle */ view.aspect *= Math.max(1, other / W);
       words(two, same, far); const span = view.height * Math.max(1, view.aspect);
       return {
-        root, title: `${a.name} and ${b.name}`, caption: same ? 'Side by side at the same scale.' : 'Side by side, both drawn equally large. Each has its own ruler.', view, radius: span * 1.5, clear: true,
+        root, title: `${a.name} and ${b.name}`, caption: same ? 'Side by side at the same scale.' : 'Side by side, both drawn equally large. Each has its own ruler.', view, radius: span * 1.5, clear: true, entire: true,
         credits: two.flatMap(o => [...o.meta.source.map(url => ({ what: o.name, text: new URL(url).pathname.startsWith('/web/') ? new URL(url.replace(/^.*?\/web\/\d+\//, '')).host : new URL(url).host, url })), ...o.refs.map(r => ({ what: `${o.name}, ${r.publisher}`, text: r.title, url: r.url }))]),
         tick: () => { if (lay(eng.ctl.getAzimuthalAngle())) eng.touch(); },
-        callouts: () => two.map((o, i) => ({ n: i + 1, text: o.name, sub: tall(o), node: o.g, enter: { scene: 'assembly', arg: o.id }, at: () => new T.Vector3(o.g.position.x, o.size.y * o.k * .6, o.g.position.z) })),
+        callouts: () => two.map((o, i) => ({ n: i + 1, text: o.name, sub: tall(o), node: o.size.length() * o.k > .03 * W ? o.g : null /* a speck covers no pixel that a label could point at */, enter: { scene: 'assembly', arg: o.id }, at: () => new T.Vector3(o.g.position.x, o.size.y * o.k * .6, o.g.position.z) })),
         signs: () => ruler.map(q => ({ text: q.text, bare: true, at: () => new T.Vector3(q.at[0], 0, q.at[1]).addScaledVector(q.down, q.W * .04), right: q.right, down: q.down /* they turn with the view */, w: q.W * .9, h: W * .06, big: W * .035 })),
       };
     };
