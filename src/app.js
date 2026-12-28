@@ -4,7 +4,7 @@ import * as geo from './core/geo.js';
 import { Callouts } from './core/callouts.js';
 import { styles } from './styles/index.js';
 import { scenes } from './scenes/index.js';
-import { kept as way, says, spot3, step } from './core/doors.js';
+import { kept as way, says, spot3, step, unstopped } from './core/doors.js';
 import { room as leaves, column } from './core/room.js';
 import { library } from './core/tech.js';
 import { machineOf } from './parts/index.js';
@@ -28,7 +28,7 @@ const press = (box, id) => { for (const b of box.querySelectorAll('button')) { c
 /** On a narrow screen the scenes and the styles are rows that slide: bring the chosen one to the middle. */
 const bring = (box, b) => { if (box.scrollWidth <= box.clientWidth) return; const r = b.getBoundingClientRect(), o = box.getBoundingClientRect(); box.scrollTo({ left: box.scrollLeft + r.left - o.left - (o.width - r.width) / 2, behavior: still || !app.content ? 'auto' : 'smooth' }); };
 /** The address, and the step of the Back button. The first address of a page that the visitor opened here is a new step. */
-function route() { const { page } = app, opened = page?.opened, h = `#${[app.scene.id, app.style.id, app.arg].filter(Boolean).join('-')}`, how = step({ hash: h, now: location.hash, opened, embed: q.has('embed') }) || (!history.state && 'replace'); if (how) try { history[`${how}State`]({ way: way(app.trail) }, '', location.search + h); } catch {} /* a sandbox can refuse it */ if (page) page.opened = false; const p = pageOf(app.scene.id, app.arg); $('text').href = p || 'contents/'; $('text').textContent = p ? 'This page as text' : 'All pages as text'; $('mistake').href = mistake(location.origin + location.pathname.replace(/index\.html$/, ''), { scene: app.scene.id, style: app.style.id, arg: app.arg }); }
+function route() { const { page } = app, opened = page?.opened, h = `#${[app.scene.id, app.style.id, app.arg].filter(Boolean).join('-')}`, how = step({ hash: h, now: location.hash, opened, embed: q.has('embed') }) || (!history.state && 'replace'); if (how) try { history[`${how}State`]({ way: way(app.trail) }, '', location.pathname + (opened ? unstopped(location.search) : location.search) + h); } catch {} /* a sandbox can refuse it */ if (page) page.opened = false; const p = pageOf(app.scene.id, app.arg); $('text').href = p || 'contents/'; $('text').textContent = p ? 'This page as text' : 'All pages as text'; $('mistake').href = mistake(location.origin + location.pathname.replace(/index\.html$/, ''), { scene: app.scene.id, style: app.style.id, arg: app.arg }); }
 function setStyle(id) {
   const s = styles.find(x => x.id === id) || styled('manual') || styles[0]; for (const k of Object.keys(app.style?.css || {})) root.style.removeProperty('--' + k); app.style = s; for (const [k, v] of Object.entries(s.css)) root.style.setProperty('--' + k, v); root.style.setProperty('--letters', s.letters || s.css.ink);
   root.style.colorScheme = s.scheme; root.dataset.style = s.id; eng.setStyle(s); press($('styles'), s.id); calls.replan(); if (app.scene) route();
@@ -56,7 +56,7 @@ async function setScene(id, arg = '', { how = 'side', style, trail = [], typed }
   try {
     const mod = (await s.load()).default; if (mine !== job) return;
     // A page that is not on the screen changes nothing and opens nothing.
-    const own = { style: page.style, arg, side, rebuild: c => here() && swap('side', () => { if (here()) { show(c); crumbs(); settle(); } else c.end?.(); }), refresh: () => here() && refresh(), open: (...x) => (here() ? open(...x) : undefined), setArg: a => { page.arg = a; if (here()) { app.arg = a; route(); crumbs(); } } };
+    const own = { style: page.style, arg, side, rebuild: c => here() && swap('side', () => { if (here()) { show(c); crumbs(); settle(); } else c.end?.(); }), refresh: () => here() && refresh(), typed: typed || !app.scene, open: (...x) => (here() ? open(...x) : undefined), setArg: a => { page.arg = a; if (here()) { app.arg = a; route(); crumbs(); } } };
     [content] = await Promise.all([mod.build({ ...app, ...own }), ready(page.style)]);
   } catch (e) { console.error(e); if (mine === job) { stay(`This drawing did not load: ${e.message}`); root.dataset.failed = '1'; } return; } finally { clearTimeout(slow); }
   if (mine !== job) return void content?.end?.();
@@ -131,7 +131,7 @@ let guide = null; const tours = (id, stop) => import('./tour.js').then(async m =
 let play = null; const plays = seed => import('./game.js').then(m => { play ??= m.game({ app, still, say, refresh, open: (scene, arg) => setScene(scene, arg, { style: app.style }), go: (scene, arg, more) => setScene(scene, arg, { style: app.style || styled('flyer'), typed: more /* one step of the Back button for the whole game */ }), part: (x, y, finger) => { const hit = eng.pick(x, y), o = owner(hit?.mesh) || eng.around(x, y, finger ? 14 : 5).map(h => owner(h.mesh)).find(Boolean); return o ? { name: about(o).name, node: o } : null; } }); return play.start(seed); }).catch(e => { console.warn(e.message); return false; }); $('play').onclick = () => plays();
 const seek = () => import('./search.js').then(m => m.search({ data: app.data, open: d => (d.scene === 'tour' ? tours(d.arg) : open(d)) }), e => console.warn(e.message)); $('seek').onclick = seek;
 /** Links to this drawing. */
-const share = () => import('./share.js').then(m => { const p = pageOf(app.scene.id, app.arg), t = new URLSearchParams(location.search).get('tour'); m.share({ home: location.origin + location.pathname.replace(/index\.html$/, ''), tail: `${t ? `?tour=${t}` : ''}${location.hash}`, page: p, title: `${app.content?.title || app.scene.name}, a drawing by Technoscaper`, own: app.scene.id === 'diagram' && /^(own$|pako:)/.test(app.arg), long: app.scene.id === 'diagram' && app.arg === 'own' }); }, e => console.warn(e.message)); $('share-it').onclick = share;
+const share = () => import('./share.js').then(m => { const p = pageOf(app.scene.id, app.arg), keep = new URLSearchParams([...new URLSearchParams(location.search)].filter(([k]) => k === 'tour' || k === 'stopped')).toString(); m.share({ home: location.origin + location.pathname.replace(/index\.html$/, ''), tail: `${keep && `?${keep}`}${location.hash}`, page: p, title: `${app.content?.title || app.scene.name}, a drawing by Technoscaper`, own: app.scene.id === 'diagram' && /^(own$|pako:)/.test(app.arg), long: app.scene.id === 'diagram' && app.arg === 'own' }); }, e => console.warn(e.message)); $('share-it').onclick = share;
 /** How to move around, and the keys. */
 const helps = () => import('./help.js').then(m => m.help(), e => console.warn(e.message)); $('helps').onclick = helps;
 $('labels').onclick = () => { calls.level = calls.level === 'off' ? 'full' : 'off'; $('labels').setAttribute('aria-pressed', calls.level !== 'off'); };

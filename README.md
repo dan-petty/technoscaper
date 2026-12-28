@@ -54,7 +54,7 @@ The button "Search", or the key `/`, finds a machine, technology, company, place
 
 The button "Your own system" beside a diagram makes a diagram from Kubernetes files, from the output of `tofu graph`, or from a Terraform or OpenTofu state, also when you paste them. The browser reads them and sends nothing. For Kubernetes the drawing shows what runs, the ways in, the volumes, and which program has the address of which service in its settings. For OpenTofu it shows each resource, its module and what it needs. No value of a Secret, a setting or a resource gets into the diagram. The rules are in `src/graph/kube.js` and `src/graph/tofu.js`.
 
-The button "What if a part stops?" beside a diagram lets you stop boxes. The drawing marks each stopped box, and each box that no way of arrows leads to any more. The rule is in `src/graph/fail.js`. It knows only the arrows of the drawing. It works with your own diagrams too.
+The button "What if a part stops?" beside a diagram lets you stop boxes. The drawing marks each stopped box, and each box that no way of arrows leads to any more. The rule is in `src/graph/fail.js`. It knows only the arrows of the drawing. It works with your own diagrams too. The address keeps the stopped boxes, so a link shows them too. For your own diagram it has only their numbers, because this part of an address goes to the server.
 
 The button "Compare with" on an assembly page puts two machines side by side. They stand at the same scale, or both equally large with a ruler for each. In the style "By age", each one is drawn in the technique of its own time. The address keeps the pair, for example `#pair-ages-cray-exascale`.
 
