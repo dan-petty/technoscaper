@@ -1,7 +1,7 @@
 // The text pages of the site, one for each machine, technology, company, place, diagram, signal topic, packet header and tour, and a list of all pages. tools/site.mjs calls it when it makes the site folder.
 // A search engine and a shared link see one address for each thing. Each page has the words and the sources of its drawing, and a link to the drawing.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import { catalogue } from '../src/parts/index.js'; import { FOLDER, pageOf, mistake } from '../src/core/pages.js'; import { APART, ABOUT, go } from '../src/core/doors.js'; import { library, years } from '../src/core/tech.js'; import { fields, text, guide } from '../src/core/bits.js'; import { level, far } from '../src/core/reach.js'; import { middle, rain, shares, span, useAt } from '../src/core/spectrum.js';
+import { catalogue } from '../src/parts/index.js'; import { FOLDER, pageOf, mistake } from '../src/core/pages.js'; import { APART, ABOUT, go } from '../src/core/doors.js'; import { library, years } from '../src/core/tech.js'; import { fields, text, guide } from '../src/core/bits.js'; import { brief, long, trip } from '../src/core/trip.js'; import { level, far } from '../src/core/reach.js'; import { middle, rain, shares, span, useAt } from '../src/core/spectrum.js';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), at = f => path.join(root, f), json = f => JSON.parse(fs.readFileSync(at(`data/${f}.json`), 'utf8')), there = f => fs.existsSync(at(f));
 export const HOME = fs.readFileSync(at('index.html'), 'utf8').match(/rel="canonical" href="([^"]+)"/)[1];
 const SUITS = Object.fromEntries([...fs.readFileSync(at('src/scenes/index.js'), 'utf8').matchAll(/id: '(\w+)', name: '[^']+', suits: '(\w+)'/g)].map(([, id, s]) => [id, s]));
@@ -74,11 +74,12 @@ export async function things() {
     put('diagram', id, d.name, d.what, picture('diagram', id), `${part(d.group === 'trouble' ? 'What goes wrong, and the repair' : 'How it works', d.how?.length ? `<ol>\n${d.how.map(h => `<li>${esc(h.text)}</li>`).join('\n')}\n</ol>` : '')}${part('Good to know', list((d.quirks || []).map(q => esc(q.text))))}${part('Technologies in it', list((d.tech || []).filter(t => lib.has(t)).map(t => link(`tech:${t}`, lib.get(t).name))))}${part('See also', list((d.see || []).filter(s => known.has(s)).map(s => link(`diagram:${s}`, known.get(s)))))}${sources(d.refs || [])}`);
   }
   signals(put, lib);
+  const meter = (stops, i) => { const m = trip(stops, i); return m ? `<p class="soft">Carried by ${m.by}. Way so far: ${long(m.km)}. At least ${brief(m.ms)}.</p>` : ''; };
   // A tour: its stops in order. Each has its text, a link to the stop in the 3D drawing, and a link to the text page of what it shows.
   const page = new Map(out.map(t => [t.path, t]));
   for (const t of json('tours').tours) {
     const seen = t.stops.map(([d]) => { const { scene, arg } = go(d); return page.get(pageOf(scene, arg)); });
-    put('tour', t.id, t.name, t.what, seen.find(x => x?.image)?.image || null, part(`Its ${t.stops.length} stops`, `<ol>\n${t.stops.map(([d, says], i) => `<li>${p(says)}<p><a href="${up}${esc(drawing('tour', `${t.id}.${i + 1}`))}">Open stop ${i + 1}</a>${seen[i] ? ` \u00b7 ${link(d, `Read about: ${seen[i].name}`)}` : ''}</p></li>`).join('\n')}\n</ol>`));
+    put('tour', t.id, t.name, t.what, seen.find(x => x?.image)?.image || null, part(`Its ${t.stops.length} stops`, `<ol>\n${t.stops.map(([d, says], i) => `<li>${p(says)}${meter(t.stops, i)}<p><a href="${up}${esc(drawing('tour', `${t.id}.${i + 1}`))}">Open stop ${i + 1}</a>${seen[i] ? ` \u00b7 ${link(d, `Read about: ${seen[i].name}`)}` : ''}</p></li>`).join('\n')}\n</ol>`) + (t.note ? p(t.note) : ''));
   }
   return out;
 }

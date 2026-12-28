@@ -20,6 +20,18 @@
 ["links:headers-dns", "People keep names in mind, not numbers. This short question asks for the number behind example.com."],
 ["links:packets-web", "All of this travels together: each step of the stair is one header. Of 147 bytes, only 46 are the request itself."],
 ["links:packets-cluster", "In a cluster, a whole packet rides inside another one. Two containers seem to share a wire that does not exist."]]},
+{"id":"follow-one-message","name":"Follow one message","what":"Hello, by e-mail from Washington to Madrid: what carries it, how far it is and how long the way takes.","note":"An example. Ways over land are straight lines. The time is what light and radio need; computers and queues on the way add more.","stops":[
+["assembly:phone", "You write Hello to a friend in Madrid and press Send. In the phone, each letter is a pattern of tiny electric charges.", {"by":"charge","km":0}],
+["links:spectrum-wifi-5", "The phone turns the bits into radio waves. They cross the room to the router in much less than a millionth of a second.", {"by":"radio","km":0.01}],
+["assembly:router", "In the antennas of the router, the waves become a weak current again. The router sends the bits on as flashes of light.", {"by":"current","km":0}],
+["assembly:streetduct", "The light leaves the house in a glass fiber. Under the street, the fiber runs through a duct beside many other cables.", {"by":"light","km":5}],
+["diagram:how-email", "In a data center near Washington, the mail server of your provider takes the message and asks DNS for the server of your friend.", {"by":"charge","km":37}],
+["world:cable-marea", "At Virginia Beach the message goes into the sea. MAREA is a cable of 6,600 km, and its other end is at Sopela in Spain.", {"by":"light","km":277}],
+["assembly:repeater", "Halfway across. Light gets weaker on a long way, so housings like this one on the sea floor make it strong again.", {"by":"light","km":3300}],
+["assembly:harddisk", "Madrid. The mail server of your friend keeps the message. On a disk like this one, the bits become magnetic marks.", {"by":"magnet","km":3634}],
+["assembly:cellmast", "Your friend is out in the city. A cell site sends the message as radio waves over the last streets.", {"by":"radio","km":3}],
+["tech:smartphone", "The phone of your friend shows Hello. From your phone to this one, light and radio need at least 36 thousandths of a second.", {"by":"charge","km":1}]
+]},
 {"id":"open-a-web-page","name":"What happens when you open a web page","what":"One tap, from the phone in your hand to a server and back.","stops":[
 ["assembly:phone", "It starts with a tap on a link. The phone is a computer and a radio in one, and it sends the request through the air."],
 ["assembly:router", "At home, the router takes the request from Wi-Fi and hands it to the fiber that comes in from the street."],
