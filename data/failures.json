@@ -1,0 +1,1186 @@
+{
+ "id": "failures",
+ "title": "Famous failures",
+ "asOf": "2026-12-28",
+ "kinds": [
+  {
+   "id": "change",
+   "name": "Changes and updates"
+  },
+  {
+   "id": "networks",
+   "name": "Networks"
+  },
+  {
+   "id": "doors",
+   "name": "Open doors"
+  },
+  {
+   "id": "timing",
+   "name": "Two things at once"
+  },
+  {
+   "id": "numbers",
+   "name": "Numbers and units"
+  }
+ ],
+ "items": [
+  {
+   "id": "mariner",
+   "name": "Mariner 1",
+   "year": 1962,
+   "date": "1962-07-22",
+   "kind": "numbers",
+   "what": "The first American probe to Venus flew for less than five minutes. One sign was missing in the rules for its guidance.",
+   "ref": 0,
+   "cost": "The rocket and the probe. There was no crew.",
+   "chain": [
+    {
+     "name": "A line over a letter is lost",
+     "text": "In the formula, a line over the letter R meant: use the smoothed value. The line was missing.",
+     "ref": 0,
+     "stop": "Someone else checks the program against the original formula."
+    },
+    {
+     "name": "The radio guidance fails",
+     "text": "A hardware failure upset the guidance of the rocket. The faulty part of the program now mattered.",
+     "ref": 0,
+     "stop": "The hardware works, so the faulty rule never matters."
+    },
+    {
+     "name": "The computer overreacts",
+     "text": "It took raw values for real changes of speed and steered against each small jump.",
+     "ref": 0,
+     "stop": "The program refuses commands that change too fast."
+    },
+    {
+     "name": "The rocket swings",
+     "text": "The Atlas turned left and right and left its path.",
+     "ref": 0
+    },
+    {
+     "name": "The rocket is destroyed",
+     "text": "A safety officer sent the command six seconds before it would have been too late.",
+     "ref": 0
+    }
+   ],
+   "quirk": {
+    "text": "The writer Arthur C. Clarke called it \"the most expensive hyphen in history\". But the missing sign was not a hyphen. It was a line above a letter.",
+    "ref": 0
+   },
+   "doors": [
+    [
+     "tech:deep-space-network",
+     "Read about: Deep Space Network"
+    ]
+   ]
+  },
+  {
+   "id": "arpanet",
+   "name": "The ARPANET stops",
+   "year": 1980,
+   "date": "1980-10-27",
+   "kind": "networks",
+   "what": "The whole network was down for hours. Three false copies of one short message chased each other around, and each looked newer than the last.",
+   "ref": 1,
+   "cost": "Several hours without a network.",
+   "chain": [
+    {
+     "name": "Bits drop out of memory",
+     "text": "A faulty machine lost single bits of a number in its memory: 44 became 40, and then 8.",
+     "ref": 1,
+     "stop": "The memory checks each word. The machines had such a check, but it was turned off because of too many false alarms."
+    },
+    {
+     "name": "No check of the tables",
+     "text": "The messages had a checksum on the line, but not while they lay in the memory. So the wrong numbers got out.",
+     "ref": 1,
+     "stop": "The checksum also covers the copy in the memory."
+    },
+    {
+     "name": "Each one is newer",
+     "text": "By the rule for \"newer\", 44 came after 40, 40 after 8, and 8 after 44. It was a circle.",
+     "ref": 1,
+     "stop": "The rule changes from \"at most 32\" to \"less than 32\". The engineers made this repair."
+    },
+    {
+     "name": "Endless copies",
+     "text": "Each machine passed each \"newer\" message on to all its neighbors, again and again.",
+     "ref": 1,
+     "stop": "A limit stops a process that takes too much of the machine."
+    },
+    {
+     "name": "No time for the lines",
+     "text": "The machines had no buffers left for the short messages that say \"this line works\". They declared their lines dead.",
+     "ref": 1
+    },
+    {
+     "name": "The network is down",
+     "text": "Hardly any machine could reach another one.",
+     "ref": 1
+    }
+   ],
+   "after": {
+    "text": "To repair the network, the engineers needed the network. So the repair took three to four hours in place of minutes.",
+    "ref": 1
+   },
+   "quirk": {
+    "text": "It did not help to restart one machine. Its neighbors gave it the bad messages again at once.",
+    "ref": 1
+   },
+   "doors": [
+    [
+     "assembly:imp",
+     "Open the machine: ARPANET IMP"
+    ],
+    [
+     "tech:arpanet",
+     "Read about: ARPANET"
+    ],
+    [
+     "links:headers-arpanet",
+     "See the ARPANET header"
+    ]
+   ]
+  },
+  {
+   "id": "therac",
+   "name": "Therac-25",
+   "year": 1985,
+   "date": "1985-06-03",
+   "kind": "timing",
+   "what": "A machine for radiation therapy gave some patients about 100 times the planned dose. The cause was old software without its old safety parts.",
+   "ref": 2,
+   "cost": "Six known accidents from 1985 to 1987. Several patients died.",
+   "chain": [
+    {
+     "name": "Old software is used again",
+     "text": "Parts of the program came from older machines. There, safety parts in the hardware had hidden its faults.",
+     "ref": 2,
+     "stop": "The software is tested as if it were new."
+    },
+    {
+     "name": "No lock in the hardware",
+     "text": "The older machines could not fire without the target in place. The new one trusted its program for this.",
+     "ref": 2,
+     "stop": "A mechanical lock stops the beam, whatever the program says."
+    },
+    {
+     "name": "A fast operator",
+     "text": "If the operator corrected the type of beam within 8 seconds, two parts of the program got out of step.",
+     "ref": 2,
+     "stop": "The program locks the input while the machine sets itself up."
+    },
+    {
+     "name": "Malfunction 54",
+     "text": "The screen showed only a number. The manual did not explain the danger, and one key was enough to go on.",
+     "ref": 2,
+     "stop": "The message says \"wrong dose\", and the machine refuses to go on."
+    },
+    {
+     "name": "Reports are not believed",
+     "text": "The maker answered that an overdose was impossible.",
+     "ref": 2,
+     "stop": "The maker stops all machines after the first report."
+    },
+    {
+     "name": "Patients are harmed",
+     "text": "The beam hit them with full force and without the target that spreads it.",
+     "ref": 2
+    }
+   ],
+   "quirk": {
+    "text": "One person wrote the program in assembly language over several years. Nobody outside reviewed it.",
+    "ref": 2
+   },
+   "doors": [
+    [
+     "tech:minicomputer",
+     "Read about: Minicomputer"
+    ]
+   ]
+  },
+  {
+   "id": "morris",
+   "name": "The Morris worm",
+   "year": 1988,
+   "date": "1988-11-02",
+   "kind": "doors",
+   "what": "A student wanted to find out how large the internet was. His program copied itself too often, and thousands of machines stopped.",
+   "ref": 3,
+   "cost": "About 6,000 machines is the usual number, but it is a guess.",
+   "chain": [
+    {
+     "name": "Two programs with holes",
+     "text": "The mail program sendmail had an open test mode. The program fingerd did not check how much text it got.",
+     "ref": 4,
+     "stop": "The programs check the length of what they get, and test modes are off."
+    },
+    {
+     "name": "Easy passwords",
+     "text": "The worm guessed passwords, such as the name of the user or its letters backward.",
+     "ref": 3,
+     "stop": "Longer passwords that no list contains."
+    },
+    {
+     "name": "It does not trust the answer",
+     "text": "The worm asked a machine if it was already infected. In one case out of seven it copied itself anyway.",
+     "ref": 3,
+     "stop": "It believes a \"yes\". Then each machine holds one copy only."
+    },
+    {
+     "name": "Copy after copy",
+     "text": "Each machine ran more and more copies, until it had no time for anything else.",
+     "ref": 3
+    },
+    {
+     "name": "Networks pull the plug",
+     "text": "For several days, regional networks cut themselves off to clean their machines.",
+     "ref": 3
+    }
+   ],
+   "quirk": {
+    "text": "It led to the first conviction for a serious crime under the American computer law of 1986.",
+    "ref": 3
+   },
+   "doors": [
+    [
+     "tech:unix",
+     "Read about: Unix"
+    ],
+    [
+     "tech:smtp-email",
+     "Read about: E-mail"
+    ]
+   ]
+  },
+  {
+   "id": "patriot",
+   "name": "The Patriot clock",
+   "year": 1991,
+   "date": "1991-02-25",
+   "kind": "numbers",
+   "what": "A defense system lost track of time by a third of a second after 100 hours. A missile got through and hit a barracks.",
+   "ref": 5,
+   "cost": "28 soldiers were killed.",
+   "chain": [
+    {
+     "name": "Time is cut short",
+     "text": "The system stored time in a register of 24 bits. A tiny part was cut off each time.",
+     "ref": 5,
+     "stop": "The register is long enough, or time is counted in whole units."
+    },
+    {
+     "name": "Two ways to convert",
+     "text": "A part of the program used an exact method, and another part still used the old one. So the errors did not cancel out.",
+     "ref": 5,
+     "stop": "Both parts use the same method."
+    },
+    {
+     "name": "100 hours without a restart",
+     "text": "The error grew with each hour. After 100 hours it was a third of a second.",
+     "ref": 5,
+     "stop": "A restart sets the clock back. Israeli users had recommended this."
+    },
+    {
+     "name": "It looks in the wrong place",
+     "text": "The radar compared two echoes with two different times and searched the wrong part of the sky.",
+     "ref": 5
+    },
+    {
+     "name": "No defense",
+     "text": "The system did not try to stop the missile.",
+     "ref": 5
+    }
+   ],
+   "after": {
+    "text": "The repaired software arrived one day later.",
+    "ref": 5
+   },
+   "doors": [
+    [
+     "tech:atomic-clock",
+     "Read about: Atomic clock"
+    ],
+    [
+     "diagram:how-ntp",
+     "See how clocks are kept right"
+    ]
+   ]
+  },
+  {
+   "id": "pentium",
+   "name": "The Pentium bug",
+   "year": 1994,
+   "date": "1994-10-30",
+   "kind": "numbers",
+   "what": "A new processor divided wrongly in rare cases. A professor of mathematics found it while he counted prime numbers.",
+   "ref": 6,
+   "cost": "475 million US dollars for the maker.",
+   "chain": [
+    {
+     "name": "Entries are missing",
+     "text": "The chip divided with the help of a table of 1,066 numbers. Five of them held a zero in place of a two.",
+     "ref": 6,
+     "stop": "The table on the chip is compared with the original."
+    },
+    {
+     "name": "The tests do not see it",
+     "text": "By one estimate, only one of 9 billion random divisions gave a wrong result.",
+     "ref": 6,
+     "stop": "A mathematical proof covers each entry of the table."
+    },
+    {
+     "name": "The maker keeps silent",
+     "text": "Intel knew of the fault months before, but told nobody.",
+     "ref": 6,
+     "stop": "The maker tells its customers at once."
+    },
+    {
+     "name": "The world finds out",
+     "text": "Thomas Nicely wrote to other scientists. They checked, and he was right.",
+     "ref": 6
+    },
+    {
+     "name": "The recall",
+     "text": "It was the first full recall of a computer chip.",
+     "ref": 6
+    }
+   ],
+   "doors": [
+    [
+     "assembly:processor",
+     "Open the machine: Processor"
+    ],
+    [
+     "tech:microprocessor",
+     "Read about: Microprocessor"
+    ]
+   ]
+  },
+  {
+   "id": "ariane",
+   "name": "Ariane 5, first flight",
+   "year": 1996,
+   "date": "1996-06-04",
+   "kind": "numbers",
+   "what": "A new rocket broke up less than a minute after its start. One number was too large for its place in the memory.",
+   "ref": 7,
+   "cost": "More than 370 million US dollars. There was no crew.",
+   "chain": [
+    {
+     "name": "Old code in a new rocket",
+     "text": "The guidance came from Ariane 4. One part of it had no use after the start of Ariane 5, but it still ran.",
+     "ref": 7,
+     "stop": "Code without a use is taken out."
+    },
+    {
+     "name": "A faster rocket",
+     "text": "Ariane 5 moved sideways faster than Ariane 4. So one number became larger than ever before.",
+     "ref": 7,
+     "stop": "A test uses the real path of the new rocket."
+    },
+    {
+     "name": "The number does not fit",
+     "text": "The program put a 64-bit number into 16 bits. Four of seven such numbers had a guard, but not this one.",
+     "ref": 7,
+     "stop": "This number has a guard, too."
+    },
+    {
+     "name": "Both units stop",
+     "text": "The reserve unit ran the same program and stopped for the same reason.",
+     "ref": 7,
+     "stop": "A unit with a fault goes on with its best guess and does not stop."
+    },
+    {
+     "name": "A message is taken for data",
+     "text": "The main computer read an error report as flight data and turned the engines all the way.",
+     "ref": 7,
+     "stop": "The error report cannot be mistaken for a position."
+    },
+    {
+     "name": "The rocket breaks up",
+     "text": "The forces of the air tore at it, and it destroyed itself.",
+     "ref": 7
+    }
+   ],
+   "quirk": {
+    "text": "The guard was left out to save time: the computer was not allowed to use more than 80% of its power.",
+    "ref": 7
+   },
+   "doors": [
+    [
+     "tech:reusable-rocket",
+     "Read about: Reusable rocket"
+    ],
+    [
+     "assembly:booster",
+     "Open the machine: Rocket booster"
+    ]
+   ]
+  },
+  {
+   "id": "as7007",
+   "name": "AS 7007",
+   "year": 1997,
+   "date": "1997-04-25",
+   "kind": "networks",
+   "what": "One router told the internet that it knew the best way to almost everywhere. The internet believed it and sent it all the traffic.",
+   "ref": 8,
+   "cost": "Trouble on the whole internet.",
+   "chain": [
+    {
+     "name": "All routes go out",
+     "text": "A router of a small provider passed a large part of its table on to others.",
+     "ref": 8,
+     "stop": "The provider sends only its own routes."
+    },
+    {
+     "name": "Cut into small pieces",
+     "text": "Probably because of a fault, the router split the routes into smaller blocks and put its own number on them.",
+     "ref": 8,
+     "stop": "The router keeps the blocks and the path as they are."
+    },
+    {
+     "name": "Nobody filters",
+     "text": "The neighbors accepted all of it and passed it on.",
+     "ref": 8,
+     "stop": "The neighbors accept only what belongs to their customer."
+    },
+    {
+     "name": "Smaller blocks win",
+     "text": "In BGP, the more exact route always wins. So the wrong routes beat the right ones.",
+     "ref": 8
+    },
+    {
+     "name": "A black hole",
+     "text": "The traffic went to a place that could not handle it. The routes stayed even after the router was unplugged.",
+     "ref": 8
+    }
+   ],
+   "after": {
+    "text": "After this, providers changed how they run BGP.",
+    "ref": 8
+   },
+   "doors": [
+    [
+     "diagram:net-leak",
+     "See how a route leak works"
+    ],
+    [
+     "diagram:how-bgp",
+     "See how BGP works"
+    ],
+    [
+     "tech:bgp",
+     "Read about: BGP"
+    ]
+   ]
+  },
+  {
+   "id": "orbiter",
+   "name": "Mars Climate Orbiter",
+   "year": 1999,
+   "date": "1999-09-23",
+   "kind": "numbers",
+   "what": "One team used pounds, and the other used newtons. The probe came too close to Mars and was lost.",
+   "ref": 9,
+   "cost": "The orbiter and its sister, the lander, cost 327.6 million US dollars together.",
+   "chain": [
+    {
+     "name": "Pounds in place of newtons",
+     "text": "A program on the ground gave the push of the thrusters in pound-force seconds. The written agreement asked for newton seconds.",
+     "ref": 9,
+     "stop": "A test compares the output with the agreement."
+    },
+    {
+     "name": "Numbers without a unit",
+     "text": "The next program expected newton seconds. A bare number does not show that it has the wrong unit.",
+     "ref": 9,
+     "stop": "Each number carries its unit."
+    },
+    {
+     "name": "The path is wrong",
+     "text": "Each small push was counted wrongly.",
+     "ref": 9,
+     "stop": "A second way to measure the path is used and believed."
+    },
+    {
+     "name": "A warning is set aside",
+     "text": "Two navigators saw that something was wrong. They were told that they had not used the right form.",
+     "ref": 9,
+     "stop": "The warning counts, with or without a form."
+    },
+    {
+     "name": "Too low",
+     "text": "The plan was 226 km above Mars. The real path would have led to 57 km. The probe could survive at 80 km.",
+     "ref": 9
+    }
+   ],
+   "quirk": {
+    "text": "NASA did not blame the company with the pounds. It blamed itself, because its own checks should have found the mistake.",
+    "ref": 9
+   },
+   "doors": [
+    [
+     "tech:deep-space-network",
+     "Read about: Deep Space Network"
+    ]
+   ]
+  },
+  {
+   "id": "slammer",
+   "name": "SQL Slammer",
+   "year": 2003,
+   "date": "2003-01-25",
+   "kind": "doors",
+   "what": "A program of 376 bytes went around the world in ten minutes. The repair for its hole was six months old.",
+   "ref": 10,
+   "cost": "About 75,000 victims.",
+   "chain": [
+    {
+     "name": "A hole in a database",
+     "text": "A database server did not check the length of a message.",
+     "ref": 10,
+     "stop": "The server checks the length."
+    },
+    {
+     "name": "The repair is not used",
+     "text": "It had been ready for six months, but many had not installed it. The maker itself was among them.",
+     "ref": 10,
+     "stop": "Updates are installed within days."
+    },
+    {
+     "name": "The door is open",
+     "text": "The servers listened on UDP port 1434 to the whole internet.",
+     "ref": 10,
+     "stop": "A firewall closes the port."
+    },
+    {
+     "name": "One packet is enough",
+     "text": "The whole worm fits into one packet. UDP needs no greeting, so it can send without a wait.",
+     "ref": 10
+    },
+    {
+     "name": "Routers give up",
+     "text": "Each victim sent copies to random addresses without end. Many routers crashed, and the internet became slow.",
+     "ref": 10
+    }
+   ],
+   "doors": [
+    [
+     "links:headers-udp",
+     "See the UDP header"
+    ],
+    [
+     "tech:relational-database",
+     "Read about: Relational database"
+    ],
+    [
+     "tech:firewall",
+     "Read about: Firewall"
+    ]
+   ]
+  },
+  {
+   "id": "blackout",
+   "name": "The Northeast blackout",
+   "year": 2003,
+   "date": "2003-08-14",
+   "kind": "timing",
+   "what": "An alarm system stopped without a word. For more than an hour, nobody in the control room saw that power lines were failing.",
+   "ref": 11,
+   "cost": "About 55 million people without power.",
+   "chain": [
+    {
+     "name": "A power plant goes off",
+     "text": "It was a hot day with a high demand. A plant near Cleveland stopped, and the lines had to carry more.",
+     "ref": 11,
+     "stop": "Enough reserve is close by."
+    },
+    {
+     "name": "Lines touch trees",
+     "text": "A loaded line gets warm and hangs lower. The trees under the lines had not been cut.",
+     "ref": 11,
+     "stop": "The trees are cut in time."
+    },
+    {
+     "name": "Two programs in a race",
+     "text": "Two parts of the alarm program used the same data at the same moment. The program got stuck.",
+     "ref": 11,
+     "stop": "Only one part at a time may change the data."
+    },
+    {
+     "name": "The alarm stays silent",
+     "text": "No screen said that the alarms had stopped. The reserve server took over the same problem and failed, too.",
+     "ref": 11,
+     "stop": "A watchdog reports when the alarm system is silent."
+    },
+    {
+     "name": "A call is not believed",
+     "text": "Another company called about a line. The operators had no alarm, so they did not act.",
+     "ref": 11,
+     "stop": "The operators check the line."
+    },
+    {
+     "name": "It spreads",
+     "text": "Line after line switched itself off. In the end, 265 power plants had stopped.",
+     "ref": 11
+    }
+   ],
+   "doors": [
+    [
+     "assembly:transformer",
+     "Open the machine: Transformer"
+    ]
+   ]
+  },
+  {
+   "id": "knight",
+   "name": "Knight Capital",
+   "year": 2012,
+   "date": "2012-08-01",
+   "kind": "change",
+   "what": "A trading company put new software on seven of its eight servers. The eighth one bought and sold without end.",
+   "ref": 12,
+   "cost": "A loss of 440 million US dollars.",
+   "chain": [
+    {
+     "name": "Dead code stays",
+     "text": "An old function was no longer in use, but it was still in the program.",
+     "ref": 12,
+     "stop": "Code without a use is taken out."
+    },
+    {
+     "name": "An old switch, a new meaning",
+     "text": "The new program used the same switch that once started the old function.",
+     "ref": 12,
+     "stop": "The new function gets a switch of its own."
+    },
+    {
+     "name": "One server is forgotten",
+     "text": "A technician copied the new program to seven servers of eight.",
+     "ref": 12,
+     "stop": "A program does the copying and checks all eight."
+    },
+    {
+     "name": "The switch is turned on",
+     "text": "Seven servers did the new work. The eighth one started the old function.",
+     "ref": 12,
+     "stop": "The new function starts on one server first, with a close watch."
+    },
+    {
+     "name": "Millions of orders",
+     "text": "From 212 orders of customers, it made 4 million trades with 397 million shares.",
+     "ref": 12
+    }
+   ],
+   "after": {
+    "text": "The company needed 400 million dollars from investors to survive. In December, a rival agreed to buy it.",
+    "ref": 12
+   },
+   "doors": [
+    [
+     "tech:continuous-delivery",
+     "Read about: Continuous delivery"
+    ],
+    [
+     "diagram:cloud-delivery",
+     "See a safe way to deliver"
+    ]
+   ]
+  },
+  {
+   "id": "heartbleed",
+   "name": "Heartbleed",
+   "year": 2014,
+   "date": "2014-04-07",
+   "kind": "doors",
+   "what": "A small extra of a security program gave away what was in the memory of the server: passwords, and even secret keys.",
+   "ref": 13,
+   "cost": "About 17% of the secure web servers, half a million.",
+   "chain": [
+    {
+     "name": "A useful extra",
+     "text": "The \"heartbeat\" keeps a connection alive: one side sends a word, and the other sends it back.",
+     "ref": 13,
+     "stop": "It is off for all who do not need it."
+    },
+    {
+     "name": "The length is not checked",
+     "text": "The sender also says how long the word is. The program believed it without a look.",
+     "ref": 13,
+     "stop": "One line compares the two lengths. This was the repair."
+    },
+    {
+     "name": "The review misses it",
+     "text": "A second person read the code and did not see the fault.",
+     "ref": 13,
+     "stop": "A test sends wrong lengths on purpose."
+    },
+    {
+     "name": "It is everywhere",
+     "text": "The faulty version came out in March 2012. Very many servers used this one program.",
+     "ref": 13,
+     "stop": "Servers use different programs, so one fault does not hit all."
+    },
+    {
+     "name": "The memory leaks",
+     "text": "\"Send me these 64,000 letters: hat.\" The server sent \"hat\" and then all that lay behind it.",
+     "ref": 13
+    }
+   ],
+   "quirk": {
+    "text": "The fault was there for two years. Then two teams, one at Google and one at Codenomicon, found it at almost the same time.",
+    "ref": 13
+   },
+   "doors": [
+    [
+     "diagram:how-tls",
+     "See how TLS works"
+    ],
+    [
+     "tech:tls",
+     "Read about: TLS"
+    ],
+    [
+     "links:headers-tls",
+     "See the TLS header"
+    ]
+   ]
+  },
+  {
+   "id": "leftpad",
+   "name": "Eleven lines of code",
+   "year": 2016,
+   "date": "2016-03-22",
+   "kind": "change",
+   "what": "A programmer deleted a tiny package after a quarrel about a name. Programs around the world could no longer be built.",
+   "ref": 14,
+   "cost": "About two hours, until the package was put back.",
+   "chain": [
+    {
+     "name": "A quarrel about a name",
+     "text": "A company wanted the name of one of his packages. The package store gave it to the company.",
+     "ref": 14,
+     "stop": "The two sides find another name."
+    },
+    {
+     "name": "He deletes all his work",
+     "text": "With one command, all his 273 packages were gone.",
+     "ref": 14,
+     "stop": "A package that others need cannot be deleted. This is the rule now."
+    },
+    {
+     "name": "Everyone needs one of them",
+     "text": "The package \"left-pad\" put spaces in front of a text. Thousands of projects used it, and Babel and React were among them.",
+     "ref": 14,
+     "stop": "The few lines are part of the project."
+    },
+    {
+     "name": "Always fetched again",
+     "text": "Many projects got each package from the store each time they were built.",
+     "ref": 14,
+     "stop": "The project keeps its own copy."
+    },
+    {
+     "name": "Nothing can be built",
+     "text": "Many projects stopped with an error. After two hours, the store put the deleted package back.",
+     "ref": 14
+    }
+   ],
+   "doors": [
+    [
+     "tech:git",
+     "Read about: Git"
+    ],
+    [
+     "tech:continuous-delivery",
+     "Read about: Continuous delivery"
+    ]
+   ]
+  },
+  {
+   "id": "gitlab",
+   "name": "GitLab loses its database",
+   "year": 2017,
+   "date": "2017-01-31",
+   "kind": "change",
+   "what": "Late at night, an engineer deleted the wrong folder. Then it turned out that the backups had not worked.",
+   "ref": 15,
+   "cost": "About 18 hours offline, and six hours of data were lost.",
+   "chain": [
+    {
+     "name": "The copy falls behind",
+     "text": "The load was high, and the second database could no longer follow the first.",
+     "ref": 15,
+     "stop": "The changes are kept until the copy has them."
+    },
+    {
+     "name": "Two names, one digit apart",
+     "text": "The servers were called db1 and db2. The engineer meant to be on the second one.",
+     "ref": 15,
+     "stop": "The screen shows clearly which server is in use. GitLab changed this."
+    },
+    {
+     "name": "The folder is deleted",
+     "text": "The engineer stopped after a second or two. About 300 GB were gone.",
+     "ref": 15,
+     "stop": "The command refuses to delete the main database."
+    },
+    {
+     "name": "The backup is empty",
+     "text": "The backup program had the wrong version. It had stopped with an error each time.",
+     "ref": 15,
+     "stop": "Someone restores a backup as a test, every month."
+    },
+    {
+     "name": "The warnings do not arrive",
+     "text": "The error mails were rejected by the mail server. Nobody knew.",
+     "ref": 15,
+     "stop": "An alarm goes off when a good backup is missing."
+    },
+    {
+     "name": "Six hours are lost",
+     "text": "A copy for tests, made by chance six hours before, saved the rest.",
+     "ref": 15
+    }
+   ],
+   "quirk": {
+    "text": "The projects themselves were safe, because the files of Git are stored in another place. GitLab estimates that at least 5,000 projects lost their entry in the database, with 5,000 comments and 700 users.",
+    "ref": 15
+   },
+   "doors": [
+    [
+     "diagram:how-database",
+     "See how a database keeps data"
+    ],
+    [
+     "diagram:cloud-recovery",
+     "See a plan for recovery"
+    ],
+    [
+     "tech:relational-database",
+     "Read about: Relational database"
+    ]
+   ]
+  },
+  {
+   "id": "facebook",
+   "name": "Facebook disappears",
+   "year": 2021,
+   "date": "2021-10-04",
+   "kind": "networks",
+   "what": "One command cut the lines between all data centers of Facebook. Then its name servers took themselves off the internet.",
+   "ref": 16,
+   "cost": "Six to seven hours without Facebook, Instagram and WhatsApp.",
+   "chain": [
+    {
+     "name": "A command goes wrong",
+     "text": "During normal work, a command was meant to measure the lines. It switched them all off.",
+     "ref": 16,
+     "stop": "The command can touch only a part of the lines."
+    },
+    {
+     "name": "The check has a fault",
+     "text": "A tool should have stopped such a command. It had a fault and let it pass.",
+     "ref": 16,
+     "stop": "The check itself is tested."
+    },
+    {
+     "name": "The name servers hide",
+     "text": "The name servers could not reach the data centers. So they thought that they were ill, and withdrew their routes.",
+     "ref": 16,
+     "stop": "If all of them are ill at the same time, they stay."
+    },
+    {
+     "name": "The name is gone",
+     "text": "No one could find facebook.com. The servers still ran, but nobody had a way to them.",
+     "ref": 16
+    },
+    {
+     "name": "The tools are gone, too",
+     "text": "The engineers used the same network and the same names. They had to go to the buildings.",
+     "ref": 16,
+     "stop": "A second network that does not need the first."
+    },
+    {
+     "name": "Hours offline",
+     "text": "The buildings and the machines were hard to enter by design. It took six to seven hours until all worked again.",
+     "ref": 17
+    }
+   ],
+   "quirk": {
+    "text": "The power use of the data centers fell by tens of megawatts. So the return had to be slow, or the sudden load could have caused new failures.",
+    "ref": 16
+   },
+   "doors": [
+    [
+     "diagram:how-bgp",
+     "See how BGP works"
+    ],
+    [
+     "diagram:how-dns",
+     "See how DNS works"
+    ],
+    [
+     "tech:dns",
+     "Read about: DNS"
+    ]
+   ]
+  },
+  {
+   "id": "crowdstrike",
+   "name": "The CrowdStrike update",
+   "year": 2024,
+   "date": "2024-07-19",
+   "kind": "change",
+   "what": "A security program got a faulty file. 8.5 million Windows computers crashed and could not start again.",
+   "ref": 18,
+   "cost": "5,078 flights were cancelled in one day. The damage is estimated at tens of billions of dollars.",
+   "chain": [
+    {
+     "name": "A faulty file",
+     "text": "A small file with new rules made the program read outside its memory.",
+     "ref": 18,
+     "stop": "A test runs the file on a real computer first."
+    },
+    {
+     "name": "It goes to all at once",
+     "text": "The file went out at 04:09 UTC to computers around the world.",
+     "ref": 18,
+     "stop": "A few computers get it first, and the rest later."
+    },
+    {
+     "name": "Deep in the system",
+     "text": "The program works in the core of Windows. A fault there stops the whole computer.",
+     "ref": 18,
+     "stop": "The program runs outside the core, and only it stops."
+    },
+    {
+     "name": "It crashes at each start",
+     "text": "The computer loaded the file again each time and crashed again.",
+     "ref": 18,
+     "stop": "After two crashes, the computer starts without the file."
+    },
+    {
+     "name": "Someone must go there",
+     "text": "The good version was out after 78 minutes. But most of the computers could not get it, so people had to repair them one by one.",
+     "ref": 18
+    }
+   ],
+   "quirk": {
+    "text": "Less than one percent of all Windows computers were hit. But many of them were in airports, hospitals and banks.",
+    "ref": 18
+   },
+   "doors": [
+    [
+     "tech:firewall",
+     "Read about: Firewall"
+    ],
+    [
+     "tech:continuous-delivery",
+     "Read about: Continuous delivery"
+    ]
+   ]
+  },
+  {
+   "id": "cloudflare",
+   "name": "A file twice as long",
+   "year": 2025,
+   "date": "2025-11-18",
+   "kind": "change",
+   "what": "A change of rights in a database doubled the length of a file. The programs that read it stopped, and with them a large part of the web.",
+   "ref": 19,
+   "cost": "About three hours with many errors, and almost six until all worked again.",
+   "chain": [
+    {
+     "name": "A change of rights",
+     "text": "A database now showed more to its users than before. That was planned.",
+     "ref": 19,
+     "stop": "A test shows what the change does to other programs."
+    },
+    {
+     "name": "Each line appears twice",
+     "text": "A program asked for a list without saying from which database. Now it got each entry two times.",
+     "ref": 19,
+     "stop": "The question names the database."
+    },
+    {
+     "name": "It goes to all at once",
+     "text": "The file is made every few minutes and goes to all machines in the world.",
+     "ref": 19,
+     "stop": "A few machines get it first, and the rest later."
+    },
+    {
+     "name": "A limit is reached",
+     "text": "The program had room for 200 entries, and normally used about 60. The new file had more.",
+     "ref": 19,
+     "stop": "A file that is too long is refused, and the last good one stays."
+    },
+    {
+     "name": "It stops and does not go on",
+     "text": "The program did not expect this error and ended.",
+     "ref": 19,
+     "stop": "It goes on without this one function."
+    },
+    {
+     "name": "Error pages",
+     "text": "Visitors of very many web sites saw an error of Cloudflare.",
+     "ref": 19
+    }
+   ],
+   "quirk": {
+    "text": "At first, the errors came and went every five minutes, because only a part of the database made the bad file. It looked like an attack.",
+    "ref": 19
+   },
+   "doors": [
+    [
+     "tech:cdn",
+     "Read about: CDN"
+    ],
+    [
+     "diagram:cloud-cdn",
+     "See how a CDN works"
+    ]
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "title": "Mariner 1",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mariner_1",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "RFC 789: Vulnerabilities of Network Control Protocols: An Example",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc789",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Therac-25",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Therac-25",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Morris worm",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Morris_worm",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "RFC 1135: The Helminthiasis of the Internet",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1135",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "MIM-104 Patriot",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/MIM-104_Patriot",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Pentium FDIV bug",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pentium_FDIV_bug",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Ariane flight V88",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ariane_flight_V88",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "AS 7007 incident",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/AS_7007_incident",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Mars Climate Orbiter",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mars_Climate_Orbiter",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "SQL Slammer",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/SQL_Slammer",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Northeast blackout of 2003",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Northeast_blackout_of_2003",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Knight Capital Group",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Knight_Capital_Group",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Heartbleed",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Heartbleed",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Npm left-pad incident",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Npm_left-pad_incident",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Postmortem of database outage of January 31",
+   "publisher": "GitLab",
+   "url": "https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "More details about the October 4 outage",
+   "publisher": "Meta",
+   "url": "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "2021 Facebook outage",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2021_Facebook_outage",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "2024 CrowdStrike-related IT outages",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2024_CrowdStrike-related_IT_outages",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Cloudflare outage on November 18, 2025",
+   "publisher": "Cloudflare",
+   "url": "https://blog.cloudflare.com/18-november-2025-outage/",
+   "read": "2026-12-28"
+  }
+ ]
+}

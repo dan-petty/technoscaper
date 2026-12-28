@@ -10,8 +10,8 @@ const PAGES = { protocols, packets, headers, addresses }, ISO = Math.acos(1 / Ma
 export async function page(app, id, first) { const data = await app.data(`protocols/${id === 'packets' ? 'headers' : id}`), lib = await library(app.data).catch(() => new Map()); return PAGES[id](app, data, lib, first); }
 
 /** What a page needs for its list: buttons that lead on, and lines with sources. */
-const tools = ({ open }, lib, file) => { const door = (name, scene, arg) => el('button', name, { type: 'button', className: 'line', onclick: () => open({ scene, arg }) }); return { line: writer(file.refs), door, about(id) { const t = id && lib.get(id); return t ? [door(`Read about: ${t.name}`, 'tech', t.id)] : []; } }; };
-const list = (cls, ...items) => { const u = el('ul', null, { className: cls }); u.append(...items); return u; };
+export const tools = ({ open }, lib, file) => { const door = (name, scene, arg) => el('button', name, { type: 'button', className: 'line', onclick: () => open({ scene, arg }) }); return { line: writer(file.refs), door, about(id) { const t = id && lib.get(id); return t ? [door(`Read about: ${t.name}`, 'tech', t.id)] : []; } }; };
+export const list = (cls, ...items) => { const u = el('ul', null, { className: cls }); u.append(...items); return u; };
 /** A name on a level face: along x, or along the depth where the face is narrow. x, z: the middle of the face; w, d: its size; share: [from, to] of the depth for this line. */
 function face({ T }, words, { x, y, z, w, d, big: most = .4, share = [0, 1] }) {
   const V = (a, b, c) => new T.Vector3(a, b, c), [a, b] = share; if (w >= 1.3 || w >= d) { const h = d * (b - a); return { text: words, at: () => V(x, y, z - d / 2 + d * a), right: V(1, 0, 0), down: V(0, 0, 1), w: w * .88, h, big: Math.min(most, h * .8) }; }
@@ -19,8 +19,8 @@ function face({ T }, words, { x, y, z, w, d, big: most = .4, share = [0, 1] }) {
 }
 /** The ground of a lane, from its left end as far as w. */
 const strip = (kit, eng, L, w, d) => { const b = bed(kit, eng, w + .8 + .3, d); b.position.x = -L - .8 + (w + 1.1) / 2; return b; };
-const bed = (kit, eng, w, d) => { const b = kit.box(w, .1, d, { cast: false }); Object.defineProperty(b.userData, 'tone', { get: () => (eng.style?.letters ? .2 : .85) }); return kit.at(b, 0, -.1, 0); };
-const frame = (kit, boxes, pad) => { const v = kit.framing(boxes, Math.PI / 4, ISO, pad); return { view: { target: v.target, height: v.height, aspect: v.aspect }, aim: az => kit.framing(boxes, az, ISO, pad).target }; };
+export const bed = (kit, eng, w, d) => { const b = kit.box(w, .1, d, { cast: false }); Object.defineProperty(b.userData, 'tone', { get: () => (eng.style?.letters ? .2 : .85) }); return kit.at(b, 0, -.1, 0); };
+export const frame = (kit, boxes, pad) => { const v = kit.framing(boxes, Math.PI / 4, ISO, pad); return { view: { target: v.target, height: v.height, aspect: v.aspect }, aim: az => kit.framing(boxes, az, ISO, pad).target }; };
 /** The look of a field, by its role: [accent, tone]. */
 const LOOK = { address: [1, .55], type: [2, .6], size: [0, .62], check: [3, .6], control: [0, .92], other: [0, .4] }, ROLE = { address: 'Address or number', type: 'What it is', size: 'Size or count', check: 'Check', control: 'Control', other: 'Reserved' };
 
@@ -126,25 +126,32 @@ function packets(app, file, lib, first) {
 
 /** All protocols on terraces: one for each layer, from the local link in front up to the applications at the back. Time runs to the right. */
 function protocols(app, file, lib, first) {
-  const { kit, eng, calls, side, setArg, open } = app, { T, box, at } = kit, phone = app.eng.w <= 620, W = 2.3, D = 1.02, RISE = .32, root = new T.Group(), { line, door, about } = tools(app, lib, file), names = [], bare = [], V = (x, y, z) => new T.Vector3(x, y, z);
-  const decade = d => Math.max(1970, Math.floor(d.since / 10) * 10), years = [...new Set(file.items.map(decade))].sort(), of = (l, y) => file.items.filter(d => d.layer === l.id && decade(d) === y).sort((a, b) => a.since - b.since), cols = years.map(y => (Math.max(...file.layers.map(l => of(l, y).length)) > 3 ? 2 : 1)), wide = cols.reduce((s, n) => s + n * W + .35, 0), left = i => cols.slice(0, i).reduce((s, n) => s + n * W + .35, -wide / 2);
+  return terraces(app, file, lib, first, {
+    id: 'protocols', title: 'Network protocols', caption: `${file.items.length} rules for how machines talk. Each layer uses the ones in front of it. Time runs to the right. A second click on a colored one opens its header.`, early: 1970, before: 'Before 1980', trend: 'New protocols on this page, by decade', bright: d => !!d.header, enter: d => (d.header ? { scene: 'links', arg: `headers-${d.header}` } : d.tech ? { scene: 'tech', arg: d.tech } : null),
+    body: (d, { line, door, about }) => [line('p', d.what, d.ref), list('facts', line('li', ['Since', d.since]), line('li', ['Layer', file.layers.find(l => l.id === d.layer).name]), ...(d.port ? [line('li', ['Usual port', d.port])] : [])), ...(d.header ? [door('See its header, bit by bit', 'links', `headers-${d.header}`)] : []), ...about(d.tech)],
+  });
+}
+/** Things with a year and a layer, on terraces: one for each layer, the last layer in front. Time runs to the right. o: { id, title, caption, early and before: the first decade and its name, trend: the title of the bars, bright(item), enter(item): its door, body(item, tools): what the list says }. */
+export function terraces(app, file, lib, first, o) {
+  const { kit, eng, calls, side, setArg } = app, { T, box, at } = kit, phone = app.eng.w <= 620, W = 2.3, D = 1.02, RISE = .32, root = new T.Group(), kitOf = tools(app, lib, file), names = [], bare = [], V = (x, y, z) => new T.Vector3(x, y, z);
+  const decade = d => Math.max(o.early, Math.floor(d.since / 10) * 10), years = [...new Set(file.items.map(decade))].sort(), of = (l, y) => file.items.filter(d => d.layer === l.id && decade(d) === y).sort((a, b) => a.since - b.since), cols = years.map(y => (Math.max(...file.layers.map(l => of(l, y).length)) > 3 ? 2 : 1)), wide = cols.reduce((s, n) => s + n * W + .35, 0), left = i => cols.slice(0, i).reduce((s, n) => s + n * W + .35, -wide / 2);
   const deep = file.layers.map(l => Math.max(...years.map((y, i) => Math.ceil(of(l, y).length / cols[i]))) * D + .35), long = deep.reduce((a, b) => a + b); let z = -long / 2; const order = [], node = new Map();
   file.layers.forEach((l, k) => {
     const y = (file.layers.length - 1 - k) * RISE; root.add(at(box(wide + .3, y + .12, deep[k], { tone: k % 2 ? .72 : .84, cast: false }), 0, -.12, z + deep[k] / 2)); bare.push({ text: l.name, bare: true, at: () => V(wide / 2 + 1.95, -.11, z0 + .1), right: V(1, 0, 0), down: V(0, 0, 1), w: 2.9, h: 1, big: .44 }); const z0 = z;
     years.forEach((yr, i) => of(l, yr).forEach((d, j) => {
-      const x = left(i) + .175 + (j % cols[i] + .5) * W, zz = z + .175 + (Math.floor(j / cols[i]) + .5) * D, g = at(kit.group(box(W - .14, .2, D - .14, { tone: d.header ? .55 : .97, accent: d.header ? 1 : 0 })), x, y, zz); const n = order.push(d); g.userData = { era: eraOf(d.since), part: { n, name: `${d.name}, ${d.since}`, note: d.what }, ...(d.header || d.tech ? { enter: d.header ? { scene: 'links', arg: `headers-${d.header}` } : { scene: 'tech', arg: d.tech } } : {}) };
+      const x = left(i) + .175 + (j % cols[i] + .5) * W, zz = z + .175 + (Math.floor(j / cols[i]) + .5) * D, g = at(kit.group(box(W - .14, .2, D - .14, { tone: o.bright(d) ? .55 : .97, accent: o.bright(d) ? 1 : 0 })), x, y, zz); const n = order.push(d); g.userData = { era: eraOf(d.since), part: { n, name: `${d.name}, ${d.since}`, note: d.what }, ...(o.enter(d) && { enter: o.enter(d) }) };
       root.add(g); node.set(d, g); names.push(face(kit, d.name, { x, y: y + .21, z: zz, w: W - .2, d: D - .2, big: .6 }));
     })); z += deep[k];
   });
-  years.forEach((y, i) => bare.push({ text: y === 1970 ? 'Before 1980' : `${y}s`, bare: true, at: () => V(left(i) + .175 + cols[i] * W / 2, -.11, long / 2 + .2), right: V(1, 0, 0), down: V(0, 0, 1), w: 2, h: .7, big: .5 }));
-  const panel = el('div', null, { id: 'part-panel', className: 'parts' }), li = rowsOf({ eng, calls, panel, changed: n => setArg(n == null ? 'protocols' : `protocols-${order[n - 1].id}`) }, order.map((d, i) => ({ n: i + 1, name: d.name, nodes: () => [node.get(d)], body: [line('p', d.what, d.ref), list('facts', line('li', ['Since', d.since]), line('li', ['Layer', file.layers.find(l => l.id === d.layer).name]), ...(d.port ? [line('li', ['Usual port', d.port])] : [])), ...(d.header ? [door('See its header, bit by bit', 'links', `headers-${d.header}`)] : []), ...about(d.tech)] })));
-  const go = d => { const r = li.rows[order.indexOf(d)]; r.open = true; }, trend = el('section', null, { className: 'trend' }), one = order.find(d => d.id === first); trend.append(el('h3', 'New protocols on this page, by decade', { ariaLevel: 2 }), bars({ items: years.map(y => ({ from: y, n: file.items.filter(d => decade(d) === y).length })), year: one?.since, go: y => { const d = order.filter(x => decade(x) === y).sort((a, b) => a.since - b.since)[0]; if (d) go(d); } }));
+  years.forEach((y, i) => bare.push({ text: y === o.early && o.before ? o.before : `${y}s`, bare: true, at: () => V(left(i) + .175 + cols[i] * W / 2, -.11, long / 2 + .2), right: V(1, 0, 0), down: V(0, 0, 1), w: 2, h: .7, big: .5 }));
+  const panel = el('div', null, { id: 'part-panel', className: 'parts' }), li = rowsOf({ eng, calls, panel, changed: n => setArg(n == null || o.plain ? o.id : `${o.id}-${order[n - 1].id}`) }, order.map((d, i) => ({ n: i + 1, name: d.name, nodes: () => [node.get(d)], body: o.body(d, kitOf) })));
+  const go = d => { const r = li.rows[order.indexOf(d)]; r.open = true; }, trend = el('section', null, { className: 'trend' }), one = order.find(d => d.id === first); trend.append(el('h3', o.trend, { ariaLevel: 2 }), bars({ items: years.map(y => ({ from: y, n: file.items.filter(d => decade(d) === y).length })), year: one?.since, go: y => { const d = order.filter(x => decade(x) === y).sort((a, b) => a.since - b.since)[0]; if (d) go(d); } }));
   const head = name => { const s = el('section', null, { className: 'trend' }); s.append(el('h3', name, { ariaLevel: 2 })); return s; };
   panel.append(trend, ...file.layers.flatMap(l => [head(l.name), ...li.rows.filter((_, i) => order[i].layer === l.id)])); side.append(panel); if (one) go(one);
   const top = file.layers.length * RISE;
-  const sight = frame(kit, [new T.Box3(V(-wide / 2, -.1, -long / 2), V(wide / 2 + .3, top, long / 2 + .9)), new T.Box3(V(wide / 2, 0, -long / 2), V(wide / 2 + 3.4, 0, long / 2))], phone ? [.3, .3, .3] : [.3, 1.9, .3]);
+  const sight = frame(kit, [new T.Box3(V(-wide / 2, -.1, -long / 2), V(wide / 2 + .3, top, long / 2 + .9)), new T.Box3(V(wide / 2, 0, -long / 2), V(wide / 2 + 3.4, 0, long / 2))], phone ? [.3, .3, .3] : [.3, o.over ?? 1.9, .3]);
   if (phone) sight.view.height *= .72; // the names need larger letters; the arrows at the edges show that there is more
-  return { root, title: 'Network protocols', caption: `${order.length} rules for how machines talk. Each layer uses the ones in front of it. Time runs to the right. A second click on a colored one opens its header.`, radius: 34, ...sight, ...li.ways, credits: credits(file.refs), callouts: () => [], signs: () => [...names, ...bare] };
+  return { root, title: o.title, caption: o.caption, radius: 34, ...sight, ...li.ways, credits: credits(file.refs), callouts: () => [], signs: () => [...names, ...bare] };
 }
 
 /** Kinds of addresses, each one as long as its bits. A form without a fixed length has a dotted outline. */
