@@ -125,7 +125,7 @@ function draw(k, g, eng, ref) {
   let side = 0; const face = s => { if (s === side) return; side = s; for (const { o, t, x, z, flip } of texts) o.set(t.strokes.map(p => p.map(([u, v]) => (s > 0 ? [x + u, 0, z - v] : [flip[0] - u, 0, flip[1] + v])))); };
   face(1);
 
-  let bright = [], framed = [], view = [1, 1], plan = false; /** The corner that the viewer looks from. Cables take the heights that are in view from there. */ const look = az => { const v = [Math.sin(az), Math.cos(az)].map((q, i) => (Math.abs(q) < 1e-3 ? view[i] : Math.sign(q))); if (v.every((q, i) => q === view[i]) && plan === !!eng.flat) return false; view = v; plan = !!eng.flat; stand(v); return true; };
+  let bright = [], framed = [], view = [1, 1], plan = null; /* from above: the side where the viewer stands */ /** The corner that the viewer looks from. Cables take the heights that are in view from there. */ const look = az => { const side = eng.flat ? Math.round(az / (Math.PI / 2)) * Math.PI / 2 : null, v = [Math.sin(az), Math.cos(az)].map((q, i) => (Math.abs(q) < 1e-3 ? view[i] : Math.sign(q))); if (v.every((q, i) => q === view[i]) && plan === side) return false; view = v; plan = side; stand(v); return true; };
   const begin = ({ list, from }) => (from?.loose || !list.length ? from?.top ?? 0 : list[0].floor());
   const lay = t => {
     for (const n of nodes) k.lie(n.model, false);
@@ -139,7 +139,7 @@ function draw(k, g, eng, ref) {
     for (const [q, w] of Object.entries(wires)) w.set(paths[q]); broken.set(still);
     if (t > .02) for (const a of areas) { const y0 = topOf(a.up) + EPS, q = [[a.x0, a.z0], [a.x1, a.z0], [a.x1, a.z1], [a.x0, a.z1]]; for (const [x, z] of q) falls.push([[x, a.top - (a.loose ? 0 : SLAB), z], [x, y0, z]]); prints.push([...q, q[0]].map(([x, z]) => [x, y0, z])); }
     if (flat) for (const n of nodes) { const y = t * .55; n.model.position.y = n.foot + y; if (t > .02 && n.kind !== 'junction') for (const [x, z] of [[-.42, -.42], [.42, -.42], [.42, .42], [-.42, .42]]) falls.push([[n.x + x, n.foot + y, n.z + z], [n.x + x, n.foot, n.z + z]]); }
-    if (plan) for (const n of nodes) if (n.kind !== 'junction') k.lie(n.model, true, TILE * .92); drops.set(falls); foot.set(prints); light(bright, framed);
+    if (plan != null) for (const n of nodes) if (n.kind !== 'junction') k.lie(n.model, true, TILE * .92, plan); drops.set(falls); foot.set(prints); light(bright, framed);
   };
   /** Draw these cables as lit, on top of all others, and a frame around these slabs: a slab in the lit color would hide its own name and the lit cables on it. */ const light = (list, slabs = []) => { bright = list; framed = slabs; lit.set([...list.map(r => r.path).filter(Boolean), ...slabs.map(a => [[a.x0, a.z0], [a.x1, a.z0], [a.x1, a.z1], [a.x0, a.z1], [a.x0, a.z0]].map(([x, z]) => [x, a.top + EPS, z]))]); for (const w of Object.values(wires)) w.opt = list.length || slabs.length ? { hidden: .2, alpha: .45 } : { hidden: .4 }; };
   return { root, nodes, areas, runs, plates, lay, look, light, face, flat, words, cut: edges => { dead = new Set(edges); } };

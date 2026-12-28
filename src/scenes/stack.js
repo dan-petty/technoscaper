@@ -43,7 +43,7 @@ function model(kit, d, hq) {
   const top = p => { const v = p.node.position.clone().add(p.node.parent.position); v.y += .5; return v; };
   root.traverse(o => { if (o.isMesh && !o.isLinks) o.userData.cast = false; }); // area is data here: a shadow on a plate would look like a share of it
   const m = {
-    root, plates, parts, top, pin, turn: [1, -1], down(on) { for (const [o, size] of icons) kit.lie(o, on, size); },
+    root, plates, parts, top, pin, turn: [1, -1], down(on, az) { for (const [o, size] of icons) kit.lie(o, on, size, az); },
     /** The plates go apart to the left and to the right of the picture, whatever the direction of the view. */
     follow(az) { const u = Math.SQRT2 * Math.cos(az), v = -Math.SQRT2 * Math.sin(az); if (Math.hypot(u - m.turn[0], v - m.turn[1]) < .004) return false; m.turn = [u, v]; m.explode(m.at ?? 1); return true; },
     /** Icons are thin outlines from far away; the layer that you look at gets all its detail. */
@@ -123,7 +123,7 @@ export default {
     const rim = v => new T.Vector3(v.x + (v.x < 0 ? -1 : 1) * W / 2, 0, v.z + (v.z < 0 ? -1 : 1) * W / 2); // the corner on the outside, so that no line crosses a plate
     const content = {
       root: m.root, end: () => stop.abort(), title: d.name, caption: d.summary, start: 1, slides: true, radius: 40, view: { target: [0, 0, 0], height: 34, aspect: 1.05 },
-      plan(on) { m.plan = on; m.down(on); }, explode(t) { m.explode(t); if (m.plan) return; const y = m.plates.at(-1).g.position.y, top = m.roof ? m.roof.position.y : 0, mid = (y + top) / 2; content.view.target = [0, mid, 0]; content.view.height = (top - y) * .82 + 11; if (eng.content === content && layer < 0) { eng.view.height = content.view.height; eng.ctl.target.set(0, mid, 0); eng.fit(); eng.place(eng.ctl.getAzimuthalAngle(), eng.ctl.getPolarAngle()); } },
+      plan(on, az) { m.plan = on; m.down(on, az); }, explode(t) { m.explode(t); if (m.plan) return; const y = m.plates.at(-1).g.position.y, top = m.roof ? m.roof.position.y : 0, mid = (y + top) / 2; content.view.target = [0, mid, 0]; content.view.height = (top - y) * .82 + 11; if (eng.content === content && layer < 0) { eng.view.height = content.view.height; eng.ctl.target.set(0, mid, 0); eng.fit(); eng.place(eng.ctl.getAzimuthalAngle(), eng.ctl.getPolarAngle()); } },
       tick() { if (!m.plan && m.follow(eng.ctl.getAzimuthalAngle())) eng.touch(); },
       home() { layer = -1; m.detail(-1); refresh(); },
       act(o) { const { part, label } = o.userData; return part ? () => choose(part.id) : label?.layer != null ? () => focus(label.layer) : undefined; }, click() { const is = !!chosen; if (is) choose(null); return is; },
