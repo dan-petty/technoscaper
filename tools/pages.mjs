@@ -1,22 +1,39 @@
-// The text pages of the site, one for each machine, technology, company, place and diagram, and a list of all pages. tools/site.mjs calls it when it makes the site folder.
+// The text pages of the site, one for each machine, technology, company, place, diagram, signal topic and packet header, and a list of all pages. tools/site.mjs calls it when it makes the site folder.
 // A search engine and a shared link see one address for each thing. Each page has the words and the sources of its drawing, and a link to the drawing.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import { catalogue } from '../src/parts/index.js'; import { FOLDER, pageOf, mistake } from '../src/core/pages.js'; import { APART, ABOUT, go } from '../src/core/doors.js'; import { library, years } from '../src/core/tech.js';
+import { catalogue } from '../src/parts/index.js'; import { FOLDER, pageOf, mistake } from '../src/core/pages.js'; import { APART, ABOUT, go } from '../src/core/doors.js'; import { library, years } from '../src/core/tech.js'; import { fields, text } from '../src/core/bits.js';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), at = f => path.join(root, f), json = f => JSON.parse(fs.readFileSync(at(`data/${f}.json`), 'utf8')), there = f => fs.existsSync(at(f));
 export const HOME = fs.readFileSync(at('index.html'), 'utf8').match(/rel="canonical" href="([^"]+)"/)[1];
 const SUITS = Object.fromEntries([...fs.readFileSync(at('src/scenes/index.js'), 'utf8').matchAll(/id: '(\w+)', name: '[^']+', suits: '(\w+)'/g)].map(([, id, s]) => [id, s]));
-const KIND = { assembly: ['Machine', 'Machines'], tech: ['Technology', 'Technologies'], stack: ['Company', 'Companies'], section: ['Place', 'Places'], diagram: ['Diagram', 'Diagrams'] };
+const KIND = { assembly: ['Machine', 'Machines'], tech: ['Technology', 'Technologies'], stack: ['Company', 'Companies'], section: ['Place', 'Places'], diagram: ['Diagram', 'Diagrams'], links: ['Signals', 'Signals'] };
 const LAYERS = [['product', 'Products'], ['data', 'Models and data'], ['platform', 'Platform software'], ['hardware', 'Hardware'], ['sites', 'Sites'], ['network', 'Network'], ['energy', 'Energy']], PROOF = { confirmed: 'Checked by others.', differs: 'Sources differ.', claim: 'Company claim, not confirmed.' };
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const url = u => { if (!/^https?:\/\//.test(u || '')) throw new Error(`not a web address: ${u}`); return esc(u); };
 const drawing = (scene, arg) => `#${[scene, SUITS[scene], arg].filter(Boolean).join('-')}`, up = '../../';
 /** A link to the text page of a door, or to its drawing when it has no page. */
-const link = (door, name) => { const { scene, arg } = go(door), p = pageOf(scene, arg); return `<a href="${up}${esc(p || drawing(scene, arg))}">${esc(name)}</a>`; };
+const link = (door, name) => { const { scene, arg } = go(door), p = pageOf(scene, arg), spot = scene === 'links' && p && !p.includes('headers-') && arg.includes('-') ? `#${arg.slice(arg.indexOf('-') + 1)}` : ''; return `<a href="${up}${esc(p ? p + spot : drawing(scene, arg))}">${esc(name)}</a>`; };
 const p = s => (s ? `<p>${esc(s)}</p>` : ''), list = l => (l.length ? `<ul>\n${l.map(x => `<li>${x}</li>`).join('\n')}\n</ul>` : ''), part = (title, body) => (body ? `<h2>${title}</h2>\n${body}` : '');
 const sources = refs => part('Sources', list([...new Map(refs.filter(r => r?.url).map(r => [r.url, r])).values()].map(r => `<a href="${url(r.url)}" rel="noopener">${esc(r.title)}</a>${r.publisher ? `, ${esc(r.publisher)}` : ''}`)));
 /** At most so many letters, cut after a sentence or a word. */
 export const short = (s, n = 160) => { if (s.length <= n) return s; const cut = s.slice(0, n + 1), dot = cut.lastIndexOf('. '); return dot > n * .5 ? cut.slice(0, dot + 1) : `${cut.slice(0, cut.lastIndexOf(' ', n - 1)).replace(/[,;:]$/, '')}\u2026`; };
 const picture = (scene, id) => { const f = `assets/share/${FOLDER[scene]}-${id}.jpg`; return there(f) ? f : null; };
+
+/** The topics of the Signals scene, and a page for each packet header. */
+function signals(put, lib) {
+  const about = id => (id && lib.has(id) ? `<p>${link(`tech:${id}`, `Read about: ${lib.get(id).name}`)}</p>` : ''), entry = (x, year, ...body) => `<dt id="${esc(x.id)}">${esc(x.name)}${year ? ` (${esc(year)})` : ''}</dt><dd>${body.join('')}</dd>`, dl = l => `<dl>\n${l.join('\n')}\n</dl>`, quirks = x => (x.quirks || [x.quirk]).filter(Boolean).map(q => p(q.text)).join('');
+  for (const [id, name, what] of [['cables', 'Network cables', 'The cables of computer networks, from the thick yellow one of 1980 to glass fiber: how fast they are and how far they reach.'], ['wireless', 'Wireless protocols', 'How devices share the air, from a chat between two coils to satellites: how fast they are, how far they reach and which frequencies they use.']]) {
+    const d = json(`signals/${id}`); put('links', id, name, what, null, `${part('One by one', dl(d.items.map(x => entry(x, x.until ? `${x.since} to ${x.until}` : `since ${x.since}`, p(x.what), p(`Standard: ${x.standard}`), x.speed?.text ? p(`Speed: ${x.speed.text}`) : '', x.reach?.text ? p(`Reach: ${x.reach.text}`) : '', quirks(x), about(x.tech)))))}${sources(d.refs)}`);
+  }
+  const P = json('protocols/protocols'), H = json('protocols/headers'), A = json('protocols/addresses'), head = new Map(H.items.map(h => [h.id, h])), bytes = n => `${n} ${n === 1 ? 'byte' : 'bytes'}`;
+  put('links', 'protocols', 'Network protocols', `${P.items.length} rules for how machines talk, by layer and year. Each layer uses the ones below it.`, null, `${P.layers.map(l => part(esc(l.name), dl(P.items.filter(x => x.layer === l.id).sort((a, b) => a.since - b.since).map(x => entry(x, `since ${x.since}`, p(x.what), x.port ? p(`Port ${x.port}`) : '', x.header ? `<p>${link(`links:headers-${x.header}`, 'See its header, bit by bit')}</p>` : ''))))).join('\n')}${sources(P.refs)}`);
+  put('links', 'packets', 'Packets inside packets', 'Each layer of a network puts its own header around the data of the layer above. These examples show how much of a packet is load.', null, `${H.packets.map(k => { const all = [...k.parts, ...k.tail.map(t => [0, t[2]])].reduce((n, x) => n + x[1], k.data[1]); return `<h2 id="${k.id}">${esc(k.name)}</h2>${p(k.what)}${p(`On the wire: ${bytes(all)}. The load: ${bytes(k.data[1])}, ${Math.round(k.data[1] / all * 100)}% of it.`)}<ol>${k.parts.map(([id, n, note]) => `<li>${link(`links:headers-${id}`, head.get(id).name)}: ${bytes(n)}${note ? ` (${esc(note)})` : ''}</li>`).join('')}<li>${esc(k.data[0])}: ${bytes(k.data[1])}</li>${k.tail.map(t => `<li>${esc(t[0])}: ${bytes(t[2])}</li>`).join('')}</ol>`; }).join('\n')}${sources(H.packets.map(k => H.refs[k.ref]))}`);
+  put('links', 'headers', 'Packet headers', `${H.items.length} headers with the bytes of a real example: what each field is for, and what it says.`, null, part('All headers', list(H.items.map(h => link(`links:headers-${h.id}`, h.name)))));
+  for (const h of H.items) {
+    const inside = H.packets.filter(k => k.parts.some(q => q[0] === h.id));
+    put('links', `headers-${h.id}`, h.name, h.what, null, `<p class="soft">Since ${h.since}. Rules: ${esc(h.standard)}. Length: ${esc(h.length?.replace(/ The drawing.*/, '') || `${bytes(h.hex.length / 2)}.`)}</p>${p(`Example: ${h.example}`)}${part('Its fields', dl(fields(h).map(f => `<dt>${esc(f.name)} (${f.bits === 1 ? '1 bit' : `${f.bits} bits`})</dt><dd>${p(f.means)}${p(`In the example: ${text(f)}${f.says ? ` (${f.says})` : ''}`)}</dd>`)))}${p(h.tail?.means)}${part('Good to know', p(h.quirk.text))}${part('Packets that have it', list(inside.map(k => link(`links:packets-${k.id}`, k.name))))}${about(h.tech)}<p>${link('links:headers', 'All packet headers')}</p>${sources([H.refs[h.ref], H.refs[h.quirk.ref]])}`);
+  }
+  put('links', 'addresses', 'Addresses over time', `${A.items.length} ways to say where a message goes, from the first telephone numbers to IPv6.`, null, `${part('One by one', dl(A.items.map(x => entry(x, `since ${x.since}`, p(x.what), p(`Example: ${x.example}`), p(x.note), quirks(x), about(x.tech)))))}${sources(A.refs)}`);
+}
 
 /** All pages as { path, scene, id, name, what, image, body }. */
 export async function things() {
@@ -41,7 +58,7 @@ export async function things() {
     const d = json(`diagrams/${id}`); if (d.live) continue;
     put('diagram', id, d.name, d.what, picture('diagram', id), `${part('How it works', d.how?.length ? `<ol>\n${d.how.map(h => `<li>${esc(h.text)}</li>`).join('\n')}\n</ol>` : '')}${part('Good to know', list((d.quirks || []).map(q => esc(q.text))))}${part('Technologies in it', list((d.tech || []).filter(t => lib.has(t)).map(t => link(`tech:${t}`, lib.get(t).name))))}${part('See also', list((d.see || []).filter(s => known.has(s)).map(s => link(`diagram:${s}`, known.get(s)))))}${sources(d.refs || [])}`);
   }
-  return out;
+  signals(put, lib); return out;
 }
 const frame = ({ title, about, address, image, up: to, body }) => `<!DOCTYPE html>
 <html lang="en">
@@ -76,7 +93,7 @@ export async function pages() {
   const all = await things(), out = new Map();
   for (const t of all) { const to = drawing(t.scene, t.arg), open = `${up}${esc(to)}`, kind = KIND[t.scene][0]; out.set(`${t.path}index.html`, frame({ title: `${t.name} \u00b7 Technoscaper`, about: short(t.what), address: t.path, image: t.image || 'assets/preview.jpg', up, body: `<p class="kind">${kind}</p>\n<h1>${esc(t.name)}</h1>\n${p(t.what)}\n${t.image ? `<a class="picture" href="${open}"><img src="${up}${t.image}" width="1200" height="630" alt="3D drawing: ${esc(t.name)}"></a>\n` : ''}<a class="open" href="${open}">Open the 3D drawing</a>\n${t.body}` })); }
   const lists = Object.entries(KIND).map(([scene, [, name]]) => `<h2>${name}</h2>\n<ul class="columns">\n${all.filter(t => t.scene === scene).sort((a, b) => a.name.localeCompare(b.name, 'en')).map(t => `<li><a href="../${t.path}">${esc(t.name)}</a></li>`).join('\n')}\n</ul>`).join('\n');
-  out.set('contents/index.html', frame({ title: 'All pages \u00b7 Technoscaper', about: `${all.length} text pages about machines, technologies, companies, places and diagrams, each with its sources and a 3D drawing.`, address: 'contents/', image: 'assets/preview.jpg', up: '../', body: `<h1>All pages</h1>\n<p>Each page has the words and the sources of one drawing.</p>\n${lists}` }));
+  out.set('contents/index.html', frame({ title: 'All pages \u00b7 Technoscaper', about: `${all.length} text pages about machines, technologies, companies, places, diagrams and signals, each with its sources and a 3D drawing.`, address: 'contents/', image: 'assets/preview.jpg', up: '../', body: `<h1>All pages</h1>\n<p>Each page has the words and the sources of one drawing.</p>\n${lists}` }));
   out.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'contents/', ...all.map(t => t.path)].map(a => `<url><loc>${HOME}${a}</loc></url>`).join('\n')}\n</urlset>\n`);
   out.set('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${HOME}sitemap.xml\n`); return out;
 }
