@@ -2,7 +2,7 @@
 const el = (t, text, o, ...kids) => { const e = Object.assign(document.createElement(t), text != null && { textContent: text }, o); e.append(...kids); return e; };
 /** Each row: the keys as app.js reads them, how they look on a keyboard, and what they do. */
 export const KEYS = [
-  [['/'], '/', 'Search'], [['t'], 'T', 'Guided tours'], [['s'], 'S', 'Share this drawing'], [['p'], 'P', 'Save the drawing as a PNG picture'], [['1', '8'], '1 to 8', 'Change the scene'], [['[', ']'], '[ and ]', 'Change the style'],
+  [['/'], '/', 'Search'], [['t'], 'T', 'Guided tours'], [['g'], 'G', 'Play a game'], [['s'], 'S', 'Share this drawing'], [['p'], 'P', 'Save the drawing as a PNG picture'], [['1', '8'], '1 to 8', 'Change the scene'], [['[', ']'], '[ and ]', 'Change the style'],
   [['c'], 'C', 'Compare all styles'], [['l'], 'L', 'Show or hide the labels'], [['q', 'e'], 'Q and E', 'Turn to the left or right'], [['arrow'], 'Arrow keys', 'Turn in small steps'], [['+', '=', '-'], '+ and \u2212', 'Come closer or go away'], [['h'], 'H', 'Reset the view'], [['escape'], 'Esc', 'Close what is open, or go back one page'], [['?'], '?', 'This help'],
 ];
 const MOUSE = [['Drag', 'Move the drawing, or turn the globe'], ['Drag with the right button', 'Turn the drawing'], ['Mouse wheel, or pinch', 'Come closer or go away'], ['Click', 'Open a thing or its label. On a chosen part, a second click opens its own page'], ['Right-click', 'Save as a PNG picture']];

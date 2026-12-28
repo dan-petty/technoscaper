@@ -60,6 +60,8 @@ The button "Compare with" on an assembly page puts two machines side by side. Th
 
 The button "Tours", or the key `T`, opens six guided tours. A tour goes from drawing to drawing with a short text for each. You can leave a stop, look around and come back. The address keeps the stop, for example `?tour=how-computers-remember.3`.
 
+The button "Play", or the key `G`, starts a game with six questions. You find three places on an empty globe and three parts in machines without labels. A phone has the game at the end of the list of tours. The address keeps the questions, for example `?game=demo`, so two people can answer the same ones. Your best result stays in your browser. `src/core/game.js` makes the questions from the technologies and the notes of the parts. It leaves out each text that contains its own answer.
+
 The button "Share", or the key `S`, gives a link to the drawing and the code that puts it on another web page (`?embed=1`). When you write your own diagram, the address holds its text in compressed form after the `#`. The browser does not send that part to a server. The form is the `pako:` form of the Mermaid live editor, so a code from there opens here too: `#diagram-flyer-pako:...`.
 
 ## How it is built
