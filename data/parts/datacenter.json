@@ -1,0 +1,156 @@
+{
+  "id": "datacenter",
+  "asOf": "2026-12-28",
+  "parts": {
+    "Site": {
+      "why": "Security works in layers. The fence and the gate come first, long before a visitor reaches a door.",
+      "ref": 0,
+      "fact": {
+        "text": "The noise that neighbors hear comes from the cooling machines and the generators.",
+        "ref": 0
+      }
+    },
+    "Data halls": {
+      "why": "Important things in a data center are there more than once, so that one fault does not stop all the computers.",
+      "ref": 0,
+      "fact": {
+        "text": "All data centers of the world together used about 620 TWh of electricity in 2024.",
+        "ref": 0
+      }
+    },
+    "Power rooms": {
+      "why": "The batteries only have to last until the generators run. Then the load moves over and no computer notices the change.",
+      "ref": 1,
+      "fact": {
+        "text": "Most battery systems of this kind can carry the load for only 5 to 15 minutes.",
+        "ref": 1
+      }
+    },
+    "Backup generators": {
+      "why": "There is often one more generator than the building needs, so that one of them can fail or be in repair.",
+      "ref": 0,
+      "fact": {
+        "text": "Some large buildings use gas turbines instead, but these can take 5 to 30 minutes to make power.",
+        "ref": 2
+      }
+    },
+    "Substation": {
+      "why": "Long lines carry power at high voltage because less is lost on the way. Transformers lower it near the place of use.",
+      "ref": 3,
+      "fact": {
+        "text": "The wall between the two transformers is a fire barrier. It keeps a burning one from damaging the other.",
+        "ref": 3
+      }
+    },
+    "Meet-me room": {
+      "why": "Two companies in the same building can join their networks here with one short cable, and pay no telephone company for the line.",
+      "ref": 4,
+      "fact": {
+        "text": "The cables here can be optical fiber, coaxial cable or twisted pair.",
+        "ref": 4
+      }
+    },
+    "Entrance and control room": {
+      "why": "The second door opens only after the first one has closed, so nobody can slip in behind a person with a badge.",
+      "ref": 5,
+      "fact": {
+        "text": "Some control rooms have a glass back wall. Behind it, the people who handle a serious fault can meet and still see the screens.",
+        "ref": 6
+      }
+    },
+    "Loading dock": {
+      "why": "A plate that moves up and down makes a bridge between the dock and the truck, so heavy racks can roll in.",
+      "ref": 7,
+      "fact": {
+        "text": "A strong metal hook in some docks holds the truck, so that it cannot roll away while people unload it.",
+        "ref": 7
+      }
+    },
+    "Outer walls": {
+      "why": "The computers need steady temperature and humidity, and the walls keep the weather out of that controlled space.",
+      "ref": 0,
+      "fact": {
+        "text": "In 2024 the largest data center in the world, Citadel in Nevada, had 7.2 million square feet, or about 670,000 square meters.",
+        "ref": 0
+      }
+    },
+    "Roof": {
+      "why": "The roof is flat and strong, so that it can carry machines. A white one also takes in less heat from the sun.",
+      "ref": 8,
+      "fact": {
+        "text": "White surfaces reflect more than half of the sunlight that reaches them. Black ones absorb almost all of it.",
+        "ref": 8
+      }
+    },
+    "Chillers": {
+      "why": "Computers give off heat all day and all night. The chillers cool the water that carries this heat out of the halls.",
+      "ref": 0,
+      "fact": {
+        "text": "In 2008 Google opened a data center in Belgium that cools with outside air alone.",
+        "ref": 9
+      }
+    }
+  },
+  "refs": [
+    {
+      "title": "Data center",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Data_center",
+      "read": "2026-12-28"
+    },
+    {
+      "title": "Uninterruptible power supply",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Uninterruptible_power_supply",
+      "read": "2026-12-28"
+    },
+    {
+      "title": "Emergency power system",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Emergency_power_system",
+      "read": "2026-12-28"
+    },
+    {
+      "title": "Electrical substation",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Electrical_substation",
+      "read": "2026-12-28"
+    },
+    {
+      "title": "Meet-me room",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Meet-me_room",
+      "read": "2026-12-28"
+    },
+    {
+      "title": "Mantrap (access control)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mantrap_(access_control)",
+      "read": "2026-12-28"
+    },
+    {
+      "title": "Network operations center",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Network_operations_center",
+      "read": "2026-12-28"
+    },
+    {
+      "title": "Loading dock",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Loading_dock",
+      "read": "2026-12-28"
+    },
+    {
+      "title": "Cool roof",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cool_roof",
+      "read": "2026-12-28"
+    },
+    {
+      "title": "Use an Air-Side Economizer",
+      "publisher": "ENERGY STAR",
+      "url": "https://www.energystar.gov/products/data_center_equipment/16-more-ways-cut-energy-waste-data-center/use-air-side-economizer",
+      "read": "2026-12-28"
+    }
+  ]
+}

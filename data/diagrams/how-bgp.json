@@ -41,7 +41,7 @@
   "pc": { "text": "Its packets go against the direction of the news, to the video site.", "ref": 0 },
   "roa": { "text": "The owner of a block signs which AS may announce it. A router compares each route with this list.", "ref": 1 }
  },
- "doors": { "srv": "assembly:datahall", "rd": "tech:bgp", "ra": "tech:internet-exchange", "edge": "tech:router", "pc": "assembly:router", "roa": "diagram:how-tls" },
+ "doors": { "srv": "assembly:datacenter", "rd": "tech:bgp", "ra": "tech:internet-exchange", "edge": "tech:router", "pc": "assembly:router", "roa": "diagram:how-tls" },
  "how": [
   { "text": "The video site announces its address block to its neighbors. BGP runs over a normal TCP connection between two routers.", "ref": 0, "on": ["srv", "srv>rd", "rd", "rd>ra", "rd>rb"] },
   { "text": "Each network that passes the route on adds its own AS number. The list becomes a path. A router that finds its own number in it ignores the route, so no loop starts.", "ref": 0, "on": ["ra", "rb", "rb>rc", "rc", "ra>edge", "rc>edge"] },
