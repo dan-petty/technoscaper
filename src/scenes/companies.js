@@ -4,6 +4,7 @@ import { pack } from '../core/pack.js';
 import { amount, between } from './stack.js';
 import { opens } from '../core/list.js';
 import { table } from '../core/plot.js';
+import { tag } from '../core/notes.js';
 const W = 10, TALL = 12, LAYERS = 7, el = (tag, text, attrs = {}) => Object.assign(document.createElement(tag), text != null && { textContent: text }, attrs);
 const top = (list, key, n = 25) => list.filter(c => c[key]).sort((a, b) => a[key] - b[key]).slice(0, n);
 let kept = {}; // the figures that the visitor chose last, so that they are still there after a visit to a company
@@ -43,7 +44,7 @@ export async function all({ kit, data, side, eng, open, rebuild, setArg, calls, 
     return { root, title: views[view][0], radius: 60, beside: true, slides: true, view: { target: f.target, height: f.height, aspect: f.aspect }, caption: `${view === 'all' ? `The ${list.length} largest companies of the Nasdaq-100 and` : `${list.length} companies from the Nasdaq-100 and`} the technology sector of the S&P 500. Click one to open its technology stack.`, signs: () => signs, calm: floors /* a name may stand on the free floor beside its block */, callouts: () => { const small = document.getElementById('stage').clientWidth <= 620; marks.forEach((m, i) => (m.n = small && i < 20 ? i + 1 : undefined)); return marks; } /* a narrow screen shows only the marks with a number */, point: d => { show(blocks.has(d?.id) ? d.id : null); eng.highlight(d?.node || null); calls.mark(d?.item ?? marks.find(m => m.id === d?.id) ?? null); }, credits: [...index.refs, ...M.refs].map(r => ({ text: r.title, url: r.url, what: r.publisher })) };
   };
   const pick = (label, list, now, on) => { const l = el('label', label), s = el('select'); for (const [v, t] of list) s.append(el('option', t, { value: v })); s.value = now; s.onchange = () => on(s.value); l.append(s); picks.append(l); }, redo = () => rebuild(draw()), n = index.companies.length, wide = M.measures.filter(m => known(m, index.companies) > n / 3).map(m => [m.id, m.name]);
-  const names = el('select', null, { id: 'company' }); names.setAttribute('aria-label', 'Company'); names.append(...menu(index)); names.value = ''; opens(names, v => open({ scene: 'stack', arg: v })); const picks = el('div', null, { className: 'picks' }); side.append(names, picks);
+  const names = el('select', null, { id: 'company' }); names.append(...menu(index)); names.value = ''; opens(names, v => open({ scene: 'stack', arg: v })); const picks = el('div', null, { className: 'picks' }); side.append(tag('company', 'Company'), names, picks);
   pick('Show', Object.entries(views).map(([k, [t]]) => [k, t]), view, v => { view = v; redo(); setArg(v === 'all' ? '' : `all-${v}`); }); pick('Area', wide.filter(([id]) => known(by(id), index.companies) === n), area.id, v => { area = by(v); kept.area = v; redo(); }); pick('Height', wide, tall.id, v => { tall = by(v); kept.tall = v; redo(); }); side.append(legend, numbers);
   return draw();
 }

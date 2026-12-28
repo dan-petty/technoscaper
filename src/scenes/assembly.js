@@ -5,6 +5,7 @@ import { waysOf } from '../core/ways.js';
 import { library } from '../core/tech.js';
 import { rowsOf } from '../core/rows.js';
 import { partner } from '../core/pair.js';
+import { tag } from '../core/notes.js';
 // Records of data/parts.json: the real dimensions behind each model, with their sources.
 const FACTS = { repeater: ['repeater'], branch: ['branching_unit'], cable: ['cable_da', 'cable_lw'], manhole: ['beach_manhole'], streetduct: ['duct_manhole', 'splice_closure'], rack: ['rack_42u'], server: ['server_2u'], datahall: ['data_hall'], cellmast: ['cell_site', 'panel_antenna'], earthstation: ['earth_station'], geosat: ['geo_satellite'], gpssat: ['nav_satellite'], leosat: ['leo_satellite'], generator: ['generator'], chiller: ['chiller'], transformer: ['transformer'], router: ['home_gateway'], phone: ['smartphone'], harddisk: ['hard_disk'], modem: ['modem_56k'], towerpc: ['tower_pc', 'crt_monitor'], cableship: ['cable_ship'] };
 export default {
@@ -34,8 +35,8 @@ export default {
       const one = shown.findIndex(p => slug(p.name) === want); want = ''; if (one > -1) rows.rows[one].open = true; return rows;
     };
     const panel = document.createElement('div'); Object.assign(panel, { id: 'part-panel', className: 'parts' }); const sel = document.createElement('select'), tiers = [...new Set(catalogue.map(c => c.tier))];
-    sel.id = 'part'; sel.setAttribute('aria-label', 'Component'); sel.innerHTML = tiers.map(t => `<optgroup label="${t}">${catalogue.filter(c => c.tier === t).map(c => `<option value="${c.id}">${c.name}</option>`).join('')}</optgroup>`).join('');
-    sel.value = catalogue.some(c => c.id === first) ? first : catalogue[0].id; sel.onchange = async () => { const c = await make(sel.value); if (c) { rebuild(c); setArg(sel.value); } }; side.append(sel, panel);
+    sel.id = 'part'; sel.innerHTML = tiers.map(t => `<optgroup label="${t}">${catalogue.filter(c => c.tier === t).map(c => `<option value="${c.id}">${c.name}</option>`).join('')}</optgroup>`).join('');
+    sel.value = catalogue.some(c => c.id === first) ? first : catalogue[0].id; sel.onchange = async () => { const c = await make(sel.value); if (c) { rebuild(c); setArg(sel.value); } }; side.append(tag('part', 'Machine'), sel, panel);
     return make(sel.value);
   },
 };
