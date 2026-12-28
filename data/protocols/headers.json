@@ -1437,6 +1437,127 @@
    }
   },
   {
+   "id": "dhcp",
+   "name": "DHCP offer",
+   "short": "DHCP",
+   "layer": "application",
+   "tech": "router",
+   "since": 1993,
+   "standard": "RFC 2131 (first RFC 1531)",
+   "ref": 31,
+   "what": "Gives a computer an address when it joins a network. The computer asks everyone, and a server makes an offer.",
+   "example": "A server offers a laptop the address 192.0.2.10 for one day.",
+   "hex": "020106003903f3260000000000000000c000020a000000000000000000005e00530a00000000000000000000",
+   "rest": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000638253633501023604c00002013304000151800104ffffff000304c00002010604c0000235ff",
+   "fields": [
+    {
+     "name": "Operation",
+     "bits": 8,
+     "role": "type",
+     "show": "dec",
+     "means": "1 is a message from a client, 2 is a message from a server.",
+     "says": "From the server"
+    },
+    {
+     "name": "Hardware type",
+     "bits": 8,
+     "role": "type",
+     "show": "dec",
+     "means": "The kind of network.",
+     "says": "Ethernet"
+    },
+    {
+     "name": "Hardware length",
+     "bits": 8,
+     "role": "size",
+     "show": "dec",
+     "means": "Bytes in a hardware address."
+    },
+    {
+     "name": "Hops",
+     "bits": 8,
+     "role": "control",
+     "show": "dec",
+     "means": "Relays between the client and the server can count themselves here.",
+     "says": "None"
+    },
+    {
+     "name": "Transaction ID",
+     "bits": 32,
+     "role": "control",
+     "show": "hex",
+     "means": "A random number from the client. The answer must repeat it."
+    },
+    {
+     "name": "Seconds",
+     "bits": 16,
+     "role": "control",
+     "show": "dec",
+     "means": "How long the client has been asking."
+    },
+    {
+     "name": "Flags",
+     "bits": 16,
+     "role": "control",
+     "show": "hex",
+     "means": "Only the first bit has a meaning: please send the answer to everyone.",
+     "says": "Not needed"
+    },
+    {
+     "name": "Client IP address",
+     "bits": 32,
+     "role": "address",
+     "show": "ip4",
+     "means": "Filled in only by a client that already has an address.",
+     "says": "None yet"
+    },
+    {
+     "name": "Your IP address",
+     "bits": 32,
+     "role": "address",
+     "show": "ip4",
+     "means": "The address that the server gives.",
+     "says": "For the laptop"
+    },
+    {
+     "name": "Next server address",
+     "bits": 32,
+     "role": "address",
+     "show": "ip4",
+     "means": "Where a computer without a disk can get its system.",
+     "says": "None"
+    },
+    {
+     "name": "Relay address",
+     "bits": 32,
+     "role": "address",
+     "show": "ip4",
+     "means": "A relay writes its address here, so that the answer finds the way back.",
+     "says": "No relay"
+    },
+    {
+     "name": "Client hardware address",
+     "bits": 48,
+     "role": "address",
+     "show": "mac",
+     "means": "The network card that asked.",
+     "says": "The laptop"
+    },
+    {
+     "name": "Unused part",
+     "bits": 80,
+     "role": "other",
+     "show": "hex",
+     "means": "The field has room for an address of 16 bytes. An Ethernet address needs 6."
+    }
+   ],
+   "quirk": {
+    "text": "Next come 192 bytes for the name of a server and a file to start from, as in the older BOOTP. The mask, the router and the lease time come only after them.",
+    "ref": 31
+   },
+   "length": "274 bytes. The drawing shows the first 44."
+  },
+  {
    "id": "dns",
    "name": "DNS message",
    "short": "DNS",
@@ -2477,6 +2598,11 @@
    "title": "RFC 4271: A Border Gateway Protocol 4 (BGP-4)",
    "publisher": "RFC Editor",
    "url": "https://www.rfc-editor.org/rfc/rfc4271.txt"
+  },
+  {
+   "title": "RFC 2131: Dynamic Host Configuration Protocol",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc2131.txt"
   }
  ]
 }
