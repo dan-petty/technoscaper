@@ -23,7 +23,8 @@
     ],
     "floor": -85,
     "note": "This router needs at least -96 dBm for its slowest speed, and -58 dBm for its fastest one.",
-    "noteRef": 0
+    "noteRef": 0,
+    "air": "wifi-5"
    },
    {
     "kind": "radio",
@@ -43,7 +44,8 @@
     ],
     "floor": -85,
     "note": "The longer wave arrives about 7 dB stronger at the same distance. That is five times the power.",
-    "noteRef": 7
+    "noteRef": 7,
+    "air": "wifi-2"
    },
    {
     "kind": "wire",
@@ -93,7 +95,8 @@
     ],
     "floor": -110,
     "note": "The mast hears the phone at these levels. Near a mast, the phone turns its power down to save the battery.",
-    "noteRef": 1
+    "noteRef": 1,
+    "air": "lte"
    },
    {
     "kind": "radio",
@@ -113,7 +116,8 @@
     ],
     "floor": -80,
     "note": "The standard allows up to 20 dBm. That is forty times this power.",
-    "noteRef": 3
+    "noteRef": 3,
+    "air": "bluetooth-le"
    },
    {
     "kind": "wire",
@@ -148,7 +152,8 @@
     ],
     "floor": -90,
     "note": "Houses, trees and hills take away much more. So a real cell in a city is far smaller than this curve says.",
-    "noteRef": 7
+    "noteRef": 7,
+    "air": "lte"
    }
   ],
   "gpssat": [
@@ -169,7 +174,8 @@
     ],
     "floor": -137,
     "note": "On the ground, the signal is weaker than the noise of the receiver. A long known code brings it back.",
-    "noteRef": 4
+    "noteRef": 4,
+    "air": "gps"
    }
   ],
   "telstar": [
@@ -190,7 +196,8 @@
     ],
     "floor": -155,
     "note": "Its orbit ran between 952 and 5,933 km above the ground.",
-    "noteRef": 5
+    "noteRef": 5,
+    "air": "telstar"
    }
   ],
   "modem": [

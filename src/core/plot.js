@@ -32,6 +32,14 @@ export function dots({ items, one, go, short, marks, what = 'speeds' }) {
   svg.onpointermove = e => show(near(e)); svg.onpointerleave = () => show(mine); if (go) svg.onclick = e => { const i = near(e); if (i !== mine) go(i.id); }; return [svg, out];
 }
 
+/** The radio spectrum as a narrow strip, with the place of one radio. cells: [{ x, w, k }] from 0 to 1 with the class of each; marks: [[x, text]]; at: the place of the radio. */
+export function strip({ cells, marks, at, label }) {
+  const W = 320, H = 48, L = 4, R = 316, x = v => L + v * (R - L), [svg, add] = sheet(W, H, label, 'line-chart strip');
+  for (const c of cells) add('rect', { x: x(c.x), y: 14, width: Math.max(.6, c.w * (R - L)), height: 16, style: `fill:var(--heat-${c.k || 'none'})` }); add('rect', { x: L, y: 14, width: R - L, height: 16, style: 'fill:none;stroke:currentColor' });
+  for (const [v, t] of marks) { add('line', { class: 'base', x1: x(v), x2: x(v), y1: 30, y2: 34 }); add('text', { x: x(v), y: H - 2, 'text-anchor': v > .97 ? 'end' : 'middle' }, t); }
+  add('path', { d: `M${x(at) - 6} 2h12l-6 9z`, style: 'fill:currentColor' }); add('line', { x1: x(at), x2: x(at), y1: 10, y2: 30, style: 'stroke:currentColor;stroke-width:2' }); return svg;
+}
+
 /** A folded table. head: the names of the columns; rows: lists of texts or nodes; the first cell of a row is its name. mark: the row to light up. */
 export function table(title, head, rows, mark = -1) {
   const box = el('details', null, { className: 'figures' }), wrap = el('div', null, { className: 'wide', tabIndex: 0 }), t = el('table'), top = el('tr'), body = el('tbody'), h = el('thead'); box.append(el('summary', title), wrap); wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', title); wrap.append(t);

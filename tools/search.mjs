@@ -1,6 +1,6 @@
 // Writes data/search.json: the names that the search box finds, with their addresses: node tools/search.mjs   (a test fails when the file is old)
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import { catalogue } from '../src/parts/index.js'; import { slugOf } from '../src/core/search.js'; import { PAIRS } from '../src/core/pair.js'; import { MAPS } from '../src/core/heat.js';
+import { catalogue } from '../src/parts/index.js'; import { slugOf } from '../src/core/search.js'; import { PAIRS } from '../src/core/pair.js'; import { MAPS } from '../src/core/heat.js'; import { span } from '../src/core/spectrum.js';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data'), json = f => JSON.parse(fs.readFileSync(path.join(root, `${f}.json`), 'utf8')), there = f => fs.existsSync(path.join(root, `${f}.json`)), row = (arg, name, ...more) => { const m = more.flat().filter(Boolean).join(' '); return m ? [arg, name, m] : [arg, name]; };
 /** Other names that people use for a thing. */
 export const ALSO = {
@@ -23,6 +23,7 @@ export async function lists() {
     { name: 'Sea cable', scene: 'world', items: json('world').cables.map(c => row(`cable-${slugOf(c.name)}`, c.name, String(c.year), c.landings.map(l => l[0]))) },
     { name: 'Backbone', scene: 'world', items: json('backbones').networks.map(n => row(`net-${n.id}`, n.name, n.operator)) },
     { name: 'Signal', scene: 'links', items: ['cables', 'wireless'].flatMap(p => json(`signals/${p}`).items.map(x => row(`${p}-${x.id}`, x.name, x.standard))) },
+    { name: 'Radio', scene: 'links', items: [row('spectrum', 'Who uses which frequency', 'radio spectrum, frequency bands, heat map, interference, noise, rain'), ...json('signals/spectrum').items.map(x => row(`spectrum-${x.id}`, x.name, 'frequency, spectrum', span(x)))] },
     { name: 'Protocol', scene: 'links', items: [row('protocols', 'Network protocols', 'all protocols by layer and year'), row('packets', 'Packets inside packets', 'encapsulation, layers, overhead'), ...json('protocols/headers').packets.map(p => row(`packets-${p.id}`, p.name, 'packet', p.what)), ...json('protocols/protocols').items.map(x => row(`protocols-${x.id}`, x.name, String(x.since), x.port && `port ${x.port}`, x.what))] },
     { name: 'Packet header', scene: 'links', items: json('protocols/headers').items.map(x => row(`headers-${x.id}`, x.name, 'header', x.standard, x.fields.map(f => f.name))) },
     { name: 'Failure', scene: 'links', items: [row('failures', 'Famous failures', 'bugs, outages, accidents, incidents, postmortems'), ...json('failures').items.map(x => row(`failures-${x.id}`, x.name, String(x.year), 'bug, outage, failure', x.what))] },

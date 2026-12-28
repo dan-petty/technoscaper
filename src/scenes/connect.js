@@ -2,10 +2,13 @@
 import { plugs } from '../parts/plugs.js';
 import { rowsOf } from '../core/rows.js';
 import { el, writer } from '../core/notes.js';
+import { strip } from '../core/plot.js';
+import { classOf } from '../core/heat.js';
+import { along, cells, middle, shares, span, useAt } from '../core/spectrum.js';
 import { level, bars, watts, far, FULL } from '../core/reach.js';
 const DIR = { '+x': [1, 0], '-x': [-1, 0], '+z': [0, 1], '-z': [0, -1] }, SPREAD = .42; // half the angle of the fan
-/** links: the connections of this machine, a: its model, put together. refs: the sources. Returns { root, boxes, rows, ways, callouts, signs }. */
-export function connect({ kit, eng, calls, panel, refresh }, { a, links, refs, loss }) {
+/** links: the connections of this machine, a: its model, put together. refs: the sources, air: the file of the radio spectrum. Returns { root, boxes, rows, ways, callouts, signs }. */
+export function connect({ kit, eng, calls, panel, refresh, open }, { a, links, refs, loss, air }) {
   const { T, group, at, turn, box, cyl, mesh, tube, extrude, Links } = kit, line = writer(refs), V = (x, y, z) => new T.Vector3(x, y, z), root = group(a), { plug } = plugs(kit); a.updateMatrixWorld(true);
   const B = new T.Box3().setFromObject(a), size = B.getSize(V(0, 0, 0)), mid = B.getCenter(V(0, 0, 0)), L = Math.max(size.x, size.z, size.y * .42), y0 = B.min.y, boxes = [B.clone()], hot = { accent: 1, tone: .5 };
   const part = name => new T.Box3().setFromObject(a.parts.find(p => p.name === name).node), edge = ([x, z]) => (x ? (x > 0 ? B.max.x : -B.min.x) : z > 0 ? B.max.z : -B.min.z), spot = ([x, z], along, across, y = 0) => V(x * along + (x ? 0 : across), y0 + y, z * along + (z ? 0 : across));
@@ -32,8 +35,14 @@ export function connect({ kit, eng, calls, panel, refresh }, { a, links, refs, l
   }
   let on = items.find(i => i.c.kind === 'radio'); const pick = n => { const i = items.find(i => i.n === n); if (i?.c.kind === 'radio') on = i; for (const [i, g] of fans) g.visible = i === on; eng.index?.(); refresh(); eng.touch(); }; for (const [i, g] of fans) g.visible = i === on;
   const table = i => { const t = el('table', null, { className: 'numbers' }), row = (tag, ...v) => { const r = el('tr'); r.append(...v.map(x => el(tag, x))); return r; }; t.append(row('th', 'Distance', 'Level', 'Power', 'Bars'), ...i.marks.map(({ m, dbm, n }) => row('td', far(m), `${Math.round(dbm)} dBm`, watts(dbm), `${n} of ${FULL}`))); return t; };
+  /** The place of a radio on the spectrum: how busy its band is, and who else is there. */
+  const place = c => {
+    const d = air?.items.find(x => x.id === c.air); if (!d) return []; const use = air.layers.find(l => l.id === 'use'), u = useAt(d, air.use), others = shares(d, air.items), box = el('div', null, { className: 'air' }), more = writer(air.refs);
+    const says = [`${span(d)}.`, u ? `${u.ref ? 'In Barcelona' : 'In Chicago'}, a receiver on a roof found ${u.percent < 1 ? 'almost no signals' : `signals in ${Math.round(u.percent)}%`} of this part.` : 'Nobody measured this part in the study of the page.', others.length ? `The same frequencies: ${others.map(o => o.short).join(', ')}.` : ''].filter(Boolean).join(' ');
+    box.append(el('h3', 'Its place on the radio spectrum'), strip({ label: `The radio spectrum by how busy it is, with ${c.name} at ${span(d)}`, at: along(middle(d)), marks: [[along(1e6), '1 MHz'], [along(1e8), '100 MHz'], [along(1e9), '1 GHz'], [along(1e10), '10 GHz']], cells: cells('use', air.use).map(q => ({ x: along(q.lowHz), w: along(q.highHz) - along(q.lowHz), k: classOf(q.value, use.limits) })) }), more('p', says, ...(u ? [u.ref] : [])), more('p', d.harm, d.harmRef), el('button', 'See it among all radios', { type: 'button', className: 'line', onclick: () => open({ scene: 'links', arg: `spectrum-${d.id}` }) })); return [box];
+  };
   const facts = (...l) => { const u = el('ul', null, { className: 'facts' }); u.append(...l.filter(Boolean)); return u; };
-  const li = rowsOf({ eng, calls, panel, changed: n => pick(n) }, items.map(i => ({ n: i.n, name: i.c.name, nodes: () => [i.node], body: i.c.kind === 'radio' ? [line('p', i.c.power, i.c.ref), table(i), line('p', i.c.note, i.c.noteRef)] : [facts(line('li', ['Speed', i.c.speed], i.c.ref), i.c.reach && line('li', ['Longest link', i.c.reach], ...(i.c.reachRef == null ? [] : [i.c.reachRef]))), line('p', i.c.note, i.c.noteRef)] })));
+  const li = rowsOf({ eng, calls, panel, changed: n => pick(n) }, items.map(i => ({ n: i.n, name: i.c.name, nodes: () => [i.node], body: i.c.kind === 'radio' ? [line('p', i.c.power, i.c.ref), table(i), line('p', i.c.note, i.c.noteRef), ...place(i.c)] : [facts(line('li', ['Speed', i.c.speed], i.c.ref), i.c.reach && line('li', ['Longest link', i.c.reach], ...(i.c.reachRef == null ? [] : [i.c.reachRef]))), line('p', i.c.note, i.c.noteRef)] })));
   const about = el('section', null, { className: 'trend' }); about.append(...(on ? [line('p', `The levels are calculated for free space and a plain antenna. Ten times the distance leaves a hundredth of the power. Walls and trees take away more. One bar is 10 dB, which is ten times the power. Each radio has a scale of its own. The distances are not to scale.`, loss)] : []), ...(wires.some(c => c.plug !== 'own') ? [el('p', 'The plugs are drawn larger than they are.')] : []));
   return {
     root, boxes, rows: li.rows, ways: li.ways, about,
