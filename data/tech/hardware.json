@@ -1,6 +1,6 @@
 {
  "group": "hardware",
- "asOf": "2026-12-26",
+ "asOf": "2026-12-28",
  "items": [
   {
    "id": "network-switch",
@@ -901,11 +901,400 @@
     46,
     47
    ]
+  },
+  {
+   "id": "usb",
+   "group": "wired",
+   "name": "USB",
+   "generation": 5,
+   "from": 1996,
+   "to": null,
+   "family": "cable",
+   "medium": "copper-pair",
+   "what": "One kind of plug for nearly every device: keyboards, drives, phones and chargers.",
+   "how": "The computer is the host and asks each device in turn. Hubs add more ports, up to five tiers deep. The same cable carries power. The newest plug, USB-C, fits both ways round and has more wires, so data can take two lanes at once.",
+   "specs": {
+    "bitrate": {
+     "value": 80000000000,
+     "counts": "USB4 Version 2.0",
+     "year": 2022
+    },
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "First version, 1996, full speed",
+      "value": 12,
+      "unit": "Mbit/s"
+     },
+     {
+      "name": "Devices for one host",
+      "value": 127,
+      "unit": "devices"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "A host can reach up to 127 devices.",
+     "ref": 48
+    },
+    {
+     "text": "A standard plug is made for 1,500 uses, but the small Micro plug for 10,000. Phones are plugged in more often, and with less care.",
+     "ref": 49
+    },
+    {
+     "text": "The old plug fits one way only. The specification says that plug and port need a mark, so that people can see which way.",
+     "ref": 49
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [
+     "bluetooth"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "smartphone",
+     "rack-server"
+    ]
+   },
+   "places": [],
+   "look": "A large USB plug with gold contacts lies in front of a small oval USB-C plug. Behind them stands the sign with three branches.",
+   "refs": [
+    48,
+    49
+   ]
+  },
+  {
+   "id": "pci-express",
+   "group": "wired",
+   "name": "PCI Express",
+   "generation": 5,
+   "from": 2003,
+   "to": null,
+   "family": "fabric",
+   "medium": "none",
+   "what": "The fast road inside a computer, between the processor and its cards and drives.",
+   "how": "The older PCI bus was one road that all cards shared, so only one could speak at a time. PCI Express gives each card its own link. A link has 1 to 16 lanes, and each lane has wires for both directions. A long message is split over all lanes.",
+   "specs": {
+    "bitrate": {
+     "value": 1936000000000,
+     "counts": "sixteen lanes, one direction, version 7.0",
+     "year": 2025
+    },
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "First version, 2003, sixteen lanes",
+      "value": 4,
+      "unit": "GB/s"
+     },
+     {
+      "name": "Lanes of the widest slot",
+      "value": 16,
+      "unit": "lanes"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "A short card works in a long slot. Both sides agree on the number of lanes when the computer starts.",
+     "ref": 50
+    },
+    {
+     "text": "On the old shared bus, the bits of one word left together but came at slightly different times, because the wires had different lengths. That limited its speed.",
+     "ref": 50
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "nvme-ssd",
+     "gpu-server",
+     "smart-nic",
+     "rack-server"
+    ]
+   },
+   "places": [],
+   "look": "A card with gold contacts stands in a long slot on a green board. Bright lanes run from the slot to the processor.",
+   "refs": [
+    50
+   ]
+  },
+  {
+   "id": "cathode-ray-tube",
+   "group": "computing",
+   "name": "Cathode-ray tube (CRT)",
+   "generation": 1,
+   "from": 1897,
+   "to": 2015,
+   "family": "display",
+   "medium": "none",
+   "what": "The glass screen of radar, television and the first computer terminals.",
+   "how": "At the narrow end, a hot metal sends out electrons. High voltage pulls them to the screen in a thin beam. Coils around the neck bend the beam, so that it writes the picture line by line. Where it hits the coating, light appears.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Highest voltage in color tubes",
+      "value": 32,
+      "unit": "kV"
+     },
+     {
+      "name": "Life of the first long-lasting tubes",
+      "value": 1000,
+      "unit": "hours"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The glass of the screen must also stop X-rays, because fast electrons make them when they hit it. The funnel behind it contains lead.",
+     "ref": 51
+    },
+    {
+     "text": "For black and white tubes, about 1,000 volts are needed for each inch of the screen.",
+     "ref": 51
+    },
+    {
+     "text": "Television sets with a flat LCD sold more than those with a tube for the first time at the end of 2007.",
+     "ref": 53
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "liquid-crystal-display"
+    ],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "television",
+     "radar",
+     "video-terminal",
+     "home-computer"
+    ]
+   },
+   "places": [
+    {
+     "name": "Strasbourg",
+     "lat": 48.58,
+     "lon": 7.75,
+     "why": "Ferdinand Braun was professor of physics here when he built the first tube.",
+     "year": 1897
+    }
+   ],
+   "look": "A glass funnel lies on a stand. Its thin neck has copper coils around it, and three beams run to the wide screen.",
+   "refs": [
+    51,
+    52,
+    53
+   ]
+  },
+  {
+   "id": "liquid-crystal-display",
+   "group": "computing",
+   "name": "LCD screen",
+   "generation": 4,
+   "from": 1972,
+   "to": null,
+   "family": "display",
+   "medium": "none",
+   "what": "The flat screen of watches, laptops and televisions. It makes no light itself, but blocks it.",
+   "how": "A lamp shines from behind. Two filters let only light of one direction through, and the second one stands across the first. The liquid crystal between them turns the light, so it can pass. A voltage straightens the crystal, and that point goes dark. Color filters make red, green and blue points.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "The first liquid crystal came from carrots. Friedrich Reinitzer found in 1888 that cholesterol from them melts twice.",
+     "ref": 53
+    },
+    {
+     "text": "The first LCD for sale was a digital watch, in 1972. A pocket calculator followed one year later.",
+     "ref": 53
+    }
+   ],
+   "links": {
+    "earlier": [
+     "cathode-ray-tube"
+    ],
+    "later": [
+     "oled-display"
+    ],
+    "instead": [],
+    "madeOf": [
+     "transistor"
+    ],
+    "usedBy": [
+     "smartphone",
+     "smart-meter"
+    ]
+   },
+   "places": [
+    {
+     "name": "Pittsburgh, Pennsylvania",
+     "lat": 40.44,
+     "lon": -79.99,
+     "why": "A team at Westinghouse showed the first LCD with a transistor for each point in 1973.",
+     "year": 1973
+    }
+   ],
+   "look": "The layers of a screen stand one behind the other: a bright lamp plate, a filter, the glass with its grid, the color filter and the front with a number.",
+   "refs": [
+    53
+   ]
+  },
+  {
+   "id": "oled-display",
+   "group": "computing",
+   "name": "OLED screen",
+   "generation": 5,
+   "from": 1997,
+   "to": null,
+   "family": "display",
+   "medium": "none",
+   "what": "A screen where each point makes its own light. A black point is simply off.",
+   "how": "Very thin layers of carbon-based material lie between two electrodes. One side brings electrons and the other side takes them away, which leaves holes. Where electrons and holes meet, light appears. There is no lamp behind the screen, so the panel can be very thin.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "The first product with an OLED was a car radio, by Pioneer in 1997.",
+     "ref": 54
+    },
+    {
+     "text": "The points age as they shine. A picture that stands still for too long can leave a mark.",
+     "ref": 54
+    },
+    {
+     "text": "The first television with this screen came in 2007 from Sony.",
+     "ref": 54
+    }
+   ],
+   "links": {
+    "earlier": [
+     "liquid-crystal-display"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "smartphone",
+     "smartwatch"
+    ]
+   },
+   "places": [
+    {
+     "name": "Rochester, New York",
+     "lat": 43.16,
+     "lon": -77.61,
+     "why": "Ching Wan Tang and Steven Van Slyke built the first practical one at Eastman Kodak in 1987.",
+     "year": 1987
+    }
+   ],
+   "look": "Thin layers lie on each other like stairs. On the top layer some points shine in color and others are off.",
+   "refs": [
+    54
+   ]
+  },
+  {
+   "id": "risc-processor",
+   "group": "computing",
+   "name": "RISC processor",
+   "generation": 4,
+   "from": 1982,
+   "to": null,
+   "family": "chip",
+   "medium": "none",
+   "what": "A processor with few and simple instructions. The chip in nearly every phone is one.",
+   "how": "Each instruction does one small thing and takes the same time as the others. So the chip can work like an assembly line: while one instruction is calculated, the next one is already read. A program needs more instructions, but each one is fast.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Transistors of the first one from Berkeley",
+      "value": 44420,
+      "unit": "transistors"
+     },
+     {
+      "name": "Its instructions",
+      "value": 32,
+      "unit": "instructions"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The first one from Berkeley had 44,420 transistors and 32 instructions. Other new chips of that time had about 100,000 transistors.",
+     "ref": 55
+    },
+    {
+     "text": "The first ARM chip worked at once when it arrived on April 26, 1985.",
+     "ref": 56
+    },
+    {
+     "text": "Makers had built more than 230 billion ARM chips by 2024.",
+     "ref": 56
+    }
+   ],
+   "links": {
+    "earlier": [
+     "microprocessor"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "smartphone",
+     "workstation",
+     "smartwatch"
+    ]
+   },
+   "places": [
+    {
+     "name": "Berkeley, California",
+     "lat": 37.87,
+     "lon": -122.27,
+     "why": "Students and David Patterson built RISC-I at the university.",
+     "year": 1982
+    },
+    {
+     "name": "Cambridge, England",
+     "lat": 52.21,
+     "lon": 0.12,
+     "why": "Acorn tested the first ARM chip here in 1985.",
+     "year": 1985
+    }
+   ],
+   "look": "On top of a chip lies an assembly line: five steps from left to right, and each row starts one step later than the row before it.",
+   "refs": [
+    55,
+    56
+   ]
   }
  ],
  "external": [
   "ai-rack",
   "battery-ups",
+  "bluetooth",
   "core-memory",
   "drum-memory",
   "ethernet",
@@ -922,17 +1311,24 @@
   "lto-tape",
   "memory-cache",
   "microprocessor",
+  "nvme-ssd",
   "public-cloud",
   "rack-server",
+  "radar",
   "router",
+  "smart-meter",
   "smartphone",
+  "smartwatch",
   "solar-cell",
+  "television",
   "tensor-processor",
   "transistor",
   "transistor-mainframe",
   "twisted-pair-ethernet",
   "vacuum-tube",
-  "virtual-machine"
+  "video-terminal",
+  "virtual-machine",
+  "workstation"
  ],
  "refs": [
   {
@@ -1270,6 +1666,69 @@
    "url": "https://www.cryptomuseum.com/crypto/enigma/working.htm",
    "year": null,
    "supports": "26 contacts on each side, stepping, reflector, no letter becomes itself"
+  },
+  {
+   "title": "USB",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/USB",
+   "year": null,
+   "supports": "Versions, years and speeds; hubs up to five tiers; up to 127 devices; power; two lanes with USB-C"
+  },
+  {
+   "title": "USB hardware",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/USB_hardware",
+   "year": null,
+   "supports": "Rated uses of the plugs: 1,500 and 10,000; marks for the direction; USB-C fits both ways"
+  },
+  {
+   "title": "PCI Express",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/PCI_Express",
+   "year": null,
+   "supports": "Year 2003; own serial links instead of a shared bus; 1 to 16 lanes; agreement on the number of lanes; timing skew of the parallel bus; speeds"
+  },
+  {
+   "title": "Cathode-ray tube",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cathode-ray_tube",
+   "year": null,
+   "supports": "Braun 1897; X-ray shielding and leaded glass; about 1 kV per inch in monochrome tubes; 24 to 32 kV in color; tubes for 1,000 hours by DuMont; last large maker stopped in 2015"
+  },
+  {
+   "title": "Karl Ferdinand Braun",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Karl_Ferdinand_Braun",
+   "year": null,
+   "supports": "First cathode-ray tube in 1897; professor at Strasbourg"
+  },
+  {
+   "title": "Liquid-crystal display",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Liquid-crystal_display",
+   "year": null,
+   "supports": "Reinitzer 1888; first product 1972; calculator 1973; TFT LCD at Westinghouse, Pittsburgh, 1973; sales passed tubes at the end of 2007; how it works"
+  },
+  {
+   "title": "OLED",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/OLED",
+   "year": null,
+   "supports": "Tang and Van Slyke at Eastman Kodak 1987; Pioneer car stereo 1997; Sony XEL-1 2007; burn-in; how it works"
+  },
+  {
+   "title": "Reduced instruction set computer",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Reduced_instruction_set_computer",
+   "year": null,
+   "supports": "RISC-I of 1982: 44,420 transistors, 32 instructions; simple instructions and the pipeline"
+  },
+  {
+   "title": "ARM architecture family",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/ARM_architecture_family",
+   "year": null,
+   "supports": "First chips tested on April 26, 1985; more than 230 billion chips by 2024; Acorn"
   }
  ]
 }

@@ -312,6 +312,7 @@
    "id": "pcie",
    "name": "PCI Express",
    "shows": [
+    "pci-express",
     "nvme-ssd",
     "gpu-server"
    ],
@@ -691,6 +692,67 @@
      "ref": 21
     }
    ]
+  },
+  {
+   "id": "usb",
+   "name": "USB",
+   "shows": [
+    "usb"
+   ],
+   "what": "The plug changed its form, but each new version still speaks with the old devices.",
+   "unit": "bit/s",
+   "counts": "Highest speed of the version, one direction",
+   "items": [
+    {
+     "name": "1.0",
+     "year": 1996,
+     "value": 12000000,
+     "new": "One plug instead of many different ones",
+     "ref": 22
+    },
+    {
+     "name": "2.0",
+     "year": 2000,
+     "value": 480000000,
+     "new": "Fast enough for drives and cameras",
+     "ref": 22
+    },
+    {
+     "name": "3.0",
+     "year": 2008,
+     "value": 5000000000,
+     "new": "Five more wires, beside the four old ones",
+     "ref": 22
+    },
+    {
+     "name": "3.1",
+     "year": 2013,
+     "value": 10000000000,
+     "new": "A better code: 3% of the bits are overhead",
+     "ref": 22
+    },
+    {
+     "name": "3.2",
+     "year": 2017,
+     "value": 20000000000,
+     "new": "Two lanes at once, only with the USB-C plug",
+     "ref": 22
+    },
+    {
+     "name": "USB4",
+     "year": 2019,
+     "value": 40000000000,
+     "new": "Carries several protocols in one connection",
+     "ref": 22
+    },
+    {
+     "name": "USB4 2.0",
+     "year": 2022,
+     "value": 80000000000,
+     "new": "Twice as fast",
+     "ref": 22
+    }
+   ]
   }
  ],
  "refs": [
@@ -824,6 +886,12 @@
    "title": "Transport Layer Security",
    "publisher": "Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Transport_Layer_Security",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "USB",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/USB",
    "read": "2026-12-28"
   }
  ]

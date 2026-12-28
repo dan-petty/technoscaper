@@ -1,6 +1,6 @@
 {
  "group": "services",
- "asOf": "2026-12-26",
+ "asOf": "2026-12-28",
  "items": [
   {
    "id": "quantum-computer",
@@ -1154,14 +1154,347 @@
    "refs": [
     63
    ]
+  },
+  {
+   "id": "public-key-cryptography",
+   "group": "software",
+   "name": "Public-key cryptography",
+   "generation": 4,
+   "from": 1976,
+   "to": null,
+   "family": "security",
+   "medium": "none",
+   "what": "Two keys that belong together: one is public and locks, the other is secret and opens.",
+   "how": "Before 1976, both sides needed the same secret key and had to exchange it first. Here everybody may know one key of the pair. It is easy to calculate in one direction and practically impossible to go back without the other key. The same pair can also sign: the secret key signs, and everybody can check it.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "British secret service staff had found it earlier, and Clifford Cocks had a practical method in 1973. It stayed secret until 1997.",
+     "ref": 65
+    },
+    {
+     "text": "Ron Rivest found the RSA method in one night in April 1977, on a couch with a math book, after a holiday dinner with wine.",
+     "ref": 66
+    }
+   ],
+   "links": {
+    "earlier": [
+     "cipher-machine"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "tls",
+     "ssh",
+     "blockchain"
+    ]
+   },
+   "places": [
+    {
+     "name": "Stanford, California",
+     "lat": 37.43,
+     "lon": -122.17,
+     "why": "Whitfield Diffie and Martin Hellman published the idea in 1976.",
+     "year": 1976
+    },
+    {
+     "name": "Cambridge, Massachusetts",
+     "lat": 42.36,
+     "lon": -71.09,
+     "why": "Rivest, Shamir and Adleman made RSA at MIT in 1977.",
+     "year": 1977
+    }
+   ],
+   "look": "A large open padlock stands in the middle. Beside it lie two keys: a light one for everybody and a colored one that stays secret.",
+   "refs": [
+    65,
+    66
+   ]
+  },
+  {
+   "id": "mp3",
+   "group": "software",
+   "name": "MP3 sound",
+   "generation": 5,
+   "from": 1993,
+   "to": null,
+   "family": "media",
+   "medium": "none",
+   "what": "Makes sound files much smaller by leaving out what the ear cannot hear.",
+   "how": "A loud tone hides a quieter one near it. The program divides the sound into many narrow bands, calculates what the ear would miss in each one, and spends few bits there. The result is 75 to 95 percent smaller than on a CD.",
+   "specs": {
+    "bitrate": {
+     "value": 320000,
+     "counts": "its highest rate, stereo",
+     "year": 1993
+    },
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Sound on a CD",
+      "value": 1411,
+      "unit": "kbit/s"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The song \"Tom's Diner\" by Suzanne Vega was the test. Mistakes are easy to hear in a voice without instruments.",
+     "ref": 67
+    },
+    {
+     "text": "The file name ending .mp3 was chosen on July 14, 1995. Before that it was .bit.",
+     "ref": 67
+    },
+    {
+     "text": "The last important patents in the United States ended in April 2017.",
+     "ref": 67
+    }
+   ],
+   "links": {
+    "earlier": [
+     "optical-disc"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "smartphone"
+    ]
+   },
+   "places": [
+    {
+     "name": "Erlangen, Germany",
+     "lat": 49.6,
+     "lon": 11.0,
+     "why": "Karlheinz Brandenburg and a team of the Fraunhofer Society developed it here.",
+     "year": 1993
+    }
+   ],
+   "look": "A small music player with earphones. Behind it stands the sound as a row of bars: tall ones are kept, and the pale ones between them are left out.",
+   "refs": [
+    67
+   ]
+  },
+  {
+   "id": "video-compression",
+   "group": "software",
+   "name": "H.264 video",
+   "generation": 5,
+   "from": 2003,
+   "to": null,
+   "family": "media",
+   "medium": "none",
+   "what": "Makes video small enough for a disc or a stream. No other video format is used as often.",
+   "how": "Most of a picture is the same as in the picture before. So the coder divides the picture into small blocks and says for each one: take it from there, move it a little. It sends only what is different. Those rests are turned into waves, and the finest ones are left out.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "It needs half the data of the earlier MPEG-2, or less, for the same picture.",
+     "ref": 68
+    },
+    {
+     "text": "At the end of 2024, 79 percent of the video developers in a survey used it.",
+     "ref": 68
+    },
+    {
+     "text": "The step that turns blocks into waves is from 1972. JPEG photos and MP3 sound use forms of it, too.",
+     "ref": 69
+    }
+   ],
+   "links": {
+    "earlier": [
+     "television"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "video-streaming",
+     "optical-disc"
+    ]
+   },
+   "places": [],
+   "look": "Three pictures stand behind each other like cards. The first has all its blocks. The next two have only the few that changed.",
+   "refs": [
+    68,
+    69
+   ]
+  },
+  {
+   "id": "webassembly",
+   "group": "software",
+   "name": "WebAssembly",
+   "generation": 6,
+   "from": 2017,
+   "to": null,
+   "family": "web",
+   "medium": "none",
+   "what": "A form of program that every browser can run, nearly as fast as one made for the machine.",
+   "how": "A program in a language such as C or Rust is translated once, into small and compact code. This code is not for a real processor but for an imagined one that works with a stack. The browser turns it into code for the real machine and keeps it in a closed box.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "The first show in 2015 was a 3D game, Angry Bots. It ran in Firefox, Chrome and Edge.",
+     "ref": 70
+    },
+    {
+     "text": "It also runs outside the browser, on servers, because the closed box is useful there too.",
+     "ref": 70
+    }
+   ],
+   "links": {
+    "earlier": [
+     "world-wide-web"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "edge-computing",
+     "serverless"
+    ]
+   },
+   "places": [],
+   "look": "A browser window stands upright. Code blocks from the left go in at a notch and lie on each other as a stack.",
+   "refs": [
+    70
+   ]
+  },
+  {
+   "id": "vector-database",
+   "group": "software",
+   "name": "Vector database",
+   "generation": 6,
+   "from": 2019,
+   "to": null,
+   "family": "database",
+   "medium": "none",
+   "what": "Finds things by their meaning, not by their exact words.",
+   "how": "A neural network turns each text or picture into a long list of numbers. The list is a place in a space with very many dimensions, and similar things lie close to each other. A question becomes such a place, too. The database then finds its nearest neighbors, without a look at every single one.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "It often helps a language model: the database finds the right pages first, and the model answers with them.",
+     "ref": 71
+    },
+    {
+     "text": "The nearest neighbors are usually a very good guess, not an exact answer. That makes the search fast.",
+     "ref": 71
+    }
+   ],
+   "links": {
+    "earlier": [
+     "relational-database"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "neural-network"
+    ],
+    "usedBy": [
+     "large-language-model",
+     "ai-agents"
+    ]
+   },
+   "places": [],
+   "look": "Many points float in an open cube. One bright point is the question, and lines join it to its nearest neighbors.",
+   "refs": [
+    71,
+    72
+   ]
+  },
+  {
+   "id": "blockchain",
+   "group": "software",
+   "name": "Blockchain",
+   "generation": 6,
+   "from": 2009,
+   "to": null,
+   "family": "database",
+   "medium": "none",
+   "what": "A list of records that many computers keep together, so that nobody can change old entries in secret.",
+   "how": "New records go into a block. Each block contains the fingerprint of the block before it. If somebody changes an old block, its fingerprint changes, and all later blocks no longer fit. In Bitcoin, computers race to find a rare number for each new block. This work makes it too expensive to write a false history.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Average time between two Bitcoin blocks",
+      "value": 10,
+      "unit": "minutes"
+     },
+     {
+      "name": "Size of the Bitcoin chain, 2024, more than",
+      "value": 600,
+      "unit": "GB"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The idea is older than Bitcoin. Since 1995, a company has printed fingerprints of documents in The New York Times every week.",
+     "ref": 73
+    },
+    {
+     "text": "The first known purchase with Bitcoin was two pizzas for 10,000 bitcoins in 2010.",
+     "ref": 74
+    },
+    {
+     "text": "A study of 2025 says that Bitcoin takes about 0.5 percent of the electricity of the world.",
+     "ref": 74
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [
+     "distributed-database"
+    ],
+    "madeOf": [
+     "public-key-cryptography"
+    ],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "Four blocks stand in a row with chain links between them. The colored strip at the end of one block appears again at the start of the next.",
+   "refs": [
+    73,
+    74
+   ]
   }
  ],
  "external": [
+  "ai-agents",
   "atm-cash-machine",
   "bluetooth",
   "cable-tv-coax",
   "cdn",
   "cellular-5g",
+  "cipher-machine",
   "containers",
   "copper-telephone-line",
   "distributed-database",
@@ -1192,10 +1525,13 @@
   "service-mesh",
   "smart-nic",
   "smartphone",
+  "ssh",
   "starlink-leo",
   "supercomputer",
   "tcp-ip",
+  "television",
   "tensor-processor",
+  "tls",
   "transistor",
   "wifi",
   "winchester-disk",
@@ -1657,6 +1993,76 @@
    "url": "https://en.wikipedia.org/wiki/MQTT",
    "year": null,
    "supports": "Written in 1999 to watch oil pipelines"
+  },
+  {
+   "title": "Public-key cryptography",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Public-key_cryptography",
+   "year": null,
+   "supports": "Diffie and Hellman 1976; Cocks 1973, secret until 1997; both sides needed the same key before; signatures"
+  },
+  {
+   "title": "RSA cryptosystem",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/RSA_cryptosystem",
+   "year": null,
+   "supports": "Rivest, Shamir and Adleman, MIT, 1977; the night in April 1977"
+  },
+  {
+   "title": "MP3",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/MP3",
+   "year": null,
+   "supports": "Published 1993; masking; 75 to 95 percent smaller; Tom's Diner; .mp3 on July 14, 1995; patents until April 2017; Erlangen; 320 and 1,411 kbit/s"
+  },
+  {
+   "title": "Advanced Video Coding",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Advanced_Video_Coding",
+   "year": null,
+   "supports": "First version 2003; blocks and motion; 50 percent or more saved against MPEG-2; used by 79 percent of video developers in December 2024; Blu-ray and streaming"
+  },
+  {
+   "title": "Discrete cosine transform",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Discrete_cosine_transform",
+   "year": null,
+   "supports": "Proposed by Nasir Ahmed in 1972; used by JPEG, MPEG, H.26x and MP3"
+  },
+  {
+   "title": "WebAssembly",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/WebAssembly",
+   "year": null,
+   "supports": "Announced 2015, released 2017; Angry Bots; stack machine; use outside the browser"
+  },
+  {
+   "title": "Vector database",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Vector_database",
+   "year": null,
+   "supports": "Embeddings; approximate nearest neighbors; retrieval for language models"
+  },
+  {
+   "title": "Milvus (vector database)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Milvus_(vector_database)",
+   "year": null,
+   "supports": "An open-source vector database, released in October 2019"
+  },
+  {
+   "title": "Blockchain",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Blockchain",
+   "year": null,
+   "supports": "Hash of the block before; Haber and Stornetta 1991; The New York Times since 1995; more than 600 GB in 2024"
+  },
+  {
+   "title": "Bitcoin",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bitcoin",
+   "year": null,
+   "supports": "First block on January 3, 2009; ten minutes for a block; two pizzas for 10,000 bitcoins in 2010; share of electricity"
   }
  ]
 }

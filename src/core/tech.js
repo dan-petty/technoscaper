@@ -30,6 +30,7 @@ const WORDS = {
   'lithium-ion-battery': /\bbatter(y|ies)\b|Powerwall|Megapack/i, 'industrial-robot': /\brobots?\b/i, 'smart-nic': /network cards?\b|network adapter|Ethernet adapters|SmartNIC|\bDPUs?\b/i, 'nuclear-power': /\bnuclear\b/i, supercomputer: /supercomputer/i, 'quantum-computer': /\bquantum (computer|chip|facility)/i, fpga: /\bFPGAs?\b/,
   'reusable-rocket': /\bFalcon (9|Heavy|rocket)|Starship\b/, 'neural-network': /neural network|machine learning/i, firewall: /\bfirewalls?\b/i, 'load-balancer': /load balanc/i, 'memory-cache': /Memcached?\b|\bRedis\b|\bValkey\b/, 'object-storage': /object stor(e|age)/i, 'data-warehouse': /data warehouse|lakehouse|BigQuery|Snowflake/i,
   'continuous-delivery': /CI\/CD|continuous (integration|delivery)|Spinnaker|deployment pipelines?/i, 'video-streaming': /video streaming|streaming service|Prime Video/i, 'network-switch': /\bswitches\b|\bEthernet switch\b/i, 'solar-cell': /\bsolar\b/i,
+  usb: /\bUSB\b/, 'pci-express': /PCI Express|\bPCIe\b/, 'cathode-ray-tube': /cathode-ray/i, 'liquid-crystal-display': /\bLCDs?\b|liquid crystal/i, 'oled-display': /\bOLEDs?\b/, 'risc-processor': /\bRISC\b|\bArm (chips?|processors?|cores?)\b/, 'public-key-cryptography': /public[- ]key/i, 'video-compression': /\bH\.26[45]\b|video (coding|compression)/i, webassembly: /WebAssembly|\bWasm\b/, 'vector-database': /vector (database|search|store)/i, blockchain: /blockchain|\bBitcoin\b/i,
 };
 /** Ids of the technologies that a text names. */
 export const mentions = text => Object.keys(WORDS).filter(id => WORDS[id].test(text));
