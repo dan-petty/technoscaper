@@ -58,6 +58,7 @@ export class Callouts {
   }
   /** Solve the places of all labels on the present picture. */
   place(P, area, W, H, full) {
+    for (const { i } of P) i.g.style.display = ''; // Firefox measures a hidden text as 0 wide, and then two labels stand on top of each other; draw() hides it again
     const E = this.eng, calm = new Uint8Array(65537), shelf = full ? 10 : 4, bounds = { l: 14, t: 12, r: W - (area.r || 14), b: H - (area.b || 14) }; for (const o of this.calm) for (const [a, z] of E.idsOf(o)) calm.fill(1, a + 1, z + 1); const word = this.written(5), ink = this.ink = E.inkMap(5, calm, this.dotted(5, word)); ink.word = word; let list = [];
     const parts = new Map(P.filter(o => o.i.own).map(o => [o, o.i.own()])), clear = o => { const id = E.pick(o.p.x, o.p.y)?.id; return parts.get(o).ids.some(([a, z]) => id >= a && id < z); }, shut = parts.size && new Uint8Array(ink.id.length); // clear: the middle of the part is in view
     if (shut) { const fill = (l, t, r, b) => { for (let y = Math.max(0, Math.floor(t / ink.cell)); y < Math.min(ink.rows, b / ink.cell); y++) for (let x = Math.max(0, Math.floor(l / ink.cell)); x < Math.min(ink.cols, r / ink.cell); x++) shut[y * ink.cols + x] = 1; }; for (const q of area.avoid || []) fill(q.x, q.y, q.x + q.w, q.y + q.h); fill(0, 0, bounds.l, H); fill(bounds.r, 0, W, H); fill(0, 0, W, bounds.t); fill(0, bounds.b, W, H); }
