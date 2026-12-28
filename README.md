@@ -66,7 +66,7 @@ The button "Share", or the key `S`, gives a link to the drawing and the code tha
 
 ## How it is built
 
-The page is plain JavaScript modules. It has no build step. When the site is published, `tools/pages.mjs` also writes a text page for each machine, technology, company, place and diagram.
+The page is plain JavaScript modules. It has no build step. When the site is published, `tools/pages.mjs` also writes a text page for each machine, technology, company, place, diagram and packet header, and one for each other topic of the Signals scene.
 
 | Folder | Contents |
 | --- | --- |
