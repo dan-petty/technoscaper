@@ -24,7 +24,7 @@ const web = u => (/^https:\/\//.test(u || '') ? u : null);
 
 /** One company as a model: { root, explode, parts, plates } */
 function model(kit, d, hq) {
-  const { T, box, at, group, Links, KIND } = kit, root = new T.Group(), plates = [], parts = new Map();
+  const { T, box, at, group, Links, KIND } = kit, root = new T.Group(), plates = [], parts = new Map(), icons = [];
   LAYERS.forEach(([id, name], n) => {
     const list = d.components.filter(c => c.layer === id), g = new T.Group(), cols = Math.max(2, Math.ceil(Math.sqrt(list.length))), rows = Math.max(1, Math.ceil(list.length / cols)), cw = W / cols, cd = Math.min(cw, W / rows), cell = Math.min(cw, cd) * .84, best = {};
     // Areas compare only inside one unit. A bare count can count anything, so it never compares.
@@ -34,7 +34,7 @@ function model(kit, d, hq) {
       const x = (i % cols + .5) * cw - W / 2, z = (Math.floor(i / cols) + .5 - rows / 2) * cd, u = c.size ? units.indexOf(c.size.unit) : -1, lone = c.size && u < 0, w = cell * (lone ? .5 : c.size ? Math.max(.03, Math.sqrt(c.size.value / best[c.size.unit].top)) : 0), node = at(group(), x, 0, z), h = .3;
       const q = cell / 2, pad = [[-q, .01, -q], [q, .01, -q], [q, .01, q], [-q, .01, q], [-q, .01, -q]]; node.add(new Links([pad], c.size ? 'ghost' : 'assembly', { hidden: 0 })); if (c.size) node.add(box(cell, .008, cell, { tone: .8, cast: false, plain: true })); // the field of a part is not free floor, so the name of the layer does not end on it
       if (c.size) node.add(box(w, h, w, { tone: lone ? .55 : .35, accent: lone ? 0 : Math.min(3, u + 1) })); else node.add(box(cell, .02, cell, { kind: KIND.glass, tone: .9, cast: false }));
-      const s = Math.max(cell * .42, Math.min(w, cell) * .62), m = icon(kit, c.icon); m.scale.setScalar(s); m.position.y = c.size && w > s * .9 ? h : .02; if (c.size && w <= s * .9) m.position.set(0, h + .02, 0); node.add(m);
+      const s = Math.max(cell * .42, Math.min(w, cell) * .62), m = icon(kit, c.icon); m.scale.setScalar(s); m.position.y = c.size && w > s * .9 ? h : .02; if (c.size && w <= s * .9) m.position.set(0, h + .02, 0); node.add(m); icons.push([m, cell * .8]);
       node.userData.part = { name: c.name, note: c.size ? `${amount(c.size)}: ${c.size.measure}, ${c.size.asOf}` : 'No size given', id: c.id }; g.add(node); parts.set(c.id, { c, node, n });
     });
     root.add(g); plates.push({ id, name, g, list });
@@ -43,7 +43,7 @@ function model(kit, d, hq) {
   const top = p => { const v = p.node.position.clone().add(p.node.parent.position); v.y += .5; return v; };
   root.traverse(o => { if (o.isMesh && !o.isLinks) o.userData.cast = false; }); // area is data here: a shadow on a plate would look like a share of it
   const m = {
-    root, plates, parts, top, pin, turn: [1, -1],
+    root, plates, parts, top, pin, turn: [1, -1], down(on) { for (const [o, size] of icons) kit.lie(o, on, size); },
     /** The plates go apart to the left and to the right of the picture, whatever the direction of the view. */
     follow(az) { const u = Math.SQRT2 * Math.cos(az), v = -Math.SQRT2 * Math.sin(az); if (Math.hypot(u - m.turn[0], v - m.turn[1]) < .004) return false; m.turn = [u, v]; m.explode(m.at ?? 1); return true; },
     /** Icons are thin outlines from far away; the layer that you look at gets all its detail. */
@@ -51,6 +51,7 @@ function model(kit, d, hq) {
     explode(t) { // first straight down, then to the sides, so that a wide screen shows all plates
       const a = Math.min(1, t * 2), b = Math.max(0, t * 2 - 1), e = b * b * (3 - 2 * b);
       m.at = t; const [u, v] = m.turn; plates.forEach(({ g }, i) => { const s = (i % 2 ? 1 : -1) * 4.1 * e; g.position.set(s * u, -i * (1.7 + 3.1 * a + .7 * e), s * v); });
+      if (m.plan) { const all = [...(roof ? [roof] : []), ...plates.map(p => p.g)], n = Math.ceil(Math.sqrt(all.length)), P = W + 1.6; all.forEach((g, i) => g.position.set((i % n - (n - 1) / 2) * P, 0, (Math.floor(i / n) - (Math.ceil(all.length / n) - 1) / 2) * P)); spine.set([]); m.wire(chosen); return; } // from above all plates lie side by side
       if (roof) { const s = 4.1 * e; roof.position.set(s * u, 1.9 + 3.6 * a + 1.5 * e, s * v); }
       spine.set(e > .01 ? [] : /* apart to the sides, the numbers say the order */ [[1, -1], [-1, 1]].flatMap(([x, z]) => plates.slice(1).map((p, i) => [plates[i].g.position, p.g.position].map(v => [v.x + x * W / 2, v.y, v.z + z * W / 2])))); m.wire(chosen);
     }, roof,
@@ -119,16 +120,17 @@ export default {
     const mark = on => { const p = chosen && m.parts.get(chosen), to = on && p && machine(p.c), about = on && p && subject(p.c); if (p) p.node.userData.part.enter = to ? { scene: 'assembly', arg: to } : lib.has(about) ? { scene: 'tech', arg: about } : undefined; }; // the first click chooses a part, the next one opens its machine, or else the page of its technology
     const choose = cid => { mark(false); chosen = m.parts.has(cid) ? cid : null; mark(true); m.wire(chosen); eng.wish = chosen && m.parts.get(chosen).node; eng.touch(); slot.replaceChildren(...(chosen ? [panel(d, m.parts.get(chosen).c, { go: open, pick: choose, live, lib, close: () => choose(null) })] : [facts])); setArg(chosen ? `${who}-${chosen}` : who); if (chosen && layer >= 0 && layer !== m.parts.get(chosen).n) focus(m.parts.get(chosen).n); refresh(); };
     const focus = n => { layer = n; m.detail(n); const v = new T.Vector3(); m.plates[n].g.getWorldPosition(v); eng.fly({ target: v.clone().setY(v.y + .4), zoom: content.view.height / 13 }, still ? 0 : 700).then(refresh); };
+    const rim = v => new T.Vector3(v.x + (v.x < 0 ? -1 : 1) * W / 2, 0, v.z + (v.z < 0 ? -1 : 1) * W / 2); // the corner on the outside, so that no line crosses a plate
     const content = {
       root: m.root, end: () => stop.abort(), title: d.name, caption: d.summary, start: 1, slides: true, radius: 40, view: { target: [0, 0, 0], height: 34, aspect: 1.05 },
-      explode(t) { m.explode(t); const y = m.plates.at(-1).g.position.y, top = m.roof ? m.roof.position.y : 0, mid = (y + top) / 2; content.view.target = [0, mid, 0]; content.view.height = (top - y) * .82 + 11; if (eng.content === content && layer < 0) { eng.view.height = content.view.height; eng.ctl.target.set(0, mid, 0); eng.fit(); eng.place(eng.ctl.getAzimuthalAngle(), eng.ctl.getPolarAngle()); } },
-      tick() { if (m.follow(eng.ctl.getAzimuthalAngle())) eng.touch(); },
+      plan(on) { m.plan = on; m.down(on); }, explode(t) { m.explode(t); if (m.plan) return; const y = m.plates.at(-1).g.position.y, top = m.roof ? m.roof.position.y : 0, mid = (y + top) / 2; content.view.target = [0, mid, 0]; content.view.height = (top - y) * .82 + 11; if (eng.content === content && layer < 0) { eng.view.height = content.view.height; eng.ctl.target.set(0, mid, 0); eng.fit(); eng.place(eng.ctl.getAzimuthalAngle(), eng.ctl.getPolarAngle()); } },
+      tick() { if (!m.plan && m.follow(eng.ctl.getAzimuthalAngle())) eng.touch(); },
       home() { layer = -1; m.detail(-1); refresh(); },
       act(o) { const { part, label } = o.userData; return part ? () => choose(part.id) : label?.layer != null ? () => focus(label.layer) : undefined; }, click() { const is = !!chosen; if (is) choose(null); return is; },
       callouts() {
         if (layer >= 0) return m.plates[layer].list.map(c => ({ text: c.name, sub: c.size ? amount(c.size) : 'no size given', node: m.parts.get(c.id).node, at: () => m.top(m.parts.get(c.id)) }));
-        const list = m.plates.map((p, i) => ({ n: i + 1, text: p.name, sub: `${p.list.length} parts`, node: p.g.children[0], at: () => p.g.position.clone().add(new T.Vector3(i % 2 ? W / 2 : -W / 2, 0, i % 2 ? -W / 2 : W / 2)) }));
-        if (m.roof) list.unshift({ n: 0, text: d.hq.name, sub: d.hq.city, ring: true, enter: { scene: 'section', arg: `hq-${d.id}` }, at: () => m.pin.children[1].getWorldPosition(new T.Vector3()) });
+        const list = m.plates.map((p, i) => ({ n: i + 1, text: p.name, sub: `${p.list.length} parts`, node: p.g.children[0], at: () => (m.plan ? rim(p.g.position) : p.g.position.clone().add(new T.Vector3(i % 2 ? W / 2 : -W / 2, 0, i % 2 ? -W / 2 : W / 2))) }));
+        if (m.roof) list.unshift({ n: 0, text: d.hq.name, sub: d.hq.city, ring: true, enter: { scene: 'section', arg: `hq-${d.id}` }, at: () => (m.plan ? rim(m.roof.position) : m.pin.children[1].getWorldPosition(new T.Vector3())) });
         if (chosen) { list.length = 0; const s = new Set([chosen, ...(m.parts.get(chosen).c.links || []).map(l => l.to), ...d.components.filter(o => o.links?.some(l => l.to === chosen)).map(o => o.id)]); for (const x of s) if (m.parts.has(x)) list.push({ text: m.parts.get(x).c.name, node: m.parts.get(x).node, at: () => m.top(m.parts.get(x)) }); }
         return list;
       },

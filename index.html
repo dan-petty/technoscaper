@@ -87,7 +87,7 @@ if (/^(#world.*)?$/.test(location.hash) && !/[?&](scene=(?!world)|tour=)/.test(l
   <div class="cell" id="scenes" role="group" aria-label="Scene"></div>
   <div class="cell" id="styles" role="group" aria-label="Style"></div>
   <div class="cell" id="tools">
-    <span class="row turn"><label for="explode">Take apart<input id="explode" type="range" min="0" max="100" value="70"></label><button id="left" aria-label="Turn left">&#8634;</button><button id="right" aria-label="Turn right">&#8635;</button></span>
+    <span class="row turn"><label for="explode">Take apart<input id="explode" type="range" min="0" max="100" value="70"></label><button id="left" aria-label="Turn left">&#8634;</button><button id="right" aria-label="Turn right">&#8635;</button><button id="above" aria-label="View from above" title="View from above, or in perspective (key V)" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="slant" d="M8 3.500 15 8 8 12.500 1 8z"/><path class="square" d="M2.500 2.500h11v11h-11zM2.500 8h11M8 2.500v11"/></svg></button></span>
     <span class="row"><button id="home">Reset view</button><button id="labels" aria-pressed="true">Labels</button><button id="all" aria-pressed="false">Compare styles</button><button id="save" title="Save this drawing as a PNG picture">Save PNG</button><button id="share-it" title="A link to this drawing, or the code for a web page (key S)">Share</button><button id="helps" title="How to move around, and the keys (key ?)">Help</button></span>
   </div>
 </footer>

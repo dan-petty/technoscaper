@@ -9,6 +9,7 @@ import { source, step, nearer, hold } from './wheel.js';
 T.ColorManagement.enabled = false;
 export const KIND = { solid: 0, cut: 1, glass: 2, ground: 3, water: 4, signal: 5, screen: 6, heat: 7 };
 export const ISO = Math.acos(1 / Math.sqrt(3)); // true isometric polar angle
+const TOP = 1e-3; // straight from above; at zero a camera has no direction to turn to
 /** The axes of a camera in the world: right, up and to the reader, as the columns of a matrix. */
 export const axes = (az, pol) => { const [s, c, S, C] = [Math.sin(az), Math.cos(az), Math.sin(pol), Math.cos(pol)]; return new T.Matrix3().set(c, -s * C, s * S, 0, S, C, -s, -c * C, c * S); };
 /** So many signs can stand in one picture. */
@@ -326,9 +327,16 @@ export class Engine {
     this.touch();
   }
   home(now) {
-    const v = { az: Math.PI / 4, pol: this.style?.pol ?? ISO, target: [0, 0, 0], height: 10, ...this.content.view };
+    const v = { az: Math.PI / 4, pol: this.style?.pol ?? ISO, target: [0, 0, 0], height: 10, ...this.content.view, ...(this.flat && !this.globe && this.above()) };
     this.view = { ...v, target: V(...v.target) }; this.radius = this.content.radius || v.height * 1.5; this.ctl.target.copy(this.view.target); this.cam.zoom = v.zoom || 1; this.place(v.az, v.pol); this.fit(); this.ctl.update(); this.touch();
   }
+  /** The view straight from above, with the sides of the drawing parallel to the screen: { az, pol, target, height, aspect, plan: [width, depth] }. */
+  above() {
+    const b = new T.Box3(), one = new T.Box3(); this.root.updateMatrixWorld(true); this.root.traverseVisible(o => { if (o.isMesh && !o.isLinks && !b.containsBox(one.setFromObject(o))) b.union(one); }); if (b.isEmpty()) return {};
+    const s = b.getSize(V(0, 0, 0)), w = s.x * 1.06 + .4, d = s.z * 1.06 + .4; return { az: d > 2.5 * w ? Math.PI / 2 : 0 /* a long row runs from left to right */, pol: TOP, target: b.getCenter(V(0, 0, 0)).toArray(), height: d, aspect: w / d, zoom: 1, plan: [w, d] };
+  }
+  /** From above a turned drawing needs another width and height. */
+  frame() { const p = this.flat && this.view?.plan; if (!p) return; const az = this.looks()[0], c = Math.abs(Math.cos(az)), s = Math.abs(Math.sin(az)), h = p[1] * c + p[0] * s, w = p[0] * c + p[1] * s; if (Math.abs(h - this.view.height) < 1e-3) return; Object.assign(this.view, { height: h, aspect: w / h }); this.fit(); }
   /** A globe turns under the pointer around its own middle. Any other drawing moves with the pointer and turns with the right button. */
   steer(globe) { const c = this.ctl; this.globe = globe; Object.assign(c, { enablePan: !globe, zoomToCursor: !globe, maxPolarAngle: globe ? Math.PI - .05 : Math.PI * .495, minZoom: globe ? .4 : 0, maxZoom: globe ? 60 : Infinity, rotateSpeed: 1 }); c.mouseButtons.LEFT = globe ? T.MOUSE.ROTATE : T.MOUSE.PAN; c.touches.ONE = globe ? T.TOUCH.ROTATE : T.TOUCH.PAN; }
   /** Css pixels of one unit of the world. */
@@ -355,7 +363,7 @@ export class Engine {
   }
   place(az, pol) { const d = this.radius * 3, s = Math.sin(pol); this.cam.position.set(Math.sin(az) * s, Math.cos(pol), Math.cos(az) * s).multiplyScalar(d).add(this.ctl.target); this.cam.near = d - this.radius * 2.6; this.cam.far = d + this.radius * 2.6; this.touch(); }
   /** Turn the view to an azimuth, animated. */
-  turn(delta) { if (this.anim?.flight) return; const from = this.ctl.getAzimuthalAngle(), az = this.view.az, to = this.globe ? from + delta / 2 : Math.round((from + delta - az) / (Math.PI / 2)) * (Math.PI / 2) + az, pol = this.ctl.getPolarAngle(), end = this.globe ? pol : this.style?.pol ?? ISO, t0 = performance.now(); this.anim = t => { const k = Math.min(1, (t - t0) / 420), e = 1 - (1 - k) ** 3; this.place(from + (to - from) * e, pol + (end - pol) * e); return k < 1; }; this.touch(); }
+  turn(delta) { if (this.anim?.flight) return; const from = this.ctl.getAzimuthalAngle(), az = this.view.az, to = this.globe ? from + delta / 2 : Math.round((from + delta - az) / (Math.PI / 2)) * (Math.PI / 2) + az, pol = this.ctl.getPolarAngle(), end = this.globe ? pol : this.flat ? TOP : this.style?.pol ?? ISO, t0 = performance.now(); this.anim = t => { const k = Math.min(1, (t - t0) / 420), e = 1 - (1 - k) ** 3; this.place(from + (to - from) * e, pol + (end - pol) * e); return k < 1; }; this.touch(); }
   /** Move the view: any of { az, pol, zoom, target } in ms. Resolves when it has arrived. */
   fly({ az, pol, zoom, target }, ms = 900) {
     const a0 = this.ctl.getAzimuthalAngle(), p0 = this.ctl.getPolarAngle(), z0 = this.cam.zoom, t0 = this.ctl.target.clone(), t1 = target || t0, turn = az == null ? 0 : Math.atan2(Math.sin(az - a0), Math.cos(az - a0)), at = performance.now();
