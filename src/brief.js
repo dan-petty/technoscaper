@@ -6,13 +6,13 @@ let dialog = null, kept = {} /* what the visitor typed, for the next diagram, un
 
 /** The button for the panel, or null when there is nothing to build. at: { id, group, name, what, text, ref, link } of the diagram now. */
 export function button(at) {
-  const k = kind(at()); return k && el('button', k === 'lab' ? 'Build a lab of it with AI' : 'Build it with AI', { type: 'button', className: 'line', title: 'Make a prompt for an AI agent', onclick: () => open(at()) });
+  return kind(at()) && el('button', 'Build it with AI', { type: 'button', className: 'line', title: 'Make a prompt for an AI agent', onclick: () => open(at()) });
 }
 async function open(d) {
   let graph; try { graph = await parse(d.text); } catch { graph = null; }
   dialog ??= document.body.appendChild(el('dialog', null, { id: 'brief', onclick: e => { if (e.target === dialog) dialog.close(); }, onkeydown: e => e.stopPropagation() })); dialog.setAttribute('aria-label', 'Build it with AI'); if (dialog.open) return;
   const lab = kind(d) === 'lab', c = { ...usual(d), ...kept }, said = el('p', '', { className: 'said' }); said.setAttribute('role', 'status');
-  const head = el('div', null, {}, el('h2', lab ? 'Build a lab of it with AI' : 'Build it with AI'), el('button', 'Close', { type: 'button', onclick: () => dialog.close() })), show = (...x) => { dialog.replaceChildren(head, el('section', null, {}, ...x)); dialog.showModal(); };
+  const head = el('div', null, {}, el('h2', 'Build it with AI'), el('button', 'Close', { type: 'button', onclick: () => dialog.close() })), show = (...x) => { dialog.replaceChildren(head, el('section', null, {}, ...x)); dialog.showModal(); };
   if (!graph?.nodes.length) return show(el('p', 'This diagram has a mistake or no boxes yet. Repair its text first.'));
   const text = el('textarea', null, { readOnly: true, spellcheck: false, onfocus: () => text.select() }), size = el('small'), tell = () => { text.value = brief({ ...d, graph }, c); size.textContent = `${text.value.trim().split(/\s+/).length.toLocaleString('en')} words`; said.textContent = ''; };
   const set = (k, v, keep = true) => { c[k] = v; if (keep) kept[k] = v; tell(); }, row = (name, field) => el('label', null, {}, el('span', name), field), pick = (k, name, all, keep) => row(name, el('select', null, { onchange: e => set(k, e.target.value, keep) }, ...Object.entries(all).map(([id, x]) => new Option(x.name ?? x, id, false, id === c[k])))); // keep: also for the next diagram
