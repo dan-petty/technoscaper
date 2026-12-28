@@ -1,6 +1,7 @@
 {"kinds":[
 {"name":"Tour","scene":"tour","items":[
 ["telegraph-to-fiber","From the telegraph to fiber","How messages learned to cross a country, and then an ocean."],
+["how-a-message-finds-its-way","How a message finds its way","Addresses and packets, from two tapped letters to a request between two containers."],
 ["open-a-web-page","What happens when you open a web page","One tap, from the phone in your hand to a server and back."],
 ["how-computers-remember","How computers remember","Holes, sound, magnets and flash, from 1890 to today."],
 ["spark-to-starlink","From the first spark to Starlink","Radio leaves the ship, climbs the hills and goes to space."],
@@ -556,6 +557,12 @@
 {"name":"Protocol","scene":"links","items":[
 ["protocols","Network protocols","all protocols by layer and year"],
 ["packets","Packets inside packets","encapsulation, layers, overhead"],
+["packets-web","Web page","packet A browser asks for a page over HTTP/2."],
+["packets-web3","Web page over HTTP/3","packet The same request over QUIC. Encryption is part of the transport."],
+["packets-name","Name lookup","packet A question for the address of example.com."],
+["packets-call","Telephone call","packet 20 milliseconds of sound at 64 kbit/s."],
+["packets-tunnel","Ping in a tunnel","packet WireGuard carries a whole IP packet and hides it."],
+["packets-cluster","Request between two pods","packet VXLAN carries a whole Ethernet frame from one node of a cluster to another."],
 ["protocols-hdlc","HDLC","1979 Marks where a frame starts and ends on a line. Many later protocols use its flag byte."],
 ["protocols-ethernet","Ethernet","1980 Joins the machines of one place. Its frame has kept nearly the same form since 1980."],
 ["protocols-slip","SLIP","1988 IP over a telephone line, as simple as possible: one special byte marks the end of a packet."],

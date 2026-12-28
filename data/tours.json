@@ -9,6 +9,17 @@
 ["assembly:cable", "Steel, copper and plastic protect a few glass fibers. TAT-8 was the first cable of this kind across the Atlantic, in 1988."],
 ["world:cable-marea", "And here is one at work: MAREA, of 2018, runs from Virginia Beach to Sopela in Spain. Turn the globe to find the others."]
 ]},
+{"id":"how-a-message-finds-its-way","name":"How a message finds its way","what":"Addresses and packets, from two tapped letters to a request between two containers.","stops":[
+["links:addresses-telegraph", "Many telegraph offices shared one wire, and all of them heard each message. The code letters at the start said who should answer."],
+["links:addresses-nanp", "From 1947, an area code let an operator reach a telephone in a distant city. The number itself now said where to go."],
+["links:addresses-arpanet", "Then computers got numbers. In 1971, eight bits were enough: two for the computer and six for the packet switch beside it."],
+["links:headers-ethernet", "On a local network, each network card has its own address. The destination comes first, so that a switch can decide early."],
+["links:headers-arp", "But the card address says nothing about the place. So a laptop asks the whole local network: who has this IP address?"],
+["links:headers-ipv4", "An IP address does say where to go. Each router reads the last row and sends the packet one step closer."],
+["links:headers-tcp", "The packet has reached the right machine. Now the port numbers in the first row lead it to the right program."],
+["links:headers-dns", "People keep names in mind, not numbers. This short question asks for the number behind example.com."],
+["links:packets-web", "All of this travels together: each step of the stair is one header. Of 147 bytes, only 46 are the request itself."],
+["links:packets-cluster", "In a cluster, a whole packet rides inside another one. Two containers seem to share a wire that does not exist."]]},
 {"id":"open-a-web-page","name":"What happens when you open a web page","what":"One tap, from the phone in your hand to a server and back.","stops":[
 ["assembly:phone", "It starts with a tap on a link. The phone is a computer and a radio in one, and it sends the request through the air."],
 ["assembly:router", "At home, the router takes the request from Wi-Fi and hands it to the fiber that comes in from the street."],
