@@ -1,0 +1,221 @@
+{
+ "id": "how-edge",
+ "name": "A home that decides for itself",
+ "group": "protocols",
+ "asOf": "2026-12-28",
+ "what": "A smart home can send every measurement to a data center far away, or decide in the house. Here a small box in the hall decides. This is edge computing. The lamp also works when the internet is down, and the pictures of the camera stay at home.",
+ "text": [
+  "flowchart LR",
+  "  subgraph things [Things that watch]",
+  "    door[Door sensor]",
+  "    cam[Camera]",
+  "  end",
+  "  subgraph hall [The box in the hall]",
+  "    model[Picture model]",
+  "    broker[Message broker]",
+  "    rules[Rules]",
+  "  end",
+  "  lamp[Lamp switch]",
+  "  subgraph far [Far away]",
+  "    cloud[Cloud service]",
+  "    store[Long storage]",
+  "  end",
+  "  you[Your phone]",
+  "  door -->|door is open| broker",
+  "  cam -->|pictures| model",
+  "  model -->|a person| broker",
+  "  broker --> rules",
+  "  rules -->|switch on| lamp",
+  "  broker -.->|short news only| cloud",
+  "  cloud --> store",
+  "  cloud -->|message| you"
+ ],
+ "draw": {
+  "door": "lock",
+  "cam": "camera",
+  "lamp": "toggle",
+  "model": "model",
+  "broker": "hub",
+  "rules": "decision",
+  "cloud": "cloud",
+  "store": "bucket",
+  "you": "phone"
+ },
+ "notes": {
+  "things": {
+   "text": "Each thing has a small radio. Things that run on a battery sleep most of the time and speak only when something happens.",
+   "ref": 5
+  },
+  "door": {
+   "text": "It sends a few bytes when the door moves. Its radio can use Zigbee or Thread, and lamps on the way pass the message on.",
+   "ref": 4
+  },
+  "cam": {
+   "text": "It makes far more data than all the other things together. That is a good reason to look at the pictures nearby.",
+   "ref": 2
+  },
+  "lamp": {
+   "text": "It obeys a command from inside the house. The Matter standard always allows such local control.",
+   "ref": 3
+  },
+  "hall": {
+   "text": "A small computer close to the things. It answers fast, because no message has to leave the house first.",
+   "ref": 2
+  },
+  "model": {
+   "text": "A trained program that finds people in pictures. It sends on one word and not the picture.",
+   "ref": 2
+  },
+  "broker": {
+   "text": "The post office of the house. Senders and receivers do not know each other. They only know the broker and the name of a topic.",
+   "ref": 1
+  },
+  "rules": {
+   "text": "They listen to the topics that they need. For example: if the door opens after sunset, switch on the lamp.",
+   "ref": 0
+  },
+  "far": {
+   "text": "Large computers that many homes share. They are good for long storage and for reaching you when you are away.",
+   "ref": 2
+  },
+  "cloud": {
+   "text": "It gets the short news and not the pictures. If the line is down, the house goes on without it.",
+   "ref": 2
+  },
+  "store": {
+   "text": "Keeps the news of months or years, for which the small box has no room.",
+   "ref": 2
+  },
+  "you": {
+   "text": "Away from home, the phone hears from the cloud. At home it can talk to the devices directly.",
+   "ref": 3
+  }
+ },
+ "doors": {
+  "door": "tech:zigbee-thread",
+  "cam": "assembly:camerachip",
+  "lamp": "tech:matter",
+  "model": "tech:neural-network",
+  "broker": "tech:internet-of-things",
+  "rules": "tech:edge-computing",
+  "cloud": "tech:public-cloud",
+  "store": "tech:object-storage"
+ },
+ "how": [
+  {
+   "text": "The door opens. The sensor wakes up and sends one short message about its topic to the broker.",
+   "ref": 0,
+   "on": [
+    "door",
+    "door>broker",
+    "broker"
+   ]
+  },
+  {
+   "text": "At the same time the camera sends pictures to the model in the box. The model finds a person and tells the broker.",
+   "ref": 2,
+   "on": [
+    "cam",
+    "cam>model",
+    "model",
+    "model>broker",
+    "broker"
+   ]
+  },
+  {
+   "text": "The broker passes each message to everybody who asked for that topic, here to the rules.",
+   "ref": 0,
+   "on": [
+    "broker",
+    "broker>rules",
+    "rules"
+   ]
+  },
+  {
+   "text": "The rules decide in the house and switch on the lamp.",
+   "ref": 2,
+   "on": [
+    "rules",
+    "rules>lamp",
+    "lamp"
+   ]
+  },
+  {
+   "text": "Only the short news goes to the cloud. The cloud keeps it and sends a message to your phone.",
+   "ref": 2,
+   "on": [
+    "broker",
+    "broker>cloud",
+    "cloud",
+    "cloud>store",
+    "store",
+    "cloud>you",
+    "you"
+   ]
+  }
+ ],
+ "quirks": [
+  {
+   "text": "In MQTT a device can leave a last message with the broker when it connects. If the device disappears without a goodbye, the broker sends this message to the others.",
+   "ref": 0
+  },
+  {
+   "text": "MQTT was written in 1999 to watch oil pipelines.",
+   "ref": 1
+  },
+  {
+   "text": "A sender can choose how sure the delivery must be: at most once, at least once, or exactly once. More certainty needs more messages.",
+   "ref": 0
+  }
+ ],
+ "see": [
+  "how-dns",
+  "aws-factory",
+  "spec-agree",
+  "cloud-events"
+ ],
+ "tech": [
+  "edge-computing",
+  "internet-of-things",
+  "matter",
+  "zigbee-thread"
+ ],
+ "refs": [
+  {
+   "title": "MQTT Version 5.0",
+   "publisher": "OASIS",
+   "url": "https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "MQTT",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/MQTT",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Edge computing",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Edge_computing",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Matter (standard)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Matter_(standard)",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Zigbee",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Zigbee",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Thread (network protocol)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Thread_(network_protocol)",
+   "read": "2026-12-28"
+  }
+ ]
+}

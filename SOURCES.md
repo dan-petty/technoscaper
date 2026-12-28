@@ -83,7 +83,7 @@ All data sets were changed for this project: cut to the area, resampled, simplif
 These records quote single facts, each with a link to its source. No text or table of a source is copied.
 
 - Technology sites: 236 more sources, in `data/hubs.json`.
-- Technologies: 782 references, in `data/tech/`.
+- Technologies: 792 references, in `data/tech/`.
 - Companies: 2094 references, in `data/companies/`.
 - Backbones over land: 228 references, in `data/backbones.json`. The lines join the cities that the operators name; no map picture is copied.
 - Network cables, wireless protocols, the radio spectrum and fixes against noise: 237 references, in `data/signals/`.
@@ -93,7 +93,7 @@ These records quote single facts, each with a link to its source. No text or tab
 - Heat maps of the globe: 28 references, in `data/heat/`. Each number of the maps comes from a data set in the table.
 - Parts of the machines: 540 references, in `data/parts/`.
 - Plugs and radio signals of the machines: 25 references, in `data/connections.json`. The signal levels are calculated.
-- Reference diagrams: 621 references, in `data/diagrams/`.
+- Reference diagrams: 627 references, in `data/diagrams/`.
 - Diagrams at real companies: drawn for this project from the [end user architectures of the CNCF](https://endusers.cncf.io/architectures/), which the companies wrote ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The words are new, and each diagram shows only a part of its source. No picture is copied.
 - Diagrams on AWS: drawn for this project from the [AWS Reference Architecture Diagrams](https://docs.aws.amazon.com/reference-architecture-diagrams/) and the [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). They are changed: the words are new, and each diagram shows only a part of its source. The files `data/diagrams/aws-*.json` are under the same license. No picture and no AWS icon is copied.
 - Icons of the diagrams: 3D models made for this project. The Kubernetes parts stand on a seven-sided plate, as in the [Kubernetes icon set](https://github.com/kubernetes/community/tree/main/icons) (Apache-2.0 or CC BY 4.0). No drawing of that set is copied.
