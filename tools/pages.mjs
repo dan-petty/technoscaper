@@ -1,7 +1,7 @@
 // The text pages of the site, one for each machine, technology, company, place and diagram, and a list of all pages. tools/site.mjs calls it when it makes the site folder.
 // A search engine and a shared link see one address for each thing. Each page has the words and the sources of its drawing, and a link to the drawing.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import { catalogue } from '../src/parts/index.js'; import { FOLDER, pageOf } from '../src/core/pages.js'; import { APART, ABOUT, go } from '../src/core/doors.js'; import { library, years } from '../src/core/tech.js';
+import { catalogue } from '../src/parts/index.js'; import { FOLDER, pageOf, mistake } from '../src/core/pages.js'; import { APART, ABOUT, go } from '../src/core/doors.js'; import { library, years } from '../src/core/tech.js';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), at = f => path.join(root, f), json = f => JSON.parse(fs.readFileSync(at(`data/${f}.json`), 'utf8')), there = f => fs.existsSync(at(f));
 export const HOME = fs.readFileSync(at('index.html'), 'utf8').match(/rel="canonical" href="([^"]+)"/)[1];
 const SUITS = Object.fromEntries([...fs.readFileSync(at('src/scenes/index.js'), 'utf8').matchAll(/id: '(\w+)', name: '[^']+', suits: '(\w+)'/g)].map(([, id, s]) => [id, s]));
@@ -67,7 +67,7 @@ const frame = ({ title, about, address, image, up: to, body }) => `<!DOCTYPE htm
 <main>
 ${body}
 </main>
-<footer>Technoscaper is an independent project. The companies and organizations that it shows have no part in it and do not endorse it. The data keeps the licenses of its <a href="https://github.com/dan-petty/technoscaper/blob/main/SOURCES.md">sources</a>.</footer>
+<footer>Technoscaper is an independent project. The companies and organizations that it shows have no part in it and do not endorse it. The data keeps the licenses of its <a href="https://github.com/dan-petty/technoscaper/blob/main/SOURCES.md">sources</a>. <a href="${esc(mistake(HOME + address, {}))}" rel="noopener">Found a mistake? Tell us</a> on GitHub.</footer>
 </body>
 </html>
 `;

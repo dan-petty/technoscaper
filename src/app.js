@@ -10,7 +10,7 @@ import { library } from './core/tech.js';
 import { machineOf } from './parts/index.js';
 import { closer, cut, folded } from './core/phone.js';
 import { picture, fileName, owed } from './core/picture.js';
-import { pageOf } from './core/pages.js';
+import { pageOf, mistake } from './core/pages.js';
 
 const $ = i => document.getElementById(i), q = new URLSearchParams(location.search), stage = $('stage'), root = document.documentElement;
 const shot = q.has('shot'), still = shot || matchMedia('(prefers-reduced-motion: reduce)').matches; if (still) root.dataset.still = ''; // shot: for a picture that must look the same each time
@@ -22,7 +22,7 @@ const press = (box, id) => { for (const b of box.querySelectorAll('button')) { c
 /** On a narrow screen the scenes and the styles are rows that slide: bring the chosen one to the middle. */
 const bring = (box, b) => { if (box.scrollWidth <= box.clientWidth) return; const r = b.getBoundingClientRect(), o = box.getBoundingClientRect(); box.scrollTo({ left: box.scrollLeft + r.left - o.left - (o.width - r.width) / 2, behavior: still || !app.content ? 'auto' : 'smooth' }); };
 /** The address, and the step of the Back button. The first address of a page that the visitor opened here is a new step. */
-function route() { const { page } = app, opened = page?.opened, h = `#${[app.scene.id, app.style.id, app.arg].filter(Boolean).join('-')}`, how = step({ hash: h, now: location.hash, opened, embed: q.has('embed') }) || (!history.state && 'replace'); if (how) try { history[`${how}State`]({ way: way(app.trail) }, '', location.search + h); } catch {} /* a sandbox can refuse it */ if (page) page.opened = false; const p = pageOf(app.scene.id, app.arg); $('text').href = p || 'contents/'; $('text').textContent = p ? 'This page as text' : 'All pages as text'; }
+function route() { const { page } = app, opened = page?.opened, h = `#${[app.scene.id, app.style.id, app.arg].filter(Boolean).join('-')}`, how = step({ hash: h, now: location.hash, opened, embed: q.has('embed') }) || (!history.state && 'replace'); if (how) try { history[`${how}State`]({ way: way(app.trail) }, '', location.search + h); } catch {} /* a sandbox can refuse it */ if (page) page.opened = false; const p = pageOf(app.scene.id, app.arg); $('text').href = p || 'contents/'; $('text').textContent = p ? 'This page as text' : 'All pages as text'; $('mistake').href = mistake(location.origin + location.pathname.replace(/index\.html$/, ''), { scene: app.scene.id, style: app.style.id, arg: app.arg }); }
 function setStyle(id) {
   const s = styles.find(x => x.id === id) || styled('manual') || styles[0]; for (const k of Object.keys(app.style?.css || {})) root.style.removeProperty('--' + k); app.style = s; for (const [k, v] of Object.entries(s.css)) root.style.setProperty('--' + k, v); root.style.setProperty('--letters', s.letters || s.css.ink);
   root.style.colorScheme = s.scheme; root.dataset.style = s.id; eng.setStyle(s); press($('styles'), s.id); calls.replan(); if (app.scene) route();
@@ -111,7 +111,7 @@ calls.list = () => $('key').replaceChildren(...calls.items.filter(i => i.n != nu
 /** Names in the list of a narrow screen are pale when their number is not on the picture. */
 calls.placed = on => { const li = $('key').children; let k = 0; calls.items.forEach((i, n) => { if (i.n != null && i.text) li[k++]?.classList.toggle('gone', !on[n]); }); };
 /** Credits of the data in this scene. Some licences need them on the page. */
-function sources(list = []) { const link = (text, url) => { const u = document.createElement(/^https:/.test(url || '') ? 'a' : 'span'); if (u.href !== undefined) u.href = url; u.textContent = text; return u; }; $('sources').hidden = !list.length; $('credits').replaceChildren(...list.map(c => { const li = document.createElement('li'); li.append(...[c.what && `${c.what}: `, link(c.text.replace(/\.$/, ''), c.url), c.licence && ', ', c.licence && link(c.licence, c.licenceUrl)].filter(Boolean)); return li; })); }
+function sources(list = []) { const link = (text, url) => { const u = document.createElement(/^https:/.test(url || '') ? 'a' : 'span'); if (u.href !== undefined) u.href = url; u.textContent = text; return u; }; $('sources').hidden = false; /* also without credits: it has the text pages and the link for a mistake */ $('credits').replaceChildren(...list.map(c => { const li = document.createElement('li'); li.append(...[c.what && `${c.what}: `, link(c.text.replace(/\.$/, ''), c.url), c.licence && ', ', c.licence && link(c.licence, c.licenceUrl)].filter(Boolean)); return li; })); }
 function explode(t) { app.explode = t; if (!app.content?.explode) return; app.content.explode(t); eng.touch(); clearTimeout(explode.t); explode.t = setTimeout(() => calls.replan(), 160); }
 
 const tag = text => `<span class="tag" aria-hidden="true">${text}</span>`; $('scenes').innerHTML = tag('Scene') + scenes.filter(s => !s.within).map(s => `<button data-id="${s.id}">${s.name}</button>`).join(''); $('styles').innerHTML = tag('Style') + styles.map(s => `<button data-id="${s.id}" title="${s.note}">${s.name}</button>`).join('');
