@@ -1,5 +1,5 @@
 // Kubernetes objects to the text of a diagram. It reads names, selectors and addresses. It never reads the values of a Secret, and no value of a setting gets into the text.
-const YAML = 'https://cdn.jsdelivr.net/npm/js-yaml@5.6.1/dist/browser/js-yaml.esm.min.mjs', MOST = 120; // MOST: more boxes than this make a drawing that nobody can read
+const YAML = 'https://cdn.jsdelivr.net/npm/js-yaml@5.6.2/dist/browser/js-yaml.esm.min.mjs', MOST = 120; // MOST: more boxes than this make a drawing that nobody can read
 /** Does a text look like Kubernetes files, and not like Mermaid? */
 export const isKube = text => /^\s*"?apiVersion"?\s*:/m.test(text) && /^\s*"?kind"?\s*:/m.test(text);
 /** The objects of some files: [{ name, text }]. An error names the file and the line. */
