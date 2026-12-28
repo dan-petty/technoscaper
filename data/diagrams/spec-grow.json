@@ -1,0 +1,68 @@
+{
+ "id": "spec-grow",
+ "name": "How a protocol grows",
+ "group": "spec",
+ "asOf": "2026-12-28",
+ "what": "New programs talk to old ones that nobody will ever update. This works because the old spec already said what to do with things that it does not know.",
+ "text": [
+  "flowchart LR",
+  "  subgraph new [New program]",
+  "    hello[Greeting with new options]",
+  "    odd[Random unknown value]",
+  "  end",
+  "  subgraph way [On the way]",
+  "    box[Old firewall]",
+  "  end",
+  "  subgraph right [An old program, well made]",
+  "    good[Skips the unknown] --> yes[Connection opens]",
+  "  end",
+  "  subgraph bad [An old program with a fault]",
+  "    fail[Stops at the unknown] --> no[No connection]",
+  "  end",
+  "  subgraph num [The list of numbers]",
+  "    reg[New number] --> hello",
+  "  end",
+  "  odd --> hello",
+  "  hello --> box",
+  "  box --> good",
+  "  box --> fail"
+ ],
+ "draw": {"hello": "mail", "odd": "puzzle", "box": "wall", "good": "gear", "yes": "link", "fail": "warning", "no": "off", "reg": "table"},
+ "notes": {
+  "new": {"text": "A new browser, for example.", "ref": 1},
+  "hello": {"text": "The first message. It holds a list of options, each one with its length, so a reader can skip it.", "ref": 1},
+  "odd": {"text": "A number that means nothing. It is only there to test the other side.", "ref": 2},
+  "way": {"text": "Devices in the middle also read the messages, although the spec has no place for them.", "ref": 1},
+  "box": {"text": "Some of these devices fail when they see a new value.", "ref": 1},
+  "right": {"text": "It was built years ago and still works with the new program.", "ref": 0},
+  "good": {"text": "The spec told it to ignore what it does not know.", "ref": 0},
+  "yes": {"text": "Both use the options that both know.", "ref": 1},
+  "bad": {"text": "Nobody noticed the fault, because nothing new had ever come.", "ref": 2},
+  "fail": {"text": "It takes an unknown value for an error.", "ref": 2},
+  "no": {"text": "The user sees a new browser that \"does not work\".", "ref": 3},
+  "num": {"text": "Anyone who invents an option needs a number for it.", "ref": 4},
+  "reg": {"text": "The record keeper makes sure that no number is given twice.", "ref": 4}
+ },
+ "doors": {"box": "tech:firewall", "hello": "diagram:how-tls", "good": "diagram:spec-agree"},
+ "how": [
+  {"text": "Someone invents a new option and gets a number for it from the central list.", "ref": 4, "on": ["reg", "reg>hello", "hello"]},
+  {"text": "A new program sends the option to all, also to programs that are older than the option.", "ref": 1, "on": ["hello", "hello>box", "box"]},
+  {"text": "The rule in TCP is: ignore without error each option that you do not know. TLS has the same rule for a server.", "ref": 0, "on": ["box>good", "good", "good>yes", "yes"]},
+  {"text": "A program with a fault breaks the connection off. For years, nobody can see this fault.", "ref": 2, "on": ["box>fail", "fail", "fail>no", "no"]},
+  {"text": "So new programs may now send random numbers without a meaning. A faulty program fails at once, while it is still easy to repair.", "ref": 2, "on": ["odd", "odd>hello", "hello"]},
+  {"text": "Being too tolerant also does harm. If all accept a mistake, it becomes a rule that later makers must copy.", "ref": 3, "on": ["good", "fail"]}
+ ],
+ "quirks": [
+  {"text": "The random numbers are called GREASE. The idea: a joint that never moves rusts shut. The numbers keep it moving.", "ref": 2},
+  {"text": "TLS 1.3 says in its version field that it is TLS 1.2. Some devices on the way failed at any other number. The true version is in an option that old devices skip.", "ref": 1}
+ ],
+ "see": ["spec-agree", "spec-choose", "how-tls", "how-tcp"],
+ "tech": ["tls", "tcp-ip", "firewall"],
+ "refs": [
+  {"title": "RFC 9293: Transmission Control Protocol", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc9293", "read": "2026-12-28"},
+  {"title": "RFC 8446: TLS 1.3", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc8446", "read": "2026-12-28"},
+  {"title": "RFC 8701: GREASE for TLS", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc8701", "read": "2026-12-28"},
+  {"title": "RFC 9413: Maintaining Robust Protocols", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc9413", "read": "2026-12-28"},
+  {"title": "RFC 8126: Guidelines for Writing an IANA Considerations Section", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc8126", "read": "2026-12-28"}
+ ]
+}

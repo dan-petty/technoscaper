@@ -1,0 +1,61 @@
+{
+ "id": "spec-path",
+ "name": "How an internet standard is made",
+ "group": "spec",
+ "asOf": "2026-12-28",
+ "what": "Anyone can propose a rule for the internet. The text is discussed in the open and becomes a standard only after independent programs have shown that it works.",
+ "text": [
+  "flowchart LR",
+  "  subgraph idea [The idea]",
+  "    who[An author] --> draft[Internet-Draft]",
+  "  end",
+  "  subgraph talk [The discussion]",
+  "    wg[Working group] <-->|comments| draft",
+  "    code[First programs] -->|show faults| draft",
+  "  end",
+  "  subgraph check [The check]",
+  "    call1[Last call to all] --> board[Steering group]",
+  "  end",
+  "  subgraph done [The standard]",
+  "    rfc[RFC, proposed standard] --> std[Internet standard]",
+  "    many[Two or more makers] -->|prove it| std",
+  "  end",
+  "  draft --> call1",
+  "  board -->|approves| rfc"
+ ],
+ "draw": {"who": "user", "draft": "document", "wg": "users", "code": "code", "call1": "bell", "board": "decision", "rfc": "document", "std": "certificate", "many": "factory"},
+ "notes": {
+  "idea": {"text": "A draft has no official status. Nobody may claim to comply with it.", "ref": 0},
+  "who": {"text": "An engineer of a company, a university, or a private person.", "ref": 0},
+  "draft": {"text": "A public text that can change at any time. Without a new version it disappears after six months.", "ref": 0},
+  "talk": {"text": "The work happens in the open, and anyone can take part.", "ref": 0},
+  "wg": {"text": "It does not vote. It looks for rough consensus: each objection needs an answer, but not everyone has to be happy.", "ref": 1},
+  "code": {"text": "Programs that run count more than designs on paper.", "ref": 1},
+  "check": {"text": "A last look by people who did not write the text.", "ref": 0},
+  "call1": {"text": "An e-mail to all. For at least two weeks, anyone may object.", "ref": 0},
+  "board": {"text": "The IESG checks the quality of the text and decides.", "ref": 0},
+  "done": {"text": "An RFC has a number. A new version of the rule gets a new number.", "ref": 0},
+  "rfc": {"text": "Approved and published. More experience with it can still lead to changes.", "ref": 0},
+  "std": {"text": "The highest level: the rule has proved itself in real use.", "ref": 2},
+  "many": {"text": "At least two independent programs that work together and are in wide use.", "ref": 2}
+ },
+ "doors": {"code": "tech:git", "many": "diagram:spec-test", "rfc": "diagram:spec-agree"},
+ "how": [
+  {"text": "Someone writes down an idea as an Internet-Draft. Everyone can read it at once.", "ref": 0, "on": ["who", "who>draft", "draft"]},
+  {"text": "A working group improves it. The group does not vote. Its members say: \"We believe in rough consensus and running code.\"", "ref": 1, "on": ["wg", "wg>draft", "draft"]},
+  {"text": "Early programs show where the text is unclear or wrong.", "ref": 1, "on": ["code", "code>draft", "draft"]},
+  {"text": "The last call goes to the whole community. After that, the steering group decides.", "ref": 0, "on": ["draft>call1", "call1", "call1>board", "board"]},
+  {"text": "The text comes out as an RFC with a number of its own. It is now a proposed standard.", "ref": 0, "on": ["board>rfc", "rfc"]},
+  {"text": "When at least two independent programs work together in wide use, it can become an Internet standard.", "ref": 2, "on": ["many", "many>std", "rfc>std", "std"]}
+ ],
+ "quirks": [
+  {"text": "In meetings, the working groups sometimes hum. The chair asks who is for a proposal and who is against it, and listens. The hum starts the discussion of the objections; it does not end it.", "ref": 1}
+ ],
+ "see": ["spec-agree", "spec-test", "how-email"],
+ "tech": ["tcp-ip", "smtp-email"],
+ "refs": [
+  {"title": "RFC 2026: The Internet Standards Process", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc2026", "read": "2026-12-28"},
+  {"title": "RFC 7282: On Consensus and Humming in the IETF", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc7282", "read": "2026-12-28"},
+  {"title": "RFC 6410: Reducing the Standards Track to Two Maturity Levels", "publisher": "RFC Editor", "url": "https://www.rfc-editor.org/rfc/rfc6410", "read": "2026-12-28"}
+ ]
+}
