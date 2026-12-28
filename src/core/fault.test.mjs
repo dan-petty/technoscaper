@@ -1,12 +1,13 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import { state, touched, harmed } from './fault.js'; import { model, shape } from '../graph/check.mjs';
-const read = f => JSON.parse(readFileSync(new URL(`../../data/${f}.json`, import.meta.url), 'utf8')), F = read('failures'), words = s => s.trim().split(/\s+/).length;
+const read = f => JSON.parse(readFileSync(new URL(`../../data/${f}.json`, import.meta.url), 'utf8')), words = s => s.trim().split(/\s+/).length;
 const three = [{ on: ['a', 'a>b'] }, { on: ['b>c', 'b'], hit: ['b'], cut: ['b>c'] }, { on: ['c'] }];
 test('the fault goes on until a safeguard stops it', () => {
   assert.deepEqual(state(three, -1), { reached: 0, stop: null, bad: [], cut: [] }); assert.deepEqual(state(three, 2), { reached: 3, stop: null, bad: ['a', 'b', 'c'], cut: ['b>c'] });
   assert.deepEqual(state(three, 0, new Set([1])), { reached: 1, stop: null, bad: ['a'], cut: [] }); assert.deepEqual(state(three, 2, new Set([2, 1])), { reached: 1, stop: 1, bad: ['a'], cut: [] }); assert.equal(state(three, 0, new Set([0])).reached, 0);
 });
 test('a cause touches its boxes and both ends of its arrows', () => { assert.deepEqual(touched(three[1]), ['b', 'c']); assert.deepEqual(harmed(three[0]), ['a']); assert.deepEqual(harmed(three[1]), ['b']); });
-test('each failure is complete', () => {
+for (const id of ['failures', 'security']) test(`each item of ${id} is complete`, () => {
+  const F = read(id); assert.equal(F.id, id);
   assert.equal(new Set(F.items.map(x => x.id)).size, F.items.length); const kinds = new Set(F.kinds.map(k => k.id)), used = new Set(), ref = i => { assert.ok(F.refs[i], `reference ${i}`); used.add(i); };
   const tech = new Set(['basics', 'computing', 'software', 'wired', 'wireless', 'hardware', 'services'].flatMap(f => read(`tech/${f}`).items.map(x => x.id))), diagrams = new Set(read('diagrams/index').diagrams.map(d => d.id)), heads = new Set(read('protocols/headers').items.map(h => h.id)), machine = id => { try { read(`parts/${id}`); return true; } catch { return false; } };
   for (const x of F.items) {

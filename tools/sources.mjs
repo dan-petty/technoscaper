@@ -37,6 +37,7 @@ These records quote single facts, each with a link to its source. No text or tab
 - Backbones over land: ${lines} references, in \`data/backbones.json\`. The lines join the cities that the operators name; no map picture is copied.
 - Network cables, wireless protocols, the radio spectrum and fixes against noise: ${waves} references, in \`data/signals/\`.
 - Famous failures: ${read('failures.json').refs.length} references, in \`data/failures.json\`.
+- Famous security events: ${read('security.json').refs.length} references, in \`data/security.json\`.
 - Protocols, packet headers and addresses: ${rules} references, in \`data/protocols/\`.
 - Heat maps of the globe: ${quoted} references, in \`data/heat/\`. Each number of the maps comes from a data set in the table.
 - Parts of the machines: ${parts} references, in \`data/parts/\`.

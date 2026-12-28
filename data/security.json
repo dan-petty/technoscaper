@@ -1,0 +1,1881 @@
+{
+ "id": "security",
+ "title": "Famous security events",
+ "asOf": "2026-12-28",
+ "kinds": [
+  {
+   "id": "logins",
+   "name": "Weak or stolen logins"
+  },
+  {
+   "id": "people",
+   "name": "Tricked people"
+  },
+  {
+   "id": "supplier",
+   "name": "Through a supplier"
+  },
+  {
+   "id": "holes",
+   "name": "Holes that stayed open"
+  },
+  {
+   "id": "machines",
+   "name": "Attacks on machines"
+  }
+ ],
+ "items": [
+  {
+   "id": "cuckoo",
+   "name": "The Cuckoo's Egg",
+   "date": "1986-08-01",
+   "year": 1986,
+   "when": "1986",
+   "kind": "holes",
+   "what": "A bill for computer time was wrong by 75 cents. An astronomer looked for the reason and found a spy.",
+   "ref": 0,
+   "cost": "Military computers in the United States were open to a hacker, who sold what he found to the KGB.",
+   "text": [
+    "flowchart LR",
+    "  spy[Hacker in Hanover] -->|by modem| net[Tymnet]",
+    "  subgraph lab [Laboratory in Berkeley]",
+    "    lines[Phone lines] --> unix[Unix computer]",
+    "    unix -->|9 seconds| bill[Time accounts]",
+    "    unix --> bait[Invented files]",
+    "  end",
+    "  net --> lines",
+    "  lines -->|each key| print[Teleprinter]",
+    "  unix -->|passwords| bases[Military computers]"
+   ],
+   "draw": {
+    "spy": "computer",
+    "net": "hub",
+    "lines": "phone",
+    "unix": "server",
+    "bill": "document",
+    "bait": "document",
+    "print": "terminal",
+    "bases": "shield"
+   },
+   "chain": [
+    {
+     "name": "A call from far away",
+     "text": "The hacker called the laboratory by modem, through a network for computers. The line came over a satellite from West Germany.",
+     "ref": 0,
+     "on": [
+      "spy>net",
+      "net>lines"
+     ],
+     "hit": [
+      "spy"
+     ]
+    },
+    {
+     "name": "A hole in a mail function",
+     "text": "A mistake in the program GNU Emacs, in the part that moves mail, gave the hacker all rights on the computer.",
+     "ref": 0,
+     "stop": "Each program has only the rights that it needs.",
+     "on": [
+      "lines>unix",
+      "unix"
+     ],
+     "hit": [
+      "unix"
+     ]
+    },
+    {
+     "name": "Passwords from the factory",
+     "text": "From there the hacker tried military computers. On many of them nobody had changed the first password. Some let in a guest without one.",
+     "ref": 0,
+     "stop": "Each first password is changed, and guest accounts are off.",
+     "on": [
+      "unix>bases",
+      "bases"
+     ]
+    },
+    {
+     "name": "75 cents too few",
+     "text": "The accounts showed nine seconds of computer time that nobody paid for. Clifford Stoll wanted to know who it was.",
+     "ref": 0,
+     "on": [
+      "unix>bill",
+      "bill"
+     ],
+     "hit": []
+    },
+    {
+     "name": "Each key on paper",
+     "text": "Stoll put teleprinters on the phone lines. They printed all that the hacker did.",
+     "ref": 0,
+     "on": [
+      "lines>print",
+      "print"
+     ],
+     "hit": []
+    },
+    {
+     "name": "The bait",
+     "text": "Stoll invented a secret project with long, dull files. The hacker stayed on the line to read them, and the West German post office found the telephone.",
+     "ref": 0,
+     "on": [
+      "unix>bait",
+      "bait"
+     ],
+     "hit": []
+    }
+   ],
+   "quirk": {
+    "text": "It is one of the first break-ins into a computer that somebody wrote down, day by day. The bait has a name today: a honeypot.",
+    "ref": 0
+   },
+   "doors": [
+    [
+     "tech:unix",
+     "Read about: Unix"
+    ],
+    [
+     "tech:modem",
+     "Read about: Modem"
+    ],
+    [
+     "assembly:teleprinter",
+     "Take a teleprinter apart"
+    ]
+   ]
+  },
+  {
+   "id": "iloveyou",
+   "name": "ILOVEYOU",
+   "date": "2000-05-04",
+   "year": 2000,
+   "kind": "people",
+   "what": "A mail with a love letter came from somebody that you knew. The letter was a program.",
+   "ref": 1,
+   "cost": "Tens of millions of computers, about 10 percent of those on the internet, and damage of about 10 billion US dollars.",
+   "text": [
+    "flowchart LR",
+    "  friend[A friend's computer] -->|ILOVEYOU| inbox",
+    "  subgraph pc [Your computer]",
+    "    inbox[Mail program] --> letter[Love letter]",
+    "    letter -->|a click| script[Script program]",
+    "    script --> files[Pictures and music]",
+    "    script --> book[Address book]",
+    "  end",
+    "  book -->|a copy to each| all[All your contacts]",
+    "  all --> post[Mail servers]"
+   ],
+   "draw": {
+    "friend": "computer",
+    "inbox": "mail",
+    "letter": "document",
+    "script": "gear",
+    "files": "drive",
+    "book": "catalog",
+    "all": "users",
+    "post": "server"
+   },
+   "chain": [
+    {
+     "name": "A mail from a friend",
+     "text": "The subject was ILOVEYOU. The mail came from a person in your own circle, so it looked safe.",
+     "ref": 1,
+     "on": [
+      "friend",
+      "friend>inbox",
+      "inbox"
+     ],
+     "hit": [
+      "friend"
+     ]
+    },
+    {
+     "name": "Half of a name",
+     "text": "The file was called LOVE-LETTER-FOR-YOU.TXT.vbs. Windows did not show the last part, so a program looked like a text.",
+     "ref": 1,
+     "stop": "The computer always shows the whole name of a file.",
+     "on": [
+      "inbox>letter",
+      "letter"
+     ]
+    },
+    {
+     "name": "One click",
+     "text": "The click started the program. It had the same rights as the person who clicked.",
+     "ref": 1,
+     "stop": "A program that comes by mail does not start with a click.",
+     "on": [
+      "letter>script",
+      "script"
+     ]
+    },
+    {
+     "name": "Files are lost",
+     "text": "The program wrote itself over pictures, scripts and other files on all connected drives.",
+     "ref": 1,
+     "stop": "A copy of the files is kept in a place that the computer cannot change.",
+     "on": [
+      "script>files",
+      "files"
+     ]
+    },
+    {
+     "name": "A letter to everybody",
+     "text": "It sent the same mail to each address in the address book.",
+     "ref": 1,
+     "stop": "A program must ask before it reads the addresses or sends mail.",
+     "on": [
+      "script>book",
+      "book",
+      "book>all",
+      "all"
+     ]
+    },
+    {
+     "name": "Mail stops",
+     "text": "The mail ran around the world with the start of the working day: Hong Kong, Europe, the United States. Companies had to switch off their mail systems.",
+     "ref": 1,
+     "on": [
+      "all>post",
+      "post"
+     ]
+    }
+   ],
+   "after": {
+    "text": "The author was a former student in the Philippines who wanted free access to the internet. The country had no law against it, so all charges were dropped. A law followed.",
+    "ref": 1
+   },
+   "doors": [
+    [
+     "tech:smtp-email",
+     "Read about: E-mail"
+    ],
+    [
+     "diagram:how-email",
+     "See how e-mail works"
+    ]
+   ]
+  },
+  {
+   "id": "stuxnet",
+   "name": "Stuxnet",
+   "date": "2010-06-15",
+   "year": 2010,
+   "when": "Found in June 2010",
+   "kind": "machines",
+   "what": "A program crossed into a plant that was not on the internet. It broke machines, and the screens said that all was well.",
+   "ref": 2,
+   "cost": "One institute estimates that up to 1,000 centrifuges broke, about 10 percent of the plant.",
+   "text": [
+    "flowchart LR",
+    "  stick[USB drive] -->|carried in| pc",
+    "  subgraph plant [Plant without internet]",
+    "    pc[Windows computers] --> eng[Step7 software]",
+    "    plc[Machine controller] --> spin[Centrifuges]",
+    "  end",
+    "  eng -->|changed program| plc",
+    "  plc -.->|old, good values| screen[Operator screen]",
+    "  pc -->|by accident| world[Computers outside]"
+   ],
+   "draw": {
+    "stick": "drive",
+    "pc": "computer",
+    "eng": "code",
+    "plc": "controller",
+    "spin": "gear",
+    "screen": "gauge",
+    "world": "globe"
+   },
+   "chain": [
+    {
+     "name": "Over the gap",
+     "text": "The plant had no connection to the internet. The program came in on a USB drive.",
+     "ref": 2,
+     "stop": "No drive from outside goes into a computer of the plant.",
+     "on": [
+      "stick",
+      "stick>pc"
+     ]
+    },
+    {
+     "name": "Four unknown holes",
+     "text": "It used four mistakes in Windows that nobody had repaired yet, and went from computer to computer.",
+     "ref": 2,
+     "stop": "A computer in the plant starts only the programs on a list.",
+     "on": [
+      "pc"
+     ]
+    },
+    {
+     "name": "It looks for one thing",
+     "text": "It looked for the Siemens program that sets up machine controllers. On all other computers it went to sleep.",
+     "ref": 2,
+     "on": [
+      "pc>eng",
+      "eng"
+     ]
+    },
+    {
+     "name": "The controller is changed",
+     "text": "It changed the program in the controller, and the controller gave the machines unexpected orders.",
+     "ref": 2,
+     "stop": "The controller takes a new program only when a person turns a key at the machine.",
+     "on": [
+      "eng>plc",
+      "plc"
+     ]
+    },
+    {
+     "name": "The screens show a recording",
+     "text": "The operators saw a loop of normal values while centrifuges broke.",
+     "ref": 2,
+     "stop": "A second instrument measures the machines and does not ask the controller.",
+     "on": [
+      "plc>screen",
+      "screen",
+      "plc>spin",
+      "spin"
+     ]
+    },
+    {
+     "name": "It gets out",
+     "text": "The program spread farther than planned, perhaps with the computer of an engineer. A company in Belarus found it in June 2010.",
+     "ref": 2,
+     "on": [
+      "pc>world",
+      "world"
+     ]
+    }
+   ],
+   "quirk": {
+    "text": "It is the first known malware that spies on industrial machines and changes them. No country has said that it made it.",
+    "ref": 2
+   },
+   "doors": [
+    [
+     "tech:microprocessor",
+     "Read about: Microprocessor"
+    ]
+   ]
+  },
+  {
+   "id": "diginotar",
+   "name": "DigiNotar",
+   "date": "2011-07-10",
+   "year": 2011,
+   "kind": "supplier",
+   "what": "One small company could say who is who on the internet. Somebody broke in and made a false Google.",
+   "ref": 3,
+   "cost": "About 300,000 people in Iran were the main target. The company was bankrupt two months later.",
+   "text": [
+    "flowchart LR",
+    "  subgraph ca [DigiNotar]",
+    "    door[Company network] --> sign[Signing computer]",
+    "  end",
+    "  subgraph iran [In Iran]",
+    "    user[Gmail user] --> spy[Listener]",
+    "  end",
+    "  sign -->|false certificate| spy",
+    "  spy --> google[Google]",
+    "  spy -->|wrong key| chrome[Chrome browser]",
+    "  sign -.->|says nothing| makers[Browser makers]",
+    "  sign --> gov[Dutch public services]"
+   ],
+   "draw": {
+    "door": "building",
+    "sign": "certificate",
+    "user": "user",
+    "spy": "headset",
+    "google": "globe",
+    "chrome": "browser",
+    "makers": "code",
+    "gov": "bank"
+   },
+   "chain": [
+    {
+     "name": "Into the company",
+     "text": "In June 2011 somebody got into the network of a company that makes certificates, the identity cards of websites.",
+     "ref": 3,
+     "stop": "The computer that signs has no connection to the office.",
+     "on": [
+      "door",
+      "door>sign"
+     ]
+    },
+    {
+     "name": "False identity cards",
+     "text": "The intruder made at least 531 certificates, also one for all addresses of Google. Each browser believed them.",
+     "ref": 3,
+     "stop": "A person must approve each certificate for a famous name.",
+     "on": [
+      "sign"
+     ]
+    },
+    {
+     "name": "The company says nothing",
+     "text": "DigiNotar found the break-in on July 19. It told nobody outside.",
+     "ref": 3,
+     "stop": "The browser makers hear about it on the same day.",
+     "on": [
+      "sign>makers",
+      "makers"
+     ],
+     "hit": []
+    },
+    {
+     "name": "Somebody listens",
+     "text": "With the false certificate, a listener could stand between Gmail and its users in Iran, and the browser still showed a safe connection.",
+     "ref": 3,
+     "on": [
+      "sign>spy",
+      "user",
+      "user>spy",
+      "spy>google",
+      "google"
+     ],
+     "hit": [
+      "spy",
+      "user"
+     ]
+    },
+    {
+     "name": "Chrome notices",
+     "text": "Chrome had a fixed list of the real keys of Google. So it could see the false certificate, which became public on August 28.",
+     "ref": 3,
+     "on": [
+      "spy>chrome",
+      "chrome"
+     ],
+     "hit": []
+    },
+    {
+     "name": "The trust ends",
+     "text": "All browsers took DigiNotar off their lists. Dutch public services that used its certificates were then hard to reach.",
+     "ref": 3,
+     "on": [
+      "sign>gov",
+      "gov"
+     ]
+    }
+   ],
+   "doors": [
+    [
+     "tech:tls",
+     "Read about: TLS"
+    ],
+    [
+     "diagram:how-tls",
+     "See how TLS works"
+    ]
+   ]
+  },
+  {
+   "id": "target",
+   "name": "The Target breach",
+   "date": "2013-11-27",
+   "year": 2013,
+   "kind": "supplier",
+   "what": "The attackers came in with the login of a company for heating and cooling. They left with the cards of the customers.",
+   "ref": 5,
+   "cost": "Up to 40 million payment cards, and the contact data of up to 70 million people.",
+   "text": [
+    "flowchart LR",
+    "  cool[Heating company] -->|its login| portal",
+    "  subgraph shop [Target]",
+    "    portal[Supplier portal] --> inner[Inner network]",
+    "    inner --> tills[Cash registers]",
+    "    tills --> heap[Collected cards]",
+    "  end",
+    "  inner -.->|alarm| watch[Alarm system]",
+    "  watch -.->|not answered| team[Security team]",
+    "  heap --> thief[Attackers]"
+   ],
+   "draw": {
+    "cool": "truck",
+    "portal": "gateway",
+    "inner": "switch",
+    "tills": "card",
+    "heap": "database",
+    "watch": "bell",
+    "team": "users",
+    "thief": "computer"
+   },
+   "chain": [
+    {
+     "name": "The login of a supplier",
+     "text": "The attackers stole the login of a small company for heating and cooling. It used the login for bills and contracts.",
+     "ref": 4,
+     "stop": "A supplier needs a second proof to log in, such as a code or a key.",
+     "on": [
+      "cool",
+      "cool>portal"
+     ]
+    },
+    {
+     "name": "From the bills to the shops",
+     "text": "The way from the portal for suppliers to the inner network was open.",
+     "ref": 4,
+     "stop": "The portal for bills has no way to the cash registers.",
+     "on": [
+      "portal",
+      "portal>inner",
+      "inner"
+     ]
+    },
+    {
+     "name": "Into the cash registers",
+     "text": "A program on the cash registers copied each card that a customer used, from November 27 to December 15.",
+     "ref": 5,
+     "stop": "The card reader encrypts the number before the cash register sees it.",
+     "on": [
+      "inner>tills",
+      "tills"
+     ]
+    },
+    {
+     "name": "The alarm rings",
+     "text": "The alarm system reported the malware. The team did not react, and the function that deletes malware by itself was off.",
+     "ref": 4,
+     "stop": "A person must answer each urgent alarm, or the system acts by itself.",
+     "on": [
+      "inner>watch",
+      "watch",
+      "watch>team",
+      "team"
+     ],
+     "hit": [
+      "team"
+     ]
+    },
+    {
+     "name": "The cards leave",
+     "text": "The attackers collected the cards inside and sent them out. Target confirmed it on December 19.",
+     "ref": 5,
+     "on": [
+      "tills>heap",
+      "heap",
+      "heap>thief",
+      "thief"
+     ]
+    }
+   ],
+   "after": {
+    "text": "The head of computer systems left in March 2014, and the head of the company in May.",
+    "ref": 5
+   },
+   "doors": [
+    [
+     "tech:firewall",
+     "Read about: Firewall"
+    ]
+   ]
+  },
+  {
+   "id": "ukraine",
+   "name": "Lights out in Ukraine",
+   "date": "2015-12-23",
+   "year": 2015,
+   "kind": "machines",
+   "what": "People far away moved the switches of three power companies.",
+   "ref": 7,
+   "cost": "About 225,000 customers had no power for 1 to 6 hours.",
+   "text": [
+    "flowchart LR",
+    "  far[Attackers] -->|mail| office",
+    "  subgraph firm [Power company]",
+    "    office[Office computers] -->|logins| vpn[Remote access]",
+    "    control[Control computers] --> ups[Backup power]",
+    "  end",
+    "  vpn --> control",
+    "  control -->|off| sub[Substations]",
+    "  sub --> homes[Homes]",
+    "  homes --> calls[Call center]",
+    "  far -->|false calls| calls"
+   ],
+   "draw": {
+    "far": "computer",
+    "office": "computer",
+    "vpn": "key",
+    "control": "controller",
+    "ups": "plug",
+    "sub": "pylon",
+    "homes": "building",
+    "calls": "headset"
+   },
+   "chain": [
+    {
+     "name": "A mail with a file",
+     "text": "Mails with infected files brought malware into the companies. The investigators could not prove that the attack began there.",
+     "ref": 6,
+     "stop": "A file from a mail cannot start a program.",
+     "on": [
+      "far",
+      "far>office",
+      "office"
+     ]
+    },
+    {
+     "name": "Real logins",
+     "text": "The attackers came in through the remote access of the companies, and they had real logins.",
+     "ref": 6,
+     "stop": "Remote access asks for a second proof.",
+     "on": [
+      "office>vpn",
+      "vpn"
+     ]
+    },
+    {
+     "name": "Hands from far away",
+     "text": "People from outside opened the switches of the substations, at three companies within 30 minutes.",
+     "ref": 6,
+     "stop": "From outside, a person can look but not switch.",
+     "on": [
+      "vpn>control",
+      "control",
+      "control>sub",
+      "sub"
+     ]
+    },
+    {
+     "name": "The repair gets harder",
+     "text": "They erased computers, broke devices in the substations and planned a power cut for the servers.",
+     "ref": 6,
+     "stop": "The backup power has no remote control.",
+     "on": [
+      "control>ups",
+      "ups"
+     ]
+    },
+    {
+     "name": "Nobody can call",
+     "text": "A flood of calls filled the call center, so that customers heard nothing.",
+     "ref": 7,
+     "on": [
+      "far>calls",
+      "calls",
+      "homes>calls"
+     ]
+    },
+    {
+     "name": "Dark",
+     "text": "About 30 substations were off at one company.",
+     "ref": 7,
+     "on": [
+      "sub>homes",
+      "homes"
+     ]
+    }
+   ],
+   "quirk": {
+    "text": "It is the first successful attack on a power grid that was made public. It is attributed to a Russian group.",
+    "ref": 7
+   },
+   "doors": [
+    [
+     "assembly:transformer",
+     "Take a transformer apart"
+    ]
+   ]
+  },
+  {
+   "id": "swift",
+   "name": "Bangladesh Bank",
+   "date": "2016-02-04",
+   "year": 2016,
+   "kind": "logins",
+   "what": "Somebody sent 35 payment orders in the name of a central bank. A spelling mistake helped to stop them.",
+   "ref": 8,
+   "cost": "81 million US dollars went to the Philippines. About 15 million came back.",
+   "text": [
+    "flowchart LR",
+    "  subgraph bank [Bangladesh Bank]",
+    "    pc[Bank computers] --> term[SWIFT connection]",
+    "    stopit[Message: stop]",
+    "  end",
+    "  term -->|35 orders| fed[New York Fed]",
+    "  fed -->|20 million| route[Deutsche Bank]",
+    "  route -.->|held back| lanka[Sri Lanka]",
+    "  fed -->|81 million| manila[Bank in Manila]",
+    "  stopit -->|a day late| manila",
+    "  manila --> casino[Casinos]"
+   ],
+   "draw": {
+    "pc": "computer",
+    "term": "gateway",
+    "stopit": "mail",
+    "fed": "bank",
+    "route": "bank",
+    "lanka": "bank",
+    "manila": "bank",
+    "casino": "toggle"
+   },
+   "chain": [
+    {
+     "name": "Inside the bank",
+     "text": "The attackers got into the computers of the central bank. The police also looked at the possible help of employees.",
+     "ref": 8,
+     "stop": "The computers for payments stand alone, with their own logins.",
+     "on": [
+      "pc"
+     ]
+    },
+    {
+     "name": "35 orders on a weekend",
+     "text": "They sent real messages in the network of the banks, for almost 1 billion US dollars. The offices in Bangladesh were closed.",
+     "ref": 8,
+     "stop": "A second person confirms each large payment in another way.",
+     "on": [
+      "pc>term",
+      "term",
+      "term>fed"
+     ]
+    },
+    {
+     "name": "Thirty are held back",
+     "text": "The bank in New York stopped 30 of the orders for a check. Five went through.",
+     "ref": 8,
+     "on": [
+      "fed"
+     ],
+     "hit": []
+    },
+    {
+     "name": "A spelling mistake",
+     "text": "One order for 20 million was for a Foundation, but the word was spelled wrong. Deutsche Bank asked, and the payment stopped.",
+     "ref": 8,
+     "on": [
+      "fed>route",
+      "route",
+      "route>lanka",
+      "lanka"
+     ],
+     "hit": []
+    },
+    {
+     "name": "A holiday",
+     "text": "The message to stop arrived on Chinese New Year. The bank in Manila got it a day later, after most of the money was gone.",
+     "ref": 8,
+     "stop": "A person on duty can hold a payment, also on a holiday.",
+     "on": [
+      "stopit",
+      "stopit>manila",
+      "fed>manila",
+      "manila"
+     ],
+     "hit": [
+      "manila"
+     ]
+    },
+    {
+     "name": "Into the casinos",
+     "text": "The money went through four personal accounts into casinos. Some of it went on to Hong Kong.",
+     "ref": 8,
+     "on": [
+      "manila>casino",
+      "casino"
+     ]
+    }
+   ],
+   "doors": [
+    [
+     "tech:message-switching",
+     "Read about: Message switching"
+    ]
+   ]
+  },
+  {
+   "id": "mirai",
+   "name": "Mirai",
+   "date": "2016-10-21",
+   "year": 2016,
+   "kind": "logins",
+   "what": "Cameras and home routers still had the password from the factory. Together they took famous websites away.",
+   "ref": 9,
+   "cost": "Twitter, GitHub, Netflix, Reddit, Airbnb and many more could not be reached.",
+   "text": [
+    "flowchart LR",
+    "  boss[Command server] -->|one order| cams",
+    "  boss --> boxes",
+    "  subgraph homes [In many homes]",
+    "    cams[Cameras]",
+    "    boxes[Home routers]",
+    "  end",
+    "  cams -->|flood| dyn[Name servers of Dyn]",
+    "  boxes -->|flood| dyn",
+    "  people[Visitors] -->|where is it?| dyn",
+    "  dyn -.->|no answer| sites[Famous websites]"
+   ],
+   "draw": {
+    "boss": "server",
+    "cams": "camera",
+    "boxes": "router",
+    "dyn": "dns",
+    "people": "users",
+    "sites": "browser"
+   },
+   "chain": [
+    {
+     "name": "Factory passwords",
+     "text": "The program Mirai has a list of more than 60 usual names and passwords from factories. Many devices let it in.",
+     "ref": 9,
+     "stop": "Each device leaves the factory with its own password.",
+     "on": [
+      "cams",
+      "boxes"
+     ]
+    },
+    {
+     "name": "The owner sees nothing",
+     "text": "The camera goes on as usual, only slower at times. After a restart it is clean, but without a new password Mirai is back in minutes.",
+     "ref": 9,
+     "stop": "The owner gets a message: change the password now.",
+     "on": [
+      "cams"
+     ]
+    },
+    {
+     "name": "One order for all",
+     "text": "The devices ask one server what to do. On October 21 the order was: send requests to Dyn.",
+     "ref": 9,
+     "stop": "A home router lets a camera talk only to the servers that it needs.",
+     "on": [
+      "boss",
+      "boss>cams",
+      "boss>boxes"
+     ]
+    },
+    {
+     "name": "Too many questions",
+     "text": "Dyn answers the question where a website is. So many devices asked that nobody else got an answer.",
+     "ref": 9,
+     "stop": "Each website has name servers at two companies.",
+     "on": [
+      "cams>dyn",
+      "boxes>dyn",
+      "dyn"
+     ]
+    },
+    {
+     "name": "The names are gone",
+     "text": "Without its address, a browser cannot find a website.",
+     "ref": 9,
+     "on": [
+      "people",
+      "people>dyn",
+      "dyn>sites",
+      "sites"
+     ]
+    }
+   ],
+   "after": {
+    "text": "The authors first used Mirai against servers of the game Minecraft. They published the program, and others still make new versions of it.",
+    "ref": 9
+   },
+   "doors": [
+    [
+     "tech:dns",
+     "Read about: DNS"
+    ],
+    [
+     "diagram:how-dns",
+     "See how DNS works"
+    ]
+   ]
+  },
+  {
+   "id": "wannacry",
+   "name": "WannaCry",
+   "date": "2017-05-12",
+   "year": 2017,
+   "kind": "holes",
+   "what": "The repair was there for two months, but many computers did not have it. Then a program came that needed no click.",
+   "ref": 10,
+   "cost": "More than 300,000 computers in 150 countries.",
+   "text": [
+    "flowchart LR",
+    "  nsa[Secret tool] -->|stolen| leak[Published]",
+    "  leak --> worm[Worm]",
+    "  subgraph net [A network]",
+    "    pc[Computer] --> files[Locked files]",
+    "    pc -->|by itself| more[More computers]",
+    "  end",
+    "  worm --> pc",
+    "  fix[Repair of March] -.->|not installed| pc",
+    "  worm -->|does it exist?| name[Strange web address]"
+   ],
+   "draw": {
+    "nsa": "safe",
+    "leak": "globe",
+    "worm": "loop",
+    "pc": "computer",
+    "files": "lock",
+    "more": "computer",
+    "fix": "wrench",
+    "name": "toggle"
+   },
+   "chain": [
+    {
+     "name": "A hole stays a secret",
+     "text": "The American agency NSA knew a mistake in Windows. It made a tool from it and did not tell Microsoft.",
+     "ref": 10,
+     "stop": "Who finds a hole tells the maker.",
+     "on": [
+      "nsa"
+     ],
+     "hit": [
+      "nsa"
+     ]
+    },
+    {
+     "name": "The tool gets out",
+     "text": "A group stole the tool and published it a month before the attack.",
+     "ref": 10,
+     "on": [
+      "nsa>leak",
+      "leak"
+     ]
+    },
+    {
+     "name": "The repair waits",
+     "text": "Microsoft had a repair on March 14. Many organizations had not installed it in May.",
+     "ref": 10,
+     "stop": "Urgent repairs are on all computers within days.",
+     "on": [
+      "fix",
+      "fix>pc"
+     ],
+     "hit": [
+      "pc"
+     ]
+    },
+    {
+     "name": "No click needed",
+     "text": "The worm looked for computers with the hole and went in through the function that shares files.",
+     "ref": 10,
+     "stop": "The file function of a computer cannot be reached from the internet.",
+     "on": [
+      "leak>worm",
+      "worm",
+      "worm>pc"
+     ]
+    },
+    {
+     "name": "Locked, and on to the next",
+     "text": "It locked the files, asked for about 300 US dollars in bitcoin and looked for the next computer.",
+     "ref": 10,
+     "stop": "Computers that share no files cannot reach each other.",
+     "on": [
+      "pc>files",
+      "files",
+      "pc>more",
+      "more"
+     ]
+    },
+    {
+     "name": "The off switch",
+     "text": "The worm first asked for a strange web address and stopped if it existed. Marcus Hutchins registered the name, and the worm stood still.",
+     "ref": 10,
+     "on": [
+      "worm>name",
+      "name"
+     ],
+     "hit": []
+    }
+   ],
+   "quirk": {
+    "text": "Many people blamed the old Windows XP. A count by Kaspersky found Windows 7 on 98 percent of the affected computers.",
+    "ref": 10
+   },
+   "doors": [
+    [
+     "tech:dns",
+     "Read about: DNS"
+    ]
+   ]
+  },
+  {
+   "id": "equifax",
+   "name": "Equifax",
+   "date": "2017-05-12",
+   "year": 2017,
+   "kind": "holes",
+   "what": "A company that collects data about the debts of people missed one repair.",
+   "ref": 12,
+   "cost": "Private data of 147.9 million Americans and 15.2 million British people.",
+   "text": [
+    "flowchart LR",
+    "  fix[Repair of March 7] -.->|not installed| web",
+    "  far[Attackers] --> web",
+    "  subgraph firm [Equifax]",
+    "    web[Website for complaints] --> pass[Stored logins]",
+    "    pass --> data[(Credit data)]",
+    "    data -->|small pieces| look[Traffic inspection]",
+    "  end",
+    "  old[Expired certificate] -.->|makes it blind| look",
+    "  look --> out[Outside]"
+   ],
+   "draw": {
+    "fix": "wrench",
+    "far": "computer",
+    "web": "browser",
+    "pass": "key",
+    "data": "database",
+    "look": "lens",
+    "old": "certificate",
+    "out": "globe"
+   },
+   "chain": [
+    {
+     "name": "One repair is missed",
+     "text": "A repair for the program Struts came on March 7. The company had no full list of its programs, and nobody checked.",
+     "ref": 12,
+     "stop": "A full list of all programs shows where a repair is missing.",
+     "on": [
+      "fix",
+      "fix>web"
+     ],
+     "hit": []
+    },
+    {
+     "name": "In through the website",
+     "text": "On May 12 attackers used the hole on the website for complaints.",
+     "ref": 12,
+     "on": [
+      "far",
+      "far>web",
+      "web"
+     ],
+     "hit": [
+      "web"
+     ]
+    },
+    {
+     "name": "Logins inside",
+     "text": "They found logins of employees there, and could then look like employees.",
+     "ref": 12,
+     "stop": "Logins are never stored in plain text, and a second proof is needed.",
+     "on": [
+      "web>pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "9,000 questions",
+     "text": "They put more than 9,000 questions to the databases. The network had few walls inside.",
+     "ref": 12,
+     "stop": "A website for complaints can reach only the data of complaints.",
+     "on": [
+      "pass>data",
+      "data"
+     ]
+    },
+    {
+     "name": "The guard is blind",
+     "text": "A device should read the traffic that goes out. Its certificate had expired months before, so it could not.",
+     "ref": 12,
+     "stop": "An alarm comes a month before a certificate expires.",
+     "on": [
+      "old",
+      "old>look",
+      "data>look",
+      "look"
+     ],
+     "hit": [
+      "look"
+     ]
+    },
+    {
+     "name": "76 days",
+     "text": "On July 29 the team installed a new certificate. The device saw the theft at once.",
+     "ref": 12,
+     "on": [
+      "look>out",
+      "out"
+     ]
+    }
+   ],
+   "after": {
+    "text": "Equifax agreed in 2019 to pay at least 575 million US dollars: 300 to the people, 175 to the states and 100 to a federal office.",
+    "ref": 12
+   },
+   "doors": [
+    [
+     "tech:relational-database",
+     "Read about: Relational database"
+    ],
+    [
+     "tech:tls",
+     "Read about: TLS"
+    ]
+   ]
+  },
+  {
+   "id": "notpetya",
+   "name": "NotPetya",
+   "date": "2017-06-27",
+   "year": 2017,
+   "kind": "supplier",
+   "what": "An update of a program for taxes in Ukraine stopped companies all over the world.",
+   "ref": 11,
+   "cost": "More than 10 billion US dollars, says an estimate of the White House.",
+   "text": [
+    "flowchart LR",
+    "  subgraph maker [Maker of M.E.Doc]",
+    "    staff[Staff account] --> upd[Update server]",
+    "  end",
+    "  subgraph firm [A company]",
+    "    tax[Tax program] --> pass[Stored passwords]",
+    "    pass --> all[All computers]",
+    "  end",
+    "  upd -->|update| tax",
+    "  all --> note[Demand for money]",
+    "  all --> ship[Ports and ships]"
+   ],
+   "draw": {
+    "staff": "user",
+    "upd": "server",
+    "tax": "document",
+    "pass": "key",
+    "all": "rack",
+    "note": "warning",
+    "ship": "parcel"
+   },
+   "chain": [
+    {
+     "name": "The maker of the program",
+     "text": "Somebody used the account of an employee. The servers of the maker had no updates since 2013.",
+     "ref": 11,
+     "stop": "The maker keeps its own servers up to date.",
+     "on": [
+      "staff",
+      "staff>upd",
+      "upd"
+     ]
+    },
+    {
+     "name": "The update brings it",
+     "text": "A back door was in the update system for at least six weeks. Companies that did business in Ukraine used the program.",
+     "ref": 11,
+     "stop": "The tax program runs on a computer apart from the others.",
+     "on": [
+      "upd>tax",
+      "tax"
+     ]
+    },
+    {
+     "name": "Passwords from memory",
+     "text": "The malware read passwords from the memory of the computer. It also used the same hole as WannaCry.",
+     "ref": 11,
+     "stop": "The password of a manager is never used on a normal computer.",
+     "on": [
+      "tax>pass",
+      "pass"
+     ]
+    },
+    {
+     "name": "Through the company",
+     "text": "With these passwords it started itself on the other computers of the network.",
+     "ref": 11,
+     "stop": "The network has walls between its parts.",
+     "on": [
+      "pass>all",
+      "all"
+     ]
+    },
+    {
+     "name": "Paying does not help",
+     "text": "The screen asked for 300 US dollars. But the program had no way to unlock the files: it was made to destroy.",
+     "ref": 11,
+     "on": [
+      "all>note",
+      "note"
+     ]
+    },
+    {
+     "name": "Ports stand still",
+     "text": "The shipping company Maersk lost 200 to 300 million US dollars. Merck, DHL, Mondelez and many others were hit too.",
+     "ref": 11,
+     "on": [
+      "all>ship",
+      "ship"
+     ]
+    }
+   ],
+   "after": {
+    "text": "Insurers did not want to pay, because they called it an act of war. A court in New Jersey ruled against them in the case of Merck.",
+    "ref": 11
+   },
+   "doors": [
+    [
+     "tech:continuous-delivery",
+     "Read about: Continuous delivery"
+    ]
+   ]
+  },
+  {
+   "id": "twitter",
+   "name": "The Twitter accounts",
+   "date": "2020-07-15",
+   "year": 2020,
+   "kind": "people",
+   "what": "Barack Obama, Bill Gates and Apple promised to double your money. A telephone call had opened their accounts.",
+   "ref": 13,
+   "cost": "130 accounts were taken over, and 45 of them sent the false message.",
+   "text": [
+    "flowchart LR",
+    "  far[Caller] -->|I am from Twitter| staff[Employee at home]",
+    "  staff -->|password, code| fake[False login page]",
+    "  subgraph tw [Twitter]",
+    "    real[Real login page] --> tool[Tool for accounts]",
+    "    tool --> stars[130 accounts]",
+    "  end",
+    "  fake -->|seconds later| real",
+    "  stars --> fans[Followers]",
+    "  fans -->|bitcoin| purse[Wallet]",
+    "  guard[Coinbase] -.->|blocks| purse"
+   ],
+   "draw": {
+    "far": "headset",
+    "staff": "user",
+    "fake": "warning",
+    "real": "key",
+    "tool": "toggle",
+    "stars": "badge",
+    "fans": "users",
+    "purse": "card",
+    "guard": "shield"
+   },
+   "chain": [
+    {
+     "name": "A call from the office",
+     "text": "The attackers looked for employees on LinkedIn and called them. They said that they were from Twitter.",
+     "ref": 13,
+     "stop": "The employee hangs up and calls the known number of the office.",
+     "on": [
+      "far",
+      "far>staff",
+      "staff"
+     ]
+    },
+    {
+     "name": "A false page",
+     "text": "The employee typed the password and the code into a copy of the login page. The attackers used both on the real page within seconds.",
+     "ref": 13,
+     "stop": "A hardware key in place of a code: it works only on the real page.",
+     "on": [
+      "staff>fake",
+      "fake",
+      "fake>real",
+      "real"
+     ]
+    },
+    {
+     "name": "One tool for all accounts",
+     "text": "A tool for support could reset each account. As many as 1,500 people could use it.",
+     "ref": 13,
+     "stop": "Few people have the tool, and a second person must agree for each account.",
+     "on": [
+      "real>tool",
+      "tool"
+     ]
+    },
+    {
+     "name": "Send one, get two",
+     "text": "45 accounts sent the same promise: send bitcoin, and get back twice as much.",
+     "ref": 13,
+     "on": [
+      "tool>stars",
+      "stars",
+      "stars>fans"
+     ]
+    },
+    {
+     "name": "Some people pay",
+     "text": "More than 300 payments came in within minutes. The exchange Coinbase blocked the wallet and stopped over 1,000 more.",
+     "ref": 13,
+     "on": [
+      "fans",
+      "fans>purse",
+      "purse",
+      "guard",
+      "guard>purse"
+     ],
+     "hit": [
+      "fans"
+     ]
+    }
+   ],
+   "after": {
+    "text": "Two weeks later three people were charged. Another one got five years in prison in 2023.",
+    "ref": 13
+   },
+   "doors": [
+    [
+     "tech:public-cloud",
+     "Read about: Public cloud"
+    ]
+   ]
+  },
+  {
+   "id": "solarwinds",
+   "name": "SolarWinds",
+   "date": "2020-12-13",
+   "year": 2020,
+   "kind": "supplier",
+   "what": "The attackers did not break into the ministries. They broke into the factory of a program that the ministries used.",
+   "ref": 14,
+   "cost": "Mail and documents of American ministries were open for months, also at the Treasury and at Commerce.",
+   "text": [
+    "flowchart LR",
+    "  far[Attackers] --> build",
+    "  subgraph maker [SolarWinds]",
+    "    code[Clean source code] --> build[Build server]",
+    "    build --> upd[Orion update]",
+    "  end",
+    "  subgraph user [A customer]",
+    "    orion[Orion] --> mail[Mail, documents]",
+    "    orion --> keys[Login certificates]",
+    "  end",
+    "  upd --> orion",
+    "  guard[FireEye] -->|finds it| orion"
+   ],
+   "draw": {
+    "far": "computer",
+    "code": "code",
+    "build": "factory",
+    "upd": "parcel",
+    "orion": "gauge",
+    "mail": "mail",
+    "keys": "certificate",
+    "guard": "lens"
+   },
+   "chain": [
+    {
+     "name": "Into the factory",
+     "text": "The attackers got into the computers that make the program Orion, in September 2019 or before.",
+     "ref": 14,
+     "stop": "Two separate computers build the program, and the results must be equal.",
+     "on": [
+      "far",
+      "far>build",
+      "build"
+     ]
+    },
+    {
+     "name": "The update carries it",
+     "text": "From March 2020 the updates had a hidden part. About 18,000 customers got one from the real maker.",
+     "ref": 14,
+     "on": [
+      "code",
+      "code>build",
+      "build>upd",
+      "upd"
+     ],
+     "hit": [
+      "upd"
+     ]
+    },
+    {
+     "name": "Two weeks of silence",
+     "text": "The hidden part waited 12 to 14 days. Then it called out, and the calls looked like normal traffic of Orion.",
+     "ref": 14,
+     "stop": "A program that watches the network can call only the addresses that it needs.",
+     "on": [
+      "upd>orion",
+      "orion"
+     ]
+    },
+    {
+     "name": "Only where it is worth it",
+     "text": "The attackers used only a few of the open doors. There they read mail and documents.",
+     "ref": 14,
+     "stop": "Orion has no right to read mail.",
+     "on": [
+      "orion>mail",
+      "mail"
+     ]
+    },
+    {
+     "name": "Their own keys",
+     "text": "They looked for the certificates that sign logins. With them they could look like any user, also after Orion was gone.",
+     "ref": 14,
+     "stop": "The key that signs logins stays in a device that does not give it out.",
+     "on": [
+      "orion>keys",
+      "keys"
+     ]
+    },
+    {
+     "name": "A theft leads to it",
+     "text": "In December the security company FireEye looked for the thief of its own tools, and found the hidden part.",
+     "ref": 14,
+     "on": [
+      "guard",
+      "guard>orion"
+     ],
+     "hit": []
+    }
+   ],
+   "quirk": {
+    "text": "The American government names the Russian foreign intelligence service. Orion had 33,000 customers.",
+    "ref": 14
+   },
+   "doors": [
+    [
+     "tech:continuous-delivery",
+     "Read about: Continuous delivery"
+    ],
+    [
+     "diagram:cloud-delivery",
+     "See how software is delivered"
+    ]
+   ]
+  },
+  {
+   "id": "colonial",
+   "name": "Colonial Pipeline",
+   "date": "2021-05-07",
+   "year": 2021,
+   "kind": "logins",
+   "what": "One old password stopped the pipeline that brings almost half of the fuel to the American East Coast.",
+   "ref": 15,
+   "cost": "4.4 million US dollars of ransom, and empty filling stations in several states.",
+   "text": [
+    "flowchart LR",
+    "  old[Leaked password] --> vpn",
+    "  subgraph office [Office network]",
+    "    vpn[Unused VPN account] --> bill[Billing]",
+    "    bill --> copy[100 GB copied]",
+    "  end",
+    "  subgraph line [Pipeline]",
+    "    pumps[Pump control] --> pipe[Pipeline]",
+    "  end",
+    "  bill -.->|stopped to be safe| pumps",
+    "  pipe --> gas[Filling stations]",
+    "  gas --> cars[Panic buying]"
+   ],
+   "draw": {
+    "old": "key",
+    "vpn": "gateway",
+    "bill": "document",
+    "copy": "drive",
+    "pumps": "controller",
+    "pipe": "tank",
+    "gas": "gas",
+    "cars": "car"
+   },
+   "chain": [
+    {
+     "name": "An old password",
+     "text": "A password of an employee was probably in a list of stolen passwords. Its account was not in use any more, but it was open.",
+     "ref": 15,
+     "stop": "An account that nobody uses is closed.",
+     "on": [
+      "old",
+      "old>vpn"
+     ]
+    },
+    {
+     "name": "No second question",
+     "text": "The remote access asked for the password only.",
+     "ref": 15,
+     "stop": "Remote access asks for a second proof.",
+     "on": [
+      "vpn"
+     ]
+    },
+    {
+     "name": "The office is locked",
+     "text": "The attackers copied almost 100 gigabytes and locked the computers for the bills.",
+     "ref": 15,
+     "stop": "Billing can start again from a tested copy within hours.",
+     "on": [
+      "vpn>bill",
+      "bill",
+      "bill>copy",
+      "copy"
+     ]
+    },
+    {
+     "name": "The company stops the pumps",
+     "text": "The pumps still worked. The company switched them off, because it feared more damage. Sources inside say that it also could not write bills.",
+     "ref": 15,
+     "stop": "The pumps are known to be apart from the office, so they can go on.",
+     "on": [
+      "bill>pumps",
+      "pumps",
+      "pumps>pipe",
+      "pipe"
+     ]
+    },
+    {
+     "name": "Empty filling stations",
+     "text": "People bought more than they needed. A week later 87 percent of the stations in Washington, D.C. were empty.",
+     "ref": 15,
+     "on": [
+      "pipe>gas",
+      "gas",
+      "gas>cars",
+      "cars"
+     ]
+    }
+   ],
+   "after": {
+    "text": "The police got back 63.7 of the 75 bitcoins. The tool that the company paid for was so slow that its own copies helped more.",
+    "ref": 15
+   },
+   "doors": [
+    [
+     "tech:configuration-management",
+     "Read about: Configuration management"
+    ]
+   ]
+  },
+  {
+   "id": "change",
+   "name": "Change Healthcare",
+   "date": "2024-02-21",
+   "year": 2024,
+   "kind": "logins",
+   "what": "A company in the background handles payments for American medicine. When it stopped, doctors and pharmacies waited for their money.",
+   "ref": 17,
+   "cost": "The data of about 192.7 million people, says the company. A payment of about 22 million US dollars to the attackers was reported.",
+   "text": [
+    "flowchart LR",
+    "  far[Attackers] -->|a login| portal",
+    "  subgraph firm [Change Healthcare]",
+    "    portal[Remote access] --> inner[Inner servers]",
+    "    inner --> copy[6 TB copied]",
+    "    inner --> claims[Claims, payments]",
+    "  end",
+    "  claims --> pharm[Pharmacies]",
+    "  claims --> docs[Doctors]",
+    "  pharm --> sick[Patients]"
+   ],
+   "draw": {
+    "far": "computer",
+    "portal": "gateway",
+    "inner": "rack",
+    "copy": "drive",
+    "claims": "claim",
+    "pharm": "store",
+    "docs": "building",
+    "sick": "users"
+   },
+   "chain": [
+    {
+     "name": "One door without a second lock",
+     "text": "On February 12 the attackers logged in to a portal for remote access. It asked for no second proof.",
+     "ref": 17,
+     "stop": "Remote access asks for a second proof.",
+     "on": [
+      "far",
+      "far>portal",
+      "portal"
+     ]
+    },
+    {
+     "name": "Nine days inside",
+     "text": "They went from server to server for nine days.",
+     "ref": 17,
+     "stop": "The network has walls between its parts, and an alarm for strange logins.",
+     "on": [
+      "portal>inner",
+      "inner"
+     ]
+    },
+    {
+     "name": "The data goes first",
+     "text": "They copied about 6 terabytes.",
+     "ref": 17,
+     "stop": "An alarm comes when much more data than usual leaves the network.",
+     "on": [
+      "inner>copy",
+      "copy"
+     ]
+    },
+    {
+     "name": "Then the lock",
+     "text": "On February 21 they locked the systems.",
+     "ref": 17,
+     "stop": "The most important service can start again from clean copies.",
+     "on": [
+      "inner>claims",
+      "claims"
+     ]
+    },
+    {
+     "name": "One company for many",
+     "text": "Doctors got no money, and pharmacies could not send claims to the insurers.",
+     "ref": 17,
+     "stop": "Doctors and pharmacies have a second way to send claims.",
+     "on": [
+      "claims>docs",
+      "docs",
+      "claims>pharm",
+      "pharm"
+     ]
+    },
+    {
+     "name": "Patients pay",
+     "text": "Some patients had to pay the full price of their medicine.",
+     "ref": 17,
+     "on": [
+      "pharm>sick",
+      "sick"
+     ]
+    }
+   ],
+   "after": {
+    "text": "After the payment a second group asked for money for the same data.",
+    "ref": 17
+   },
+   "doors": [
+    [
+     "diagram:cloud-recovery",
+     "See how a system recovers"
+    ]
+   ]
+  },
+  {
+   "id": "xz",
+   "name": "The XZ back door",
+   "date": "2024-03-29",
+   "year": 2024,
+   "kind": "supplier",
+   "what": "A helpful stranger worked for two years on a small free program. The goal was a secret door into Linux servers.",
+   "ref": 16,
+   "cost": "Almost none. Only test versions of Linux had it when it was found.",
+   "text": [
+    "flowchart LR",
+    "  jia[Helper Jia Tan] -->|good work| keeper",
+    "  fakes[False accounts] -->|pressure| keeper",
+    "  subgraph xz [XZ Utils]",
+    "    keeper[Maintainer] --> pack[Release files]",
+    "    open[Public code] -.->|not the same| pack",
+    "  end",
+    "  pack --> linux[Linux test versions]",
+    "  linux --> login[SSH login]",
+    "  eye[Andres Freund] -->|why so slow?| login"
+   ],
+   "draw": {
+    "jia": "user",
+    "fakes": "users",
+    "keeper": "user",
+    "open": "branch",
+    "pack": "parcel",
+    "linux": "layers",
+    "login": "lock",
+    "eye": "lens"
+   },
+   "chain": [
+    {
+     "name": "Two years of help",
+     "text": "From 2021 a person with the name Jia Tan sent useful changes to a free program that packs data.",
+     "ref": 16,
+     "on": [
+      "jia",
+      "jia>keeper"
+     ],
+     "hit": [
+      "jia"
+     ]
+    },
+    {
+     "name": "Pressure",
+     "text": "Other accounts, probably false ones, pressed the maintainer to give Jia Tan more rights. In the end it happened.",
+     "ref": 16,
+     "stop": "Companies that use a free program pay for a second trusted maintainer.",
+     "on": [
+      "fakes",
+      "fakes>keeper",
+      "keeper"
+     ]
+    },
+    {
+     "name": "Not in the public code",
+     "text": "The secret part was only in the files of the release, not in the code that everybody can read.",
+     "ref": 16,
+     "stop": "A machine makes the release from the public code, so both are equal.",
+     "on": [
+      "keeper>pack",
+      "open",
+      "open>pack",
+      "pack"
+     ],
+     "hit": [
+      "pack"
+     ]
+    },
+    {
+     "name": "Into Linux",
+     "text": "Test versions of large Linux systems took the new release.",
+     "ref": 16,
+     "stop": "A new release waits some weeks before it goes into a system.",
+     "on": [
+      "pack>linux",
+      "linux"
+     ]
+    },
+    {
+     "name": "A door with one key",
+     "text": "On these systems the login program SSH loads a part of XZ. Who had the secret key could run commands.",
+     "ref": 16,
+     "on": [
+      "linux>login",
+      "login"
+     ]
+    },
+    {
+     "name": "Somebody measures",
+     "text": "The developer Andres Freund saw that logins used too much computer time. He looked for the reason and found the door.",
+     "ref": 16,
+     "on": [
+      "eye",
+      "eye>login"
+     ],
+     "hit": []
+    }
+   ],
+   "quirk": {
+    "text": "It is not known who Jia Tan is. The mail address of the name was found nowhere else.",
+    "ref": 16
+   },
+   "doors": [
+    [
+     "tech:ssh",
+     "Read about: SSH"
+    ],
+    [
+     "tech:git",
+     "Read about: Git"
+    ]
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "title": "The Cuckoo's Egg (book)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_Cuckoo%27s_Egg_(book)",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "ILOVEYOU",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/ILOVEYOU",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Stuxnet",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Stuxnet",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "DigiNotar",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/DigiNotar",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "A \"Kill Chain\" Analysis of the 2013 Target Data Breach",
+   "publisher": "US Senate Commerce Committee",
+   "url": "https://www.commerce.senate.gov/services/files/24d3c229-4f2f-405d-b8db-a3a67f183883",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "2013 Target data breach",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Target_Corporation",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Cyber-Attack Against Ukrainian Critical Infrastructure",
+   "publisher": "CISA",
+   "url": "https://www.cisa.gov/news-events/ics-alerts/ir-alert-h-16-056-01",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "2015 Ukraine power grid hack",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2015_Ukraine_power_grid_hack",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Bangladesh Bank robbery",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bangladesh_Bank_robbery",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Mirai (malware)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mirai_(malware)",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "WannaCry ransomware attack",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/WannaCry_ransomware_attack",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Petya (malware family)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Petya_(malware_family)",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "2017 Equifax data breach",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2017_Equifax_data_breach",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "2020 Twitter account hijacking",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2020_Twitter_account_hijacking",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "2020 United States federal government data breach",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2020_United_States_federal_government_data_breach",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Colonial Pipeline ransomware attack",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Colonial_Pipeline_ransomware_attack",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "XZ Utils backdoor",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/XZ_Utils_backdoor",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Change Healthcare",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Change_Healthcare",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  }
+ ]
+}
