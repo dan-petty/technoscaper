@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync, readdirSync } from 'node:fs';
-import { ABOUT, APART, PARTS, NET, MEDIUM, AGE, ORBIT, KIND, WORDS, INSIDE, box, go, into, machine as inside, says, slug, spot3 } from './doors.js'; import { subject } from './tech.js'; import { catalogue, machineOf } from '../parts/index.js'; import { choose } from '../graph/choose.js';
+import { ABOUT, APART, PARTS, NET, MEDIUM, AGE, ORBIT, KIND, WORDS, INSIDE, box, go, into, machine as inside, kept, says, slug, spot3, step } from './doors.js'; import { subject } from './tech.js'; import { catalogue, machineOf } from '../parts/index.js'; import { choose } from '../graph/choose.js';
 const at = p => new URL(`../../${p}`, import.meta.url), text = p => readFileSync(at(p), 'utf8'), json = p => JSON.parse(text(p));
 const tech = new Set(readdirSync(at('data/tech')).flatMap(f => json(`data/tech/${f}`).items.map(x => x.id))), machine = new Set(catalogue.map(c => c.id)), scene = new Set([...text('src/scenes/index.js').matchAll(/\{ id: '(\w+)', name/g)].map(m => m[1]));
 const leads = (door, from) => { const d = go(door); assert.ok(scene.has(d.scene), `${from}: no scene ${d.scene}`); assert.ok(says(d), `${from}: no words for ${d.scene}`); if (d.scene === 'tech') assert.ok(tech.has(d.arg), `${from}: no technology ${d.arg}`); if (d.scene === 'assembly') assert.ok(machine.has(d.arg.split('-')[0]) && (!d.arg.includes('-') || Object.keys(json(`data/parts/${d.arg.split('-')[0]}.json`).parts).some(n => slug(n) === d.arg.replace(/^\w+-/, ''))), `${from}: no machine ${d.arg}`); };
@@ -42,3 +42,7 @@ test('a part of a machine leads on when its note names a technology', () => {
   assert.ok(n > 80, `${n} parts lead on`); assert.deepEqual(into('harddisk', 'Disk clamp', { tech: 'winchester-disk' }), { scene: 'tech', arg: 'winchester-disk' }); assert.equal(into('rack', 'Frame', {}), undefined);
 });
 test('the place of a part inside its machine is not a point of the drawing', () => { const v = { isVector3: true }, label = { at: () => v }; assert.equal(spot3({ at: [0, 1, 0] }), undefined); assert.equal(spot3({ at: [0, 1, 0], item: label }), v); assert.equal(spot3({ at: v }), v); assert.equal(spot3({}), undefined); });
+test('a page that the visitor opens is a step of the Back button, and nothing else is', () => {
+  const at = { hash: '#b', now: '#a' }; assert.equal(step({ ...at, opened: true }), 'push'); assert.equal(step({ ...at, opened: false }), 'replace'); assert.equal(step({ ...at, opened: true, embed: true }), 'replace'); assert.equal(step({ hash: '#a', now: '#a', opened: true }), null);
+  assert.deepEqual(kept([{ scene: 'world', arg: '', title: 'World', page: { scene: () => {} } }]), [{ scene: 'world', arg: '', title: 'World' }]); // the browser cannot keep a function
+});
