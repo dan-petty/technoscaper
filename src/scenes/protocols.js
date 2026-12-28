@@ -102,11 +102,11 @@ function headers(app, file, lib, first) {
 
 /** Six messages at one scale. Each step of a stair is one protocol: its header is the free part at the left, and all that stands on it is its load. */
 function packets(app, file, lib, first) {
-  const { kit, eng, calls, side, refresh, still, setArg, open } = app, { T, box, at } = kit, head = Object.fromEntries(file.items.map(h => [h.id, h])), root = new T.Group(), L = 8, DEEP = 1.7, STEP = .24, { line, door } = tools(app, lib, file), bytes = n => `${n} ${n === 1 ? 'byte' : 'bytes'}`;
+  const { kit, eng, calls, side, refresh, still, setArg, open } = app, { T, box, at } = kit, head = Object.fromEntries(file.items.map(h => [h.id, h])), root = new T.Group(), L = 8, DEEP = 1.7, STEP = .15, { line, door } = tools(app, lib, file), bytes = n => `${n} ${n === 1 ? 'byte' : 'bytes'}`;
   const sum = p => [...p.parts, p.data, ...p.tail.map(t => [t[0], t[2]])].reduce((n, q) => n + q[1], 0), S = 2 * L / Math.max(...file.packets.map(sum)), rows = [];
   file.packets.forEach((p, i) => {
     const g = new T.Group(), names = []; let a = 0, z = sum(p), left = [...p.tail]; const all = z, X = b => -L + b * S;
-    const put = (from, to, k, look, words, wide, node) => { const w = (to - from) * S; const m = at(box(w - .03, STEP, DEEP - .3 - k * .02, look), X(from) + w / 2, k * STEP, 0); m.userData = { ...m.userData, ...node }; g.add(m); if (words) names.push({ deep: look.accent === 2, lined: look.accent > 1, words, x: X(from) + wide * S / 2, y: (k + 1) * STEP + .01, w: wide * S - .06 }); };
+    const put = (from, to, k, look, words, wide, node) => { const w = (to - from) * S, hide = k < p.parts.length ? STEP : 0; /* the next step stands higher and hides this much of the top behind it */ const m = at(box(w - .03, STEP, DEEP - .3, look), X(from) + w / 2, k * STEP, 0); m.userData = { ...m.userData, ...node }; g.add(m); if (words) names.push({ deep: look.accent === 2, lined: look.accent > 1, words, x: X(from) + (wide * S - hide) / 2, y: (k + 1) * STEP + .01, w: wide * S - hide - .01 }); };
     p.parts.forEach(([id, n], k) => {
       const h = head[id], last = k === p.parts.findIndex(q => q[0] === id) && left.length && left.at(-1)[1] === id ? left.pop() : null, [accent, tone] = { link: [0, .45], network: [1, .55], transport: [2, .6], security: [3, .6], application: [0, .8] }[h.layer], from = a, to = z;
       put(from, to, k, { accent, tone }, h.short, n, { part: { n: i + 1, name: `${h.short}: ${bytes(n)}`, note: `${h.what}${last ? ` At the end: ${last[0]}, ${bytes(last[2])}.` : ''}` }, enter: { scene: 'links', arg: `headers-${id}` } }); a += n; if (last) z -= last[2];
@@ -120,7 +120,7 @@ function packets(app, file, lib, first) {
   return {
     root, title: 'Packets inside packets', caption: 'Six messages at one scale. Each step is one protocol: its header lies free at the left, and all that stands on it is its load. The shapes at the right are seals and checks.', radius: 30, view: l.view, aim: l.aim, tick: l.tick, ...li.ways, credits: credits(file.refs),
     callouts: () => rows.map((r, i) => ({ n: i + 1, text: r.p.name, sub: `${r.all} bytes`, inline: true, listed: true, ...(eng.w > 620 ? { row: 'lanes' } : {}), act: () => {}, at: l.label(r) })),
-    signs: () => rows.flatMap(r => r.names.map(n => { const s = face(kit, n.words, { x: n.x, y: n.y, z: 0, w: n.w, d: DEEP - .45, big: .4 }), p = s.at(); return { ...s, deep: n.deep, lined: n.lined, at: () => p.clone().setZ(p.z + r.g.position.z) }; })),
+    signs: () => rows.flatMap(r => r.names.map(n => { const s = face(kit, n.words, { x: n.x, y: n.y, z: 0, w: n.w, d: DEEP - .45, big: .4 }), p = s.at(); return { ...s, deep: n.deep, lined: n.lined, mid: true, at: () => p.clone().setZ(p.z + r.g.position.z) }; })),
   };
 }
 

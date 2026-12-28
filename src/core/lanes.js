@@ -10,7 +10,7 @@ export function lanes({ kit, eng, refresh, still }, rows, { L, SPACE = .3, left 
   const wide = eng.w > 620 && eng.h > 260, whole = az => { const back = Math.cos(az) < -1e-3 ? -1 : 1, f = kit.framing([...rows.map(r => new T.Box3(V(-L - 1.2, -.1, r.z * back - r.deep / 2), V(r.end ?? L + 1.2, r.high, r.z * back + r.deep / 2))), ...(front ? [new T.Box3(V(-L, -.1, deep / 2 * back - (back < 0 ? front : 0)), V(L, 0, deep / 2 * back + (back < 0 ? 0 : front)))] : [])], az, ISO, [wide ? 0 : 1.4, .6, .6]), l = wide ? left : 0; f.target[0] -= Math.cos(az) * l; f.target[2] += Math.sin(az) * l; f.aspect += 2 * l / f.height; return f; }; // room for the labels on the left
   const v = whole(Math.PI / 4); return {
     view: { target: v.target, height: v.height, aspect: v.aspect }, aim: az => whole(az).target, deep, get side() { return side; },
-    label: r => () => V(-side * (L + 1.1), 0, r.g.position.z),
+    label: r => () => V(side > 0 ? -L - 1.1 : (r.end ?? L + 1.2) - .1, 0, r.g.position.z), // at the end of the lane that is on the left
     tick(dt) { const s = Math.cos(eng.ctl.getAzimuthalAngle()) < -1e-3 ? -1 : 1; if (s !== side) side = s; if (now === side) return; now = still || !dt ? side : Math.abs(side - now) < .02 ? side : now + (side - now) * Math.min(1, dt * 9); stand(); eng.touch(); if (now === side) refresh(); },
   };
 }
