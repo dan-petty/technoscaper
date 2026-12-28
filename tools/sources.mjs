@@ -33,6 +33,7 @@ These records quote single facts, each with a link to its source. No text or tab
 
 - Technology sites: ${facts} more sources, in \`data/hubs.json\`.
 - Technologies: ${tech} references, in \`data/tech/\`.
+- Generations of a technology: ${read('generations.json').refs.length} references, in \`data/generations.json\`.
 - Companies: ${firms} references, in \`data/companies/\`.
 - Backbones over land: ${lines} references, in \`data/backbones.json\`. The lines join the cities that the operators name; no map picture is copied.
 - Network cables, wireless protocols, the radio spectrum and fixes against noise: ${waves} references, in \`data/signals/\`.
