@@ -827,6 +827,80 @@
     42,
     43
    ]
+  },
+  {
+   "id": "cipher-machine",
+   "name": "Rotor cipher machine",
+   "group": "computing",
+   "generation": 2,
+   "from": 1923,
+   "to": 1983,
+   "family": "security",
+   "medium": "none",
+   "what": "A machine like a typewriter that turns a message into secret text. Armies and embassies used it for messages that anybody could hear on the radio.",
+   "how": "Each key sends a current through a row of wheels with mixed wires inside, and a lamp or a printer shows another letter. After each key a wheel turns, so the way of the current changes and the same letter gets a new code. The receiver has the same machine and sets it to the same start.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Contacts on each side of an Enigma rotor",
+      "value": 26,
+      "unit": "contacts"
+     },
+     {
+      "name": "Settings of an army Enigma, about",
+      "value": 67,
+      "unit": "bits"
+     },
+     {
+      "name": "Rotors in the American KL-7",
+      "value": 8,
+      "unit": "rotors"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Two Dutch naval officers had the idea in 1915. Until 2003, historians gave the credit to four other people who worked at almost the same time.",
+     "ref": 45
+    },
+    {
+     "text": "An Enigma never turns a letter into itself. This small rule was a gift for the people who tried to break it.",
+     "ref": 47
+    },
+    {
+     "text": "The British cipher machine Typex began as a copy of the Enigma patents. Its makers paid no money for their use.",
+     "ref": 44
+    }
+   ],
+   "links": {
+    "earlier": [
+     "electric-telegraph"
+    ],
+    "later": [
+     "tls"
+    ],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Bletchley Park",
+     "lat": 52,
+     "lon": -0.74,
+     "why": "British codebreakers read Enigma messages here."
+    }
+   ],
+   "look": "A small wooden box with an open lid. On the sloping plate are round keys, round lamps and the rims of three rotors. One lamp glows.",
+   "refs": [
+    44,
+    45,
+    46,
+    47
+   ]
   }
  ],
  "external": [
@@ -1168,6 +1242,34 @@
    "url": "https://www.top500.org/lists/top500/2026/11/",
    "year": 2026,
    "supports": "LineShine in Shenzhen first with 2.198 exaflop/s and 13,789,440 cores; El Capitan at Livermore second"
+  },
+  {
+   "title": "Enigma machine",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Enigma_machine",
+   "year": null,
+   "supports": "Patent of 1918, sale from 1923; reflector; settings; Polish work; Typex from the Enigma patents"
+  },
+  {
+   "title": "Rotor machine",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Rotor_machine",
+   "year": null,
+   "supports": "Principle of the rotor; the first inventors were two Dutch naval officers in 1915; Hebern, 1917"
+  },
+  {
+   "title": "KL-7",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/KL-7",
+   "year": null,
+   "supports": "Eight rotors; most used cipher machine of the US forces until the mid-1960s; withdrawn in June 1983"
+  },
+  {
+   "title": "How does an Enigma machine work?",
+   "publisher": "Crypto Museum",
+   "url": "https://www.cryptomuseum.com/crypto/enigma/working.htm",
+   "year": null,
+   "supports": "26 contacts on each side, stepping, reflector, no letter becomes itself"
   }
  ]
 }

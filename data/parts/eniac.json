@@ -1,0 +1,106 @@
+{
+ "id": "eniac",
+ "asOf": "2026-12-28",
+ "parts": {
+  "Frame": {
+   "why": "The machine is made of panels, and each has its own task. Twenty of the 40 panels were accumulators like this one.",
+   "ref": 2,
+   "fact": {
+    "text": "All panels together were about 30 meters long and weighed more than 27 metric tons.",
+    "ref": 1
+   }
+  },
+  "Number lamps": {
+   "why": "People can see the content of the panel at any time. Each column is one digit, and one of its ten lamps is lit.",
+   "ref": 0,
+   "fact": {
+    "text": "In 1949 ENIAC found 2,037 decimal places of pi. It was the first computer that was used for this problem.",
+    "ref": 2
+   }
+  },
+  "Digit trays": {
+   "why": "A number must get from any panel to any other. So a set of shared lines runs along all of them.",
+   "ref": 1,
+   "fact": {
+    "text": "We would call such a shared line a bus today. At the time, people called it a tray.",
+    "ref": 1
+   }
+  },
+  "Control panel": {
+   "why": "The row of sockets at the top takes numbers in and gives them out. The knobs below belong to twelve program circuits.",
+   "ref": 0,
+   "fact": {
+    "text": "Eight of the twelve circuits can repeat their work. Their second knob sets how often.",
+    "ref": 0
+   }
+  },
+  "Program lamps": {
+   "why": "With thousands of tubes, something was often broken. Lamps for the circuits and the fuses help to find the place.",
+   "ref": 0,
+   "fact": {
+    "text": "Presper Eckert said that a tube failed about every two days, and that they found the problem within 15 minutes.",
+    "ref": 1
+   }
+  },
+  "Program trays": {
+   "why": "No panel knows the whole program. It starts when a pulse comes on its line, and sends its own pulse when it is done.",
+   "ref": 1,
+   "fact": {
+    "text": "Each tray has eleven sockets in this drawing from 1946.",
+    "ref": 0
+   }
+  },
+  "Patch cables": {
+   "why": "There was no program in memory at first. The way of the cables was the program, together with the switches.",
+   "ref": 1,
+   "fact": {
+    "text": "To plan a new problem for the machine usually took weeks.",
+    "ref": 1
+   }
+  },
+  "Decade unit": {
+   "why": "It counts like the digit wheel of an adding machine, but nothing moves. After nine it goes to zero and sends a carry pulse.",
+   "ref": 1,
+   "fact": {
+    "text": "ENIAC counted in tens. Computers with two states for each digit, such as the German Z3, already existed.",
+    "ref": 1
+   }
+  },
+  "Other decades": {
+   "why": "Twenty panels of ten digits each were all the fast memory that the first ENIAC had: 200 digits.",
+   "ref": 2,
+   "fact": {
+    "text": "Two panels could work together as one, with numbers of twice the length.",
+    "ref": 1
+   }
+  },
+  "Program tubes": {
+   "why": "A tube can switch thousands of times each second, much faster than a relay. So ENIAC did 5,000 additions per second.",
+   "ref": 1,
+   "fact": {
+    "text": "Most tubes failed while they warmed up or cooled down.",
+    "ref": 1
+   }
+  }
+ },
+ "refs": [
+  {
+   "title": "ENIAC Operating Manual, June 1946",
+   "publisher": "University of Pennsylvania, on bitsavers.org",
+   "url": "https://www.bitsavers.org/pdf/univOfPennsylvania/eniac/ENIAC_Operating_Manual_Jun46.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "ENIAC",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/ENIAC",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "The ENIAC and the number pi",
+   "publisher": "Wittenberg University",
+   "url": "https://www.wittenberg.edu/news/2013/03-14-pi",
+   "read": "2026-12-28"
+  }
+ ]
+}

@@ -104,6 +104,14 @@ export default {
       at(box(.36, .36, .025, t(.3)), cx + .02, cy - .18, f + .01), at(box(.27, .27, .03, t(.92)), cx + .02, cy - .135, f + .035), at(box(.12, .12, .014, sig(k)), cx + .02, cy - .06, f + .056), many(box(.09, .13, .03), [.23, .385, .54, .69].map(y => [.36, y - .03, f + .012]), t(.1)), many(box(.09, .13, .03), [.23, .385, .54, .69].map(y => [.475, y - .03, f + .012]), t(.1)), many(box(.075, .08, .05), [[-.02, .72, f + .02], [.1, .72, f + .02], [.22, .72, f + .02]], t(.7)),
       at(box(.12, .1, .2, t(.75)), .5, .05, .31), many(box(.03, .05, .045), Y.map((_, i) => [.43, .06, .28 + i * .06]), t(.2)), ...Y.map(y => at(box(.05, .02, .012, sig(k)), -.095, y + .065, f + .004)), many(box(.014, .1, .01), fan(9, cx + .02, .3).map(x => [x, .21, f + .002]), gold)), .06, 0, -.02));
   },
+  // An Enigma: a wooden box with an open lid, and on the sloping plate the rims of three rotors, the round lamps and the round keys. One lamp glows.
+  'cipher-machine': k => {
+    const { group, at, turn, box, cyl, many, tube } = k, tilt = .2, rows = [9, 8, 9], spots = (z, y) => rows.flatMap((n, r) => times(n, i => [(i - (n - 1) / 2) * .092, y, z + r * .085]));
+    const lamps = spots(-.06, .012), lit = 5, plate = turn(group(at(box(.9, .02, .86, t(.18)), 0, -.01, .01), many(cyl(.034, .034, .012, {}, 18), lamps.filter((_, i) => i !== lit), t(.75)), many(cyl(.036, .036, .016, {}, 18), [lamps[lit]], t(1, 1)), many(cyl(.008, .008, .06, {}, 6), spots(.22, 0), t(.8)), many(cyl(.037, .037, .018, {}, 20), spots(.22, .055), t(.92)), many(cyl(.027, .027, .003, {}, 18), spots(.22, .073), t(.1)),
+      many(toX(cyl(.115, .115, .03, {}, 26)), [-.2, -.07, .06].map(x => [x, -.055, -.27]), t(.6)), at(box(.1, .03, .1, t(.1)), .29, 0, -.25)), tilt);
+    return k.pack(at(group(side(k, [[-.48, 0], [.48, 0], [.48, .2], [-.48, .4]], .98, t(.55, 3)), at(plate, 0, .325, 0), at(turn(group(at(box(.98, .92, .12, t(.62, 3)), 0, 0, 0), at(box(.88, .82, .02, t(.35)), 0, .05, .062), at(box(.5, .36, .01, t(.97)), 0, .3, .074)), -.14), 0, .4, -.42),
+      ...times(4, i => tube([[-.3 + i * .17, .13, .485], [-.27 + i * .17, .05, .56], [-.2 + i * .17, .05, .56], [-.17 + i * .17, .13, .485]], .014, sig(k), 18, 6)), many(box(.045, .06, .04), times(8, i => [-.3 + Math.floor(i / 2) * .17 + (i % 2) * .13, .11, .49]), t(.08))), 0, 0, .02));
+  },
   // The sign of a power station from far away: the cooling tower with its cloud. The round dome is open and shows the reactor.
   'nuclear-power': k => {
     const { group, at, box, cyl, ball, bar, many, tube, lattice, revolve } = k, cut = { open: 2.2 }, arc = times(9, i => i / 8 * H), D = [-.2, .22], r = .25, hs = .3;
