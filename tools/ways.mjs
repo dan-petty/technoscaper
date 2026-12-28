@@ -14,6 +14,7 @@ export function ways() {
   diagrams.forEach((d, n) => { const page = json(`diagrams/${d.id}`); (page.tech || []).forEach((t, i) => found.push([rank(d) + i * 10 + n / 100, `tech:${t}`, d])); for (const k of new Set(Object.values(page.draw || {}))) if (KIND[k]?.startsWith('assembly:')) found.push([rank(d) + n / 100, KIND[k], d]); });
   for (const [, to, d] of found.sort((a, b) => a[0] - b[0])) put(to, 'diagrams', `diagram:${d.id}`, d.name);
   for (const page of ['cables', 'wireless']) for (const x of json(`signals/${page}`).items) if (x.tech) put(`tech:${x.tech}`, 'signals', `links:${page}-${x.id}`, x.name);
+  for (const x of json('signals/spectrum').items) if (x.tech) put(`tech:${x.tech}`, 'signals', `links:spectrum-${x.id}`, `${x.short} on the radio spectrum`);
   for (const [page, says] of [['headers', 'bit by bit'], ['addresses'], ['protocols', 'among the protocols']]) for (const x of json(`protocols/${page}`).items) if (x.tech && !(page === 'protocols' && x.header)) put(`tech:${x.tech}`, 'signals', `links:${page}-${x.id}`, says ? `${x.name}, ${says}` : x.name);
   for (const x of json('failures').items) for (const [to] of x.doors) put(to, 'failures', `links:failures-${x.id}`, `${x.name}, ${x.year}`);
   // One entry for each company, and the largest companies first. A part whose name says it comes before a part that only mentions it. Energy parts have the model of a transformer or a generator as a sign for all power, so they do not count.

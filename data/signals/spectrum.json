@@ -1,0 +1,859 @@
+{
+ "id": "spectrum",
+ "title": "Who uses which frequency",
+ "asOf": "2026-12-28",
+ "layers": [
+  {
+   "id": "use",
+   "name": "How busy each band is",
+   "unit": "%",
+   "limits": [
+    1,
+    5,
+    10,
+    20,
+    35,
+    50
+   ],
+   "text": "The share of a band in which a receiver on a roof in Chicago found signals, in November 2005. From 3 GHz up: a roof in Barcelona, published in 2010, with a coarser grid. A city of today differs: old TV channels are phone bands now.",
+   "ref": 0
+  },
+  {
+   "id": "noise",
+   "name": "Noise of a city",
+   "unit": " dB",
+   "limits": [
+    20,
+    32,
+    44,
+    56,
+    68,
+    80
+   ],
+   "text": "Radio noise from machines and wires in a city, in dB above the natural noise of a warm receiver. It is calculated with the formula of the ITU, which goes from 0.3 to 250 MHz.",
+   "ref": 3
+  },
+  {
+   "id": "rain",
+   "name": "Loss in heavy rain",
+   "unit": " dB/km",
+   "limits": [
+    0.01,
+    0.1,
+    0.5,
+    2,
+    5,
+    10
+   ],
+   "text": "What rain of 25 mm an hour takes from a signal on each kilometer. 3 dB is half of the power. It is calculated with the formula of the ITU, which starts at 1 GHz.",
+   "ref": 2
+  }
+ ],
+ "rule": {
+  "text": "In the open bands, each device must accept interference from the others, and it must not disturb licensed radio.",
+  "ref": 4
+ },
+ "use": [
+  {
+   "lowHz": 30000000,
+   "highHz": 54000000,
+   "name": "Land radio and amateurs",
+   "percent": 21.2,
+   "ref": 0
+  },
+  {
+   "lowHz": 54000000,
+   "highHz": 88000000,
+   "name": "TV channels 2 to 6",
+   "percent": 70.9,
+   "ref": 0
+  },
+  {
+   "lowHz": 108000000,
+   "highHz": 138000000,
+   "name": "Air traffic and navigation",
+   "percent": 2.6,
+   "ref": 0
+  },
+  {
+   "lowHz": 138000000,
+   "highHz": 174000000,
+   "name": "Land radio and amateurs",
+   "percent": 35.2,
+   "ref": 0
+  },
+  {
+   "lowHz": 174000000,
+   "highHz": 216000000,
+   "name": "TV channels 7 to 13",
+   "percent": 44.8,
+   "ref": 0
+  },
+  {
+   "lowHz": 216000000,
+   "highHz": 225000000,
+   "name": "Ships and amateurs",
+   "percent": 4.4,
+   "ref": 0
+  },
+  {
+   "lowHz": 225000000,
+   "highHz": 406000000,
+   "name": "Aircraft and other radio",
+   "percent": 2.7,
+   "ref": 0
+  },
+  {
+   "lowHz": 406000000,
+   "highHz": 470000000,
+   "name": "Land radio and amateurs",
+   "percent": 17.2,
+   "ref": 0
+  },
+  {
+   "lowHz": 470000000,
+   "highHz": 512000000,
+   "name": "TV channels 14 to 20",
+   "percent": 55.8,
+   "ref": 0
+  },
+  {
+   "lowHz": 512000000,
+   "highHz": 608000000,
+   "name": "TV channels 21 to 36",
+   "percent": 55.7,
+   "ref": 0
+  },
+  {
+   "lowHz": 608000000,
+   "highHz": 698000000,
+   "name": "TV channels 37 to 51",
+   "percent": 55.5,
+   "ref": 0
+  },
+  {
+   "lowHz": 698000000,
+   "highHz": 806000000,
+   "name": "TV channels 52 to 69",
+   "percent": 42.7,
+   "ref": 0
+  },
+  {
+   "lowHz": 806000000,
+   "highHz": 902000000,
+   "name": "Cell phones and dispatch radio",
+   "percent": 54.8,
+   "ref": 0
+  },
+  {
+   "lowHz": 902000000,
+   "highHz": 928000000,
+   "name": "Open to all",
+   "percent": 9.3,
+   "ref": 0
+  },
+  {
+   "lowHz": 928000000,
+   "highHz": 960000000,
+   "name": "Pagers and fixed links",
+   "percent": 29.6,
+   "ref": 0
+  },
+  {
+   "lowHz": 960000000,
+   "highHz": 1240000000,
+   "name": "Aircraft and navigation satellites",
+   "percent": 3.6,
+   "ref": 0
+  },
+  {
+   "lowHz": 1240000000,
+   "highHz": 1300000000,
+   "name": "Amateurs",
+   "percent": 0.0,
+   "ref": 0
+  },
+  {
+   "lowHz": 1300000000,
+   "highHz": 1400000000,
+   "name": "Radar",
+   "percent": 0.4,
+   "ref": 0
+  },
+  {
+   "lowHz": 1400000000,
+   "highHz": 1525000000,
+   "name": "Space and telemetry",
+   "percent": 0.0,
+   "ref": 0
+  },
+  {
+   "lowHz": 1525000000,
+   "highHz": 1710000000,
+   "name": "Satellites and weather",
+   "percent": 0.0,
+   "ref": 0
+  },
+  {
+   "lowHz": 1710000000,
+   "highHz": 1850000000,
+   "name": "Fixed links",
+   "percent": 0.0,
+   "ref": 0
+  },
+  {
+   "lowHz": 1850000000,
+   "highHz": 1990000000,
+   "name": "Cell phones (PCS)",
+   "percent": 42.9,
+   "ref": 0
+  },
+  {
+   "lowHz": 1990000000,
+   "highHz": 2110000000,
+   "name": "Links of TV stations",
+   "percent": 2.2,
+   "ref": 0
+  },
+  {
+   "lowHz": 2110000000,
+   "highHz": 2200000000,
+   "name": "Carriers and companies",
+   "percent": 0.2,
+   "ref": 0
+  },
+  {
+   "lowHz": 2200000000,
+   "highHz": 2300000000,
+   "name": "Space and fixed links",
+   "percent": 0.2,
+   "ref": 0
+  },
+  {
+   "lowHz": 2300000000,
+   "highHz": 2360000000,
+   "name": "Amateurs and satellite radio",
+   "percent": 19.9,
+   "ref": 0
+  },
+  {
+   "lowHz": 2360000000,
+   "highHz": 2390000000,
+   "name": "Telemetry",
+   "percent": 0.0,
+   "ref": 0
+  },
+  {
+   "lowHz": 2390000000,
+   "highHz": 2500000000,
+   "name": "Open to all (2.4 GHz)",
+   "percent": 29.1,
+   "ref": 0
+  },
+  {
+   "lowHz": 2500000000,
+   "highHz": 2686000000,
+   "name": "Wireless TV and teaching",
+   "percent": 30.8,
+   "ref": 0
+  },
+  {
+   "lowHz": 2686000000,
+   "highHz": 2900000000,
+   "name": "Radar",
+   "percent": 2.2,
+   "ref": 0
+  },
+  {
+   "lowHz": 3000000000,
+   "highHz": 4000000000,
+   "name": "All uses together",
+   "percent": 4.01,
+   "ref": 1
+  },
+  {
+   "lowHz": 4000000000,
+   "highHz": 5000000000,
+   "name": "All uses together",
+   "percent": 1.63,
+   "ref": 1
+  },
+  {
+   "lowHz": 5000000000,
+   "highHz": 6000000000,
+   "name": "All uses together",
+   "percent": 1.98,
+   "ref": 1
+  },
+  {
+   "lowHz": 6000000000,
+   "highHz": 7075000000,
+   "name": "All uses together",
+   "percent": 1.78,
+   "ref": 1
+  }
+ ],
+ "items": [
+  {
+   "id": "am",
+   "name": "AM radio",
+   "short": "AM radio",
+   "icon": "mast",
+   "lowHz": 530000,
+   "highHz": 1700000,
+   "open": false,
+   "who": "530 to 1,700 kHz in the Americas, for radio stations",
+   "whoRef": 7,
+   "harm": "Lightning and electric machines send radio noise by accident, and the noise is strongest at low frequencies.",
+   "harmRef": 3
+  },
+  {
+   "id": "shortwave",
+   "name": "Shortwave radio",
+   "short": "Shortwave radio",
+   "icon": "globe",
+   "lowHz": 3000000,
+   "highHz": 30000000,
+   "open": false,
+   "who": "3 to 30 MHz, shared by countries, ships and amateurs",
+   "whoRef": 8,
+   "harm": "The upper air sends these waves back to the ground. So a station can be heard far away, but it can also miss places nearer by.",
+   "harmRef": 8,
+   "tech": "radio-hf"
+  },
+  {
+   "id": "nfc",
+   "name": "NFC card",
+   "short": "NFC card",
+   "icon": "card",
+   "lowHz": 13553000,
+   "highHz": 13567000,
+   "open": true,
+   "who": "13.56 MHz, free for everybody",
+   "whoRef": 10,
+   "harm": "The card has no battery and sends no wave of its own. It only works right next to the reader, where hardly any other signal is stronger.",
+   "harmRef": 9,
+   "same": "nfc"
+  },
+  {
+   "id": "fm",
+   "name": "FM radio",
+   "short": "FM radio",
+   "icon": "radio",
+   "lowHz": 88000000,
+   "highHz": 108000000,
+   "open": false,
+   "who": "88 to 108 MHz in the Americas, for radio stations",
+   "whoRef": 11,
+   "harm": "Of two stations on one frequency, the receiver plays only the stronger one. This is the capture effect.",
+   "harmRef": 12
+  },
+  {
+   "id": "airband",
+   "name": "Aircraft radio",
+   "short": "Aircraft radio",
+   "icon": "plane",
+   "lowHz": 108000000,
+   "highHz": 137000000,
+   "open": false,
+   "who": "108 to 137 MHz, for navigation and for pilots and towers",
+   "whoRef": 13,
+   "harm": "Pilots still use AM, because a stronger station can talk over a weaker one. With FM, the weaker one would be lost.",
+   "harmRef": 13,
+   "machine": "airliner"
+  },
+  {
+   "id": "tv",
+   "name": "Television",
+   "short": "Television",
+   "icon": "video",
+   "lowHz": 470000000,
+   "highHz": 608000000,
+   "open": false,
+   "who": "470 to 608 MHz, channels 14 to 36 in the United States, for TV stations",
+   "whoRef": 14,
+   "harm": "A digital picture stays perfect while the signal gets weaker, and then it is gone at once. An analog picture got snow first.",
+   "harmRef": 15
+  },
+  {
+   "id": "lorawan",
+   "name": "LoRaWAN sensor",
+   "short": "LoRaWAN",
+   "icon": "gauge",
+   "lowHz": 863000000,
+   "highHz": 870000000,
+   "open": true,
+   "who": "868 MHz in Europe, free for everybody within limits; other regions use other bands",
+   "whoRef": 17,
+   "harm": "LoRa can be read below the noise. At the slowest setting the signal may be 20 dB weaker than the noise around it. That is a hundred times less power than the hiss.",
+   "harmRef": 16,
+   "tech": "lora",
+   "same": "lorawan"
+  },
+  {
+   "id": "amps",
+   "name": "First cell phones",
+   "short": "First cell phones",
+   "icon": "phone",
+   "lowHz": 824000000,
+   "highHz": 894000000,
+   "open": false,
+   "who": "824 to 894 MHz, licensed to phone companies. New phones use these frequencies now",
+   "whoRef": 18,
+   "harm": "The voice was an analog signal, so static and noise went straight into the call.",
+   "harmRef": 18,
+   "machine": "brickphone"
+  },
+  {
+   "id": "rfid-gen2",
+   "name": "RFID tag",
+   "short": "RFID tag",
+   "icon": "parcel",
+   "lowHz": 902000000,
+   "highHz": 928000000,
+   "open": true,
+   "who": "902 to 928 MHz, free for everybody (United States)",
+   "whoRef": 20,
+   "harm": "Hundreds of tags must not answer at once, so they play a lottery. Each tag draws a random number and counts down when the reader says so. At zero it answers.",
+   "harmRef": 19,
+   "same": "rfid-gen2"
+  },
+  {
+   "id": "gps",
+   "name": "GPS",
+   "short": "GPS",
+   "icon": "satellite",
+   "lowHz": 1565190000,
+   "highHz": 1585650000,
+   "open": false,
+   "who": "20.46 MHz around 1575.42 MHz (L1). Everybody may listen; nobody may simply send here.",
+   "whoRef": 22,
+   "harm": "The signal arrives about 80 times weaker than the noise. So a small sender nearby can drown it.",
+   "harmRef": 21,
+   "tech": "gps",
+   "machine": "gpssat",
+   "same": "gps"
+  },
+  {
+   "id": "lte",
+   "name": "LTE phone",
+   "short": "LTE phone",
+   "icon": "phone",
+   "lowHz": 1805000000,
+   "highHz": 1880000000,
+   "open": false,
+   "who": "1.8 GHz (band 3, way down), licensed to phone companies; one of many LTE bands",
+   "whoRef": 24,
+   "harm": "Neighbor cells can use the same frequencies. The network tells them how to stay out of each other's way at the edge of a cell.",
+   "harmRef": 23,
+   "tech": "cellular-4g",
+   "machine": "cellmast",
+   "same": "lte"
+  },
+  {
+   "id": "wifi-2",
+   "name": "Wi-Fi, 2.4 GHz",
+   "short": "Wi-Fi, 2.4 GHz",
+   "icon": "router",
+   "lowHz": 2400000000,
+   "highHz": 2483500000,
+   "open": true,
+   "who": "2.4 GHz, free for everybody",
+   "whoRef": 20,
+   "harm": "A microwave oven works in the same band. It is off for half of each cycle of the power line, so Wi-Fi can cut its data into pieces that fit into the pauses.",
+   "harmRef": 6,
+   "tech": "wifi",
+   "machine": "router"
+  },
+  {
+   "id": "bluetooth-le",
+   "name": "Bluetooth",
+   "short": "Bluetooth",
+   "icon": "headset",
+   "lowHz": 2400000000,
+   "highHz": 2483500000,
+   "open": true,
+   "who": "2.4 GHz, free for everybody",
+   "whoRef": 25,
+   "harm": "It looks for channels with Wi-Fi on them and hops around them.",
+   "harmRef": 6,
+   "tech": "bluetooth",
+   "same": "bluetooth-le"
+  },
+  {
+   "id": "zigbee-thread",
+   "name": "Zigbee and Thread",
+   "short": "Zigbee",
+   "icon": "toggle",
+   "lowHz": 2400000000,
+   "highHz": 2483500000,
+   "open": true,
+   "who": "2.4 GHz, free for everybody",
+   "whoRef": 20,
+   "harm": "In the same band, Wi-Fi may send a hundred times stronger. But between the usual Wi-Fi channels small gaps stay open.",
+   "harmRef": 26,
+   "same": "zigbee-thread"
+  },
+  {
+   "id": "oven",
+   "name": "Microwave oven",
+   "short": "Microwave oven",
+   "icon": "oven",
+   "lowHz": 2400000000,
+   "highHz": 2500000000,
+   "open": true,
+   "who": "Around 2.45 GHz, in the open band. It should send nothing out at all",
+   "whoRef": 27,
+   "harm": "It is not a radio, but some of its power leaks out. That disturbs Wi-Fi and Bluetooth nearby.",
+   "harmRef": 6
+  },
+  {
+   "id": "5g-mid",
+   "name": "5G, mid band",
+   "short": "5G mid band",
+   "icon": "phone",
+   "lowHz": 3300000000,
+   "highHz": 3800000000,
+   "open": false,
+   "who": "3.5 GHz band (n78), licensed to phone companies",
+   "whoRef": 29,
+   "harm": "In the US, mid-band 5G met aircraft. They measure their height with radio waves in a band nearby.",
+   "harmRef": 28,
+   "tech": "cellular-5g",
+   "same": "5g-mid"
+  },
+  {
+   "id": "telstar",
+   "name": "Telstar",
+   "short": "Telstar",
+   "icon": "satellite",
+   "lowHz": 4165000000,
+   "highHz": 4175000000,
+   "open": false,
+   "who": "About 4 GHz for the way down",
+   "whoRef": 30,
+   "harm": "It sent a little more than three watts, in all directions and over thousands of kilometers. So its signal arrived very weak.",
+   "harmRef": 31,
+   "machine": "telstar"
+  },
+  {
+   "id": "wifi-5",
+   "name": "Wi-Fi, 5 GHz",
+   "short": "Wi-Fi, 5 GHz",
+   "icon": "router",
+   "lowHz": 5150000000,
+   "highHz": 5850000000,
+   "open": true,
+   "who": "5.15 to 5.85 GHz, free for everybody within rules (United States)",
+   "whoRef": 32,
+   "harm": "Weather radar was here first. On many channels, Wi-Fi must listen for radar and move away when it hears one.",
+   "harmRef": 33,
+   "tech": "wifi",
+   "machine": "router"
+  },
+  {
+   "id": "wifi-7",
+   "name": "Wi-Fi 7, 6 GHz",
+   "short": "Wi-Fi 7, 6 GHz",
+   "icon": "laptop",
+   "lowHz": 5925000000,
+   "highHz": 7125000000,
+   "open": true,
+   "who": "6 GHz, free for everybody within power rules (United States)",
+   "whoRef": 32,
+   "harm": "A very wide channel is almost never clean everywhere. If somebody else uses a part of it, Wi-Fi 7 cuts that part out in pieces of 20 MHz and sends around the hole.",
+   "harmRef": 34,
+   "tech": "wifi-7",
+   "same": "wifi-7"
+  },
+  {
+   "id": "uwb",
+   "name": "Ultra-wideband",
+   "short": "Ultra-wideband",
+   "icon": "key",
+   "lowHz": 3100000000,
+   "highHz": 10600000000,
+   "open": true,
+   "who": "3.1 to 10.6 GHz, free for everybody at very low power (United States)",
+   "whoRef": 35,
+   "harm": "It spreads a very weak signal over a very wide band. Most other radios do not notice it.",
+   "harmRef": 35,
+   "same": "uwb"
+  },
+  {
+   "id": "starlink",
+   "name": "Starlink dish",
+   "short": "Starlink dish",
+   "icon": "dish",
+   "lowHz": 10700000000,
+   "highHz": 12700000000,
+   "open": false,
+   "who": "10.7 to 12.7 GHz, way down; nobody may simply send here",
+   "whoRef": 36,
+   "harm": "Heavy rain takes away more and more of the signal from about 10 GHz up.",
+   "harmRef": 2,
+   "tech": "starlink-leo",
+   "machine": "leosat",
+   "same": "starlink"
+  },
+  {
+   "id": "5g-mmwave",
+   "name": "5G, 28 GHz",
+   "short": "5G, 28 GHz",
+   "icon": "mast",
+   "lowHz": 26500000000,
+   "highHz": 29500000000,
+   "open": false,
+   "who": "28 GHz band (n257), licensed to phone companies",
+   "whoRef": 29,
+   "harm": "Your hand is a wall. In a test at 28 GHz, a hard grip around the phone took away 8.5 to 17 dB. In the worst case only about one fiftieth of the signal was left.",
+   "harmRef": 37,
+   "tech": "cellular-5g",
+   "machine": "cellmast",
+   "same": "5g-mmwave"
+  },
+  {
+   "id": "car-radar",
+   "name": "Car radar",
+   "short": "Car radar",
+   "icon": "car",
+   "lowHz": 76000000000,
+   "highHz": 81000000000,
+   "open": false,
+   "who": "76 to 81 GHz, only for radar (United States)",
+   "whoRef": 5,
+   "harm": "Rain takes away a large part of the signal. A car radar only has to see as far as the road ahead.",
+   "harmRef": 2
+  }
+ ],
+ "refs": [
+  {
+   "title": "Spectrum Occupancy Measurements, Chicago, Illinois, November 16-18, 2005",
+   "publisher": "Shared Spectrum Company and Illinois Institute of Technology",
+   "url": "https://www.sharedspectrum.com/wp-content/uploads/NSF_Chicago_2005-11_measurements_v12.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "On the Spectrum Occupancy Perception of Cognitive Radio Terminals in Realistic Scenarios (López-Benítez and Casadevall, 2010)",
+   "publisher": "Universitat Politècnica de Catalunya",
+   "url": "http://www.lopezbenitez.es/int_conferences/CIP_2010.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Recommendation ITU-R P.838-3: Specific attenuation model for rain",
+   "publisher": "ITU",
+   "url": "https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.838-3-200503-I!!PDF-E.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Recommendation ITU-R P.372-15: Radio noise",
+   "publisher": "ITU",
+   "url": "https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.372-15-202109-I!!PDF-E.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "47 CFR 15.5: General conditions of operation",
+   "publisher": "US Code of Federal Regulations, copy of Cornell Legal Information Institute",
+   "url": "https://www.law.cornell.edu/cfr/text/47/15.5",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "47 CFR 95.3331: Permissible 76-81 GHz Band Radar Service uses",
+   "publisher": "US Code of Federal Regulations, copy of Cornell Legal Information Institute",
+   "url": "https://www.law.cornell.edu/cfr/text/47/95.3331",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Electromagnetic interference at 2.4 GHz",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Electromagnetic_interference_at_2.4_GHz",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Medium wave",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Medium_wave",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Shortwave radio",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Shortwave_radio",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Understanding the Requirements of ISO/IEC 14443 for Type B Proximity Contactless Identification Cards (application note 2056)",
+   "publisher": "Atmel, now Microchip",
+   "url": "https://ww1.microchip.com/downloads/en/devicedoc/doc2056.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "47 CFR 15.225: Operation within the band 13.110-14.010 MHz",
+   "publisher": "US Code of Federal Regulations, copy of Cornell Legal Information Institute",
+   "url": "https://www.law.cornell.edu/cfr/text/47/15.225",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "FM broadcast band",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/FM_broadcast_band",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Capture effect",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Capture_effect",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Airband",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Airband",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "UHF television broadcasting",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/UHF_television_broadcasting",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Cliff effect",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Digital_cliff",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "SX1276/77/78/79 data sheet",
+   "publisher": "Semtech, copy at Adafruit",
+   "url": "https://cdn-shop.adafruit.com/product-files/3179/sx1276_77_78_79.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "RP002-1.0.3 LoRaWAN Regional Parameters",
+   "publisher": "LoRa Alliance",
+   "url": "https://lora-alliance.org/wp-content/uploads/2021/05/RP002-1.0.3-FINAL-1.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Advanced Mobile Phone System",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Advanced_Mobile_Phone_System",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "EPC Radio-Frequency Identity Generation-2 UHF RFID Standard, release 3.0.1",
+   "publisher": "GS1",
+   "url": "https://ref.gs1.org/standards/gen2/3.0.1/",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "47 CFR 15.247: Operation within the bands 902-928 MHz, 2400-2483.5 MHz, and 5725-5850 MHz",
+   "publisher": "US Code of Federal Regulations, copy of Cornell Legal Information Institute",
+   "url": "https://www.law.cornell.edu/cfr/text/47/15.247",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Low Power Global Navigation Satellite System (GNSS) Signal Detection and Processing (ION GPS 2000)",
+   "publisher": "Stanford University",
+   "url": "https://web.stanford.edu/group/scpnt/gpslab/pubs/papers/Akos_IONGPS_2000_LowPowerGNSS.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "IS-GPS-200N: NAVSTAR GPS Space Segment and Navigation User Interfaces",
+   "publisher": "GPS.gov",
+   "url": "https://www.gps.gov/sites/default/files/2025-07/IS-GPS-200N.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Inter-cell interference coordination",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Inter-cell_interference_coordination",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "TS 136 101: LTE radio transmission and reception of phones",
+   "publisher": "ETSI and 3GPP",
+   "url": "https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/18.05.00_60/ts_136101v180500p.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Bluetooth Core Specification 6.2, Low Energy Controller: Radio Physical Layer Specification",
+   "publisher": "Bluetooth SIG",
+   "url": "https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-62/out/en/low-energy-controller/radio-physical-layer-specification.html",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Channel selection in 2.4 GHz ISM band for IEEE 802.15.4 networks (Đurašević and Pešović, ICEST 2019)",
+   "publisher": "University of Kragujevac",
+   "url": "https://scidar.kg.ac.rs/bitstream/123456789/17560/1/ICEST2019_5.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Microwave oven",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Microwave_oven",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "5G and Aviation Safety",
+   "publisher": "US Federal Aviation Administration",
+   "url": "https://www.faa.gov/5g",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "TS 138 104: 5G NR base station radio transmission and reception",
+   "publisher": "ETSI and 3GPP",
+   "url": "https://www.etsi.org/deliver/etsi_ts/138100_138199/138104/19.06.00_60/ts_138104v190600p.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Telstar",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Telstar",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "A General Description of the Telstar Spacecraft (July 1963)",
+   "publisher": "NASA",
+   "url": "https://ntrs.nasa.gov/api/citations/19640000963/downloads/19640000963.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "47 CFR 15.407: General technical requirements for U-NII devices",
+   "publisher": "US Code of Federal Regulations, copy of Cornell Legal Information Institute",
+   "url": "https://www.law.cornell.edu/cfr/text/47/15.407",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Dynamic frequency selection",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dynamic_frequency_selection",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Wi-Fi 7 and Beyond: From High Throughput Connectivity to Ultra-Reliable Wi-Fi 8 (e-book)",
+   "publisher": "everything RF, with Rohde & Schwarz and others",
+   "url": "https://cdn.everythingrf.com/wpfiles/wi_fi_7_and_beyond_from_high_throughput_connectivity_to_ultra_reliable_wi_fi_8_639045675002972458.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "47 CFR 15.519: Technical requirements for hand held UWB systems",
+   "publisher": "US Code of Federal Regulations, copy of Cornell Legal Information Institute",
+   "url": "https://www.law.cornell.edu/cfr/text/47/15.519",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Signal Structure of the Starlink Ku-Band Downlink (Humphreys and others, arXiv 2210.11578)",
+   "publisher": "University of Texas at Austin, arXiv",
+   "url": "https://arxiv.org/pdf/2210.11578",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Hand and Body Blockage Measurements with Form-Factor User Equipment at 28 GHz (arXiv 1912.03717)",
+   "publisher": "arXiv",
+   "url": "https://arxiv.org/pdf/1912.03717",
+   "read": "2026-12-28"
+  }
+ ]
+}
