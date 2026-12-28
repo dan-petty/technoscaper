@@ -1,8 +1,7 @@
 // Mermaid text in, isometric drawing out. Groups are cut slabs, nodes are models on plinths, edges are cables that
 // lie on the slabs and climb their steps. "Take apart" lifts every group off the sheet along dashed lines.
 import { pack, packed, unpack } from '../core/pako.js';
-import { isKube } from '../graph/kube.js';
-import { files } from './kube.js';
+import { files, isSystem } from './kube.js';
 import * as T from 'three';
 import { names } from '../parts/icons.js';
 import { all as icons } from '../parts/icons-tech.js';
@@ -245,7 +244,7 @@ export default {
       catch (err) { if (at === turn) note.textContent = err.message === 'empty' ? 'There is nothing to draw yet. Add a line such as a --> b.' : plain(err, text); return null; }
     };
     const redraw = async () => { const c = await update(); if (!c) return; rebuild(c); if (pick.value === 'own') { const text = area.value, code = await pack(text).catch(() => 'own'); if (area.value === text && pick.value === 'own') setArg(code.length > LONG ? 'own' : code); } }; // the address keeps the text
-    /** The text is the visitor's own now. */ function typed(wait = 0) { pick.value = 'own'; if (ref) { ref = null; tell(); } mine = area.value; setArg('own'); clearTimeout(timer); if (!wait) return redraw(); timer = setTimeout(async () => { if (!isKube(area.value)) return redraw(); note.textContent = ''; await yours.take(area.value); }, wait); }
+    /** The text is the visitor's own now. */ function typed(wait = 0) { pick.value = 'own'; if (ref) { ref = null; tell(); } mine = area.value; setArg('own'); clearTimeout(timer); if (!wait) return redraw(); timer = setTimeout(async () => { if (!isSystem(area.value)) return redraw(); note.textContent = ''; await yours.take(area.value); }, wait); }
     area.oninput = () => typed(450);
     pick.onchange = async () => { const id = pick.value, s = known(id) ? await fetched(id).catch(() => null) : samples.find(x => x.id === id); if (pick.value !== id) return; if (!s) { note.textContent = 'This diagram did not load. Check the connection.'; return; } ref = known(id) ? s : null; tell(); area.value = s.text; setArg(s.id); redraw(); };
     const first = (await update()) || await make(start.text); if (broken) note.textContent = 'The diagram in this link is damaged, so this is an example. Ask for the link again.'; return first;
