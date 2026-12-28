@@ -47,6 +47,6 @@ export function connect({ kit, eng, calls, panel, refresh, open }, { a, links, r
   return {
     root, boxes, rows: li.rows, ways: li.ways, about,
     callouts: () => [...items.filter(i => i.c.kind === 'wire').map(i => ({ n: i.n, text: i.c.name, sub: [i.c.speed.split('. ')[0], i.c.reach].filter(Boolean).join(', '), node: i.node, at: () => kit.centre(i.node) })), ...(on ? [{ n: on.n, text: on.c.name, sub: 'signal strength', node: on.node, at: () => part(on.c.part).getCenter(V(0, 0, 0)) }] : [])],
-    signs: () => (on ? on.marks.map(({ m, dbm, R }) => { const t = on.way + SPREAD + .06, [x, z] = on.c0, s = Math.sin(t), c = Math.cos(t), r = V(on.d[1] ? 1 : 0, 0, on.d[1] ? 0 : -1); return { text: `${far(m)}, ${Math.round(dbm)} dBm`, bare: true, at: () => V(x + s * R, y0 + .001, z + c * R).addScaledVector(r, L * .24), right: r, down: V(on.d[0], 0, on.d[1]), w: L * .46, h: L * .1, big: L * .062 }; }) : []),
+    signs: () => (on ? on.marks.map(({ m, dbm, R }) => { const t = on.way + SPREAD + .06, [x, z] = on.c0, s = Math.sin(t), c = Math.cos(t), r = V(on.d[1] ? 1 : 0, 0, on.d[1] ? 0 : -1); return { text: `${far(m)}, ${Math.round(dbm)} dBm`, bare: true, at: () => V(x + s * R, y0 + .001, z + c * R).addScaledVector(r, L * .24), right: r, down: V(on.d[0], 0, on.d[1]), w: L * .62, h: L * .1, big: L * .062 }; }) : []),
   };
 }
