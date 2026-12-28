@@ -8,3 +8,8 @@ export function pageOf(scene, arg = '') {
   if (!FOLDER[scene] || NONE[scene]?.test(arg)) return null; if (scene === 'section' && !arg) arg = 'marseille'; if (scene === 'assembly' || scene === 'stack') arg = arg.split('-')[0];
   return /^[a-z0-9-]+$/.test(arg) ? `${FOLDER[scene]}/${arg}/` : null;
 }
+/** The form that reports a wrong fact, with the address of the drawing filled in. home: the start of the site. Only plain names go into it: the address of a visitor's own diagram holds its text, so that stays out. */
+export function mistake(home, { scene, style, arg = '' }) {
+  const own = scene === 'diagram' && arg === 'own', at = [scene, style, !own && /^[a-z0-9-]+$/.test(arg) && arg].filter(Boolean).join('-');
+  return `https://github.com/dan-petty/technoscaper/issues/new?${new URLSearchParams({ template: 'wrong-fact.yml', page: scene ? `${home}#${at}` : home })}`;
+}
