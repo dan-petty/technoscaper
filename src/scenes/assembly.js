@@ -3,6 +3,7 @@ import { catalogue, machineOf } from '../parts/index.js';
 import { go, ABOUT, into, slug } from '../core/doors.js';
 import { waysOf } from '../core/ways.js';
 import { library } from '../core/tech.js';
+import { hasPlaces } from '../core/where.js';
 import { rowsOf } from '../core/rows.js';
 import { partner } from '../core/pair.js';
 import { tag } from '../core/notes.js';
@@ -16,7 +17,7 @@ export default {
     const make = async id => {
       const [mod, notes, seen] = await Promise.all([import(`../parts/${id}.js`), data(`parts/${id}`).catch(() => ({ parts: {}, refs: [] })), back]); if (sel.value !== id) return null; const a = mod.default(kit), m = mod.meta, links = nets.items[id]; if (joined && links) { const air = links.some(l => l.kind === 'radio') ? await data('signals/spectrum').catch(() => null) : null; return sel.value === id ? joins(id, a, m, links, air) : null; }
       for (const p of a.parts) p.enter = into(id, p.name, notes.parts[p.name]); // what a click on the open part leads to
-      const parts = list(a.parts, id, notes), about = go(ABOUT[id] && `tech:${ABOUT[id]}`), box = Object.assign(document.createElement('div'), { className: 'ways' }); box.append(...waysOf(seen.machines[id], d => open(d), { inside: 'Part of' })); panel.replaceChildren(...(links ? [swap(id, 'See how it connects', true)] : []), ...parts.rows, ...(about ? [button(about)] : []), beside(id), ...(box.childNodes.length ? [box] : [])); panel.scrollTop = 0;
+      const parts = list(a.parts, id, notes), about = go(ABOUT[id] && `tech:${ABOUT[id]}`), box = Object.assign(document.createElement('div'), { className: 'ways' }); box.append(...waysOf(seen.machines[id], d => open(d), { inside: 'Part of' })); panel.replaceChildren(...(links ? [swap(id, 'See how it connects', true)] : []), ...parts.rows, ...(about ? [button(about)] : []), where(id, seen), beside(id), ...(box.childNodes.length ? [box] : [])); panel.scrollTop = 0;
       const view = { target: [0, 0, 0], height: 4, aspect: 1.35, ...m.view }, az0 = view.az ?? Math.PI / 4, pol = view.pol ?? Math.acos(1 / Math.sqrt(3));
       const boxes = t => { a.explode(t); a.updateMatrixWorld(true); return a.parts.map(p => new kit.T.Box3().setFromObject(p.node)).filter(b => !b.isEmpty()); }, usual = boxes(.7), widest = boxes(1), from = view.target;
       const aim = az => { const f = kit.framing(usual, az, pol), r = [Math.cos(az), 0, -Math.sin(az)], d = r.reduce((n, v, i) => n + v * (f.target[i] - from[i]), 0); return from.map((v, i) => v + r[i] * d); }; // the usual state stands in the middle, from each side
@@ -34,6 +35,7 @@ export default {
     /** A button that opens a door, with the name of the page behind it. */
     const button = (door, at) => { const b = document.createElement('button'), name = t => { b.textContent = `${door.scene === 'tech' ? 'Read about' : 'Take apart'}: ${t}`; }; Object.assign(b, { type: 'button', className: 'line', onclick: () => open(door, at?.()) }); if (door.scene === 'tech') { b.textContent = 'Read about it'; library(data).then(l => l.get(door.arg) && name(l.get(door.arg).name), () => {}); } else if (door.scene === 'assembly') name(machineOf(door.arg).name); else b.textContent = 'See it as a diagram'; return b; };
     /** The same machine next to another one. */
+    const where = (id, seen) => { const b = Object.assign(document.createElement('button'), { type: 'button', className: 'line', textContent: 'Where is it?', hidden: true, onclick: () => open({ scene: 'world', arg: `part-${id}` }) }); library(data).catch(() => new Map()).then(l => { b.hidden = !hasPlaces(`part-${id}`, l.get(ABOUT[id]), { tech: {}, ...seen }); }); return b; };
     const beside = id => { const b = document.createElement('button'), to = partner(id, catalogue); Object.assign(b, { type: 'button', className: 'line', textContent: `Compare with: ${machineOf(to).name}`, onclick: () => open({ scene: 'pair', arg: `${id}-${to}` }) }); return b; };
     const el = (tag, ...in_) => { const e = document.createElement(tag); e.append(...in_); return e; }, cite = r => (r ? Object.assign(el('a', r.publisher), { href: r.url, title: r.title, target: '_blank', rel: 'noopener' }) : '');
     /** What a part is, why it is there, and something to remember, each with its source. */
