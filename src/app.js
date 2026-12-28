@@ -4,7 +4,7 @@ import * as geo from './core/geo.js';
 import { Callouts } from './core/callouts.js';
 import { styles } from './styles/index.js';
 import { scenes } from './scenes/index.js';
-import { says } from './core/doors.js';
+import { says, spot3 } from './core/doors.js';
 import { room as leaves, column } from './core/room.js';
 import { library } from './core/tech.js';
 import { machineOf } from './parts/index.js';
@@ -162,7 +162,7 @@ const calm = async () => { do await new Promise(r => (window.requestIdleCallback
 /** The pointer rests on a door: ask for the files behind it. A scene says in `ahead` which files those are. */
 const ahead = d => { if (d === ahead.at) return; ahead.at = d; clearTimeout(ahead.t); if (d) ahead.t = setTimeout(() => scenes.find(s => s.id === d.scene)?.load().then(m => m.default.ahead?.(d.arg || '', app)).catch(() => {}), 60); };
 /** A click that opens a text also shows it. */ const act = d => { const was = $('part-panel'); d.act?.(); if ($('part-panel') !== was) fold(false); else name(); };
-const follow = (d, touch) => (app.content.choose?.(d, touch) ? fold(false) /* the list shows what was chosen */ : d.enter ? open(d.enter, d.at || d.item?.at?.() || (d.node && kit.centre(d.node))) : act(d));
+const follow = (d, touch) => (app.content.choose?.(d, touch) ? fold(false) /* the list shows what was chosen */ : d.enter ? open(d.enter, spot3(d) || (d.node && kit.centre(d.node))) : act(d));
 let down = null, rest = null, clicked = { t: -1e9 }; /* rest: the last place of the pointer */ const spot = e => { const r = stage.getBoundingClientRect(), k = scale(r); return [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; };
 /** The browser gives a click during a dissolve to the page as a whole. End the dissolve and pass the click on. */
 const through = (e, make) => { if (e.target !== root || !root.dataset.go) return; swap.now.skipTransition(); make(document.elementFromPoint(e.clientX, e.clientY)); };
