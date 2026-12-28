@@ -10,7 +10,7 @@ test('the button and the globe agree, and each place is complete', () => {
     if (g.length) assert.ok(middle(g));
   }
 });
-test('most technologies have a place', () => assert.ok([...techs.keys()].filter(t => placesOf(`tech-${t}`, all).length).length >= 165));
+test('most technologies have a place', () => assert.ok([...techs.keys()].filter(t => placesOf(`tech-${t}`, all).length).length >= 200));
 test('sites stand apart, and the story goes forward in time', () => {
   const g = Object.fromEntries(placesOf('tech-submarine-fiber-cable', all).map(x => [x.id, x])); assert.equal(g.site.list.length, 8); assert.ok(g.site.all.n > 100); g.site.list.forEach((p, i) => g.site.list.slice(i + 1).forEach(q => assert.ok(far(p, q) > 700)));
   for (const t of techs.keys()) { const y = (placesOf(`tech-${t}`, all).find(x => x.id === 'story')?.list || []).map(p => p.year || +(/\b(?:1[89]|20)\d\d\b/.exec(p.text)?.[0] || 9999)); assert.deepEqual(y, [...y].sort((a, b) => a - b), t); }
