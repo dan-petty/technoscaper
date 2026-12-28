@@ -3,7 +3,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { PARTS, SITE, KIND, slug, machine } from '../src/core/doors.js'; import { mentions } from '../src/core/tech.js'; import { catalogue } from '../src/parts/index.js';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data'), json = f => JSON.parse(fs.readFileSync(path.join(root, `${f}.json`), 'utf8')), there = f => fs.existsSync(path.join(root, `${f}.json`));
-const MOST = { inside: 5, diagrams: 5, signals: 4, failures: 4, security: 4, companies: 5, places: 4 }; // so many of each kind, the best ones first
+const MOST = { inside: 5, diagrams: 5, signals: 4, failures: 4, security: 4, privacy: 4, companies: 5, places: 4 }; // so many of each kind, the best ones first
 const REAL = ['datahall', 'rack', 'server', 'cable', 'satellite']; // models that stand for the thing itself, and not for an idea
 /** Returns { tech: { id: { inside, diagrams, signals, companies } }, machines: { id: { inside, diagrams, companies, places } } }; each entry is [door, name]. */
 export function ways() {
@@ -18,7 +18,7 @@ export function ways() {
   for (const x of json('signals/interference').items) if (x.tech) put(`tech:${x.tech}`, 'signals', `links:interference-${x.id}`, `${x.name}, against noise`);
   for (const x of json('signals/materials').items) for (const to of [x.tech && `tech:${x.tech}`, x.part && x.part[0].split('-')[0]]) if (to) put(to, 'signals', `links:materials-${x.id}`, `${x.name}, a raw material`);
   for (const [page, says] of [['headers', 'bit by bit'], ['addresses'], ['protocols', 'among the protocols']]) for (const x of json(`protocols/${page}`).items) if (x.tech && !(page === 'protocols' && x.header)) put(`tech:${x.tech}`, 'signals', `links:${page}-${x.id}`, says ? `${x.name}, ${says}` : x.name);
-  for (const k of ['failures', 'security']) for (const x of json(k).items) for (const [to] of x.doors) put(to, k, `links:${k}-${x.id}`, `${x.name}, ${x.year}`);
+  for (const k of ['failures', 'security', 'privacy']) for (const x of json(k).items) for (const [to] of x.doors) put(to, k, `links:${k}-${x.id}`, `${x.name}, ${x.year}`);
   // One entry for each company, and the largest companies first. A part whose name says it comes before a part that only mentions it. Energy parts have the model of a transformer or a generator as a sign for all power, so they do not count.
   const firms = []; json('companies/index').companies.forEach((c, n) => { for (const x of json(`companies/${c.id}`).components) if (x.layer !== 'energy') { const inName = mentions(x.name); for (const t of mentions(`${x.name} ${x.what}`)) firms.push([inName.includes(t) ? n : 100 + n, `tech:${t}`, c, x]); if (REAL.includes(x.icon) && machine(x)) firms.push([n, `assembly:${machine(x)}`, c, x]); } });
   const met = new Set(); for (const [, to, c, x] of firms.sort((a, b) => a[0] - b[0])) if (!met.has(to + c.id)) { met.add(to + c.id); put(to, 'companies', `stack:${c.id}-${x.id}`, `${c.name}: ${x.name}`); }

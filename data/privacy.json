@@ -1,0 +1,2113 @@
+{
+ "id": "privacy",
+ "title": "Who follows you",
+ "asOf": "2026-12-28",
+ "kinds": [
+  {
+   "id": "browser",
+   "name": "In your browser"
+  },
+  {
+   "id": "phone",
+   "name": "On your phone"
+  },
+  {
+   "id": "names",
+   "name": "With your name"
+  },
+  {
+   "id": "things",
+   "name": "Devices and shops"
+  },
+  {
+   "id": "state",
+   "name": "States"
+  }
+ ],
+ "items": [
+  {
+   "id": "cookies",
+   "name": "The first ad cookies",
+   "date": "2000-02-01",
+   "year": 2000,
+   "when": "February 2000",
+   "kind": "browser",
+   "what": "A cookie lets a shop remember your cart. Ad companies used the same small file to see one browser on many sites.",
+   "ref": 2,
+   "story": "In 1994 the browser maker Netscape made the cookie, a small file that lets a site know a browser again. Pages also load banners from ad companies, and those can set a cookie too. DoubleClick, founded in 1995, showed banners on a network of sites. In 1999 it bought Abacus Direct, a company with data about what people buy from catalogs. Privacy groups feared a list with real names. In February 2000 the Federal Trade Commission said that it would look into it.",
+   "cost": "The commission found no evidence that names were used. In a settlement, DoubleClick had to explain itself in easy words.",
+   "text": [
+    "flowchart LR",
+    "  subgraph home [At home]",
+    "    user[Reader] --> browser[Browser]",
+    "  end",
+    "  browser --> news[News site]",
+    "  browser --> shop[Shop site]",
+    "  subgraph ads [Ad company]",
+    "    banner[Banner server] --> list[List of visits]",
+    "  end",
+    "  news -->|loads a banner| banner",
+    "  shop -->|loads a banner| banner",
+    "  buys[Catalog purchases] -.->|plan: add names| list",
+    "  list -->|fitting ad| browser"
+   ],
+   "draw": {
+    "user": "user",
+    "browser": "browser",
+    "news": "document",
+    "shop": "cart",
+    "banner": "server",
+    "list": "table",
+    "buys": "catalog"
+   },
+   "chain": [
+    {
+     "name": "You read the news",
+     "text": "You open a news site. It sets its own cookie, so that it knows you again. That was the idea of the cookie in 1994.",
+     "ref": 0,
+     "on": [
+      "user",
+      "user>browser",
+      "browser>news",
+      "news"
+     ],
+     "hit": []
+    },
+    {
+     "name": "The page loads a banner",
+     "text": "The banner comes from another company. Your browser asks that company for it and gets a second cookie, with a number.",
+     "ref": 1,
+     "stop": "The browser takes no cookies from other sites. Safari and Firefox do this by default.",
+     "on": [
+      "news>banner",
+      "banner"
+     ]
+    },
+    {
+     "name": "The same number again",
+     "text": "A shop shows a banner of the same company. The browser sends the number back. Now the company knows that one browser was on both sites.",
+     "ref": 1,
+     "stop": "The browser keeps a separate cookie box for each site.",
+     "on": [
+      "browser>shop",
+      "shop",
+      "shop>banner"
+     ],
+     "hit": [
+      "banner"
+     ]
+    },
+    {
+     "name": "A list of visits",
+     "text": "Each banner adds a line. Over time, the list shows which pages one browser read on all sites with these banners.",
+     "ref": 1,
+     "stop": "A rule: delete the list after a short time.",
+     "on": [
+      "banner>list",
+      "list"
+     ]
+    },
+    {
+     "name": "A plan to add names",
+     "text": "DoubleClick bought a company with data about catalog purchases. Privacy groups said that this would tie real names to the lists.",
+     "ref": 2,
+     "stop": "Nobody may join two lists without a clear yes from the person.",
+     "on": [
+      "buys",
+      "buys>list"
+     ]
+    },
+    {
+     "name": "Ads that fit",
+     "text": "The company picks the next banner from the list.",
+     "ref": 1,
+     "on": [
+      "list>browser",
+      "browser"
+     ]
+    }
+   ],
+   "quirk": {
+    "text": "In February 1996 the group that wrote the cookie standard already called cookies from other sites a serious threat to privacy. Its rule of 1997 said: off by default. The browser makers did not follow it.",
+    "ref": 0
+   },
+   "doors": [
+    [
+     "tech:world-wide-web",
+     "Read about: World Wide Web"
+    ],
+    [
+     "links:headers-http2",
+     "See an HTTP/2 header"
+    ]
+   ]
+  },
+  {
+   "id": "fingerprint",
+   "name": "The browser fingerprint",
+   "date": "2010-02-15",
+   "year": 2010,
+   "when": "January 27 to February 15, 2010",
+   "kind": "browser",
+   "what": "No cookie is necessary: the screen, the fonts and the versions together are often enough to know one browser again.",
+   "ref": 3,
+   "story": "In early 2010 the Electronic Frontier Foundation, a digital rights group, asked people to test their browsers on a website. It wrote down what each browser tells any page: its version, the screen size, the time zone, the plugins and the fonts. Of 470,161 browsers, 83.6 percent had a combination that no other browser in the test had. Many visitors were people who care about privacy. The test still exists. Its name today is Cover Your Tracks.",
+   "quote": {
+    "text": "In this sample of privacy-conscious users, 83.6% of the browsers seen had an instantaneously unique fingerprint",
+    "by": "Peter Eckersley of the Electronic Frontier Foundation, 2010",
+    "ref": 3
+   },
+   "cost": "Deleting cookies does not help against it. The visitor sees nothing.",
+   "text": [
+    "flowchart LR",
+    "  subgraph pc [Your computer]",
+    "    screen[Screen size] --> browser[Browser]",
+    "    fonts[Fonts] --> browser",
+    "    zone[Time zone] --> browser",
+    "  end",
+    "  browser -->|tells each page| script[Script in a page]",
+    "  script --> sum[One short number]",
+    "  sum -->|compare| known[Known browsers]",
+    "  known -->|seen before| site[Site or ad company]"
+   ],
+   "draw": {
+    "screen": "computer",
+    "fonts": "document",
+    "zone": "clock",
+    "browser": "browser",
+    "script": "code",
+    "sum": "badge",
+    "known": "table",
+    "site": "building"
+   },
+   "chain": [
+    {
+     "name": "A page asks",
+     "text": "A script in the page asks for the screen, the time zone and the fonts. A browser answers such questions, because pages need some of the answers.",
+     "ref": 3,
+     "stop": "The browser stops known tracking scripts.",
+     "on": [
+      "browser>script",
+      "script"
+     ]
+    },
+    {
+     "name": "Small answers",
+     "text": "Each answer alone is harmless. Many people have the same screen or the same time zone.",
+     "ref": 3,
+     "stop": "The browser gives everybody the same answers.",
+     "on": [
+      "screen",
+      "screen>browser",
+      "zone",
+      "zone>browser",
+      "fonts",
+      "fonts>browser",
+      "browser"
+     ]
+    },
+    {
+     "name": "One short number",
+     "text": "The script puts the answers together and makes one short number from them. That is the fingerprint.",
+     "ref": 3,
+     "on": [
+      "script>sum",
+      "sum"
+     ]
+    },
+    {
+     "name": "Compare",
+     "text": "The number is compared with earlier ones. In the test, at best one in 286,777 other browsers had the same one.",
+     "ref": 3,
+     "on": [
+      "sum>known",
+      "known"
+     ]
+    },
+    {
+     "name": "Known again",
+     "text": "A site can know the browser again, also after the cookies are gone.",
+     "ref": 3,
+     "on": [
+      "known>site",
+      "site"
+     ]
+    }
+   ],
+   "quirk": {
+    "text": "Of the browsers with Flash or Java, 94.2 percent were unique in the test. Flash gave each page a list of the fonts.",
+    "ref": 3
+   },
+   "doors": [
+    [
+     "diagram:you",
+     "See what your browser tells"
+    ],
+    [
+     "tech:world-wide-web",
+     "Read about: World Wide Web"
+    ]
+   ]
+  },
+  {
+   "id": "pixel",
+   "name": "The pixel in the pharmacy",
+   "date": "2023-02-01",
+   "year": 2023,
+   "kind": "browser",
+   "what": "A site for cheaper medicine promised to keep health data secret. The FTC says that ad companies got it.",
+   "ref": 4,
+   "story": "GoodRx helps people in the United States to pay less for medicine. Since 2017, the Federal Trade Commission says, it promised never to share health data with advertisers. But Facebook, Google, Criteo and others got data about medicines and illnesses. In August 2019 GoodRx uploaded lists of people who had bought heart and blood pressure medicine, with their mail addresses and phone numbers, so that Facebook could find their profiles. In February 2023 GoodRx agreed to pay $1.5 million.",
+   "quote": {
+    "text": "Digital health companies and mobile apps should not cash in on consumers’ extremely sensitive and personally identifiable health information",
+    "by": "Samuel Levine of the Federal Trade Commission, February 1, 2023",
+    "ref": 4
+   },
+   "cost": "More than 55 million people have visited or used GoodRx since January 2017.",
+   "text": [
+    "flowchart LR",
+    "  subgraph home [At home]",
+    "    patient[Patient] --> browser[Browser]",
+    "  end",
+    "  subgraph rx [Medicine discounts]",
+    "    page[Page of a medicine] --> pixel[Invisible pixel]",
+    "    bought[List of buyers]",
+    "  end",
+    "  browser --> page",
+    "  pixel -->|page and visitor| ads[Ad platforms]",
+    "  patient -->|coupon| bought",
+    "  bought -->|mail and phone| match[Find the profiles]",
+    "  match --> ads",
+    "  ads -->|health ads| browser"
+   ],
+   "draw": {
+    "patient": "user",
+    "browser": "browser",
+    "page": "document",
+    "pixel": "lens",
+    "bought": "table",
+    "ads": "megaphone",
+    "match": "badge"
+   },
+   "chain": [
+    {
+     "name": "A look at a medicine",
+     "text": "A patient looks for a cheaper price. The address of the page names the medicine.",
+     "ref": 4,
+     "stop": "The site sends as little as possible in the address of a page.",
+     "on": [
+      "patient",
+      "patient>browser",
+      "browser",
+      "browser>page",
+      "page"
+     ],
+     "hit": [
+      "page"
+     ]
+    },
+    {
+     "name": "The invisible pixel",
+     "text": "A page can hold a picture of one pixel from another company. To load it, the browser tells that company who asks, and often for which page.",
+     "ref": 5,
+     "stop": "No pixel of an ad company on pages about health. A blocker in the browser stops most of them.",
+     "on": [
+      "page>pixel",
+      "pixel",
+      "pixel>ads"
+     ]
+    },
+    {
+     "name": "A list of buyers",
+     "text": "In August 2019 GoodRx made lists of people who had bought certain medicines, for example for the heart.",
+     "ref": 4,
+     "stop": "Health data may be used for the care only, not for ads.",
+     "on": [
+      "patient>bought",
+      "bought"
+     ]
+    },
+    {
+     "name": "Find the profiles",
+     "text": "It uploaded their mail addresses, phone numbers and advertising IDs. With them, Facebook could find the profiles.",
+     "ref": 4,
+     "stop": "The person must say yes before a list goes to another company.",
+     "on": [
+      "bought>match",
+      "match",
+      "match>ads"
+     ]
+    },
+    {
+     "name": "Ads about the illness",
+     "text": "These people then saw ads about health on Facebook and Instagram.",
+     "ref": 4,
+     "on": [
+      "ads",
+      "ads>browser",
+      "browser"
+     ]
+    }
+   ],
+   "quirk": {
+    "text": "The page had a seal that suggested that it follows the US health privacy law. The FTC says that this was false.",
+    "ref": 4
+   },
+   "doors": [
+    [
+     "tech:world-wide-web",
+     "Read about: World Wide Web"
+    ],
+    [
+     "links:security",
+     "See famous security events"
+    ]
+   ]
+  },
+  {
+   "id": "avast",
+   "name": "The guard that sold",
+   "date": "2024-02-22",
+   "year": 2024,
+   "kind": "browser",
+   "what": "A program against viruses and trackers wrote down which pages its users visited. A sister company sold the lists.",
+   "ref": 6,
+   "story": "Avast makes programs against viruses. It also promised to block trackers. The Federal Trade Commission says that its programs and browser extensions collected the visited pages of their users. From 2014 to 2020 its company Jumpshot sold this data to more than 100 buyers. Avast said that names were removed. But each browser had its own fixed number, and each visit had an exact time. In February 2024 Avast agreed to pay $16.5 million and may no longer sell such data for ads.",
+   "quote": {
+    "text": "Avast promised users that its products would protect the privacy of their browsing data but delivered the opposite",
+    "by": "Samuel Levine of the Federal Trade Commission, February 22, 2024",
+    "ref": 6
+   },
+   "cost": "Every page that a user visited could be in the data, with the time and the city.",
+   "text": [
+    "flowchart LR",
+    "  subgraph pc [Your computer]",
+    "    user[User] --> browser[Browser]",
+    "    guard[Virus guard] -->|watches| browser",
+    "  end",
+    "  browser --> web[Websites]",
+    "  subgraph sale [Data company]",
+    "    store[Store of visits] --> clean[Names removed]",
+    "    clean -->|one number per browser| feed[Data for sale]",
+    "  end",
+    "  guard -->|every address| store",
+    "  feed --> buyers[Over 100 buyers]",
+    "  own[Data of the buyer] -->|same time, same page| buyers"
+   ],
+   "draw": {
+    "user": "user",
+    "browser": "browser",
+    "guard": "shield",
+    "web": "globe",
+    "store": "drive",
+    "clean": "funnel",
+    "feed": "parcel",
+    "buyers": "building",
+    "own": "table"
+   },
+   "chain": [
+    {
+     "name": "A guard moves in",
+     "text": "A user installs a program that must see all pages, because it looks for danger on them.",
+     "ref": 6,
+     "stop": "A guard compares pages with a list on the computer itself.",
+     "on": [
+      "user",
+      "user>browser",
+      "guard",
+      "guard>browser",
+      "browser",
+      "browser>web",
+      "web"
+     ],
+     "hit": []
+    },
+    {
+     "name": "Every address leaves",
+     "text": "The program sent the visited addresses to its maker. The company did not make clear what else happened with them.",
+     "ref": 6,
+     "stop": "The program keeps the visits on the computer, or asks first.",
+     "on": [
+      "guard>store",
+      "store"
+     ]
+    },
+    {
+     "name": "Names removed",
+     "text": "Avast said that a special method removes what names a person. The FTC says that it was not enough.",
+     "ref": 6,
+     "stop": "Sell only sums, such as visitors per page, and no single visits.",
+     "on": [
+      "store>clean",
+      "clean"
+     ]
+    },
+    {
+     "name": "One number per browser",
+     "text": "The data had a fixed number for each browser, each page, the exact time, the kind of device and the city.",
+     "ref": 6,
+     "stop": "A new number for each day, so that visits do not add up.",
+     "on": [
+      "clean>feed",
+      "feed"
+     ]
+    },
+    {
+     "name": "A buyer finds you",
+     "text": "Who also has a list with names can look for the same page at the same second. Then the number has a name.",
+     "ref": 6,
+     "on": [
+      "feed>buyers",
+      "own",
+      "own>buyers",
+      "buyers"
+     ]
+    }
+   ],
+   "doors": [
+    [
+     "tech:data-warehouse",
+     "Read about: Data warehouse"
+    ]
+   ]
+  },
+  {
+   "id": "flashlight",
+   "name": "The curious flashlight",
+   "date": "2013-12-05",
+   "year": 2013,
+   "kind": "phone",
+   "what": "An app that only switches on a light sent the place of the phone to ad networks.",
+   "ref": 7,
+   "story": "Brightest Flashlight was a free app that switches on the lights of an Android phone. People had downloaded it tens of millions of times. In December 2013 the Federal Trade Commission said that the app sent the exact place of the phone and its fixed number to other companies, also to ad networks. The rules of the app did not say so. There was a choice between Accept and Refuse, but the app sent data before anybody could touch a button.",
+   "quote": {
+    "text": "this flashlight app left them in the dark about how their information was going to be used.",
+    "by": "Jessica Rich of the Federal Trade Commission, December 5, 2013",
+    "ref": 7
+   },
+   "cost": "Tens of millions of downloads. The maker had to delete the data and to ask first from then on.",
+   "text": [
+    "flowchart LR",
+    "  subgraph phone [Phone]",
+    "    gps[Location sensor] --> app[Flashlight app]",
+    "    id[Number of the phone] --> app",
+    "    app --> light[Light]",
+    "  end",
+    "  user[User] --> app",
+    "  app --> ask{Accept or refuse?}",
+    "  app -->|place and number| net[Ad network]",
+    "  net --> others[Other companies]",
+    "  net -->|ads for this place| app"
+   ],
+   "draw": {
+    "user": "user",
+    "gps": "gauge",
+    "id": "badge",
+    "app": "phone",
+    "light": "plug",
+    "ask": "decision",
+    "net": "megaphone",
+    "others": "building"
+   },
+   "chain": [
+    {
+     "name": "You want light",
+     "text": "A user downloads a free app that does one thing: it switches on the light.",
+     "ref": 7,
+     "on": [
+      "user",
+      "user>app",
+      "app>light",
+      "light"
+     ],
+     "hit": []
+    },
+    {
+     "name": "It can read more",
+     "text": "On the phone, the app could also read the exact place and the fixed number of the phone.",
+     "ref": 7,
+     "stop": "The phone asks: may this app know where you are? A flashlight gets a no.",
+     "on": [
+      "gps",
+      "gps>app",
+      "id",
+      "id>app",
+      "app"
+     ],
+     "hit": [
+      "app"
+     ]
+    },
+    {
+     "name": "It sends first",
+     "text": "When the app opened for the first time, it already sent the place and the number to other companies.",
+     "ref": 7,
+     "stop": "No data leaves before the user has answered.",
+     "on": [
+      "app>net",
+      "net"
+     ]
+    },
+    {
+     "name": "A choice without effect",
+     "text": "Then came the question: Accept or Refuse. Both had the same result, because the data was gone.",
+     "ref": 7,
+     "on": [
+      "app>ask",
+      "ask"
+     ],
+     "hit": [
+      "ask"
+     ]
+    },
+    {
+     "name": "It travels on",
+     "text": "Ad networks and other companies had a place and a number that does not change.",
+     "ref": 7,
+     "on": [
+      "net>others",
+      "others",
+      "net>app"
+     ]
+    }
+   ],
+   "doors": [
+    [
+     "assembly:phone",
+     "Take a phone apart"
+    ],
+    [
+     "tech:gps",
+     "Read about: GPS"
+    ]
+   ]
+  },
+  {
+   "id": "adid",
+   "name": "The number for ads",
+   "date": "2021-04-26",
+   "year": 2021,
+   "kind": "phone",
+   "what": "Each phone has a number only for advertising. Since 2021 an iPhone asks before an app may read it, and most people say no.",
+   "ref": 8,
+   "story": "An iPhone has a number that exists only for advertising. Apps gave it to ad companies, and with it these could see that the user of one app was also the user of another. A setting could stop this, but only about one in five people used it. In April 2021 Apple turned the rule around with iOS 14.5: an app must ask first. A company that measures ads said in May 2021 that 96 percent of the users in the United States did not allow it.",
+   "cost": "Before 2021, silence was a yes. Now silence is a no. A phone can still be followed in other ways.",
+   "text": [
+    "flowchart LR",
+    "  subgraph phone [Your phone]",
+    "    num[Number for ads] --> ask{May this app track?}",
+    "    ask --> game[Game]",
+    "    ask --> shoes[Shoe shop]",
+    "  end",
+    "  game -->|number, playing| firm[Ad company]",
+    "  shoes -->|number, red shoes| firm",
+    "  firm --> person[One profile]",
+    "  person -->|ad for red shoes| game"
+   ],
+   "draw": {
+    "num": "badge",
+    "ask": "decision",
+    "game": "game",
+    "shoes": "cart",
+    "firm": "megaphone",
+    "person": "user"
+   },
+   "chain": [
+    {
+     "name": "A number for ads",
+     "text": "The phone has a number for advertising. It has no name in it, but it is the same in all apps.",
+     "ref": 8,
+     "stop": "The user switches the number off in the settings.",
+     "on": [
+      "num",
+      "num>ask"
+     ]
+    },
+    {
+     "name": "A shop looks",
+     "text": "You look at red shoes in the app of a shop. It sends the number and the shoes to an ad company.",
+     "ref": 8,
+     "stop": "The phone asks: may this app track you? You say no, and the app gets only zeros.",
+     "on": [
+      "ask>shoes",
+      "shoes",
+      "shoes>firm",
+      "firm"
+     ]
+    },
+    {
+     "name": "A game sends too",
+     "text": "A game sends the same number when you play. It does not know you, and does not need to.",
+     "ref": 8,
+     "stop": "One no for all apps in the settings of the phone.",
+     "on": [
+      "ask>game",
+      "game",
+      "game>firm"
+     ]
+    },
+    {
+     "name": "One profile",
+     "text": "The ad company sees one number in two apps, and joins both to one profile.",
+     "ref": 8,
+     "on": [
+      "firm>person",
+      "person"
+     ]
+    },
+    {
+     "name": "The shoes follow you",
+     "text": "The game shows an ad for the red shoes. Nobody had to know your name for that.",
+     "ref": 8,
+     "on": [
+      "person>game"
+     ]
+    }
+   ],
+   "quirk": {
+    "text": "Apple calls it tracking when an app joins its data with data of other companies for ads. Joining data inside one company does not count.",
+    "ref": 9
+   },
+   "doors": [
+    [
+     "assembly:phone",
+     "Take a phone apart"
+    ],
+    [
+     "tech:smartphone",
+     "Read about: Smartphone"
+    ]
+   ]
+  },
+  {
+   "id": "location",
+   "name": "The location seller",
+   "date": "2024-01-09",
+   "year": 2024,
+   "kind": "phone",
+   "what": "A small piece of code in many apps collected where phones go. The FTC says that visits to clinics and shelters were for sale.",
+   "ref": 10,
+   "story": "X-Mode offered a small building block to app makers. With it, an app sends the exact place of a phone. The company, later named Outlogic, had also its own apps, such as Drunk Mode. It sold the places to hundreds of clients, also to contractors of the government. The Federal Trade Commission says that until May 2023 it had no rule to take out visits to clinics, places of worship and shelters. In January 2024 it was forbidden to sell sensitive places.",
+   "cost": "A phone that sleeps at one address each night shows where its owner lives.",
+   "text": [
+    "flowchart LR",
+    "  subgraph phones [Phones]",
+    "    weather[An app] --> kit[Building block]",
+    "    own[Apps of the company] --> kit",
+    "  end",
+    "  kit -->|place, time, number| broker[Location company]",
+    "  other[Other data sellers] --> broker",
+    "  broker --> map[All places of a phone]",
+    "  map --> night[Where it sleeps]",
+    "  map --> clinic[Clinic or shelter]",
+    "  broker --> clients[Hundreds of clients]"
+   ],
+   "draw": {
+    "weather": "phone",
+    "own": "phone",
+    "kit": "extension",
+    "broker": "building",
+    "other": "building",
+    "map": "map",
+    "night": "building",
+    "clinic": "hospital",
+    "clients": "users"
+   },
+   "chain": [
+    {
+     "name": "A useful app",
+     "text": "You allow an app to know your place, because it needs it. It does not say clearly who else will get it.",
+     "ref": 10,
+     "stop": "Allow the place only while you use the app, and only roughly.",
+     "on": [
+      "weather",
+      "own"
+     ],
+     "hit": []
+    },
+    {
+     "name": "A building block inside",
+     "text": "Inside is code of another company. It sends the exact place, the time and the number for ads of the phone.",
+     "ref": 10,
+     "stop": "The app store looks which foreign code is inside an app.",
+     "on": [
+      "weather>kit",
+      "own>kit",
+      "kit"
+     ]
+    },
+    {
+     "name": "A company collects",
+     "text": "The places of many apps come together. The company also bought data from other sellers.",
+     "ref": 10,
+     "stop": "The phone has no fixed number, so the places do not add up.",
+     "on": [
+      "kit>broker",
+      "other",
+      "other>broker",
+      "broker"
+     ]
+    },
+    {
+     "name": "The line on the map",
+     "text": "The places of one number make a line. Where it stays at night is probably the home, says the FTC in a similar case.",
+     "ref": 11,
+     "stop": "Keep only sums, such as visitors per hour.",
+     "on": [
+      "broker>map",
+      "map",
+      "map>night",
+      "night"
+     ]
+    },
+    {
+     "name": "Places that say much",
+     "text": "The line can show a visit to a clinic, a church or a shelter. The company did not take such places out.",
+     "ref": 10,
+     "stop": "A list of sensitive places that never go into the data.",
+     "on": [
+      "map>clinic",
+      "clinic"
+     ]
+    },
+    {
+     "name": "For sale",
+     "text": "Hundreds of clients could buy the raw data.",
+     "ref": 10,
+     "on": [
+      "broker>clients",
+      "clients"
+     ]
+    }
+   ],
+   "quirk": {
+    "text": "In 2022 the FTC looked at a free sample of another seller, Kochava. One week of data had more than 61 million phones.",
+    "ref": 11
+   },
+   "doors": [
+    [
+     "tech:gps",
+     "Read about: GPS"
+    ],
+    [
+     "diagram:how-gps",
+     "See how GPS finds a place"
+    ],
+    [
+     "assembly:phone",
+     "Take a phone apart"
+    ]
+   ]
+  },
+  {
+   "id": "auction",
+   "name": "The ad auction",
+   "date": "2024-12-03",
+   "year": 2024,
+   "kind": "phone",
+   "what": "Your visit is offered to many companies before the page is there. One of them kept the data although it did not win.",
+   "ref": 12,
+   "story": "Many ads are sold in an auction while the page loads. The site sends a bid request to many companies: what the device is, where it is, and a number of the visitor. The winner shows the ad. The Federal Trade Commission says that the data company Mobilewalla took part and kept the requests, also when it did not win. From January 2018 to June 2020 it collected more than 500 million numbers of phones with exact places, and sold them.",
+   "quote": {
+    "text": "Mobilewalla collected massive amounts of sensitive consumer data – including visits to health clinics and places of worship – and sold this data in a way that exposed consumers to harm",
+    "by": "Samuel Levine of the Federal Trade Commission, December 3, 2024",
+    "ref": 12
+   },
+   "cost": "The company made groups for sale, such as pregnant women, and a report about people at a protest.",
+   "text": [
+    "flowchart LR",
+    "  you[You open a page] --> site[Site or app]",
+    "  subgraph sale [In a tenth of a second]",
+    "    market[Ad exchange] --> a[Bidder A]",
+    "    market --> b[Bidder B]",
+    "    market --> c[Data company]",
+    "  end",
+    "  site -->|bid request| market",
+    "  a -->|highest bid| ad[Ad on the page]",
+    "  c -->|bid lost, data kept| keep[Store of requests]",
+    "  keep --> groups[Groups of people]",
+    "  groups --> buyers[Buyers]"
+   ],
+   "draw": {
+    "you": "user",
+    "site": "browser",
+    "market": "scale",
+    "a": "building",
+    "b": "building",
+    "c": "building",
+    "ad": "megaphone",
+    "keep": "drive",
+    "groups": "users",
+    "buyers": "building"
+   },
+   "chain": [
+    {
+     "name": "You open a page",
+     "text": "The page or app has a free place for an ad. Before you see it, an auction starts.",
+     "ref": 14,
+     "stop": "The page shows ads that fit the text, not the reader.",
+     "on": [
+      "you",
+      "you>site",
+      "site"
+     ],
+     "hit": []
+    },
+    {
+     "name": "The bid request",
+     "text": "The site describes the visit: the device, the language, the place, the page and a number that stays the same.",
+     "ref": 13,
+     "stop": "Leave out the number and the exact place. The table below shows what is left of yours.",
+     "on": [
+      "site>market",
+      "market"
+     ]
+    },
+    {
+     "name": "Everybody hears it",
+     "text": "The exchange sends the request to many companies at the same time. Each one may bid, and each one can read it.",
+     "ref": 14,
+     "stop": "Only a few checked companies may take part.",
+     "on": [
+      "market>a",
+      "a",
+      "market>b",
+      "b",
+      "market>c",
+      "c"
+     ]
+    },
+    {
+     "name": "One wins",
+     "text": "The highest bid shows its ad. The others get nothing. But they have read the request.",
+     "ref": 14,
+     "on": [
+      "a>ad",
+      "ad"
+     ],
+     "hit": []
+    },
+    {
+     "name": "The loser keeps the data",
+     "text": "Mobilewalla kept the data of requests, also when it had not won.",
+     "ref": 12,
+     "stop": "A rule with checks: who does not win must delete the request.",
+     "on": [
+      "c>keep",
+      "keep"
+     ]
+    },
+    {
+     "name": "Groups of people",
+     "text": "From the places it made groups, for example pregnant women, and sold them.",
+     "ref": 12,
+     "on": [
+      "keep>groups",
+      "groups",
+      "groups>buyers",
+      "buyers"
+     ]
+    }
+   ],
+   "doors": [
+    [
+     "diagram:you",
+     "See your own request"
+    ],
+    [
+     "tech:data-warehouse",
+     "Read about: Data warehouse"
+    ]
+   ],
+   "live": "bid"
+  },
+  {
+   "id": "friends",
+   "name": "The quiz and its friends",
+   "date": "2018-03-17",
+   "year": 2018,
+   "kind": "names",
+   "what": "270,000 people took a quiz. It also took the data of their friends, who never saw it.",
+   "ref": 15,
+   "story": "In 2013 the researcher Aleksandr Kogan made a quiz for Facebook with the name This Is Your Digital Life. About 270,000 people installed it. Facebook allowed such an app to read also the data of their friends. In this way data of up to 87 million profiles came to Cambridge Analytica, a company that worked for election campaigns in the United States. On March 17, 2018, two newspapers published the story of Christopher Wylie, who had worked there. In 2019 Facebook agreed to pay $5 billion.",
+   "quote": {
+    "text": "Despite repeated promises to its billions of users worldwide that they could control how their personal information is shared, Facebook undermined consumers’ choices",
+    "by": "Joe Simons, chairman of the Federal Trade Commission, July 24, 2019",
+    "ref": 16
+   },
+   "cost": "Up to 87 million profiles. The penalty was the largest ever for a privacy case.",
+   "text": [
+    "flowchart LR",
+    "  taker[Quiz taker] -->|yes| quiz[Personality quiz]",
+    "  subgraph fb [Facebook]",
+    "    door[Door for apps] --> prof[Own profile]",
+    "    door --> friends[Profiles of friends]",
+    "  end",
+    "  quiz --> door",
+    "  friends -->|87 million| firm[Cambridge Analytica]",
+    "  prof --> firm",
+    "  firm --> types[Types of people]",
+    "  types --> camp[Election campaigns]",
+    "  camp -->|fitting ads| voter[Voters]"
+   ],
+   "draw": {
+    "taker": "user",
+    "quiz": "document",
+    "door": "api",
+    "prof": "user",
+    "friends": "users",
+    "firm": "building",
+    "types": "chart",
+    "camp": "flag",
+    "voter": "users"
+   },
+   "chain": [
+    {
+     "name": "A quiz",
+     "text": "People answered questions about their character. They were told that it was for research.",
+     "ref": 15,
+     "stop": "The quiz says who pays for it and who gets the answers.",
+     "on": [
+      "taker",
+      "taker>quiz",
+      "quiz"
+     ]
+    },
+    {
+     "name": "The door for apps",
+     "text": "Facebook gave apps a door to its data. An app that a user allowed could read the profile of this user.",
+     "ref": 15,
+     "stop": "An app gets only what it needs for its work.",
+     "on": [
+      "quiz>door",
+      "door",
+      "door>prof",
+      "prof"
+     ]
+    },
+    {
+     "name": "And the friends",
+     "text": "The same door also opened the profiles of the friends. They had not installed the quiz and often did not know.",
+     "ref": 16,
+     "stop": "Only the person can allow it, not a friend.",
+     "on": [
+      "door>friends",
+      "friends"
+     ]
+    },
+    {
+     "name": "To another company",
+     "text": "The data went on to Cambridge Analytica. The settlement says that Facebook did too little about apps that broke its rules.",
+     "ref": 16,
+     "stop": "Facebook checks what apps do with the data.",
+     "on": [
+      "friends>firm",
+      "prof>firm",
+      "firm"
+     ]
+    },
+    {
+     "name": "Types of people",
+     "text": "Likes, birthday and city were enough to sort people into types of character.",
+     "ref": 15,
+     "on": [
+      "firm>types",
+      "types"
+     ]
+    },
+    {
+     "name": "Ads for elections",
+     "text": "Campaigns used the data to help to find voters.",
+     "ref": 15,
+     "on": [
+      "types>camp",
+      "camp",
+      "camp>voter",
+      "voter"
+     ]
+    }
+   ],
+   "quirk": {
+    "text": "On average, one person with the quiz opened the profiles of more than 300 others.",
+    "ref": 15
+   },
+   "doors": [
+    [
+     "stack:meta",
+     "See the technology of Meta"
+    ]
+   ]
+  },
+  {
+   "id": "phonenumber",
+   "name": "A phone number for safety",
+   "date": "2022-05-25",
+   "year": 2022,
+   "kind": "names",
+   "what": "Twitter asked for a phone number to protect the account. Advertisers could then use it to find the person.",
+   "ref": 17,
+   "story": "A second check at the login makes an account safer. For this, Twitter asked its users for a phone number or a mail address. From 2014 to 2019 more than 140 million people gave one. The Federal Trade Commission says that Twitter did not tell them the other use: advertisers had lists of numbers and addresses, and Twitter compared both, so that an ad reached exactly these people. In May 2022 Twitter agreed to pay $150 million. An order of 2011 had already forbidden false promises.",
+   "quote": {
+    "text": "Twitter obtained data from users on the pretext of harnessing it for security purposes but then ended up also using the data to target users with ads",
+    "by": "Lina M. Khan, chair of the Federal Trade Commission, May 25, 2022",
+    "ref": 17
+   },
+   "cost": "More than 140 million people gave a number or an address for their safety.",
+   "text": [
+    "flowchart LR",
+    "  subgraph tw [Twitter]",
+    "    login[Login check] --> nums[Phone numbers]",
+    "    nums --> match[Compare]",
+    "    match --> feed[Timeline]",
+    "  end",
+    "  user[User] -->|for safety| login",
+    "  shop[Advertiser] -->|own customer list| match",
+    "  broker[Data seller] --> shop",
+    "  feed -->|ad for this person| user"
+   ],
+   "draw": {
+    "user": "user",
+    "login": "key",
+    "nums": "table",
+    "match": "scale",
+    "feed": "phone",
+    "shop": "cart",
+    "broker": "building"
+   },
+   "chain": [
+    {
+     "name": "More safety",
+     "text": "The site asks for a phone number: a code to this number makes the login safer. That part is true.",
+     "ref": 17,
+     "stop": "Use an app or a security key as the second check. It needs no phone number.",
+     "on": [
+      "user",
+      "user>login",
+      "login"
+     ],
+     "hit": []
+    },
+    {
+     "name": "The number is stored",
+     "text": "The number stays in the account, next to all that the person reads and writes.",
+     "ref": 17,
+     "stop": "Keep numbers for safety in their own store, which the ad system cannot read.",
+     "on": [
+      "login>nums",
+      "nums"
+     ]
+    },
+    {
+     "name": "A list from outside",
+     "text": "An advertiser brings a list of numbers. They are from its customers or from a data seller.",
+     "ref": 17,
+     "on": [
+      "broker",
+      "broker>shop",
+      "shop"
+     ],
+     "hit": [
+      "shop"
+     ]
+    },
+    {
+     "name": "Compare",
+     "text": "Twitter compared the two lists. A number is a perfect key: it belongs to one person and rarely changes.",
+     "ref": 17,
+     "stop": "Ask first: may we use this number for ads?",
+     "on": [
+      "shop>match",
+      "nums>match",
+      "match"
+     ]
+    },
+    {
+     "name": "An ad for one person",
+     "text": "The ad appears for exactly the people on the list.",
+     "ref": 17,
+     "on": [
+      "match>feed",
+      "feed",
+      "feed>user"
+     ]
+    }
+   ],
+   "doors": [
+    [
+     "diagram:how-call",
+     "See how a phone call finds you"
+    ],
+    [
+     "links:security",
+     "See famous security events"
+    ]
+   ]
+  },
+  {
+   "id": "lookalike",
+   "name": "People like you",
+   "date": "2023-03-02",
+   "year": 2023,
+   "kind": "names",
+   "what": "A service for therapy gave ad platforms the addresses of its users, and asked for more people like them.",
+   "ref": 18,
+   "story": "BetterHelp sells talks with therapists over the internet. Who signs up answers questions about sad thoughts and medicines. The company promised to keep this private. The Federal Trade Commission says that it gave mail addresses, IP addresses and answers to Facebook, Snapchat, Criteo and Pinterest. It told Facebook which people had been in therapy before, so that Facebook could find similar people. That brought tens of thousands of new customers. In March 2023 BetterHelp agreed to pay $7.8 million to its users.",
+   "quote": {
+    "text": "Instead, BetterHelp betrayed consumers’ most personal health information for profit.",
+    "by": "Samuel Levine of the Federal Trade Commission, March 2, 2023",
+    "ref": 18
+   },
+   "cost": "It was the first time that an FTC case gave money back to people whose health data was shared.",
+   "text": [
+    "flowchart LR",
+    "  subgraph help [Therapy service]",
+    "    form[Questions about health] --> list[Mail addresses]",
+    "  end",
+    "  person[Person in need] --> form",
+    "  subgraph ads [Ad platform]",
+    "    seed[Known people] --> model[Find similar people]",
+    "    all[All profiles] --> model",
+    "  end",
+    "  list -->|was in therapy| seed",
+    "  model --> alike[People like them]",
+    "  alike -->|sees the ad, signs up| form"
+   ],
+   "draw": {
+    "person": "user",
+    "form": "document",
+    "list": "table",
+    "seed": "badge",
+    "model": "model",
+    "all": "users",
+    "alike": "users"
+   },
+   "chain": [
+    {
+     "name": "Questions about health",
+     "text": "To find a therapist, a person answers questions about sad thoughts and medicines, and gives a mail address.",
+     "ref": 18,
+     "stop": "Ask only what the therapist needs, and give it only to the therapist.",
+     "on": [
+      "person",
+      "person>form",
+      "form"
+     ],
+     "hit": [
+      "form"
+     ]
+    },
+    {
+     "name": "A promise",
+     "text": "On several pages the service promised to use the answers only for the therapy.",
+     "ref": 18,
+     "stop": "Somebody checks if the promise is true before the page goes online.",
+     "on": [
+      "form>list",
+      "list"
+     ]
+    },
+    {
+     "name": "The list goes out",
+     "text": "The addresses went to ad platforms, with the fact that these people had been in therapy.",
+     "ref": 18,
+     "stop": "Health data never goes to an ad platform.",
+     "on": [
+      "list>seed",
+      "seed"
+     ]
+    },
+    {
+     "name": "Find similar people",
+     "text": "The platform knows the profiles of the people on the list. It looks for others with similar profiles.",
+     "ref": 18,
+     "stop": "The platform refuses lists about health.",
+     "on": [
+      "seed>model",
+      "all",
+      "all>model",
+      "model"
+     ]
+    },
+    {
+     "name": "People like them",
+     "text": "They see the ad because they are similar to people in therapy. Nobody tells them that.",
+     "ref": 18,
+     "on": [
+      "model>alike",
+      "alike",
+      "alike>form"
+     ]
+    }
+   ],
+   "doors": [
+    [
+     "tech:neural-network",
+     "Read about: Neural network"
+    ]
+   ]
+  },
+  {
+   "id": "television",
+   "name": "The TV that watches back",
+   "date": "2017-02-06",
+   "year": 2017,
+   "kind": "things",
+   "what": "A smart TV looked at its own screen each second and reported what was on it.",
+   "ref": 19,
+   "story": "Vizio is a large maker of televisions. From February 2014 its smart TVs wrote down second by second what was on the screen. It did not matter if the picture came from cable, a disc, an antenna or the internet. Facts such as age, sex and income were added, and the lists were sold to companies for ads. The setting had the name Smart Interactivity and did not say what it did. In February 2017 Vizio agreed to pay $2.2 million.",
+   "cost": "11 million televisions. The data from before March 2016 had to be deleted.",
+   "text": [
+    "flowchart LR",
+    "  subgraph room [Living room]",
+    "    disc[Disc or antenna] --> screen",
+    "    cable[Cable box] --> screen[Smart TV]",
+    "    phone[Phone at home]",
+    "  end",
+    "  screen -->|what is on, each second| maker[TV maker]",
+    "  facts[Age, sex, income] --> maker",
+    "  maker --> buyers[Ad companies]",
+    "  buyers -->|ad for this home| phone"
+   ],
+   "draw": {
+    "disc": "drive",
+    "cable": "router",
+    "screen": "terminal",
+    "phone": "phone",
+    "maker": "building",
+    "facts": "table",
+    "buyers": "megaphone"
+   },
+   "chain": [
+    {
+     "name": "A new television",
+     "text": "A family connects the TV to the internet to see films. It also plays discs and normal channels.",
+     "ref": 19,
+     "stop": "Do not connect the TV to the internet. The picture still works.",
+     "on": [
+      "disc",
+      "disc>screen",
+      "cable",
+      "cable>screen",
+      "screen"
+     ],
+     "hit": []
+    },
+    {
+     "name": "It looks at the screen",
+     "text": "Software in the TV collected what is on the screen, second by second, whatever the source.",
+     "ref": 19,
+     "stop": "The TV asks in clear words, and off is the default.",
+     "on": [
+      "screen>maker"
+     ],
+     "hit": [
+      "screen",
+      "maker"
+     ]
+    },
+    {
+     "name": "A name that hides it",
+     "text": "The setting was called Smart Interactivity. It spoke of offers and suggestions, not of a list of all that you watch.",
+     "ref": 19,
+     "stop": "The name of a setting says what it does.",
+     "on": [
+      "maker"
+     ]
+    },
+    {
+     "name": "More about the home",
+     "text": "Age, sex, income and more were added to the lists.",
+     "ref": 19,
+     "stop": "No other data may be added to a list from a device.",
+     "on": [
+      "facts",
+      "facts>maker"
+     ]
+    },
+    {
+     "name": "Ads on other screens",
+     "text": "Companies bought the lists. The ad for a film of last night can then come on the phone.",
+     "ref": 19,
+     "on": [
+      "maker>buyers",
+      "buyers",
+      "buyers>phone",
+      "phone"
+     ]
+    }
+   ],
+   "doors": [
+    [
+     "tech:television",
+     "Read about: Television"
+    ],
+    [
+     "tech:liquid-crystal-display",
+     "Read about: Liquid-crystal display"
+    ]
+   ]
+  },
+  {
+   "id": "voice",
+   "name": "The speaker that kept it all",
+   "date": "2023-05-31",
+   "year": 2023,
+   "kind": "things",
+   "what": "Parents asked to delete what their children had said to a smart speaker. The FTC says that text of it stayed.",
+   "ref": 20,
+   "story": "A smart speaker sends what you say to a data center. Amazon also sold speakers for children, and promised that parents can delete the recordings. In May 2023 the US government said that Amazon had kept recordings of children without an end, if no parent asked. When a parent asked, the text of what the child had said stayed in some databases. Such recordings are useful to teach a computer how children speak. Amazon agreed to pay $25 million.",
+   "quote": {
+    "text": "COPPA does not allow companies to keep children’s data forever for any reason, and certainly not to train their algorithms.",
+    "by": "Samuel Levine of the Federal Trade Commission, May 31, 2023. COPPA is the US privacy law for children",
+    "ref": 20
+   },
+   "cost": "Voices and places were kept for years. The order says that inactive accounts of children must be deleted.",
+   "text": [
+    "flowchart LR",
+    "  subgraph home [At home]",
+    "    child[Child] -->|a question| speaker[Smart speaker]",
+    "    parent[Parent]",
+    "  end",
+    "  subgraph az [Data center]",
+    "    cloud[Speech to text] --> sound[Recordings]",
+    "    cloud --> words[Texts]",
+    "    words --> train[Teach the computer]",
+    "  end",
+    "  speaker -->|sound| cloud",
+    "  cloud -->|answer| speaker",
+    "  parent -->|please delete| sound"
+   ],
+   "draw": {
+    "child": "user",
+    "parent": "user",
+    "speaker": "speaker",
+    "cloud": "model",
+    "sound": "drive",
+    "words": "document",
+    "train": "chip"
+   },
+   "chain": [
+    {
+     "name": "A child asks",
+     "text": "A child asks the speaker something. The speaker sends the sound to a data center, which makes text from it.",
+     "ref": 20,
+     "stop": "The speaker understands simple commands itself and sends nothing.",
+     "on": [
+      "child",
+      "child>speaker",
+      "speaker",
+      "speaker>cloud",
+      "cloud>speaker",
+      "cloud"
+     ],
+     "hit": []
+    },
+    {
+     "name": "It is stored",
+     "text": "The sound and the text are both stored.",
+     "ref": 20,
+     "stop": "Delete both after the answer.",
+     "on": [
+      "cloud>sound",
+      "sound",
+      "cloud>words",
+      "words"
+     ]
+    },
+    {
+     "name": "No end",
+     "text": "Recordings of children stayed for as long as nobody asked. The law for children under 13 allows only the necessary time.",
+     "ref": 20,
+     "stop": "A date of deletion for each recording, without a question.",
+     "on": [
+      "sound"
+     ]
+    },
+    {
+     "name": "A parent asks",
+     "text": "A parent has the recordings deleted. But the text stayed in some databases.",
+     "ref": 20,
+     "stop": "One list of all copies, and a test that each one is gone.",
+     "on": [
+      "parent",
+      "parent>sound"
+     ],
+     "hit": [
+      "words"
+     ]
+    },
+    {
+     "name": "A use for it",
+     "text": "Children speak differently from adults. The government said that the kept voices were a valuable help to teach the computer.",
+     "ref": 20,
+     "on": [
+      "words>train",
+      "train"
+     ]
+    }
+   ],
+   "doors": [
+    [
+     "tech:smart-speaker",
+     "Read about: Smart speaker"
+    ]
+   ]
+  },
+  {
+   "id": "face",
+   "name": "The camera that was wrong",
+   "date": "2023-12-19",
+   "year": 2023,
+   "kind": "things",
+   "what": "Cameras in drugstores compared faces with a list of suspects. Thousands of times they were wrong.",
+   "ref": 21,
+   "story": "Rite Aid is a chain of drugstores in the United States. From 2012 to 2020, cameras in hundreds of its stores compared the faces of customers with a list of people whom it held for thieves. The Federal Trade Commission says that the pictures on the list were often bad, and that the system gave thousands of false alarms. Employees then followed people, searched them or accused them in front of others. In December 2023 Rite Aid was forbidden to use face recognition for five years.",
+   "quote": {
+    "text": "Rite Aid’s reckless use of facial surveillance systems left its customers facing humiliation and other harms",
+    "by": "Samuel Levine of the Federal Trade Commission, December 19, 2023",
+    "ref": 21
+   },
+   "cost": "Thousands of false alarms. They hit some groups of people more often than others.",
+   "text": [
+    "flowchart LR",
+    "  subgraph store [Drugstore]",
+    "    guest[Customer] --> cam[Camera]",
+    "    staff[Employee] -->|follows, accuses| guest",
+    "  end",
+    "  subgraph list [List of suspects]",
+    "    bad[Blurred pictures] --> faces[Faces]",
+    "  end",
+    "  cam -->|a face| match[Face recognition]",
+    "  faces --> match",
+    "  match -->|alarm on the phone| staff"
+   ],
+   "draw": {
+    "guest": "user",
+    "cam": "camera",
+    "staff": "user",
+    "bad": "document",
+    "faces": "users",
+    "match": "model"
+   },
+   "chain": [
+    {
+     "name": "A list of suspects",
+     "text": "The company collected tens of thousands of pictures of people whom it held for thieves.",
+     "ref": 21,
+     "stop": "Only people whom a court has found guilty, and only for a short time.",
+     "on": [
+      "faces"
+     ]
+    },
+    {
+     "name": "Bad pictures",
+     "text": "Many came from security cameras and phones of employees. They were small and blurred.",
+     "ref": 21,
+     "stop": "A picture must be good enough, or it does not go on the list.",
+     "on": [
+      "bad",
+      "bad>faces"
+     ]
+    },
+    {
+     "name": "Every customer",
+     "text": "The camera takes the face of each person who comes in. The customers were not told.",
+     "ref": 21,
+     "stop": "A sign at the door, and a store without cameras of this kind.",
+     "on": [
+      "guest",
+      "guest>cam",
+      "cam",
+      "cam>match"
+     ],
+     "hit": [
+      "cam"
+     ]
+    },
+    {
+     "name": "A wrong match",
+     "text": "The computer finds a similar face. Sometimes the person on the list lived thousands of miles away.",
+     "ref": 21,
+     "stop": "Test first how often it is wrong, for all groups of people.",
+     "on": [
+      "faces>match",
+      "match"
+     ]
+    },
+    {
+     "name": "An employee acts",
+     "text": "An alarm goes to the employees. They followed customers, searched them or called the police.",
+     "ref": 21,
+     "on": [
+      "match>staff",
+      "staff",
+      "staff>guest",
+      "guest"
+     ]
+    }
+   ],
+   "quirk": {
+    "text": "The system found one and the same person in dozens of different stores all over the United States.",
+    "ref": 21
+   },
+   "doors": [
+    [
+     "assembly:camerachip",
+     "Take a camera chip apart"
+    ],
+    [
+     "tech:image-sensor",
+     "Read about: Image sensor"
+    ],
+    [
+     "tech:neural-network",
+     "Read about: Neural network"
+    ]
+   ]
+  },
+  {
+   "id": "car",
+   "name": "The car that told on you",
+   "date": "2025-01-16",
+   "year": 2025,
+   "kind": "things",
+   "what": "A car reported hard braking and night drives. The data reached insurance companies, and prices went up.",
+   "ref": 22,
+   "story": "Many new cars have their own mobile connection. General Motors sells it as OnStar: help after an accident, and directions. With it came Smart Driver, a feature that should show how well you drive. The Federal Trade Commission says that the company did not make clear what it collected and sold: the exact place, for some drivers every three seconds, and each hard braking, speeding and late drive. The data went into reports that insurance companies used to refuse people or to set the price.",
+   "quote": {
+    "text": "When I signed up for this, it was so OnStar could track me. They said nothing about reporting it to a third party. Nothing.",
+    "by": "A customer to General Motors, in the FTC complaint",
+    "ref": 22
+   },
+   "cost": "Data from millions of vehicles. For five years the company may not give it to such reporting agencies.",
+   "text": [
+    "flowchart LR",
+    "  subgraph car [Car]",
+    "    brake[Brake and speed] --> box[Radio box]",
+    "    gps[Location] --> box",
+    "  end",
+    "  driver[Driver] -->|signs up for help| box",
+    "  box -->|every 3 seconds| gm[Car maker]",
+    "  gm --> score[Reporting agency]",
+    "  score -->|report about you| ins[Insurance company]",
+    "  ins -->|higher price| driver"
+   ],
+   "draw": {
+    "brake": "gauge",
+    "gps": "map",
+    "box": "car",
+    "driver": "user",
+    "gm": "factory",
+    "score": "chart",
+    "ins": "shield"
+   },
+   "chain": [
+    {
+     "name": "Help for the driver",
+     "text": "At the dealer, the driver signs up for a service that calls for help after an accident.",
+     "ref": 22,
+     "stop": "Two separate questions: one for the help, one for the data.",
+     "on": [
+      "driver",
+      "driver>box",
+      "box"
+     ],
+     "hit": []
+    },
+    {
+     "name": "The car measures",
+     "text": "The box in the car knows the place, the speed and how hard you brake.",
+     "ref": 22,
+     "stop": "The car keeps it, and shows it only to the driver.",
+     "on": [
+      "brake",
+      "brake>box",
+      "gps",
+      "gps>box"
+     ],
+     "hit": [
+      "box"
+     ]
+    },
+    {
+     "name": "Every three seconds",
+     "text": "The exact place went to the car maker, for some drivers every three seconds.",
+     "ref": 22,
+     "stop": "Send the place only after an accident.",
+     "on": [
+      "box>gm",
+      "gm"
+     ]
+    },
+    {
+     "name": "It is sold",
+     "text": "The data went to companies that write reports about people.",
+     "ref": 22,
+     "stop": "No sale without a clear yes.",
+     "on": [
+      "gm>score",
+      "score"
+     ]
+    },
+    {
+     "name": "A higher price",
+     "text": "Insurance companies used the reports to refuse people or to set the price.",
+     "ref": 22,
+     "on": [
+      "score>ins",
+      "ins",
+      "ins>driver",
+      "driver"
+     ]
+    }
+   ],
+   "doors": [
+    [
+     "tech:gps",
+     "Read about: GPS"
+    ],
+    [
+     "tech:cellular-4g",
+     "Read about: 4G LTE"
+    ],
+    [
+     "diagram:aws-vehicle",
+     "See the systems behind connected cars"
+    ]
+   ]
+  },
+  {
+   "id": "room641a",
+   "name": "Room 641A",
+   "date": "2006-01-01",
+   "year": 2006,
+   "when": "2006",
+   "kind": "state",
+   "what": "A technician found a locked room at a telephone company. Light splitters sent a copy of the internet traffic into it.",
+   "ref": 23,
+   "story": "In a building of AT&T in San Francisco, a room with the number 641A came into use in 2003. In 2006 the technician Mark Klein made it public. The light in the glass fibers of the internet went through splitters: a part went on, the other part went into the room. There stood a machine that can search internet traffic at very high speed. Klein said that the National Security Agency was behind it. The lawsuits against it failed in court.",
+   "cost": "An expert wrote that the room could reach all internet traffic through the building. A court said that its use was not proven.",
+   "text": [
+    "flowchart LR",
+    "  subgraph net [Internet]",
+    "    you[Your message] --> fiber[Glass fiber]",
+    "    fiber --> split[Light splitter]",
+    "    split -->|the light goes on| other[The receiver]",
+    "  end",
+    "  subgraph room [Locked room]",
+    "    split -->|the same light| scan[Fast analyzer]",
+    "    scan --> pick[Search rules]",
+    "  end",
+    "  pick --> nsa[Government agency]",
+    "  klein[Technician] -->|makes it public| scan"
+   ],
+   "draw": {
+    "you": "mail",
+    "fiber": "cable",
+    "split": "hub",
+    "other": "user",
+    "scan": "server",
+    "pick": "funnel",
+    "nsa": "bank",
+    "klein": "user"
+   },
+   "chain": [
+    {
+     "name": "Your message",
+     "text": "A message travels as light in a glass fiber, together with those of very many others.",
+     "ref": 23,
+     "stop": "Encrypt the message from end to end. A copy is then hard to read.",
+     "on": [
+      "you",
+      "you>fiber",
+      "fiber"
+     ],
+     "hit": []
+    },
+    {
+     "name": "The light is split",
+     "text": "A splitter shares the light. The message arrives as always, and nobody notices anything.",
+     "ref": 23,
+     "stop": "A judge must allow it, for one person and not for the whole cable.",
+     "on": [
+      "fiber>split",
+      "split",
+      "split>other",
+      "other"
+     ],
+     "hit": [
+      "split"
+     ]
+    },
+    {
+     "name": "A copy in a room",
+     "text": "The other part of the light goes to a machine that can search the traffic at very high speed.",
+     "ref": 23,
+     "stop": "Independent inspectors may look into each room.",
+     "on": [
+      "split>scan",
+      "scan"
+     ]
+    },
+    {
+     "name": "Search rules",
+     "text": "An expert, once an adviser of the US communications agency, called it a tool to watch the internet on a massive scale, also inside the country.",
+     "ref": 23,
+     "on": [
+      "scan>pick",
+      "pick",
+      "pick>nsa",
+      "nsa"
+     ]
+    },
+    {
+     "name": "A technician speaks",
+     "text": "Mark Klein had seen the plans and the cables. In 2006 he told the public.",
+     "ref": 23,
+     "on": [
+      "klein",
+      "klein>scan"
+     ],
+     "hit": []
+    },
+    {
+     "name": "The court",
+     "text": "The judges did not decide if it was legal. In one case the court said that Klein could not know what happened in the room.",
+     "ref": 23,
+     "on": [
+      "nsa"
+     ]
+    }
+   ],
+   "doors": [
+    [
+     "tech:optical-fiber",
+     "Read about: Optical fiber"
+    ],
+    [
+     "tech:internet-exchange",
+     "Read about: Internet exchange"
+    ],
+    [
+     "diagram:how-tls",
+     "See how TLS hides a message"
+    ]
+   ]
+  },
+  {
+   "id": "calls",
+   "name": "Who called whom",
+   "date": "2013-06-05",
+   "year": 2013,
+   "kind": "state",
+   "what": "Not the words, only the numbers and times: a US agency kept a list of the phone calls of a whole country.",
+   "ref": 24,
+   "story": "On June 5, 2013, a British newspaper published the first papers of Edward Snowden, who had worked for the National Security Agency. They showed that telephone companies gave the agency lists of calls: who called whom, when and how long. The words were not in it. The lists were kept for five years. An analyst could go from one number to all its contacts, and on to theirs, three steps far. In 2014 an independent board of the US government advised to end the program.",
+   "quote": {
+    "text": "we have not identified a single instance involving a threat to the United States in which the program made a concrete difference in the outcome of a counterterrorism investigation",
+    "by": "Privacy and Civil Liberties Oversight Board, 2014",
+    "ref": 24
+   },
+   "cost": "Millions of people who were not under suspicion were on the lists.",
+   "text": [
+    "flowchart LR",
+    "  subgraph people [People]",
+    "    anna[Caller] --> clinic[Clinic]",
+    "  end",
+    "  anna --> tower[Telephone company]",
+    "  subgraph nsa [Agency]",
+    "    list[Calls of five years] --> hop1[Contacts]",
+    "    hop1 --> hop2[Contacts of contacts]",
+    "    hop2 --> hop3[One step more]",
+    "  end",
+    "  tower -->|numbers, time, length| list",
+    "  hop3 --> analyst[Analyst]",
+    "  snow[Edward Snowden] -->|papers| press[Newspapers]",
+    "  list -.-> snow"
+   ],
+   "draw": {
+    "anna": "user",
+    "clinic": "hospital",
+    "tower": "mast",
+    "list": "database",
+    "hop1": "users",
+    "hop2": "users",
+    "hop3": "users",
+    "analyst": "lens",
+    "snow": "user",
+    "press": "document"
+   },
+   "chain": [
+    {
+     "name": "A call",
+     "text": "A person calls a clinic. The telephone company writes down both numbers, the time and the length, because it needs them for the bill.",
+     "ref": 24,
+     "stop": "The company deletes the list when the bill is paid.",
+     "on": [
+      "anna",
+      "anna>clinic",
+      "clinic",
+      "anna>tower",
+      "tower"
+     ],
+     "hit": []
+    },
+    {
+     "name": "The whole list",
+     "text": "The agency did not ask for the calls of one suspect. It got the lists of all customers, again and again.",
+     "ref": 24,
+     "stop": "A judge allows it for one person, not for all.",
+     "on": [
+      "tower>list",
+      "list"
+     ]
+    },
+    {
+     "name": "Three steps",
+     "text": "From one number, an analyst could look at all its contacts, then at theirs, and at theirs again.",
+     "ref": 24,
+     "stop": "Two steps, not three. The board advised this as a first change.",
+     "on": [
+      "list>hop1",
+      "hop1",
+      "hop1>hop2",
+      "hop2",
+      "hop2>hop3",
+      "hop3"
+     ]
+    },
+    {
+     "name": "What a list tells",
+     "text": "A call to a clinic says something, also without words. In five years of calls there is much of a life.",
+     "ref": 24,
+     "on": [
+      "hop3>analyst",
+      "analyst"
+     ]
+    },
+    {
+     "name": "It becomes public",
+     "text": "Edward Snowden gave papers to newspapers. People could now speak about it, and go to court.",
+     "ref": 24,
+     "on": [
+      "list>snow",
+      "snow",
+      "snow>press",
+      "press"
+     ],
+     "hit": []
+    }
+   ],
+   "quirk": {
+    "text": "One court order of 2013 was about the calls of more than 120 million customers of Verizon.",
+    "ref": 25
+   },
+   "doors": [
+    [
+     "diagram:how-call",
+     "See how a phone call finds you"
+    ],
+    [
+     "tech:digital-exchange",
+     "Read about: Digital exchange"
+    ]
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "title": "HTTP cookie",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/HTTP_cookie",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Third-party cookies",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Third-party_cookies",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "DoubleClick",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/DoubleClick",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "How Unique Is Your Web Browser?",
+   "publisher": "Electronic Frontier Foundation",
+   "url": "https://panopticlick.eff.org/static/browser-uniqueness.pdf",
+   "licence": "Link only",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "FTC Enforcement Action to Bar GoodRx from Sharing Consumers’ Sensitive Health Info for Advertising",
+   "publisher": "Federal Trade Commission",
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2023/02/ftc-enforcement-action-bar-goodrx-sharing-consumers-sensitive-health-info-advertising",
+   "licence": "Public domain (US government)",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Web beacon",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Web_beacon",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "FTC Order Will Ban Avast from Selling Browsing Data for Advertising Purposes",
+   "publisher": "Federal Trade Commission",
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2024/02/ftc-order-will-ban-avast-selling-browsing-data-advertising-purposes-require-it-pay-165-million-over",
+   "licence": "Public domain (US government)",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Android Flashlight App Developer Settles FTC Charges It Deceived Consumers",
+   "publisher": "Federal Trade Commission",
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2013/12/android-flashlight-app-developer-settles-ftc-charges-it-deceived-consumers",
+   "licence": "Public domain (US government)",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Identifier for Advertisers",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Identifier_for_Advertisers",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "User Privacy and Data Use",
+   "publisher": "Apple",
+   "url": "https://developer.apple.com/app-store/user-privacy-and-data-use/",
+   "licence": "Link only",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "FTC Order Prohibits Data Broker X-Mode Social and Outlogic from Selling Sensitive Location Data",
+   "publisher": "Federal Trade Commission",
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2024/01/ftc-order-prohibits-data-broker-x-mode-social-outlogic-selling-sensitive-location-data",
+   "licence": "Public domain (US government)",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "FTC Sues Kochava for Selling Data that Tracks People",
+   "publisher": "Federal Trade Commission",
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2022/08/ftc-sues-kochava-selling-data-tracks-people-reproductive-health-clinics-places-worship-other",
+   "licence": "Public domain (US government)",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "FTC Takes Action Against Mobilewalla for Collecting and Selling Sensitive Location Data",
+   "publisher": "Federal Trade Commission",
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2024/12/ftc-takes-action-against-mobilewalla-collecting-selling-sensitive-location-data",
+   "licence": "Public domain (US government)",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "OpenRTB 2.6: the rules of a bid request",
+   "publisher": "IAB Tech Lab",
+   "url": "https://github.com/InteractiveAdvertisingBureau/openrtb2.x/blob/main/2.6.md",
+   "licence": "Link only",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Real-time bidding",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Real-time_bidding",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Facebook–Cambridge Analytica data scandal",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Facebook%E2%80%93Cambridge_Analytica_data_scandal",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "FTC Imposes $5 Billion Penalty and Sweeping New Privacy Restrictions on Facebook",
+   "publisher": "Federal Trade Commission",
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook",
+   "licence": "Public domain (US government)",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "FTC Charges Twitter with Deceptively Using Account Security Data to Sell Targeted Ads",
+   "publisher": "Federal Trade Commission",
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2022/05/ftc-charges-twitter-deceptively-using-account-security-data-sell-targeted-ads",
+   "licence": "Public domain (US government)",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "FTC to Ban BetterHelp from Revealing Consumers’ Data, Including Sensitive Mental Health Information",
+   "publisher": "Federal Trade Commission",
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2023/03/ftc-ban-betterhelp-revealing-consumers-data-including-sensitive-mental-health-information-facebook",
+   "licence": "Public domain (US government)",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "VIZIO to Pay $2.2 Million to FTC, State of New Jersey",
+   "publisher": "Federal Trade Commission",
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2017/02/vizio-pay-22-million-ftc-state-new-jersey-settle-charges-it-collected-viewing-histories-11-million",
+   "licence": "Public domain (US government)",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "FTC and DOJ Charge Amazon with Violating Children’s Privacy Law",
+   "publisher": "Federal Trade Commission",
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2023/05/ftc-doj-charge-amazon-violating-childrens-privacy-law-keeping-kids-alexa-voice-recordings-forever",
+   "licence": "Public domain (US government)",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Rite Aid Banned from Using AI Facial Recognition",
+   "publisher": "Federal Trade Commission",
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2023/12/rite-aid-banned-using-ai-facial-recognition-after-ftc-says-retailer-deployed-technology-without",
+   "licence": "Public domain (US government)",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "FTC Takes Action Against General Motors for Sharing Drivers’ Precise Location and Driving Behavior Data",
+   "publisher": "Federal Trade Commission",
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-takes-action-against-general-motors-sharing-drivers-precise-location-driving-behavior-data",
+   "licence": "Public domain (US government)",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Room 641A",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Room_641A",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Report on the Telephone Records Program Conducted under Section 215",
+   "publisher": "Privacy and Civil Liberties Oversight Board",
+   "url": "https://documents.pclob.gov/prod/Documents/OversightReport/ec542143-1079-424a-84b3-acc354698560/215-Report_on_the_Telephone_Records_Program.pdf",
+   "licence": "Public domain (US government)",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Global surveillance disclosures (2013–present)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Global_surveillance_disclosures_(2013%E2%80%93present)",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Global Privacy Control (GPC)",
+   "publisher": "California Department of Justice",
+   "url": "https://oag.ca.gov/privacy/ccpa/gpc",
+   "licence": "Link only",
+   "read": "2026-12-28"
+  }
+ ],
+ "bid": {
+  "ref": 13,
+  "gpc": 26,
+  "cookie": 0
+ }
+}
