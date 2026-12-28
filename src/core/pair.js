@@ -1,8 +1,10 @@
 // Two machines side by side: which ones go well together, in which technique each is drawn, and the words for their sizes.
-/** Pairs that do the same work in two ages, or that show how large or small things are. */
+/** Pairs that do the same work in two ages, that work together, or that show how large or small things are. The first pair with a machine gives its partner, so a machine of a later pair can have another one. */
 export const PAIRS = [
   ['cray', 'exascale'], ['ramac', 'harddisk'], ['brickphone', 'phone'], ['system360', 'mainframe'], ['tube', 'transistor'], ['oldcable', 'cable'], ['telstar', 'leosat'], ['switchboard', 'switch'],
   ['homecomputer', 'towerpc'], ['corememory', 'memory'], ['opticaltower', 'radiotower'], ['rack', 'airack'], ['imp', 'router'], ['tapedrive', 'tape'], ['floppy', 'ssd'], ['reactor', 'booster'], ['datacenter', 'datahall'],
+  ['eniac', 'processor'], ['telegraph', 'modem'], ['wallphone', 'brickphone'], ['stepswitch', 'switch'], ['teleprinter', 'terminal'], ['tabulator', 'server'], ['minicomputer', 'server'], ['delayline', 'memory'], ['drummemory', 'ssd'], ['sparkgap', 'cellmast'], ['appleii', 'towerpc'],
+  ['ethertap', 'nic'], ['rubylaser', 'optic'], ['gpssat', 'cesiumclock'], ['geosat', 'earthstation'], ['airliner', 'leosat'], ['cableship', 'repeater'], ['branch', 'cable'], ['cryostat', 'exascale'], ['scanner', 'processor'], ['accelerator', 'airack'], ['camerachip', 'phone'], ['battery', 'generator'], ['chiller', 'datacenter'],
 ];
 /** Only a piece of these is drawn, so its length says nothing. */
 export const PIECE = ['cable', 'oldcable'];
