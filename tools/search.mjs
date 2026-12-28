@@ -22,7 +22,7 @@ export async function lists() {
     { name: 'Sea cable', scene: 'world', items: json('world').cables.map(c => row(`cable-${slugOf(c.name)}`, c.name, String(c.year), c.landings.map(l => l[0]))) },
     { name: 'Backbone', scene: 'world', items: json('backbones').networks.map(n => row(`net-${n.id}`, n.name, n.operator)) },
     { name: 'Signal', scene: 'links', items: ['cables', 'wireless'].flatMap(p => json(`signals/${p}`).items.map(x => row(`${p}-${x.id}`, x.name, x.standard))) },
-    { name: 'Map', scene: 'world', items: MAPS.map(([id, name]) => row(`heat-${id}`, name, 'heat map')) },
+    { name: 'Map', scene: 'world', items: [row('years', 'Through the years', 'timeline, history, time slider'), ...MAPS.map(([id, name]) => row(`heat-${id}`, name, 'heat map'))] },
     { name: 'Site', scene: 'world', items: hubs.map(h => row(`site-${h.id}`, h.name, h.city, h.country && land.of(h.country), kind[h.kind])) },
   ];
   for (const [door, names] of Object.entries(ALSO)) { const [scene, arg] = door.split(':'), x = all.find(k => k.scene === scene)?.items.find(i => i[0] === arg); if (!x) throw new Error(`ALSO names ${door}, which is not there`); x[2] ??= ''; x[3] = names; } return all;

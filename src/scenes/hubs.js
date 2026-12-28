@@ -24,7 +24,7 @@ function card(name, when, close, { open, lib }) {
   const list = (title, rows) => { if (!rows.length) return; const ul = el('ul'); for (const r of rows) { const li = el('li'); li.append(...[r].flat()); ul.append(li); } add(el('h3', title), ul); }; return { box, add, go, list, behind: ids => list('Technologies behind it', ids.map(i => lib.get(i)).filter(Boolean).map(t => [go(t.name, () => open({ scene: 'tech', arg: t.id })), ` since ${t.from}`])) };
 }
 const n0 = new Intl.NumberFormat('en');
-export const LAYERS = [['', 'Key places'], ['all', 'All sites'], ['land', 'Backbones over land'], ['you', 'You and your backbones']];
+export const LAYERS = [['', 'Key places'], ['all', 'All sites'], ['years', 'Through the years'], ['land', 'Backbones over land'], ['you', 'You and your backbones']];
 
 export const LIFT = .07; // the signs are drawn above the cables that cross them or end there
 /** app: the scene arguments. on(lon, lat, r): a point on the globe. places: the slabs that open. */
@@ -38,8 +38,8 @@ export function hubs(app, file, places, on, land) {
   const me = { root, layer: '', kinds: file.kinds, zoom: 1, slabOf, /** The plates that open, for what stands around them. */ plates: { at: places.map(p => new T.Vector3(...on(p.lon, p.lat, 1))), half: () => .75 * Math.SQRT2 * .03 * eng.cam.zoom ** -.68 }, /** For the legend. */ rows: [{ name: 'Place to open', count: () => (pads.visible ? places.length : 0), note: 'A place with its own drawing.', model: k => k.mesh(tile.clone(), { tone: .9, accent: 1 }), size: .6, node: pads }, ...sets.map(({ k, list, m }) => ({ name: k.name, count: () => (!m.visible ? 0 : me.layer ? list.length : list.filter(h => h.tier === 1 && !slabOf(h)).length), note: k.note, model: x => shape[k.id].clone(), size: .8, node: m }))],
     /** What the large signs keep clear of, in css pixels: { v: the direction, r }. */
     get spots() { const px = eng.scale() / me.zoom ** .68, on_ = me.layer ? [] : sets.filter(x => x.m.visible).flatMap(x => x.list.filter(h => h.tier === 1 && !slabOf(h))); return [...(pads.visible ? places.map(p => [p, .034]) : []), ...on_.map(h => [h, .03])].map(([p, r]) => ({ v: dir(p), r: Math.max(8, r * px) })); },
-    /** Show one kind of site, or '' for the slabs and the main exchanges, or 'all'. */
-    set(layer) { me.layer = layer; const z = me.zoom ** -.68; for (const { k, list, m } of sets) { m.visible = layer === 'all' || layer === k.id || (!layer && k.id === 'ix'); if (!m.visible) continue; list.forEach((h, j) => put(m, j, h, !layer && (h.tier > 1 || slabOf(h)) ? 0 : (layer === k.id ? .042 : .026) * [1.15, .85, .62][h.tier - 1] * z)); m.instanceMatrix.needsUpdate = true; } places.forEach((p, j) => put(pads, j, p, .03 * z)); pads.instanceMatrix.needsUpdate = true; pads.visible = !layer || layer === 'all'; eng.touch(); },
+    /** Show one kind of site, or '' for the slabs and the main exchanges, or 'all', or 'years' with a year: the sites that are there by then, the new ones larger. */
+    set(layer, year = me.year) { me.layer = layer; me.year = year; const then = layer === 'years', z = me.zoom ** -.68; for (const { k, list, m } of sets) { m.visible = layer === 'all' || then || layer === k.id || (!layer && k.id === 'ix'); if (!m.visible) continue; list.forEach((h, j) => put(m, j, h, then ? (!h.since || h.since > year ? 0 : (h.since === year ? .042 : .017) * z) : !layer && (h.tier > 1 || slabOf(h)) ? 0 : (layer === k.id ? .042 : .026) * [1.15, .85, .62][h.tier - 1] * z)); m.instanceMatrix.needsUpdate = true; } places.forEach((p, j) => put(pads, j, p, .03 * z)); pads.instanceMatrix.needsUpdate = true; pads.visible = !layer || layer === 'all'; eng.touch(); },
     /** Signs keep a useful size on the screen when the view comes closer. */
     follow() { const z = eng.cam.zoom; if (Math.abs(Math.log(z / me.zoom)) > .12) { me.zoom = z; me.set(me.layer); } },
     /** The best known sites of the layer, with space between them. */
