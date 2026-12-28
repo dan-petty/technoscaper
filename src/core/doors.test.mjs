@@ -46,3 +46,7 @@ test('a page that the visitor opens is a step of the Back button, and nothing el
   const at = { hash: '#b', now: '#a' }; assert.equal(step({ ...at, opened: true }), 'push'); assert.equal(step({ ...at, opened: false }), 'replace'); assert.equal(step({ ...at, opened: true, embed: true }), 'replace'); assert.equal(step({ hash: '#a', now: '#a', opened: true }), null);
   assert.deepEqual(kept([{ scene: 'world', arg: '', title: 'World', page: { scene: () => {} } }]), [{ scene: 'world', arg: '', title: 'World' }]); // the browser cannot keep a function
 });
+test('the help box names each key of the page', async () => {
+  const { KEYS } = await import('../help.js'), line = text('src/app.js').split('\n').find(l => l.startsWith("addEventListener('keydown'")), used = new Set([...line.matchAll(/k === '([^']+)'/g)].map(m => m[1])); assert.ok(line.includes('/^arrow/')); used.add('arrow');
+  assert.deepEqual(KEYS.flatMap(k => k[0]).filter(k => !/\d/.test(k)).sort(), [...used].sort()); assert.equal([...text('src/scenes/index.js').matchAll(/\{ id: '\w+', name.*/g)].filter(m => !m[0].includes('within') && !/bench|models/.test(m[0])).length, 8);
+});
