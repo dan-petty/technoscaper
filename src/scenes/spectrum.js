@@ -1,5 +1,6 @@
 // The radio spectrum as a floor: from AM radio to the radar of cars. Each radio stands at its frequency. The color of the floor shows how busy a band is, how much noise a city makes there, or how much a signal loses in rain.
 import { all } from '../parts/icons-tech.js';
+import { lie } from '../core/lie.js';
 import { rowsOf } from '../core/rows.js';
 import { table } from '../core/plot.js';
 import { classOf, CLASSES } from '../core/heat.js';
@@ -51,7 +52,7 @@ export async function page(app, id, first) {
 
   const phone = eng.w <= 620, boxes = [new T.Box3(V(-X / 2, -.12, -deep / 2), V(X / 2, 1.5, deep / 2 + 1.7))], pad = phone ? [.3, .3, .3] : [1.2, 1.6, .8], sight = az => kit.framing(boxes, az, ISO, pad), v = sight(Math.PI / 4), flat = { bare: true, right: V(1, 0, 0), down: V(0, 0, 1) };
   return {
-    root, title: 'Who uses which frequency', caption: `${items.length} radios on the radio spectrum. The floor shows how busy a band is, or what disturbs it.`, radius: 34, view: { target: v.target, height: v.height * (phone ? .72 : 1), aspect: v.aspect }, aim: az => sight(az).target, ...li.ways, credits: credits(file.refs),
+    root, plan: on => { for (const g of nodes) lie(g.children[2], on, 1.1); }, title: 'Who uses which frequency', caption: `${items.length} radios on the radio spectrum. The floor shows how busy a band is, or what disturbs it.`, radius: 34, view: { target: v.target, height: v.height * (phone ? .72 : 1), aspect: v.aspect }, aim: az => sight(az).target, ...li.ways, credits: credits(file.refs),
     callouts: () => items.map((d, i) => ({ n: i + 1, text: d.short, node: nodes[i], enter: way(d), at: () => V(x(middle(d)), STAND + .6, z(rows[i])) })),
     signs: () => [...[1e6, 1e7, 1e8, 1e9, 2e9, 5e9, 1e10, 1e11].map(hz => ({ ...flat, text: hertz(hz), at: () => V(x(hz), -.11, deep / 2 + .15), w: 2, h: .6, big: .48 })), ...BANDS.map(([a, b, n]) => ({ ...flat, text: n, at: () => V((x(a) + x(b)) / 2, -.11, deep / 2 + .85), w: x(b) - x(a), h: .6, big: .4 }))],
   };
