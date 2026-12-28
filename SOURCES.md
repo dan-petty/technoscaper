@@ -60,6 +60,9 @@ All data sets were changed for this project: cut to the area, resampled, simplif
 | The visitor | [IANA Time Zone Database](https://www.iana.org/time-zones) | Public domain |
 | The visitor | [RIPEstat, RIPE NCC](https://stat.ripe.net/) | See the source |
 | Heat maps of the globe | [Measurement Lab, M-Lab Monthly Stats, 2021-01-01 to 2025-12-31](https://www.measurementlab.net/data/monthly-stats/) | [CC0 1.0](https://www.measurementlab.net/data/) |
+| Heat maps of the globe | [U.S. Geological Survey, Mineral Commodity Summaries 2006](https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/mineral-pubs/mcs/mcs2006.pdf) | [public domain](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits) |
+| Heat maps of the globe | [U.S. Geological Survey, Mineral Commodity Summaries 2016](https://apps.usgs.gov/minerals-information-archives/mcs/mcs2016.pdf) | [public domain](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits) |
+| Heat maps of the globe | [U.S. Geological Survey, Mineral Commodity Summaries 2026](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf) | [public domain](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits) |
 | Heat maps of the globe | [World Bank, Digital Progress and Trends Report 2023, table A.3. This is an adaptation of an original work by The World Bank. Views and opinions expressed in the adaptation are the sole responsibility of the author or authors of the adaptation and are not endorsed by The World Bank](https://doi.org/10.1596/978-1-4648-2049-6) | [CC BY 3.0 IGO](https://openknowledge.worldbank.org/server/api/core/bitstreams/8b5d74e4-e98a-4f01-ad30-74036a836f65/content) |
 | Heat maps of the globe | [OECD, Broadband and telecom databases. OECD (2026), Broadband and telecom databases, https://data-explorer.oecd.org/ (accessed on 24 December 2026). Anyone who shares this data again must give the same credit and ask others to do so too](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BB_DATABASE%40DF_BB_TEL_DATABASE&df[ag]=OECD.STI.DEP) | [OECD Terms and Conditions: any use, with credit](https://www.oecd.org/en/about/terms-conditions.html) |
 | Heat maps of the globe | [Ember (2026); population based on various sources (2024), with major processing by Our World in Data. Total electricity demand per person](https://ourworldindata.org/grapher/per-capita-electricity-demand) | [CC BY 4.0](https://ourworldindata.org/faqs) |
@@ -83,7 +86,7 @@ These records quote single facts, each with a link to its source. No text or tab
 - Technologies: 764 references, in `data/tech/`.
 - Companies: 2094 references, in `data/companies/`.
 - Backbones over land: 228 references, in `data/backbones.json`. The lines join the cities that the operators name; no map picture is copied.
-- Network cables, wireless protocols, the radio spectrum and fixes against noise: 198 references, in `data/signals/`.
+- Network cables, wireless protocols, the radio spectrum and fixes against noise: 224 references, in `data/signals/`.
 - Famous failures: 20 references, in `data/failures.json`.
 - Famous security events: 18 references, in `data/security.json`.
 - Protocols, packet headers and addresses: 131 references, in `data/protocols/`.

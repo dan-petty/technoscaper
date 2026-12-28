@@ -1,0 +1,544 @@
+{
+ "id": "materials",
+ "title": "Raw materials of technology",
+ "asOf": "2026-12-28",
+ "kinds": [
+  {
+   "id": "carry",
+   "name": "Carry current"
+  },
+  {
+   "id": "energy",
+   "name": "Store energy"
+  },
+  {
+   "id": "signal",
+   "name": "Switch, shine, tick"
+  },
+  {
+   "id": "keep",
+   "name": "Remember, move"
+  }
+ ],
+ "items": [
+  {
+   "id": "copper",
+   "kind": "carry",
+   "since": 1820,
+   "when": "1820s",
+   "name": "Copper",
+   "what": "Electric wire has been made of copper since the electromagnet and the telegraph of the 1820s. The telephone of 1876 needed much more of it.",
+   "ref": 0,
+   "more": {
+    "text": "In the United States 23% of the copper goes into electrical and electronic products. The largest part, 42%, goes into buildings.",
+    "ref": 1
+   },
+   "tech": "electric-telegraph",
+   "part": [
+    "assembly:telegraph-electromagnet",
+    "Electromagnet of the telegraph"
+   ]
+  },
+  {
+   "id": "gutta-percha",
+   "kind": "carry",
+   "since": 1845,
+   "name": "Gutta-percha",
+   "what": "A gum from trees in Southeast Asia. From 1845 it was the coat of telegraph wires, because sea water does not damage it. It also covered the first cable across the Atlantic.",
+   "ref": 2,
+   "more": {
+    "text": "The cable makers wanted so much of it that the trees could not grow back fast enough, and the supply collapsed.",
+    "ref": 2
+   },
+   "tech": "atlantic-cable-1858",
+   "part": [
+    "assembly:oldcable-gutta-percha",
+    "Gutta-percha in the Atlantic cable"
+   ]
+  },
+  {
+   "id": "aluminum",
+   "kind": "carry",
+   "since": 1886,
+   "name": "Aluminum",
+   "what": "Aluminum became cheap in 1886, when Charles Hall and Paul Héroult found the same way to make it, each alone. For the same current it weighs only half as much as copper.",
+   "ref": 3,
+   "more": {
+    "text": "Most power lines on pylons are aluminum. A copper wire of the same size carries more, so small motors keep copper.",
+    "ref": 0
+   },
+   "tech": "hvdc-link"
+  },
+  {
+   "id": "silver",
+   "kind": "carry",
+   "since": 1942,
+   "name": "Silver",
+   "what": "Copper was short in 1942. So the makers of the first atomic bomb borrowed 13,300 metric tons of silver from the US Treasury and wound the coils of large magnets with it.",
+   "ref": 4,
+   "more": {
+    "text": "Less than 0.036% of the silver was lost, and the last of it went back in 1970. Today 25% of the silver used in the United States goes into electronics and 15% into solar panels.",
+    "ref": 1
+   },
+   "tech": "solar-cell"
+  },
+  {
+   "id": "gold",
+   "kind": "carry",
+   "since": 1947,
+   "name": "Gold",
+   "what": "The first transistor of 1947 touched its crystal with two contacts of gold foil, cut apart with a razor.",
+   "ref": 5,
+   "more": {
+    "text": "Thin wires of gold join many chips to their cases. When gold became expensive, the makers began to change to copper.",
+    "ref": 6
+   },
+   "tech": "transistor",
+   "part": [
+    "assembly:memory-gold-contacts",
+    "Gold contacts of a memory module"
+   ]
+  },
+  {
+   "id": "tin",
+   "kind": "carry",
+   "since": 2006,
+   "name": "Tin",
+   "what": "Solder of tin and lead held electronics together. In July 2006 a law of the European Union took the lead out of most consumer electronics. Now the tin is mixed with copper or silver.",
+   "ref": 7,
+   "more": {
+    "text": "Tin also makes light for the newest chips: in the machine that draws them, a laser hits 50,000 drops of tin in each second.",
+    "ref": 8
+   },
+   "part": [
+    "assembly:processor-solder-bumps",
+    "Solder bumps of a processor"
+   ]
+  },
+  {
+   "id": "lead",
+   "kind": "energy",
+   "since": 1859,
+   "name": "Lead",
+   "what": "Gaston Planté built the first battery that can be charged again in 1859, from two sheets of lead in acid.",
+   "ref": 9,
+   "more": {
+    "text": "In the United States 67% of the lead goes into such batteries. Some of them wait for a power cut in telephone and computer networks.",
+    "ref": 1
+   },
+   "tech": "battery-ups"
+  },
+  {
+   "id": "nickel",
+   "kind": "energy",
+   "since": 1899,
+   "name": "Nickel",
+   "what": "The nickel-cadmium battery came in 1899. It gives its full power fast, and works in the cold.",
+   "ref": 10,
+   "more": {
+    "text": "Telstar, a satellite of 1962, carried 19 nickel-cadmium cells through the shadow of the Earth. It could still run with 18.",
+    "ref": 11
+   },
+   "tech": "telstar",
+   "part": [
+    "assembly:telstar-nickel-cadmium-battery",
+    "Battery of Telstar"
+   ]
+  },
+  {
+   "id": "tantalum",
+   "kind": "energy",
+   "since": 1950,
+   "name": "Tantalum",
+   "what": "Bell Laboratories pressed tantalum powder into a tiny store for charge in 1950. The new transistor needed parts as small as itself.",
+   "ref": 12,
+   "more": {
+    "text": "The United States has not mined tantalum since 1959. In 2024 half of the world output came from DR Congo.",
+    "ref": 1
+   }
+  },
+  {
+   "id": "palladium",
+   "kind": "energy",
+   "since": 1961,
+   "when": "1960s",
+   "name": "Palladium",
+   "what": "During the Apollo program, which began in 1961, a company stacked thin plates of ceramic and metal into one block. These stores for charge were made with silver and palladium at first.",
+   "ref": 13,
+   "more": {
+    "text": "The price of palladium jumped in 2000, and makers took nickel in its place. One year later electronics bought only a third as much palladium.",
+    "ref": 13
+   },
+   "part": [
+    "assembly:processor-capacitors",
+    "Capacitors of a processor"
+   ]
+  },
+  {
+   "id": "cobalt",
+   "kind": "energy",
+   "since": 1980,
+   "name": "Cobalt",
+   "what": "A team in Oxford led by John Goodenough found in 1980 that a battery can take lithium out of cobalt oxide and put it back.",
+   "ref": 14,
+   "more": {
+    "text": "DR Congo digs out three quarters of the cobalt. In 2025 it stopped its exports for some months.",
+    "ref": 1
+   },
+   "tech": "smartphone",
+   "part": [
+    "assembly:phone-battery",
+    "Battery of a phone"
+   ]
+  },
+  {
+   "id": "lithium",
+   "kind": "energy",
+   "since": 1991,
+   "name": "Lithium",
+   "what": "Sony and Asahi Kasei sold the first lithium-ion batteries in 1991. From then to 2024 their price fell by about 99%.",
+   "ref": 15,
+   "more": {
+    "text": "88% of the lithium of the world now goes into batteries.",
+    "ref": 1
+   },
+   "tech": "lithium-ion-battery",
+   "part": [
+    "assembly:battery-battery-cells",
+    "Cells of a car battery"
+   ]
+  },
+  {
+   "id": "graphite",
+   "kind": "energy",
+   "since": 1991,
+   "name": "Graphite",
+   "what": "The other side of a lithium-ion battery is carbon, and today it is usually graphite. The lithium moves in between its layers when the battery is charged.",
+   "ref": 15,
+   "more": {
+    "text": "Graphite for batteries is dug out of the ground or made in a factory. The map shows only the first kind.",
+    "ref": 1
+   },
+   "tech": "lithium-ion-battery"
+  },
+  {
+   "id": "tungsten",
+   "kind": "signal",
+   "since": 1913,
+   "name": "Tungsten",
+   "what": "Tungsten melts later than all other metals. So it became the glowing wire in lamps and in radio tubes.",
+   "ref": 16,
+   "more": {
+    "text": "William Coolidge got a patent on workable tungsten in 1913. A court took it away in 1928, so everybody could use it.",
+    "ref": 16
+   },
+   "tech": "vacuum-tube",
+   "part": [
+    "assembly:tube-heater",
+    "Heater of a radio tube"
+   ]
+  },
+  {
+   "id": "quartz",
+   "kind": "signal",
+   "since": 1921,
+   "name": "Quartz crystal",
+   "what": "A slice of quartz rings at one steady rate. Walter Cady built the first clock circuit with it in 1921.",
+   "ref": 17,
+   "more": {
+    "text": "In World War II almost all radio crystals were cut from natural quartz from Brazil. The shortage led to quartz from the factory, which electronics uses almost only since the 1970s.",
+    "ref": 17
+   },
+   "part": [
+    "assembly:cesiumclock-quartz-oscillator",
+    "Quartz in an atomic clock"
+   ]
+  },
+  {
+   "id": "germanium",
+   "kind": "signal",
+   "since": 1947,
+   "name": "Germanium",
+   "what": "The first transistor stood on a piece of germanium, and so did the first ten years of electronics with semiconductors.",
+   "ref": 18,
+   "more": {
+    "text": "Germanium is back: it is in the glass of optical fiber. There is no map of its sources here, because the tables of the US Geological Survey show none.",
+    "ref": 1
+   },
+   "tech": "optical-fiber",
+   "part": [
+    "assembly:transistor-germanium-crystal",
+    "Germanium in the first transistor"
+   ]
+  },
+  {
+   "id": "silicon",
+   "kind": "signal",
+   "since": 1954,
+   "name": "Silicon",
+   "what": "Germanium was hard to clean and did not work well when it was warm. So Bell Laboratories tried silicon, and the first silicon transistor worked in January 1954.",
+   "ref": 5,
+   "more": {
+    "text": "Most silicon never becomes a chip: it goes into steel and aluminum. Only a very clean part becomes a wafer or a solar cell.",
+    "ref": 1
+   },
+   "tech": "wafer-fab",
+   "part": [
+    "assembly:processor-silicon-chip",
+    "Silicon chip of a processor"
+   ]
+  },
+  {
+   "id": "gallium",
+   "kind": "signal",
+   "since": 1962,
+   "name": "Gallium",
+   "what": "Gallium arsenide turns current into light. The first useful light-emitting diodes of 1962 were made of it, and their light was infrared.",
+   "ref": 19,
+   "more": {
+    "text": "Gallium melts in the hand, at 30 °C.",
+    "ref": 20
+   },
+   "tech": "laser"
+  },
+  {
+   "id": "indium",
+   "kind": "signal",
+   "since": 1992,
+   "name": "Indium",
+   "what": "A thin layer of indium and tin oxide is clear as glass and still carries current. Flat screens need it, and by 1992 such layers were the largest use of indium.",
+   "ref": 21,
+   "more": {
+    "text": "China makes 70% of the indium. In February 2025 it put new export rules on it.",
+    "ref": 1
+   },
+   "tech": "smartphone",
+   "part": [
+    "assembly:phone-display",
+    "Display of a phone"
+   ]
+  },
+  {
+   "id": "mercury",
+   "kind": "keep",
+   "since": 1944,
+   "name": "Mercury",
+   "what": "Sound is slow in a tube of mercury. Early computers sent bits as sound through such tubes, again and again, and so remembered them.",
+   "ref": 22,
+   "more": {
+    "text": "Mercury was chosen because sound passes from the quartz crystal into it almost without an echo. It is heavy, expensive and toxic.",
+    "ref": 22
+   },
+   "tech": "delay-line-memory",
+   "part": [
+    "assembly:delayline-mercury-channels",
+    "Mercury channels of a delay line"
+   ]
+  },
+  {
+   "id": "ferrite",
+   "kind": "keep",
+   "since": 1953,
+   "name": "Ferrite",
+   "what": "A magnetic ceramic. A ring of it, smaller than a bead, holds one bit, and it holds it without power. Such rings were the main memory of computers from about 1955 to 1975.",
+   "ref": 23,
+   "more": {
+    "text": "A copy of the whole memory of a computer is still called a “core dump”, long after the last ring.",
+    "ref": 23
+   },
+   "tech": "core-memory",
+   "part": [
+    "assembly:corememory-magnetic-rings",
+    "Rings of a core memory"
+   ]
+  },
+  {
+   "id": "rare-earths",
+   "kind": "keep",
+   "since": 1984,
+   "name": "Rare earths",
+   "what": "The strongest magnets that you can buy contain neodymium. General Motors and Sumitomo found the recipe in the same year, 1984. They move the arm of a hard disk.",
+   "ref": 24,
+   "more": {
+    "text": "Magnets are the largest use of rare earths in the world. In the United States most of them go into catalysts.",
+    "ref": 1
+   },
+   "tech": "erbium-amplifier",
+   "part": [
+    "assembly:harddisk-magnet-plate",
+    "Magnet of a hard disk"
+   ]
+  },
+  {
+   "id": "helium",
+   "kind": "keep",
+   "since": 2013,
+   "name": "Helium",
+   "what": "Disks spin with less drag in helium than in air. Since 2013 sealed hard disks are filled with it, and more platters fit in.",
+   "ref": 25,
+   "more": {
+    "text": "Helium also cools the magnets of MRI scanners and is used to make chips and fiber. For the coldest things nothing can take its place.",
+    "ref": 1
+   },
+   "tech": "helium-disk"
+  }
+ ],
+ "refs": [
+  {
+   "title": "Copper conductor",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Copper_conductor",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Mineral Commodity Summaries 2026",
+   "publisher": "U.S. Geological Survey",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Gutta-percha",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gutta-percha",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Aluminium",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Aluminium",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Calutron",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Calutron",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "History of the transistor",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_transistor",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Wire bonding",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Wire_bonding",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Solder",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Solder",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Light and lasers",
+   "publisher": "ASML",
+   "url": "https://www.asml.com/en/technology/lithography-principles/light-and-lasers",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Lead–acid battery",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lead–acid_battery",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Nickel–cadmium battery",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Nickel–cadmium_battery",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "The Spacecraft Power Supply System (July 1963)",
+   "publisher": "Bell System Technical Journal, at NASA",
+   "url": "https://ntrs.nasa.gov/api/citations/19640000967/downloads/19640000967.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Tantalum capacitor",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tantalum_capacitor",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Ceramic capacitor",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ceramic_capacitor",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Lithium cobalt oxide",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lithium_cobalt_oxide",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Lithium-ion battery",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lithium-ion_battery",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Tungsten",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tungsten",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Crystal oscillator",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Crystal_oscillator",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Germanium",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Germanium",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Light-emitting diode",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Light-emitting_diode",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Gallium",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gallium",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Indium",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Indium",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Delay-line memory",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Delay-line_memory",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Magnetic-core memory",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Magnetic-core_memory",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Neodymium magnet",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Neodymium_magnet",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "HGST Ships 6TB Helium 3.5-inch HDD",
+   "publisher": "StorageNewsletter",
+   "url": "https://www.storagenewsletter.com/2013/11/05/hgst-ships-6tb-helium-3-5-inch-hdd/",
+   "read": "2026-12-28"
+  }
+ ]
+}

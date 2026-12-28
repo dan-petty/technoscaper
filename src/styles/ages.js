@@ -9,4 +9,4 @@ export const AGES = [
 const only = globalThis.location && new URLSearchParams(location.search).get('only'); // test key: paint only these ages
 const ages = {}; for (const a of AGES) if (a.style !== 'plate' && (!only || only.includes(a.era))) try { ages[a.era] = (await import(`./${a.style}.js`)).default; } catch (e) { console.warn(e.message); }
 export default { ...plate, id: 'ages', pol: Math.PI / 3, // 2:1, the angle at which pixels make even steps
-  name: 'By age', note: 'Each technology in the drawing technique of its own time', ages };
+  css: { ...plate.css, 'letters-2': '#ffffff', 'letters-4': '#9dffc0' }, name: 'By age', note: 'Each technology in the drawing technique of its own time', ages };

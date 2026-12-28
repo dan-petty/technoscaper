@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { CLASSES, MAPS, classOf, heatArg, light, likened, nearest, nth, ramp, runs, yearOf } from './heat.js';
+import { CLASSES, MAPS, classOf, heatArg, light, likened, nearest, isMine, nth, ramp, runs, yearOf } from './heat.js';
 import { styles } from '../styles/index.js';
 const at = p => new URL(`../../data/${p}`, import.meta.url), read = p => JSON.parse(readFileSync(at(p))), index = read('heat/index.json').maps, maps = index.map(m => ({ ...m, file: read(`heat/${m.id}.json`) })), { countries } = read('earth/countries.json');
 const inside = (rings, [x, y]) => rings.reduce((n, r) => { for (let i = 0; i + 3 < r.length; i += 2) if (r[i + 1] > y !== r[i + 3] > y && x < (r[i + 2] - r[i]) * (y - r[i + 1]) / (r[i + 3] - r[i + 1]) + r[i]) n++; return n; }, 0) % 2 === 1;
@@ -21,7 +21,7 @@ test('a value is compared with the nearest amount', () => {
 test('the comparison speaks about the chosen country', () => {
   const say = (id, code, year) => { const { file } = maps.find(m => m.id === id), v = file.values[code][file.years.indexOf(year)]; return likened(file, countries[code].name, v)?.text; };
   assert.equal(say('research', 'NZL', 2021), 'US$742 a year is about US$62 a month.'); assert.equal(say('research', 'DEU', 2021), 'US$1,620 a year is about US$135 a month.'); assert.match(say('research', 'USA', 2023), /^US\$2,830, the value of the United States for 2023/); assert.match(say('spending', 'USA', 2021), /^US\$952, the value of the United States for 2021/); assert.match(say('spending', 'TZA', 2021), /Tanzania/); assert.equal(say('spending', 'KEN', 2021), 'US$21.4 a year is about US$1.78 a month.'); assert.match(say('power', 'TCD', 2024), /LED/);
-  for (const { id, file } of maps) for (const [c, v] of Object.entries(file.values)) for (const x of v) if (x != null) { const t = likened(file, countries[c].name, x)?.text; if (id !== 'internet-speed') assert.ok(t, `${id} ${c}`); if (c !== 'USA') assert.doesNotMatch(t || '', /, the value of the United States/, `${id} ${c}`); }
+  for (const { id, file } of maps) for (const [c, v] of Object.entries(file.values)) for (const x of v) if (x != null) { const t = likened(file, countries[c].name, x)?.text; if (id !== 'internet-speed' && !isMine(id)) assert.ok(t, `${id} ${c}`); if (c !== 'USA') assert.doesNotMatch(t || '', /, the value of the United States/, `${id} ${c}`); }
 });
 test('an address names a map and maybe a year', () => {
   assert.deepEqual(heatArg('heat-power'), { id: 'power', year: null }); assert.deepEqual(heatArg('heat-power-2010'), { id: 'power', year: 2010 }); assert.deepEqual(heatArg('heat-mobile-data-2022'), { id: 'mobile-data', year: 2022 }); assert.deepEqual(heatArg('heat-internet-speed'), { id: 'internet-speed', year: null });
@@ -31,9 +31,13 @@ test('the menu, the index and the files name the same maps', () => { assert.deep
 for (const { id, name, limits, year, file } of maps) test(`map ${id}: ${name}`, () => {
   assert.equal(limits.length, CLASSES - 1); assert.ok(limits.every((l, i) => l > (limits[i - 1] ?? 0)), 'the limits rise'); assert.ok(file.years.includes(year), 'the first year has values'); assert.ok(file.years.every((y, i) => !i || y > file.years[i - 1]), 'the years rise'); if (file.world) assert.equal(file.world.length, file.years.length);
   for (const [c, v] of Object.entries(file.values)) { assert.equal(v.length, file.years.length, c); assert.ok(v.every(x => x === null || (Number.isFinite(x) && x >= 0)), c); assert.ok(countries[c]?.rings?.length || countries[c]?.small, `${c} has a shape or a round plate`); }
-  const { counts, order } = yearOf(file, limits, year); assert.ok(counts.slice(1).every(n => n > 0), `each class has a country in ${year}: ${counts}`); assert.equal(counts.reduce((a, b) => a + b), order.length);
+  const { counts, order } = yearOf(file, limits, year); if (!isMine(id)) assert.ok(counts.slice(1).every(n => n > 0), `each class has a country in ${year}: ${counts}`); assert.equal(counts.reduce((a, b) => a + b), order.length);
   for (const q of [...file.quirks, ...file.compare]) assert.ok(file.refs[q.ref], `a source for: ${q.text}`); for (const q of file.quirks) for (const c of q.iso || []) assert.ok(countries[c], `${c}: ${q.text}`);
   for (const r of Object.values(file.refs)) { assert.match(r.url, /^https:/); assert.ok(r.name && r.license, r.url); assert.match(r.use, /^(data|fact)$/); if (r.use === 'data') assert.match(r.licenseUrl || '', /^https:/, `a link to the license of ${r.name}`); }
+});
+test('the shares of a raw material fit into the world, and into their amounts', () => {
+  const mines = maps.filter(m => isMine(m.id)); assert.ok(mines.length > 15); assert.equal(new Set(mines.map(m => String(m.limits))).size, 1, 'one scale for all, so that two materials compare');
+  for (const { id, name, file: { years, values, amounts, name: own } } of mines) { assert.equal(own, name); assert.deepEqual(Object.keys(values), Object.keys(amounts.values), id); years.forEach((y, k) => { let sum = 0; for (const c in values) { const v = values[c][k], n = amounts.values[c][k]; assert.equal(v == null, n == null, `${id} ${c} ${y}`); if (v == null) continue; sum += v; assert.ok(Math.abs(n / amounts.world[k] * 100 - v) <= v * .01, `${id} ${c} ${y}`); } assert.ok(sum > 60 && sum < 101.6, `${id} ${y}: the named countries have ${sum}%`); }); }
 });
 test('the borders are closed, and the file is small', () => {
   assert.ok(statSync(at('earth/countries.json')).size < 250e3); let small = 0;

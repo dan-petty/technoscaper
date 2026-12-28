@@ -1,6 +1,9 @@
 // The numbers and the colors of the heat maps. No dependency, so the tests can use it. The globe draws them in scenes/heat.js.
 /** The maps in the order of the menu: id and name, as in data/heat/<id>.json. They stand here too, so that the globe loads no file of a map before someone opens one. */
-export const MAPS = [['power', 'Electric power per person'], ['spending', 'Phone, internet and mail spending'], ['research', 'Research spending per person'], ['mobile-data', 'Mobile data per person'], ['internet-speed', 'Measured internet speed']];
+export const MAPS = [['power', 'Electric power per person'], ['spending', 'Phone, internet and mail spending'], ['research', 'Research spending per person'], ['mobile-data', 'Mobile data per person'], ['internet-speed', 'Measured internet speed'],
+  ['mine-copper', 'Copper: mines'], ['mine-tin', 'Tin: mines'], ['mine-lead', 'Lead: mines'], ['mine-gold', 'Gold: mines'], ['mine-silver', 'Silver: mines'], ['mine-nickel', 'Nickel: mines'], ['mine-tungsten', 'Tungsten: mines'], ['mine-palladium', 'Palladium: mines'], ['mine-lithium', 'Lithium: mines and brines'], ['mine-cobalt', 'Cobalt: mines'], ['mine-graphite', 'Graphite: natural'], ['mine-tantalum', 'Tantalum: mines'], ['mine-rare-earths', 'Rare earths: mines'], ['mine-silicon', 'Silicon: metal and ferrosilicon'], ['mine-indium', 'Indium: refineries'], ['mine-gallium', 'Gallium: raw metal'], ['mine-aluminum', 'Aluminum: smelters'], ['mine-helium', 'Helium: gas fields']];
+/** A map that shows where a raw material comes from, as shares of the world output. */
+export const isMine = id => id.startsWith('mine-');
 /** Seven classes, from 1 to 7. 0: no value. */
 export const CLASSES = 7;
 /** heat-power, heat-mobile-data-2022: { id, year }, or null for any other address. */
