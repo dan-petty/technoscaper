@@ -1,6 +1,8 @@
 // Text beside a drawing: elements, lines with their sources, and the sources as credits.
 import { AGES } from '../styles/ages.js';
 export const el = (t, text, o) => Object.assign(document.createElement(t), text == null ? {} : { textContent: text }, o);
+/** The small label above a list in the side panel. */
+export const tag = (id, text) => el('label', text, { className: 'tag', htmlFor: id });
 /** The age that a year belongs to. */
 export const eraOf = year => AGES.findLast(a => year >= parseInt(a.years))?.era ?? 1;
 /** refs: the sources of a data file. line(tag, text or [name, text], ...source numbers) */

@@ -3,7 +3,7 @@ import { lanes } from '../core/lanes.js';
 import { rowsOf } from '../core/rows.js';
 import { dots, bars, table } from '../core/plot.js';
 import { library } from '../core/tech.js';
-import { el, eraOf, writer, credits } from '../core/notes.js';
+import { el, tag, eraOf, writer, credits } from '../core/notes.js';
 import { fields, pieces, text, many as big, room, size } from '../core/bits.js';
 const PAGES = { protocols, packets, headers, addresses }, ISO = Math.acos(1 / Math.sqrt(3));
 export async function page(app, id, first) { const data = await app.data(`protocols/${id === 'packets' ? 'headers' : id}`), lib = await library(app.data).catch(() => new Map()); return PAGES[id](app, data, lib, first); }
@@ -25,21 +25,21 @@ const LOOK = { address: [1, .55], type: [2, .6], size: [0, .62], check: [3, .6],
 
 /** One header, 32 bits to a row, as in the specifications. Each bit of a real example stands as a pin: high is 1, low is 0. */
 function headers(app, file, lib, first) {
-  const { kit, eng, calls, side, setArg, open } = app, { T, box, at, group, many } = kit, [id, open1] = (first || '').split('-'), h = file.items.find(x => x.id === id) || file.items.find(x => x.id === 'ipv4'), U = .5, D = 1.7, GAP = .05, HIGH = .3;
-  const all = fields(h), rows = Math.ceil(h.hex.length * 4 / 32), root = new T.Group(), X = b => (b - 16) * U, Z = r => (r - rows / 2) * D, names = [], short = Math.min(32, h.hex.length * 4), { line, door, about } = tools(app, lib, file);
+  const { kit, eng, calls, side, setArg, open } = app, { T, box, at, group, many } = kit, [id, open1] = (first || '').split('-'), h = file.items.find(x => x.id === id) || file.items.find(x => x.id === 'ipv4'), U = .5, D = 1.7, GAP = .05, HIGH = .3, FOUR = .24; /* FOUR: the space between two groups of four bits, that is, two digits of a hexadecimal number */
+  const all = fields(h), rows = Math.ceil(h.hex.length * 4 / 32), root = new T.Group(), P = b => (b - 16) * U + (Math.floor(b / 4) - 3.5) * FOUR /* the left side of a bit */, X = b => P(b) - (b % 4 ? 0 : FOUR / 2) /* the edge of a field: in the middle of a space */, Z = r => (r - rows / 2) * D, names = [], short = Math.min(32, h.hex.length * 4), { line, door, about } = tools(app, lib, file);
   const nodes = all.map((f, i) => {
     const g = new T.Group(), cut = pieces(f), [accent, tone] = LOOK[f.role], best = cut.reduce((a, b) => (b.bits * b.rows > a.bits * a.rows ? b : a)); let bit = 0; const on = [], off = [];
     for (const p of cut) {
-      const w = p.bits * U - GAP, d = p.rows * D - GAP, x = X(p.from) + p.bits * U / 2, z = Z(p.row) + p.rows * D / 2; g.add(at(box(w, HIGH, d, { tone, accent }), x, 0, z));
-      for (let k = 0; k < p.bits * p.rows; k++, bit++) (f.raw[bit] === '1' ? on : off).push([X(p.from + k % p.bits) + U / 2, HIGH, Z(p.row + Math.floor(k / p.bits) + 1) - .24]);
+      const a = X(p.from), e = X(p.from + p.bits), w = e - a - GAP, d = p.rows * D - GAP, x = (a + e) / 2, z = Z(p.row) + p.rows * D / 2; g.add(at(box(w, HIGH, d, { tone, accent }), x, 0, z));
+      for (let k = 0; k < p.bits * p.rows; k++, bit++) (f.raw[bit] === '1' ? on : off).push([P(p.from + k % p.bits) + U / 2, HIGH, Z(p.row + Math.floor(k / p.bits) + 1) - .24]);
       if (p === best) { const wide = p.bits > 3, depth = D - .5, put = (t, share, most) => names.push({ ...face(kit, t, { x, y: HIGH + .01, z: Z(p.row) + depth / 2 + .04, w, d: depth, share, big: most }), deep: accent === 2 }); if (wide) { put(f.mark && p.bits < 7 ? f.mark : f.name, [0, .58], .52); put(text(f), [.58, 1], .4); } else put(f.mark || f.name, [0, 1], .36); }
     }
     if (on.length) g.add(many(box(.28, .2, .22), on, { tone: .12, eachId: false })); if (off.length) g.add(many(box(.28, .035, .22), off, { tone: .97, eachId: false }));
     g.userData.part = { n: i + 1, name: `${f.name}: ${text(f)}`, note: `${f.bits === 1 ? 'One bit' : `${f.bits} bits`}. ${f.says ? `${f.says}. ` : ''}${f.means}` }; root.add(g); return g;
   });
-  root.add(at(bed(kit, eng, short * U + .5, rows * D + .5), X(short / 2), -.1, 0));
-  const pick = el('select', null, { id: 'header', ariaLabel: 'Header', onchange: () => open({ scene: 'links', arg: `headers-${pick.value}`, swap: true }) }), LAYER = { link: 'Local links', network: 'Network', transport: 'Transport', security: 'Security', application: 'Applications' };
-  pick.append(...Object.entries(LAYER).map(([k, name]) => { const g = el('optgroup', null, { label: name }); g.append(...file.items.filter(x => x.layer === k).map(x => new Option(x.name, x.id, x === h, x === h))); return g; })); side.append(pick);
+  root.add(at(bed(kit, eng, X(short) - X(0) + .5, rows * D + .5), X(short / 2), -.1, 0));
+  const pick = el('select', null, { id: 'header', onchange: () => open({ scene: 'links', arg: `headers-${pick.value}`, swap: true }) }), LAYER = { link: 'Local links', network: 'Network', transport: 'Transport', security: 'Security', application: 'Applications' };
+  pick.append(...Object.entries(LAYER).map(([k, name]) => { const g = el('optgroup', null, { label: name }); g.append(...file.items.filter(x => x.layer === k).map(x => new Option(x.name, x.id, x === h, x === h))); return g; })); side.append(tag('header', 'Header'), pick);
   const panel = el('div', null, { id: 'part-panel', className: 'parts' }), rowsL = rowsOf({ eng, calls, panel, changed: n => setArg(`headers-${h.id}${n == null ? '' : `-${n}`}`) }, all.map((f, i) => ({ n: i + 1, name: f.name, nodes: () => [nodes[i]], body: [line('p', f.means), list('facts', line('li', ['Here', `${text(f)}${f.says ? ` (${f.says})` : ''}`]), line('li', ['Size', f.bits === 1 ? '1 bit' : f.bits % 8 ? `${f.bits} bits` : `${f.bits} bits (${f.bits / 8} ${f.bits === 8 ? 'byte' : 'bytes'})`]), line('li', ['Kind', ROLE[f.role]]))] })));
   const intro = el('section', null, { className: 'trend' }), inside = file.packets.filter(p => p.parts.some(q => q[0] === h.id));
   intro.append(line('p', h.what, h.ref), list('facts', line('li', ['Example', h.example]), line('li', ['Length', `${h.hex.length / 2} bytes`]), line('li', ['Rules', h.standard]), line('li', ['Since', h.since])), list('quirks', line('li', h.quirk.text, h.quirk.ref)), ...(h.tail ? [line('p', h.tail.means)] : []));
@@ -48,7 +48,7 @@ function headers(app, file, lib, first) {
   const V = (x, y, z) => new T.Vector3(x, y, z), half = rows * D / 2, f = frame(kit, [new T.Box3(V(X(0) - .9, -.1, -half - .8), V(X(short) + .3, .6, half + .3))], [.3, .3, .3]);
   return {
     root, title: h.name, caption: 'A real example. Each row has 32 bits: a high pin is a 1, a low one is a 0.', radius: 26, ...f, ...rowsL.ways, credits: credits(file.refs.filter((_, i) => [h.ref, h.quirk.ref].includes(i))), callouts: () => [],
-    signs: () => [...names, ...[0, 8, 16, 24, 31].filter(b => b < short).map(b => ({ text: `${b}`, bare: true, at: () => V(X(b) + U / 2, .01, -half - .72), right: V(1, 0, 0), down: V(0, 0, 1), w: 1, h: .5, big: .36 })), ...Array.from({ length: rows }, (_, r) => ({ text: `${r * 4}`, bare: true, at: () => V(X(0) - .62, .01, Z(r) + .5), right: V(1, 0, 0), down: V(0, 0, 1), w: .8, h: .5, big: .36 }))],
+    signs: () => [...names, ...[0, 8, 16, 24, 31].filter(b => b < short).map(b => ({ text: `${b}`, bare: true, at: () => V(P(b) + U / 2, .01, -half - .72), right: V(1, 0, 0), down: V(0, 0, 1), w: 1, h: .5, big: .36 })), ...Array.from({ length: rows }, (_, r) => ({ text: `${r * 4}`, bare: true, at: () => V(X(0) - .62, .01, Z(r) + .5), right: V(1, 0, 0), down: V(0, 0, 1), w: .8, h: .5, big: .36 }))],
   };
 }
 
@@ -113,7 +113,7 @@ function addresses(app, file, lib, first) {
     if (!d.open) names.push({ words: big(room(d.parts)), x: x + 1.5, y: .01, w: 2.6, count: true }); g.add(strip(kit, eng, L, x + L + (d.open ? 0 : 2.8), DEEP)); g.userData = { era: eraOf(d.since), part: { n: i + 1, name: d.name, note: d.what } }; root.add(g); rows.push({ d, g, names, lit, end: x + (d.open ? .3 : 3.1), high: HIGH + .1, deep: DEEP });
   });
   const l = lanes({ kit, eng, refresh, still }, rows, { L, SPACE: .22, left: 4.4, front: .9 }), panel = el('div', null, { id: 'part-panel', className: 'parts' }), fixed = file.items.filter(d => !d.open), show = i => { li.rows[i].open = true; }, amount = d => (d.open ? 'No fixed number' : big(room(d.parts)));
-  const li = rowsOf({ eng, calls, panel, changed: n => setArg(n == null ? 'addresses' : `addresses-${rows[n - 1].d.id}`) }, rows.map(({ d, lit }, i) => ({ n: i + 1, name: d.name, nodes: () => lit, body: [line('p', `${d.what} Since ${d.since}.`, d.ref), list('facts', line('li', ['Names', d.who.toLowerCase()]), line('li', ['Example', d.example]), line('li', ['Different ones', d.open ? 'no fixed number' : `${amount(d)}${d.note ? `. ${d.note}` : ''}`]), ...(d.open ? [] : [line('li', ['Size', `${+size(d.parts).toFixed(1)} bits`])]), ...d.parts.map(p => line('li', [p.name.trim(), p.text]))), list('quirks', line('li', d.quirk.text, d.quirk.ref)), ...about(d.tech)] })));
+  const li = rowsOf({ eng, calls, panel, changed: n => setArg(n == null ? 'addresses' : `addresses-${rows[n - 1].d.id}`) }, rows.map(({ d, lit }, i) => ({ n: i + 1, name: d.name, nodes: () => lit, body: [line('p', `${d.what} Since ${d.since}.`, d.ref), list('facts', line('li', ['Names', d.who[0].toLowerCase() + d.who.slice(1)]), line('li', ['Example', d.example]), line('li', ['Different ones', d.open ? 'no fixed number' : `${amount(d)}${d.note ? `. ${d.note}` : ''}`]), ...(d.open ? [] : [line('li', ['Size', `${+size(d.parts).toFixed(1)} bits`])]), ...d.parts.map(p => line('li', [p.name.trim(), p.text]))), list('quirks', line('li', d.quirk.text, d.quirk.ref)), ...about(d.tech)] })));
   const pace = el('section', null, { className: 'trend' }), short = v => (v < 1e15 ? big(v).replace(' thousand', 'k') : big(v)); pace.append(el('h3', 'How many different addresses?', { ariaLevel: 2 }), ...dots({ what: 'kinds of addresses', items: fixed.map(d => ({ id: file.items.indexOf(d), name: d.name, year: d.since, value: room(d.parts) })), go: show, short, marks: [1e3, 1e9, 1e18, 1e27, 1e36] }), table('The same numbers as a table', ['Name', 'Since', 'Different ones', 'Bits'], file.items.map((d, i) => [el('button', d.name, { type: 'button', onclick: () => show(i) }), d.since, amount(d), d.open ? '' : +size(d.parts).toFixed(1)])));
   panel.append(pace, ...li.rows); side.append(panel); const at1 = rows.findIndex(r => r.d.id === first); if (at1 >= 0) show(at1);
   return {

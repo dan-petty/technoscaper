@@ -19,6 +19,7 @@ import { spot as whereabouts, lines as linesOf, ask, asked, ASKS, FAILED } from 
 import { all as icons } from '../parts/icons-tech.js';
 import { EARTH, later as moved } from '../core/orbit.js';
 import { slugOf } from '../core/search.js';
+import { tag } from '../core/notes.js';
 const RAD = Math.PI / 180, MAX_EDGE = 5, LAND = 1.012, FEW = 3; // FEW: of the Starlink satellites in the data file the globe shows one in three, each large enough to know
 const on = (lon, lat, r = 1) => [r * Math.cos(lat * RAD) * Math.sin(lon * RAD), r * Math.sin(lat * RAD), r * Math.cos(lat * RAD) * Math.cos(lon * RAD)];
 const mix = (a, b, t) => a + (b - a) * t, tip = lat => Math.min(2.55, Math.max(.6, (90 - lat) * RAD)); // tip: the tilt of the view that shows a latitude well
@@ -91,7 +92,7 @@ export default {
     // The clock of the picture: the real time, or faster to see the night move.
     const time = document.createElement('label'), shown = document.createElement('output'), pace = document.createElement('select'); pace.setAttribute('aria-label', 'Speed of time'); for (const [v, n] of [[1, 'Real time'], [60, '1 minute a second'], [600, '10 minutes a second'], [3600, '1 hour a second']]) pace.append(Object.assign(document.createElement('option'), { value: v, textContent: n })); time.append(shown, pace);
     pace.onchange = () => { const v = +pace.value; start = v === 1 ? fixed || Date.now() : clock(); since = performance.now(); speed = v; idle = 1; }; const tell = () => { shown.textContent = when({ at: clock() }); }; tell();
-    pick.id = 'layer'; side.append(Object.assign(document.createElement('label'), { className: 'tag', htmlFor: 'layer', textContent: 'Map layer' }), pick, time, slot, status); lights(await load('data/', { signal: stop.signal, onUpdate: shot ? undefined : lights }).catch(() => []));
+    pick.id = 'layer'; side.append(tag('layer', 'Map layer'), pick, time, slot, status); lights(await load('data/', { signal: stop.signal, onUpdate: shot ? undefined : lights }).catch(() => []));
 
     // One small model for each satellite group: a light body, colored solar panels and dark joints. y points away from the Earth. The panels lean, so that they show from the side too.
     const body = { tone: .98 }, dark = { tone: .12 }, sun = { tone: .5, accent: 1 }, lean = o => kit.turn(o, .6, 0, 0), wing = (w, l, x, hint = sun) => at(box(l, .07, w, hint), x, 0, 0), arm = l => at(box(l, .1, .1, dark), 0, 0, 0), shape = [
