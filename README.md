@@ -112,6 +112,10 @@ A new machine, company, place or diagram has a text page at once. For its own pi
 
 The page "You and your request" and the figure on the globe use what your browser already tells each site: its name, your languages, the screen, the time zone and the times of the requests. The values stay in your browser. Only if you press "Look up my public address" or "Look up my network", your browser asks [RIPEstat](https://stat.ripe.net/), which then sees your address.
 
+## Help with it
+
+[CONTRIBUTING.md](CONTRIBUTING.md) tells how to report a wrong fact, and how to add a technology, a machine or a tour.
+
 ## Publish it
 
 `.github/workflows/pages.yml` runs the tests and publishes the page on GitHub Pages after each change of `main`. It also runs each hour, to take a new reading of the status feeds that a browser cannot read. Once a day it also takes a new reading of the satellite orbits from CelesTrak. GitHub turns the hourly run off after 60 days with no activity in the repository. Turn it on again on the Actions page. `node tools/site.mjs` makes the same folder on your computer, in `dist/`.

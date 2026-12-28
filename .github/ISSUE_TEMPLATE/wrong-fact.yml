@@ -1,0 +1,32 @@
+name: Report a wrong fact
+description: A text, number, date or place on the site is not correct.
+title: "Wrong fact: "
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Where is it?
+      description: Copy the address of the page.
+      placeholder: https://technoscaper.danielpetty.com/#tech-flyer-fpga
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong?
+      description: Copy the text or the number that is not correct.
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What is correct?
+      description: If you are not sure, write what makes you doubt it.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Do you have a source?
+      description: A link or the title of a book helps us to correct it sooner. You can also report without one.
