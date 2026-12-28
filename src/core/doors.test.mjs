@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync, readdirSync } from 'node:fs';
-import { ABOUT, APART, PARTS, NET, MEDIUM, AGE, ORBIT, KIND, WORDS, INSIDE, box, go, into, machine as inside, kept, says, slug, spot3, step, unstopped } from './doors.js'; import { subject } from './tech.js'; import { catalogue, machineOf } from '../parts/index.js'; import { choose } from '../graph/choose.js';
+import { ABOUT, APART, HEADER, inner, PARTS, NET, MEDIUM, AGE, ORBIT, KIND, WORDS, INSIDE, box, go, into, machine as inside, kept, says, slug, spot3, step, unstopped } from './doors.js'; import { subject } from './tech.js'; import { catalogue, machineOf } from '../parts/index.js'; import { choose } from '../graph/choose.js';
 const at = p => new URL(`../../${p}`, import.meta.url), text = p => readFileSync(at(p), 'utf8'), json = p => JSON.parse(text(p));
 const tech = new Set(readdirSync(at('data/tech')).flatMap(f => json(`data/tech/${f}`).items.map(x => x.id))), machine = new Set(catalogue.map(c => c.id)), scene = new Set([...text('src/scenes/index.js').matchAll(/\{ id: '(\w+)', name/g)].map(m => m[1]));
 const leads = (door, from) => { const d = go(door); assert.ok(scene.has(d.scene), `${from}: no scene ${d.scene}`); assert.ok(says(d), `${from}: no words for ${d.scene}`); if (d.scene === 'tech') assert.ok(tech.has(d.arg), `${from}: no technology ${d.arg}`); if (d.scene === 'assembly') assert.ok(machine.has(d.arg.split('-')[0]) && (!d.arg.includes('-') || Object.keys(json(`data/parts/${d.arg.split('-')[0]}.json`).parts).some(n => slug(n) === d.arg.replace(/^\w+-/, ''))), `${from}: no machine ${d.arg}`); };
@@ -51,3 +51,8 @@ test('the help box names each key of the page', async () => {
   assert.deepEqual(KEYS.flatMap(k => k[0]).filter(k => !/\d/.test(k)).sort(), [...used].sort()); assert.equal([...text('src/scenes/index.js').matchAll(/\{ id: '\w+', name.*/g)].filter(m => !m[0].includes('within') && !/bench|models/.test(m[0])).length, 8);
 });
 test('a new page does not take the stopped boxes of the last one with it', () => { for (const [a, b] of [['', ''], ['?stopped=a', ''], ['?tour=x.2&stopped=a&stopped=b', '?tour=x.2'], ['?px=3e5', '?px=3e5']]) assert.equal(unstopped(a), b); });
+test('a protocol opens its own header, and a machine comes first', async () => {
+  const { readFileSync } = await import('node:fs'), items = JSON.parse(readFileSync(new URL('../../data/protocols/headers.json', import.meta.url))).items;
+  for (const [t, h] of Object.entries(HEADER)) assert.equal(items.find(x => x.id === h)?.tech, t, h); // the page of the header leads back to the same technology
+  assert.deepEqual(inner('dns'), { scene: 'links', arg: 'headers-dns' }); assert.deepEqual(inner('ethernet'), { scene: 'assembly', arg: 'ethertap' }); assert.equal(inner('kubernetes'), null); assert.match(says(inner('dns')), /header/);
+});

@@ -9,7 +9,7 @@ import { letter, letterable, wrap } from '../graph/letters.js';
 import { sample } from '../parts/signals.js';
 import { models } from '../parts/tech/index.js';
 import { AGES } from '../styles/ages.js';
-import { APART, NET } from '../core/doors.js';
+import { APART, NET, inner } from '../core/doors.js';
 import { machineOf } from '../parts/index.js';
 import { waysOf } from '../core/ways.js';
 import { inside } from '../core/callouts.js';
@@ -43,11 +43,11 @@ export default {
     const { kit, eng, data, side, arg, open, refresh, still } = app, phone = eng.w <= 620, ISO = Math.acos(1 / Math.sqrt(3)), { T, box, at, group, turn, extrude, Links, weld } = kit, [lib, make, ways] = await Promise.all([library(data), models(), data('ways').catch(() => ({ tech: {} }))]), all = [...lib.values()].sort((a, b) => a.from - b.from), fast = all.filter(x => x.specs?.bitrate?.value), root = new T.Group();
     const find = el('input', null, { type: 'search', placeholder: `Find one of ${all.length} technologies`, 'aria-label': 'Find a technology' }), names = el('datalist', null, { id: 'tech-names' }); names.append(...all.map(x => el('option', null, { value: x.name }))); find.setAttribute('list', 'tech-names'); find.onchange = () => { const v = find.value.trim().toLowerCase(), x = v && (all.find(x => x.name.toLowerCase() === v) || all.find(x => x.name.toLowerCase().includes(v))); if (x) open({ scene: 'tech', arg: x.id }); };
     const dice = el('button', 'Surprise me', { type: 'button', className: 'line' }); dice.onclick = () => open({ scene: 'tech', arg: all[Math.floor(Math.random() * all.length)].id }); const bar = el('div', null, { className: 'find' }); bar.append(find, names, dice); side.append(bar);
-    const brim = x => (APART[x.id] ? RIM : 0);
-    /** The sign of a technology that comes apart: a rim in the signal color around its base. */
+    const brim = x => (inner(x.id) ? RIM : 0);
+    /** The sign of a technology that comes apart or has a packet header: a rim in the signal color around its base. */
     const rim = era => { const w = PAD + 2 * RIM, ink = m => Object.defineProperty(m, 'userData', { value: { tone: .85, cast: false, get accent() { const s = eng.style?.ages?.[era] || eng.style; return s?.id === 'flyer' ? 1 : 4; } } }) /* 4 stands out on a dark plate, and Flat has its orange in 1 */, sq = v => [[-v, -v], [v, -v], [v, v], [-v, v]]; return at(turn(ink(extrude(sq(w / 2), .1, {}, [sq(PAD / 2)])), Math.PI / 2), 0, .05, 0); /* one piece: two pieces would show a line where they meet */ };
     /** One technology on its plinth. A technology that is still in use stands on a solid block; a retired one on a flat sheet with a dashed edge. */
-    const tile = (x, k = 1, enter = true) => { const live = !x.to, h = live ? .16 : .03, g = group(box(PAD, h, PAD, { tone: live ? .85 : .6, cast: live })); let m; try { m = make[x.id]?.(kit); } catch (e) { console.error(`${x.id}: ${e.message}`); } g.add(at(m || box(.7, .5, .7, { tone: .7 }), 0, h, 0)); if (APART[x.id]) g.add(rim(x.generation)); g.scale.setScalar(k); g.userData = { era: x.generation, tech: x, part: { name: x.name, note: note(x), ...(enter && { enter: { scene: 'tech', arg: x.id } }) } }; return g; };
+    const tile = (x, k = 1, enter = true) => { const live = !x.to, h = live ? .16 : .03, g = group(box(PAD, h, PAD, { tone: live ? .85 : .6, cast: live })); let m; try { m = make[x.id]?.(kit); } catch (e) { console.error(`${x.id}: ${e.message}`); } g.add(at(m || box(.7, .5, .7, { tone: .7 }), 0, h, 0)); if (inner(x.id)) g.add(rim(x.generation)); g.scale.setScalar(k); g.userData = { era: x.generation, tech: x, part: { name: x.name, note: note(x), ...(enter && { enter: { scene: 'tech', arg: x.id } }) } }; return g; };
     /** Names fade out when they are too small to read. */
     const ink = era => ({ get color() { return inkOf(eng, era); }, get alpha() { return Math.max(0, Math.min(1, (eng.pxW * .17 - 4.5) / 1.5)); }, hidden: 0, get width() { return eng.style?.roles.letter?.width || 1.15; } });
     const edge = (cx, y, cz, wide = 0) => { const q = PAD / 2 + wide + .03; return [[-q, -q], [q, -q], [q, q], [-q, q], [-q, -q]].map(([a, b]) => [cx + a, y, cz + b]); };
@@ -55,7 +55,7 @@ export default {
 
     async function wide() { // time runs to the upper right, and each age is one step higher
       const ages = [], lanes = GROUPS.map(g => g[0]), STEP = .5; let z0 = 0;
-      side.append(el('p', 'Solid block: still in use. Flat sheet with a dashed edge: retired. Colored rim: it has a machine that comes apart.', { id: 'legend' }));
+      side.append(el('p', 'Solid block: still in use. Flat sheet with a dashed edge: retired. Colored rim: it has a machine that comes apart or a packet header.', { id: 'legend' }));
       for (const a of AGES) {
         await new Promise(r => setTimeout(r)); /* the page that is still open goes on between two ages */ const here = all.filter(x => x.generation === a.era), by = lanes.map(l => here.filter(x => x.group === l)), { W, rows, lanes: spans } = plan(by.map(l => l.length)), WIDE = W + 2, d = rows * PZ + .4, y = (a.era - 1) * STEP, g = at(new T.Group(), 0, y, z0 - d / 2), words = [], dashes = [];
         g.userData.era = a.era; const floor = at(box(WIDE, .5 + y, d, { tone: .95, cast: false }), 0, -.5 - y, 0); floor.userData.label = { name: a.name, note: `${a.years}. ${here.length} technologies. Drawn as a ${a.look}. Click to come closer.`, age: a.era - 1 }; g.add(floor);
@@ -74,7 +74,7 @@ export default {
     }
 
     function deep(x) { // each relation is one row with the names in front, so nothing hides a name; before, now and after stand on one line of time
-      const WIDE_X = 2, signs = [], MAX = phone ? 3 : 4, D = 3, HALF = 1.95, lines = { flow: new Links([], 'fibre', { hidden: .3 }), dash: new Links([], 'assembly', { hidden: 0 }) }, hero = tile(x, 2.3, false), step = at(box(2 * HALF, .3, 2 * HALF, { tone: .9 }), 0, -.3, 0); step.userData.era = x.generation; const apart = APART[x.id] && { scene: 'assembly', arg: APART[x.id] }; if (apart) { hero.userData.part.enter = apart; step.userData.part = hero.userData.part; } /* the machine in the middle opens its assembly */ for (const q of [step, hero]) q.traverse(m => { if (m.isMesh && !m.isLinks) m.userData.cast = false; }); /* no shadow on the names below */ root.add(step, hero, lines.flow, lines.dash);
+      const WIDE_X = 2, signs = [], MAX = phone ? 3 : 4, D = 3, HALF = 1.95, lines = { flow: new Links([], 'fibre', { hidden: .3 }), dash: new Links([], 'assembly', { hidden: 0 }) }, hero = tile(x, 2.3, false), step = at(box(2 * HALF, .3, 2 * HALF, { tone: .9 }), 0, -.3, 0); step.userData.era = x.generation; const apart = inner(x.id); if (apart) { hero.userData.part.enter = apart; step.userData.part = hero.userData.part; } /* the machine in the middle opens its assembly or its header */ for (const q of [step, hero]) q.traverse(m => { if (m.isMesh && !m.isLinks) m.userData.cast = false; }); /* no shadow on the names below */ root.add(step, hero, lines.flow, lines.dash);
       const body = new T.Box3().setFromObject(hero).union(new T.Box3().setFromObject(step)), tall = body.max.y, peak = Math.max(...[[0, 0], [.14, 0], [-.14, 0], [0, .14], [0, -.14]].map(([u, v]) => crown(hero, u, v))) /* the line from above ends on the object, not beside its highest part */, parts = {}, m = MEDIA[x.medium], wire = m && medium([], x.medium, { hidden: .3 }), end = m && at(box(1.5, .16, 1.5, { tone: .97, cast: false }), 0, -.16, 0); if (m) { end.add(at(sample(kit, x.medium), 0, .16, 0)); end.userData.part = { name: m.name || 'Signal path', note: m.says, enter: { scene: 'links' } }; root.add(wire, end); }
       for (const [k, title] of SIDES) {
         const full = x.rel[k], list = k === 'earlier' ? full.slice(-MAX) : full.slice(0, MAX); if (!list.length) continue; const w = list.length * WIDE_X + .3, g = new T.Group(), cz = -D / 2 + PAD / 2 + .15; g.add(at(box(w, .16, D, { tone: .97, cast: false }), 0, -.16, 0)); // a lit block under the row
@@ -83,7 +83,7 @@ export default {
       }
       const { earlier: a, later: b, madeOf: u, usedBy: v, instead: o } = parts, all = Object.values(parts);
       const c = {
-        root, title: x.name, caption: apart ? 'Click a neighbor, or take the middle one apart.' : 'Every neighbor is a door: click one to go there.', start: .5, radius: 40, clear: true, view: { target: [0, .6, 0], height: 19, aspect: 1.15 },
+        root, title: x.name, caption: apart ? apart.scene === 'links' ? 'Click a neighbor, or open the packet header of the middle one.' : 'Click a neighbor, or take the middle one apart.' : 'Every neighbor is a door: click one to go there.', start: .5, radius: 40, clear: true, view: { target: [0, .6, 0], height: 19, aspect: 1.15 },
         explode(t) { const gap = .5 + 1.9 * t, flow = [], dash = [], back = HALF + gap + D / 2; // the rows are parallel; these distances keep them apart on the picture
           a?.g.position.set(-HALF - gap - a.w / 2, 0, 0); b?.g.position.set(HALF + gap + b.w / 2, 0, 0); o?.g.position.set(Math.max(1, o.w / 2 - 2.1), 0, -back); /* its first name stays clear of the machine in the middle */ const pol = (eng.content === c ? eng.style : app.style).pol ?? ISO, now = p => p.size.clone().translate(p.g.position); v?.g.position.set(0, 0, 0); v?.g.position.setY(lift(v.size, [a, b, o].filter(Boolean).map(now), Math.PI / 4, pol, lift(v.size, [body], Math.PI / 4, pol, tall, .5 + t))); // as near as the rows beside it allow
           u?.g.position.set(m ? Math.max(0, u.w / 2 - 1.4) : 0, -3.6 - 1.6 * t, 0);
