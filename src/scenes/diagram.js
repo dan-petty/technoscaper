@@ -181,6 +181,29 @@ let mine = '';
 const LONG = 8000;
 const credits = [{ what: 'Diagram text', text: 'Mermaid', url: 'https://mermaid.js.org/', licence: 'MIT' }, { what: 'Layout', text: 'Eclipse Layout Kernel (elkjs)', url: 'https://eclipse.dev/elk/', licence: 'EPL 2.0' }, { what: 'Reads Kubernetes files', text: 'js-yaml', url: 'https://github.com/nodeca/js-yaml', licence: 'MIT' }, { what: 'Lettering', text: 'Hershey Fonts, by Dr. A. V. Hershey at the U.S. National Bureau of Standards; data format by James Hurt, Cognition, Inc.' }];
 
+/** Mermaid text as a drawing of its own, for each scene that needs one. app: { kit, eng, refresh }; ref: words, doors and models for the boxes; paged: a page stands beside it. amount: how far it is taken apart.
+ *  Returns { d: the drawing, groups, amount, lay(), spare(every): names for the letters of the page, view: { aim, view, radius }, tick() }. */
+export async function place({ kit, eng, refresh }, text, ref, paged, amount) {
+  const g = await parse(text); if (!g.nodes.length && !g.groups.length) throw new Error('empty');
+  for (const a of g.groups) a.title = letterable(a.label) ? wrap(a.label, 28) : ''; for (const e of g.edges) e.text = e.label && letterable(e.label) ? wrap(clip(e.label, 60), /[TB]/.test(g.direction) ? 10 : 18) : '';
+  const placed = await layout(g, { tile: TILE, label: e => { const t = e.text && letter(e.text, NOTE); return t ? { width: t.width + 2 * RIM, height: t.height + 2 * RIM } : null; }, title: a => (a.title ? letter(a.title, NAME) : { width: 0, height: 0 }), ref });
+  const own = { amount, lay: () => d.lay(own.amount) }, d = draw(kit, { ...placed, direction: g.direction }, eng, ref), { aim, ...f } = frame(d, placed, paged); own.lay();
+  const V = (x, y, z) => new kit.T.Vector3(x, y, z);
+  // Names that the plotter letters cannot show: other scripts, and every name when the style draws in big pixels.
+  const spare = every => [...d.areas.filter(a => !a.loose && a.label && (every || !a.title)).map(a => ({ text: a.label, at: () => V(a.x0 + .4, a.top, a.z1 - .2) })), ...d.runs.filter(({ e, list }) => e.label && list.length && (every || !e.text)).map(({ e, list }) => { const [run, a, b] = list.flatMap(r => r.pts.slice(1).map((q, i) => [r, r.pts[i], q])).reduce((p, q) => (Math.hypot(q[2][0] - q[1][0], q[2][1] - q[1][1]) > Math.hypot(p[2][0] - p[1][0], p[2][1] - p[1][1]) ? q : p)); return { text: e.label, at: () => { const x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2; return V(x, run.y(x, z), z); } }; })]; // at the middle of the longest straight piece
+  let seen = null, az = null; const tick = () => {
+    const { x, z } = eng.cam.position.clone().sub(eng.ctl.target), now = Math.atan2(x, z); /* the controls learn of a new place of the camera one frame later */ d.face(Math.cos(now) > -1e-3 ? 1 : -1); if (d.look(now)) { own.lay(); eng.touch(); }
+    if (seen !== eng.style) { const first = !seen; seen = eng.style; d.plates.visible = !(seen.pixel > 1); if (!first) { own.lay(); refresh(); } }
+    if (eng.anim) requestAnimationFrame(() => eng.touch()); // one more frame after the last step of a turn
+    // The view target sits beside the drawing to leave room for the panel. When the view turns, move it so that the drawing stays in its place.
+    const home = Math.abs(now - eng.view.az) < 1e-4 && eng.ctl.target.distanceTo(eng.view.target) < 1e-4, was = az ?? eng.view.az; az = now; if (home || Math.abs(now - was) < 1e-6) return;
+    // shift: how far the reader has moved the view
+    const shift = eng.ctl.target.clone().sub(aim(was)).applyAxisAngle(V(0, 1, 0), now - was), move = aim(now).add(shift).sub(eng.ctl.target); eng.ctl.target.add(move); eng.cam.position.add(move); eng.touch();
+  };
+  return Object.assign(own, { d, groups: placed.groups, direction: g.direction, heading: g.title, spare, tick, view: { aim, ...f } });
+}
+export { credits as made };
+
 export default {
   async build({ kit, eng, calls: marks, side, rebuild, refresh, arg, setArg, data, open, typed }) {
     const el = (t, text, o = {}) => Object.assign(document.createElement(t), text == null ? {} : { textContent: text }, o), cite = (i, full) => { const r = ref?.refs[i]; return r ? [' ', el('a', full ? r.title : r.publisher, { href: r.url, target: '_blank', rel: 'noopener', title: r.title })] : []; }, para = (t, text, i, o, full) => { const p = el(t, text, o); p.append(...cite(i, full)); return p; }; // cite: the link to a source of this diagram; full: with its title
@@ -215,30 +238,15 @@ export default {
     };
     const make = async text => {
       const shelf = ref && boxes, { list: watched, wrong } = watches(text), nurse = watched.length || wrong.length;
-      const g = await parse(text); if (!g.nodes.length && !g.groups.length) throw new Error('empty');
-      for (const a of g.groups) a.title = letterable(a.label) ? wrap(a.label, 28) : ''; for (const e of g.edges) e.text = e.label && letterable(e.label) ? wrap(clip(e.label, 60), /[TB]/.test(g.direction) ? 10 : 18) : '';
-      const placed = await layout(g, { tile: TILE, label: e => { const t = e.text && letter(e.text, NOTE); return t ? { width: t.width + 2 * RIM, height: t.height + 2 * RIM } : null; }, title: a => (a.title ? letter(a.title, NAME) : { width: 0, height: 0 }), ref });
-      const d = draw(kit, { ...placed, direction: g.direction }, eng, ref), { aim, ...f } = frame(d, placed, ref || nurse); d.lay(amount);
-      const V = (x, y, z) => new kit.T.Vector3(x, y, z);
+      const sheet = await place({ kit, eng, refresh }, text, ref, ref || nurse, amount), { d, spare } = sheet;
       const calls = d.nodes.filter(n => n.label).map(n => { const [text, ...more] = wrap(n.label, 26).split('\n'); return { text, sub: clip([...more, ...(n.planned && ref ? [n.ended ? `ended ${n.ended}` : 'planned'] : [])].join(' '), 40), node: n.model, at: () => n.model.localToWorld(n.aim.clone().setY(n.aim.y - n.foot)) }; });
       const own = shelf || nurse ? rows(d, calls) : new Map(); shelf?.replaceChildren(...[...own.values()].map(r => r.row)); /** A finger opens the row of a box first; the next tap goes through its door. */ const choose = (x, touch) => { const r = own.get(x.node)?.row; if (!r || (x.enter && (!touch || r.open))) return false; r.open = !r.open; if (r.open) r.scrollIntoView({ block: 'nearest' }); return true; };
-      const test = nurse ? null : whatIf({ kit, eng }, { d, groups: placed.groups, calls, box: trial, relay: () => d.lay(amount), relabel: () => refresh(), own: pick.value === 'own', from: stops, keep }); stops = []; trial.hidden = !!nurse; // the frames of the health have the same place
+      const test = nurse ? null : whatIf({ kit, eng }, { d, groups: sheet.groups, calls, box: trial, relay: () => sheet.lay(), relabel: () => refresh(), own: pick.value === 'own', from: stops, keep }); stops = []; trial.hidden = !!nurse; // the frames of the health have the same place
       let mind = null; if (nurse) {
         mind = await (await import('./health.js')).monitor({ kit, eng, data }, { d, calls, watched, wrong, file: ref?.health, light: runs => { own.rest = runs; own.now(); }, pick: n => { const r = own.get(n.o)?.row; if (r) { r.open = true; r.scrollIntoView({ block: 'nearest' }); } else own.show(n.o, calls.find(c => c.node === n.model)); }, relabel: () => refresh() });
         ward?.remove(); if (page) { ward = mind.box; page.querySelector('h2 + p').after(ward); } else { ward = el('section', null, { id: 'part-panel' }); ward.append(mind.box); desk.append(ward); }
       } else if (!page) { ward?.remove(); ward = null; } care = mind;
-      // Names that the plotter letters cannot show: other scripts, and every name when the style draws in big pixels.
-      const spare = every => [...d.areas.filter(a => !a.loose && a.label && (every || !a.title)).map(a => ({ text: a.label, at: () => V(a.x0 + .4, a.top, a.z1 - .2) })), ...d.runs.filter(({ e, list }) => e.label && list.length && (every || !e.text)).map(({ e, list }) => { const [run, a, b] = list.flatMap(r => r.pts.slice(1).map((q, i) => [r, r.pts[i], q])).reduce((p, q) => (Math.hypot(q[2][0] - q[1][0], q[2][1] - q[1][1]) > Math.hypot(p[2][0] - p[1][0], p[2][1] - p[1][1]) ? q : p)); return { text: e.label, at: () => { const x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2; return V(x, run.y(x, z), z); } }; })]; // at the middle of the longest straight piece
-      let seen = null, az = null; const tick = () => {
-        const { x, z } = eng.cam.position.clone().sub(eng.ctl.target), now = Math.atan2(x, z); /* the controls learn of a new place of the camera one frame later */ d.face(Math.cos(now) > -1e-3 ? 1 : -1); if (d.look(now)) { d.lay(amount); eng.touch(); }
-        if (seen !== eng.style) { const first = !seen; seen = eng.style; d.plates.visible = !(seen.pixel > 1); if (!first) { d.lay(amount); refresh(); } }
-        if (eng.anim) requestAnimationFrame(() => eng.touch()); // one more frame after the last step of a turn
-        // The view target sits beside the drawing to leave room for the panel. When the view turns, move it so that the drawing stays in its place.
-        const home = Math.abs(now - eng.view.az) < 1e-4 && eng.ctl.target.distanceTo(eng.view.target) < 1e-4, was = az ?? eng.view.az; az = now; if (home || Math.abs(now - was) < 1e-6) return;
-        // shift: how far the reader has moved the view
-        const shift = eng.ctl.target.clone().sub(aim(was)).applyAxisAngle(V(0, 1, 0), now - was), move = aim(now).add(shift).sub(eng.ctl.target); eng.ctl.target.add(move); eng.cam.position.add(move); eng.touch();
-      };
-      return { root: d.root, end: () => mind?.end(), ...(own.now ? { point: x => (x?.node ? own.show(x.node, x.item) : own.now()), click: () => { const s = steps.find(s => s.dot.checked), r = [...own.values(), ...pillars].find(r => r.row.open); if (s) s.dot.checked = false; if (r) r.row.open = false; own.now(); return !!(s || r); } } : {}), title: ref?.name || samples.find(s => s.id === pick.value)?.name || 'Diagram', choose: (x, touch) => test?.choose(x) || choose(x, touch), hint: x => test?.hint(x) ?? (own.has(x.node) && !x.enter && !own.get(x.node).row.open ? 'Click to open it in the list.' : null), caption: g.title || (pick.value === 'own' ? 'Mermaid text as an isometric drawing' : [...samples, ...book.diagrams].find(s => s.id === pick.value)?.name) || '', ...f, slides: true, beside: true, start: amount, explode: t => { amount = t; d.lay(t); }, callouts: () => [...(small => calls.map((c, i) => Object.assign(c, { n: small ? i + 1 : undefined })))(document.getElementById('stage').clientWidth <= 620), ...spare(eng.style.pixel > 1)], calm: d.areas.filter(a => a.skin).map(a => a.skin), words: () => (eng.style.pixel > 1 ? [] : d.words()), tick, credits: [...(ref?.refs || []).map(r => ({ what: r.publisher, text: r.title, url: r.url, licence: r.licence })), ...credits] };
+      return { root: d.root, end: () => mind?.end(), ...(own.now ? { point: x => (x?.node ? own.show(x.node, x.item) : own.now()), click: () => { const s = steps.find(s => s.dot.checked), r = [...own.values(), ...pillars].find(r => r.row.open); if (s) s.dot.checked = false; if (r) r.row.open = false; own.now(); return !!(s || r); } } : {}), title: ref?.name || samples.find(s => s.id === pick.value)?.name || 'Diagram', choose: (x, touch) => test?.choose(x) || choose(x, touch), hint: x => test?.hint(x) ?? (own.has(x.node) && !x.enter && !own.get(x.node).row.open ? 'Click to open it in the list.' : null), caption: sheet.heading || (pick.value === 'own' ? 'Mermaid text as an isometric drawing' : [...samples, ...book.diagrams].find(s => s.id === pick.value)?.name) || '', ...sheet.view, slides: true, beside: true, start: amount, explode: t => { amount = sheet.amount = t; sheet.lay(); }, callouts: () => [...(small => calls.map((c, i) => Object.assign(c, { n: small ? i + 1 : undefined })))(document.getElementById('stage').clientWidth <= 620), ...spare(eng.style.pixel > 1)], calm: d.areas.filter(a => a.skin).map(a => a.skin), words: () => (eng.style.pixel > 1 ? [] : d.words()), tick: sheet.tick, credits: [...(ref?.refs || []).map(r => ({ what: r.publisher, text: r.title, url: r.url, licence: r.licence })), ...credits] };
     };
     let turn = 0, timer; const update = async () => {
       const at = ++turn, text = area.value; if (!text.trim()) { note.textContent = 'Write a diagram, for example: flowchart LR, and then a --> b on the next line.'; return null; }
