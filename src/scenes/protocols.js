@@ -4,6 +4,7 @@ import { rowsOf } from '../core/rows.js';
 import { dots, bars, table } from '../core/plot.js';
 import { library } from '../core/tech.js';
 import { el, tag, eraOf, writer, credits } from '../core/notes.js';
+import { flip, meaning, result, faults, repair } from '../core/build.js';
 import { fields, pieces, text, dump, guide, groups, many as big, room, size } from '../core/bits.js';
 const PAGES = { protocols, packets, headers, addresses }, ISO = Math.acos(1 / Math.sqrt(3));
 export async function page(app, id, first) { const data = await app.data(`protocols/${id === 'packets' ? 'headers' : id}`), lib = await library(app.data).catch(() => new Map()); return PAGES[id](app, data, lib, first); }
@@ -31,11 +32,23 @@ function tip(file, h, { line, door }) {
 }
 let form = 'hex', viewing = null; // the byte viewer keeps its form, and whether it is open
 /** The bytes of the example as hexadecimal, binary or decimal digits. A digit and its field show each other. */
-function viewer(h, all, wide, { row, point }) {
+function viewer(h, all, wide, { row, point, edit }) {
   const d = el('details', null, { className: 'bytes', open: viewing ?? wide }), s = el('summary'), pick = el('div', null, { className: 'forms', role: 'group', ariaLabel: 'Form of the bytes' }), grid = el('div', null, { className: 'grid' }), of = bit => all.findIndex(f => bit >= f.from && bit < f.from + f.bits); let cells = [];
-  s.append(el('b', '01'), el('span', 'The bytes of the example')); d.ontoggle = () => { viewing = d.open; };
+  const title = el('span', 'The bytes of the example'), start = el('button', 'Change the bits', { type: 'button', className: 'line', onclick: () => edit.start() }), out = el('div', null, { className: 'result', ariaLive: 'polite' });
+  s.append(el('b', '01'), title); d.ontoggle = () => { viewing = d.open; };
   const mark = i => { const f = all[i]; for (const [n, c] of cells) n.classList.toggle('on', !!f && c.bit < f.from + f.bits && c.bit + c.bits > f.from); };
+  /** The bits as large buttons, two bytes in a row, and what they would be. */
+  const build = () => {
+    const held = grid.contains(document.activeElement) ? document.activeElement.dataset.bit : null; cells = []; grid.className = 'grid edit';
+    const all8 = dump(edit.hex, 'bin').flat(); grid.replaceChildren(...all8.flatMap((b, i) => [...(i % 2 ? [] : [el('i', `${b.at}`)]), (() => { const n = el('span', null, { className: 'byte' }); n.append(...b.cells.map(c => { const e = el('button', c.text, { type: 'button', ariaLabel: `Bit ${c.bit}, ${all[of(c.bit)].name}: ${c.text}`, onclick: () => edit.turn(c.bit) }); e.dataset.bit = c.bit; e.classList.toggle('new', edit.hex !== h.hex && dump(h.hex, 'bin').flat()[b.at].cells[c.bit % 8].text !== c.text); cells.push([e, c]); return e; })); return n; })()]));
+    if (held != null) grid.querySelector(`[data-bit="${held}"]`)?.focus();
+    const { says, wrong, new: fresh } = edit, bad = wrong.length, say = (t, ...o) => { const p = el('li', t); p.append(...o); return p; };
+    out.replaceChildren(el('h3', 'What it would be', { ariaLevel: 2 }), list('facts', ...says.map(([k, v]) => { const li = el('li'); li.append(el('b', `${k}: `), v); return li; }), ...(says.length ? [] : [el('li', 'Nothing in this header names its content.')]), ...edit.lists.map(r => say('Numbers: ', el('a', `${r.publisher}, ${r.title}`, { href: r.url, target: '_blank', rel: 'noopener' })))),
+      el('h3', bad ? bad === 1 ? 'One thing is wrong' : `${bad} things are wrong` : 'No mistake found', { ariaLevel: 2 }), list('quirks', ...(bad ? wrong.map(w => say(`${w.text} `, ...(w.fix == null ? [] : [el('button', 'Repair', { type: 'button', ariaLabel: `Repair ${w.name}`, onclick: () => edit.repair(w) })]))) : [say(edit.odd ? 'But this page does not know the meaning of one value. A receiver that does not know it either cannot use the message.' : fresh ? 'All makers build from the same text. So each receiver that follows it reads your header in the same way.' : 'This is still the example. Turn a bit over and see what changes.')])),
+      el('button', 'Back to the example', { type: 'button', className: 'line', onclick: () => edit.stop() }));
+  };
   const draw = () => {
+    title.textContent = edit.on ? edit.new ? `Your header: ${[edit.name, edit.wrong.length ? `${edit.wrong.length} ${edit.wrong.length === 1 ? 'mistake' : 'mistakes'}` : 'no mistake'].filter(Boolean).join(', ')}` : 'Build your own header' : 'The bytes of the example'; pick.hidden = edit.on; start.hidden = edit.on; out.hidden = !edit.on; if (edit.on) return build();
     cells = []; grid.className = `grid ${form}`; for (const b of pick.children) b.ariaPressed = `${b.value === form}`;
     grid.replaceChildren(...dump(h.hex, form).flatMap((r, i) => [el('i', `${i * 4}`), ...Array.from({ length: 4 }, (_, k) => {
       const b = r[k]; if (!b) return el('span'); const n = el('button', null, { type: 'button', ariaLabel: `Byte ${b.at}: ${b.cells.map(c => c.text).join('')}, ${all[of(b.at * 8)].name}` });
@@ -43,35 +56,46 @@ function viewer(h, all, wide, { row, point }) {
     }), el('span', form === 'bin' ? '' : r.map(b => b.sign).join(''), { className: 'signs' })]));
   };
   pick.append(...[['hex', 'Hexadecimal'], ['bin', 'Binary'], ['dec', 'Decimal']].map(([value, name]) => el('button', name, { type: 'button', value, onclick: () => { form = value; draw(); point(null); } })));
-  grid.onpointerover = e => point(e.target.dataset.bit == null ? null : of(+e.target.dataset.bit)); grid.onpointerleave = () => point(null); draw(); d.append(s, pick, grid); return { d, mark };
+  grid.onpointerover = e => point(e.target.dataset.bit == null ? null : of(+e.target.dataset.bit)); grid.onpointerleave = () => point(null); draw(); const how = el('p', 'Click a bit here, or a pin in the drawing.'); d.append(s, pick, grid, start, out); return { d, mark, draw: () => { if (edit.on) grid.before(how); else how.remove(); draw(); }, see: bit => { const b = grid.querySelector(`[data-bit="${bit}"]`)?.getBoundingClientRect(), g = grid.getBoundingClientRect(); if (b && (b.top < g.top || b.bottom > g.bottom)) grid.scrollTop += b.top - g.top - g.height / 2; } };
 }
 /** One header, 32 bits to a row, as in the specifications. Each bit of a real example stands as a pin: high is 1, low is 0. */
 function headers(app, file, lib, first) {
-  const { kit, eng, calls, side, setArg, open } = app, { T, box, at, group, many } = kit, [id, open1] = (first || '').split('-'), h = file.items.find(x => x.id === id) || file.items.find(x => x.id === 'ipv4'), U = .5, D = 1.7, GAP = .05, HIGH = .3, FOUR = .24; /* FOUR: the space between two groups of four bits, that is, two digits of a hexadecimal number */
-  const all = fields(h), rows = Math.ceil(h.hex.length * 4 / 32), root = new T.Group(), P = b => (b - 16) * U + (Math.floor(b / 4) - 3.5) * FOUR /* the left side of a bit */, X = b => P(b) - (b % 4 ? 0 : FOUR / 2) /* the edge of a field: in the middle of a space */, Z = r => (r - rows / 2) * D, names = [], short = Math.min(32, h.hex.length * 4), { line, door, about } = tools(app, lib, file);
-  const nodes = all.map((f, i) => {
-    const g = new T.Group(), cut = pieces(f), [accent, tone] = LOOK[f.role], best = cut.reduce((a, b) => (b.bits * b.rows > a.bits * a.rows ? b : a)); let bit = 0; const on = [], off = [];
+  const { kit, eng, calls, side, setArg, open } = app, { T, box, at, group, many } = kit, [id, open1] = (first || '').split('-'), h = file.items.find(x => x.id === id) || file.items.find(x => x.id === 'ipv4'), U = .5, D = 1.98, GAP = .05, HIGH = .3, FOUR = .24; /* FOUR: the space between two groups of four bits, that is, two digits of a hexadecimal number */
+  let all = fields(h); const rows = Math.ceil(h.hex.length * 4 / 32), root = new T.Group(), P = b => (b - 16) * U + (Math.floor(b / 4) - 3.5) * FOUR /* the left side of a bit */, X = b => P(b) - (b % 4 ? 0 : FOUR / 2) /* the edge of a field: in the middle of a space */, Z = r => (r - rows / 2) * D, names = [], short = Math.min(32, h.hex.length * 4), { line, door, about } = tools(app, lib, file);
+  const fill = (g, f, i) => {
+    const cut = pieces(f), [accent, tone] = LOOK[f.role], best = cut.reduce((a, b) => (b.bits * b.rows > a.bits * a.rows ? b : a)); let bit = 0; const on = [], off = [];
     for (const p of cut) {
       const a = X(p.from), e = X(p.from + p.bits), w = e - a - GAP, d = p.rows * D - GAP, x = (a + e) / 2, z = Z(p.row) + p.rows * D / 2; g.add(at(box(w, HIGH, d, { tone, accent }), x, 0, z));
       for (let k = 0; k < p.bits * p.rows; k++, bit++) (f.raw[bit] === '1' ? on : off).push([P(p.from + k % p.bits) + U / 2, HIGH, Z(p.row + Math.floor(k / p.bits) + 1) - .24]);
-      if (p === best) { const wide = p.bits > 3, depth = D - .5, put = (t, share, most) => names.push({ ...face(kit, t, { x, y: HIGH + .01, z: Z(p.row) + depth / 2 + .04, w, d: depth, share, big: most }), deep: accent === 2 }); if (wide) { put(f.mark && p.bits < 7 ? f.mark : f.name, [0, .58], .52); put(text(f), [.58, 1], .4); } else put(f.mark || f.name, [0, 1], .36); }
+      if (p === best) { const wide = p.bits > 3, depth = D - .78, put = (t, share, most) => names.push({ ...face(kit, t, { x, y: HIGH + .01, z: Z(p.row) + depth / 2 + .04, w, d: depth, share, big: most }), deep: accent === 2, lined: accent > 1 }); if (wide) { put(f.mark && p.bits < 7 ? f.mark : f.name, [0, .58], .52); put(text(f), [.58, 1], .4); } else put(f.mark || f.name, [0, 1], .36); }
     }
     if (on.length) g.add(many(box(.28, .2, .22), on, { tone: .12, eachId: false })); if (off.length) g.add(many(box(.28, .035, .22), off, { tone: .97, eachId: false }));
-    g.userData.part = { n: i + 1, name: `${f.name}: ${text(f)}`, note: `${f.bits === 1 ? 'One bit' : `${f.bits} bits`}. ${f.says ? `${f.says}. ` : ''}${f.means}` }; root.add(g); return g;
-  });
+    g.userData.part = { n: i + 1, name: `${f.name}: ${text(f)}`, note: `${f.bits === 1 ? 'One bit' : `${f.bits} bits`}. ${f.says ? `${f.says}. ` : ''}${f.means}` }; return g;
+  }, nodes = all.map((f, i) => { const g = fill(new T.Group(), f, i); root.add(g); return g; });
   root.add(at(bed(kit, eng, X(short) - X(0) + .5, rows * D + .5), X(short / 2), -.1, 0));
   const pick = el('select', null, { id: 'header', onchange: () => open({ scene: 'links', arg: `headers-${pick.value}`, swap: true }) }), LAYER = { link: 'Local links', network: 'Network', transport: 'Transport', security: 'Security', application: 'Applications' };
   pick.append(...Object.entries(LAYER).map(([k, name]) => { const g = el('optgroup', null, { label: name }); g.append(...file.items.filter(x => x.layer === k).map(x => new Option(x.name, x.id, x === h, x === h))); return g; })); side.append(tag('header', 'Header'), pick);
-  const panel = el('div', null, { id: 'part-panel', className: 'parts' }), rowsL = rowsOf({ eng, calls, panel, changed: n => { setArg(`headers-${h.id}${n == null ? '' : `-${n}`}`); sync(); } }, all.map((f, i) => ({ n: i + 1, name: f.name, nodes: () => [nodes[i]], body: [line('p', f.means), list('facts', line('li', ['Here', `${text(f)}${f.says ? ` (${f.says})` : ''}`]), line('li', ['Size', f.bits === 1 ? '1 bit' : f.bits % 8 ? `${f.bits} bits` : `${f.bits} bits (${f.bits / 8} ${f.bits === 8 ? 'byte' : 'bytes'})`]), ...(f.bits > 1 && f.bits <= 32 ? [line('li', ['Pins', groups(f)])] : []), line('li', ['Kind', ROLE[f.role]]))] })));
+  const panel = el('div', null, { id: 'part-panel', className: 'parts' }), facts = all.map(f => list('facts', ...told(f))), rowsL = rowsOf({ eng, calls, panel, changed: n => { setArg(`headers-${h.id}${n == null ? '' : `-${n}`}`); sync(); } }, all.map((f, i) => ({ n: i + 1, name: f.name, nodes: () => [nodes[i]], body: [line('p', f.means), facts[i]] })));
+  function told(f) { return [line('li', ['Here', `${text(f)}${f.says ? ` (${f.says})` : ''}`]), line('li', ['Size', f.bits === 1 ? '1 bit' : f.bits % 8 ? `${f.bits} bits` : `${f.bits} bits (${f.bits / 8} ${f.bits === 8 ? 'byte' : 'bytes'})`]), ...(f.bits > 1 && f.bits <= 32 ? [line('li', ['Pins', groups(f)])] : []), line('li', ['Kind', ROLE[f.role]])]; }
   const intro = el('section', null, { className: 'trend' }), inside = file.packets.filter(p => p.parts.some(q => q[0] === h.id));
   intro.append(line('p', h.what, h.ref), list('facts', line('li', ['Example', h.example]), line('li', ['Length', h.length || `${h.hex.length / 2} bytes`]), line('li', ['Rules', h.standard]), line('li', ['Since', h.since])), list('quirks', line('li', h.quirk.text, h.quirk.ref)), ...(h.tail ? [line('p', h.tail.means)] : []));
   const more = el('section', null, { className: 'trend' }); more.append(...inside.map(p => door(`See it in: ${p.name}`, 'links', `packets-${p.id}`)), ...about(h.tech));
-  const bytes = viewer(h, all, eng.w > 620, { row: i => rowsL.rows[i], point: i => { rowsL.ways.point(i == null ? null : { n: i + 1 }); sync(); } }), sync = () => bytes.mark(rowsL.rows.findIndex(r => r.classList.contains('on')));
+  /** The header that the visitor builds. All parts are drawn again after each step: there are few of them. */
+  const edit = { on: false, hex: h.hex, says: [], wrong: [], rules: null,
+    async start() { this.rules ??= await app.data('protocols/build'); this.lists = Object.values(this.rules.headers[h.id]?.names || {}).filter(t => typeof t === 'string').map(t => this.rules.refs[this.rules.tables[t].ref]); if (!root.parent) return; this.on = true; this.show(); }, stop() { this.on = false; this.hex = h.hex; this.show(); }, turn(bit) { this.hex = flip(this.hex, bit); this.show(); }, repair(w) { this.hex = repair(h, this.hex, w); this.show(); },
+    show() {
+      all = this.on ? meaning(h, this.hex, this.rules) : fields(h); this.new = this.hex !== h.hex; if (this.on) { this.says = result(h, all); this.name = h.id === 'tcp' ? this.says[0][1] : all.find(f => f.known && f.says)?.says; this.odd = all.some(f => f.known && !f.says); this.wrong = faults(h, this.hex, this.rules, file.items.find(x => x.id === 'ipv4')); }
+      names.length = 0; nodes.forEach((g, i) => { for (const o of [...g.children]) { g.remove(o); o.geometry?.dispose(); } fill(g, all[i], i); facts[i].replaceChildren(...told(all[i])); }); eng.glow([]); eng.index(); app.refresh(); bytes.draw(); rowsL.ways.point(null); sync();
+    } };
+  /** The bit whose pin is at a css pixel: the sight line meets the level of the pins. */
+  const pin = (x, y) => { const a = eng.unproject(x, y, -1), b = eng.unproject(x, y, 1), t = (HIGH + .05 - a.y) / (b.y - a.y), q = a.lerp(b, t), r = Math.floor(q.z / D + rows / 2); if (r < 0 || r >= rows || Math.abs(q.z - (Z(r + 1) - .24)) > .3) return null; const k = Array.from({ length: 32 }, (_, i) => i).find(i => Math.abs(P(i) + U / 2 - q.x) < U / 2 + .02), bit = r * 32 + k; return k == null || bit >= h.hex.length * 4 ? null : bit; };
+  const bytes = viewer(h, all, eng.w > 620, { edit, row: i => rowsL.rows[i], point: i => { rowsL.ways.point(i == null ? null : { n: i + 1 }); sync(); } }), sync = () => bytes.mark(rowsL.rows.findIndex(r => r.classList.contains('on')));
   for (const r of rowsL.rows) for (const k of ['pointerenter', 'pointerleave']) r.querySelector('summary').addEventListener(k, () => sync());
   panel.append(intro, tip(file, h, { line, door }), bytes.d, ...rowsL.rows, more); side.append(panel); if (rowsL.rows[open1 - 1]) rowsL.rows[open1 - 1].open = true;
   const V = (x, y, z) => new T.Vector3(x, y, z), half = rows * D / 2, f = frame(kit, [new T.Box3(V(X(0) - .9, -.1, -half - .8), V(X(short) + .3, .6, half + .3))], [.3, .3, .3]);
   return {
-    root, title: h.name, caption: 'A real example. Each row has 32 bits: a high pin is a 1, a low one is a 0. The numbers count bits from the left.', radius: 26, ...f, ...rowsL.ways, point: d => { rowsL.ways.point(d); sync(); }, credits: credits(file.refs.filter((_, i) => [h.ref, h.quirk.ref, h.nest.ref, file.order].includes(i))), callouts: () => [],
+    root, title: h.name, caption: 'A real example. Each row has 32 bits: a high pin is a 1, a low one is a 0. The numbers count bits from the left.', radius: 26, ...f, ...rowsL.ways, hint: d => (d?.bit != null ? 'Click to turn it over.' : rowsL.ways.hint(d)), choose: d => d?.bit == null && rowsL.ways.choose(d),
+    find(x, y) { const bit = edit.on ? pin(x, y) : null; if (bit == null) return null; const i = all.findIndex(f => bit >= f.from && bit < f.from + f.bits), f = all[i]; return { n: i + 1, bit, node: nodes[i], name: `${f.name}: ${text(f)}`, note: `Bit ${bit} is ${f.raw[bit - f.from]}.`, act: () => { edit.turn(bit); bytes.see(bit); } }; }, point: d => { rowsL.ways.point(d); sync(); }, credits: credits(file.refs.filter((_, i) => [h.ref, h.quirk.ref, h.nest.ref, file.order].includes(i))), callouts: () => [],
     signs: () => [...names, ...[0, 8, 16, 24, 31].filter(b => b < short).map(b => ({ text: `${b}`, bare: true, at: () => V(P(b) + U / 2, .01, -half - .72), right: V(1, 0, 0), down: V(0, 0, 1), w: 1, h: .5, big: .36 })), ...Array.from({ length: rows }, (_, r) => ({ text: `${r * 4}`, bare: true, at: () => V(X(0) - .62, .01, Z(r) + .5), right: V(1, 0, 0), down: V(0, 0, 1), w: .8, h: .5, big: .36 }))],
   };
 }
@@ -82,7 +106,7 @@ function packets(app, file, lib, first) {
   const sum = p => [...p.parts, p.data, ...p.tail.map(t => [t[0], t[2]])].reduce((n, q) => n + q[1], 0), S = 2 * L / Math.max(...file.packets.map(sum)), rows = [];
   file.packets.forEach((p, i) => {
     const g = new T.Group(), names = []; let a = 0, z = sum(p), left = [...p.tail]; const all = z, X = b => -L + b * S;
-    const put = (from, to, k, look, words, wide, node) => { const w = (to - from) * S; const m = at(box(w - .03, STEP, DEEP - .3 - k * .02, look), X(from) + w / 2, k * STEP, 0); m.userData = { ...m.userData, ...node }; g.add(m); if (words) names.push({ deep: look.accent === 2, words, x: X(from) + wide * S / 2, y: (k + 1) * STEP + .01, w: wide * S - .06 }); };
+    const put = (from, to, k, look, words, wide, node) => { const w = (to - from) * S; const m = at(box(w - .03, STEP, DEEP - .3 - k * .02, look), X(from) + w / 2, k * STEP, 0); m.userData = { ...m.userData, ...node }; g.add(m); if (words) names.push({ deep: look.accent === 2, lined: look.accent > 1, words, x: X(from) + wide * S / 2, y: (k + 1) * STEP + .01, w: wide * S - .06 }); };
     p.parts.forEach(([id, n], k) => {
       const h = head[id], last = k === p.parts.findIndex(q => q[0] === id) && left.length && left.at(-1)[1] === id ? left.pop() : null, [accent, tone] = { link: [0, .45], network: [1, .55], transport: [2, .6], security: [3, .6], application: [0, .8] }[h.layer], from = a, to = z;
       put(from, to, k, { accent, tone }, h.short, n, { part: { n: i + 1, name: `${h.short}: ${bytes(n)}`, note: `${h.what}${last ? ` At the end: ${last[0]}, ${bytes(last[2])}.` : ''}` }, enter: { scene: 'links', arg: `headers-${id}` } }); a += n; if (last) z -= last[2];
@@ -96,7 +120,7 @@ function packets(app, file, lib, first) {
   return {
     root, title: 'Packets inside packets', caption: 'Six messages at one scale. Each step is one protocol: its header lies free at the left, and all that stands on it is its load. The shapes at the right are seals and checks.', radius: 30, view: l.view, aim: l.aim, tick: l.tick, ...li.ways, credits: credits(file.refs),
     callouts: () => rows.map((r, i) => ({ n: i + 1, text: r.p.name, sub: `${r.all} bytes`, inline: true, listed: true, ...(eng.w > 620 ? { row: 'lanes' } : {}), act: () => {}, at: l.label(r) })),
-    signs: () => rows.flatMap(r => r.names.map(n => { const s = face(kit, n.words, { x: n.x, y: n.y, z: 0, w: n.w, d: DEEP - .45, big: .4 }), p = s.at(); return { ...s, deep: n.deep, at: () => p.clone().setZ(p.z + r.g.position.z) }; })),
+    signs: () => rows.flatMap(r => r.names.map(n => { const s = face(kit, n.words, { x: n.x, y: n.y, z: 0, w: n.w, d: DEEP - .45, big: .4 }), p = s.at(); return { ...s, deep: n.deep, lined: n.lined, at: () => p.clone().setZ(p.z + r.g.position.z) }; })),
   };
 }
 
@@ -132,7 +156,7 @@ function addresses(app, file, lib, first) {
       const w = d.open ? Math.max(.5, p.text.length * .3) : p.n * Math.log2(p.of) * B, mid = x + w / 2, node = { part: { n: i + 1, name: `${d.name}: ${p.name.trim()}`, note: d.open ? `Here: ${p.text}. No fixed length.` : `Here: ${p.text}. ${p.n} ${p.of === 2 ? 'bits' : p.of === 10 ? (p.n === 1 ? 'digit' : 'digits') : 'letters'}.` } };
       if (d.open) { const a = x + .03, b = x + w - .03, f = DEEP / 2 - .2, t = HIGH, o = box(w - .06, .02, 2 * f, { tone: .97 }); g.add(at(o, mid, 0, 0), new Links([[[a, t, f], [b, t, f], [b, t, -f], [a, t, -f], [a, t, f]], [[a, 0, f], [a, t, f]], [[b, 0, f], [b, t, f]], [[b, 0, -f], [b, t, -f]]], 'guide')); o.userData.part = node.part; lit.push(o); }
       else { const o = at(box(w - .03, HIGH, DEEP - .4, { accent: [1, 0, 2][k % 3], tone: .6 }), mid, 0, 0), n = Math.min(p.n, 64), pins = many(box(Math.min(.2, w / n * .5), .08, .14), Array.from({ length: n }, (_, j) => [x + w * (j + .5) / n, HIGH, DEEP / 2 - .32]), { tone: .15, eachId: false }); o.userData.part = pins.userData.part = node.part; g.add(o, pins); lit.push(o, pins); }
-      names.push({ deep: !d.open && k % 3 === 2, words: p.text, x: mid, y: (d.open ? .03 : HIGH + .01), w: w - .06 }); x += w;
+      names.push({ deep: !d.open && k % 3 === 2, lined: !d.open && k % 3 === 2, words: p.text, x: mid, y: (d.open ? .03 : HIGH + .01), w: w - .06 }); x += w;
     });
     if (!d.open) names.push({ words: big(room(d.parts)), x: x + 1.5, y: .01, w: 2.6, count: true }); g.add(strip(kit, eng, L, x + L + (d.open ? 0 : 2.8), DEEP)); g.userData = { era: eraOf(d.since), part: { n: i + 1, name: d.name, note: d.what } }; root.add(g); rows.push({ d, g, names, lit, end: x + (d.open ? .3 : 3.1), high: HIGH + .1, deep: DEEP });
   });
@@ -143,6 +167,6 @@ function addresses(app, file, lib, first) {
   return {
     root, title: 'Addresses over time', caption: `${rows.length} ways to say where a message goes, the oldest at the back. Each one is as long as its bits: one more bit means twice as many addresses. Behind it stands their number. A dotted outline has no fixed length.`, radius: 34, view: l.view, aim: l.aim, tick: l.tick, ...li.ways, credits: credits(file.refs),
     callouts: () => [],
-    signs: () => [...rows.map(r => { const s = l.side; return { text: `${r.d.short}, ${r.d.since}`.replace(/ 1879,/, ','), bare: true, at: () => new T.Vector3(-s * (L + 3.1), .01, r.g.position.z - s * .4), right: new T.Vector3(s, 0, 0), down: new T.Vector3(0, 0, s), w: 4.2, h: 1, big: .52 }; }), ...rows.flatMap(r => r.names.map(n => { const s = face(kit, n.words, { x: n.x, y: n.y, z: -.08, w: n.w, d: DEEP - (n.count ? .3 : .55), big: n.count ? .4 : .46 }), p = s.at(); return { ...s, deep: n.deep, ...(n.count && { bare: true }), at: () => p.clone().setZ(p.z + r.g.position.z) }; })), ...[0, 32, 64, 96, 128].map(b => { const s = l.side; return { text: `${b} bits`, bare: true, at: () => new T.Vector3(-L + b * B, .01, s * (l.deep / 2 + DEEP / 2 + .28)), right: new T.Vector3(s, 0, 0), down: new T.Vector3(0, 0, s), w: 1.9, h: .5, big: .44 }; })],
+    signs: () => [...rows.map(r => { const s = l.side; return { text: `${r.d.short}, ${r.d.since}`.replace(/ 1879,/, ','), bare: true, at: () => new T.Vector3(-s * (L + 3.1), .01, r.g.position.z - s * .4), right: new T.Vector3(s, 0, 0), down: new T.Vector3(0, 0, s), w: 4.2, h: 1, big: .52 }; }), ...rows.flatMap(r => r.names.map(n => { const s = face(kit, n.words, { x: n.x, y: n.y, z: -.08, w: n.w, d: DEEP - (n.count ? .3 : .55), big: n.count ? .4 : .46 }), p = s.at(); return { ...s, deep: n.deep, lined: n.lined, ...(n.count && { bare: true }), at: () => p.clone().setZ(p.z + r.g.position.z) }; })), ...[0, 32, 64, 96, 128].map(b => { const s = l.side; return { text: `${b} bits`, bare: true, at: () => new T.Vector3(-L + b * B, .01, s * (l.deep / 2 + DEEP / 2 + .28)), right: new T.Vector3(s, 0, 0), down: new T.Vector3(0, 0, s), w: 1.9, h: .5, big: .44 }; })],
   };
 }
