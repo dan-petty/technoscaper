@@ -3427,6 +3427,216 @@
     198,
     199
    ]
+  },
+  {
+   "id": "waf",
+   "name": "Web application firewall (WAF)",
+   "generation": 5,
+   "from": 2002,
+   "to": null,
+   "family": "security",
+   "medium": "none",
+   "what": "A guard in front of a website. It opens each request and reads what is written in it.",
+   "how": "A normal firewall looks at the address and the port, and the web is always open there. This one understands the language of the web. It reads the forms, the links and the cookies, and compares them with rules. A text that looks like a command for the database does not pass. It can also protect a program with a known hole until somebody repairs it. That is called a virtual patch. But it is no reason to leave the hole open.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Length of the outage of 2019",
+      "value": 27,
+      "unit": "minutes"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "On July 2, 2019, a new rule at Cloudflare took all the computing power of its web servers around the world. Its traffic fell by 80% and large parts of the web showed an error for 27 minutes. The cause was one badly written search pattern.",
+     "ref": 201
+    },
+    {
+     "text": "The free program ModSecurity came out in November 2002. The first commercial products were a few years older.",
+     "ref": 202
+    }
+   ],
+   "links": {
+    "earlier": [
+     "firewall"
+    ],
+    "later": [],
+    "instead": [
+     "intrusion-detection"
+    ],
+    "madeOf": [
+     "tls",
+     "web-proxy"
+    ],
+    "usedBy": [
+     "cdn"
+    ]
+   },
+   "places": [],
+   "look": "Letters travel on a belt through a gate with a shield. The letter with the red line lies in the tray in front.",
+   "refs": [
+    200,
+    201,
+    202
+   ]
+  },
+  {
+   "id": "intrusion-detection",
+   "name": "Intrusion detection (IDS)",
+   "generation": 4,
+   "from": 1986,
+   "to": null,
+   "family": "security",
+   "medium": "none",
+   "what": "An alarm system for a network or a computer. It watches what happens and reports what looks like an attack.",
+   "how": "There are two ways to look. One compares the traffic with a list of known attacks, as a guard with a list of faces. It misses each attack that is new. The other learns what is normal and reports what is different. It finds new attacks, but it also sounds the alarm for harmless things. The system usually gets a copy of the traffic, so it cannot stop anything. When it stands in the line itself and may block, it is called an intrusion prevention system.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "The computer scientist Fred Cohen noted in 1987 that nobody can detect an intrusion in every case.",
+     "ref": 203
+    },
+    {
+     "text": "Dorothy Denning published the model for many of these systems in 1986. It ran as an early system at SRI International, on Sun workstations.",
+     "ref": 203
+    },
+    {
+     "text": "The free program Snort came in 1998 from Martin Roesch. Cisco bought his company in 2013, and Snort stayed open source.",
+     "ref": 204
+    }
+   ],
+   "links": {
+    "earlier": [
+     "firewall"
+    ],
+    "later": [
+     "siem"
+    ],
+    "instead": [
+     "honeypot"
+    ],
+    "madeOf": [
+     "port-mirroring"
+    ],
+    "usedBy": [
+     "siem"
+    ]
+   },
+   "places": [],
+   "look": "Packets run past in a line. A lens on a post looks at each one. One of them is red, and the lamp on the post is on.",
+   "refs": [
+    203,
+    204
+   ]
+  },
+  {
+   "id": "web-proxy",
+   "name": "Web proxy and cache",
+   "generation": 5,
+   "from": 1994,
+   "to": null,
+   "family": "security",
+   "medium": "none",
+   "what": "A helper between you and the web. It fetches pages for you and keeps a copy for the next person.",
+   "how": "A forward proxy stands beside the readers, for example in a school. All requests go through it. If one person has read a page, the next one gets the copy at once. The proxy can also refuse pages and write down who reads what. A reverse proxy stands beside the website. It answers for the servers behind it, keeps their pages ready and takes the load from them. Most pages are encrypted today, so the proxy near the reader can keep fewer copies than before.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "The web server of CERN learned to keep copies in 1994. At first, proxies were made for people behind a firewall, who could not reach the web in any other way.",
+     "ref": 205
+    },
+    {
+     "text": "The free program Squid began as a part of the research project Harvest. Two programs came from the same code, and the other one was sold. Squid got its name so that nobody would mix them up.",
+     "ref": 206
+    },
+    {
+     "text": "Vinyl Cache, long known as Varnish, was started by the online office of a Norwegian newspaper that had too many readers for its servers.",
+     "ref": 207
+    }
+   ],
+   "links": {
+    "earlier": [
+     "world-wide-web"
+    ],
+    "later": [
+     "cdn"
+    ],
+    "instead": [
+     "vpn"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "waf",
+     "load-balancer"
+    ]
+   },
+   "places": [],
+   "look": "A shelf full of pages stands between two readers and the globe. The way to the shelf is wide and short, and the way to the globe is thin.",
+   "refs": [
+    205,
+    206,
+    207,
+    208
+   ]
+  },
+  {
+   "id": "siem",
+   "name": "Log center (SIEM)",
+   "generation": 5,
+   "from": 2005,
+   "to": null,
+   "family": "security",
+   "medium": "none",
+   "what": "One place that collects the notes of all machines and looks for signs of an attack in them.",
+   "how": "Each server, firewall and door lock writes down what happens. One line alone says little. A login at night is normal, and a large copy is normal too. Together, after ten wrong passwords, they are not. The log center brings all lines into one form, puts them in the order of time and compares them with rules. When something fits, people in the security operations center get an alarm. It also keeps the notes, because many laws and rules ask for them.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "The name comes from two analysts of the company Gartner, Mark Nicolett and Amrit Williams, in 2005. It joins two older names: SIM for keeping and SEM for watching.",
+     "ref": 209
+    },
+    {
+     "text": "To write down everything is possible, but it is not wise. There would be too much to read, so somebody must decide what counts.",
+     "ref": 209
+    }
+   ],
+   "links": {
+    "earlier": [
+     "intrusion-detection"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "data-warehouse"
+    ],
+    "usedBy": [
+     "ai-agents"
+    ]
+   },
+   "places": [],
+   "look": "Strips of paper from four machines run into one funnel. Below it, a screen shows a row of bars, and one of them is red.",
+   "refs": [
+    209
+   ]
   }
  ],
  "external": [
@@ -3436,6 +3646,7 @@
   "atomic-clock",
   "cellular-4g",
   "copper-telephone-line",
+  "data-warehouse",
   "electric-telegraph",
   "electronic-exchange",
   "ethernet",
@@ -3449,6 +3660,7 @@
   "hyperscale-hall",
   "internet-exchange",
   "leased-line",
+  "load-balancer",
   "longwave-time-signal",
   "magnetic-tape-reel",
   "mainframe-today",
@@ -3458,6 +3670,7 @@
   "modem",
   "optical-telegraph",
   "passkey",
+  "port-mirroring",
   "punched-card",
   "punched-tape",
   "raised-floor-room",
@@ -3470,6 +3683,7 @@
   "transistor-mainframe",
   "usb-rubber-ducky",
   "valve-computer",
+  "vpn",
   "winchester-disk",
   "workstation"
  ],
@@ -4873,6 +5087,76 @@
    "url": "https://www.kali.org/docs/introduction/should-i-use-kali-linux/",
    "year": null,
    "supports": "Made for professional testers, not for a general desktop"
+  },
+  {
+   "title": "Web application firewall",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Web_application_firewall",
+   "year": null,
+   "supports": "Reads HTTP traffic to and from a web service; first products in the late 1990s; rules, signatures and virtual patches; runs as a bridge or a reverse proxy; not an ultimate solution"
+  },
+  {
+   "title": "Details of the Cloudflare outage on July 2, 2019",
+   "publisher": "Cloudflare",
+   "url": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/",
+   "year": null,
+   "supports": "One WAF rule with a badly written regular expression used all CPUs; traffic down by 80%; 27 minutes"
+  },
+  {
+   "title": "ModSecurity",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/ModSecurity",
+   "year": null,
+   "supports": "First version in November 2002 by Ivan Ristic; module for the Apache server; now a project of OWASP"
+  },
+  {
+   "title": "Intrusion detection system",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Intrusion_detection_system",
+   "year": null,
+   "supports": "James P. Anderson 1980; model by Dorothy Denning in 1986, IDES at SRI International; Fred Cohen in 1987; signatures and anomalies; false alarms; IPS stands in-line"
+  },
+  {
+   "title": "Snort (software)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Snort_(software)",
+   "year": null,
+   "supports": "Created in 1998 by Martin Roesch; Cisco bought Sourcefire in 2013; GPL; rules"
+  },
+  {
+   "title": "World-Wide Web Proxies",
+   "publisher": "CERN",
+   "url": "https://www.w3.org/History/1994/WWW/Proxies/",
+   "year": null,
+   "supports": "May 1994; the CERN server as a proxy for people behind a firewall; the new feature is caching"
+  },
+  {
+   "title": "Squid (software)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Squid_(software)",
+   "year": null,
+   "supports": "From the Harvest object cache; version 1.0.0 in July 1996; renamed to avoid confusion with the commercial fork; GPL"
+  },
+  {
+   "title": "Varnish (software)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Varnish_(software)",
+   "year": null,
+   "supports": "Now Vinyl Cache; begun by the online branch of the newspaper Verdens Gang; version 1.0 in 2006"
+  },
+  {
+   "title": "Proxy server",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Proxy_server",
+   "year": null,
+   "supports": "Forward and reverse proxies; filters in schools; logs"
+  },
+  {
+   "title": "Security information and event management",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Security_information_and_event_management",
+   "year": null,
+   "supports": "Term by Mark Nicolett and Amrit Williams of Gartner in 2005; SIM and SEM; central logs; security operations centers; compliance; too many logs are not useful"
   }
  ]
 }

@@ -1,0 +1,59 @@
+{
+ "id": "net-crowd",
+ "name": "A small site becomes famous",
+ "group": "trouble",
+ "asOf": "2026-12-29",
+ "what": "A popular page links to a small website. Within minutes, thousands of readers come at once, and the small server falls over. Nobody attacks it. People call it slashdotting, after the news site Slashdot, or a hug of death.",
+ "text": [
+  "flowchart LR",
+  "  subgraph out [The Internet]",
+  "    news[News site]",
+  "    crowd[Readers]",
+  "  end",
+  "  subgraph near [Help in front]",
+  "    cache[Cache]",
+  "  end",
+  "  subgraph home [Small server]",
+  "    web[Web server]",
+  "    app[Program]",
+  "    db[Database]",
+  "  end",
+  "  news -->|a link| crowd",
+  "  crowd -->|all at once| web",
+  "  web -->|for each reader| app",
+  "  app -->|many questions| db",
+  "  crowd -.->|with a cache| cache",
+  "  cache -.->|asks once| web"
+ ],
+ "plan": {"direction":"LR","main":["out","near"],"near":0,"short":["near","home"],"of":"7ca53633"},
+ "draw": {"news": "browser", "crowd": "users", "cache": "cache", "web": "server", "app": "function", "db": "database"},
+ "notes": {
+  "out": {"text": "Large news sites are built for many readers. The site that they link to is often not.", "ref": 0},
+  "news": {"text": "Slashdot, Digg, Reddit, Hacker News and others: a short text, and a link.", "ref": 0},
+  "crowd": {"text": "They all click in the same few minutes. Estimates say several hundred to several thousand requests a minute.", "ref": 0},
+  "near": {"text": "A cache can stand beside the server, or in many places of the world, as with a content delivery network.", "ref": 1},
+  "cache": {"text": "It keeps the finished page and gives it to everybody.", "ref": 1},
+  "home": {"text": "Perhaps a computer at home, or a small place on a shared server.", "ref": 0},
+  "web": {"text": "It has a limit for connections and a line with a limited width.", "ref": 0},
+  "app": {"text": "It builds the same page again for each reader.", "ref": 0},
+  "db": {"text": "Many questions for each page, even when the answer is always the same.", "ref": 0}
+ },
+ "doors": {"cache": "tech:web-proxy", "crowd": "diagram:you", "db": "tech:relational-database"},
+ "how": [
+  {"text": "On a normal day, a few readers come. The server builds each page from its database.", "ref": 0, "on": ["crowd", "crowd>web", "web", "web>app", "app", "app>db", "db"]},
+  {"text": "A popular page puts up a link. Its readers all want to see the small site now.", "ref": 0, "on": ["news", "news>crowd", "crowd"]},
+  {"text": "The program asks the database many questions for each reader. The line fills up, and the site becomes slow or stops.", "ref": 0, "on": ["crowd", "crowd>web", "web", "web>app", "app", "app>db", "db"]},
+  {"text": "With a cache in front, the page is built one time. All readers get this copy.", "ref": 1, "on": ["crowd", "crowd>cache", "cache", "cache>web", "web"]},
+  {"text": "The crowd leaves when the story moves off the first page, often after 12 to 18 hours.", "ref": 0, "on": ["news", "crowd"]}
+ ],
+ "quirks": [
+  {"text": "Some readers of Slashdot paid to see the stories earlier. Now and then, they alone brought a site down before the story was public.", "ref": 0},
+  {"text": "The writer Larry Niven described it in 1973. In his story \"Flash Crowd\", people can travel in an instant, and crowds appear wherever something happens.", "ref": 0}
+ ],
+ "see": ["net-flood", "cloud-cdn", "net-queue"],
+ "tech": ["web-proxy", "cdn", "ddos-filter"],
+ "refs": [
+  {"title": "Slashdot effect", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Slashdot_effect", "licence": "CC BY-SA 4.0", "read": "2026-12-29"},
+  {"title": "Varnish (software)", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Varnish_(software)", "licence": "CC BY-SA 4.0", "read": "2026-12-29"}
+ ]
+}
