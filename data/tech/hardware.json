@@ -3182,6 +3182,126 @@
    "refs": [
     118
    ]
+  },
+  {
+   "id": "drone",
+   "name": "Drone",
+   "group": "computing",
+   "generation": 5,
+   "from": 1999,
+   "to": null,
+   "family": "operations",
+   "medium": "none",
+   "what": "A small aircraft without a pilot on board. The usual one has four rotors and a camera, and a person steers it from the ground by radio.",
+   "how": "Two rotors turn to the left and two to the right, so the drone does not spin. It has no rudder: it steers only with the speed of its rotors. Faster at the back tips it forward. If one pair turns faster than the other, it turns around. Motion sensors, satellite positions and cameras help it to stay in one place.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Weight of a small camera drone (DJI Mini 4 Pro), less than",
+      "value": 249,
+      "unit": "g"
+     },
+     {
+      "name": "Its longest flight with the standard battery",
+      "value": 34,
+      "unit": "minutes"
+     },
+     {
+      "name": "Its top speed",
+      "value": 16,
+      "unit": "m/s"
+     },
+     {
+      "name": "Drift while it hovers, with satellite positions, up to",
+      "value": 0.5,
+      "unit": "m"
+     },
+     {
+      "name": "The same with its cameras, up to",
+      "value": 0.1,
+      "unit": "m"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "One flew on Mars. The helicopter Ingenuity was built for up to five flights in 30 days. It made 72 in almost three years, until a landing damaged a rotor blade.",
+     "ref": 124
+    },
+    {
+     "text": "The idea is much older than the drone. A helicopter with four rotors carried a pilot in 1922, but slowly and not high. Small drones came when motion sensors and flight computers became cheap and light.",
+     "ref": 120
+    },
+    {
+     "text": "The city shortens the radio link. The maker of one small drone gives 10 to 20 km at the seaside, but only 1.5 to 4 km between the radio signals of a city.",
+     "ref": 122
+    },
+    {
+     "text": "In 2024, one computer system flew 10,197 drones at the same time. Together they drew pictures in the night sky.",
+     "ref": 125
+    },
+    {
+     "text": "In the United States, a registered drone must send its identity and its position by radio while it flies. Only a few special areas are free of this rule.",
+     "ref": 127
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "image-sensor",
+     "lithium-ion-battery",
+     "gps",
+     "microprocessor"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Dayton, Ohio",
+     "lat": 39.78,
+     "lon": -84.11,
+     "why": "A helicopter with four rotors and a pilot flew here in 1922.",
+     "year": 1922
+    },
+    {
+     "name": "Las Vegas, Nevada",
+     "lat": 36.13,
+     "lon": -115.15,
+     "why": "A drone that a phone controls was shown here in January 2010.",
+     "year": 2010
+    },
+    {
+     "name": "Rwanda",
+     "lat": -1.94,
+     "lon": 29.87,
+     "why": "Drones with fixed wings have brought blood to clinics in this country since 2016.",
+     "year": 2016
+    },
+    {
+     "name": "Shenzhen, China",
+     "lat": 22.54,
+     "lon": 114.06,
+     "why": "10,197 drones flew here at the same time in 2024.",
+     "year": 2024
+    }
+   ],
+   "look": "A drone with four rotors hovers above its landing plate. Rotors of one color turn the same way. A camera hangs below its nose, and the remote control with its screen lies in front.",
+   "refs": [
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127
+   ]
   }
  ],
  "external": [
@@ -4073,6 +4193,69 @@
    "url": "https://en.wikipedia.org/wiki/Quantum_dot_display",
    "year": null,
    "supports": "Sony televisions of 2013; blue light becomes red and green; QD-OLED 2022"
+  },
+  {
+   "title": "Quadcopter",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Quadcopter",
+   "year": null,
+   "supports": "Two rotors turn each way; steering by rotor speed alone; camera quadcopter of 1999; cheap sensors from 2005 to 2010"
+  },
+  {
+   "title": "George de Bothezat",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/George_de_Bothezat",
+   "year": null,
+   "supports": "Four-rotor helicopter that flew at Wright Field near Dayton in 1922, slowly and low"
+  },
+  {
+   "title": "Parrot AR.Drone",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Parrot_AR.Drone",
+   "year": null,
+   "supports": "Shown in Las Vegas in January 2010; controlled from a phone over Wi-Fi"
+  },
+  {
+   "title": "DJI Mini 4 Pro: specs",
+   "publisher": "DJI",
+   "url": "https://www.dji.com/mini-4-pro/specs",
+   "year": null,
+   "supports": "Weight below 249 g, 34 minutes, 16 m/s, hovering within 0.1 m with cameras and 0.5 m with satellites; range by surroundings"
+  },
+  {
+   "title": "Ingenuity Mars Helicopter",
+   "publisher": "NASA",
+   "url": "https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/",
+   "year": null,
+   "supports": "First powered flight on another planet, April 19, 2021; 72 flights"
+  },
+  {
+   "title": "After Three Years on Mars, NASA’s Ingenuity Helicopter Mission Ends",
+   "publisher": "NASA",
+   "url": "https://www.nasa.gov/news-release/after-three-years-on-mars-nasas-ingenuity-helicopter-mission-ends/",
+   "year": 2024,
+   "supports": "Planned for up to five flights in 30 days; made 72 in almost three years"
+  },
+  {
+   "title": "Drone display",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Drone_art",
+   "year": null,
+   "supports": "10,197 drones from one computer system in Shenzhen, 2024"
+  },
+  {
+   "title": "Zipline (drone delivery company)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Zipline_(drone_delivery_company)",
+   "year": null,
+   "supports": "Blood and medical supplies for clinics in Rwanda since October 2016"
+  },
+  {
+   "title": "Remote Identification of Drones",
+   "publisher": "US Federal Aviation Administration",
+   "url": "https://www.faa.gov/uas/getting_started/remote_id",
+   "year": null,
+   "supports": "A drone broadcasts its identity and its place, and the place of its control station or its take-off"
   }
  ]
 }

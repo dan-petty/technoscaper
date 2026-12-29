@@ -91,4 +91,14 @@ export default {
       at(box(.22, .08, .13, dark), x, hip - .02, z), at(k.slab(.26, .3, .17, .06, light), x, .64, z), at(box(.12, .1, .012, screen(k)), x, .78, z + .088), at(cyl(.035, .035, .05, dark, 14), x, .94, z), at(ball(.09, light, 26), x, 1.055, z), at(box(.125, .06, .05, t(.08)), x, 1.03, z + .055), many(ball(.013, {}, 10), [[x - .03, 1.06, z + .082], [x + .03, 1.06, z + .082]], sig(k)),
       limb([[x - .18, .89, z], [x - .22, .7, z + .05], [x - .17, .7, z + .26]], .038), limb([[x + .18, .89, z], [x + .22, .7, z + .05], [x + .17, .7, z + .26]], .038), at(box(.28, .2, .22, t(.6, 2)), x, .6, z + .3), at(box(.05, .2, .222, t(.8)), x, .601, z + .3)));
   },
+  // Rotors of one color turn the same way: two to the left, two to the right.
+  drone: k => {
+    const { group, at, box, cyl, ball, bar, many, turn } = k, light = t(.95), dark = t(.2), c = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+    const craft = group(at(k.slab(.3, .12, .46, .06, light), 0, -.06, 0), at(k.slab(.2, .05, .28, .03, dark), 0, .06, -.03), at(box(.2, .045, .012, screen(k)), 0, -.02, .228),
+      at(box(.06, .08, .06, dark), 0, -.13, .22), at(ball(.09, dark, 22), 0, -.15, .27), at(turn(cyl(.055, .055, .05, sig(k), 20), H, 0, 0), 0, -.15, .335),
+      ...c.flatMap(([x, z]) => { const X = x * .37, Z = z * .34, tint = x * z > 0 ? t(.55, 1) : t(.9); return [bar([x * .11, 0, z * .15], [X, .02, Z], .028, dark, 12), at(cyl(.046, .046, .11, light, 18), X, -.02, Z), at(k.washer(.235, .212, .035, tint, 40), X, .1, Z), at(turn(box(.42, .014, .045, tint), 0, x * z * .6, 0), X, .105, Z), at(cyl(.02, .02, .035, dark, 12), X, .1, Z), bar([X, -.02, Z], [X, -.14, Z], .012, dark, 8)]; }));
+    const remote = group(k.slab(.44, .07, .2, .04, t(.45)), at(box(.2, .012, .13, screen(k)), 0, .07, 0), ...[-.16, .16].flatMap(x => [at(cyl(.034, .034, .012, dark, 18), x, .07, .01), bar([x, .08, .01], [x, .125, .01], .012, light, 8)]));
+    return k.pack(group(k.slab(1.25, .05, 1.2, .06, t(.88)), at(cyl(.36, .36, .025, t(.4), 44), 0, .05, -.12), at(k.washer(.31, .28, .012, light, 44), 0, .075, -.12), many(box(.04, .012, .26), [[-.08, .075, -.12], [.08, .075, -.12]], light), at(box(.14, .012, .04, light), 0, .075, -.12),
+      at(turn(craft, 0, H / 2, 0), 0, .54, -.06), at(remote, .3, .05, .44)));
+  },
 };

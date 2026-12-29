@@ -8,7 +8,7 @@ import { kept as way, says, spot3, step, unstopped } from './core/doors.js';
 import { room as leaves, column } from './core/room.js';
 import { library } from './core/tech.js';
 import { machineOf } from './parts/index.js';
-import { closer, cut, folded } from './core/phone.js';
+import { closer, cut, folded, keep } from './core/phone.js';
 import { picture, fileName, owed } from './core/picture.js';
 import { pageOf, mistake } from './core/pages.js';
 
@@ -81,7 +81,7 @@ function crumbs(all = false) {
   if (all) { more.textContent = 'Show less'; n.append(more); return; } way[0].after(more); more.textContent = '\u2026'; while (k < way.length - 1 && high()) way[k++].hidden = true; if (k === way.length - 1 && high()) way[k++].hidden = true; more.setAttribute('aria-label', `Show ${k - 1} more pages of the way back`); more.title = more.getAttribute('aria-label');
 }
 /** Put new content on the stage; a scene may call this again after its input changed. */
-function show(content) { eng.highlight(null); calls.mark(null); if (app.content !== content) app.content?.end?.(); app.content = content; sources(content.credits); say(content.caption || ''); level.q = 0; content.plan?.(!!eng.flat && !content.globe); app.explode = q.has('explode') ? +q.get('explode') : content.start ?? .7; $('explode').value = app.explode * 100; if (content.explode) content.explode(app.explode); app.low = 0; eng.wish = null; fold(false); eng.inset = room(); eng.setContent(content); above.tell(); near = eng.w <= 620 && !q.has('zoom') && !content.entire /* a comparison needs both sides */ ? content : null; if (near && still) { eng.cam.zoom *= approach(); near = null; } if (q.has('az')) eng.place(+q.get('az') * Math.PI / 180, eng.ctl.getPolarAngle()); if (q.has('zoom')) eng.cam.zoom = +q.get('zoom'); refresh(); }
+function show(content) { eng.highlight(null); calls.mark(null); if (app.content !== content) app.content?.end?.(); app.content = content; sources(content.credits); say(content.caption || ''); level.q = 0; content.plan?.(!!eng.flat && !content.globe); app.explode = q.has('explode') ? +q.get('explode') : content.start ?? .7; $('explode').value = app.explode * 100; if (content.explode) content.explode(app.explode); app.low = 0; eng.wish = null; fold(false); eng.inset = room(); eng.setContent(content); above.tell(); near = eng.w <= 620 && !q.has('zoom') && !content.entire /* a comparison needs both sides */ ? content : null; if (near && still) { eng.ctl.update(); eng.cam.updateMatrixWorld(); const to = nearby(), at = eng.looks(); eng.cam.zoom = to.zoom; eng.ctl.target.copy(to.target); eng.place(...at); near = null; } if (q.has('az')) eng.place(+q.get('az') * Math.PI / 180, eng.ctl.getPolarAngle()); if (q.has('zoom')) eng.cam.zoom = +q.get('zoom'); refresh(); }
 /** A drawing can say which point of it belongs in the middle for each direction of the view. A pan by hand stays. */
 /** How much room the drawing needs from this side, at least that of the first view: a side that is longer is drawn smaller. */
 const need = az => Math.max(eng.need(eng.view), eng.need(app.content.size(az)));
@@ -116,7 +116,9 @@ const name = () => { const s = $('side'), on = s.classList.contains('low'), what
 const seat = () => { const s = $('side'), top = [...s.querySelectorAll('select,input,details,section,#part-panel')].find(e => e.offsetWidth); if (top) root.style.setProperty('--side', `${Math.round(s.getBoundingClientRect().bottom - top.getBoundingClientRect().top - s.scrollTop)}px`); }; new ResizeObserver(seat).observe($('side'));
 /** On a phone a new page shows all of the drawing for a moment and then comes closer. A move of the visitor, or of the page itself, ends that. */
 let near = null; const approach = () => { const [r, b, t] = room(), v = eng.view; return closer(eng.w - r, eng.h - b - t, v, app.content.globe); };
-const arrive = () => { const mine = near; if (!mine || root.dataset.go || !frame.done || next) return; near = null; if (mine !== app.content || eng.anim || down || Math.abs(eng.cam.zoom - (eng.view.zoom || 1)) > .01) return; const go = eng.fly({ zoom: eng.cam.zoom * approach() }, 900); arrive.anim = eng.anim; go.then(() => calls.replan()); };
+/** The closer view: { zoom, target }. The chosen thing of the page stays on the screen. */
+const nearby = () => { const f = approach(), [r, b, t] = room(), { dx, dy } = keep((app.content.main?.() || []).map(v => eng.project(v)), { l: 0, t, r: eng.w - r, b: eng.h - b }, f); return { zoom: eng.cam.zoom * f, target: eng.over(dx / f, dy / f) }; };
+const arrive = () => { const mine = near; if (!mine || root.dataset.go || !frame.done || next) return; near = null; if (mine !== app.content || eng.anim || down || Math.abs(eng.cam.zoom - (eng.view.zoom || 1)) > .01) return; const go = eng.fly(nearby(), 900); arrive.anim = eng.anim; go.then(() => calls.replan()); };
 /** Arrows at the edges where the drawing goes on outside the screen of a phone. */
 const edges = () => { const [r, b, t] = room(), k = calls.ink, on = eng.w <= 620 && k && !app.content.globe && $('grid').hidden, box = { l: 0, t, r: eng.w - r, b: eng.h - b }, at = on ? cut(k, box, calls.items.map(i => i.at()).filter(Boolean).map(v => eng.project(v))) : {}; for (const e of $('edges').children) e.hidden = !at[e.dataset.at]; $('edges').style.margin = `${t}px ${r}px ${b}px 0`; };
 function refresh() {
