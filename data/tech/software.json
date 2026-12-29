@@ -58,7 +58,8 @@
     ],
     "usedBy": [
      "spark-gap-telegraphy",
-     "alternator-longwave"
+     "alternator-longwave",
+     "cipher-machine"
     ]
    },
    "places": [
@@ -276,7 +277,9 @@
      "valve-computer",
      "mainframe-today"
     ],
-    "usedBy": []
+    "usedBy": [
+     "supercomputer"
+    ]
    },
    "places": [
     {
@@ -1116,7 +1119,6 @@
      "unix"
     ],
     "usedBy": [
-     "relational-database",
      "lamp-stack"
     ]
    },
@@ -1482,8 +1484,8 @@
     ],
     "usedBy": [
      "lamp-stack",
-     "cdn",
-     "ai-agents"
+     "ai-agents",
+     "web-proxy"
     ]
    },
    "places": [
@@ -1629,7 +1631,8 @@
     ],
     "usedBy": [
      "cellular-4g",
-     "world-wide-web"
+     "world-wide-web",
+     "zigbee-thread"
     ]
    },
    "places": [
@@ -1893,8 +1896,7 @@
     ],
     "madeOf": [
      "dns",
-     "bgp",
-     "world-wide-web"
+     "bgp"
     ],
     "usedBy": [
      "world-wide-web",
@@ -3454,7 +3456,8 @@
     "madeOf": [
      "nmap",
      "wireshark",
-     "metasploit"
+     "metasploit",
+     "usb-flash-drive"
     ],
     "usedBy": []
    },
@@ -3617,7 +3620,9 @@
     "instead": [
      "vpn"
     ],
-    "madeOf": [],
+    "madeOf": [
+     "world-wide-web"
+    ],
     "usedBy": [
      "waf",
      "load-balancer"
@@ -3665,7 +3670,8 @@
     "later": [],
     "instead": [],
     "madeOf": [
-     "data-warehouse"
+     "data-warehouse",
+     "firewall"
     ],
     "usedBy": [
      "ai-agents"

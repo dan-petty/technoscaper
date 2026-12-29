@@ -121,7 +121,8 @@
      "gpu-server"
     ],
     "madeOf": [
-     "transistor"
+     "transistor",
+     "integrated-circuit"
     ],
     "usedBy": [
      "smart-nic"
@@ -322,7 +323,8 @@
      "tcp-ip"
     ],
     "usedBy": [
-     "public-cloud"
+     "public-cloud",
+     "siem"
     ]
    },
    "places": [
@@ -772,7 +774,8 @@
     ],
     "instead": [],
     "madeOf": [
-     "transistor"
+     "transistor",
+     "power-line-communication"
     ],
     "usedBy": []
    },
@@ -833,7 +836,10 @@
     "instead": [],
     "madeOf": [
      "microprocessor",
-     "minicomputer"
+     "minicomputer",
+     "power-line-communication",
+     "cellular-2g",
+     "lora"
     ],
     "usedBy": []
    },
@@ -1108,7 +1114,9 @@
      "wifi",
      "public-cloud"
     ],
-    "usedBy": []
+    "usedBy": [
+     "matter"
+    ]
    },
    "places": [
     {
@@ -1166,7 +1174,9 @@
     "madeOf": [
      "ipv6",
      "wifi",
-     "zigbee-thread"
+     "zigbee-thread",
+     "smart-speaker",
+     "twisted-pair-ethernet"
     ],
     "usedBy": []
    },
@@ -1776,7 +1786,9 @@
     "later": [],
     "instead": [],
     "madeOf": [
-     "public-key-cryptography"
+     "public-key-cryptography",
+     "qr-code",
+     "bluetooth"
     ],
     "usedBy": [
      "smartphone"
@@ -1947,7 +1959,9 @@
     "madeOf": [
      "fiber-ethernet"
     ],
-    "usedBy": []
+    "usedBy": [
+     "nuclear-power"
+    ]
    },
    "places": [],
    "look": "Two boxes stand apart. A lamp in the left one shines across the gap into the right one. The arrow between them shows the only way.",
