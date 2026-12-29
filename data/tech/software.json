@@ -58,7 +58,8 @@
     ],
     "usedBy": [
      "spark-gap-telegraphy",
-     "alternator-longwave"
+     "alternator-longwave",
+     "cipher-machine"
     ]
    },
    "places": [
@@ -276,7 +277,9 @@
      "valve-computer",
      "mainframe-today"
     ],
-    "usedBy": []
+    "usedBy": [
+     "supercomputer"
+    ]
    },
    "places": [
     {
@@ -1116,7 +1119,6 @@
      "unix"
     ],
     "usedBy": [
-     "relational-database",
      "lamp-stack"
     ]
    },
@@ -1482,8 +1484,8 @@
     ],
     "usedBy": [
      "lamp-stack",
-     "cdn",
-     "ai-agents"
+     "ai-agents",
+     "web-proxy"
     ]
    },
    "places": [
@@ -1629,7 +1631,8 @@
     ],
     "usedBy": [
      "cellular-4g",
-     "world-wide-web"
+     "world-wide-web",
+     "zigbee-thread"
     ]
    },
    "places": [
@@ -1777,7 +1780,8 @@
     "usedBy": [
      "kubernetes",
      "distributed-database",
-     "event-log"
+     "event-log",
+     "blockchain"
     ]
    },
    "places": [
@@ -1892,8 +1896,7 @@
     ],
     "madeOf": [
      "dns",
-     "bgp",
-     "world-wide-web"
+     "bgp"
     ],
     "usedBy": [
      "world-wide-web",
@@ -1964,7 +1967,8 @@
     ],
     "usedBy": [
      "public-cloud",
-     "hyperscale-hall"
+     "hyperscale-hall",
+     "chaos-engineering"
     ]
    },
    "places": [
@@ -2171,7 +2175,8 @@
     ],
     "usedBy": [
      "public-cloud",
-     "serverless"
+     "serverless",
+     "search-engine"
     ]
    },
    "places": [],
@@ -2224,9 +2229,12 @@
     "later": [],
     "instead": [],
     "madeOf": [
-     "public-cloud"
+     "public-cloud",
+     "virtual-machine"
     ],
-    "usedBy": []
+    "usedBy": [
+     "video-streaming"
+    ]
    },
    "places": [],
    "look": "A toy monkey with a wrench in the middle of a server hall, one hand on a pulled plug. A wall clock behind it shows five minutes past nine.",
@@ -3448,7 +3456,8 @@
     "madeOf": [
      "nmap",
      "wireshark",
-     "metasploit"
+     "metasploit",
+     "usb-flash-drive"
     ],
     "usedBy": []
    },
@@ -3611,7 +3620,9 @@
     "instead": [
      "vpn"
     ],
-    "madeOf": [],
+    "madeOf": [
+     "world-wide-web"
+    ],
     "usedBy": [
      "waf",
      "load-balancer"
@@ -3659,7 +3670,8 @@
     "later": [],
     "instead": [],
     "madeOf": [
-     "data-warehouse"
+     "data-warehouse",
+     "firewall"
     ],
     "usedBy": [
      "ai-agents"

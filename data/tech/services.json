@@ -121,7 +121,8 @@
      "gpu-server"
     ],
     "madeOf": [
-     "transistor"
+     "transistor",
+     "integrated-circuit"
     ],
     "usedBy": [
      "smart-nic"
@@ -264,7 +265,8 @@
      "tensor-processor"
     ],
     "usedBy": [
-     "atm-cash-machine"
+     "atm-cash-machine",
+     "search-engine"
     ]
    },
    "places": [
@@ -321,7 +323,8 @@
      "tcp-ip"
     ],
     "usedBy": [
-     "public-cloud"
+     "public-cloud",
+     "siem"
     ]
    },
    "places": [
@@ -693,7 +696,8 @@
     ],
     "madeOf": [
      "cdn",
-     "world-wide-web"
+     "world-wide-web",
+     "chaos-engineering"
     ],
     "usedBy": [
      "smartphone"
@@ -770,7 +774,8 @@
     ],
     "instead": [],
     "madeOf": [
-     "transistor"
+     "transistor",
+     "power-line-communication"
     ],
     "usedBy": []
    },
@@ -831,7 +836,10 @@
     "instead": [],
     "madeOf": [
      "microprocessor",
-     "minicomputer"
+     "minicomputer",
+     "power-line-communication",
+     "cellular-2g",
+     "lora"
     ],
     "usedBy": []
    },
@@ -884,6 +892,10 @@
     {
      "text": "The Apple Watch of 2018 was the first consumer device that could take an electrocardiogram.",
      "ref": 58
+    },
+    {
+     "text": "In 2012, the makers of the Pebble watch asked people on Kickstarter to pay for a watch that did not exist yet. They got 10.3 million dollars in five weeks, a record for the site at that time.",
+     "ref": 57
     }
    ],
    "links": {
@@ -1102,7 +1114,9 @@
      "wifi",
      "public-cloud"
     ],
-    "usedBy": []
+    "usedBy": [
+     "matter"
+    ]
    },
    "places": [
     {
@@ -1160,7 +1174,9 @@
     "madeOf": [
      "ipv6",
      "wifi",
-     "zigbee-thread"
+     "zigbee-thread",
+     "smart-speaker",
+     "twisted-pair-ethernet"
     ],
     "usedBy": []
    },
@@ -1271,6 +1287,10 @@
     {
      "text": "The last important patents in the United States ended in April 2017.",
      "ref": 67
+    },
+    {
+     "text": "It got out by accident. A hacker with the name SoloH found the source code on a server of a German university. He built an easy program around it and gave it to everybody. That started the copying of CDs to computers.",
+     "ref": 67
     }
    ],
    "links": {
@@ -1373,6 +1393,10 @@
     {
      "text": "It also runs outside the browser, on servers, because the closed box is useful there too.",
      "ref": 70
+    },
+    {
+     "text": "Criminals like it too. On the computer of the visitor, the code is hard to read, and it is fast. Some websites used it to dig for digital money in secret, with the power of the visitors.",
+     "ref": 70
     }
    ],
    "links": {
@@ -1417,6 +1441,10 @@
     },
     {
      "text": "The nearest neighbors are usually a very good guess, not an exact answer. That makes the search fast.",
+     "ref": 71
+    },
+    {
+     "text": "The list of numbers for one text or picture is long: from a few hundred numbers to tens of thousands. Many well-known databases, such as PostgreSQL and MariaDB, can now store such lists too.",
      "ref": 71
     }
    ],
@@ -1490,7 +1518,9 @@
      "distributed-database"
     ],
     "madeOf": [
-     "public-key-cryptography"
+     "public-key-cryptography",
+     "consensus",
+     "graphics-card"
     ],
     "usedBy": []
    },
@@ -1549,7 +1579,8 @@
     "instead": [],
     "madeOf": [
      "world-wide-web",
-     "tls"
+     "tls",
+     "search-engine"
     ],
     "usedBy": [
      "webassembly",
@@ -1626,10 +1657,13 @@
     "later": [],
     "instead": [],
     "madeOf": [
-     "world-wide-web"
+     "world-wide-web",
+     "distributed-database",
+     "neural-network"
     ],
     "usedBy": [
-     "ai-agents"
+     "ai-agents",
+     "web-browser"
     ]
    },
    "places": [
@@ -1752,7 +1786,9 @@
     "later": [],
     "instead": [],
     "madeOf": [
-     "public-key-cryptography"
+     "public-key-cryptography",
+     "qr-code",
+     "bluetooth"
     ],
     "usedBy": [
      "smartphone"
@@ -1923,7 +1959,9 @@
     "madeOf": [
      "fiber-ethernet"
     ],
-    "usedBy": []
+    "usedBy": [
+     "nuclear-power"
+    ]
    },
    "places": [],
    "look": "Two boxes stand apart. A lamp in the left one shines across the gap into the right one. The arrow between them shows the only way.",
