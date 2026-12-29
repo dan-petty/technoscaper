@@ -52,7 +52,7 @@ test('a page that the visitor opens is a step of the Back button, and nothing el
 });
 test('the help box names each key of the page', async () => {
   const { KEYS } = await import('../help.js'), line = text('src/app.js').split('\n').find(l => l.startsWith("addEventListener('keydown'")), used = new Set([...line.matchAll(/k === '([^']+)'/g)].map(m => m[1])); assert.ok(line.includes('/^arrow/')); used.add('arrow');
-  assert.deepEqual(KEYS.flatMap(k => k[0]).filter(k => !/\d/.test(k)).sort(), [...used].sort()); assert.equal([...text('src/scenes/index.js').matchAll(/\{ id: '\w+', name.*/g)].filter(m => !m[0].includes('within') && !/bench|models/.test(m[0])).length, 8);
+  assert.deepEqual(KEYS.flatMap(k => k[0]).filter(k => !/\d/.test(k)).sort(), [...used].sort()); assert.equal([...text('src/scenes/index.js').matchAll(/\{ id: '\w+', name.*/g)].filter(m => !m[0].includes('within') && !/bench|models/.test(m[0])).length, Math.max(...KEYS.flatMap(k => k[0]).filter(k => /\d/.test(k)).map(Number)));
 });
 test('a new page does not take the stopped boxes of the last one with it', () => { for (const [a, b] of [['', ''], ['?stopped=a', ''], ['?tour=x.2&stopped=a&stopped=b', '?tour=x.2'], ['?px=3e5', '?px=3e5']]) assert.equal(unstopped(a), b); });
 test('a protocol opens its own header, and a machine comes first', async () => {

@@ -10,7 +10,7 @@ import { library } from './core/tech.js';
 import { machineOf } from './parts/index.js';
 import { closer, cut, folded, keep } from './core/phone.js';
 import { picture, fileName, owed } from './core/picture.js';
-import { pageOf, mistake } from './core/pages.js';
+import { pageOf, mistake, today } from './core/pages.js';
 
 const $ = i => document.getElementById(i), q = new URLSearchParams(location.search), stage = $('stage'), root = document.documentElement;
 const shot = q.has('shot'), still = shot || matchMedia('(prefers-reduced-motion: reduce)').matches; if (still) root.dataset.still = ''; // shot: for a picture that must look the same each time
@@ -51,6 +51,7 @@ const held = () => !!(next && !next.free && frame.done);
 const say = (text, wait) => { const c = $('cap'); c.style.minHeight = wait ? `${c.getBoundingClientRect().height}px` : ''; c.textContent = text; };
 /** Open a scene. arg names what it shows: a place, a component or a sample. trail: the pages that lead back out. */
 async function setScene(id, arg = '', { how = 'side', style, trail = [], typed } = {}) {
+  [id, arg] = today(id, arg);
   const s = scenes.find(x => x.id === id) || scenes[0], mine = ++job, page = (next = { scene: s, arg, trail, style: style || suits(s) }), here = () => app.page === page; compare(false); press($('scenes'), s.within || s.id); $('tip').hidden = true; if (how !== 'in') stage.classList.remove('in');
   const slow = setTimeout(() => { if (mine === job) say('Drawing\u2026', true); }, 350), side = document.createElement('div'); let content;
   try {
