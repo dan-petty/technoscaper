@@ -48,7 +48,7 @@ export default k => {
     part(4, 'Pin sockets', row, back, on(0, 50.8), [X(41) - X(0), 4, 0], [0, 16, -12]),
     part(4, 'Pin sockets', row, front, on(0, 2.5), [X(46) - X(0), 4, 0], [0, 6, 20], undefined, false),
     part(5, 'USB socket', 'Brings the program from the computer, and power too.', usb, on(1.9, 38.1), [0, 5, 0], [-24, 0, 0]),
-    part(6, 'USB chip', 'A second small computer. It translates between USB and the main chip.', helper, on(17.5, 39), [0, .5, 4], [0, 20, 0]),
+    part(6, 'USB chip', 'A second small computer. It translates between USB and the main chip.', helper, on(17.5, 39), [0, .5, 4], [-5, 8, 0]),
     part(7, 'Power socket', 'For a battery or a power supply, when no computer is near.', jack, on(4.9, 7.6), [0, 5, 0], [-24, 0, 6]),
     part(8, 'Voltage regulator', 'Makes 5 volts from what comes in. The two cans beside it smooth the voltage.', power, on(16, 9), [7, 3, 0], [-4, 14, 24]),
     part(9, 'Reset button', 'Starts the program from its beginning.', reset, on(5.6, 49.3), [0, 2, 0], [-10, 20, -8]),
