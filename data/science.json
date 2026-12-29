@@ -1,0 +1,764 @@
+{
+ "id": "science",
+ "title": "Medicine and science tools",
+ "asOf": "2026-12-29",
+ "layers": [
+  {
+   "id": "see",
+   "name": "Seeing inside"
+  },
+  {
+   "id": "genes",
+   "name": "Reading and writing genes"
+  },
+  {
+   "id": "body",
+   "name": "Machines for the body"
+  },
+  {
+   "id": "robots",
+   "name": "Machines that treat"
+  },
+  {
+   "id": "big",
+   "name": "Very large instruments"
+  }
+ ],
+ "items": [
+  {
+   "id": "xray",
+   "layer": "see",
+   "since": 1895,
+   "name": "X-rays",
+   "what": "Wilhelm Röntgen found unknown rays while he worked with vacuum tubes. He called them X, for unknown. In December, he took a picture of the bones in the hand of his wife.",
+   "after": "Only weeks later, others built screens that showed a moving picture. Nobody knew the danger: early pictures show people at work without any protection.",
+   "lesson": "A tool can be useful years before people know its risks.",
+   "ref": 0,
+   "tech": "vacuum-tube",
+   "first": true
+  },
+  {
+   "id": "electron",
+   "layer": "see",
+   "since": 1933,
+   "name": "Electron microscope",
+   "what": "Light is too coarse for very small things. Ernst Ruska and Max Knoll used a beam of electrons, with magnets as lenses. In 1933, it showed more than any microscope with light.",
+   "after": "Siemens sold the first one in 1938. Ruska's brother Helmut looked for uses in biology.",
+   "lesson": "To see smaller things, use something with a shorter wave than light.",
+   "ref": 1,
+   "first": true
+  },
+  {
+   "id": "ct",
+   "layer": "see",
+   "since": 1971,
+   "name": "CT scan",
+   "what": "An X-ray tube turns around the patient, and a computer makes a slice from many views. Godfrey Hounsfield built it at EMI, a company known for music. The first patient was in London.",
+   "after": "In early tests, one picture of a bottle or a piece of metal took up to nine days, and then over two hours on a fast computer. Hounsfield and Allan Cormack got the Nobel Prize in 1979.",
+   "lesson": "With enough views from outside, a computer can show the inside.",
+   "ref": 2,
+   "more": 3,
+   "first": true
+  },
+  {
+   "id": "mri",
+   "layer": "see",
+   "since": 1973,
+   "name": "MRI scan",
+   "what": "Paul Lauterbur showed that a magnetic field that changes from place to place can make a picture. His first one showed two tubes of water.",
+   "after": "It was called nuclear magnetic resonance imaging. The word \"nuclear\" was dropped, because it made people think of something bad. There are no X-rays in it, only magnets and radio waves.",
+   "lesson": "A name can frighten people more than the machine does.",
+   "ref": 4
+  },
+  {
+   "id": "stm",
+   "layer": "see",
+   "since": 1981,
+   "name": "Tunneling microscope",
+   "what": "A very sharp tip moves over a surface, and a tiny current tells how far away it is. Gerd Binnig and Heinrich Rohrer built it at IBM in Zurich. It shows single atoms.",
+   "after": "The first one floated on magnets, because any shaking spoils the picture. The same tip can also move atoms: people at IBM put xenon atoms in order on nickel.",
+   "lesson": "A tool that feels a thing can often move it too.",
+   "ref": 5,
+   "first": true
+  },
+  {
+   "id": "pcr",
+   "layer": "genes",
+   "since": 1983,
+   "name": "PCR",
+   "what": "It copies one piece of DNA again and again, with heat and cold. Kary Mullis said that he had the idea at night in his car, on the coast road of California.",
+   "after": "At first, people had to add new enzyme in every round. Then they took one from a bacterium of hot springs, which heat does not destroy. After that, a machine could do all rounds alone.",
+   "lesson": "A living thing from an odd place can solve a problem in the lab.",
+   "ref": 6,
+   "first": true
+  },
+  {
+   "id": "genome",
+   "layer": "genes",
+   "since": 1990,
+   "name": "Human Genome Project",
+   "what": "Teams in many countries read the three billion letters of human DNA. The public project cost about 2.7 billion dollars. From 1998, a company raced against it with its own plan.",
+   "after": "It was declared complete in 2003, with about 92% of the letters. The first version without gaps came in 2022, and the Y chromosome in 2023.",
+   "lesson": "\"Complete\" can mean: as good as we can do today.",
+   "ref": 7,
+   "first": true
+  },
+  {
+   "id": "scissors",
+   "layer": "genes",
+   "since": 2012,
+   "name": "CRISPR scissors",
+   "what": "Bacteria cut the DNA of viruses that attack them. Emmanuelle Charpentier and Jennifer Doudna gave this tool a new guide, so that it cuts DNA at a place that people choose.",
+   "after": "They got the Nobel Prize in Chemistry in 2020. In the courts, universities and institutes fought for years about who owns the patents.",
+   "lesson": "Research on bacteria, without a product in mind, gave a tool to medicine.",
+   "ref": 8,
+   "more": 9,
+   "first": true
+  },
+  {
+   "id": "minion",
+   "layer": "genes",
+   "since": 2015,
+   "name": "DNA reader on USB",
+   "what": "The MinION pulls DNA through tiny holes and reads the change of an electric current. It is as small as a harmonica and plugs into a USB port.",
+   "after": "In August 2016, Kate Rubins read DNA with it on the International Space Station. It was the first time in space.",
+   "lesson": "When a machine fits in a pocket, it goes to places nobody planned.",
+   "ref": 10,
+   "more": 11,
+   "tech": "usb"
+  },
+  {
+   "id": "heaffair",
+   "layer": "genes",
+   "since": 2018,
+   "name": "The edited babies",
+   "what": "He Jiankui changed the genes of human embryos to protect them from HIV. He said that the first two babies were born. Scientists all over the world condemned it.",
+   "after": "The next year, a court in Shenzhen sent him to prison for three years, with a fine of 3 million yuan. China then made its laws on human gene editing stricter.",
+   "lesson": "That something can be done does not mean that it may be done.",
+   "ref": 12
+  },
+  {
+   "id": "alphafold",
+   "layer": "genes",
+   "since": 2020,
+   "name": "AlphaFold",
+   "what": "A neural network from DeepMind, which belongs to Alphabet, predicts the shape of a protein from its letters. In a contest in 2020, it was far better than all others.",
+   "after": "In 60 years, experiments had found about 170,000 shapes, and over 200 million proteins are known. Two of its makers got half of the Nobel Prize in Chemistry in 2024. Version 3 may only be used without earning money.",
+   "lesson": "It says what the shape is, but not why it folds that way.",
+   "ref": 13,
+   "tech": "neural-network"
+  },
+  {
+   "id": "casgevy",
+   "layer": "genes",
+   "since": 2023,
+   "name": "First CRISPR drug",
+   "what": "Casgevy treats sickle cell disease. Doctors take blood stem cells from the patient, edit them with CRISPR and give them back. It was approved first in the United Kingdom.",
+   "after": "In the trial, 29 of 31 patients had no severe pain crisis for at least a year. Before it, they need strong chemotherapy. In the United States, the list price is 2.2 million dollars.",
+   "lesson": "A cure helps only those who can get it.",
+   "ref": 14,
+   "more": 15
+  },
+  {
+   "id": "kj",
+   "layer": "genes",
+   "since": 2025,
+   "name": "A drug for one baby",
+   "what": "KJ Muldoon was born with a very rare disease: his body could not remove ammonia. A team made a gene editor for his one mistake in the DNA, and he got it when he was six months old.",
+   "after": "The company that helped expected 18 months of work, and did it in six. The baby went home in June 2025. He is not cured, but the greatest danger is gone.",
+   "lesson": "A drug for one person is possible. The next question is how to pay for it.",
+   "ref": 16
+  },
+  {
+   "id": "ironlung",
+   "layer": "body",
+   "since": 1928,
+   "name": "Iron lung",
+   "what": "A steel cylinder around the body lowers and raises the air pressure, so that the chest moves and the patient breathes. It kept many people with polio alive.",
+   "after": "Paul Alexander lived with one for 72 years. When only a few patients were left, it was hard to find spare parts. The last one in the United States died in June 2026.",
+   "lesson": "A machine must be repaired as long as somebody needs it.",
+   "ref": 17,
+   "first": true
+  },
+  {
+   "id": "pacemaker",
+   "layer": "body",
+   "since": 1958,
+   "name": "Pacemaker inside",
+   "what": "A small device sends pulses to the heart. The first one under the skin was put into Arne Larsson in Sweden. It failed after three hours, and the second one after two days.",
+   "after": "He lived until 2001 and had 26 devices in his life. From 1971, lithium batteries made them last much longer. Newer ones talk by radio, and researchers showed that a stranger could change them.",
+   "lesson": "A first version that fails can still save a life.",
+   "ref": 18,
+   "first": true
+  },
+  {
+   "id": "cochlear",
+   "layer": "body",
+   "since": 1977,
+   "name": "Cochlear implant",
+   "what": "A microphone and a small computer sit behind the ear. They send signals to electrodes in the inner ear, which excite the nerve of hearing directly.",
+   "after": "Early ones had one channel, which is not enough for speech. Teams in Austria and Australia built ones with more. By 2019, more than 200,000 people in the United States had got one.",
+   "lesson": "The user must train: the brain learns to hear with new signals.",
+   "ref": 19
+  },
+  {
+   "id": "capsule",
+   "layer": "body",
+   "since": 2001,
+   "name": "A camera to swallow",
+   "what": "A pill with a camera and a radio takes pictures on its way through the body. It shows the middle of the small intestine, which other cameras do not reach well.",
+   "after": "The first design had a cable and needed too much power. It worked when a new kind of camera chip came that used far less energy.",
+   "lesson": "Some ideas must wait until the parts are small enough.",
+   "ref": 20,
+   "tech": "digital-camera"
+  },
+  {
+   "id": "argus",
+   "layer": "body",
+   "since": 2011,
+   "name": "The eye without help",
+   "what": "Argus II gave some blind people a coarse picture: a camera in the glasses, and 60 electrodes on the retina. The system cost about 150,000 dollars, without the operation.",
+   "after": "In 2020, the maker, Second Sight, stopped its technical support. IEEE Spectrum reported that some people had lost this sight again, and that others could lose it too. A promise of new support came in 2023, when the company joined another one.",
+   "lesson": "Ask who will repair an implant when its maker stops.",
+   "ref": 21
+  },
+  {
+   "id": "openaps",
+   "layer": "body",
+   "since": 2015,
+   "name": "The open pancreas",
+   "what": "The alarm of Dana Lewis's glucose sensor was too quiet to wake her. So she and friends wrote software that reads the sensor and sets the insulin pump by itself.",
+   "after": "It is free and runs on a computer such as a Raspberry Pi. The makers did not wait for trials and an approval. The first automatic pump of a company was approved in the United States in 2016.",
+   "lesson": "Patients know best what is missing.",
+   "ref": 22,
+   "tech": "raspberry-pi"
+  },
+  {
+   "id": "arthrobot",
+   "layer": "robots",
+   "since": 1983,
+   "name": "Arthrobot",
+   "what": "It was the first robot to help in an operation, in Vancouver in Canada. It held and moved the leg or arm of the patient, when the surgeon told it to by voice.",
+   "after": "Two years later, an industrial arm, the PUMA, held the needle for a sample from a brain, with a CT scan as its map.",
+   "lesson": "The first job of a new robot is often to hold still.",
+   "ref": 23,
+   "tech": "industrial-robot",
+   "first": true
+  },
+  {
+   "id": "therac",
+   "layer": "robots",
+   "since": 1985,
+   "name": "Therac-25",
+   "what": "A computer controlled this machine for radiation therapy. A program with errors replaced the safety locks of the older models. At least six patients got far too much radiation.",
+   "after": "If the operator corrected a wrong entry within eight seconds, the machine could be set up wrong. One person had written the software. Students of software still learn from this case.",
+   "lesson": "Software must not be the only thing between a patient and harm.",
+   "ref": 24,
+   "see": [
+    "failures-therac",
+    "The accident, step by step"
+   ]
+  },
+  {
+   "id": "davinci",
+   "layer": "robots",
+   "since": 2000,
+   "name": "da Vinci",
+   "what": "A surgeon sits at a console and moves small instruments on robot arms inside the body. The robot does nothing on its own. It was cleared in the United States in 2000.",
+   "after": "It costs about 2 million dollars. When it removes a womb, side effects and blood loss are no better than without it, a study found. Critics say that the maker, Intuitive Surgical, gave too little training to surgeons.",
+   "lesson": "A new machine must show that patients do better, not only that it is new.",
+   "ref": 25
+  },
+  {
+   "id": "lindbergh",
+   "layer": "robots",
+   "since": 2001,
+   "name": "Across the Atlantic",
+   "what": "Surgeons in New York removed the gall bladder of a woman in Strasbourg in France. They moved a robot there over a fast fiber line. It took 45 minutes.",
+   "after": "They named it after Charles Lindbergh, who flew alone from New York to Paris. It was the first complete operation at such a distance.",
+   "lesson": "The network is part of the operating room.",
+   "ref": 26,
+   "tech": "submarine-fiber-cable",
+   "first": true
+  },
+  {
+   "id": "hubble",
+   "layer": "big",
+   "since": 1990,
+   "name": "Hubble",
+   "what": "A telescope above the air sees sharper. But the edge of its mirror was too flat by 2.2 micrometers, and the first pictures were blurred.",
+   "after": "A test device had been put together with a lens in the wrong place, by 1.3 mm. In 1993, astronauts gave the telescope new optics. It still works.",
+   "lesson": "Build a thing so that people can repair it.",
+   "ref": 27,
+   "see": [
+    "failures-hubble",
+    "The mistake, step by step"
+   ]
+  },
+  {
+   "id": "lhc",
+   "layer": "big",
+   "since": 2008,
+   "name": "The collider at CERN",
+   "what": "A ring under France and Switzerland, 27 km around, makes particles collide at almost the speed of light. In 2012, it found the Higgs boson.",
+   "after": "Nine days after the start, a fault damaged more than 50 magnets, and it stood still for 14 months. It makes about 140 terabytes of data a day, shared with 170 computer centers.",
+   "lesson": "A large experiment is also a large network.",
+   "ref": 28
+  },
+  {
+   "id": "ligo",
+   "layer": "big",
+   "since": 2015,
+   "name": "LIGO",
+   "what": "Two detectors in the United States measure waves in space itself. Lasers run along arms of 4 km. A wave changes them by less than a thousandth of the size of a proton.",
+   "after": "From 2002 to 2010, it found nothing. Then it was improved, and two days after the new start it saw two black holes that merged. By now, there are hundreds of such events.",
+   "lesson": "Eight years without a result can be part of the way.",
+   "ref": 29,
+   "tech": "laser",
+   "first": true
+  },
+  {
+   "id": "eht",
+   "layer": "big",
+   "since": 2019,
+   "name": "Event Horizon",
+   "what": "Radio telescopes around the world work as one, as large as the Earth. In April 2019, they showed the first picture of a black hole.",
+   "after": "Planes carried the hard disks with the data to two institutes, in the United States and in Germany. Atomic clocks at each telescope make it possible to put the signals together.",
+   "lesson": "A plane full of disks can be faster than a cable.",
+   "ref": 30,
+   "tech": "atomic-clock",
+   "first": true
+  },
+  {
+   "id": "webb",
+   "layer": "big",
+   "since": 2021,
+   "name": "James Webb",
+   "what": "The largest telescope in space sees infrared light. Its shield against the Sun has five thin layers. It was folded twelve times to fit in the rocket.",
+   "after": "It was planned for 2007 and 1 billion dollars. It flew in December 2021 and cost 10 billion. It is about 1.5 million km away.",
+   "lesson": "Something never built before takes longer than the plan says.",
+   "ref": 31
+  }
+ ],
+ "crispr": {
+  "what": "CRISPR began as a defense of bacteria against viruses. People turned it into a tool that cuts DNA at a place they choose.",
+  "warn": "The drawings are simple models, and their sizes do not compare with each other. This page explains the idea and gives no medical advice.",
+  "ref": 8,
+  "items": [
+   {
+    "id": "memory",
+    "name": "A memory of viruses",
+    "what": "A bacterium that survives a virus keeps a piece of its DNA. It stores the pieces in a row, with the same short text between them. This row is called CRISPR.",
+    "fact": "Yoshizumi Ishino and his team saw such a row in 1987, by accident. They did not know what it was for.",
+    "ref": 32
+   },
+   {
+    "id": "guide",
+    "name": "A guide",
+    "what": "The guide is a short RNA. Its 20 letters fit one place in the DNA. To send the tool to another place, people only write another guide.",
+    "fact": "The bacterium uses two pieces of RNA. In 2012, Charpentier and Doudna joined them into one, which is easier to make.",
+    "ref": 33,
+    "more": 34
+   },
+   {
+    "id": "search",
+    "name": "The search",
+    "what": "The protein Cas9 carries the guide along the DNA. It needs two things: a short sign, called PAM, and letters beside it that fit the guide.",
+    "fact": "In the Cas9 of the bacterium Streptococcus pyogenes, the sign is any letter and then two times G.",
+    "ref": 34
+   },
+   {
+    "id": "cut",
+    "name": "The cut",
+    "what": "If the letters fit, Cas9 cuts both strands of the DNA. In a bacterium, this stops the virus.",
+    "fact": "The guide may fit a wrong place too, with a few letters that differ. A cut there can do harm, so people search for such places before they treat a patient.",
+    "ref": 34,
+    "more": 33
+   },
+   {
+    "id": "repair",
+    "name": "The repair",
+    "what": "The cell itself repairs the cut. It joins the ends with small errors, which can switch a gene off. Or it copies a new piece that people bring along.",
+    "fact": "So the scissors only cut. The change is made by the cell.",
+    "ref": 9
+   },
+   {
+    "id": "cells",
+    "name": "The treatment",
+    "what": "In sickle cell disease, red blood cells bend and block the vessels. Doctors edit blood stem cells outside the body and give them back. The new cells stay round.",
+    "fact": "The edited cells make a kind of hemoglobin that people normally have before birth.",
+    "ref": 14
+   }
+  ]
+ },
+ "cost": {
+  "what": "The National Human Genome Research Institute in the United States wrote down what its centers paid to read as much DNA as one human has.",
+  "why": "In January 2008, the centers changed from the old method to machines that read very many short pieces at once. From then on, the price fell much faster than that of computers.",
+  "moore": "The blocks behind show what the price would be if it halved every two years from 2001, as in Moore's law. This is our own calculation.",
+  "warn": "Each value is the last one of its year. The cost does not include the analysis after the reading. The series ends in May 2022.",
+  "ref": 35,
+  "items": [
+   {
+    "year": 2001,
+    "value": 95300000,
+    "moore": 95300000
+   },
+   {
+    "year": 2002,
+    "value": 61400000,
+    "moore": 67400000
+   },
+   {
+    "year": 2003,
+    "value": 40200000,
+    "moore": 47600000
+   },
+   {
+    "year": 2004,
+    "value": 18500000,
+    "moore": 33700000
+   },
+   {
+    "year": 2005,
+    "value": 13800000,
+    "moore": 23800000
+   },
+   {
+    "year": 2006,
+    "value": 10500000,
+    "moore": 16800000
+   },
+   {
+    "year": 2007,
+    "value": 7150000,
+    "moore": 11900000
+   },
+   {
+    "year": 2008,
+    "value": 343000,
+    "moore": 8420000
+   },
+   {
+    "year": 2009,
+    "value": 70300,
+    "moore": 5950000
+   },
+   {
+    "year": 2010,
+    "value": 29100,
+    "moore": 4210000
+   },
+   {
+    "year": 2011,
+    "value": 7740,
+    "moore": 2980000
+   },
+   {
+    "year": 2012,
+    "value": 6620,
+    "moore": 2110000
+   },
+   {
+    "year": 2013,
+    "value": 5100,
+    "moore": 1490000
+   },
+   {
+    "year": 2014,
+    "value": 5730,
+    "moore": 1050000
+   },
+   {
+    "year": 2015,
+    "value": 1250,
+    "moore": 744000
+   },
+   {
+    "year": 2016,
+    "value": 1360,
+    "moore": 526000
+   },
+   {
+    "year": 2017,
+    "value": 1840,
+    "moore": 372000
+   },
+   {
+    "year": 2018,
+    "value": 1390,
+    "moore": 263000
+   },
+   {
+    "year": 2019,
+    "value": 695,
+    "moore": 186000
+   },
+   {
+    "year": 2020,
+    "value": 512,
+    "moore": 132000
+   },
+   {
+    "year": 2021,
+    "value": 552,
+    "moore": 93000
+   },
+   {
+    "year": 2022,
+    "value": 525,
+    "moore": 65800
+   }
+  ]
+ },
+ "refs": [
+  {
+   "title": "X-ray",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/X-ray",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Electron microscope",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Electron_microscope",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "CT scan",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/CT_scan",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "History of computed tomography",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/History_of_computed_tomography",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Magnetic resonance imaging",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Magnetic_resonance_imaging",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Scanning tunneling microscope",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Scanning_tunneling_microscope",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Polymerase chain reaction",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Polymerase_chain_reaction",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Human Genome Project",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Human_Genome_Project",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Press release: The Nobel Prize in Chemistry 2020",
+   "publisher": "The Nobel Prize",
+   "url": "https://www.nobelprize.org/prizes/chemistry/2020/press-release/",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "CRISPR gene editing",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/CRISPR_gene_editing",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Oxford Nanopore Technologies",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Oxford_Nanopore_Technologies",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Nanopore sequencing",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Nanopore_sequencing",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "He Jiankui affair",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/He_Jiankui_affair",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "AlphaFold",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/AlphaFold",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "FDA approves first gene therapies to treat patients with sickle cell disease",
+   "publisher": "U.S. Food and Drug Administration",
+   "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-gene-therapies-treat-patients-sickle-cell-disease",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Exagamglogene autotemcel",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Exagamglogene_autotemcel",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "KJ Muldoon",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/KJ_Muldoon",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Iron lung",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Iron_lung",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Artificial cardiac pacemaker",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Artificial_cardiac_pacemaker",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Cochlear implant",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cochlear_implant",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Capsule endoscopy",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Capsule_endoscopy",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Argus retinal prosthesis",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Argus_retinal_prosthesis",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "OpenAPS",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/OpenAPS",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Robotic surgery",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Robotic_surgery",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Therac-25",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Therac-25",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Da Vinci Surgical System",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Da_Vinci_Surgical_System",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Lindbergh operation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lindbergh_operation",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Hubble Space Telescope",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Large Hadron Collider",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Large_Hadron_Collider",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "LIGO",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/LIGO",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Event Horizon Telescope",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Event_Horizon_Telescope",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "James Webb Space Telescope",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "CRISPR",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/CRISPR",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Off-target genome editing",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Off-target_genome_editing",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Cas9",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cas9",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "DNA sequencing costs: data",
+   "publisher": "National Human Genome Research Institute",
+   "url": "https://www.genome.gov/about-genomics/fact-sheets/DNA-Sequencing-Costs-Data",
+   "read": "2026-12-29"
+  }
+ ]
+}
