@@ -1,0 +1,400 @@
+{
+ "id": "screen",
+ "title": "How a screen is made",
+ "asOf": "2026-12-29",
+ "kinds": [
+  {
+   "id": "glass",
+   "name": "Glass and switches"
+  },
+  {
+   "id": "lcd",
+   "name": "LCD: block the light"
+  },
+  {
+   "id": "oled",
+   "name": "OLED: make the light"
+  }
+ ],
+ "notes": [
+  {
+   "name": "Why blue is the problem",
+   "text": "The material for blue light ages much faster than the others. With time, the screen gives less blue, and the colors change.",
+   "ref": 13
+  },
+  {
+   "name": "Large televisions are different",
+   "text": "A mask for a large screen loses its form, and the points land in the wrong place. So in many large OLED televisions, all points shine white, and color filters lie in front of them.",
+   "ref": 13
+  }
+ ],
+ "items": [
+  {
+   "id": "pull",
+   "kind": "glass",
+   "name": "A sheet of glass",
+   "what": "Melted glass flows over both sides of a long trough. At its lower edge, the two streams meet and become one sheet. It cools in the air while it moves down.",
+   "ref": 0,
+   "more": {
+    "text": "Other flat glass floats on melted tin. Here, the two surfaces touch nothing but air.",
+    "ref": 1
+   },
+   "facts": [
+    {
+     "name": "Largest sheets",
+     "text": "about 3 by 3 m",
+     "ref": 0
+    }
+   ]
+  },
+  {
+   "id": "wash",
+   "kind": "glass",
+   "name": "Wash it",
+   "what": "Even the smallest grain of dust can damage a circuit. So the glass is washed with jets of water, brushes and sound. This comes back before and after many other steps.",
+   "ref": 2,
+   "more": {
+    "text": "At the end, very pure water rinses the glass, and clean, dry air dries it.",
+    "ref": 2
+   },
+   "facts": [
+    {
+     "name": "The sound",
+     "text": "1.5 million waves in a second, far too high for the ear",
+     "ref": 2
+    }
+   ]
+  },
+  {
+   "id": "laser",
+   "kind": "glass",
+   "name": "Crystals by laser",
+   "what": "On the glass lies a thin film of silicon, without order in it. For sharp screens, such as those of phones, a laser heats it, and it turns into crystals. Then the current moves faster.",
+   "ref": 4,
+   "more": {
+    "text": "Samsung compares the film with a narrow dirt road with many bends. After the laser, it is a highway with several lanes.",
+    "ref": 3
+   },
+   "facts": [
+    {
+     "name": "Heat",
+     "text": "about 450 °C. This counts as low, because the glass keeps its form",
+     "ref": 4
+    },
+    {
+     "name": "Not for all",
+     "text": "most LCD screens keep the simple film, because it costs less",
+     "ref": 5
+    }
+   ]
+  },
+  {
+   "id": "switches",
+   "kind": "glass",
+   "name": "Millions of switches",
+   "what": "Each colored point gets its own switch, a transistor. The switches are built in rounds: add a film, print a pattern on it with light, and etch away what is not needed.",
+   "ref": 6,
+   "more": {
+    "text": "Very little of the silicon stays. The rest is etched away, because it would stand in the way of the light.",
+    "ref": 5
+   },
+   "facts": [
+    {
+     "name": "Rounds",
+     "text": "4 or 5, and earlier 6 to 9",
+     "ref": 6
+    },
+    {
+     "name": "Wires in Full HD",
+     "text": "5,760 from top to bottom and 1,080 from side to side",
+     "ref": 7
+    }
+   ]
+  },
+  {
+   "id": "test",
+   "kind": "glass",
+   "name": "Test and repair",
+   "what": "Machines look at the whole sheet and search for faults. A laser repairs some of them.",
+   "ref": 6,
+   "more": {
+    "text": "A chip with a broken transistor is mostly useless. A screen with a few of them still works: some points are always dark, or always lit.",
+    "ref": 7
+   },
+   "facts": [
+    {
+     "name": "Dead points",
+     "text": "some makers accepted up to 11 of them",
+     "ref": 7
+    }
+   ]
+  },
+  {
+   "id": "filter",
+   "kind": "lcd",
+   "name": "The color sheet",
+   "what": "A second sheet of glass gets a black grid. Red, green and blue fields go into it, one color after the other, printed with light.",
+   "ref": 6,
+   "more": {
+    "text": "Tiny posts stand on this sheet. Later, they hold the two sheets apart.",
+    "ref": 6
+   },
+   "facts": [
+    {
+     "name": "A clear conductor",
+     "text": "a film of indium tin oxide carries current and lets the light pass",
+     "ref": 8
+    }
+   ],
+   "after": "test"
+  },
+  {
+   "id": "rub",
+   "kind": "lcd",
+   "name": "Rub one way",
+   "what": "Both sheets get a thin coat. It is rubbed in one direction, and the liquid crystal will line up along it.",
+   "ref": 6,
+   "more": {
+    "text": "Dust and static electricity are the enemies in this part. Both spoil the picture.",
+    "ref": 6
+   },
+   "facts": []
+  },
+  {
+   "id": "drop",
+   "kind": "lcd",
+   "name": "Drop the liquid",
+   "what": "Liquid crystal is dropped onto one sheet, and the other sheet comes down on it. Ultraviolet light hardens the glue at the edge, because the liquid does not stand heat.",
+   "ref": 9,
+   "more": {
+    "text": "Until about 2000, the sheets were joined first, and the liquid went in through a gap. The larger the screen, the harder that was.",
+    "ref": 9
+   },
+   "facts": []
+  },
+  {
+   "id": "cut",
+   "kind": "lcd",
+   "name": "Scratch and break",
+   "what": "The large double sheet is scratched and broken into single screens.",
+   "ref": 6,
+   "more": {
+    "text": "A little can change a lot. One size of sheet gives only three screens of 58 inches. The next one is hardly larger and gives six.",
+    "ref": 10
+   },
+   "facts": [
+    {
+     "name": "First sheets, 1990",
+     "text": "up to 30 by 40 cm",
+     "ref": 10
+    },
+    {
+     "name": "Largest sheets, 2018",
+     "text": "2.94 by 3.37 m",
+     "ref": 10
+    }
+   ]
+  },
+  {
+   "id": "lamp",
+   "kind": "lcd",
+   "name": "Filters and a lamp",
+   "what": "A filter goes on each side. Without the liquid crystal, the second one would stop all light that the first one lets through. Chips drive the lines, and a lamp goes behind the panel.",
+   "ref": 7,
+   "more": {
+    "text": "The filter is a plastic film with iodine. It is stretched, so that its long molecules all lie in one direction.",
+    "ref": 11
+   },
+   "facts": [],
+   "tech": "liquid-crystal-display"
+  },
+  {
+   "id": "mask",
+   "kind": "oled",
+   "name": "Through a mask",
+   "what": "In a vacuum, the material is heated until it is a vapor. It passes through a metal sheet with tiny holes and settles as red, green and blue points.",
+   "ref": 12,
+   "more": {
+    "text": "What does not meet a hole stays on the metal sheet.",
+    "ref": 13
+   },
+   "facts": [
+    {
+     "name": "Heat",
+     "text": "about 300 °C",
+     "ref": 13
+    },
+    {
+     "name": "Density",
+     "text": "up to 2,250 points per inch, for glasses with a screen for each eye",
+     "ref": 13
+    }
+   ],
+   "after": "test"
+  },
+  {
+   "id": "seal",
+   "kind": "oled",
+   "name": "Keep the air out",
+   "what": "Air and water make dark spots that grow. So a stiff screen gets a lid of glass, and a laser melts the seal around its edge.",
+   "ref": 14,
+   "more": {
+    "text": "A screen that bends cannot have such a lid. It gets thin films of two kinds in turn, so that a hole in one does not go on in the next.",
+    "ref": 15
+   },
+   "facts": []
+  },
+  {
+   "id": "lift",
+   "kind": "oled",
+   "name": "Off the glass",
+   "what": "A screen that bends is built on a plastic film, and the film lies on the glass. When all is done and sealed, a laser frees the film from the glass.",
+   "ref": 16,
+   "more": {
+    "text": "The same plastic can also be the cover of the screen. By nature it is yellow, so the color has to be taken out first.",
+    "ref": 16
+   },
+   "facts": [
+    {
+     "name": "The plastic",
+     "text": "polyimide. It stands up to 400 °C",
+     "ref": 16
+    }
+   ]
+  },
+  {
+   "id": "module",
+   "kind": "oled",
+   "name": "Chip and cover",
+   "what": "Each single screen gets a driver chip and a bendable circuit board on its back, and a filter and a cover on its front.",
+   "ref": 17,
+   "more": {
+    "text": "The points make their own light, so there is no lamp. The filter is only there to swallow the reflections of the room.",
+    "ref": 17
+   },
+   "facts": [],
+   "tech": "oled-display",
+   "part": [
+    "assembly:phone",
+    "Take a phone apart"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "title": "How it works: Corning’s fusion glass manufacturing process",
+   "publisher": "Corning",
+   "url": "https://www.corning.com/worldwide/en/innovation/the-glass-age/science-of-glass/how-it-works-cornings-fusion-process.html",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Overflow downdraw method",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Overflow_downdraw_method",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Learn Display 48: cleaning process",
+   "publisher": "Samsung Display",
+   "url": "https://global.samsungdisplay.com/29612",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Learn Display 71: excimer laser annealing",
+   "publisher": "Samsung Display",
+   "url": "https://global.samsungdisplay.com/30933/",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Learn Display 37: LTPS",
+   "publisher": "Samsung Display",
+   "url": "https://global.samsungdisplay.com/29149",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "TFT LCD",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/TFT_LCD",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Prospects of LCD panel fabrication and inspection equipment",
+   "publisher": "Hitachi Review, 2007",
+   "url": "https://www.hitachi.com/content/dam/hitachi/global/en/insights/media/hitachihyoron/2007/r2007_03/r2007_03_108.pdf",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Liquid-crystal display",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Liquid-crystal_display",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Indium tin oxide",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Indium_tin_oxide",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "One drop fill",
+   "publisher": "Ushio",
+   "url": "https://www.ushio.co.jp/en/technology/casestudy/101022.html",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "LCD manufacturing",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/LCD_manufacturing",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Polarizer",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Polarizer",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Learn Display 42: evaporation",
+   "publisher": "Samsung Display",
+   "url": "https://global.samsungdisplay.com/29396/",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "OLED",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/OLED",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Learn Display 49: encapsulation",
+   "publisher": "Samsung Display",
+   "url": "https://global.samsungdisplay.com/29626/",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Learn Display 50: thin film encapsulation",
+   "publisher": "Samsung Display",
+   "url": "https://global.samsungdisplay.com/29678/",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Learn Display 58: polyimide",
+   "publisher": "Samsung Display",
+   "url": "https://global.samsungdisplay.com/30195",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Learn Display 52: module",
+   "publisher": "Samsung Display",
+   "url": "https://global.samsungdisplay.com/29778",
+   "read": "2026-12-29"
+  }
+ ]
+}
