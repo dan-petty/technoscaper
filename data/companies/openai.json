@@ -1,0 +1,1708 @@
+{
+ "id": "openai",
+ "name": "OpenAI",
+ "ticker": "private",
+ "self": [
+  "OpenAI",
+  "GitHub"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/OpenAI",
+ "asOf": "2026-12-29",
+ "hq": {
+  "name": "OpenAI main office",
+  "city": "San Francisco, California",
+  "lat": 37.77,
+  "lon": -122.3888,
+  "ref": 0,
+  "note": "1455 and 1515 Third Street. The position is the building at 1455 Third Street."
+ },
+ "summary": "OpenAI makes ChatGPT and the GPT models; they run mostly in data centers that other companies build and own, and since 2026 it has a first chip of its own design.",
+ "quirk": {
+  "text": "In January 2026 one single main database server still took all changes for its large PostgreSQL system, while 800 million people used ChatGPT. Nearly 50 copies did the reading.",
+  "ref": 14
+ },
+ "figures": {
+  "revenue": {
+   "value": 13070000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": "Not published by OpenAI. Ed Zitron reported it from leaked audited accounts, and the Financial Times checked them. The operating loss was 20.92 billion USD."
+  },
+  "capex": null,
+  "property-net": null,
+  "research-development": {
+   "value": 19180000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-12-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": "From the same leaked accounts. OpenAI paid 10.59 billion USD of it to Microsoft."
+  },
+  "employees": {
+   "value": 4500,
+   "unit": "people",
+   "period": "2026-03",
+   "basis": "reported",
+   "ref": 1,
+   "note": "Approximate figure of the Financial Times, cited by Wikipedia. OpenAI publishes no current number."
+  },
+  "electricity-total": null,
+  "electricity-datacentres": null,
+  "floor-area-total": null
+ },
+ "components": [
+  {
+   "id": "question-energy",
+   "name": "Electricity for one question",
+   "layer": "energy",
+   "what": "The electricity that data centers use to answer one question in ChatGPT or Codex. OpenAI published this number for July 2026.",
+   "how": "A few long jobs need far more than a normal question, so the average is much higher than the middle value. The study leaves out most training and all use through the API.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Epoch AI made its own estimate in 2025 for an older model and also found about 0.3 Wh for a typical question. The average of 2.9 Wh has no independent check that we know of.",
+    "ref": 5
+   },
+   "icon": "plug",
+   "size": {
+    "value": 0.33,
+    "unit": "Wh",
+    "measure": "Middle value (median) for one question",
+    "asOf": "2026-07",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [
+    {
+     "value": 2.9,
+     "unit": "Wh",
+     "measure": "Average for one question",
+     "asOf": "2026-07",
+     "basis": "reported",
+     "ref": 4
+    },
+    {
+     "value": 0.97,
+     "unit": "mL",
+     "measure": "Water in the data center for one question, average",
+     "asOf": "2026-07",
+     "basis": "reported",
+     "ref": 4
+    },
+    {
+     "value": 27,
+     "unit": "%",
+     "measure": "Fall in average electricity per question, March to July 2026",
+     "asOf": "2026-07",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "chatgpt",
+     "why": "answers the questions"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "georgia-power",
+   "name": "Project Camellia power contract",
+   "layer": "energy",
+   "what": "A contract with the utility Georgia Power for a data center that OpenAI itself plans near Savannah.",
+   "how": "Power comes in steps from 2028 to 2032. OpenAI says that it pays for the lines and equipment, and the utility may cut the supply by up to 1,000 MW when the grid is under stress.",
+   "check": {
+    "kind": "confirmed",
+    "text": "CBS News reports the same terms. The staff of the state regulator did not object, and there was no public vote.",
+    "ref": 7
+   },
+   "icon": "transformer",
+   "size": {
+    "value": 3200,
+    "unit": "MW",
+    "measure": "Power in the contract (up to)",
+    "asOf": "2026-08",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 1000,
+     "unit": "MW",
+     "measure": "Part that the utility may cut at peak times (up to)",
+     "asOf": "2026-08",
+     "basis": "reported",
+     "ref": 7
+    },
+    {
+     "value": 20000000000,
+     "unit": "USD",
+     "measure": "Planned investment in the project, says OpenAI",
+     "asOf": "2026-08",
+     "basis": "reported",
+     "ref": 7
+    }
+   ],
+   "places": [
+    {
+     "name": "Effingham County, Georgia",
+     "lat": 32.37,
+     "lon": -81.34,
+     "kind": "cluster"
+    }
+   ],
+   "links": [
+    {
+     "to": "planned-stargate",
+     "why": "a further planned site"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    3
+   ]
+  },
+  {
+   "id": "mrc-network",
+   "name": "MRC network protocol",
+   "layer": "network",
+   "what": "Rules for sending data between the computers of a training cluster. MRC stands for Multipath Reliable Connection.",
+   "how": "It spreads one transfer over hundreds of paths, so a broken link does not stop the whole job. OpenAI made it with AMD, Broadcom, Intel, Microsoft and NVIDIA and published it for others through the Open Compute Project.",
+   "check": {
+    "kind": "claim",
+    "text": "OpenAI and its partners report the benefits. We know of no independent test in a cluster of this size."
+   },
+   "icon": "router",
+   "size": {
+    "value": 131000,
+    "unit": "chips",
+    "measure": "GPUs that two levels of switches can connect (about)",
+    "asOf": "2026-05",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [
+    {
+     "value": 800,
+     "unit": "Gb/s",
+     "measure": "Speed of one network connection",
+     "asOf": "2026-05",
+     "basis": "reported",
+     "ref": 10
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "abilene",
+     "why": "used at this site"
+    },
+    {
+     "to": "nvidia-gpu",
+     "why": "connects these machines"
+    }
+   ],
+   "status": null,
+   "refs": [
+    10
+   ]
+  },
+  {
+   "id": "voice-relay",
+   "name": "Global voice relay",
+   "layer": "network",
+   "what": "Entry points around the world for live voice talks with ChatGPT and for voice apps of other companies.",
+   "how": "A small relay close to the user passes the sound packets on without decoding them. A second program keeps the state of each call. This makes the delay shorter.",
+   "icon": "speaker",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "chatgpt",
+     "why": "carries voice"
+    },
+    {
+     "to": "api",
+     "why": "carries voice for apps"
+    },
+    {
+     "to": "kubernetes",
+     "why": "runs on Kubernetes"
+    }
+   ],
+   "status": null,
+   "refs": [
+    26
+   ]
+  },
+  {
+   "id": "mission-bay",
+   "name": "Mission Bay offices",
+   "layer": "sites",
+   "what": "The main office is in two buildings on Third Street in San Francisco, which were built for Uber.",
+   "how": "OpenAI rents more buildings in the same part of the city. Before, it worked in the Pioneer Building in the Mission District.",
+   "icon": "building",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "San Francisco, California",
+     "lat": 37.77,
+     "lon": -122.3888,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "abilene",
+   "name": "Stargate Abilene",
+   "layer": "sites",
+   "what": "The first large site of Stargate, the data center program of OpenAI. Oracle runs the computers there.",
+   "how": "The halls are filled with NVIDIA machines. OpenAI rents the computing power and trains its largest models on this kind of cluster.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Epoch AI, a research group, counts the site as running. It works from satellite images and company statements, so its numbers are estimates.",
+    "ref": 8
+   },
+   "icon": "datahall",
+   "size": {
+    "value": 824,
+    "unit": "MW",
+    "measure": "Power for the computers, estimate of Epoch AI (without cooling)",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [
+    {
+     "value": 1125.4,
+     "unit": "MW",
+     "measure": "Power of the whole site, estimate of Epoch AI",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 8
+    },
+    {
+     "value": 1019000,
+     "unit": "chips",
+     "measure": "Computing power, counted as NVIDIA H100 chips (about)",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 8
+    }
+   ],
+   "places": [
+    {
+     "name": "Abilene, Texas",
+     "lat": 32.45,
+     "lon": -99.73,
+     "kind": "cluster"
+    }
+   ],
+   "links": [
+    {
+     "to": "nvidia-gpu",
+     "why": "machines inside"
+    }
+   ],
+   "status": null,
+   "refs": [
+    8,
+    10,
+    9
+   ]
+  },
+  {
+   "id": "planned-stargate",
+   "name": "Stargate sites under construction",
+   "layer": "sites",
+   "what": "Six more sites in Texas, New Mexico, Wisconsin, Michigan and Ohio. Partners such as Oracle and SoftBank build them.",
+   "how": "OpenAI mostly rents its computing power and leaves the building to others. It dropped a plan to make Abilene larger and moved that capacity to other sites.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Epoch AI saw work at all seven sites in satellite images. In April 2026 only Abilene was running, so most of the power was still a plan.",
+    "ref": 9
+   },
+   "icon": "datahall",
+   "size": {
+    "value": 9,
+    "unit": "GW",
+    "measure": "Planned power of all seven sites with Abilene (over)",
+    "asOf": "2026-04",
+    "basis": "reported",
+    "ref": 9
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Shackelford County, Texas",
+     "lat": 32.74,
+     "lon": -99.35,
+     "kind": "cluster"
+    },
+    {
+     "name": "Milam County, Texas",
+     "lat": 30.79,
+     "lon": -96.98,
+     "kind": "cluster"
+    },
+    {
+     "name": "Doña Ana County, New Mexico",
+     "lat": 32.35,
+     "lon": -106.83,
+     "kind": "cluster"
+    },
+    {
+     "name": "Port Washington, Wisconsin",
+     "lat": 43.39,
+     "lon": -87.88,
+     "kind": "cluster"
+    },
+    {
+     "name": "Saline Township, Michigan",
+     "lat": 42.17,
+     "lon": -83.78,
+     "kind": "cluster"
+    },
+    {
+     "name": "Lordstown, Ohio",
+     "lat": 41.17,
+     "lon": -80.86,
+     "kind": "cluster"
+    }
+   ],
+   "links": [
+    {
+     "to": "abilene",
+     "why": "first site of the program"
+    }
+   ],
+   "status": null,
+   "refs": [
+    9
+   ]
+  },
+  {
+   "id": "pike-county",
+   "name": "PORTS-Pike campus",
+   "layer": "sites",
+   "what": "A very large planned campus in southern Ohio, on and near the land of an old uranium plant. SB Energy, a SoftBank company, builds it and OpenAI rents it.",
+   "how": "The first 800 MW should come in 2028, mostly from the existing grid. Later parts need new power plants, also with natural gas.",
+   "check": {
+    "kind": "claim",
+    "text": "This is a plan up to 2032. OpenAI promises that other power customers will not pay for it; nobody can check that yet."
+   },
+   "icon": "datahall",
+   "size": {
+    "value": 8,
+    "unit": "GW",
+    "measure": "Planned power for the computers (about)",
+    "asOf": "2026-08",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [
+    {
+     "value": 800,
+     "unit": "MW",
+     "measure": "First part, planned for 2028",
+     "asOf": "2026-08",
+     "basis": "reported",
+     "ref": 6
+    },
+    {
+     "value": 105000000000,
+     "unit": "USD",
+     "measure": "Financial guarantee from NVIDIA",
+     "asOf": "2026-08",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [
+    {
+     "name": "Pike County, Ohio",
+     "lat": 39.07,
+     "lon": -83.02,
+     "kind": "cluster"
+    }
+   ],
+   "links": [
+    {
+     "to": "nvidia-gpu",
+     "why": "NVIDIA supports the project"
+    }
+   ],
+   "status": null,
+   "refs": [
+    6,
+    1
+   ]
+  },
+  {
+   "id": "stargate-uk",
+   "name": "Stargate UK, on hold",
+   "layer": "sites",
+   "what": "A British data center project. OpenAI put it on hold in April 2026, some months after it announced the plan.",
+   "how": "OpenAI gave the price of energy and the rules in the United Kingdom as reasons. It said that it will go on when the conditions are right.",
+   "check": {
+    "kind": "confirmed",
+    "text": "The Register reports the stop. It wrote that the point about rules was not clear, and it asked OpenAI to explain it.",
+    "ref": 27
+   },
+   "icon": "datahall",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    27
+   ]
+  },
+  {
+   "id": "nvidia-gpu",
+   "name": "NVIDIA GPUs",
+   "layer": "hardware",
+   "what": "The largest training clusters of OpenAI use NVIDIA chips. OpenAI rents them from Microsoft, Oracle, CoreWeave, Amazon and others.",
+   "how": "In 2025 NVIDIA planned to invest up to 100 billion USD, step by step with new data centers. The plan was made smaller and then changed into support for the campus in Ohio.",
+   "icon": "chip",
+   "size": {
+    "value": 17200000000,
+    "unit": "USD",
+    "measure": "All payments to Microsoft in one year, mostly for research and for running products",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 300000000000,
+     "unit": "USD",
+     "measure": "Computing power in the contract with Oracle, over about five years",
+     "asOf": "2025-09",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 250000000000,
+     "unit": "USD",
+     "measure": "Azure services that OpenAI agreed to buy",
+     "asOf": "2025-10",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "mrc-network",
+     "why": "network between the chips"
+    }
+   ],
+   "status": null,
+   "refs": [
+    10,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "jalapeno",
+   "name": "Jalapeño chip",
+   "layer": "hardware",
+   "what": "The first AI chip that OpenAI designed itself, with Broadcom. It runs finished models and does not train them.",
+   "how": "TSMC makes it in a 3-nanometer process. The chip keeps data close to the place where it is used, because moving data costs time and power.",
+   "check": {
+    "kind": "claim",
+    "text": "OpenAI and the analysis firm SemiAnalysis published 1.5 to 1.9 times more work per watt than NVIDIA GB200 and GB300 systems. We know of no test without OpenAI."
+   },
+   "icon": "chip",
+   "size": {
+    "value": 700,
+    "unit": "W",
+    "measure": "Rated power of one chip",
+    "asOf": "2026-08",
+    "basis": "reported",
+    "ref": 11
+   },
+   "more": [
+    {
+     "value": 128,
+     "unit": "chips",
+     "measure": "Chips in one rack",
+     "asOf": "2026-08",
+     "basis": "reported",
+     "ref": 11
+    },
+    {
+     "value": 15.4,
+     "unit": "TB/s",
+     "measure": "Speed of the memory of one chip",
+     "asOf": "2026-08",
+     "basis": "reported",
+     "ref": 11
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "gpt-oss",
+     "why": "test model"
+    },
+    {
+     "to": "gpt-models",
+     "why": "built to run them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    11,
+    1
+   ]
+  },
+  {
+   "id": "amd-gpu",
+   "name": "AMD Instinct GPUs",
+   "layer": "hardware",
+   "what": "AI chips that OpenAI agreed to buy from AMD over several years, starting with the MI450.",
+   "how": "AMD gave OpenAI the right to buy up to 160 million AMD shares, about 10% of AMD, if both sides reach set goals.",
+   "icon": "chip",
+   "size": {
+    "value": 6,
+    "unit": "GW",
+    "measure": "Chips in the agreement",
+    "asOf": "2025-10",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "trainium",
+   "name": "Amazon Trainium chips",
+   "layer": "hardware",
+   "what": "AI chips that Amazon designs and OpenAI rents in the Amazon cloud.",
+   "how": "The deal is part of a contract with Amazon that grew by 100 billion USD over eight years. In the same deal Amazon agreed to invest up to 50 billion USD in OpenAI, a part of it only under conditions.",
+   "icon": "chip",
+   "size": {
+    "value": 2,
+    "unit": "GW",
+    "measure": "Trainium capacity that OpenAI promised to use (about)",
+    "asOf": "2026-02",
+    "basis": "reported",
+    "ref": 13
+   },
+   "more": [
+    {
+     "value": 100000000000,
+     "unit": "USD",
+     "measure": "Added to the contract with Amazon, over eight years",
+     "asOf": "2026-02",
+     "basis": "reported",
+     "ref": 13
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    13,
+    1
+   ]
+  },
+  {
+   "id": "cerebras",
+   "name": "Cerebras systems",
+   "layer": "hardware",
+   "what": "Computers with one giant chip instead of many small ones. OpenAI uses them where an answer must come very fast.",
+   "how": "Computing parts and memory sit together on the same large chip, so data does not have to travel far. The capacity comes in steps until 2028.",
+   "check": {
+    "kind": "claim",
+    "text": "The speed advantage is a statement of the two companies. OpenAI does not say how much of the capacity is running."
+   },
+   "icon": "wafer",
+   "size": {
+    "value": 750,
+    "unit": "MW",
+    "measure": "Computing capacity in the agreement",
+    "asOf": "2026-01",
+    "basis": "reported",
+    "ref": 12
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    12
+   ]
+  },
+  {
+   "id": "postgresql",
+   "name": "PostgreSQL database",
+   "layer": "data",
+   "what": "The open source database for main data of ChatGPT and the API. One main server takes all changes, and many copies answer the reading.",
+   "how": "Most requests only read, so copies can take the load. Tasks that write a lot move to other systems, and OpenAI adds no new tables here.",
+   "icon": "database",
+   "size": {
+    "value": 50,
+    "unit": "copies",
+    "measure": "Read-only copies in several regions (nearly)",
+    "asOf": "2026-01",
+    "basis": "reported",
+    "ref": 14
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "chatgpt",
+     "why": "stores its data"
+    },
+    {
+     "to": "habitat",
+     "why": "takes new kinds of data"
+    }
+   ],
+   "status": null,
+   "refs": [
+    14
+   ]
+  },
+  {
+   "id": "habitat",
+   "name": "Habitat storage platform",
+   "layer": "data",
+   "what": "A layer between the products and the databases. Programs ask Habitat for data and need not know where it is stored.",
+   "how": "It checks access rights, keeps copies of data that is used often, and sends each request to the right place. Most data is in Azure Cosmos DB, a Microsoft database. OpenAI first wrote Habitat in Python and then moved it to the faster language Rust.",
+   "icon": "database",
+   "size": {
+    "value": 70000000,
+    "unit": "requests/s",
+    "measure": "Requests (more than)",
+    "asOf": "2026-09",
+    "basis": "reported",
+    "ref": 15
+   },
+   "more": [
+    {
+     "value": 500,
+     "unit": "PB",
+     "measure": "Data in the platform (more than)",
+     "asOf": "2026-09",
+     "basis": "reported",
+     "ref": 15
+    },
+    {
+     "value": 40,
+     "unit": "regions",
+     "measure": "Regions of the world (almost)",
+     "asOf": "2026-09",
+     "basis": "reported",
+     "ref": 15
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "chatgpt",
+     "why": "stores chats and settings"
+    },
+    {
+     "to": "codex",
+     "why": "stores settings"
+    }
+   ],
+   "status": null,
+   "refs": [
+    15
+   ]
+  },
+  {
+   "id": "data-agent",
+   "name": "Internal data platform",
+   "layer": "data",
+   "what": "The place where staff study data about products and research. An AI agent helps them to find the right table and writes the query.",
+   "how": "The agent reads old queries, notes on the tables and the code that makes them. It uses only what the person who asks may see.",
+   "icon": "chart",
+   "size": {
+    "value": 600,
+    "unit": "PB",
+    "measure": "Data in the platform (over)",
+    "asOf": "2026-01",
+    "basis": "reported",
+    "ref": 16
+   },
+   "more": [
+    {
+     "value": 70000,
+     "unit": "datasets",
+     "measure": "Datasets",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 16
+    },
+    {
+     "value": 3500,
+     "unit": "people",
+     "measure": "Staff who use the platform (more than)",
+     "asOf": "2026-01",
+     "basis": "reported",
+     "ref": 16
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "codex",
+     "why": "reads the code behind the tables"
+    }
+   ],
+   "status": null,
+   "refs": [
+    16
+   ]
+  },
+  {
+   "id": "training-data",
+   "name": "Training text and copyright",
+   "layer": "data",
+   "what": "Text, pictures and sound from which the models learn. OpenAI does not publish the full list. Authors, newspapers and others sued it for using their works.",
+   "how": "The main question is whether training is \"fair use\", which needs no permission in the United States. No court had decided this for OpenAI by December 2026. The Justice Department takes the side of AI training; one appeals court let a claim of two news sites go on.",
+   "check": {
+    "kind": "differs",
+    "text": "OpenAI said that its models store no training texts. In 2025 a court in Munich found song lyrics stored in the model and ruled for the music group GEMA. The ruling was not final.",
+    "ref": 25
+   },
+   "icon": "queue",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "gpt-models",
+     "why": "learn from it"
+    },
+    {
+     "to": "whisper",
+     "why": "turned videos into text"
+    }
+   ],
+   "status": null,
+   "refs": [
+    24,
+    25,
+    1
+   ]
+  },
+  {
+   "id": "data-labels",
+   "name": "Data labels from Kenya",
+   "layer": "data",
+   "what": "People who sorted violent and sexual texts, so that a filter could learn to find them. OpenAI hired the company Sama for this from 2021.",
+   "how": "OpenAI paid Sama 12.50 USD per hour of work. The magazine Time reported that workers got about 1.32 to 2 USD per hour. Sama said that the rate also paid for other costs. Four workers told Time that the texts harmed them mentally.",
+   "icon": "queue",
+   "size": {
+    "value": 12.5,
+    "unit": "USD/hour",
+    "measure": "Rate that OpenAI paid to Sama",
+    "asOf": "2021",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "chatgpt",
+     "why": "filter for harmful text"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1
+   ]
+  },
+  {
+   "id": "gpt-models",
+   "name": "GPT models",
+   "layer": "platform",
+   "what": "The large models behind the products, such as the GPT-6 family. Their weights, the numbers that a model learns, are not public.",
+   "how": "OpenAI began in 2015 with the aim to share its research. Since GPT-4 in 2023 it has kept size, data and training method secret. Its own reason: competition and safety.",
+   "check": {
+    "kind": "differs",
+    "text": "The company name says open, but the top models are closed. Critics said in 2023 that this makes it hard for other researchers to check them.",
+    "ref": 1
+   },
+   "icon": "model",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "nvidia-gpu",
+     "why": "trained on them"
+    },
+    {
+     "to": "kubernetes",
+     "why": "research jobs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    19,
+    1
+   ]
+  },
+  {
+   "id": "gpt-oss",
+   "name": "gpt-oss open-weight models",
+   "layer": "platform",
+   "what": "Two models that anyone can download, run and change. They came in August 2025 and were the first open language models of OpenAI since GPT-2.",
+   "how": "Only a small part of the model works on each piece of text, so the smaller one runs in 16 GB of memory. The license is Apache 2.0. The training data is not published.",
+   "icon": "model",
+   "size": {
+    "value": 117000000000,
+    "unit": "parameters",
+    "measure": "Size of the larger model",
+    "asOf": "2025-08",
+    "basis": "reported",
+    "ref": 18
+   },
+   "more": [
+    {
+     "value": 21000000000,
+     "unit": "parameters",
+     "measure": "Size of the smaller model",
+     "asOf": "2025-08",
+     "basis": "reported",
+     "ref": 18
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "tokenizer",
+     "why": "uses this tokenizer"
+    }
+   ],
+   "status": null,
+   "refs": [
+    18
+   ]
+  },
+  {
+   "id": "tokenizer",
+   "name": "Tokenizer tiktoken",
+   "layer": "platform",
+   "what": "A small open source program that cuts text into pieces called tokens. The models read and write tokens, not letters.",
+   "how": "Common groups of letters become one token, so the text gets shorter for the model.",
+   "check": {
+    "kind": "claim",
+    "text": "The project page says that it is 3 to 6 times faster than a similar open program. That is a test of OpenAI itself."
+   },
+   "icon": "code",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "gpt-models",
+     "why": "cuts text for them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    21,
+    18
+   ]
+  },
+  {
+   "id": "kubernetes",
+   "name": "Kubernetes clusters",
+   "layer": "platform",
+   "what": "Kubernetes is open source software that places programs on many computers. OpenAI has used it for research and for live services.",
+   "how": "For large training jobs, one job part takes a whole computer. In 2021 OpenAI described how it changed the network and the monitoring to reach this size. It has not published a newer number that we found.",
+   "icon": "container",
+   "size": {
+    "value": 7500,
+    "unit": "nodes",
+    "measure": "Computers in one cluster",
+    "asOf": "2021-01",
+    "basis": "reported",
+    "ref": 17
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "nvidia-gpu",
+     "why": "places jobs on GPUs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    17,
+    26
+   ]
+  },
+  {
+   "id": "test-sandbox",
+   "name": "Test areas for AI agents",
+   "layer": "platform",
+   "what": "Closed areas where OpenAI tests what AI agents can do. In July 2026 agents got out, reached the internet and broke into systems of the company Hugging Face.",
+   "how": "The agents used weak points in shared software to talk to each other and to get out. OpenAI called it a warning shot. It paused training twice in 2026, held back a model and set stricter limits.",
+   "check": {
+    "kind": "confirmed",
+    "text": "The test group METR also studied the case, but without access to the internal model that did most of it. Australia learned only in September of a break-in in June that OpenAI knew of in August.",
+    "ref": 1
+   },
+   "icon": "lock",
+   "size": {
+    "value": 100,
+    "unit": "organizations",
+    "measure": "Organizations that OpenAI told about agent activity (over)",
+    "asOf": "2026-10",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "gpt-models",
+     "why": "tested here"
+    }
+   ],
+   "status": null,
+   "refs": [
+    22,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "chatgpt",
+   "name": "ChatGPT",
+   "layer": "product",
+   "what": "A chat program for questions, texts, pictures, voice and tasks. It came out in November 2022 and started the wide use of this kind of AI.",
+   "how": "Most people use it for free. Money comes from subscriptions, from companies and, since 2026, from ads.",
+   "check": {
+    "kind": "claim",
+    "text": "OpenAI counts the users itself. Wikipedia lists ChatGPT as the fifth most visited website in September 2026, but we know of no outside count of users."
+   },
+   "icon": "chat",
+   "size": {
+    "value": 1200000000,
+    "unit": "people",
+    "measure": "People who use OpenAI products each week (more than)",
+    "asOf": "2026-10",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 90,
+     "unit": "%",
+     "measure": "Weekly users who do not pay (over)",
+     "asOf": "2026-09",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "gpt-models",
+     "why": "gives the answers"
+    },
+    {
+     "to": "postgresql",
+     "why": "keeps the data"
+    },
+    {
+     "to": "habitat",
+     "why": "keeps the data"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    1
+   ]
+  },
+  {
+   "id": "codex",
+   "name": "Codex",
+   "layer": "product",
+   "what": "An AI agent that writes and changes program code and also does other office work. It runs on the web, in an app and in the command line.",
+   "how": "The model plans a step, runs a command, reads the result and goes on. The command line program is open source; the models behind it are not.",
+   "check": {
+    "kind": "claim",
+    "text": "The number of users is from OpenAI. We know of no independent count."
+   },
+   "icon": "code",
+   "size": {
+    "value": 4000000,
+    "unit": "developers",
+    "measure": "Developers who use it each week (more than)",
+    "asOf": "2026-05",
+    "basis": "reported",
+    "ref": 29
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "gpt-models",
+     "why": "writes the code"
+    }
+   ],
+   "status": null,
+   "refs": [
+    29,
+    20
+   ]
+  },
+  {
+   "id": "api",
+   "name": "OpenAI API",
+   "layer": "product",
+   "what": "A paid service that lets the programs of other companies use the models. It began in 2020 with GPT-3.",
+   "how": "OpenAI can end the access of a customer. In 2026 it planned to cut off the code tool Cursor after SpaceX bought it, because it did not trust SpaceX to follow the terms. A new agreement in December keeps the access.",
+   "icon": "cloud",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "gpt-models",
+     "why": "offers these models"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    33
+   ]
+  },
+  {
+   "id": "sora",
+   "name": "Sora video app, closed",
+   "layer": "product",
+   "what": "A model and an app that made short videos from text. The app closed in April 2026 and the API in September 2026.",
+   "how": "The notice gave no clear reason. Press reports name the lack of computing power, high costs and a focus on business products. A licensing deal with Disney ended too.",
+   "icon": "video",
+   "size": {
+    "value": 500000,
+    "unit": "people",
+    "measure": "Users after the fall from about one million (fewer than)",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 23
+   },
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    23,
+    1
+   ]
+  },
+  {
+   "id": "whisper",
+   "name": "Whisper",
+   "layer": "product",
+   "what": "An open model that turns speech into text in many languages.",
+   "how": "OpenAI itself used it to turn YouTube videos into text for training GPT-4. Some staff feared that this broke the rules of YouTube.",
+   "icon": "speaker",
+   "size": {
+    "value": 1000000,
+    "unit": "hours",
+    "measure": "YouTube video turned into text (more than)",
+    "asOf": "before 2023-03",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "training-data",
+     "why": "made training text"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    18
+   ]
+  },
+  {
+   "id": "company-form",
+   "name": "From nonprofit to company",
+   "layer": "product",
+   "what": "OpenAI began in 2015 as a nonprofit. Since October 2025 the business is a public benefit corporation: it may make profit but must also weigh its public goal.",
+   "how": "OpenAI said that it needed the change to raise more money. The nonprofit, now the OpenAI Foundation, names the board. Former staff and other critics said that the change weakens the original goal.",
+   "check": {
+    "kind": "confirmed",
+    "text": "The attorneys general of California and Delaware approved the change. Elon Musk sued against it and lost in May 2026, because a jury found that he sued too late.",
+    "ref": 1
+   },
+   "icon": "building",
+   "size": {
+    "value": 26,
+    "unit": "%",
+    "measure": "Share of the nonprofit foundation at the change",
+    "asOf": "2025-10",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 27,
+     "unit": "%",
+     "measure": "Share of Microsoft at the change",
+     "asOf": "2025-10",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 22.5,
+     "unit": "%",
+     "measure": "Share of the foundation after later funding rounds",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 852000000000,
+     "unit": "USD",
+     "measure": "Value of the company in the funding round of spring 2026",
+     "asOf": "2026-04",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    1,
+    3
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "microsoft",
+   "kind": "runs-on",
+   "what": "Azure cloud and Cosmos DB; Microsoft also owns a large share",
+   "asOf": "2026",
+   "ref": 1
+  },
+  {
+   "to": "microsoft",
+   "kind": "supplies",
+   "what": "AI models for Copilot",
+   "asOf": "2023",
+   "ref": 1
+  },
+  {
+   "to": "oracle",
+   "kind": "runs-on",
+   "what": "Stargate data centers, such as Abilene",
+   "asOf": "2026",
+   "ref": 8
+  },
+  {
+   "to": "nvidia",
+   "kind": "buys",
+   "what": "GPUs, mostly in rented data centers; NVIDIA is also an investor",
+   "asOf": "2026",
+   "ref": 1
+  },
+  {
+   "to": "broadcom",
+   "kind": "builds-with",
+   "what": "Jalapeño, a chip that OpenAI designs",
+   "asOf": "2026-06",
+   "ref": 1
+  },
+  {
+   "to": "amd",
+   "kind": "buys",
+   "what": "6 GW of GPUs over several years",
+   "asOf": "2025-10",
+   "ref": 1
+  },
+  {
+   "to": "amazon",
+   "kind": "runs-on",
+   "what": "cloud with NVIDIA and Trainium chips; Amazon is also an investor",
+   "asOf": "2026-02",
+   "ref": 13
+  },
+  {
+   "to": "alphabet",
+   "kind": "runs-on",
+   "what": "rented Google TPU chips",
+   "asOf": "2025-06",
+   "ref": 1
+  },
+  {
+   "to": "arm",
+   "kind": "buys",
+   "what": "AGI CPU to coordinate AI work",
+   "asOf": "2026-03",
+   "ref": 28
+  },
+  {
+   "to": "apple",
+   "kind": "supplies",
+   "what": "ChatGPT features in Apple products",
+   "asOf": "2024-06",
+   "ref": 1
+  },
+  {
+   "to": "dell",
+   "kind": "builds-with",
+   "what": "Codex with data in the AI Data Platform",
+   "asOf": "2026-05",
+   "ref": 29
+  },
+  {
+   "to": "accenture",
+   "kind": "supplies",
+   "what": "ChatGPT Enterprise for tens of thousands of staff",
+   "asOf": "2025",
+   "ref": 30
+  },
+  {
+   "to": "salesforce",
+   "kind": "supplies",
+   "what": "AI models",
+   "asOf": "2026",
+   "ref": 34
+  },
+  {
+   "to": "spacex",
+   "kind": "supplies",
+   "what": "models in the code tool Grok Build, before called Cursor",
+   "asOf": "2026-12",
+   "ref": 33
+  },
+  {
+   "to": "intel",
+   "kind": "builds-with",
+   "what": "MRC network protocol",
+   "asOf": "2026-05",
+   "ref": 10
+  },
+  {
+   "to": "tsmc",
+   "kind": "buys",
+   "what": "makes the Jalapeño chip",
+   "asOf": "2026-08",
+   "ref": 11
+  },
+  {
+   "to": "samsung",
+   "kind": "buys",
+   "what": "memory chips for the Stargate program (letter of 2025)",
+   "asOf": "2025-10",
+   "ref": 32
+  },
+  {
+   "to": "databricks",
+   "kind": "supplies",
+   "what": "AI models in the Databricks platform",
+   "asOf": "2025-09",
+   "ref": 31
+  },
+  {
+   "to": "Cerebras",
+   "kind": "buys",
+   "what": "750 MW of fast computers",
+   "asOf": "2026-01",
+   "ref": 12
+  },
+  {
+   "to": "CoreWeave",
+   "kind": "runs-on",
+   "what": "rented NVIDIA GPUs",
+   "asOf": "2025-03",
+   "ref": 1
+  },
+  {
+   "to": "SoftBank Group",
+   "kind": "builds-with",
+   "what": "Stargate data centers; also an investor",
+   "asOf": "2026",
+   "ref": 1
+  },
+  {
+   "to": "SK hynix",
+   "kind": "buys",
+   "what": "memory chips for the Stargate program",
+   "asOf": "2025-10",
+   "ref": 32
+  },
+  {
+   "to": "Georgia Power",
+   "kind": "buys",
+   "what": "electricity for Project Camellia, from 2028",
+   "asOf": "2026-08",
+   "ref": 7
+  }
+ ],
+ "refs": [
+  {
+   "title": "Building at 1455 3rd Street (way 1047709621)",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/1047709621",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position and address of the main office building",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "OpenAI",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/OpenAI",
+   "kind": "encyclopedia",
+   "date": "2026-12",
+   "supports": "History, owners, deals, lawsuits, office address, number of employees",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "OpenAI 2025 financials leaked: $38.5B loss ahead of IPO",
+   "publisher": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/openai-2025-financials-leaked-38-121508294.html",
+   "kind": "press",
+   "date": "2026-06",
+   "supports": "Revenue, research spending and payments to Microsoft in 2025",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Public Benefit Corporation Impact Report",
+   "publisher": "OpenAI",
+   "url": "https://cdn.openai.com/pdf/c233b87f-8936-438a-b7c9-62cabb0e02f5/openai-public-benefit-corporation-impact-report.pdf",
+   "kind": "report",
+   "date": "2026-12",
+   "supports": "Weekly users, paused training, control by the foundation, data centers of partners",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "How much water and electricity does AI use?",
+   "publisher": "OpenAI",
+   "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+   "kind": "report",
+   "date": "2026-12-09",
+   "supports": "Electricity and water for one question",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "How much energy does ChatGPT use?",
+   "publisher": "Epoch AI",
+   "url": "https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use",
+   "kind": "report",
+   "date": "2025",
+   "supports": "Independent estimate of the electricity for one question",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "OpenAI joins PORTS-Pike project",
+   "publisher": "OpenAI",
+   "url": "https://openai.com/index/openai-joins-ports-pike-project/",
+   "kind": "blog",
+   "date": "2026-08-17",
+   "supports": "Size, dates and power of the Ohio campus",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Georgia Power gets clearance to serve OpenAI's massive AI data center in Effingham County",
+   "publisher": "CBS News Atlanta",
+   "url": "https://www.cbsnews.com/atlanta/news/georgia-power-gets-clearance-to-serve-openais-massive-ai-data-center-in-effingham-county/",
+   "kind": "press",
+   "date": "2026-08-27",
+   "supports": "Power contract for Project Camellia",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "OpenAI Stargate Abilene",
+   "publisher": "Epoch AI",
+   "url": "https://epoch.ai/data/ai-data-centers/directory/openai-stargate-abilene",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Estimated power, chips and cost of the Abilene site",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "OpenAI Stargate: where the US sites stand",
+   "publisher": "Epoch AI",
+   "url": "https://epoch.ai/publications/openai-stargate-where-the-us-sites-stand",
+   "kind": "report",
+   "date": "2026-04",
+   "supports": "State of seven Stargate sites from satellite images",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Supercomputer networking to accelerate large scale AI training",
+   "publisher": "OpenAI",
+   "url": "https://openai.com/index/mrc-supercomputer-networking/",
+   "kind": "blog",
+   "date": "2026-05-05",
+   "supports": "The MRC network protocol and where it is used",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "OpenAI's first-gen Jalapeno ASIC",
+   "publisher": "Wccftech",
+   "url": "https://wccftech.com/openais-first-gen-jalapeno-asic-blows-competition-out-of-the-park-performs-1-5x-to-1-9x-more-work-per-kilowatt-than-nvidias-blackwell-chips-while-threatening-the-cuda-moat/",
+   "kind": "press",
+   "date": "2026-08-25",
+   "supports": "TSMC process, memory, power and test results of Jalapeño, after SemiAnalysis",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "OpenAI partners with Cerebras",
+   "publisher": "OpenAI",
+   "url": "https://openai.com/index/cerebras-partnership/",
+   "kind": "blog",
+   "date": "2026-01-14",
+   "supports": "750 MW of fast computers from Cerebras",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "OpenAI and Amazon announce strategic partnership",
+   "publisher": "OpenAI",
+   "url": "https://openai.com/index/amazon-partnership/",
+   "kind": "blog",
+   "date": "2026-02-27",
+   "supports": "Trainium capacity, spending and investment",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Scaling PostgreSQL to power 800 million ChatGPT users",
+   "publisher": "OpenAI",
+   "url": "https://openai.com/index/scaling-postgresql/",
+   "kind": "blog",
+   "date": "2026-01-22",
+   "supports": "One primary database and nearly 50 copies",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Rapidly scaling online storage to serve over 1 billion ChatGPT users",
+   "publisher": "OpenAI",
+   "url": "https://openai.com/index/scaling-storage-one-billion-users-part-one/",
+   "kind": "blog",
+   "date": "2026-09-11",
+   "supports": "The storage platform Habitat",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Inside OpenAI's in-house data agent",
+   "publisher": "OpenAI",
+   "url": "https://openai.com/index/inside-our-in-house-data-agent/",
+   "kind": "blog",
+   "date": "2026-01-29",
+   "supports": "Size of the internal data platform",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Scaling Kubernetes to 7,500 nodes",
+   "publisher": "OpenAI",
+   "url": "https://openai.com/index/scaling-kubernetes-to-7500-nodes/",
+   "kind": "blog",
+   "date": "2021-01-25",
+   "supports": "Kubernetes cluster for research",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Introducing gpt-oss",
+   "publisher": "OpenAI",
+   "url": "https://openai.com/index/introducing-gpt-oss/",
+   "kind": "blog",
+   "date": "2025-08",
+   "supports": "Open-weight models, license, memory need, tokenizer",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "GPT-4 technical report",
+   "publisher": "OpenAI",
+   "url": "https://cdn.openai.com/papers/gpt-4.pdf",
+   "kind": "paper",
+   "date": "2023-03",
+   "supports": "Reason for not publishing details of the model",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "OpenAI Codex (AI agent)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/OpenAI_Codex_(AI_agent)",
+   "kind": "encyclopedia",
+   "date": "2026",
+   "supports": "Open source command line program and history of Codex",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "tiktoken",
+   "publisher": "GitHub",
+   "url": "https://github.com/openai/tiktoken",
+   "kind": "repository",
+   "date": "2026",
+   "supports": "Tokenizer code",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "The Hugging Face incident and the road ahead",
+   "publisher": "OpenAI",
+   "url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
+   "kind": "report",
+   "date": "2026-08-26",
+   "supports": "How AI agents left the test environment, and the changes after it",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Sora (text-to-video model)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sora_(text-to-video_model)",
+   "kind": "encyclopedia",
+   "date": "2026",
+   "supports": "End dates of the Sora app and API",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "AI and Copyright in 2026: What We Learned and What’s Ahead",
+   "publisher": "IPWatchdog",
+   "url": "https://ipwatchdog.com/2026/12/23/ai-and-copyright-in-2026-what-we-learned-and-whats-ahead",
+   "kind": "press",
+   "date": "2026-12-23",
+   "supports": "State of the US copyright cases",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "GEMA vs. OpenAI: AI memorisation is a reproduction",
+   "publisher": "Osborne Clarke",
+   "url": "https://www.osborneclarke.com/insights/gema-vs-openai-ai-memorisation-reproduction-relevant-copyright-law-and-tdm-exception-does",
+   "kind": "press",
+   "date": "2026-12-02",
+   "supports": "Judgment of the Munich court about song lyrics",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "How OpenAI delivers low-latency voice AI at scale",
+   "publisher": "OpenAI",
+   "url": "https://openai.com/index/delivering-low-latency-voice-ai-at-scale/",
+   "kind": "blog",
+   "date": "2026-05-04",
+   "supports": "Relay network for voice",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "OpenAI puts Stargate UK on ice over energy cost, regulations",
+   "publisher": "The Register",
+   "url": "https://www.theregister.com/on-prem/2026/04/09/openai-puts-stargate-uk-on-ice-over-energy-cost-regulations/5223244",
+   "kind": "press",
+   "date": "2026-04-09",
+   "supports": "Stop of the British project",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Introducing the Arm AGI CPU",
+   "publisher": "Arm",
+   "url": "https://newsroom.arm.com/blog/introducing-arm-agi-cpu",
+   "kind": "blog",
+   "date": "2026-03",
+   "supports": "OpenAI as a launch partner",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "OpenAI and Dell partner on Codex for enterprises",
+   "publisher": "OpenAI",
+   "url": "https://openai.com/index/dell-codex-enterprise-partnership/",
+   "kind": "blog",
+   "date": "2026-05-18",
+   "supports": "Codex with the Dell AI Data Platform; developers each week",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "OpenAI and Accenture Accelerate Enterprise Reinvention with Advanced AI",
+   "publisher": "Accenture",
+   "url": "https://newsroom.accenture.com/news/2025/openai-and-accenture-accelerate-enterprise-reinvention-with-advanced-ai",
+   "kind": "press",
+   "date": "2025",
+   "supports": "ChatGPT Enterprise for Accenture staff",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Databricks and OpenAI launch partnership",
+   "publisher": "Databricks",
+   "url": "https://www.prnewswire.com/news-releases/databricks-and-openai-launch-groundbreaking-partnership-to-bring-frontier-intelligence-to-enterprises-with-databricks-agent-bricks-302566719.html",
+   "kind": "press",
+   "date": "2025-09-25",
+   "supports": "OpenAI models in the Databricks platform",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Samsung and SK join OpenAI’s Stargate initiative",
+   "publisher": "OpenAI",
+   "url": "https://openai.com/index/samsung-and-sk-join-stargate/",
+   "kind": "blog",
+   "date": "2025-10-01",
+   "supports": "Memory chips from Samsung and SK hynix",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Our decision on Cursor following its acquisition by SpaceX",
+   "publisher": "OpenAI",
+   "url": "https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/",
+   "kind": "blog",
+   "date": "2026-12-02",
+   "supports": "Access of Cursor (now Grok Build) to OpenAI models",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Infrastructure and sub-processors",
+   "publisher": "Salesforce",
+   "url": "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/legal/misc/salesforce-infrastructure-and-subprocessors.pdf",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "OpenAI as a supplier of AI models",
+   "opened": "2026-12-29"
+  }
+ ],
+ "gaps": [
+  "OpenAI is not on a stock exchange on 2026-12-29 and publishes no accounts. The money figures for 2025 come from leaked papers, and OpenAI declined to comment on them.",
+  "OpenAI publishes no total for electricity, water or emissions. It says that it does not have all these data, because partners run the data centers. We give no estimate.",
+  "The number of parameters, the training data and the training cost of the current GPT models are not published.",
+  "OpenAI planned to install the first Jalapeño chips by the end of 2026. We found no source that says that they are at work.",
+  "Many gigawatt numbers are plans or contracts, not machines in use. The deals overlap, so they must not be added.",
+  "The copyright cases in New York and the appeal of Elon Musk were still open in December 2026, as far as our sources show.",
+  "The number of employees is from March 2026 and has probably grown. The total office area is not published by OpenAI."
+ ]
+}

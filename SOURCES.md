@@ -44,6 +44,7 @@ All data sets were changed for this project: cut to the area, resampled, simplif
 | Places | [© OpenStreetMap contributors, read through qlever.dev on 26 December 2026](https://www.openstreetmap.org/copyright) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
 | Places | [agentschap Digitaal Vlaanderen - Digitaal Hoogtemodel Vlaanderen II, DTM, raster, 1 m, through Mapterhorn](https://www.vlaanderen.be/datavindplaats/catalogus/digitaal-hoogtemodel-vlaanderen-ii-dtm-raster-1-m) | Model license for free reuse |
 | Places | [AHN.nl - Actueel Hoogtebestand Nederland, AHN5 5m, through Mapterhorn](https://www.ahn.nl/dataroom) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Places | [© OpenStreetMap contributors, read through qlever.dev on 29 December 2026](https://www.openstreetmap.org/copyright) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
 | Places | [Department of Land Administration, MOI 2024, 20-meter grid digital terrain model Taiwan, through Mapterhorn. The Open Data is made available to the public under the Open Government Data License, User can make use of it when complying to the condition and obligation of its terms. Open Government Data License: https://data.gov.tw/license](https://data.gov.tw/en/datasets/169807) | [Open Government Data License, version 1.0](https://data.gov.tw/license) |
 | Places | [Direção-Geral do Território - Digital Elevation Models of mainland Portugal, through Mapterhorn](https://cdd.dgterritorio.gov.pt/dgt-fe/catalogos/colecoes?filter=LiDAR+-+Modelos+Digitais+do+Relevo&language=en) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Places | [Norwegian Polar Institute - Terrengmodell Svalbard (S0 Terrengmodell), through Mapterhorn](https://data.npolar.no/dataset/dce53a47-c726-4845-85c3-a65b46fe2fea) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
@@ -93,7 +94,7 @@ These records quote single facts, each with a link to its source. No text or tab
 - Technologies: 981 references, in `data/tech/`.
 - Generations of a technology: 30 references, in `data/generations.json`.
 - How a technology spread: 5 more sources ([United Nations](https://unstats.un.org/sdgs/dataportal), [Google](https://www.google.com/intl/en/ipv6/statistics.html), [HTTP Archive](https://httparchive.org/reports/state-of-the-web), [Stack Overflow](https://survey.stackoverflow.co/), [Cloud Native Computing Foundation](https://www.cncf.io/blog/2020/11/17/cloud-native-survey-2020-containers-in-production-jump-300-from-our-first-survey/)), in `data/adoption.json`.
-- Companies: 2094 references, in `data/companies/`.
+- Companies: 2243 references, in `data/companies/`.
 - Backbones over land: 228 references, in `data/backbones.json`. The lines join the cities that the operators name; no map picture is copied.
 - Network cables, wireless protocols, the radio spectrum, fixes against noise, raw materials, open source projects and displays: 363 references, in `data/signals/`.
 - Famous failures: 51 references, in `data/failures.json`.

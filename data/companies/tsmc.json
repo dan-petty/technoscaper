@@ -1,0 +1,1932 @@
+{
+ "id": "tsmc",
+ "name": "TSMC",
+ "ticker": "TSM",
+ "self": [
+  "TSMC",
+  "TSMC, call transcript on Yahoo Finance",
+  "Winter Simulation Conference, paper by TSMC"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/TSMC",
+ "asOf": "2026-12-29",
+ "hq": {
+  "name": "TSMC head office",
+  "city": "Hsinchu, Taiwan",
+  "lat": 24.7729,
+  "lon": 121.0128,
+  "ref": 0,
+  "note": "8 Li-Hsin Road 6, Hsinchu Science Park. The position comes from OpenStreetMap, way 160110943."
+ },
+ "summary": "TSMC makes chips that other companies design; it is the largest company in this business, with about three quarters of the world market.",
+ "quirk": {
+  "text": "In 1986, Intel and Texas Instruments said no when the founder Morris Chang asked them to join. Only Philips agreed. Today both let TSMC make a part of their chips.",
+  "ref": 4
+ },
+ "figures": {
+  "revenue": {
+   "value": 122420000000,
+   "unit": "USD/year",
+   "period": "2025",
+   "basis": "reported",
+   "ref": 1,
+   "note": "3,809.05 billion New Taiwan dollars. TSMC converts with the average rate of 2025, 31.11 for one US dollar."
+  },
+  "capex": {
+   "value": 40900000000,
+   "unit": "USD/year",
+   "period": "2025",
+   "basis": "reported",
+   "ref": 1,
+   "note": "1,272.41 billion New Taiwan dollars, average rate 31.11. The plan for 2026 is 60 to 64 billion US dollars."
+  },
+  "property-net": {
+   "value": 117687000000,
+   "unit": "USD",
+   "period": "2025-12-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": "3,691.84 billion New Taiwan dollars. TSMC converts with the rate of the last day of 2025, 31.37."
+  },
+  "research-development": {
+   "value": 7921000000,
+   "unit": "USD/year",
+   "period": "2025",
+   "basis": "reported",
+   "ref": 2,
+   "note": "246.43 billion New Taiwan dollars, converted with the average rate of 2025, 31.11, from the management report. TSMC itself prints 7.86 billion with the year-end rate."
+  },
+  "employees": {
+   "value": 90557,
+   "unit": "people",
+   "period": "2025-12-31",
+   "basis": "reported",
+   "ref": 2,
+   "note": "Full-time employees, with the companies that TSMC controls."
+  },
+  "electricity-total": {
+   "value": 28770000,
+   "unit": "MWh/year",
+   "period": "2025",
+   "basis": "reported",
+   "ref": 3,
+   "note": "All sites. TSMC prints the two parts, 5,780 GWh renewable and 22,990 GWh other electricity; this is their sum."
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": null
+ },
+ "components": [
+  {
+   "id": "electricity",
+   "name": "Electricity",
+   "layer": "energy",
+   "what": "Power for machines, clean air and cooling in all plants. A chip plant runs day and night.",
+   "how": "S&P Global says that TSMC used about 8% of the electricity of Taiwan in 2023. It could be almost 24% in 2030.",
+   "icon": "transformer",
+   "size": {
+    "value": 28770000,
+    "unit": "MWh/year",
+    "measure": "Electricity, all sites (5,780 renewable + 22,990 other GWh)",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 30990000,
+     "unit": "MWh/year",
+     "measure": "All energy, with natural gas and diesel",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 8,
+     "unit": "%",
+     "measure": "Share of the electricity of Taiwan, by S&P Global",
+     "asOf": "2023",
+     "basis": "reported",
+     "ref": 5
+    },
+    {
+     "value": 1880,
+     "unit": "MW",
+     "measure": "Largest power in a contract for Arizona, not yet approved",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 6
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "renewables",
+     "why": "gets a fifth from"
+    },
+    {
+     "to": "gigafabs",
+     "why": "runs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "renewables",
+   "name": "Renewable power contracts",
+   "layer": "energy",
+   "what": "Long contracts for wind, solar, water and biomass power. TSMC signed for 7.3 GW until the end of 2025.",
+   "how": "Plants outside Taiwan reach 100% with purchases and certificates. In Taiwan it was only 11.5%, because there is not enough green power to buy yet.",
+   "check": {
+    "kind": "claim",
+    "text": "TSMC counts its own power, purchases and certificates as renewable. We know of no independent check of the 20.1%."
+   },
+   "icon": "solar",
+   "size": {
+    "value": 20.1,
+    "unit": "%",
+    "measure": "Renewable share of all electricity",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 5780000,
+     "unit": "MWh/year",
+     "measure": "Renewable electricity used",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 11.5,
+     "unit": "%",
+     "measure": "Renewable share in Taiwan",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 60,
+     "unit": "%",
+     "measure": "Goal for 2030",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "wind-farms",
+     "why": "buys from"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    7
+   ]
+  },
+  {
+   "id": "wind-farms",
+   "name": "Offshore wind farms",
+   "layer": "energy",
+   "what": "Two wind farms in the sea near Changhua, built by Ørsted. TSMC signed in 2020 to buy the power for 20 years at a fixed price.",
+   "how": "TSMC got its first power from the sea in September 2025. It says that no other private company in Taiwan did this before.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Switchgear Magazine also reports the fixed 20-year contract between Ørsted and TSMC.",
+    "ref": 8
+   },
+   "icon": "generator",
+   "size": {
+    "value": 920,
+    "unit": "MW",
+    "measure": "Power of the farms Greater Changhua 2b and 4",
+    "asOf": "2026-09",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Changhua, Taiwan",
+     "lat": 24.08,
+     "lon": 120.54,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "renewables",
+     "why": "are the best-known part of"
+    }
+   ],
+   "status": null,
+   "refs": [
+    8,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "water",
+   "name": "Water and reuse",
+   "layer": "energy",
+   "what": "A plant washes wafers with very pure water many times. TSMC used 108.9 million cubic meters of tap water in Taiwan in 2025.",
+   "how": "The plants clean water and use it again. City wastewater, cleaned in special plants, replaced 18% of the fresh water in Taiwan.",
+   "check": {
+    "kind": "confirmed",
+    "text": "For the first plant in Arizona, a local tracker lists about 4.75 million gallons a day and 65% reuse, both figures from TSMC.",
+    "ref": 6
+   },
+   "icon": "tank",
+   "size": {
+    "value": 318.94,
+    "unit": "million cubic meters/year",
+    "measure": "Water used again inside the plants",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 108.9,
+     "unit": "million cubic meters/year",
+     "measure": "Tap water, plants in Taiwan",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 18.2,
+     "unit": "million cubic meters/year",
+     "measure": "Tap water, other plants",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 86.2,
+     "unit": "%",
+     "measure": "Average share of process water that is recycled",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    },
+    {
+     "value": 153.3,
+     "unit": "liters",
+     "measure": "Water for each layer on a 12-inch wafer",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "gigafabs",
+     "why": "cools and cleans"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    6,
+    9
+   ]
+  },
+  {
+   "id": "amhs",
+   "name": "Transport system for wafers",
+   "layer": "network",
+   "what": "Small vehicles hang from tracks under the ceiling and carry closed boxes of wafers from machine to machine. The system is called AMHS.",
+   "how": "Bridges connect the halls of one large plant, and lifts connect the floors. TSMC tests the tracks in a computer model before it builds them.",
+   "icon": "robot",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "gigafabs",
+     "why": "moves wafers in"
+    },
+    {
+     "to": "dispatching",
+     "why": "gets orders from"
+    }
+   ],
+   "status": null,
+   "refs": [
+    10,
+    7
+   ]
+  },
+  {
+   "id": "customer-portal",
+   "name": "eFoundry and TSMC-Online",
+   "layer": "network",
+   "what": "Websites where customers send designs, follow their wafers and read test results.",
+   "how": "A second channel connects the computers of customer and plant directly. The status of a wafer lot is updated three times a day.",
+   "icon": "browser",
+   "size": {
+    "value": 1062,
+    "unit": "types",
+    "measure": "Wafer processes offered on the portal",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 191,
+     "unit": "types",
+     "measure": "Advanced packaging processes offered",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "foundry",
+     "why": "opens"
+    }
+   ],
+   "status": null,
+   "refs": [
+    11,
+    3
+   ]
+  },
+  {
+   "id": "suppliers",
+   "name": "Suppliers of machines and gases",
+   "layer": "network",
+   "what": "Companies that sell machines, silicon wafers, gases and chemicals. Many have moved close to the plants of TSMC.",
+   "how": "Some machines and materials come from only a few makers. ASML, Applied Materials, Lam Research, KLA and Tokyo Electron got awards in 2026.",
+   "icon": "truck",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "euv",
+     "why": "bring"
+    },
+    {
+     "to": "trade-secrets",
+     "why": "were part of a court case about"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12,
+    7,
+    2
+   ]
+  },
+  {
+   "id": "gigafabs",
+   "name": "Four Gigafabs in Taiwan",
+   "layer": "sites",
+   "what": "The largest plants: Fab 12, 14, 15 and 18. They make most of the wafers of the company.",
+   "how": "Several halls work as one plant, so machines can share the load. All TSMC plants together can make more than 17 million wafers a year.",
+   "icon": "factory",
+   "size": {
+    "value": 13000000,
+    "unit": "wafers/year",
+    "measure": "Capacity of the four plants, more than, 12-inch wafers",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 17000000,
+     "unit": "wafers/year",
+     "measure": "Capacity of all plants, more than, 12-inch wafers",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 4476000,
+     "unit": "wafers",
+     "measure": "Wafers shipped in three months",
+     "asOf": "2026-09-30, third quarter",
+     "basis": "reported",
+     "ref": 13
+    }
+   ],
+   "places": [
+    {
+     "name": "Hsinchu, Taiwan",
+     "lat": 24.81,
+     "lon": 120.97,
+     "kind": "factory"
+    },
+    {
+     "name": "Taichung, Taiwan",
+     "lat": 24.16,
+     "lon": 120.65,
+     "kind": "factory"
+    },
+    {
+     "name": "Tainan, Taiwan",
+     "lat": 22.99,
+     "lon": 120.18,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "n3",
+     "why": "make"
+    },
+    {
+     "to": "n5-n7",
+     "why": "make"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    2,
+    13
+   ]
+  },
+  {
+   "id": "n2-fabs",
+   "name": "New 2 nm plants",
+   "layer": "sites",
+   "what": "Fab 20 in Hsinchu and Fab 22 in Kaohsiung. Both began commercial production in 2025.",
+   "how": "TSMC wants to more than double the yearly N2 output in 2027. It builds 13 advanced plants in Taiwan over the next years, some for packaging.",
+   "icon": "factory",
+   "size": {
+    "value": 2,
+    "unit": "plants",
+    "measure": "Plants that make 2 nm chips",
+    "asOf": "2026-02-28",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 13,
+     "unit": "plants",
+     "measure": "Plants to build in Taiwan in the next years",
+     "asOf": "2026-10",
+     "basis": "reported",
+     "ref": 14
+    }
+   ],
+   "places": [
+    {
+     "name": "Hsinchu, Taiwan",
+     "lat": 24.81,
+     "lon": 120.97,
+     "kind": "factory"
+    },
+    {
+     "name": "Kaohsiung, Taiwan",
+     "lat": 22.62,
+     "lon": 120.31,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "n2",
+     "why": "make"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    14
+   ]
+  },
+  {
+   "id": "packaging-plants",
+   "name": "Packaging plants",
+   "layer": "sites",
+   "what": "Seven plants that join and test finished chips. New ones grow in Chiayi and Tainan.",
+   "how": "TSMC cannot meet all demand. It gives some steps to outside companies such as ASE, Amkor and SPIL.",
+   "icon": "factory",
+   "size": {
+    "value": 7,
+    "unit": "plants",
+    "measure": "Advanced packaging and test plants",
+    "asOf": "2026-02-28",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Hsinchu, Taiwan",
+     "lat": 24.81,
+     "lon": 120.97,
+     "kind": "factory"
+    },
+    {
+     "name": "Chiayi, Taiwan",
+     "lat": 23.46,
+     "lon": 120.29,
+     "kind": "factory"
+    },
+    {
+     "name": "Tainan, Taiwan",
+     "lat": 22.99,
+     "lon": 120.18,
+     "kind": "factory"
+    },
+    {
+     "name": "Taoyuan, Taiwan",
+     "lat": 24.99,
+     "lon": 121.3,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "cowos",
+     "why": "make"
+    },
+    {
+     "to": "soic",
+     "why": "make"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    7,
+    15
+   ]
+  },
+  {
+   "id": "arizona",
+   "name": "Plants in Arizona",
+   "layer": "sites",
+   "what": "The largest US site, in Phoenix. The first plant has made 4 nm chips since the end of 2024; the second follows in 2027 with 3 nm.",
+   "how": "Work on a fifth plant began in December 2026. TSMC can get up to 6.6 billion dollars from the US government. Most finished wafers still go to Taiwan for packaging.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Apple says that this site makes more than 100 million chips for its products in 2026.",
+    "ref": 16
+   },
+   "icon": "factory",
+   "size": {
+    "value": 265000000000,
+    "unit": "USD",
+    "measure": "Planned investment, not yet spent",
+    "asOf": "2026-07",
+    "basis": "reported",
+    "ref": 9
+   },
+   "more": [
+    {
+     "value": 4775885,
+     "unit": "square meters",
+     "measure": "Land, before a purchase in 2026",
+     "asOf": "2026-02-28",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 3500,
+     "unit": "people",
+     "measure": "Employees, more than",
+     "asOf": "2026",
+     "basis": "reported",
+     "ref": 9
+    }
+   ],
+   "places": [
+    {
+     "name": "Phoenix, Arizona",
+     "lat": 33.45,
+     "lon": -112.07,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "n5-n7",
+     "why": "makes"
+    }
+   ],
+   "status": null,
+   "refs": [
+    9,
+    14,
+    2,
+    6,
+    16
+   ]
+  },
+  {
+   "id": "texas",
+   "name": "Plan for a plant in Texas",
+   "layer": "sites",
+   "what": "A plant for 2 nm wafers in Brazos County. TSMC announced it on December 17, 2026.",
+   "how": "TSMC has started to buy land and order machines. It gave no date for the first chips.",
+   "icon": "factory",
+   "size": {
+    "value": 22600000000,
+    "unit": "USD",
+    "measure": "Expected cost",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 17
+   },
+   "more": [
+    {
+     "value": 2000,
+     "unit": "people",
+     "measure": "Planned jobs, more than",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 17
+    }
+   ],
+   "places": [
+    {
+     "name": "Brazos County, Texas",
+     "lat": 30.7,
+     "lon": -96.35,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "n2",
+     "why": "will make"
+    }
+   ],
+   "status": null,
+   "refs": [
+    17
+   ]
+  },
+  {
+   "id": "kumamoto",
+   "name": "Plant in Japan",
+   "layer": "sites",
+   "what": "A joint company, JASM, with Sony, Denso and Toyota. It has made chips for cameras and cars since December 2024.",
+   "how": "TSMC owns about 73%. A second plant is under construction. The plan changed from older processes to 3 nm, with a start in 2028.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Wikipedia, with a report of the newspaper Nikkei, also gives December 2024 as the start.",
+    "ref": 18
+   },
+   "icon": "factory",
+   "size": {
+    "value": 55000,
+    "unit": "wafers/month",
+    "measure": "Output of the first plant, 12-inch wafers",
+    "asOf": "2024-12",
+    "basis": "reported",
+    "ref": 18
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Kumamoto, Japan",
+     "lat": 32.79,
+     "lon": 130.74,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "mature",
+     "why": "makes"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    18,
+    14
+   ]
+  },
+  {
+   "id": "dresden",
+   "name": "Plant in Germany",
+   "layer": "sites",
+   "what": "A joint company, ESMC, with Bosch, Infineon and NXP. The plant in Dresden will make chips for cars and industry.",
+   "how": "TSMC owns 70%. The main structure was ready in September 2026, and the first machines come in the second half of 2027.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Asia Daily reports that the work is on time and that production should start at the end of 2027.",
+    "ref": 19
+   },
+   "icon": "factory",
+   "size": {
+    "value": 40000,
+    "unit": "wafers/month",
+    "measure": "Planned output, 12-inch wafers",
+    "asOf": "2026-11",
+    "basis": "reported",
+    "ref": 19
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Dresden, Germany",
+     "lat": 51.05,
+     "lon": 13.74,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "mature",
+     "why": "will make"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    19
+   ]
+  },
+  {
+   "id": "china",
+   "name": "Plants in China and export rules",
+   "layer": "sites",
+   "what": "Plants in Shanghai and Nanjing for older processes. US rules limit what TSMC may sell to Chinese customers.",
+   "how": "TSMC made chips for the Chinese company Sophgo, and one was found in a Huawei AI processor. The USA began an investigation. TSMC says that it has not supplied Huawei since September 2020 and that it cooperates.",
+   "icon": "factory",
+   "size": {
+    "value": 2,
+    "unit": "plants",
+    "measure": "Wafer plants in China",
+    "asOf": "2026-02-28",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 3000000,
+     "unit": "chips",
+     "measure": "Chips of this design, estimate of a RAND researcher, nearly",
+     "asOf": "2025-04",
+     "basis": "estimate",
+     "ref": 20
+    }
+   ],
+   "places": [
+    {
+     "name": "Nanjing, China",
+     "lat": 32.04,
+     "lon": 118.78,
+     "kind": "factory"
+    },
+    {
+     "name": "Shanghai, China",
+     "lat": 31.23,
+     "lon": 121.47,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "mature",
+     "why": "make"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    20
+   ]
+  },
+  {
+   "id": "euv",
+   "name": "EUV machines",
+   "layer": "hardware",
+   "what": "Machines from ASML that print the finest lines on a wafer with extreme ultraviolet light.",
+   "how": "TSMC began with them in 2019. It plans to use the next type, High-NA, only in 2030.",
+   "check": {
+    "kind": "claim",
+    "text": "The 56% comes from data of TSMC and is old. We found no newer number from TSMC or ASML."
+   },
+   "icon": "laser",
+   "size": {
+    "value": 56,
+    "unit": "%",
+    "measure": "Share of all EUV machines in the world",
+    "asOf": "2023",
+    "basis": "reported",
+    "ref": 21
+   },
+   "more": [
+    {
+     "value": 44,
+     "unit": "%",
+     "measure": "Cut in peak power with a new saving program",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "masks",
+     "why": "print from"
+    },
+    {
+     "to": "n2",
+     "why": "print"
+    },
+    {
+     "to": "n3",
+     "why": "print"
+    }
+   ],
+   "status": null,
+   "refs": [
+    21,
+    14,
+    3
+   ]
+  },
+  {
+   "id": "masks",
+   "name": "Masks",
+   "layer": "hardware",
+   "what": "Plates with the pattern of one chip layer. Light copies the pattern onto the wafer. TSMC makes masks itself.",
+   "how": "For EUV it developed its own thin covers, which keep dust off the pattern. In a shared test run, called CyberShuttle, several customers use one set of masks and split the cost.",
+   "check": {
+    "kind": "claim",
+    "text": "TSMC calls itself the largest mask maker in the world. It gives no number, and we found no independent count."
+   },
+   "icon": "shield",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "euv",
+     "why": "go into"
+    }
+   ],
+   "status": null,
+   "refs": [
+    22,
+    21,
+    7,
+    2
+   ]
+  },
+  {
+   "id": "gpu-tools",
+   "name": "Computers that prepare masks",
+   "layer": "hardware",
+   "what": "NVIDIA graphics chips that calculate mask patterns, plan the work and look for defects.",
+   "how": "Light bends at tiny edges, so a computer must change the pattern first. The program for this is cuLitho.",
+   "check": {
+    "kind": "claim",
+    "text": "NVIDIA gives the gain of 20 to 50% itself. We know of no independent test."
+   },
+   "icon": "server",
+   "size": {
+    "value": 20,
+    "unit": "%",
+    "measure": "Smallest gain in cost or time against normal processors, by NVIDIA",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 23
+   },
+   "more": [
+    {
+     "value": 50,
+     "unit": "%",
+     "measure": "Largest gain in cost or time",
+     "asOf": "2026-06",
+     "basis": "reported",
+     "ref": 23
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "masks",
+     "why": "calculate"
+    },
+    {
+     "to": "dispatching",
+     "why": "help"
+    }
+   ],
+   "status": null,
+   "refs": [
+    23
+   ]
+  },
+  {
+   "id": "oip",
+   "name": "Open Innovation Platform",
+   "layer": "platform",
+   "what": "A group of partner companies that offer design programs, ready chip parts and design help for the processes of TSMC.",
+   "how": "TSMC tests the programs and parts before customers use them. Customers can also design on rented cloud computers of Amazon, Google or Microsoft.",
+   "icon": "globe",
+   "size": {
+    "value": 37,
+    "unit": "partners",
+    "measure": "Partners for ready chip parts",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 13,
+     "unit": "partners",
+     "measure": "Partners for design programs",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 7
+    },
+    {
+     "value": 29,
+     "unit": "partners",
+     "measure": "Design centers",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 7
+    },
+    {
+     "value": 7,
+     "unit": "partners",
+     "measure": "Cloud partners",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 7
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "design-kits",
+     "why": "shares"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    24
+   ]
+  },
+  {
+   "id": "dispatching",
+   "name": "Automatic planning of the work",
+   "layer": "platform",
+   "what": "Software that decides which wafers go to which machine next. It uses artificial intelligence.",
+   "how": "Other programs study hundreds of thousands of values from the machines. They find small changes before they spoil wafers.",
+   "icon": "function",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "amhs",
+     "why": "sends orders to"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    23,
+    3
+   ]
+  },
+  {
+   "id": "design-kits",
+   "name": "Design kits and chip parts",
+   "layer": "data",
+   "what": "Files that describe what each process can do, plus a library of ready parts for chips.",
+   "how": "Designers load the files into their programs. The programs then check that the plant can make the chip.",
+   "icon": "database",
+   "size": {
+    "value": 93000,
+    "unit": "parts",
+    "measure": "Ready parts and libraries, about",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 58000,
+     "unit": "files",
+     "measure": "Technology files, more than",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 7
+    },
+    {
+     "value": 4000,
+     "unit": "kits",
+     "measure": "Design kits, about",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 7
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "foundry",
+     "why": "prepare designs for"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7
+   ]
+  },
+  {
+   "id": "trade-secrets",
+   "name": "Trade secrets and patents",
+   "layer": "data",
+   "what": "Recipes and know-how that TSMC does not publish. Staff register them in an internal system.",
+   "how": "In April 2026 a court in Taiwan gave prison terms to four people who had worked at TSMC because 2 nm secrets went to the supplier Tokyo Electron. Its Taiwan unit was fined 150 million New Taiwan dollars.",
+   "check": {
+    "kind": "confirmed",
+    "text": "The Taipei Times reports the ruling, with prison terms of 2 to 10 years. The ruling could be appealed.",
+    "ref": 25
+   },
+   "icon": "lock",
+   "size": {
+    "value": 154596,
+    "unit": "secrets",
+    "measure": "Trade secrets registered in one year",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [
+    {
+     "value": 9722,
+     "unit": "patents",
+     "measure": "Patent applications in one year",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "n2",
+     "why": "protect"
+    }
+   ],
+   "status": null,
+   "refs": [
+    3,
+    25
+   ]
+  },
+  {
+   "id": "foundry",
+   "name": "Chips made for others",
+   "layer": "product",
+   "what": "TSMC makes chips that other companies design. It sells no chips under its own name.",
+   "how": "The company promised in 1987 not to compete with its customers. The ten largest customers paid 78% of the revenue in 2025.",
+   "check": {
+    "kind": "differs",
+    "text": "TSMC says 40% for 2025, of a wider market with packaging, tests and masks. TrendForce counts only contract wafers: 74% in the third quarter of 2026.",
+    "ref": 26
+   },
+   "icon": "wafer",
+   "size": {
+    "value": 12682,
+    "unit": "products",
+    "measure": "Different products",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 534,
+     "unit": "customers",
+     "measure": "Customers",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 7
+    },
+    {
+     "value": 19,
+     "unit": "%",
+     "measure": "Share of the largest customer in the revenue",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 17,
+     "unit": "%",
+     "measure": "Share of the second largest customer",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 74,
+     "unit": "%",
+     "measure": "Market share by TrendForce",
+     "asOf": "2026-09-30, third quarter",
+     "basis": "reported",
+     "ref": 26
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "oip",
+     "why": "gets designs through"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    2,
+    26
+   ]
+  },
+  {
+   "id": "n2",
+   "name": "N2, the 2 nm process",
+   "layer": "product",
+   "what": "The newest process in mass production, since the end of 2025. The name is a label, not the size of a part.",
+   "how": "It uses a new switch shape: thin sheets with the control part all around them. This wastes less power.",
+   "icon": "chip",
+   "size": {
+    "value": 8,
+    "unit": "%",
+    "measure": "Share of the wafer revenue",
+    "asOf": "2026-09-30, third quarter",
+    "basis": "reported",
+    "ref": 13
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "foundry",
+     "why": "is sold as"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    13,
+    14
+   ]
+  },
+  {
+   "id": "n3",
+   "name": "N3, the 3 nm process",
+   "layer": "product",
+   "what": "The process with the largest share of the wafer revenue. It is for phones and AI chips.",
+   "how": "Demand is higher than the output, so TSMC adds three plants for it. It also changes 5 nm machines to 3 nm.",
+   "icon": "chip",
+   "size": {
+    "value": 33,
+    "unit": "%",
+    "measure": "Share of the wafer revenue",
+    "asOf": "2026-09-30, third quarter",
+    "basis": "reported",
+    "ref": 13
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "foundry",
+     "why": "is sold as"
+    }
+   ],
+   "status": null,
+   "refs": [
+    13,
+    14,
+    7
+   ]
+  },
+  {
+   "id": "n5-n7",
+   "name": "N5, N4 and N7 processes",
+   "layer": "product",
+   "what": "Older but still advanced processes for phones, computers, networks and cars.",
+   "how": "N4 is a better version of N5. TSMC calls everything from 7 nm down advanced; this is 79% of the wafer revenue.",
+   "icon": "chip",
+   "size": {
+    "value": 28,
+    "unit": "%",
+    "measure": "Share of 5 nm in the wafer revenue",
+    "asOf": "2026-09-30, third quarter",
+    "basis": "reported",
+    "ref": 13
+   },
+   "more": [
+    {
+     "value": 10,
+     "unit": "%",
+     "measure": "Share of 7 nm in the wafer revenue",
+     "asOf": "2026-09-30, third quarter",
+     "basis": "reported",
+     "ref": 13
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "foundry",
+     "why": "are sold as"
+    }
+   ],
+   "status": null,
+   "refs": [
+    13,
+    7
+   ]
+  },
+  {
+   "id": "a16",
+   "name": "A16 and A14, the next processes",
+   "layer": "product",
+   "what": "A16 brings the power in from the back of the chip. A14 is the next full step after N2, planned for 2028.",
+   "how": "Power lines on the back leave more space for signals on the front. This helps large AI chips.",
+   "check": {
+    "kind": "differs",
+    "text": "The annual report planned mass production of A16 for the second half of 2026. TrendForce reported in April 2026 that it moved to 2027.",
+    "ref": 27
+   },
+   "icon": "chip",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "n2",
+     "why": "builds on"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    27,
+    14
+   ]
+  },
+  {
+   "id": "mature",
+   "name": "Older and special processes",
+   "layer": "product",
+   "what": "Processes of 16 nm and larger, for sensors, radio, car chips and power control.",
+   "how": "These chips need special features more than small size. They bring about a fifth of the wafer revenue.",
+   "icon": "chip",
+   "size": {
+    "value": 6,
+    "unit": "%",
+    "measure": "Share of 28 nm in the wafer revenue",
+    "asOf": "2026-09-30, third quarter",
+    "basis": "reported",
+    "ref": 13
+   },
+   "more": [
+    {
+     "value": 6,
+     "unit": "%",
+     "measure": "Share of 16 and 20 nm in the wafer revenue",
+     "asOf": "2026-09-30, third quarter",
+     "basis": "reported",
+     "ref": 13
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "foundry",
+     "why": "are sold as"
+    }
+   ],
+   "status": null,
+   "refs": [
+    13,
+    7
+   ]
+  },
+  {
+   "id": "cowos",
+   "name": "CoWoS packages",
+   "layer": "product",
+   "what": "A way to put several chips and fast memory side by side on one base. Most large AI chips need it.",
+   "how": "The parts sit close together, so data moves fast. TSMC does not publish the output; the press expects 130,000 to 140,000 wafers a month at the end of 2026.",
+   "check": {
+    "kind": "claim",
+    "text": "The head of TSMC says that nobody else makes packages this large with good results. This is his own statement."
+   },
+   "icon": "pallet",
+   "size": {
+    "value": 130000,
+    "unit": "wafers/month",
+    "measure": "Expected output, press estimate",
+    "asOf": "End of 2026",
+    "basis": "estimate",
+    "ref": 15
+   },
+   "more": [
+    {
+     "value": 70000,
+     "unit": "wafers/month",
+     "measure": "Output, press estimate",
+     "asOf": "2025",
+     "basis": "estimate",
+     "ref": 15
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "soic",
+     "why": "can hold"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    15,
+    14
+   ]
+  },
+  {
+   "id": "soic",
+   "name": "SoIC and InFO packages",
+   "layer": "product",
+   "what": "SoIC puts one chip on top of another. InFO is a thin package that holds a phone processor and its memory.",
+   "how": "Short paths between the layers save power. TSMC began to stack 3 nm chips in mass production in 2025.",
+   "icon": "pallet",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "foundry",
+     "why": "is an extra service for"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "apple",
+   "kind": "buys",
+   "what": "Chips that Apple designs, over 100 million of them from Arizona",
+   "asOf": "2026",
+   "ref": 16
+  },
+  {
+   "to": "nvidia",
+   "kind": "buys",
+   "what": "Chips that NVIDIA designs; TSMC is its main supplier",
+   "asOf": "2026",
+   "ref": 4
+  },
+  {
+   "to": "nvidia",
+   "kind": "supplies",
+   "what": "Graphics chips and software for masks, planning and inspection",
+   "asOf": "2026-06",
+   "ref": 23
+  },
+  {
+   "to": "amd",
+   "kind": "buys",
+   "what": "Chips that AMD designs, such as Ryzen processors",
+   "asOf": "2026",
+   "ref": 4
+  },
+  {
+   "to": "broadcom",
+   "kind": "buys",
+   "what": "Chips; TSMC is its main supplier",
+   "asOf": "2026",
+   "ref": 4
+  },
+  {
+   "to": "qualcomm",
+   "kind": "buys",
+   "what": "Chips that Qualcomm designs; TSMC is its main supplier",
+   "asOf": "2026",
+   "ref": 4
+  },
+  {
+   "to": "intel",
+   "kind": "buys",
+   "what": "Parts for some of its processors; also a rival",
+   "asOf": "2026",
+   "ref": 4
+  },
+  {
+   "to": "microsoft",
+   "kind": "buys",
+   "what": "Maia 200 AI chip, made in 3 nm",
+   "asOf": "2026-01",
+   "ref": 28
+  },
+  {
+   "to": "microsoft",
+   "kind": "builds-with",
+   "what": "Azure computers for chip design in the cloud",
+   "asOf": "2026",
+   "ref": 24
+  },
+  {
+   "to": "amazon",
+   "kind": "builds-with",
+   "what": "Cloud computers for chip design",
+   "asOf": "2026",
+   "ref": 24
+  },
+  {
+   "to": "alphabet",
+   "kind": "builds-with",
+   "what": "Google Cloud computers for chip design",
+   "asOf": "2026",
+   "ref": 24
+  },
+  {
+   "to": "arm",
+   "kind": "buys",
+   "what": "AGI CPU, made in 3 nm",
+   "asOf": "2026-03",
+   "ref": 29
+  },
+  {
+   "to": "marvell",
+   "kind": "buys",
+   "what": "Chips that Marvell designs",
+   "asOf": "2026",
+   "ref": 4
+  },
+  {
+   "to": "ti",
+   "kind": "buys",
+   "what": "A part of its chips",
+   "asOf": "2026",
+   "ref": 4
+  },
+  {
+   "to": "fortinet",
+   "kind": "buys",
+   "what": "Fortinet chips, through contract manufacturers",
+   "asOf": "2025-12-31",
+   "ref": 30
+  },
+  {
+   "to": "micron",
+   "kind": "buys",
+   "what": "Base chips for the next fast memory, planned for 2027",
+   "asOf": "2026-09",
+   "ref": 31
+  },
+  {
+   "to": "samsung",
+   "kind": "buys",
+   "what": "Some base chips for special memory; press report",
+   "asOf": "2026-09",
+   "ref": 31
+  },
+  {
+   "to": "openai",
+   "kind": "buys",
+   "what": "Planned AI chip in 3 nm; press report, not confirmed",
+   "asOf": "2026-01",
+   "ref": 32
+  },
+  {
+   "to": "asml",
+   "kind": "supplies",
+   "what": "Machines that print patterns with light, supplier award",
+   "asOf": "2026-11",
+   "ref": 12
+  },
+  {
+   "to": "applied",
+   "kind": "supplies",
+   "what": "Machines and production support, supplier award",
+   "asOf": "2026-11",
+   "ref": 12
+  },
+  {
+   "to": "lam",
+   "kind": "supplies",
+   "what": "Machines and support, supplier award",
+   "asOf": "2026-11",
+   "ref": 12
+  },
+  {
+   "to": "kla",
+   "kind": "supplies",
+   "what": "Inspection machines; about 19% of KLA revenue",
+   "asOf": "FY2026",
+   "ref": 33
+  },
+  {
+   "to": "linde",
+   "kind": "supplies",
+   "what": "Gases, with new projects in the USA",
+   "asOf": "2026-10",
+   "ref": 34
+  },
+  {
+   "to": "Tokyo Electron",
+   "kind": "supplies",
+   "what": "Machines; its Taiwan unit was fined for stolen secrets",
+   "asOf": "2026-11",
+   "ref": 12
+  },
+  {
+   "to": "SK hynix",
+   "kind": "buys",
+   "what": "Base chips for its HBM4 memory; press report",
+   "asOf": "2026-09",
+   "ref": 31
+  },
+  {
+   "to": "Orsted",
+   "kind": "supplies",
+   "what": "Power of two wind farms in the sea for 20 years",
+   "asOf": "2026-09",
+   "ref": 8
+  },
+  {
+   "to": "Sony",
+   "kind": "builds-with",
+   "what": "Joint plant in Kumamoto, Japan",
+   "asOf": "2026-02-28",
+   "ref": 2
+  },
+  {
+   "to": "Bosch",
+   "kind": "builds-with",
+   "what": "Joint plant in Dresden, Germany",
+   "asOf": "2026-02-28",
+   "ref": 2
+  },
+  {
+   "to": "Amkor",
+   "kind": "builds-with",
+   "what": "Packaging, also for chips from Arizona",
+   "asOf": "2026-06",
+   "ref": 6
+  }
+ ],
+ "refs": [
+  {
+   "title": "TSMC head office and Fab 12A, way 160110943",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/160110943",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the head office",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Management report, fourth quarter 2025",
+   "publisher": "TSMC",
+   "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-01/00fe50f72b38d74e6b9b066398f020f337cd4e9d/4Q25%20Management%20Report.pdf",
+   "kind": "report",
+   "date": "2026-01-15",
+   "supports": "Revenue and capital spending of 2025 in US dollars, average exchange rate of 2025",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Form 20-F, fiscal year 2025",
+   "publisher": "TSMC",
+   "url": "https://investor.tsmc.com/sites/ir/sec-filings/2025_20F%20Report.pdf",
+   "kind": "filing",
+   "date": "2026",
+   "supports": "Property, research cost, employees, table of plants, customers, joint ventures, land",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "2025 Sustainability Report",
+   "publisher": "TSMC",
+   "url": "https://esg.tsmc.com/file/public/2025-TSMC-Sustainability-Report-e.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Electricity, renewable power, water, trade secrets, energy saving of machines",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "TSMC",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/TSMC",
+   "kind": "encyclopedia",
+   "date": "2026",
+   "supports": "History, customers, Philips, Intel and Texas Instruments in 1986",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "TSMC could account for 24% of Taiwan's electricity consumption by 2030",
+   "publisher": "Data Center Dynamics",
+   "url": "https://www.datacenterdynamics.com/en/news/tsmc-could-account-for-24-of-taiwans-electricity-consumption-by-2030/",
+   "kind": "press",
+   "date": "2024-10",
+   "supports": "S&P Global on the share of TSMC in the electricity of Taiwan",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "TSMC Arizona: Phoenix site, jobs and facts",
+   "publisher": "Arizona AI",
+   "url": "https://arizonaai.com/companies/tsmc",
+   "kind": "docs",
+   "date": "2026-12-16",
+   "supports": "Power contract, water, land, lawsuits and suppliers in Arizona",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "2025 Annual Report",
+   "publisher": "TSMC",
+   "url": "https://investor.tsmc.com/sites/ir/annual-report/2025/2025%20TSMC%20Annual%20Report.E.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Business model, processes, packaging, capacity, customers, partners of the Open Innovation Platform",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Construction of Greater Changhua 2b and 4 completed",
+   "publisher": "Switchgear Magazine",
+   "url": "https://switchgear-magazine.com/news/business/orsted-completes-construction-of-greater-changhua-2b-and-4/",
+   "kind": "press",
+   "date": "2026-09",
+   "supports": "Wind farms and the 20-year contract with TSMC",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "TSMC Arizona",
+   "publisher": "TSMC",
+   "url": "https://www.tsmc.com/static/abouttsmcaz/index.htm",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Plan and status of the plants in Phoenix",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Automated material handling design for a TSMC Gigafab, paper 338",
+   "publisher": "Winter Simulation Conference, paper by TSMC",
+   "url": "https://informs-sim.org/wsc13papers/includes/files/338.pdf",
+   "kind": "paper",
+   "date": "2013",
+   "supports": "Tracks, vehicles and storage of the transport system",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "eFoundry",
+   "publisher": "TSMC",
+   "url": "https://www.tsmc.com/english/dedicatedFoundry/services/eFoundry",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Online services for customers",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "2026 TSMC Excellent Performance Awards",
+   "publisher": "TSMC",
+   "url": "https://pr.tsmc.com/english/news/3355",
+   "kind": "press",
+   "date": "2026-11",
+   "supports": "Suppliers that got an award",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Management report, third quarter 2026",
+   "publisher": "TSMC",
+   "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/f83780000ddc0c3b48e57a87eab6814c4ab35058/3Q26%20ManagementReport.pdf",
+   "kind": "report",
+   "date": "2026-10-15",
+   "supports": "Share of each process in the wafer revenue, wafers shipped, markets",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "TSMC Q3 2026 earnings call transcript",
+   "publisher": "TSMC, call transcript on Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/tsmc-tsm-q3-2026-earnings-155842357.html",
+   "kind": "report",
+   "date": "2026-10-15",
+   "supports": "Spending plan of 2026, new plants, schedule of N3 and A14, High-NA EUV, package size",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "TSMC reportedly expands outsourcing of a key CoWoS step",
+   "publisher": "TrendForce",
+   "url": "https://www.trendforce.com/news/2026/08/05/news-tsmc-reportedly-expands-outsourcing-of-key-cowos-front-end-step-to-osats-amid-rising-nvidia-asic-demand/",
+   "kind": "press",
+   "date": "2026-08-05",
+   "supports": "Press estimates of CoWoS output, outside packaging companies",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "American Manufacturing Program partners for the latest iPhone lineup",
+   "publisher": "Apple",
+   "url": "https://www.apple.com/newsroom/2026/10/apple-announces-american-manufacturing-program-partners-for-latest-iphone-lineup/",
+   "kind": "press",
+   "date": "2026-10",
+   "supports": "Chips for Apple from Arizona",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "TSMC announces plan to build and operate an advanced semiconductor fab in Texas",
+   "publisher": "TSMC",
+   "url": "https://pr.tsmc.com/english/news/3364",
+   "kind": "press",
+   "date": "2026-12-17",
+   "supports": "Plan for a plant in Brazos County",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Japan Advanced Semiconductor Manufacturing",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Japan_Advanced_Semiconductor_Manufacturing",
+   "kind": "encyclopedia",
+   "date": "2026-12",
+   "supports": "Start, output and plans of the plant in Kumamoto",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Dresden fab of ESMC stays on track for 2027 production",
+   "publisher": "Asia Daily",
+   "url": "https://asiadaily.org/news/20812/",
+   "kind": "press",
+   "date": "2026-11-27",
+   "supports": "Progress, partners and planned output in Dresden",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "TSMC could face $1 billion or more fine from US probe",
+   "publisher": "Reuters, on Yahoo Finance",
+   "url": "https://finance.yahoo.com/news/exclusive-tsmc-could-face-1-155046294.html",
+   "kind": "press",
+   "date": "2025-04",
+   "supports": "Chips for Sophgo that reached Huawei, and the answer of TSMC",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "TSMC outlines path to EUV success (copy of an AnandTech article)",
+   "publisher": "AKEX Solutions",
+   "url": "https://akex.ca/tech/tsmc-outlines-path-to-euv-success-more-tools-more-wafers-best-pellicles-in-industry/",
+   "kind": "blog",
+   "date": "2024-05",
+   "supports": "EUV machines, wafers and covers of the masks since 2019",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Mask Services",
+   "publisher": "TSMC",
+   "url": "https://www.tsmc.com/english/dedicatedFoundry/services/mask_services",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Mask making and its link with the plants",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "NVIDIA and TSMC push AI deeper into semiconductor fabs",
+   "publisher": "eeNews Europe",
+   "url": "https://www.eenewseurope.com/en/nvidia-and-tsmc-push-ai-deeper-into-semiconductor-fabs/",
+   "kind": "press",
+   "date": "2026-06",
+   "supports": "GPU software for masks, schedules and inspection",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Cloud Alliance",
+   "publisher": "TSMC",
+   "url": "https://www.tsmc.com/english/dedicatedFoundry/oip/cloud_alliance",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Chip design in the cloud and the cloud partners",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Offenders sentenced up to 10 years for spying on TSMC",
+   "publisher": "Taipei Times",
+   "url": "https://www.taipeitimes.com/News/front/archives/2026/04/28/2003856358",
+   "kind": "press",
+   "date": "2026-04-28",
+   "supports": "Court ruling on stolen 2-nanometer secrets",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Top ten foundries, third quarter 2026",
+   "publisher": "TrendForce",
+   "url": "https://www.trendforce.com/presscenter/news/20261210-13349.html",
+   "kind": "press",
+   "date": "2026-12-10",
+   "supports": "Market share of TSMC",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "TSMC latest roadmap: A12, A13 for 2029; A16 volume production delayed to 2027",
+   "publisher": "TrendForce",
+   "url": "https://www.trendforce.com/news/2026/04/23/news-tsmc-unveils-latest-roadmap-a12-a13-set-for-2029-without-high-na-euv-a16-volume-production-delayed-to-2027/",
+   "kind": "press",
+   "date": "2026-04-23",
+   "supports": "Schedule of A16, N2U, A12 and A13",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Maia 200: The AI accelerator built for inference",
+   "publisher": "Microsoft",
+   "url": "https://blogs.microsoft.com/blog/2026/01/26/maia-200-the-ai-accelerator-built-for-inference/",
+   "kind": "blog",
+   "date": "2026-01-26",
+   "supports": "Maia 200 on the 3 nm process",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Launch of the Arm AGI CPU",
+   "publisher": "Arm Newsroom",
+   "url": "https://newsroom.arm.com/news/arm-agi-cpu-launch",
+   "kind": "press",
+   "date": "2026-03",
+   "supports": "TSMC as the maker of the Arm AGI CPU",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Form 10-K, fiscal year 2025 (copy at StockLight)",
+   "publisher": "Fortinet",
+   "url": "https://stocklight.com/stocks/us/nasdaq-ftnt/fortinet/annual-reports/nasdaq-ftnt-2026-10K-26673686.pdf",
+   "kind": "filing",
+   "date": "2026",
+   "supports": "Fortinet chips from plants of TSMC",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Micron confirms TSMC will manufacture next-gen HBM base dies",
+   "publisher": "BigGo Finance",
+   "url": "https://finance.biggo.com/news/7777364e-9de2-415c-9e90-96df3d9df845",
+   "kind": "press",
+   "date": "2026-09",
+   "supports": "Base chips for memory of Micron, Samsung and SK hynix",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "OpenAI reportedly to deploy custom AI chip on TSMC N3",
+   "publisher": "TrendForce",
+   "url": "https://www.trendforce.com/news/2026/01/15/news-openai-reportedly-to-deploy-custom-ai-chip-on-tsmc-n3-by-end-2026-second-gen-planned-for-a16/",
+   "kind": "press",
+   "date": "2026-01-15",
+   "supports": "Press report about a chip of OpenAI",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Form 10-K, fiscal year 2026",
+   "publisher": "KLA",
+   "url": "https://ir.kla.com/sec-filings/annual-reports/content/0000319201-26-000027/0000319201-26-000027.pdf",
+   "kind": "filing",
+   "date": "2026",
+   "supports": "TSMC as the customer with about 19% of the revenue",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Third quarter 2026 call transcript",
+   "publisher": "Linde plc",
+   "url": "https://assets.linde.com/-/media/global/corporate/corporate/documents/investors/quarterly-earnings/investor-call-transcript-3q26.pdf",
+   "kind": "report",
+   "date": "2026-10",
+   "supports": "Gas projects with TSMC in the USA",
+   "opened": "2026-12-29"
+  }
+ ],
+ "gaps": [
+  "TSMC does not name its largest customers. It says only that one paid 19% and another 17% of the revenue in 2025.",
+  "It does not publish which process or plant makes which product, or how many good chips come from a wafer.",
+  "It does not publish the number of its EUV machines or the output of its CoWoS lines. The numbers here come from the press or are old.",
+  "It gives the area of its land, but not the floor area of its buildings, and no separate number for the electricity of its data centers.",
+  "The investment in the USA is a plan. In December 2026 President Trump spoke of 365 billion dollars; TSMC says that the official number for Arizona stays 265 billion.",
+  "We found no result of the US investigation into the chips that reached Huawei. Reuters wrote in 2025 that a fine could be one billion dollars or more.",
+  "Two US lawsuits say that TSMC discriminates against workers, one because of origin and one because of sex. TSMC denies the first one; no court had decided either case by December 2026."
+ ]
+}
