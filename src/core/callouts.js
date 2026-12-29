@@ -97,10 +97,10 @@ function clearest(rgb, colors) {
   const lum = c => c.map(v => ((v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)).reduce((s, v, k) => s + v * [.2126, .7152, .0722][k], 0), of = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16)), a = lum(rgb), ratio = h => { const b = lum(of(h)); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); };
   return colors.filter(Boolean).reduce((a, b) => (ratio(b) > ratio(a) ? b : a));
 }
-/** A name that lies on the ground of the drawing, in the type of the page: sharp in every style. { text, at: () => Vector3 of the middle of its upper edge, right, down: directions in the world, w, h: the space it may fill, big: largest letter height, align: 'start' or 'end' when at is that end of the line and not its middle, so that lines below each other share an edge }. */
+/** A name that lies on the ground of the drawing, in the type of the page: sharp in every style. { text, at: () => Vector3 of the middle of its upper edge, right, down: directions in the world, w, h: the space it may fill, big: largest letter height, align: 'start' or 'end' when at is that end of the line and not its middle, so that lines below each other share an edge, one: true to keep it on one line }. */
 function measure(s) {
   const { t } = s, put = lines => { t.replaceChildren(); lines.forEach((l, i) => { el('tspan', { x: 0, y: 14 + i * 18 }, t).textContent = l; }); return t.getBBox().width; }; let best; t.style.display = '';
-  for (const max of [30, 20, 15, 12, 9]) { const lines = wrap(s.text, max).split('\n'), k = Math.min(s.big / 16, s.w / Math.max(1, put(lines)), s.h / (lines.length * 18)); if (!best || k > best.k * 1.06) best = { k, lines }; }
+  for (const max of s.one ? [99] : [30, 20, 15, 12, 9]) { const lines = wrap(s.text, max).split('\n'), k = Math.min(s.big / 16, s.w / Math.max(1, put(lines)), s.h / (lines.length * 18)); if (!best || k > best.k * 1.06) best = { k, lines }; }
   Object.assign(s, { k: best.k, high: best.lines.length * 18, wide: put(best.lines) });
 }
 /** Put a sign on its plane: the view has no perspective, so one matrix is exact. It turns over when the view comes from behind. mid: in the middle of its height h. */
