@@ -1,0 +1,859 @@
+{
+ "id": "saas",
+ "title": "Software as a service",
+ "asOf": "2026-12-29",
+ "intro": "Software once came in a box, and it was yours. Now much of it is a page that you open and a fee that you pay each month. That is easy and always up to date. But the program, its price and often your data are in the hands of somebody else.",
+ "layers": [
+  {
+   "id": "old",
+   "name": "Before the web"
+  },
+  {
+   "id": "web",
+   "name": "Into the browser"
+  },
+  {
+   "id": "build",
+   "name": "One job, done well"
+  },
+  {
+   "id": "pay",
+   "name": "Pay every month"
+  },
+  {
+   "id": "fail",
+   "name": "When it goes wrong"
+  }
+ ],
+ "items": [
+  {
+   "id": "payroll",
+   "layer": "old",
+   "since": 1949,
+   "name": "Payroll as a service",
+   "what": "Henry Taub founded Automatic Payrolls in New Jersey. Companies gave him the job to work out the pay of their workers. At first it was all done by hand.",
+   "after": "In 1957 came punched cards. The company is now ADP, and pays the workers of very many other companies.",
+   "lesson": "People rented the result long before they could rent the program.",
+   "ref": 0,
+   "tech": "punched-card",
+   "see": [
+    "stack",
+    "adp",
+    "ADP and its technology"
+   ],
+   "first": true
+  },
+  {
+   "id": "tymshare",
+   "layer": "old",
+   "since": 1966,
+   "name": "Computer by the hour",
+   "what": "Few companies could buy a computer. Firms like Tymshare let many customers use one big machine at the same time, over the phone line, with a terminal in the office.",
+   "after": "The bill had four parts: rent for the terminal, hours of connection, seconds of computing, and storage for each month. A cloud bill of today looks much the same.",
+   "lesson": "The cloud is an old idea with a faster line.",
+   "ref": 1,
+   "tech": "time-sharing",
+   "first": true
+  },
+  {
+   "id": "compuserve",
+   "layer": "old",
+   "since": 1969,
+   "name": "CompuServe",
+   "what": "A life insurance company in Ohio had a computer. Its new firm CompuServe rented the machine to other businesses during the day.",
+   "after": "First the customers wrote their own programs. Then CompuServe offered ready ones. Later it sold its service to people at home, as one of the first online services.",
+   "lesson": "Most customers want an answer and not a computer.",
+   "ref": 2,
+   "tech": "time-sharing"
+  },
+  {
+   "id": "webex",
+   "layer": "web",
+   "since": 1995,
+   "name": "Webex",
+   "what": "Subrah Iyar and Min Zhu founded WebEx for meetings over the web. It ran its own network around the world, made for programs that people use on demand.",
+   "after": "Cisco bought it in 2007 for 3.2 billion dollars. In April 2020, in the pandemic, 500 million people joined meetings there in one month.",
+   "lesson": "A tool for a few travelers can become a tool for everybody in one month.",
+   "ref": 3
+  },
+  {
+   "id": "hotmail",
+   "layer": "web",
+   "since": 1996,
+   "name": "Hotmail",
+   "what": "Mail was tied to your provider and your own computer. Hotmail put it on a web page, free, with 2 megabytes of space. It opened on July 4, as a sign of freedom from the provider.",
+   "after": "After a year and a half it had more than 8.5 million users, and Microsoft bought it for about 400 million dollars. In 1997, a quarter of the mailboxes lost all their mail.",
+   "lesson": "Your data is everywhere with you, until it is gone everywhere.",
+   "ref": 4,
+   "tech": "smtp-email",
+   "first": true
+  },
+  {
+   "id": "netsuite",
+   "layer": "web",
+   "since": 1998,
+   "name": "NetSuite",
+   "what": "Evan Goldberg and Larry Ellison of Oracle talked on the phone for five minutes about programs sold over the internet. Goldberg then founded NetLedger, for bookkeeping on the web.",
+   "after": "It is now NetSuite, and is seen as the first cloud software company, about a month before Salesforce. Oracle bought it in 2016 for 9.3 billion dollars.",
+   "lesson": "An old giant can pay for the idea that will replace it.",
+   "ref": 5,
+   "first": true
+  },
+  {
+   "id": "salesforce",
+   "layer": "web",
+   "since": 1999,
+   "name": "The end of software",
+   "what": "Marc Benioff left Oracle and offered customer files on a web page. He called it \"the end of software\". Actors with signs stood in front of a meeting of the rival Siebel.",
+   "after": "Siebel had 45% of the market in 2002. Oracle bought it in 2005. Salesforce took in more than a billion dollars a year from 2009.",
+   "lesson": "It was still software. What ended was the box, the disk and the installation.",
+   "ref": 6,
+   "more": 7,
+   "see": [
+    "stack",
+    "salesforce",
+    "Salesforce and its technology"
+   ],
+   "first": true
+  },
+  {
+   "id": "gmail",
+   "layer": "web",
+   "since": 2004,
+   "name": "A gigabyte for mail",
+   "what": "Google offered free mail with one gigabyte of space. That was far more than others gave. It was announced on April 1.",
+   "after": "Rivals gave more space too. By 2012 it was 10 gigabytes. People no longer had to delete mail, so they kept all of it.",
+   "lesson": "When storage is free, people stop thinking about where it is.",
+   "ref": 8,
+   "tech": "smtp-email"
+  },
+  {
+   "id": "docs",
+   "layer": "web",
+   "since": 2006,
+   "name": "Google Docs",
+   "what": "The small company Upstartle made Writely, a word processor in the browser. Google bought it in March 2006 and made Google Docs from it.",
+   "after": "Many people can write in the same text at the same time, and each one has a cursor in a different color. No more \"final version 3 new\".",
+   "lesson": "The best new feature was not in the text. It was the other people.",
+   "ref": 9,
+   "tech": "word-processor",
+   "first": true
+  },
+  {
+   "id": "shopify",
+   "layer": "build",
+   "since": 2006,
+   "name": "Shopify",
+   "what": "Tobias Lütke wanted to sell snowboards on the web, and did not like the programs for shops. So he wrote his own. Two years later, he sold the program and not the snowboards.",
+   "after": "Millions of shops now use it. In 2024 they sold goods for 292 billion dollars through it.",
+   "lesson": "Sometimes the tool that you make for yourself is the real product.",
+   "ref": 10,
+   "see": [
+    "stack",
+    "shopify",
+    "Shopify and its technology"
+   ]
+  },
+  {
+   "id": "zendesk",
+   "layer": "build",
+   "since": 2007,
+   "name": "Zendesk",
+   "what": "Three friends in Copenhagen built a help desk on the web, in the loft of one of them. A company could start to use it on the same day.",
+   "after": "After a few months, about 10,000 customers had tried it, mostly because others told them about it.",
+   "lesson": "A free trial is a salesperson that never sleeps.",
+   "ref": 11
+  },
+  {
+   "id": "dropbox",
+   "layer": "build",
+   "since": 2008,
+   "name": "Dropbox",
+   "what": "The student Drew Houston forgot his USB drive again and again. So he made a folder that is the same on each of your computers.",
+   "after": "It had 50 million users in 2011 and 700 million in 2021. A free account has little space. Those who need more pay for a subscription.",
+   "lesson": "It did one thing, and people did not have to learn anything.",
+   "ref": 12,
+   "tech": "usb-flash-drive"
+  },
+  {
+   "id": "github",
+   "layer": "build",
+   "since": 2008,
+   "name": "GitHub",
+   "what": "Git lets every programmer have a full copy. GitHub gave all these copies one place to meet, with profiles, comments and the pull request.",
+   "after": "Microsoft bought it in 2018 for 7.5 billion dollars. A tool that was made to need no center now has one.",
+   "lesson": "People like a system without a center, and then they build one.",
+   "ref": 13,
+   "tech": "git"
+  },
+  {
+   "id": "stripe",
+   "layer": "build",
+   "since": 2011,
+   "name": "Stripe",
+   "what": "To take card payments on a website was slow and hard. The brothers John and Patrick Collison made a service for it that programmers can add to their own program.",
+   "after": "In 2025 it moved 1.9 trillion dollars for 5 million businesses. When a service like this stops, thousands of shops stop with it.",
+   "lesson": "Some services have no page for people. Only programs use them.",
+   "ref": 14
+  },
+  {
+   "id": "slack",
+   "layer": "build",
+   "since": 2013,
+   "name": "Slack",
+   "what": "A team made the online game Glitch, and a chat tool for itself. The game made no money, but the chat was good. In August 2013 it was open to all.",
+   "after": "Salesforce bought it in 2021 for 27.7 billion dollars. Its channels come from IRC, a chat system from the 1980s.",
+   "lesson": "Look at what your team built to do its work.",
+   "ref": 15,
+   "see": [
+    "links",
+    "deals-slack",
+    "The deal for Slack"
+   ]
+  },
+  {
+   "id": "canva",
+   "layer": "build",
+   "since": 2013,
+   "name": "Canva",
+   "what": "Design programs were made for experts. Canva, from Perth in Australia, works in the browser and starts with a finished design that you change.",
+   "after": "By the end of 2025 it had over 265 million users a month, and 31 million of them paid. In 2019, attackers got the data of about 139 million users.",
+   "lesson": "One place for everybody is also one target.",
+   "ref": 16
+  },
+  {
+   "id": "figma",
+   "layer": "build",
+   "since": 2016,
+   "name": "Figma",
+   "what": "Two students wanted a design program in the browser, as fast as an installed one. They began in 2012. The first public version came four years later.",
+   "after": "Whole teams draw in one file at the same time. Adobe wanted to buy it for 20 billion dollars and gave up in 2023.",
+   "lesson": "The browser had to learn graphics before this could work.",
+   "ref": 17,
+   "tech": "webassembly",
+   "see": [
+    "links",
+    "deals-adobefigma",
+    "The deal that did not happen"
+   ]
+  },
+  {
+   "id": "freemium",
+   "layer": "pay",
+   "since": 2006,
+   "name": "Freemium",
+   "what": "The investor Fred Wilson wrote about a way to sell: give the service away, win many users by word of mouth, then sell more features to some of them. A reader found the name.",
+   "after": "Software had done this since the 1980s. On the web it became normal, because one more free user costs very little.",
+   "lesson": "The free users are the advertising.",
+   "ref": 18
+  },
+  {
+   "id": "office",
+   "layer": "pay",
+   "since": 2011,
+   "name": "Office by the month",
+   "what": "Microsoft sold Office in a box for many years. In June 2011 it started Office 365, a subscription for companies, and later for homes.",
+   "after": "You can still buy Office once. But that version gets no new features. The full one is now Microsoft 365.",
+   "lesson": "If a company wants you to rent, it makes the bought version boring.",
+   "ref": 19,
+   "see": [
+    "stack",
+    "microsoft",
+    "Microsoft and its technology"
+   ]
+  },
+  {
+   "id": "creative",
+   "layer": "pay",
+   "since": 2013,
+   "name": "Photoshop, rent only",
+   "what": "In May 2013, Adobe said that there would be no new version of its Creative Suite to buy. New versions of Photoshop came only with a monthly fee.",
+   "after": "Many customers were angry, and sales fell for a year. Then they grew far above the old level. Other companies did the same.",
+   "lesson": "Angry customers without another choice stay customers.",
+   "ref": 20,
+   "more": 21,
+   "see": [
+    "links",
+    "saas-rent",
+    "From selling to renting"
+   ]
+  },
+  {
+   "id": "server",
+   "layer": "pay",
+   "since": 2020,
+   "name": "No more own server",
+   "what": "Atlassian makes Jira and Confluence. Many companies ran them on their own small server. In October 2020, Atlassian said that it would stop to sell and support this version.",
+   "after": "Support ended in February 2024. Customers had to move to its cloud, or to a version for large data centers.",
+   "lesson": "You can own the server and still not decide how long the program lives.",
+   "ref": 22
+  },
+  {
+   "id": "unity",
+   "layer": "pay",
+   "since": 2023,
+   "name": "A fee per install",
+   "what": "Many games are built with Unity. In September 2023, it announced a new fee for each time that a game is installed, also for games that were made under the old rules.",
+   "after": "Developers protested. A year later Unity took the fee back, and raised the normal prices by 8% and 25%.",
+   "lesson": "What you build on a rented tool can get a new price at any time.",
+   "ref": 23,
+   "tech": "graphics-card"
+  },
+  {
+   "id": "exit",
+   "layer": "pay",
+   "since": 2022,
+   "name": "Out of the cloud",
+   "what": "The company 37signals makes Basecamp, one of the early programs on the web. It began to move its services from the rented cloud back to its own machines.",
+   "after": "In 2024 it also began to sell its chat program Campfire as a thing to buy once and run yourself. In 2025 it made the program open source.",
+   "lesson": "Rent is good when you start. Do the math again when you are big.",
+   "ref": 24,
+   "tech": "public-cloud"
+  },
+  {
+   "id": "magnolia",
+   "layer": "fail",
+   "since": 2009,
+   "name": "Ma.gnolia",
+   "what": "People kept their bookmarks on the site Ma.gnolia. On January 30, 2009, it lost them all, because the data was damaged and could not be read again.",
+   "after": "A tool helped users to find some of their links in the copies of search engines. The site came back small, and closed in 2010.",
+   "lesson": "Ask who makes the backup, and who has ever tested it.",
+   "ref": 25
+  },
+  {
+   "id": "reader",
+   "layer": "fail",
+   "since": 2013,
+   "name": "Google Reader",
+   "what": "Google Reader collected the news of many sites in one list. Google said that fewer people used it, and closed it on July 1, 2013.",
+   "after": "More than 100,000 people signed a petition. You could take your data along, and half a million went to the rival Feedly in two days.",
+   "lesson": "A good export button is the most honest feature of a service.",
+   "ref": 26
+  },
+  {
+   "id": "revolv",
+   "layer": "fail",
+   "since": 2016,
+   "name": "The dead smart hub",
+   "what": "Revolv was a small box for the smart home. It cost several hundred dollars, with a \"lifetime subscription\". Nest, a company of Google, bought the maker and stopped sales.",
+   "after": "On May 15, 2016, Nest switched off the service, and all boxes stopped to work. It said that \"lifetime\" meant the lifetime of the box, which ended that day.",
+   "lesson": "If a thing needs a service, it lives as long as the service.",
+   "ref": 27,
+   "tech": "internet-of-things"
+  },
+  {
+   "id": "zoom",
+   "layer": "fail",
+   "since": 2020,
+   "name": "Zoom and the promise",
+   "what": "In the pandemic, Zoom went from 10 million to 300 million people in meetings each day. It advertised \"end-to-end, 256-bit encryption\".",
+   "after": "The US trade commission said that this had not been true since at least 2016. Zoom had to agree to a security program and to checks. Real end-to-end encryption came in October 2020.",
+   "lesson": "You cannot see how a service works inside. You have to trust its words.",
+   "ref": 28,
+   "more": 29,
+   "tech": "video-compression"
+  },
+  {
+   "id": "atlassian",
+   "layer": "fail",
+   "since": 2022,
+   "name": "883 sites deleted",
+   "what": "Atlassian wanted to delete an old add-on. The list for the script had the numbers of whole customer sites, not of the add-on. In 23 minutes it deleted 883 sites of 775 customers.",
+   "after": "There was no warning before the deletion. To bring all back took up to 14 days. Atlassian wrote a long public report about its own mistakes.",
+   "lesson": "One wrong list, and hundreds of companies stop work.",
+   "ref": 30,
+   "tech": "configuration-management"
+  },
+  {
+   "id": "snowflake",
+   "layer": "fail",
+   "since": 2024,
+   "name": "The Snowflake thefts",
+   "what": "Companies keep large amounts of data at Snowflake. In 2024, attackers used stolen passwords to log in to the accounts of about 165 of its customers.",
+   "after": "Many of these accounts had no second factor for the login. A phone company, AT&T, was among those that lost data. Two men were arrested.",
+   "lesson": "The provider guards the building. You guard your own key.",
+   "ref": 31,
+   "tech": "data-warehouse",
+   "see": [
+    "links",
+    "protect",
+    "Protect yourself"
+   ]
+  },
+  {
+   "id": "cancel",
+   "layer": "fail",
+   "since": 2024,
+   "name": "The hidden fee",
+   "what": "Adobe showed a price for each month. Those who canceled in the first year had to pay half of the rest of the year. The US trade commission said that Adobe hid this fee.",
+   "after": "Adobe settled in March 2026, for 150 million dollars. In 2025, Amazon agreed to pay 2.5 billion dollars. It was accused of adding people to Prime without their consent.",
+   "lesson": "Look for the way out before you go in.",
+   "ref": 32,
+   "more": 33,
+   "also": 35
+  },
+  {
+   "id": "worse",
+   "layer": "fail",
+   "since": 2022,
+   "name": "Enshittification",
+   "what": "The writer Cory Doctorow made a rude word famous. First a platform is good to its users. Then it uses them to win business customers. Then it takes the value from both.",
+   "after": "The word was the word of the year 2023 in the United States. His point: it happens where people cannot easily leave.",
+   "lesson": "A service stays good when it is easy to leave.",
+   "ref": 34
+  }
+ ],
+ "stack": {
+  "what": "A program on a web page needs a network, machines, an operating system and much more. The US standards institute NIST names three ways to rent this: the machines, the platform or the whole program.",
+  "warn": "This is a simple picture. Real offers are often a mix, and the data and the accounts of your people always stay your job. NIST lists no exact order of these layers; the order is ours.",
+  "ref": 36,
+  "layers": [
+   "Network",
+   "Machines",
+   "Storage",
+   "Virtual machines",
+   "Operating system",
+   "Runtime",
+   "The program",
+   "Your data, your users"
+  ],
+  "items": [
+   {
+    "id": "own",
+    "name": "Your own server",
+    "short": "you look after all layers",
+    "own": 8,
+    "what": "The machine stands in your room. You decide everything, and you get up at night when it stops.",
+    "you": "All eight layers",
+    "example": "A server in the cellar of an office",
+    "ref": 37,
+    "door": [
+     "A server, taken apart",
+     "assembly",
+     "server"
+    ]
+   },
+   {
+    "id": "iaas",
+    "name": "Rented machines",
+    "short": "infrastructure as a service",
+    "own": 4,
+    "what": "You get a virtual machine in minutes, and pay for the time. What runs on it is your job, updates too. The short name is IaaS, infrastructure as a service.",
+    "you": "The operating system and all above it",
+    "example": "A virtual machine at a cloud provider",
+    "ref": 36,
+    "door": [
+     "Read about: Virtual machine",
+     "tech",
+     "virtual-machine"
+    ]
+   },
+   {
+    "id": "paas",
+    "name": "A rented platform",
+    "short": "platform as a service",
+    "own": 2,
+    "what": "You bring only your program. The provider runs it, updates the system and adds machines when more people come. The short name is PaaS, platform as a service.",
+    "you": "Your program and your data",
+    "example": "A function or a web app that you upload",
+    "ref": 36,
+    "door": [
+     "Read about: Serverless",
+     "tech",
+     "serverless"
+    ]
+   },
+   {
+    "id": "saas",
+    "name": "A rented program",
+    "short": "software as a service",
+    "own": 1,
+    "what": "You open a page and work. The provider does all the rest, for all customers together. The short name is SaaS, software as a service.",
+    "you": "Your data, and who may see it",
+    "example": "Web mail, or a customer file on the web",
+    "ref": 36,
+    "door": [
+     "Read about: Web browser",
+     "tech",
+     "web-browser"
+    ]
+   }
+  ]
+ },
+ "tenants": {
+  "what": "A service with thousands of customers cannot keep a machine for each of them at a low price. So they share. The customers are called tenants, like people in a house. The question is how thick the walls are.",
+  "warn": "The drawing shows three customers. A real service has many more, and often uses more than one of these ways: large customers can pay for more separation.",
+  "ref": 38,
+  "items": [
+   {
+    "id": "own",
+    "name": "A house for each",
+    "what": "Each customer has their own copy of the program and their own database.",
+    "good": "The strongest walls. It is easy to give one customer a backup, or to move them.",
+    "bad": "It costs the most, and each update must be done many times.",
+    "ref": 39
+   },
+   {
+    "id": "base",
+    "name": "A room for each",
+    "what": "All use the same program, but the data of each customer is in a separate database.",
+    "good": "One program to update, and the data is still apart.",
+    "bad": "Thousands of databases need care too.",
+    "ref": 38
+   },
+   {
+    "id": "rows",
+    "name": "A name on each row",
+    "what": "All customers are in the same tables. Each row has a column with the number of the customer that owns it.",
+    "good": "It costs the least, and a new customer is only a new number.",
+    "bad": "If one query forgets the number, a customer sees the data of another one.",
+    "ref": 38
+   }
+  ]
+ },
+ "rent": {
+  "what": "In 2008, subscriptions were 1% of what Adobe took in. In 2017 they were 84%. In May 2013 it had ended the new versions of Photoshop that people buy once.",
+  "why": "The change hurt first: sales in 2013 were lower than in 2012, because a monthly fee is small next to a price for a box. Then the fees added up. In 2025, Adobe took in 23.8 billion dollars.",
+  "warn": "The years are the business years of Adobe, which end around December 1. The numbers are not corrected for inflation. The three parts end in 2017, because the open data of the SEC does not have them for later years.",
+  "ref": 21,
+  "more": 20,
+  "items": [
+   {
+    "year": 2008,
+    "rent": 42,
+    "sold": 3355,
+    "help": 183
+   },
+   {
+    "year": 2009,
+    "rent": 75,
+    "sold": 2685,
+    "help": 186
+   },
+   {
+    "year": 2010,
+    "rent": 387,
+    "sold": 3159,
+    "help": 254
+   },
+   {
+    "year": 2011,
+    "rent": 459,
+    "sold": 3416,
+    "help": 341
+   },
+   {
+    "year": 2012,
+    "rent": 673,
+    "sold": 3343,
+    "help": 388
+   },
+   {
+    "year": 2013,
+    "rent": 1138,
+    "sold": 2470,
+    "help": 447
+   },
+   {
+    "year": 2014,
+    "rent": 2077,
+    "sold": 1628,
+    "help": 443
+   },
+   {
+    "year": 2015,
+    "rent": 3224,
+    "sold": 1125,
+    "help": 446
+   },
+   {
+    "year": 2016,
+    "rent": 4585,
+    "sold": 800,
+    "help": 469
+   },
+   {
+    "year": 2017,
+    "rent": 6134,
+    "sold": 707,
+    "help": 461
+   }
+  ]
+ },
+ "refs": [
+  {
+   "title": "Automatic Data Processing",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Automatic_Data_Processing",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Time-sharing",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Time-sharing",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "CompuServe",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/CompuServe",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Webex",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Webex",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Hotmail",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hotmail",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "NetSuite",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/NetSuite",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Salesforce",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Salesforce",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Siebel Systems",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Siebel_Systems",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Gmail",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gmail",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Google Docs",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Google_Docs",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Shopify",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Shopify",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Zendesk",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Zendesk",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Dropbox",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dropbox",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "GitHub",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/GitHub",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Stripe, Inc.",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Stripe,_Inc.",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Slack (software)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Slack_(software)",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Canva",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Canva",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Figma",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Figma",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Freemium",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Freemium",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Microsoft 365",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Microsoft_365",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Adobe Creative Cloud",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Adobe_Creative_Cloud",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Company facts of Adobe Inc., from its annual reports",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000796343.json",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Atlassian",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Atlassian",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Unity Technologies",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unity_Technologies",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Basecamp (company)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Basecamp_(company)",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Ma.gnolia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ma.gnolia",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Google Reader",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Google_Reader",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Google Nest",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Google_Nest",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "FTC Requires Zoom to Enhance its Security Practices as Part of Settlement",
+   "publisher": "Federal Trade Commission",
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2020/11/ftc-requires-zoom-enhance-its-security-practices-part-settlement",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Zoom (software)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Zoom_(software)",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Post-Incident Review on the Atlassian April 2022 outage",
+   "publisher": "Atlassian",
+   "url": "https://www.atlassian.com/blog/atlassian-engineering/post-incident-review-april-2022-outage",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Snowflake data breach",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Snowflake_data_breach",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "FTC Takes Action Against Adobe and Executives for Hiding Fees, Preventing Consumers from Easily Cancelling Software Subscriptions",
+   "publisher": "Federal Trade Commission",
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2024/06/ftc-takes-action-against-adobe-executives-hiding-fees-preventing-consumers-easily-cancelling",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "FTC Secures Historic $2.5 Billion Settlement Against Amazon",
+   "publisher": "Federal Trade Commission",
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2025/09/ftc-secures-historic-25-billion-settlement-against-amazon",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Enshittification",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Enshittification",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Adobe Inc.",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Adobe_Inc.",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "The NIST Definition of Cloud Computing (SP 800-145)",
+   "publisher": "National Institute of Standards and Technology",
+   "url": "https://doi.org/10.6028/NIST.SP.800-145",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Cloud computing",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cloud_computing",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Multitenancy",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Multitenancy",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Software as a service",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Software_as_a_service",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  }
+ ]
+}

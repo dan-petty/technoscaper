@@ -1,0 +1,10 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
+const file = JSON.parse(readFileSync(new URL('../../data/saas.json', import.meta.url), 'utf8')), code = readFileSync(new URL('../scenes/saas.js', import.meta.url), 'utf8');
+test('every story says what happened, what came of it and what it shows', () => {
+  const ids = new Set(); for (const d of file.items) { assert.match(d.id, /^[a-z0-9]+$/); assert.ok(!ids.has(d.id) && !['layers', 'tenants', 'rent'].includes(d.id), d.id); ids.add(d.id); assert.ok(d.name.length <= 20 && d.what.length <= 240 && d.after.length <= 300 && d.lesson.length <= 90, d.id); assert.ok(d.since >= 1940 && d.since < 2027, d.id); assert.ok(file.layers.some(l => l.id === d.layer), d.id); }
+  for (const l of file.layers) assert.ok(file.items.filter(d => d.layer === l.id).length > 2, l.id);
+});
+test('from your own server to a rented program, you look after less each time', () => { const own = file.stack.items.map(d => d.own); assert.equal(own[0], file.stack.layers.length); own.slice(1).forEach((v, i) => assert.ok(v < own[i] && v > 0)); });
+test('each way to keep customers apart has a drawing, a good side and a bad side', () => { for (const d of file.tenants.items) { assert.ok(d.name.length <= 20 && d.what && d.good && d.bad, d.id); assert.match(code, new RegExp(`\\b${d.id}: \\(\\) =>`), d.id); } });
+test('the shares of Adobe in the text are those of the numbers', () => { const share = d => Math.round(d.rent / (d.rent + d.sold + d.help) * 100), v = file.rent.items; v.forEach((d, i) => assert.equal(d.year, v[0].year + i)); assert.match(file.rent.what, new RegExp(`${share(v[0])}% .*${share(v.at(-1))}%`)); });
+test('every source is used', () => { const used = new Set([...file.items, ...file.stack.items, ...file.tenants.items, file.stack, file.tenants, file.rent].flatMap(d => [d.ref, d.more, d.also]).filter(r => r != null)); assert.deepEqual([...used].sort((a, b) => a - b), file.refs.map((_, i) => i)); });
