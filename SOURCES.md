@@ -104,7 +104,7 @@ These records quote single facts, each with a link to its source. No text or tab
 - When states use the network: 28 references, in `data/states.json`.
 - Protect yourself: 15 references, in `data/protect.json`.
 - Incidents of the on-call game: 13 references, in `data/oncall/`. The companies and the numbers are made up.
-- Protocols, packet headers and addresses: 172 references, in `data/protocols/`.
+- Protocols, packet headers and addresses: 198 references, in `data/protocols/`.
 - Heat maps of the globe: 28 references, in `data/heat/`. Each number of the maps comes from a data set in the table.
 - Parts of the machines: 575 references, in `data/parts/`.
 - Plugs and radio signals of the machines: 25 references, in `data/connections.json`. The signal levels are calculated.

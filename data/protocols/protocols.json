@@ -39,7 +39,18 @@
    "layer": "link",
    "since": 1979,
    "what": "Marks where a frame starts and ends on a line. Many later protocols use its flag byte.",
-   "ref": 0
+   "ref": 0,
+   "how": {
+    "text": "A flag of eight bits, 01111110, stands before and after each frame. When five ones follow each other in the data, the sender adds a zero, and the receiver takes it out. So the flag can never appear inside.",
+    "ref": 111
+   },
+   "quirk": {
+    "text": "It is based on SDLC, the link protocol of IBM for its own mainframe networks.",
+    "ref": 111
+   },
+   "next": [
+    "ppp"
+   ]
   },
   {
    "id": "ethernet",
@@ -49,7 +60,15 @@
    "what": "Joins the machines of one place. Its frame has kept nearly the same form since 1980.",
    "ref": 1,
    "header": "ethernet",
-   "tech": "ethernet"
+   "tech": "ethernet",
+   "how": {
+    "text": "In the first networks all machines shared one cable. Each one listened first, and tried again if two spoke at once. In 1993 switches came that let a machine send and receive at the same time.",
+    "ref": 1
+   },
+   "quirk": {
+    "text": "Robert Metcalfe named it in a memo in 1973 after the ether, the invisible stuff that once was thought to carry light. The name leaves open what the medium is.",
+    "ref": 1
+   }
   },
   {
    "id": "token-ring",
@@ -57,7 +76,15 @@
    "layer": "link",
    "since": 1984,
    "what": "A short frame, the token, goes around a ring of computers. Only the one that holds it may send, so nothing collides.",
-   "ref": 72
+   "ref": 72,
+   "how": {
+    "text": "An empty frame circles all the time. A computer that wants to send marks it as taken and adds its message. When the message comes back around, the sender removes it and frees the frame.",
+    "ref": 72
+   },
+   "quirk": {
+    "text": "The ring is only in the logic. The cables form a star with a box in the middle, and the loop goes out to each computer and back.",
+    "ref": 72
+   }
   },
   {
    "id": "can",
@@ -65,7 +92,15 @@
    "layer": "link",
    "since": 1986,
    "what": "The computers of a car on one pair of wires. If two send at once, the more important message continues and the other waits.",
-   "ref": 73
+   "ref": 73,
+   "how": {
+    "text": "Each message starts with a number. A zero on the wires wins over a one, so if two messages start together, the lower number goes on without any loss and the other one waits.",
+    "ref": 73
+   },
+   "quirk": {
+    "text": "The first production car with such a network was the Mercedes-Benz W140 of 1991.",
+    "ref": 73
+   }
   },
   {
    "id": "slip",
@@ -74,7 +109,18 @@
    "since": 1988,
    "what": "IP over a telephone line, as simple as possible: one special byte marks the end of a packet.",
    "ref": 2,
-   "tech": "modem"
+   "tech": "modem",
+   "how": {
+    "text": "The byte 192 ends each packet. If the data has that byte too, the sender puts two other bytes in its place, and the receiver changes them back.",
+    "ref": 2
+   },
+   "quirk": {
+    "text": "Its own text calls it \"a nonstandard\". It has no addresses, no check for errors and no compression, and is easy to build for just that reason. Small controllers still use it.",
+    "ref": 112
+   },
+   "next": [
+    "ppp"
+   ]
   },
   {
    "id": "ppp",
@@ -83,7 +129,18 @@
    "since": 1989,
    "what": "IP over a telephone line, with a password and an agreement about the line. It replaced SLIP.",
    "ref": 3,
-   "tech": "modem"
+   "tech": "modem",
+   "how": {
+    "text": "The two ends first agree on the size of packets, on a check of the password and on other options. Only then does each protocol above, such as IP, open its own part.",
+    "ref": 113
+   },
+   "quirk": {
+    "text": "Each side can put a \"magic number\" of its own into its messages. If its own number comes back, the line is a loop and nobody is at the other end.",
+    "ref": 3
+   },
+   "over": [
+    "hdlc"
+   ]
   },
   {
    "id": "atm",
@@ -92,7 +149,15 @@
    "since": 1989,
    "what": "Cells of 53 bytes for voice and data together. Telephone companies chose it for their fast networks.",
    "ref": 4,
-   "header": "atm"
+   "header": "atm",
+   "how": {
+    "text": "All data and voice was cut into pieces of 48 bytes, and each piece got a label of 5 bytes for its way. At the far end the pieces were put together again.",
+    "ref": 4
+   },
+   "quirk": {
+    "text": "The size of 48 was politics. Europe wanted 32 bytes, short enough for calls without echo, and the United States wanted 64. They met in the middle.",
+    "ref": 4
+   }
   },
   {
    "id": "stp",
@@ -101,7 +166,18 @@
    "since": 1990,
    "what": "Switches agree on which links to block, so that no frame goes around in a loop forever.",
    "ref": 74,
-   "tech": "network-switch"
+   "tech": "network-switch",
+   "how": {
+    "text": "The switches choose one of them as the root. Each other switch keeps its cheapest way to the root open and blocks the rest. If a link fails, a blocked one can open.",
+    "ref": 114
+   },
+   "quirk": {
+    "text": "Radia Perlman invented the method at Digital. In the first version, a computer that you plugged in had to wait about 30 seconds before it got through.",
+    "ref": 114
+   },
+   "over": [
+    "ethernet"
+   ]
   },
   {
    "id": "frame-relay",
@@ -110,7 +186,18 @@
    "since": 1991,
    "what": "Rented links between offices without the slow checks of X.25.",
    "ref": 5,
-   "tech": "frame-relay"
+   "tech": "frame-relay",
+   "how": {
+    "text": "A number in each frame says to which rented connection it belongs. The network drops a frame with an error and tells nobody. The two ends must notice and send it again.",
+    "ref": 115
+   },
+   "quirk": {
+    "text": "It is X.25 without the repairs. Old telephone lines had needed them, but the new digital ones made almost no errors.",
+    "ref": 115
+   },
+   "next": [
+    "mpls"
+   ]
   },
   {
    "id": "fibre-channel",
@@ -118,7 +205,15 @@
    "layer": "link",
    "since": 1994,
    "what": "Joins servers and disks. Blocks of data arrive in order, and none get lost.",
-   "ref": 75
+   "ref": 75,
+   "how": {
+    "text": "It carries the commands of SCSI, the language of disks, over one fast serial line. Before, many wires side by side had to stay in step, and that limited speed and length.",
+    "ref": 75
+   },
+   "quirk": {
+    "text": "At first it ran only on glass fiber and was called Fiber Channel. When copper cables came too, the industry took the British spelling, to have a name of its own.",
+    "ref": 75
+   }
   },
   {
    "id": "wifi",
@@ -128,7 +223,15 @@
    "what": "Ethernet without the cable. Each station waits until the air is quiet, then speaks.",
    "ref": 6,
    "header": "wifi",
-   "tech": "wifi"
+   "tech": "wifi",
+   "how": {
+    "text": "A station can first ask for the air with a short frame. The answer says how long the talk will take, and all who hear it stay quiet for that time. This helps when two stations cannot hear each other.",
+    "ref": 6
+   },
+   "quirk": {
+    "text": "The first version of 1997 had 1 or 2 megabits per second. The first one with wide success was 802.11b.",
+    "ref": 6
+   }
   },
   {
    "id": "vlan",
@@ -138,7 +241,21 @@
    "what": "Splits one set of switches into many separate networks.",
    "ref": 7,
    "header": "vlan",
-   "tech": "network-switch"
+   "tech": "network-switch",
+   "how": {
+    "text": "A switch adds four bytes to the frame, between the address of the sender and the type. Twelve bits of them are the number of the network.",
+    "ref": 7
+   },
+   "quirk": {
+    "text": "The longest Ethernet frame had to grow for it, from 1518 to 1522 bytes. Internet providers can add a second tag around the tag of a customer.",
+    "ref": 7
+   },
+   "over": [
+    "ethernet"
+   ],
+   "next": [
+    "vxlan"
+   ]
   },
   {
    "id": "bluetooth",
@@ -147,7 +264,15 @@
    "since": 1999,
    "what": "Short radio links between small devices, such as a phone and headphones.",
    "ref": 8,
-   "tech": "bluetooth"
+   "tech": "bluetooth",
+   "how": {
+    "text": "Each packet goes out on one of 79 channels. The devices jump to another channel together, usually 1600 times in a second. One of them, the master, gives the beat.",
+    "ref": 8
+   },
+   "quirk": {
+    "text": "It has the name of a Danish king of the 10th century who united his tribes. Jim Kardach of Intel proposed it in 1997. The logo joins the runes of his first letters.",
+    "ref": 8
+   }
   },
   {
    "id": "pppoe",
@@ -156,7 +281,19 @@
    "since": 1999,
    "what": "PPP over Ethernet: many computers share one modem, and each has its own session with the provider.",
    "ref": 76,
-   "tech": "dsl"
+   "tech": "dsl",
+   "how": {
+    "text": "The computer calls out to all on the Ethernet. One or more access devices make an offer, the computer picks one, and both agree on a number for the session.",
+    "ref": 76
+   },
+   "quirk": {
+    "text": "It takes 8 bytes from each frame. That is why its packets have 1492 bytes at most, and not 1500.",
+    "ref": 76
+   },
+   "over": [
+    "ppp",
+    "ethernet"
+   ]
   },
   {
    "id": "l2tp",
@@ -164,7 +301,18 @@
    "layer": "link",
    "since": 1999,
    "what": "Carries PPP through a tunnel over another network, so the far end can be anywhere.",
-   "ref": 77
+   "ref": 77,
+   "how": {
+    "text": "The telephone call ends at a device nearby. From there the PPP session goes on through the tunnel, in UDP packets, to the network that the user belongs to.",
+    "ref": 77
+   },
+   "quirk": {
+    "text": "Its text names one clear use: the call stays a local one, without a charge for long distance.",
+    "ref": 77
+   },
+   "over": [
+    "udp"
+   ]
   },
   {
    "id": "lacp",
@@ -173,7 +321,18 @@
    "since": 2000,
    "what": "Two switches join several cables into one link. If a cable fails, the others carry on.",
    "ref": 78,
-   "tech": "network-switch"
+   "tech": "network-switch",
+   "how": {
+    "text": "Each side sends a small packet on each cable, every second or every 30 seconds. So both know which cables work and belong together, and they share the traffic over them.",
+    "ref": 78
+   },
+   "quirk": {
+    "text": "All cables but one can fail and the link still works. Not every device spreads the traffic over all of them, because packets could then arrive in the wrong order.",
+    "ref": 78
+   },
+   "over": [
+    "ethernet"
+   ]
   },
   {
    "id": "ieee802154",
@@ -182,7 +341,15 @@
    "since": 2003,
    "what": "Slow radio with little power. Zigbee, Thread and 6LoWPAN all stand on it.",
    "ref": 79,
-   "tech": "zigbee-thread"
+   "tech": "zigbee-thread",
+   "how": {
+    "text": "Devices use up to sixteen channels at 2.4 GHz, or lower bands in Europe and North America. The basic plan is 250 kilobits per second over about 10 meters.",
+    "ref": 79
+   },
+   "quirk": {
+    "text": "One version from 2007 added a radio with very short, wide pulses, the ultra-wideband.",
+    "ref": 79
+   }
   },
   {
    "id": "nfc",
@@ -191,7 +358,15 @@
    "since": 2003,
    "what": "Two devices a few centimeters apart exchange data. One of them can be a tag without a battery.",
    "ref": 80,
-   "tech": "nfc"
+   "tech": "nfc",
+   "how": {
+    "text": "Two coils work like the halves of a transformer, at 13.56 MHz. The field of one device also gives power to a tag, so the tag needs no battery.",
+    "ref": 80
+   },
+   "quirk": {
+    "text": "Nokia sold it first as an extra shell for a phone, the Nokia 5140, in 2005.",
+    "ref": 80
+   }
   },
   {
    "id": "lldp",
@@ -200,7 +375,18 @@
    "since": 2005,
    "what": "Each device tells its direct neighbor its name and port. A map of the network can be made from that.",
    "ref": 82,
-   "tech": "network-switch"
+   "tech": "network-switch",
+   "how": {
+    "text": "Each device sends a short Ethernet frame from each of its ports at a fixed interval. A program can later collect with SNMP what the neighbors have learned.",
+    "ref": 82
+   },
+   "quirk": {
+    "text": "Before it, each maker had a protocol of its own, for example Cisco, Nortel and Foundry. A phone can also use it to learn its place, for emergency calls.",
+    "ref": 82
+   },
+   "over": [
+    "ethernet"
+   ]
   },
   {
    "id": "lorawan",
@@ -209,7 +395,15 @@
    "since": 2015,
    "what": "A few bytes over kilometers with little power, for sensors in fields and cities.",
    "ref": 9,
-   "tech": "lora"
+   "tech": "lora",
+   "how": {
+    "text": "The radio below it, LoRa, sends tones that slide up or down in pitch. A slower slide holds longer, so each bit gets more time in the air and reaches farther.",
+    "ref": 116
+   },
+   "quirk": {
+    "text": "It uses radio bands that need no license, and they differ: about 868 MHz in Europe and 915 MHz in North America.",
+    "ref": 116
+   }
   },
   {
    "id": "ncp",
@@ -219,7 +413,19 @@
    "what": "The first way for programs on two ARPANET computers to talk. It ended on January 1, 1983.",
    "ref": 10,
    "header": "arpanet",
-   "tech": "arpanet"
+   "tech": "arpanet",
+   "how": {
+    "text": "A connection went only one way, so a conversation needed two of them. Each program had two port numbers for this, an odd one and an even one.",
+    "ref": 117
+   },
+   "quirk": {
+    "text": "Only one message at a time could be on its way on a link. The network itself asked for the next one, with a signal called RFNM: request for next message.",
+    "ref": 10
+   },
+   "next": [
+    "tcp",
+    "ipv4"
+   ]
   },
   {
    "id": "x25",
@@ -228,7 +434,21 @@
    "since": 1976,
    "what": "Data networks of the telephone companies. Each step on the way checks and repeats the data.",
    "ref": 11,
-   "tech": "x25"
+   "tech": "x25",
+   "how": {
+    "text": "A virtual circuit is set up first, like a telephone call. All packets then follow it, and the network corrects errors on the way.",
+    "ref": 11
+   },
+   "quirk": {
+    "text": "It was the network behind many cash machines and card payments, and aviation still uses it.",
+    "ref": 11
+   },
+   "over": [
+    "hdlc"
+   ],
+   "next": [
+    "frame-relay"
+   ]
   },
   {
    "id": "ipv4",
@@ -238,7 +458,23 @@
    "what": "Carries packets across many networks. Most of the Internet still uses it.",
    "ref": 12,
    "header": "ipv4",
-   "tech": "tcp-ip"
+   "tech": "tcp-ip",
+   "how": {
+    "text": "Each packet finds its way alone. If it is too big for the next network, it can be cut and joined again at the end. A counter goes down at each router, and at zero the packet is dropped, so none circles forever.",
+    "ref": 12
+   },
+   "quirk": {
+    "text": "Its text has a rule that became famous: be conservative in what you send, and liberal in what you accept.",
+    "ref": 12
+   },
+   "over": [
+    "ethernet",
+    "wifi",
+    "ppp"
+   ],
+   "next": [
+    "ipv6"
+   ]
   },
   {
    "id": "icmp",
@@ -248,7 +484,18 @@
    "what": "Messages of the network about itself, such as \"not reachable\". Ping uses it.",
    "ref": 13,
    "header": "icmp",
-   "tech": "tcp-ip"
+   "tech": "tcp-ip",
+   "how": {
+    "text": "A router that cannot deliver a packet sends a message back to the sender. For a ping, the other side only turns the two addresses around and returns the same data.",
+    "ref": 13
+   },
+   "quirk": {
+    "text": "No error message is ever sent about an error message. Without this rule, they could go on without end.",
+    "ref": 13
+   },
+   "over": [
+    "ipv4"
+   ]
   },
   {
    "id": "arp",
@@ -258,7 +505,18 @@
    "what": "Finds the network card that belongs to an IP address.",
    "ref": 14,
    "header": "arp",
-   "tech": "ethernet"
+   "tech": "ethernet",
+   "how": {
+    "text": "A computer calls to all on its cable: who has this address? The owner answers with the number of its network card, and the computer keeps the answer in a table for a while.",
+    "ref": 118
+   },
+   "quirk": {
+    "text": "It has no way to check an answer. A false one can lead traffic for the router to an attacker. IPv6 has a different way, neighbor discovery.",
+    "ref": 118
+   },
+   "over": [
+    "ethernet"
+   ]
   },
   {
    "id": "igmp",
@@ -266,7 +524,18 @@
    "layer": "network",
    "since": 1989,
    "what": "A computer tells its router that it wants a group stream, for example television.",
-   "ref": 15
+   "ref": 15,
+   "how": {
+    "text": "The router asks from time to time: who listens to which group? Each computer waits for a random time before it answers, so that the answers do not all come at once.",
+    "ref": 15
+   },
+   "quirk": {
+    "text": "Groups have addresses of their own, from 224.0.0.0 to 239.255.255.255. One of them, 224.0.0.1, means \"all machines on this network\".",
+    "ref": 15
+   },
+   "over": [
+    "ipv4"
+   ]
   },
   {
    "id": "gre",
@@ -275,7 +544,18 @@
    "since": 1994,
    "what": "Puts a packet inside another packet, as a tunnel between two routers.",
    "ref": 16,
-   "header": "gre"
+   "header": "gre",
+   "how": {
+    "text": "A header of a few bytes says what kind of packet is inside. So a network that knows only IP can carry almost anything between two far points.",
+    "ref": 16
+   },
+   "quirk": {
+    "text": "Before it, each pair of protocols needed a rule of its own for how to pack one into the other. People from Cisco and NetSmiths wrote one for all.",
+    "ref": 16
+   },
+   "over": [
+    "ipv4"
+   ]
   },
   {
    "id": "nat",
@@ -284,7 +564,18 @@
    "since": 1994,
    "what": "Many computers share one public address. It gave IPv4 decades of extra life.",
    "ref": 17,
-   "tech": "router"
+   "tech": "router",
+   "how": {
+    "text": "The router has a table. For each packet that leaves, it puts its own address in place of the inner one and also changes the port, so it knows for whom the answer is.",
+    "ref": 119
+   },
+   "quirk": {
+    "text": "Its authors called it a short-term solution, until a new Internet protocol with larger addresses was ready. That was in 1994.",
+    "ref": 17
+   },
+   "over": [
+    "ipv4"
+   ]
   },
   {
    "id": "ipv6",
@@ -294,7 +585,20 @@
    "what": "The next IP, with addresses of 128 bits.",
    "ref": 18,
    "header": "ipv6",
-   "tech": "ipv6"
+   "tech": "ipv6",
+   "how": {
+    "text": "The header is simpler than that of IPv4, and routers no longer cut packets that are too big: only the sender may do that. There is no call to all, only to groups.",
+    "ref": 18
+   },
+   "quirk": {
+    "text": "It took almost 19 years from the draft standard of 1998 to the full Internet standard of July 2017.",
+    "ref": 120
+   },
+   "over": [
+    "ethernet",
+    "wifi",
+    "ppp"
+   ]
   },
   {
    "id": "mpls",
@@ -303,7 +607,19 @@
    "since": 2001,
    "what": "Carriers send packets along prepared paths with a short label.",
    "ref": 19,
-   "header": "mpls"
+   "header": "mpls",
+   "how": {
+    "text": "The first router looks at the address once and adds a label. Each router after it reads only the label, looks it up in a table and puts a new one in its place.",
+    "ref": 19
+   },
+   "quirk": {
+    "text": "It was made to be faster than a search for addresses. Then chips made that search fast too, and today carriers use it to steer traffic and to separate customers.",
+    "ref": 121
+   },
+   "over": [
+    "ethernet",
+    "ppp"
+   ]
   },
   {
    "id": "zigbee",
@@ -312,7 +628,18 @@
    "since": 2005,
    "what": "Devices in a home pass messages on for each other, so a message can go farther than one radio reaches.",
    "ref": 81,
-   "tech": "zigbee-thread"
+   "tech": "zigbee-thread",
+   "how": {
+    "text": "Some devices are routers and pass on the messages of others. A simple one, such as a sensor, talks only to its parent. It can sleep most of the time, so its battery lasts long.",
+    "ref": 81
+   },
+   "quirk": {
+    "text": "The name is from the dance of honey bees, which they do after they come back to the hive.",
+    "ref": 81
+   },
+   "over": [
+    "ieee802154"
+   ]
   },
   {
    "id": "sixlowpan",
@@ -321,7 +648,18 @@
    "since": 2007,
    "what": "Makes IPv6 packets small enough for the short frames of IEEE 802.15.4.",
    "ref": 83,
-   "tech": "internet-of-things"
+   "tech": "internet-of-things",
+   "how": {
+    "text": "A radio frame may leave only 81 bytes for data, but IPv6 needs room for 1280. So a layer in between cuts packets, and leaves out all of the header that the other side knows already.",
+    "ref": 83
+   },
+   "quirk": {
+    "text": "Smart meters use it: they form a mesh among themselves and send the readings on over IPv6.",
+    "ref": 122
+   },
+   "over": [
+    "ieee802154"
+   ]
   },
   {
    "id": "vxlan",
@@ -332,7 +670,21 @@
    "ref": 20,
    "header": "vxlan",
    "tech": "kubernetes",
-   "port": 4789
+   "port": 4789,
+   "how": {
+    "text": "A whole Ethernet frame goes into a UDP packet, with a network number of 24 bits. Two machines in far racks then seem to sit at the same switch.",
+    "ref": 20
+   },
+   "quirk": {
+    "text": "A VLAN has room for 4094 networks, too few for a cloud with many customers. VXLAN has room for 16 million.",
+    "ref": 20
+   },
+   "over": [
+    "udp"
+   ],
+   "next": [
+    "geneve"
+   ]
   },
   {
    "id": "thread",
@@ -341,7 +693,18 @@
    "since": 2015,
    "what": "A mesh of small home devices where each one has an IPv6 address.",
    "ref": 84,
-   "tech": "zigbee-thread"
+   "tech": "zigbee-thread",
+   "how": {
+    "text": "Up to 32 devices of a network work as routers, and the mesh repairs itself. A border router joins it to the home network, so a phone can reach a lamp directly.",
+    "ref": 84
+   },
+   "quirk": {
+    "text": "It began at Nest around 2011, for the thermostats of that company, before it was opened to others.",
+    "ref": 84
+   },
+   "over": [
+    "sixlowpan"
+   ]
   },
   {
    "id": "geneve",
@@ -349,7 +712,18 @@
    "layer": "network",
    "since": 2020,
    "what": "A tunnel for virtual networks like VXLAN, with room for options that come later.",
-   "ref": 85
+   "ref": 85,
+   "how": {
+    "text": "Like VXLAN it uses UDP, but its header can have extra fields of any kind. New ideas then need a new field and not a new protocol.",
+    "ref": 85
+   },
+   "quirk": {
+    "text": "It was made to join the work on VXLAN, NVGRE and others, and to stop the wild growth of protocols for the same task.",
+    "ref": 123
+   },
+   "over": [
+    "udp"
+   ]
   },
   {
    "id": "rip",
@@ -359,7 +733,21 @@
    "what": "Routers count the steps to each network. Fifteen is the most that it can count.",
    "ref": 21,
    "tech": "router",
-   "port": 520
+   "port": 520,
+   "how": {
+    "text": "Every 30 seconds each router tells its neighbors its whole table. A neighbor adds one step to each entry and keeps the shortest way.",
+    "ref": 124
+   },
+   "quirk": {
+    "text": "Sixteen steps mean \"cannot be reached\". The number is so small on purpose: after a failure, routers can mislead each other and count up step by step, and this stops them soon.",
+    "ref": 21
+   },
+   "over": [
+    "udp"
+   ],
+   "next": [
+    "ospf"
+   ]
   },
   {
    "id": "ospf",
@@ -369,7 +757,18 @@
    "what": "Each router knows the whole map of its organization and calculates the shortest ways.",
    "ref": 22,
    "header": "ospf",
-   "tech": "router"
+   "tech": "router",
+   "how": {
+    "text": "Routers tell all others about their own links. Each one draws the same map from this and finds the shortest ways with the method of Edsger Dijkstra.",
+    "ref": 125
+   },
+   "quirk": {
+    "text": "Large networks are cut into areas, so that a change in one area does not make all routers draw their map again. For IPv6 it needed a new version, number 3.",
+    "ref": 125
+   },
+   "over": [
+    "ipv4"
+   ]
   },
   {
    "id": "bgp",
@@ -380,7 +779,18 @@
    "ref": 23,
    "header": "bgp",
    "tech": "bgp",
-   "port": 179
+   "port": 179,
+   "how": {
+    "text": "Each message lists the networks that a route goes through. With this list a router can find loops and drop such routes, and it can follow its own rules about whom it wants to use.",
+    "ref": 23
+   },
+   "quirk": {
+    "text": "It believes its neighbors. A network can claim addresses of others, by mistake or on purpose, and take their traffic away. RPKI is one answer to that.",
+    "ref": 126
+   },
+   "over": [
+    "tcp"
+   ]
   },
   {
    "id": "isis",
@@ -389,7 +799,18 @@
    "since": 1990,
    "what": "Does the work of OSPF without using IP itself. Large carriers like it.",
    "ref": 24,
-   "tech": "router"
+   "tech": "router",
+   "how": {
+    "text": "It sends its messages directly on the link, without IP. Routers have two levels: one knows the ways inside an area, the other the ways between areas.",
+    "ref": 127
+   },
+   "quirk": {
+    "text": "It is from Digital, for its DECnet, and was made for the OSI protocols of ISO and not for the Internet.",
+    "ref": 127
+   },
+   "over": [
+    "ethernet"
+   ]
   },
   {
    "id": "eigrp",
@@ -398,7 +819,18 @@
    "since": 1993,
    "what": "Routers of one maker, Cisco, find the best way together. It opened a part of it to others in 2013.",
    "ref": 86,
-   "tech": "router"
+   "tech": "router",
+   "how": {
+    "text": "A router keeps a table with the best way and also with a spare one that is safe to use. If the best way fails, the spare one can take over.",
+    "ref": 86
+   },
+   "quirk": {
+    "text": "The part that Cisco opened in 2013 is not complete. Some features that large company networks need were left out.",
+    "ref": 86
+   },
+   "over": [
+    "ipv4"
+   ]
   },
   {
    "id": "pim",
@@ -407,7 +839,18 @@
    "since": 1997,
    "what": "Routers build a tree from one sender to all who listen. It works with any routing protocol below it.",
    "ref": 87,
-   "tech": "router"
+   "tech": "router",
+   "how": {
+    "text": "All senders and listeners of a group first meet at one router, the rendezvous point. If much data flows, a router can change to the shortest way from the sender.",
+    "ref": 87
+   },
+   "quirk": {
+    "text": "It has no map of its own. It asks the table of whatever routing protocol is there, and that is the \"independent\" in the name.",
+    "ref": 128
+   },
+   "over": [
+    "ipv4"
+   ]
   },
   {
    "id": "vrrp",
@@ -416,7 +859,18 @@
    "since": 1998,
    "what": "Two routers share one address. If one fails, the other takes over.",
    "ref": 25,
-   "tech": "router"
+   "tech": "router",
+   "how": {
+    "text": "The router in charge sends a sign of life to the group. If it is missing for three intervals, the router with the next priority takes over the address.",
+    "ref": 129
+   },
+   "quirk": {
+    "text": "Cisco said that its own older protocol of this kind was patented. In 2001 it promised to use the patent only against those who attack it first. All of these patents are over now.",
+    "ref": 129
+   },
+   "over": [
+    "ipv4"
+   ]
   },
   {
    "id": "bfd",
@@ -425,7 +879,18 @@
    "since": 2010,
    "what": "Two routers send each other quick signs of life, and so notice a dead link in less than a second.",
    "ref": 26,
-   "tech": "router"
+   "tech": "router",
+   "how": {
+    "text": "The two routers agree how often to send a small packet. If several in a row are missing, the link is dead, and the routing protocol hears about it at once.",
+    "ref": 26
+   },
+   "quirk": {
+    "text": "The routing protocols had signs of life of their own, but needed a second or more. On a line with gigabits, that is a lot of lost data.",
+    "ref": 26
+   },
+   "over": [
+    "udp"
+   ]
   },
   {
    "id": "rpl",
@@ -434,7 +899,18 @@
    "since": 2012,
    "what": "Finds the way through networks of small devices with little power and weak links.",
    "ref": 88,
-   "tech": "internet-of-things"
+   "tech": "internet-of-things",
+   "how": {
+    "text": "The devices form a tree with one root, the door to the rest of the world. Each one has a rank that grows with the distance from the root, and passes data to a neighbor with a lower rank.",
+    "ref": 130
+   },
+   "quirk": {
+    "text": "It looks for loops only when there is data to send. To keep the map right all the time would use up the batteries.",
+    "ref": 88
+   },
+   "over": [
+    "ipv6"
+   ]
   },
   {
    "id": "rpki",
@@ -444,7 +920,18 @@
    "what": "Routers learn from signed records who may announce an address. It stops many wrong routes.",
    "ref": 27,
    "tech": "bgp",
-   "port": 323
+   "port": 323,
+   "how": {
+    "text": "A server of the network operator collects the signed records from the registries and checks them. The routers get only the result, a list of who may announce what.",
+    "ref": 27
+   },
+   "quirk": {
+    "text": "The signed record is called a ROA. It can also say how small a piece of the addresses may be, because a route for a smaller piece wins over the real one.",
+    "ref": 131
+   },
+   "over": [
+    "tcp"
+   ]
   },
   {
    "id": "evpn",
@@ -453,7 +940,18 @@
    "since": 2015,
    "what": "BGP tells each site which devices are where, so far sites act like one Ethernet.",
    "ref": 89,
-   "tech": "bgp"
+   "tech": "bgp",
+   "how": {
+    "text": "A normal switch learns where a device is when it sees a frame of it. Here the sites tell each other with BGP, so the operator can also set rules about who may learn what.",
+    "ref": 89
+   },
+   "quirk": {
+    "text": "A site can use two lines to the network at the same time. Older methods had trouble with that.",
+    "ref": 89
+   },
+   "over": [
+    "bgp"
+   ]
   },
   {
    "id": "srv6",
@@ -462,7 +960,18 @@
    "since": 2020,
    "what": "The sender writes the stops of the way into the IPv6 packet itself.",
    "ref": 90,
-   "tech": "ipv6"
+   "tech": "ipv6",
+   "how": {
+    "text": "The packet has a list of IPv6 addresses. At each stop, a counter goes down by one, and the next address from the list becomes the destination.",
+    "ref": 90
+   },
+   "quirk": {
+    "text": "The list is backwards: the first entry is the last stop. The counter then also is the place of the next stop in the list.",
+    "ref": 90
+   },
+   "over": [
+    "ipv6"
+   ]
   },
   {
    "id": "tcp",
@@ -472,7 +981,22 @@
    "what": "Makes a stream without gaps out of packets that can get lost. The first text is from 1974.",
    "ref": 28,
    "header": "tcp",
-   "tech": "tcp-ip"
+   "tech": "tcp-ip",
+   "how": {
+    "text": "Both sides first agree on their start numbers, in three messages. Two are not enough, because a first message could be an old one that was late. Then data that gets no answer is sent again.",
+    "ref": 28
+   },
+   "quirk": {
+    "text": "Vint Cerf and Bob Kahn described the idea in May 1974. In 2004 they got the Turing Award for their work on TCP and IP.",
+    "ref": 132
+   },
+   "over": [
+    "ipv4",
+    "ipv6"
+   ],
+   "next": [
+    "quic"
+   ]
   },
   {
    "id": "udp",
@@ -482,7 +1006,19 @@
    "what": "Sends one message and does not ask if it arrived.",
    "ref": 29,
    "header": "udp",
-   "tech": "tcp-ip"
+   "tech": "tcp-ip",
+   "how": {
+    "text": "Its header has four fields: two ports, the length and a check value. There is no greeting before the data, and no memory of it after.",
+    "ref": 133
+   },
+   "quirk": {
+    "text": "A check value of zero means \"not checked\". If the real result is zero, the sender writes all ones, which means the same in this kind of sum.",
+    "ref": 29
+   },
+   "over": [
+    "ipv4",
+    "ipv6"
+   ]
   },
   {
    "id": "sctp",
@@ -491,7 +1027,19 @@
    "since": 2000,
    "what": "Several streams in one connection. Mobile networks use it for their signals.",
    "ref": 30,
-   "header": "sctp"
+   "header": "sctp",
+   "how": {
+    "text": "Each stream in the connection keeps its own order, so a lost message stops only its own stream. A side can have several addresses, and small signs of life show which ones work.",
+    "ref": 30
+   },
+   "quirk": {
+    "text": "It was made to carry the signals of the telephone network, the ones that set up calls, over the Internet with the same reliability.",
+    "ref": 134
+   },
+   "over": [
+    "ipv4",
+    "ipv6"
+   ]
   },
   {
    "id": "mptcp",
@@ -500,7 +1048,18 @@
    "since": 2013,
    "what": "One connection over Wi-Fi and the mobile network at the same time.",
    "ref": 31,
-   "tech": "tcp-ip"
+   "tech": "tcp-ip",
+   "how": {
+    "text": "It starts as a normal TCP connection. If both sides know the extension, more connections over other ways join it. If not, it stays normal TCP, and the program does not notice.",
+    "ref": 31
+   },
+   "quirk": {
+    "text": "The first large use was Siri on the iPhone, with iOS 7 in September 2013.",
+    "ref": 135
+   },
+   "over": [
+    "tcp"
+   ]
   },
   {
    "id": "quic",
@@ -511,7 +1070,18 @@
    "ref": 32,
    "header": "quic",
    "tech": "quic-http3",
-   "port": 443
+   "port": 443,
+   "how": {
+    "text": "The greeting and the agreement on keys are one step. The connection has a number of its own, so it goes on when a phone changes from Wi-Fi to the mobile network and gets a new address.",
+    "ref": 32
+   },
+   "quirk": {
+    "text": "Almost all of it is encrypted, also so that devices on the way cannot get used to its form. TCP can hardly change any more because of them.",
+    "ref": 136
+   },
+   "over": [
+    "udp"
+   ]
   },
   {
    "id": "kerberos",
@@ -1661,6 +2231,188 @@
    "publisher": "Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Agent2Agent",
    "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "High-Level Data Link Control",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/High-Level_Data_Link_Control",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Serial Line Internet Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Serial_Line_Internet_Protocol",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Point-to-Point Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Point-to-Point_Protocol",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Spanning Tree Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Spanning_Tree_Protocol",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Frame Relay",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Frame_Relay",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "LoRa",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/LoRa",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Network Control Protocol (ARPANET)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Network_Control_Protocol_(ARPANET)",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Address Resolution Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Address_Resolution_Protocol",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Network address translation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Network_address_translation",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "IPv6",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/IPv6",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Multiprotocol Label Switching",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Multiprotocol_Label_Switching",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "6LoWPAN",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/6LoWPAN",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Generic Network Virtualization Encapsulation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Generic_Network_Virtualization_Encapsulation",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Routing Information Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Routing_Information_Protocol",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Open Shortest Path First",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Open_Shortest_Path_First",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Border Gateway Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Border_Gateway_Protocol",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "IS-IS",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/IS-IS",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Protocol Independent Multicast",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Protocol_Independent_Multicast",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Virtual Router Redundancy Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Virtual_Router_Redundancy_Protocol",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "IPv6 Routing Protocol for Low-Power and Lossy Networks",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/IPv6_Routing_Protocol_for_Low-Power_and_Lossy_Networks",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Resource Public Key Infrastructure",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Resource_Public_Key_Infrastructure",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Transmission Control Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Transmission_Control_Protocol",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "User Datagram Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/User_Datagram_Protocol",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Stream Control Transmission Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Multipath TCP",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Multipath_TCP",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "QUIC",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/QUIC",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
   }
  ]
 }
