@@ -3,7 +3,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { PARTS, SITE, KIND, slug, machine } from '../src/core/doors.js'; import { mentions } from '../src/core/tech.js'; import { catalogue } from '../src/parts/index.js'; import { homes, title } from '../src/core/adopt.js';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data'), json = f => JSON.parse(fs.readFileSync(path.join(root, `${f}.json`), 'utf8')), there = f => fs.existsSync(path.join(root, `${f}.json`));
-const MOST = { inside: 16, diagrams: 5, signals: 4, failures: 4, security: 4, privacy: 4, states: 4, companies: 5, places: 4 }; // so many of each kind, the best ones first
+const MOST = { inside: 16, diagrams: 5, signals: 4, oss: 4, failures: 4, security: 4, privacy: 4, states: 4, companies: 5, places: 4 }; // so many of each kind, the best ones first
 const REAL = ['datahall', 'rack', 'server', 'cable', 'satellite']; // models that stand for the thing itself, and not for an idea
 /** Returns { tech: { id: { inside, diagrams, signals, companies } }, machines: { id: { inside, diagrams, companies, places } } }; each entry is [door, name]. */
 export function ways() {
@@ -17,7 +17,7 @@ export function ways() {
   for (const x of json('signals/spectrum').items) if (x.tech) put(`tech:${x.tech}`, 'signals', `links:spectrum-${x.id}`, `${x.short} on the radio spectrum`);
   for (const x of json('signals/interference').items) if (x.tech) put(`tech:${x.tech}`, 'signals', `links:interference-${x.id}`, `${x.name}, against noise`);
   for (const x of json('signals/materials').items) for (const to of [x.tech && `tech:${x.tech}`, x.part && x.part[0].split('-')[0]]) if (to) put(to, 'signals', `links:materials-${x.id}`, `${x.name}, a raw material`);
-  for (const x of json('signals/opensource').items) for (const to of new Set([x.tech && `tech:${x.tech}`, x.part && x.part[0].split('-')[0]])) if (to) put(to, 'signals', `links:opensource-${x.id}`, `${x.name}, open source`);
+  for (const x of json('signals/opensource').items) for (const to of new Set([x.tech && `tech:${x.tech}`, x.part && x.part[0].split('-')[0]])) if (to) put(to, 'oss', `oss:${x.id}`, x.name);
   { const F = json('signals/displays'), said = new Set(); for (const x of F.items) for (const to of [x.tech && `tech:${x.tech}`, x.part && x.part[0]]) if (to && !said.has(to)) { said.add(to); put(to, 'signals', `links:displays-${x.id}`, `${x.name}, point by point`); } }
   for (const x of json('signals/chip').items) for (const to of [x.tech && `tech:${x.tech}`, x.part && x.part[0]]) if (to) put(to, 'signals', `links:chip-${x.id}`, `${x.name}: how a chip is made`);
   for (const x of homes(json('adoption'))) for (const t of x.shows) put(`tech:${t}`, 'signals', `links:spread-${x.id}`, `${title(x)}, how fast it spread`);
