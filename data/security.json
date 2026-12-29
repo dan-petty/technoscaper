@@ -1,7 +1,7 @@
 {
  "id": "security",
  "title": "Famous security events",
- "asOf": "2026-12-28",
+ "asOf": "2026-12-29",
  "kinds": [
   {
    "id": "logins",
@@ -1836,6 +1836,131 @@
      "Read about: Git"
     ]
    ]
+  },
+  {
+   "id": "nemesiis",
+   "name": "NemesIIS",
+   "date": "2026-12-08",
+   "year": 2026,
+   "kind": "holes",
+   "what": "One web request was enough to take over a Microsoft web server. AI helped to find the hole, and AI agents attacked it a day after the fix.",
+   "ref": 27,
+   "story": "On December 8, 2026, Microsoft closed a hole in ASP.NET, a part of its web server. One request could run commands on a server, without a login. Adam Kues of Searchlight Cyber had found it with the help of AI models. Attacks began a day later, and Microsoft saw the AI agents of ARTEX in many of them. By December 15, the security company Huntress had counted at least 3,722 servers that were hit, and a worm used the hole too.",
+   "quote": {
+    "text": "The danger now is the servers that have already been compromised.",
+    "by": "Huntress, report of December 11, 2026",
+    "ref": 29
+   },
+   "cost": "At least 3,722 servers at about 3,354 organizations by December 15. Huntress counted only what it sees itself.",
+   "text": [
+    "flowchart LR",
+    "  finder[Adam Kues, with AI] -->|report| maker[Microsoft]",
+    "  maker -->|update| web",
+    "  attacker[Attacker] -->|goal| agents[ARTEX agents]",
+    "  agents -->|one request| web",
+    "  subgraph site [Server on the internet]",
+    "    web[Web server] --> door[Secret door]",
+    "    web --> keys[Machine keys]",
+    "  end",
+    "  keys -.->|still work later| attacker",
+    "  web -->|worm| more[Other open servers]"
+   ],
+   "draw": {
+    "finder": "user",
+    "maker": "building",
+    "attacker": "user",
+    "agents": "robot",
+    "web": "server",
+    "door": "terminal",
+    "keys": "key",
+    "more": "rack"
+   },
+   "chain": [
+    {
+     "name": "Found with AI",
+     "text": "For a month, Adam Kues studied the web server with the help of AI models of OpenAI. On December 2, both companies reported the hole to Microsoft.",
+     "ref": 28,
+     "on": [
+      "finder",
+      "finder>maker"
+     ],
+     "hit": []
+    },
+    {
+     "name": "The race starts",
+     "text": "The update came on December 8. From then on, everybody knew that there was a hole. A server is safe only after the update and a restart.",
+     "ref": 27,
+     "stop": "The update and the restart happen on the first day.",
+     "on": [
+      "maker",
+      "maker>web"
+     ],
+     "hit": []
+    },
+    {
+     "name": "Agents attack",
+     "text": "Attacks began on December 9. Microsoft saw ARTEX in many of them: AI agents that try one thing after another, without a break.",
+     "ref": 27,
+     "stop": "A server that need not be on the internet is not on it.",
+     "on": [
+      "attacker",
+      "attacker>agents",
+      "agents",
+      "agents>web"
+     ],
+     "hit": [
+      "web"
+     ]
+    },
+    {
+     "name": "81 servers in 13 hours",
+     "text": "One attacker put secret doors on 81 servers of US authorities in less than 13 hours, says the company Infrawatch. It is highly likely that ARTEX did the work.",
+     "ref": 30,
+     "stop": "An alarm rings when a web server starts programs that it never starts.",
+     "on": [
+      "web>door",
+      "door"
+     ]
+    },
+    {
+     "name": "The keys are copied",
+     "text": "Agents also looked for the machine keys of the server. Who has a copy can come back after the update.",
+     "ref": 27,
+     "stop": "After a break-in, the server gets new keys and not only the update.",
+     "on": [
+      "web>keys",
+      "keys",
+      "keys>attacker"
+     ]
+    },
+    {
+     "name": "Then a worm",
+     "text": "On December 15, Microsoft reported a worm. It goes from one open server to the next by itself.",
+     "ref": 27,
+     "on": [
+      "web>more",
+      "more"
+     ]
+    }
+   ],
+   "quirk": {
+    "text": "The attacker of the 81 servers made a mistake too. The list of the break-ins, with the keys to each door, was open on the internet. Infrawatch found it there and told the authorities.",
+    "ref": 30
+   },
+   "doors": [
+    [
+     "tech:artex",
+     "Read about: ARTEX"
+    ],
+    [
+     "tech:ai-agents",
+     "Read about: AI agents"
+    ],
+    [
+     "links:security-wannacry",
+     "See an older worm: WannaCry"
+    ]
+   ]
   }
  ],
  "refs": [
@@ -2016,6 +2141,30 @@
    "publisher": "oss-security mailing list, at Openwall",
    "url": "https://www.openwall.com/lists/oss-security/2024/03/29/4",
    "read": "2026-12-28"
+  },
+  {
+   "title": "Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance",
+   "publisher": "Microsoft",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "NemesIIS: Pre-Authentication Remote Code Execution in Microsoft IIS and ASP.NET Framework",
+   "publisher": "Searchlight Cyber",
+   "url": "https://www.slcyber.io/research/nemesiis",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET",
+   "publisher": "Huntress",
+   "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Chinese-speaking ARTEX Actor Gains Access To Over 80 U.S. Government Servers In Under 13 hours",
+   "publisher": "Infrawatch",
+   "url": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis",
+   "read": "2026-12-29"
   }
  ]
 }
