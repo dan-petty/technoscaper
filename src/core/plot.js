@@ -48,7 +48,7 @@ export function table(title, head, rows, mark = -1) {
 
 /** How much is new in each decade, as bars. items: [{ from, n }]. year: its bar stands out. go: a click opens a decade. */
 export function bars({ items, year, go }) {
-  const W = 320, H = 62, Y0 = 46, w = W / items.length, max = Math.max(...items.map(i => i.n)), [svg, add] = sheet(W, H, `New in each decade, from ${items.map(i => `${i.from}s: ${i.n}`).join(', ')}`, 'line-chart bars');
+  const W = 320, H = 62, Y0 = 46, w = W / items.length, max = Math.max(...items.map(i => i.n)), [svg, add] = sheet(W, H, `New in each decade, from ${items.map(i => `${i.name ?? `${i.from}s`}: ${i.n}`).join(', ')}`, 'line-chart bars');
   items.forEach((i, k) => { const h = i.n ? Math.max(1.5, i.n / max * (Y0 - 12)) : 0, on = year >= i.from && year < i.from + 10; add('rect', { class: on ? 'at' : 'bar', x: k * w + 1, y: Y0 - h, width: w - 2, height: h }); if (on) add('text', { x: Math.min(W - 8, Math.max(8, k * w + w / 2)), y: Y0 - h - 3, 'text-anchor': 'middle' }, i.n); });
   add('line', { class: 'base', x1: 0, x2: W, y1: Y0, y2: Y0 }); for (const i of items) if (i.from % 50 === 0) add('text', { x: items.indexOf(i) * w, y: H - 3 }, i.from);
   svg.onclick = e => { const b = svg.getBoundingClientRect(); go(items[Math.min(items.length - 1, Math.max(0, Math.floor((e.clientX - b.left) / b.width * items.length)))].from); }; return svg;

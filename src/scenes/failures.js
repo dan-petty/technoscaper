@@ -1,4 +1,4 @@
-// Famous failures, famous security events and stories of tracking: all of them on terraces, by kind and time, and each one as a drawing of the system. The fault, or the attack, goes from part to part. A safeguard stops it, and the rest goes on.
+// Famous failures, famous security events, stories of tracking and stories of states: all of them on terraces, by kind and time, and each one as a drawing of the system. The fault, or the attack, goes from part to part. A safeguard stops it, and the rest goes on.
 import { terraces, tools, list } from './protocols.js';
 import { place, made } from './diagram.js';
 import { frames } from './health.js';
@@ -11,6 +11,7 @@ const WORDS = {
   failures: { title: 'Famous failures', caption: n => `${n} failures of technology, by kind.`, early: 1960, trend: 'Failures on this page, by decade', one: 'Failure', all: 'See all failures', goes: 'The fault goes', run: 'Let it happen', step: 'Cause', hint: 'Click to see its part in the failure.' },
   privacy: { title: 'Who follows you', caption: n => `${n} true stories of tracking, ads and surveillance, by the way in.`, early: 2000, trend: 'Stories on this page, by decade', one: 'Story', all: 'See all stories of tracking', goes: 'The data goes', run: 'Follow the data', step: 'Step', hint: 'Click to see what happens to the data here.', harm: 'Result', note: '\u201cThe FTC says\u201d means that it comes from a complaint of the Federal Trade Commission, the US agency that protects consumers. These cases ended with an agreement or an order, or a court still had to decide.' },
   security: { title: 'Famous security events', caption: n => `${n} attacks on computers, by the way in.`, early: 1980, trend: 'Events on this page, by decade', one: 'Security event', all: 'See all security events', goes: 'The attack goes', run: 'Let it happen', step: 'Step', hint: 'Click to see its part in the attack.' },
+  states: { title: 'When states use the network', caption: n => `${n} true stories of censorship, espionage, disruption and drones.`, early: 1960, before: 'Before 1970', trend: 'Stories on this page, by decade', one: 'Story', all: 'See all stories of states', goes: 'The story goes', run: 'Let it happen', step: 'Step', hint: 'Click to see its part in the story.', harm: 'Result', note: 'States seldom say what they do. Where a state, a company or a researcher makes a claim, the text says who. A number from one side of a war can be wrong.' },
 };
 export async function page(app, id, first) {
   const file = await app.data(id), one = file.items.find(x => x.id === first), lib = await library(app.data).catch(() => new Map()); return one ? story(app, file, lib, one) : overview(app, file, lib);
@@ -21,7 +22,7 @@ const told = (x, line) => { const all = [line('p', x.story, x.ref)]; if (x.quote
 function overview(app, file, lib) {
   const door = d => ({ scene: 'links', arg: `${file.id}-${d.id}` }), W = WORDS[file.id], all = { ...file, layers: file.kinds, items: file.items.map(d => ({ ...d, since: d.year, layer: d.kind })) };
   return terraces(app, all, lib, null, {
-    id: file.id, plain: true, title: W.title, caption: `${W.caption(file.items.length)} Time runs to the right. A second click shows how it went through the system.`, early: W.early, over: 3.4, trend: W.trend, bright: () => true, enter: door,
+    id: file.id, plain: true, title: W.title, caption: `${W.caption(file.items.length)} Time runs to the right. A second click shows how it went through the system.`, early: W.early, before: W.before, over: 3.4, trend: W.trend, bright: () => true, enter: door,
     body: (d, { line, door: link }) => [...told(d, line), list('facts', line('li', ['Date', d.when ?? day(d.date)]), line('li', [W.harm ?? 'Harm', d.cost])), link('See how it happened', 'links', `${file.id}-${d.id}`)],
   });
 }

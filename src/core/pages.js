@@ -2,13 +2,13 @@
 /** The folder of each scene that has text pages. */
 export const FOLDER = { assembly: 'machine', tech: 'technology', stack: 'company', section: 'place', diagram: 'diagram', links: 'signal', tour: 'tour' };
 /** The topics of the Signals scene that have a text page. Only a packet header and a failure have a page of their own: the others are short, and stand together. */
-const TOPIC = /^(cables|wireless|spectrum|interference|materials|connect|oncall|protocols|packets|addresses|headers|failures|security|privacy|protect|live)(-|$)/;
+const TOPIC = /^(cables|wireless|spectrum|interference|materials|connect|oncall|protocols|packets|addresses|headers|failures|security|privacy|protect|states|live)(-|$)/;
 /** Addresses that are lists, examples or private things, and not one thing with a page. */
 const NONE = { tech: /^$|^age-/, stack: /^$|^all\b/, assembly: /^$/, tour: /^$/, diagram: /^[^-]*$/ /* the examples and the drawing of the visit have one word */ };
 /** The page of a door, from the start of the site, or null. A part of a machine or a company leads to the page of the whole. */
 export function pageOf(scene, arg = '') {
   if (!FOLDER[scene] || NONE[scene]?.test(arg)) return null; if (scene === 'section' && !arg) arg = 'marseille'; if (scene === 'assembly' || scene === 'stack') arg = arg.split('-')[0];
-  if (scene === 'links') { if (!TOPIC.test(arg)) return null; arg = arg.split('-').slice(0, /^(headers|failures|security|privacy)-/.test(arg) ? 2 : 1).join('-'); }
+  if (scene === 'links') { if (!TOPIC.test(arg)) return null; arg = arg.split('-').slice(0, /^(headers|failures|security|privacy|states)-/.test(arg) ? 2 : 1).join('-'); }
   return /^[a-z0-9-]+$/.test(arg) ? `${FOLDER[scene]}/${arg}/` : null;
 }
 /** The form that reports a wrong fact, with the address of the drawing filled in. home: the start of the site. Only plain names go into it: the address of a visitor's own diagram holds its text, so that stays out. */
