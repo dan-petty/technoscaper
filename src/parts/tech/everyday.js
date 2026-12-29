@@ -75,6 +75,28 @@ export default {
     const hand = group(at(slab(.13, .06, .46, .04, t(.2)), -.28, .3, .16), many(box(.13, .05, .11), [[-.28, .27, -.02], [-.28, .27, .34]], t(.2)), tube([[-.3, .28, .4], [-.42, .15, .46], [-.38, .1, .3], [-.44, .12, .2], [-.37, .14, .08]], .014, t(.25), 40, 8));
     return k.pack(group(base(k), frame, at(group(body, at(group(front2, hand, at(turn(sheet(.42, .36), -.25, 0, 0), .11, .28, .02)), 0, 0, -.2), at(turn(sheet(.42, .24), -1.45, 0, 0), .11, .085, .53)), 0, 0, .06)));
   },
+  // Two generations: the typewriter of 1964 that writes on tape, and a machine with a screen and diskettes.
+  'word-processor': k => {
+    const { group, at, box, many, cyl, slab, turn, bar } = k, keys = (w, n, rows, z) => many(box(w * .75, .02, w * .75), times(n * rows, i => [(i % n - (n - 1) / 2) * w, 0, z + Math.floor(i / n) * w]), t(.95));
+    const reel = (x, y) => group(at(front(k, .075, .02, t(.35, 3), 28), x, y, .012), at(front(k, .025, .03, t(.95), 16), x, y, .02));
+    const type = group(at(slab(.44, .1, .4, .05, t(.72, 2)), 0, 0, 0), at(slab(.44, .09, .2, .04, t(.72, 2)), 0, .1, -.1), at(keys(.038, 10, 3, .06), 0, .11, 0), at(turn(cyl(.035, .035, .5, t(.2), 20), 0, 0, H), .25, .21, -.12), at(turn(box(.32, .26, .006, t(.99)), -.18, 0, 0), 0, .22, -.15), many(box(.22, .012, .004), times(4, i => [0, .42 - i * .035, -.17 + i * .006]), t(.3)));
+    const tape = group(at(box(.46, .52, .22, t(.82)), 0, 0, 0), at(box(.4, .2, .01, t(.6)), 0, .28, .112), at(box(.4, .2, .01, t(.6)), 0, .05, .112), at(group(reel(-.1, .38), reel(.1, .38), reel(-.1, .15), reel(.1, .15)), 0, 0, .118));
+    const screen = group(at(slab(.5, .1, .5, .03, t(.86)), 0, 0, 0), at(box(.46, .4, .34, t(.86)), 0, .1, -.06), at(box(.28, .28, .01, t(.12)), -.06, .16, .112), at(box(.25, .24, .008, t(.1)), -.06, .18, .118), many(box(1, .016, .006), [.2, .17, .22, .12, .2, .15].map((w, i) => [-.17 + w / 2, .39 - i * .034, .125, 0, w, 1, 1]), sig(k)), at(box(.05, .28, .01, t(.2)), .16, .16, .112), at(box(.012, .2, .012, t(.9)), .16, .2, .118), at(keys(.042, 10, 3, .14), 0, .11, 0));
+    const disk = group(at(turn(slab(.2, .008, .2, .01, t(.15)), 0, .3, 0), 0, 0, 0), at(cyl(.025, .025, .012, t(.95), 18), 0, 0, 0)), page = group(at(turn(slab(.24, .006, .32, .005, t(.99)), 0, -.15, 0), 0, 0, 0));
+    return k.pack(group(base(k), at(tape, -.33, .05, -.42), at(type, -.33, .05, .1), at(screen, .3, .05, -.1), at(disk, .44, .056, .43), at(page, .14, .056, .4), many(box(.15, .004, .01), times(5, i => [.14, .064, .32 + i * .04, .15]), t(.4))));
+  },
+  // The front is open. Light goes from the page to the drum, and the drum prints with powder.
+  photocopier: k => {
+    const { group, at, box, many, cyl, slab, turn, bar, tube, washer } = k, y = .05, w = .92, d = .72, round = (r, l, hint, x, h) => at(turn(cyl(r, r, l, hint, 40), H, 0, 0), x, h, 0);
+    const shell = group(at(box(w, .1, d, t(.85)), 0, y, 0), at(box(w, .72, .03, t(.62)), 0, y + .1, -d / 2 + .015), at(box(.04, .72, d, t(.8)), -w / 2 + .02, y + .1, 0), at(box(.04, .1, d, t(.8)), w / 2 - .02, y + .1, 0), at(box(.04, .44, d, t(.8)), w / 2 - .02, y + .38, 0), at(box(w, .05, .12, t(.85)), 0, y + .8, d / 2 - .06), at(box(w, .05, .08, t(.85)), 0, y + .8, -d / 2 + .04), many(box(.16, .05, d), [[-w / 2 + .08, y + .8, 0], [w / 2 - .08, y + .8, 0]], t(.85)));
+    const glassTop = at(box(.6, .02, .52, t(.7, 2)), 0, y + .815, 0), original = group(at(slab(.42, .008, .32, .005, t(.99)), 0, y + .84, .02), many(box(.32, .004, .016), times(5, i => [0, y + .849, -.08 + i * .05]), t(.3)));
+    const lid = at(turn(box(.86, .04, .6, t(.4)), -1.15, 0, 0), 0, y + 1.1, -.25);
+    const drum = group(round(.19, .5, t(.55, 1), 0, y + .4), round(.05, .56, t(.9), 0, y + .4), many(box(.008, .02, .36), times(5, i => [Math.sin(-.9 + i * .22) * .192, y + .4 + Math.cos(-.9 + i * .22) * .185, .03]), t(.05)));
+    const toner = group(at(box(.14, .16, .5, t(.15)), -.3, y + .36, 0), round(.045, .5, t(.3), -.215, y + .44)), heat = group(round(.05, .5, t(.6, 3), .34, y + .26), round(.05, .5, t(.25), .34, y + .16));
+    const lamp = group(round(.022, .54, sig(k), -.2, y + .72), many(bar([-.17, y + .71, .2], [-.05, y + .6, .2], .007, sig(k), 8), [[0, 0, 0], [0, 0, -.12], [0, 0, -.24]], sig(k)));
+    const copy = group(at(slab(.34, .008, .42, .005, t(.99)), .58, y + .21, .02), many(box(.012, .004, .3), times(5, i => [.5 + i * .05, y + .219, .02]), t(.3))), stock = group(at(box(.3, .1, .44, t(.97)), -.28, y + .1, .02));
+    return k.pack(group(base(k, 1.4, 1.1), at(group(shell, glassTop, original, lid, drum, toner, heat, lamp, copy, stock), -.1, 0, 0)));
+  },
   // The red line of the scanner crosses all bars at once, so the package can lie in almost any way.
   barcode: k => {
     const { group, at, box, many, bar, turn, slab, extrude } = k, B = '10101100011011001100101101110100110101010111001011100110110011010001011101001101';

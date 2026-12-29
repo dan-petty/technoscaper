@@ -1,7 +1,7 @@
 {
  "id": "failures",
  "title": "Famous failures",
- "asOf": "2026-12-28",
+ "asOf": "2026-12-29",
  "kinds": [
   {
    "id": "change",
@@ -392,6 +392,100 @@
    "doors": [
     ["tech:unix", "Read about: Unix"],
     ["tech:smtp-email", "Read about: E-mail"]
+   ]
+  },
+  {
+   "id": "att",
+   "name": "The long-distance crash",
+   "date": "1990-01-15",
+   "year": 1990,
+   "kind": "networks",
+   "what": "One telephone switch in New York restarted after a small fault. Its \"I am back\" message upset the next switches, and they upset others. Long-distance calls of AT&T failed for nine hours.",
+   "ref": 32,
+   "story": "In December 1989, AT&T put new software into all 114 of its long-distance switches. On January 15, 1990, one switch in New York had a fault and restarted, which takes a few seconds. Then it sent calls again, and so told the others that it was back. If a second message came while a switch was still noting the first, that switch failed too, restarted, and did the same to its neighbors. The wave ran through the network again and again, until AT&T reduced the messages.",
+   "quote": {
+    "text": "It was a chain reaction. Any switch that was connected to B was put into the same condition.",
+    "by": "Larry Seese of AT&T, in Telephony magazine, January 1990",
+    "ref": 31
+   },
+   "cost": "Nine hours. About seventy million calls did not go through, and 60,000 people had no telephone service at all.",
+   "text": [
+    "flowchart LR",
+    "  subgraph ny [New York]",
+    "    line[Faulty line equipment] --> one[First switch]",
+    "  end",
+    "  subgraph rest [The other switches]",
+    "    one -->|I am back, twice| two[Second switch]",
+    "    one -->|I am back, twice| three[Third switch]",
+    "    two -->|again and again| all[The other 111]",
+    "    three -->|again and again| all",
+    "  end",
+    "  code[New software] --> two",
+    "  people[Callers] --> all"
+   ],
+   "draw": {
+    "line": "junction",
+    "one": "switch",
+    "two": "switch",
+    "three": "switch",
+    "all": "rack",
+    "code": "code",
+    "people": "phone"
+   },
+   "chain": [
+    {
+     "name": "New software for all",
+     "text": "In mid-December 1989, all 114 switches got the new program. The fault was in it, and nobody saw it for a month.",
+     "ref": 31,
+     "stop": "A few switches get the new program first.",
+     "on": ["code", "code>two"]
+    },
+    {
+     "name": "A small fault",
+     "text": "Equipment for the lines had a problem. The switch in New York stopped new calls and restarted. That takes four to six seconds, and it is normal.",
+     "ref": 31,
+     "on": ["line", "line>one", "one"],
+     "hit": ["line"]
+    },
+    {
+     "name": "I am back",
+     "text": "The switch worked again and sent the next calls. For the others, such a message means: this switch is back.",
+     "ref": 31,
+     "stop": "A switch that is busy with a message lets the next one wait.",
+     "on": ["one>two", "two", "one>three", "three"]
+    },
+    {
+     "name": "Two messages are too many",
+     "text": "A second message came while a switch still noted the first. Its new program failed, and it restarted too.",
+     "ref": 31,
+     "stop": "The program is tested with two messages close together.",
+     "on": ["one>two", "two", "one>three", "three"],
+     "hit": ["two", "three"]
+    },
+    {
+     "name": "It repeats itself",
+     "text": "Each switch that came back sent messages, and knocked over its neighbors. The same happened again and again.",
+     "ref": 31,
+     "stop": "Fewer messages between the switches. That is how AT&T ended it.",
+     "on": ["two>all", "three>all", "all"],
+     "hit": ["two", "three"]
+    },
+    {
+     "name": "No connection",
+     "text": "The callers could not make long-distance calls for nine hours.",
+     "ref": 32,
+     "on": ["people", "people>all", "all"],
+     "hit": ["all"],
+     "cut": ["people>all"]
+    }
+   ],
+   "quirk": {
+    "text": "Each switch did the right thing: find a fault, restart, and tell the others. The repair itself carried the fault through the country.",
+    "ref": 31
+   },
+   "doors": [
+    ["tech:digital-exchange", "Read about: digital exchanges"],
+    ["links:failures-facebook", "See a later one: Facebook disappears"]
    ]
   },
   {
@@ -842,6 +936,96 @@
    },
    "doors": [
     ["tech:deep-space-network", "Read about: Deep Space Network"]
+   ]
+  },
+  {
+   "id": "y2k",
+   "name": "The year 2000 problem",
+   "date": "2000-01-01",
+   "year": 2000,
+   "kind": "numbers",
+   "what": "Programs kept only two digits of the year, so 2000 looked like 1900. Years of repair work came first. On the night itself, few big things broke.",
+   "ref": 34,
+   "story": "To save room on punched cards, programs kept the year as two digits: 85 for 1985. In 2000, the same digits would mean 1900. Bob Bemer noticed this in 1958 and warned for twenty years, with little success. Before the date, some companies expected a cost of 400 to 600 billion dollars. Programmers checked and repaired old systems around the world. Few major errors came. Most look back and thank the repair work. Critics say that countries that did little also had few problems.",
+   "quote": {
+    "text": "the first challenge of the 21st century successfully met",
+    "by": "Bill Clinton, President of the United States",
+    "ref": 34
+   },
+   "cost": "Expected before: 400 to 600 billion dollars. Real errors were few, but in England 154 pregnant women got a wrong risk from a test.",
+   "text": [
+    "flowchart LR",
+    "  subgraph before [Before 2000]",
+    "    dates[Years with two digits] --> prog[Programs everywhere]",
+    "    team[Programmers] -->|check and repair| prog",
+    "  end",
+    "  subgraph after [January 2000]",
+    "    prog -->|repaired| good[Most systems work]",
+    "    prog -->|missed| sign[Sign shows 1900]",
+    "    prog -->|missed| page[Page shows 19100]",
+    "    prog -->|missed| test[Medical test]",
+    "  end"
+   ],
+   "draw": {
+    "dates": "clock",
+    "prog": "server",
+    "team": "users",
+    "good": "building",
+    "sign": "clock",
+    "page": "browser",
+    "test": "document"
+   },
+   "chain": [
+    {
+     "name": "Two digits are saved",
+     "text": "A punched card had room for 80 characters. Two digits less for each date helped a lot.",
+     "ref": 34,
+     "stop": "The year gets four digits from the start.",
+     "on": ["dates", "dates>prog"]
+    },
+    {
+     "name": "A warning in 1958",
+     "text": "Bob Bemer saw the problem in a program for family trees. For twenty years, he warned programmers, IBM and the government. It did not help.",
+     "ref": 34,
+     "stop": "The first warning is heard, while there are few programs.",
+     "on": ["dates"]
+    },
+    {
+     "name": "The programs stay",
+     "text": "Old programs were still in use decades later, and new ones used their data.",
+     "ref": 34,
+     "on": ["prog"],
+     "hit": ["prog"]
+    },
+    {
+     "name": "The great repair",
+     "text": "Companies and countries looked through their systems and corrected them. Not all countries did so.",
+     "ref": 34,
+     "stop": "The check finds each last program.",
+     "on": ["team", "team>prog", "prog>good", "good"]
+    },
+    {
+     "name": "What was missed",
+     "text": "The sign of a school in Nantes said 1900, and web pages showed the year 19100. These errors were only funny.",
+     "ref": 34,
+     "on": ["prog>sign", "sign", "prog>page", "page"],
+     "hit": ["sign", "page"]
+    },
+    {
+     "name": "One error stayed until May",
+     "text": "In Sheffield, a computer calculated the ages of pregnant women wrongly. 154 of them got a wrong risk for Down syndrome. It was found on May 24.",
+     "ref": 34,
+     "on": ["prog>test", "test"],
+     "hit": ["test"]
+    }
+   ],
+   "quirk": {
+    "text": "Why 19100? Some programs counted the years since 1900 and wrote \"19\" in front. After 99 comes 100, and so 1999 became 19100.",
+    "ref": 34
+   },
+   "doors": [
+    ["tech:punched-card", "Read about: punched cards"],
+    ["tech:mainframe-today", "Read about: the mainframe today"]
    ]
   },
   {
@@ -1573,6 +1757,105 @@
    ]
   },
   {
+   "id": "aws",
+   "name": "An empty address at Amazon",
+   "date": "2025-10-20",
+   "year": 2025,
+   "kind": "timing",
+   "what": "Two helpers changed the same address at the same moment, and it ended up empty. A database of Amazon could not be found, and apps around the world stopped.",
+   "ref": 33,
+   "story": "On October 20, 2025, the address of DynamoDB, a large database of Amazon Web Services, vanished in one region in the United States. Two programs keep such addresses up to date. One was slow and wrote an old plan over a new one. The other cleaned up old plans at that moment, and deleted it. The address was then empty. People had to repair it by hand. That took about three hours, but other services had lost track of their servers. The disruption lasted more than 15 hours.",
+   "quote": {
+    "text": "it was like trying to call someone when the phone book has no listing for them",
+    "by": "ThousandEyes, analysis of the outage, October 2025",
+    "ref": 33
+   },
+   "cost": "More than 15 hours with problems. Slack, Atlassian and Snapchat were among the services that people missed.",
+   "text": [
+    "flowchart LR",
+    "  subgraph names [Keeps the addresses up to date]",
+    "    plan[Planner] --> slow[Slow worker]",
+    "    plan --> fast[Fast worker]",
+    "  end",
+    "  slow -->|old plan| entry[Address]",
+    "  fast -->|clean-up| entry",
+    "  entry --> data[DynamoDB database]",
+    "  subgraph need [Services that need it]",
+    "    data --> start[Start of new servers]",
+    "    start --> share[Load balancers]",
+    "    data --> app[Apps]",
+    "  end",
+    "  people[Users] --> app"
+   ],
+   "draw": {
+    "plan": "document",
+    "slow": "gear",
+    "fast": "gear",
+    "entry": "dns",
+    "data": "database",
+    "start": "server",
+    "share": "balancer",
+    "app": "phone",
+    "people": "users"
+   },
+   "chain": [
+    {
+     "name": "Two workers, one address",
+     "text": "A planner says which address is right. Several workers write it, each on its own, so that one can fail.",
+     "ref": 33,
+     "on": ["plan", "plan>slow", "plan>fast", "fast"]
+    },
+    {
+     "name": "One is very slow",
+     "text": "One worker had an old plan and needed much longer than normal. It had checked at the start that its plan was new enough.",
+     "ref": 33,
+     "stop": "It checks again just before it writes.",
+     "on": ["slow"],
+     "hit": ["slow"]
+    },
+    {
+     "name": "Old over new",
+     "text": "The slow worker wrote its old plan over the new one of the fast worker.",
+     "ref": 33,
+     "stop": "The address does not accept a plan older than its own.",
+     "on": ["slow>entry", "entry"],
+     "hit": ["entry"]
+    },
+    {
+     "name": "Then the clean-up",
+     "text": "The fast worker deleted plans that were many steps old. The one now in use was among them. The address was empty.",
+     "ref": 33,
+     "stop": "A plan that is in use cannot be deleted.",
+     "on": ["fast", "fast>entry", "entry"],
+     "hit": ["entry"]
+    },
+    {
+     "name": "Repair by hand",
+     "text": "The programs could not get out of this state alone. Until 9:25 UTC, nobody could find the database. Then the old addresses had to run out.",
+     "ref": 33,
+     "on": ["entry>data", "data", "app", "data>app"],
+     "hit": ["app"],
+     "cut": ["entry>data", "data>app"]
+    },
+    {
+     "name": "The long tail",
+     "text": "Other services had lost track of their servers. New servers failed to start for another 11 hours, and the health checks of load balancers failed.",
+     "ref": 33,
+     "on": ["data>start", "start", "start>share", "share", "people", "people>app"],
+     "hit": ["start", "share"]
+    }
+   ],
+   "quirk": {
+    "text": "The database worked the whole time. Only its address was missing.",
+    "ref": 33
+   },
+   "doors": [
+    ["tech:dns", "Read about: DNS"],
+    ["diagram:how-dns", "See how a name becomes an address"],
+    ["stack:amazon", "Open the technology of Amazon"]
+   ]
+  },
+  {
    "id": "cloudflare",
    "name": "A file twice as long",
    "date": "2025-11-18",
@@ -1868,6 +2151,31 @@
    "publisher": "CrowdStrike",
    "url": "https://www.crowdstrike.com/blog/to-our-customers-and-partners/",
    "read": "2026-12-28"
+  },
+  {
+   "title": "The Risks Digest, volume 9, issue 62",
+   "publisher": "ACM Committee on Computers and Public Policy",
+   "url": "https://catless.ncl.ac.uk/Risks/9.62.html",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "The Hacker Crackdown",
+   "publisher": "Bruce Sterling, Project Gutenberg",
+   "url": "https://www.gutenberg.org/ebooks/101",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "AWS Outage Analysis: October 20, 2025",
+   "publisher": "ThousandEyes",
+   "url": "https://www.thousandeyes.com/blog/aws-outage-analysis-october-20-2025",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Year 2000 problem",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Year_2000_problem",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
   }
  ]
 }

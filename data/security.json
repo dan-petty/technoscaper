@@ -595,6 +595,264 @@
    ]
   },
   {
+   "id": "sony",
+   "name": "Sony Pictures",
+   "date": "2014-11-24",
+   "year": 2014,
+   "kind": "machines",
+   "what": "A group copied the films, mail and salaries of a film studio, published them, and erased its computers. It wanted a comedy about North Korea to disappear.",
+   "ref": 36,
+   "story": "On November 24, 2014, computers at Sony Pictures showed a warning and stopped working. A group with the name Guardians of Peace had copied files for at least two months. It published mail, salaries and unreleased films. Then it demanded that Sony withdraw The Interview, a comedy about a plot against the leader of North Korea, and threatened movie theaters. The large chains did not show the film. The United States accused North Korea, which denies it. Some experts had doubts.",
+   "quote": {
+    "text": "We will respond proportionally and we will respond in a place and time and manner that we choose.",
+    "by": "Barack Obama, President of the United States, December 19, 2014",
+    "ref": 36
+   },
+   "cost": "Sony Pictures set 15 million dollars aside for the damage in the first quarter of 2015.",
+   "text": [
+    "flowchart LR",
+    "  group[Guardians of Peace] -->|two months or more| net",
+    "  subgraph studio [Sony Pictures]",
+    "    net[Network] --> files[Mail, salaries, films]",
+    "    net --> desk[Computers]",
+    "    film[The Interview]",
+    "  end",
+    "  files -->|published| web[Internet]",
+    "  group -->|threat| hall[Movie theaters]",
+    "  film --> hall",
+    "  film --> online[Sold online]"
+   ],
+   "draw": {
+    "group": "users",
+    "net": "switch",
+    "files": "document",
+    "desk": "computer",
+    "film": "camera",
+    "web": "globe",
+    "hall": "building",
+    "online": "browser"
+   },
+   "chain": [
+    {
+     "name": "Inside without a sound",
+     "text": "The attackers were in the network for at least two months and copied files. Nobody noticed.",
+     "ref": 36,
+     "stop": "An alarm rings when a lot of data leaves the network.",
+     "on": [
+      "group",
+      "group>net",
+      "net"
+     ]
+    },
+    {
+     "name": "Everything in one network",
+     "text": "Mail, salaries, private data of employees and new films: they reached all of it.",
+     "ref": 36,
+     "stop": "Important data has its own network and its own logins.",
+     "on": [
+      "net>files",
+      "files"
+     ],
+     "hit": [
+      "files"
+     ]
+    },
+    {
+     "name": "The computers are erased",
+     "text": "A program deleted the data on the machines. The screens showed a warning of the group.",
+     "ref": 36,
+     "stop": "Copies are kept where the network cannot reach them.",
+     "on": [
+      "net>desk",
+      "desk"
+     ],
+     "hit": [
+      "desk"
+     ]
+    },
+    {
+     "name": "The private life in public",
+     "text": "One package after another appeared on the internet. Private mail of the managers was among them.",
+     "ref": 36,
+     "on": [
+      "files>web",
+      "web"
+     ],
+     "hit": [
+      "web"
+     ]
+    },
+    {
+     "name": "A threat to theaters",
+     "text": "The group threatened attacks on theaters that show the film. The large chains stepped back, and Sony canceled the normal start.",
+     "ref": 36,
+     "on": [
+      "group>hall",
+      "hall",
+      "film",
+      "film>hall"
+     ],
+     "hit": [
+      "hall"
+     ],
+     "cut": [
+      "film>hall"
+     ]
+    },
+    {
+     "name": "It comes out online",
+     "text": "Sony sold the film as a download instead. In 2018, the United States charged a man from North Korea.",
+     "ref": 36,
+     "on": [
+      "film",
+      "film>online",
+      "online"
+     ]
+    }
+   ],
+   "quirk": {
+    "text": "Barack Obama said that Sony made a mistake when it pulled the film.",
+    "ref": 36
+   },
+   "doors": [
+    [
+     "links:security-notpetya",
+     "See another one that erases: NotPetya"
+    ],
+    [
+     "links:states",
+     "Read about states and the internet"
+    ]
+   ]
+  },
+  {
+   "id": "opm",
+   "name": "The files of US employees",
+   "date": "2015-04-15",
+   "year": 2015,
+   "kind": "logins",
+   "what": "Attackers copied the security files of people who work for the US government, or wanted to. The files name family and friends too. Millions of fingerprints were taken too.",
+   "ref": 37,
+   "story": "Who wants to see secrets of the US government fills in a long form about his life. The Office of Personnel Management (OPM) keeps these forms. On May 7, 2014, attackers logged in as an employee of a company that worked for the office. The office had just found another break-in, but it did not see this one until April 15, 2015. About 22.1 million records were affected. The attack is widely attributed to a state agency of China. Inspectors had warned about weak protection.",
+   "quote": {
+    "text": "It's a treasure trove of information about everybody who has worked for, tried to work for, or works for the United States government.",
+    "by": "James Comey, head of the FBI",
+    "ref": 37
+   },
+   "cost": "About 22.1 million records and 5.6 million sets of fingerprints. A settlement in court cost 63 million dollars.",
+   "text": [
+    "flowchart LR",
+    "  spy[Attackers] -->|pose as an employee| helper[Company KeyPoint]",
+    "  helper -->|login| net",
+    "  subgraph office [Office of Personnel Management]",
+    "    net[Network] --> forms[Security forms]",
+    "    net --> prints[Fingerprints]",
+    "    boss[Management] --> net",
+    "  end",
+    "  forms -->|copied| spy",
+    "  prints -->|copied| spy",
+    "  check[Inspectors] -->|warnings| boss"
+   ],
+   "draw": {
+    "spy": "user",
+    "helper": "building",
+    "net": "switch",
+    "forms": "document",
+    "prints": "badge",
+    "boss": "user",
+    "check": "lens"
+   },
+   "chain": [
+    {
+     "name": "Warnings on paper",
+     "text": "The inspectors had reported lasting weak points in the protection many times.",
+     "ref": 37,
+     "stop": "The management acts on the warnings, with a date for each.",
+     "on": [
+      "check",
+      "check>boss",
+      "boss",
+      "boss>net"
+     ]
+    },
+    {
+     "name": "One is found",
+     "text": "In March 2014, somebody outside noticed that data left the network of the office. This break-in was found. It was not the only one.",
+     "ref": 37,
+     "on": [
+      "net"
+     ]
+    },
+    {
+     "name": "Another one comes in",
+     "text": "On May 7, 2014, attackers logged in with the account of an employee of KeyPoint, a company that did work for the office.",
+     "ref": 37,
+     "stop": "A login needs a second proof, such as a chip card.",
+     "on": [
+      "spy",
+      "spy>helper",
+      "helper",
+      "helper>net"
+     ],
+     "hit": [
+      "net"
+     ]
+    },
+    {
+     "name": "The forms are copied",
+     "text": "The records name friends and family of the employees. So people who never worked for the state are in them too.",
+     "ref": 37,
+     "stop": "The files are encrypted, and each large copy is noticed.",
+     "on": [
+      "net>forms",
+      "forms",
+      "forms>spy"
+     ],
+     "hit": [
+      "forms"
+     ]
+    },
+    {
+     "name": "The fingerprints too",
+     "text": "5.6 million sets of fingerprints were taken. A password can be changed. A finger cannot.",
+     "ref": 37,
+     "on": [
+      "net>prints",
+      "prints",
+      "prints>spy"
+     ],
+     "hit": [
+      "prints"
+     ]
+    },
+    {
+     "name": "Almost a year later",
+     "text": "The office found the second break-in on April 15, 2015. Its head resigned that summer. A report of the Congress says that the leadership had not listened to the warnings.",
+     "ref": 38,
+     "on": [
+      "boss"
+     ],
+     "hit": [
+      "boss"
+     ]
+    }
+   ],
+   "quirk": {
+    "text": "The attackers used the names Tony Stark and Steve Rogers. These are the heroes Iron Man and Captain America.",
+    "ref": 37
+   },
+   "doors": [
+    [
+     "links:privacy",
+     "Read about privacy"
+    ],
+    [
+     "tech:passkey",
+     "Read about: passkeys"
+    ]
+   ]
+  },
+  {
    "id": "ukraine",
    "name": "Lights out in Ukraine",
    "date": "2015-12-23",
@@ -1268,6 +1526,133 @@
    ]
   },
   {
+   "id": "spectre",
+   "name": "Spectre and Meltdown",
+   "date": "2018-01-03",
+   "year": 2018,
+   "kind": "holes",
+   "what": "Processors work ahead to save time, and leave traces. Two groups of flaws let one program read the secrets of another. Almost every computer of 20 years was open to it.",
+   "ref": 32,
+   "story": "To be fast, a processor does the next steps before it knows if they are allowed. It throws away the wrong results, but traces stay in its cache. Several teams found in 2017 that a program can measure these traces and so read secrets of others. The makers worked in secret on updates. The news came out on January 3, 2018, some days before the plan. Meltdown is closed by updates of the operating system. Spectre is harder to use and also harder to stop.",
+   "quote": {
+    "text": "the vulnerability basically melts security boundaries which are normally enforced by the hardware",
+    "by": "The researchers, on the name Meltdown",
+    "ref": 32
+   },
+   "cost": "The update against Meltdown made some special work 5 to 30 percent slower. No trace of an attack stays in normal log files.",
+   "text": [
+    "flowchart LR",
+    "  subgraph machine [One computer]",
+    "    prog[Strange program] -->|wants a secret| cpu[Processor]",
+    "    cpu -->|reads ahead| mem[Memory with secrets]",
+    "    mem -->|a trace stays| cache[Cache]",
+    "    cache -->|measured time| prog",
+    "  end",
+    "  teams[Researchers] -->|report in 2017| makers[Chip makers]",
+    "  makers -->|updates| os[Operating system]",
+    "  os -->|new wall, some slower| cpu"
+   ],
+   "draw": {
+    "prog": "module",
+    "cpu": "chip",
+    "mem": "cache",
+    "cache": "drive",
+    "teams": "users",
+    "makers": "building",
+    "os": "shield"
+   },
+   "chain": [
+    {
+     "name": "Work ahead",
+     "text": "Memory is slow, so the processor does not wait. It guesses the next steps and does them early.",
+     "ref": 33,
+     "on": [
+      "cpu",
+      "cpu>mem"
+     ]
+    },
+    {
+     "name": "Too early for the check",
+     "text": "In Meltdown, the processor reads a secret before it has checked if the program may see it. Then it throws the result away.",
+     "ref": 34,
+     "stop": "The check comes before the reading.",
+     "on": [
+      "prog",
+      "prog>cpu",
+      "cpu>mem",
+      "mem"
+     ],
+     "hit": [
+      "mem"
+     ]
+    },
+    {
+     "name": "A trace in the cache",
+     "text": "The result is gone, but the cache still holds data from it. Data in the cache comes faster.",
+     "ref": 34,
+     "stop": "The cache is also put back to the state before.",
+     "on": [
+      "mem>cache",
+      "cache"
+     ],
+     "hit": [
+      "cache"
+     ]
+    },
+    {
+     "name": "Time tells the secret",
+     "text": "The program measures how long it waits, and learns the secret piece by piece. A web page could do it too, with JavaScript.",
+     "ref": 33,
+     "stop": "Browsers give web pages a less exact clock.",
+     "on": [
+      "cache>prog",
+      "prog"
+     ],
+     "hit": [
+      "prog"
+     ]
+    },
+    {
+     "name": "A secret of half a year",
+     "text": "Several teams found the flaws, each on its own. Chip makers and system makers prepared updates in silence.",
+     "ref": 34,
+     "on": [
+      "teams",
+      "teams>makers",
+      "makers"
+     ]
+    },
+    {
+     "name": "Updates with a price",
+     "text": "Systems now keep their memory apart from the programs. Some work became slower. New chips have changes inside.",
+     "ref": 34,
+     "on": [
+      "makers>os",
+      "os",
+      "os>cpu"
+     ]
+    }
+   ],
+   "quirk": {
+    "text": "The flaws were so severe that security researchers first believed the reports to be false.",
+    "ref": 34
+   },
+   "doors": [
+    [
+     "tech:microprocessor",
+     "Read about: microprocessors"
+    ],
+    [
+     "links:chip",
+     "See how a chip is made"
+    ],
+    [
+     "tech:virtual-machine",
+     "Read about: virtual machines"
+    ]
+   ]
+  },
+  {
    "id": "twitter",
    "name": "The Twitter accounts",
    "date": "2020-07-15",
@@ -1601,6 +1986,267 @@
     [
      "tech:configuration-management",
      "Read about: Configuration management"
+    ]
+   ]
+  },
+  {
+   "id": "log4shell",
+   "name": "Log4Shell",
+   "date": "2021-12-09",
+   "year": 2021,
+   "kind": "holes",
+   "what": "A small library that writes log files could be told to load a program from a stranger. It was in a very large number of products, often without the knowledge of the owner.",
+   "ref": 31,
+   "story": "Log4j is a free library for Java. It writes down what a program does. Since 2013, it had also looked up addresses inside the text that it wrote. So a line of text from a stranger could make a server load and run his program. Chen Zhaojun of Alibaba Cloud reported this on November 24, 2021. The fix came on December 9, and attacks were soon counted at more than a hundred a minute. The hard part was to find every product with Log4j inside.",
+   "quote": {
+    "text": "one of the most serious I've seen in my entire career, if not the most serious",
+    "by": "Jen Easterly, head of the US agency for cybersecurity (CISA)",
+    "ref": 31
+   },
+   "cost": "Hundreds of millions of devices were open to it. Attackers tried it on more than 40 percent of business networks, says Check Point.",
+   "text": [
+    "flowchart LR",
+    "  attacker[Attacker] -->|a line of text| app",
+    "  subgraph site [A server on the internet]",
+    "    app[Web application] -->|write this down| log[Log4j]",
+    "  end",
+    "  log -->|looks up an address| bad[Server of the attacker]",
+    "  bad -->|sends a program| app",
+    "  subgraph also [Log4j is also inside]",
+    "    log --> game[Minecraft]",
+    "    log --> cloud[iCloud, Steam, AWS]",
+    "  end",
+    "  finder[Chen Zhaojun] -->|report| care[Few volunteers]",
+    "  care -->|update| log"
+   ],
+   "draw": {
+    "attacker": "user",
+    "app": "server",
+    "log": "document",
+    "bad": "server",
+    "game": "browser",
+    "cloud": "cloud",
+    "finder": "user",
+    "care": "users"
+   },
+   "chain": [
+    {
+     "name": "A helpful function",
+     "text": "Log4j could replace a part of a text with something from another server. From 2013 on, it did this with every text that it wrote down.",
+     "ref": 31,
+     "stop": "A log file is only written. It never loads anything.",
+     "on": [
+      "log"
+     ]
+    },
+    {
+     "name": "Text from a stranger",
+     "text": "Programs write down what visitors send them. So a visitor could put the address of his own server into a log.",
+     "ref": 31,
+     "on": [
+      "attacker",
+      "attacker>app",
+      "app",
+      "app>log"
+     ],
+     "hit": [
+      "app"
+     ]
+    },
+    {
+     "name": "The server gets a program",
+     "text": "The library asked that server and ran the answer. The stranger then had the machine.",
+     "ref": 31,
+     "stop": "The server may open connections only to addresses that it needs.",
+     "on": [
+      "log>bad",
+      "bad",
+      "bad>app"
+     ],
+     "hit": [
+      "app"
+     ]
+    },
+    {
+     "name": "A report",
+     "text": "On November 24, 2021, Alibaba Cloud told the Apache foundation, where few volunteers care for the library. The update came on December 9.",
+     "ref": 31,
+     "stop": "Companies that use a library help to pay for its care.",
+     "on": [
+      "finder",
+      "finder>care",
+      "care",
+      "care>log"
+     ]
+    },
+    {
+     "name": "Where is it?",
+     "text": "Log4j was inside products of other products. Many owners did not know that they had it.",
+     "ref": 31,
+     "stop": "Each product comes with a list of its parts.",
+     "on": [
+      "log>game",
+      "game",
+      "log>cloud",
+      "cloud"
+     ],
+     "hit": [
+      "game",
+      "cloud"
+     ]
+    },
+    {
+     "name": "A hundred attacks a minute",
+     "text": "In the first days, researchers saw more than a hundred attacks each minute, in all parts of the world.",
+     "ref": 31,
+     "on": [
+      "attacker",
+      "attacker>app",
+      "app"
+     ],
+     "hit": [
+      "app"
+     ]
+    }
+   ],
+   "quirk": {
+    "text": "In the game Minecraft, it was in the edition that is written in Java. The largest clouds had the same hole as a game.",
+    "ref": 31
+   },
+   "doors": [
+    [
+     "links:failures-heartbleed",
+     "See another library: Heartbleed"
+    ],
+    [
+     "links:security-xz",
+     "See a later one: the xz back door"
+    ]
+   ]
+  },
+  {
+   "id": "moveit",
+   "name": "MOVEit",
+   "date": "2023-05-27",
+   "year": 2023,
+   "kind": "supplier",
+   "what": "A program made for the safe transfer of files had an unknown hole. A criminal group copied the files of thousands of organizations, many through a company that worked for them.",
+   "ref": 35,
+   "story": "Companies use MOVEit to send large, sensitive files to each other. On May 27, 2023, the group Cl0p began to use a hole that its maker did not know. A customer noticed strange activity a day later, and the update came on May 31. By then, files had been copied from many servers. The BBC, British Airways and Boots were hit through Zellis, a company that pays their employees. Over 2,700 organizations and the data of about 93 million people were counted.",
+   "quote": {
+    "text": "could lead to escalated privileges and potential unauthorized access to the environment",
+    "by": "Progress, the maker, on May 31, 2023",
+    "ref": 35
+   },
+   "cost": "Over 2,700 organizations, and the personal data of about 93.3 million people.",
+   "text": [
+    "flowchart LR",
+    "  staff[Employees] --> firm[BBC, British Airways]",
+    "  firm -->|data for the salaries| pay",
+    "  subgraph helper [Companies in between]",
+    "    pay[Zellis] --> box[MOVEit server]",
+    "  end",
+    "  office[Driver offices] --> box",
+    "  clop[Cl0p] -->|unknown hole| box",
+    "  box -->|copied files| clop",
+    "  maker[Progress] -->|update of May 31| box"
+   ],
+   "draw": {
+    "staff": "users",
+    "firm": "building",
+    "pay": "document",
+    "box": "bucket",
+    "office": "building",
+    "clop": "user",
+    "maker": "wrench"
+   },
+   "chain": [
+    {
+     "name": "Data travels",
+     "text": "The employees know their company. Few know that another company gets their data to pay them, or which program it uses.",
+     "ref": 35,
+     "stop": "A company sends only the data that the work needs.",
+     "on": [
+      "staff",
+      "staff>firm",
+      "firm",
+      "firm>pay",
+      "pay",
+      "pay>box"
+     ]
+    },
+    {
+     "name": "The server is in the open",
+     "text": "To exchange files with everybody, the server must be reachable from the internet.",
+     "ref": 35,
+     "stop": "Files are deleted soon after they have been collected.",
+     "on": [
+      "box",
+      "office",
+      "office>box"
+     ]
+    },
+    {
+     "name": "A hole nobody knew",
+     "text": "The attackers put commands for the database into a web request. From May 27 on, they used this against many servers.",
+     "ref": 35,
+     "stop": "The program never mixes the text of a visitor with its commands.",
+     "on": [
+      "clop",
+      "clop>box"
+     ],
+     "hit": [
+      "box"
+     ]
+    },
+    {
+     "name": "The files are copied",
+     "text": "A small program on the server, made to look like a normal part of it, handed out the files.",
+     "ref": 35,
+     "stop": "An alarm rings when very many files leave at once.",
+     "on": [
+      "box>clop",
+      "box"
+     ],
+     "hit": [
+      "box"
+     ]
+    },
+    {
+     "name": "The update comes fast",
+     "text": "A customer saw strange activity on May 28. The update was there on May 31, and most used it quickly. Experts praised that.",
+     "ref": 35,
+     "on": [
+      "maker",
+      "maker>box"
+     ]
+    },
+    {
+     "name": "The list grows",
+     "text": "For months, new names came: the US Department of Energy, offices for driver licenses in two states, and the transport authority of London.",
+     "ref": 35,
+     "on": [
+      "firm",
+      "office",
+      "staff"
+     ],
+     "hit": [
+      "staff"
+     ]
+    }
+   ],
+   "quirk": {
+    "text": "Cl0p said that it had deleted the data of governments. This was later disproved.",
+    "ref": 35
+   },
+   "doors": [
+    [
+     "links:security-solarwinds",
+     "See another supplier: SolarWinds"
+    ],
+    [
+     "tech:relational-database",
+     "Read about: relational databases"
     ]
    ]
   },
@@ -2164,6 +2810,60 @@
    "title": "Chinese-speaking ARTEX Actor Gains Access To Over 80 U.S. Government Servers In Under 13 hours",
    "publisher": "Infrawatch",
    "url": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Log4Shell",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Log4Shell",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Meltdown and Spectre",
+   "publisher": "Graz University of Technology",
+   "url": "https://meltdownattack.com/",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Spectre (security vulnerability)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Spectre_(security_vulnerability)",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Meltdown (security vulnerability)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Meltdown_(security_vulnerability)",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "2023 MOVEit data breach",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2023_MOVEit_data_breach",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "2014 Sony Pictures hack",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2014_Sony_Pictures_hack",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Office of Personnel Management data breach",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Office_of_Personnel_Management_data_breach",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "The OPM Data Breach: How the Government Jeopardized Our National Security for More than a Generation",
+   "publisher": "US House Committee on Oversight",
+   "url": "https://oversight.house.gov/report/opm-data-breach-government-jeopardized-national-security-generation/",
    "read": "2026-12-29"
   }
  ]
