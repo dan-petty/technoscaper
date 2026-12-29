@@ -1,0 +1,580 @@
+{
+ "id": "funding",
+ "title": "Who pays for open source",
+ "asOf": "2026-12-29",
+ "layers": [
+  {
+   "id": "sells",
+   "name": "It sells something"
+  },
+  {
+   "id": "share",
+   "name": "Companies pay together"
+  },
+  {
+   "id": "people",
+   "name": "Users and donors"
+  },
+  {
+   "id": "state",
+   "name": "A state"
+  },
+  {
+   "id": "hardly",
+   "name": "Hardly anybody"
+  }
+ ],
+ "items": [
+  {
+   "id": "redhat",
+   "layer": "sells",
+   "since": 2012,
+   "name": "Red Hat",
+   "who": "Companies that want help and updates",
+   "sum": "1.13 billion USD in a fiscal year",
+   "what": "The code is open. Companies pay a subscription for support, training and tested versions.",
+   "after": "It was the first open source company with sales of a billion dollars. IBM bought it in 2019 for 34 billion.",
+   "refs": [
+    0
+   ],
+   "oss": "linux",
+   "large": true
+  },
+  {
+   "id": "homeassistant",
+   "layer": "sells",
+   "since": 2018,
+   "name": "Home Assistant",
+   "who": "Users with a cloud subscription",
+   "sum": "Not published",
+   "what": "The program is free. A company of its developers sells a service that reaches your home from outside.",
+   "after": "The company says that it has no other source of money. It pays for the work on the project.",
+   "refs": [
+    1
+   ],
+   "oss": "homeassistant"
+  },
+  {
+   "id": "firefox",
+   "layer": "sells",
+   "since": 2024,
+   "name": "Firefox",
+   "who": "Google",
+   "sum": "585 of 680 million USD in 2024",
+   "what": "Mozilla puts the search of Google into Firefox as the default. Google pays for that.",
+   "after": "So 86% of the money comes from a rival that makes its own browser, Chrome.",
+   "refs": [
+    2
+   ],
+   "oss": "firefox",
+   "large": true
+  },
+  {
+   "id": "sqlite",
+   "layer": "sells",
+   "since": 2026,
+   "name": "SQLite",
+   "who": "Companies in a consortium",
+   "sum": "150,000 USD a year for a member",
+   "what": "The code belongs to nobody, and all may use it. Companies can buy help from its few developers.",
+   "after": "Members get visits, direct help and the private test programs.",
+   "refs": [
+    3
+   ],
+   "oss": "sqlite"
+  },
+  {
+   "id": "cii",
+   "layer": "share",
+   "since": 2014,
+   "name": "Rescue after Heartbleed",
+   "who": "Large tech companies, together",
+   "sum": "Two full-time developers for OpenSSL",
+   "what": "A bug in OpenSSL put a large part of the web at risk. Then companies saw how little they had paid for it.",
+   "after": "The Linux Foundation led the fund. OpenSSL was one of the first projects that got money.",
+   "refs": [
+    4
+   ],
+   "oss": "openssl"
+  },
+  {
+   "id": "rust",
+   "layer": "share",
+   "since": 2021,
+   "name": "Rust Foundation",
+   "who": "Amazon, Google, Huawei, Microsoft and Mozilla",
+   "sum": "Grants and servers",
+   "what": "Five companies founded it to own the name and to pay for the servers.",
+   "after": "The language began in 2006 as a private project of one Mozilla employee.",
+   "refs": [
+    5
+   ],
+   "oss": "rust"
+  },
+  {
+   "id": "linuxfoundation",
+   "layer": "share",
+   "since": 2024,
+   "name": "Linux Foundation",
+   "who": "Member companies",
+   "sum": "500,000 USD a year for a top member",
+   "what": "Rivals pay into one foundation, and it hosts projects that all of them need.",
+   "after": "It was the home of more than 1,000 projects by 2025. It also pays Linus Torvalds.",
+   "refs": [
+    6
+   ],
+   "oss": "linux",
+   "large": true
+  },
+  {
+   "id": "sentry",
+   "layer": "share",
+   "since": 2024,
+   "name": "Open Source Pledge",
+   "who": "Companies that use the code",
+   "sum": "At least 2,000 USD a year for each developer",
+   "what": "The members promise to pay the people whose code they use, and to show the sum each year.",
+   "after": "Sentry, the company that began it, paid 750,000 USD in 2024, or 5,813 for each of its engineers.",
+   "refs": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "apache",
+   "layer": "share",
+   "since": 2026,
+   "name": "Apache Foundation",
+   "who": "Sponsors",
+   "sum": "6,000 to 125,000 USD a year",
+   "what": "Companies choose one of four levels. In return, the foundation thanks them in public.",
+   "after": "The foundation also collects 10 million USD over three years or more to make its projects safer.",
+   "refs": [
+    9
+   ],
+   "oss": "apache"
+  },
+  {
+   "id": "freebsd",
+   "layer": "people",
+   "since": 2014,
+   "name": "FreeBSD",
+   "who": "One grateful user",
+   "sum": "1 million USD in one gift",
+   "what": "Jan Koum, who made WhatsApp, used FreeBSD since the 1990s, and WhatsApp ran on it.",
+   "after": "It was the largest gift to the foundation so far. He gave 500,000 USD more in 2016.",
+   "refs": [
+    10
+   ],
+   "oss": "freebsd",
+   "large": true
+  },
+  {
+   "id": "openbsd",
+   "layer": "people",
+   "since": 2014,
+   "name": "OpenBSD",
+   "who": "Users",
+   "sum": "150,000 USD after a call for help",
+   "what": "The project could not pay for its electric power and said that it might have to stop.",
+   "after": "The money came in time. Its leader has said that little of the money comes from industry.",
+   "refs": [
+    11
+   ],
+   "oss": "openssh"
+  },
+  {
+   "id": "signal",
+   "layer": "people",
+   "since": 2018,
+   "name": "Signal",
+   "who": "One founder of WhatsApp, then donors",
+   "sum": "A loan of 50 million USD to begin",
+   "what": "The app has no ads and sells no data. The first money came from Brian Acton, who had left Facebook.",
+   "after": "In 2023, Signal wrote that it would need about 50 million USD a year by 2025. Messages that check a phone number cost 6 million a year.",
+   "refs": [
+    12,
+    13
+   ],
+   "large": true
+  },
+  {
+   "id": "godot",
+   "layer": "people",
+   "since": 2020,
+   "name": "Godot",
+   "who": "Players, developers and companies",
+   "sum": "250,000 USD from Epic Games",
+   "what": "Small monthly gifts let the two founders of this game engine work on it full time.",
+   "after": "Even Epic Games gave money, and it makes the rival engine Unreal.",
+   "refs": [
+    14
+   ]
+  },
+  {
+   "id": "thunderbird",
+   "layer": "people",
+   "since": 2024,
+   "name": "Thunderbird",
+   "who": "Users of the mail program",
+   "sum": "10.3 million USD in 2024",
+   "what": "The program asks its users for money. The average gift was 18.88 USD.",
+   "after": "Only 17 gifts were 1,000 USD or more. So many small gifts can carry a large project.",
+   "refs": [
+    15
+   ],
+   "large": true
+  },
+  {
+   "id": "python",
+   "layer": "people",
+   "since": 2025,
+   "name": "Python",
+   "who": "New members, at 99 USD a year",
+   "sum": "295 new members in two weeks",
+   "what": "The foundation gave up a request for 1.5 million USD from a US state agency. The terms did not allow its work for diversity.",
+   "after": "People heard of it and joined. In January 2026, the AI company Anthropic gave 1.5 million USD.",
+   "refs": [
+    16
+   ],
+   "oss": "python"
+  },
+  {
+   "id": "gnupg",
+   "layer": "state",
+   "since": 1999,
+   "name": "GnuPG for Windows",
+   "who": "The German state",
+   "sum": "318,000 marks, about 170,000 USD",
+   "what": "A ministry paid for a version of this encryption program that runs on Windows.",
+   "after": "In 2005, its author got another contract from the German state.",
+   "refs": [
+    17
+   ]
+  },
+  {
+   "id": "sovereign",
+   "layer": "state",
+   "since": 2022,
+   "name": "Sovereign Tech Agency",
+   "who": "The German state",
+   "sum": "47.5 million euros so far",
+   "what": "Germany pays for the upkeep of code that everybody needs.",
+   "after": "It has paid for work on 140 technologies since October 2022.",
+   "refs": [
+    18
+   ],
+   "large": true
+  },
+  {
+   "id": "curl",
+   "layer": "state",
+   "since": 2025,
+   "name": "curl",
+   "who": "The German state",
+   "sum": "195,500 euros",
+   "what": "This small tool moves data in cars, phones and servers of all kinds.",
+   "after": "The same agency gave 1 million euros to GNOME, and 686,400 to FreeBSD.",
+   "refs": [
+    19
+   ],
+   "oss": "curl"
+  },
+  {
+   "id": "ffmpeg",
+   "layer": "state",
+   "since": 2025,
+   "name": "FFmpeg",
+   "who": "The German state",
+   "sum": "157,580 euros",
+   "what": "Many programs and websites use its code to play and change video.",
+   "after": "The agency lists more work on FFmpeg for 2026.",
+   "refs": [
+    19,
+    18
+   ],
+   "oss": "ffmpeg"
+  },
+  {
+   "id": "openssl",
+   "layer": "hardly",
+   "since": 2014,
+   "name": "OpenSSL",
+   "who": "A few donors",
+   "sum": "About 2,000 USD a year",
+   "what": "A large part of the web used it for safe connections. A handful of volunteers kept it, and one of them worked full time.",
+   "after": "In the first days after the Heartbleed bug, 841 USD came in. Then large companies began to pay.",
+   "refs": [
+    20
+   ],
+   "oss": "openssl"
+  },
+  {
+   "id": "koch",
+   "layer": "hardly",
+   "since": 2014,
+   "name": "One man, GnuPG",
+   "who": "Few",
+   "sum": "About 25,000 USD a year",
+   "what": "Werner Koch kept GnuPG alive for many years and thought about a better paid job.",
+   "after": "After a call for help, he got 137,000 USD in gifts. Facebook and Stripe promised 50,000 each per year.",
+   "refs": [
+    17
+   ]
+  },
+  {
+   "id": "corejs",
+   "layer": "hardly",
+   "since": 2023,
+   "name": "core-js",
+   "who": "Few",
+   "sum": "57 USD a month at first",
+   "what": "One developer keeps code that he found on about half of the 1,000 largest websites.",
+   "after": "Later it was about 2,500 USD a month, and then less again. In 2023, he wrote a long letter about it.",
+   "refs": [
+    21
+   ]
+  },
+  {
+   "id": "xz",
+   "layer": "hardly",
+   "since": 2024,
+   "name": "XZ Utils",
+   "who": "Nobody that our source names",
+   "sum": "Not published",
+   "what": "A tool in most Linux systems had one lead developer. False accounts pressed him to accept a helper.",
+   "after": "The helper put a back door into the code. An engineer who looked into slow logins found it, before it came into most systems.",
+   "refs": [
+    22
+   ]
+  }
+ ],
+ "share": {
+  "title": "Money or work?",
+  "texts": [
+   [
+    "A study asked organizations what they give. From 159 answers it estimated 7.7 billion USD for all organizations in a year, somewhere between 2.9 and 10.1 billion.",
+    23
+   ],
+   [
+    "So most of the help is not money: it is the time of employees who write code as a part of their job.",
+    23
+   ],
+   [
+    "Most of the people who keep the projects alive say that they get no pay for it. Only 12 of 100 earn most of their living with it.",
+    24
+   ]
+  ],
+  "warn": "Both are surveys and not a count. Tidelift earns money when companies pay these developers.",
+  "rows": [
+   {
+    "id": "work",
+    "name": "What organizations give",
+    "parts": [
+     [
+      86,
+      "work of employees",
+      1
+     ],
+     [
+      14,
+      "money",
+      0
+     ]
+    ],
+    "what": "Of 100 dollars of help, 86 are the working time of employees and 14 are money.",
+    "ref": 23
+   },
+   {
+    "id": "maintainers",
+    "name": "Who keeps it alive",
+    "parts": [
+     [
+      60,
+      "without pay",
+      1
+     ],
+     [
+      28,
+      "between",
+      0
+     ],
+     [
+      12,
+      "live from it",
+      3
+     ]
+    ],
+    "what": "60 say that they are unpaid hobbyists. 12 are professionals who earn most of their income with it. The other 28 are between the two.",
+    "ref": 24
+   }
+  ]
+ },
+ "refs": [
+  {
+   "title": "Red Hat",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Red_Hat",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Home Assistant",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Home_Assistant",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Mozilla Corporation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mozilla_Corporation",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "SQLite Pro Support",
+   "publisher": "SQLite",
+   "url": "https://sqlite.org/prosupport.html",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Core Infrastructure Initiative",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Core_Infrastructure_Initiative",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Rust (programming language)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Linux Foundation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Linux_Foundation",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "We Just Gave $750,000 to Open Source Maintainers",
+   "publisher": "Sentry",
+   "url": "https://blog.sentry.io/we-just-gave-750-000-dollars-to-open-source-maintainers/",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Open Source Pledge",
+   "publisher": "Open Source Pledge",
+   "url": "https://opensourcepledge.com/",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "ASF Sponsorship Program",
+   "publisher": "Apache Software Foundation",
+   "url": "https://www.apache.org/foundation/sponsorship.html",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "FreeBSD",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/FreeBSD",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "OpenBSD",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/OpenBSD",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Signal Foundation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Signal_Foundation",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Privacy is Priceless, but Signal is Expensive",
+   "publisher": "Signal",
+   "url": "https://signal.org/blog/signal-is-expensive/",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Godot (game engine)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Godot_(game_engine)",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "State of the Bird 2024/25",
+   "publisher": "Thunderbird",
+   "url": "https://blog.thunderbird.net/2025/10/state-of-the-bird-2024-25/",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Python Software Foundation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Python_Software_Foundation",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Werner Koch",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Werner_Koch",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Technologies and projects",
+   "publisher": "Sovereign Tech Agency",
+   "url": "https://www.sovereign.tech/tech",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Sovereign Tech Agency",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sovereign_Tech_Agency",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Heartbleed",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Heartbleed",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "So, what's next?",
+   "publisher": "core-js",
+   "url": "https://github.com/zloirock/core-js/blob/master/docs/2023-02-14-so-whats-next.md",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "XZ Utils backdoor",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/XZ_Utils_backdoor",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "2024 Open Source Software Funding Report",
+   "publisher": "GitHub, Linux Foundation and Harvard researchers",
+   "url": "https://opensourcefundingsurvey2024.com/",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "The 2024 Tidelift maintainer impact report",
+   "publisher": "Tidelift",
+   "url": "https://www.sonarsource.com/the-2024-tidelift-maintainer-impact-report.pdf",
+   "read": "2026-12-29"
+  }
+ ]
+}
