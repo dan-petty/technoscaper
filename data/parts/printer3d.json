@@ -1,0 +1,163 @@
+{
+ "id": "printer3d",
+ "asOf": "2026-12-29",
+ "parts": {
+  "Frame": {
+   "why": "The first printers of this family stood in a triangle of threaded rods. That limited strength and stability, so later designs use a stiff upright sheet.",
+   "ref": 1,
+   "fact": {
+    "text": "The design is open. A person can cut the sheet with a laser, or build the frame from wood.",
+    "ref": 6
+   }
+  },
+  "Heated bed": {
+   "why": "Plastic can warp when its temperature is not stable. A warm bed helps some plastics: ABS wants a bed of 50 to 100 degrees Celsius.",
+   "ref": 5,
+   "fact": {
+    "text": "One later model holds a coated steel sheet with magnets, so you can exchange the surface.",
+    "ref": 1
+   }
+  },
+  "Object": {
+   "why": "A program cuts the drawing into layers and writes down each movement. The printer lays the layers on top of each other.",
+   "ref": 0,
+   "fact": {
+    "text": "The method is from 1988. When its patent ended in 2009, many cheap printers followed.",
+    "ref": 0
+   }
+  },
+  "Stepper motors": {
+   "why": "They turn by one small step for each pulse. The printer counts the pulses and needs no sensor for the position.",
+   "ref": 2,
+   "fact": {
+    "text": "If a motor misses a step, all later layers are shifted. Newer drivers notice this and correct it.",
+    "ref": 1
+   }
+  },
+  "Lead screws": {
+   "why": "A screw turns many turns into a small climb, so the head can go up by the height of one thin layer.",
+   "ref": 0,
+   "fact": {
+    "text": "Two motors lift the bar, one on each side. An earlier design of the same maker brought this in to make the frame simpler.",
+    "ref": 1
+   }
+  },
+  "Guide rods": {
+   "why": "Each rod permits movement in one direction only. Together they bring the tip to any point above the bed.",
+   "ref": 1,
+   "fact": {
+    "text": "The rods are bought. The blocks that hold them can come from another printer of the same kind.",
+    "ref": 1
+   }
+  },
+  "Toothed belts": {
+   "why": "The head and the bed must move fast, and a belt is light. The slow way up is the work of the screws.",
+   "ref": 0,
+   "fact": {
+    "text": "The object moves with the bed in one direction, and the head moves in the other two.",
+    "ref": 0
+   }
+  },
+  "Extruder": {
+   "why": "It pushes the thread into the hot end. Here it sits right above it, so soft plastics work too.",
+   "ref": 3,
+   "fact": {
+    "text": "In other printers the motor stands on the frame and pushes the thread through a long tube. The head is lighter and faster then.",
+    "ref": 3
+   }
+  },
+  "Hot end": {
+   "why": "The block keeps heat ready, so the tip stays at the same temperature while cold plastic comes in.",
+   "ref": 4,
+   "fact": {
+    "text": "The hole in the tip is usually between 0.2 and 1 millimeter wide.",
+    "ref": 0
+   }
+  },
+  "Hot end, cut open": {
+   "why": "The narrow neck keeps the heat below. The thread stays hard above it and works like a piston.",
+   "ref": 4,
+   "fact": {
+    "text": "The thread gets soft on a way of only two millimeters. A longer way would let it stick to the wall.",
+    "ref": 4
+   }
+  },
+  "Plastic thread": {
+   "why": "A thread is easy to store on a spool, and the motor can push it in exactly measured amounts.",
+   "ref": 0,
+   "fact": {
+    "text": "Most threads are 1.75 millimeters thick. They must stay dry, because damp plastic makes a bad print.",
+    "ref": 5
+   }
+  },
+  "Control board": {
+   "why": "A small computer controls the motors and the heaters while the printer works through the layers.",
+   "ref": 0,
+   "fact": {
+    "text": "One model remembers its place when the power fails, and goes on with the print later.",
+    "ref": 1
+   },
+   "tech": "microprocessor"
+  },
+  "Power supply": {
+   "why": "It feeds the motors, the bed and the heater in the tip. A later model of this family changed to a supply of 24 volts.",
+   "ref": 1,
+   "fact": {
+    "text": "The heater in the tip needs about 30 watts, enough to reach 300 degrees Celsius.",
+    "ref": 4
+   }
+  },
+  "Display and knob": {
+   "why": "It shows what the printer does and takes your settings. Later models of this family have a color touchscreen.",
+   "ref": 1,
+   "fact": {
+    "text": "With a sensor for the thread, the printer stops and waits when the spool is empty.",
+    "ref": 1
+   }
+  }
+ },
+ "refs": [
+  {
+   "title": "Fused filament fabrication",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fused_filament_fabrication",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Prusa i3",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Prusa_i3",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Stepper motor",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Stepper_motor",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Extruder (3D printing)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Extruder_(3D_printing)",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Anatomy of a 3D Printer HotEnd",
+   "publisher": "E3D",
+   "url": "https://e3d-online.com/blogs/news/anatomy-of-a-hotend",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "3D printing filament",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/3D_printing_filament",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Prusa i3",
+   "publisher": "RepRap",
+   "url": "https://reprap.org/wiki/Prusa_i3",
+   "read": "2026-12-29"
+  }
+ ]
+}
