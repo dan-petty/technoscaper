@@ -1,0 +1,461 @@
+{
+ "id": "displays",
+ "title": "Displays over time",
+ "asOf": "2026-12-29",
+ "rows": [
+  {
+   "id": "wall",
+   "name": "8K, the wall"
+  },
+  {
+   "id": "tv",
+   "name": "Televisions"
+  },
+  {
+   "id": "hand",
+   "name": "Hand and head"
+  },
+  {
+   "id": "desk",
+   "name": "Computers"
+  }
+ ],
+ "giant": {
+  "name": "The hall of the Sphere",
+  "since": 2023,
+  "w": 16000,
+  "h": 16000,
+  "text": "The screen around the hall of the Sphere in Las Vegas has 16,000 x 16,000 points. Here it would be twice as wide as the 8K wall, and almost four times as high.",
+  "ref": 17
+ },
+ "first": {
+  "text": "The first television pictures had only about 30 lines.",
+  "ref": 19
+ },
+ "kinds": [
+  {
+   "name": "Each point gives its own light",
+   "tech": [
+    "cathode-ray-tube",
+    "indicator-lamps",
+    "nixie-tube",
+    "vacuum-fluorescent-display",
+    "storage-tube",
+    "plasma-display",
+    "electroluminescent-display",
+    "led-display",
+    "led-video-wall",
+    "oled-display",
+    "microled-display"
+   ]
+  },
+  {
+   "name": "A lamp, and something in its way",
+   "tech": [
+    "mechanical-television",
+    "head-up-display",
+    "liquid-crystal-display",
+    "dlp-projector",
+    "quantum-dot-display"
+   ]
+  },
+  {
+   "name": "The light of the room is enough",
+   "tech": [
+    "split-flap-display",
+    "flip-disc-display",
+    "electronic-paper"
+   ]
+  },
+  {
+   "name": "For the fingers and the head",
+   "tech": [
+    "virtual-reality-headset",
+    "touchscreen",
+    "braille-display"
+   ]
+  },
+  {
+   "name": "The plug that brings the picture",
+   "tech": [
+    "vga",
+    "hdmi"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "plato",
+   "kind": "desk",
+   "name": "PLATO IV terminal",
+   "since": 1972,
+   "w": 512,
+   "h": 512,
+   "what": "An orange plasma screen for a school computer. It remembers its picture by itself.",
+   "ref": 0,
+   "more": {
+    "text": "Later, cheap memory chips made picture tubes less expensive than this screen of 2,500 dollars.",
+    "ref": 18
+   },
+   "tech": "plasma-display"
+  },
+  {
+   "id": "tektronix",
+   "kind": "desk",
+   "name": "Tektronix 4010",
+   "since": 1972,
+   "w": 1024,
+   "h": 780,
+   "what": "A green tube that keeps each line until the whole picture is erased.",
+   "ref": 1,
+   "more": {
+    "text": "The computer can name 1,024 places from bottom to top, but only 780 of them are on the glass.",
+    "ref": 1
+   },
+   "tech": "storage-tube"
+  },
+  {
+   "id": "apple2",
+   "kind": "desk",
+   "name": "Apple II",
+   "since": 1977,
+   "w": 280,
+   "h": 192,
+   "what": "A home computer with color. It draws on a television.",
+   "ref": 2,
+   "more": {
+    "text": "Its colors are a trick: the pattern of the points makes the television show a color. So edges have colored fringes.",
+    "ref": 2
+   },
+   "tech": "cathode-ray-tube",
+   "part": [
+    "assembly:appleii",
+    "Take apart: Apple II"
+   ]
+  },
+  {
+   "id": "cga",
+   "kind": "desk",
+   "name": "IBM PC with color card",
+   "since": 1981,
+   "w": 640,
+   "h": 200,
+   "what": "The first color card of the IBM PC. At this size, it has two colors.",
+   "ref": 3,
+   "more": {
+    "text": "With 320 x 200 points it has four colors, and then a television is enough to show the picture.",
+    "ref": 3
+   },
+   "tech": "ibm-pc",
+   "part": [
+    "assembly:towerpc",
+    "Take apart: Tower PC"
+   ]
+  },
+  {
+   "id": "c64",
+   "kind": "desk",
+   "name": "Commodore 64",
+   "since": 1982,
+   "w": 320,
+   "h": 200,
+   "what": "A home computer with 16 colors for the television in the living room.",
+   "ref": 4,
+   "more": {
+    "text": "The picture is made of 1,000 blocks of 8 x 8 points: 40 in a row and 25 rows.",
+    "ref": 4
+   },
+   "tech": "home-computer",
+   "part": [
+    "assembly:homecomputer",
+    "Take apart: Commodore 64"
+   ]
+  },
+  {
+   "id": "macintosh",
+   "kind": "desk",
+   "name": "Macintosh",
+   "since": 1984,
+   "w": 512,
+   "h": 342,
+   "what": "A small black and white tube, built into the computer.",
+   "ref": 5,
+   "more": {
+    "text": "It has 72 points in each inch. Its word processor showed a page on the screen as it would look on paper.",
+    "ref": 5
+   },
+   "tech": "cathode-ray-tube"
+  },
+  {
+   "id": "vga",
+   "kind": "desk",
+   "name": "VGA",
+   "since": 1987,
+   "w": 640,
+   "h": 480,
+   "what": "The IBM standard that almost all PC makers copied. At this size, it has 16 colors.",
+   "ref": 6,
+   "more": {
+    "text": "For 256 colors, a program had to go down to 320 x 200 points.",
+    "ref": 6
+   },
+   "tech": "vga"
+  },
+  {
+   "id": "xga",
+   "kind": "desk",
+   "name": "XGA",
+   "since": 1990,
+   "w": 1024,
+   "h": 768,
+   "what": "The next IBM card, with 256 colors at this size.",
+   "ref": 7,
+   "more": {
+    "text": "IBM 8514 cards had this size before it, but the size got the name of this one.",
+    "ref": 7
+   },
+   "tech": "cathode-ray-tube"
+  },
+  {
+   "id": "gameboy",
+   "kind": "hand",
+   "name": "Game Boy",
+   "since": 1989,
+   "w": 160,
+   "h": 144,
+   "what": "A game console for the pocket, with four shades of gray and green.",
+   "ref": 8,
+   "more": {
+    "text": "The makers decided against color and against a lamp behind the screen. That made its batteries last longer than those of its rivals.",
+    "ref": 8
+   },
+   "tech": "liquid-crystal-display"
+  },
+  {
+   "id": "iphone",
+   "kind": "hand",
+   "name": "First iPhone",
+   "since": 2007,
+   "w": 320,
+   "h": 480,
+   "what": "A phone with a screen that feels several fingers at once.",
+   "ref": 9,
+   "more": {
+    "text": "It has 163 points in each inch.",
+    "ref": 9
+   },
+   "tech": "touchscreen"
+  },
+  {
+   "id": "iphone4",
+   "kind": "hand",
+   "name": "iPhone 4",
+   "since": 2010,
+   "w": 640,
+   "h": 960,
+   "what": "The glass has the same size as before, but twice as many points in each direction.",
+   "ref": 10,
+   "more": {
+    "text": "Apple said that the eye cannot see finer points at 12 inches. An expert for displays answered that a perfect eye can.",
+    "ref": 10
+   },
+   "tech": "liquid-crystal-display"
+  },
+  {
+   "id": "carta",
+   "kind": "hand",
+   "name": "E-reader with E Ink Carta",
+   "since": 2013,
+   "w": 768,
+   "h": 1024,
+   "what": "Electronic paper for a reader with a 6-inch page.",
+   "ref": 11,
+   "more": {
+    "text": "One year later, the same page had 1,080 x 1,440 points: 300 in each inch.",
+    "ref": 11
+   },
+   "tech": "electronic-paper"
+  },
+  {
+   "id": "iphone15",
+   "kind": "hand",
+   "name": "iPhone 15 Pro",
+   "since": 2023,
+   "w": 1179,
+   "h": 2556,
+   "what": "A phone with more points than a Full HD television.",
+   "ref": 12,
+   "more": {
+    "text": "It has about 460 points in each inch.",
+    "ref": 12
+   },
+   "tech": "oled-display",
+   "part": [
+    "assembly:phone",
+    "Take apart: Smartphone"
+   ]
+  },
+  {
+   "id": "quest3",
+   "kind": "hand",
+   "name": "Meta Quest 3, one eye",
+   "since": 2023,
+   "w": 2064,
+   "h": 2208,
+   "what": "A headset has two such screens, one for each eye. Here you see one.",
+   "ref": 13,
+   "more": {
+    "text": "The older Quest 2 has 1,832 x 1,920 points for each eye.",
+    "ref": 13
+   },
+   "tech": "virtual-reality-headset"
+  },
+  {
+   "id": "hd",
+   "kind": "tv",
+   "name": "HD television",
+   "since": 1998,
+   "w": 1920,
+   "h": 1080,
+   "what": "High definition. Its American start was the live report of a rocket launch with the astronaut John Glenn.",
+   "ref": 14,
+   "more": {
+    "text": "Television often sends only every second line at a time, so half of these points are new in each picture.",
+    "ref": 14
+   },
+   "tech": "television"
+  },
+  {
+   "id": "uhd",
+   "kind": "tv",
+   "name": "4K television",
+   "since": 2011,
+   "w": 3840,
+   "h": 2160,
+   "what": "Four times the points of HD. The first set in shops came from Toshiba in Japan.",
+   "ref": 15,
+   "more": {
+    "text": "It cost more than 11,000 dollars.",
+    "ref": 15
+   },
+   "tech": "liquid-crystal-display"
+  },
+  {
+   "id": "8k",
+   "kind": "wall",
+   "name": "8K television",
+   "since": 2012,
+   "w": 7680,
+   "h": 4320,
+   "what": "Four times the points of 4K. Sharp showed the first test models in 2012.",
+   "ref": 16,
+   "more": {
+    "text": "The Japanese broadcaster NHK began its research in 1995 and showed a first picture in 2003.",
+    "ref": 16
+   },
+   "tech": "hdmi"
+  }
+ ],
+ "refs": [
+  {
+   "title": "PLATO (computer system)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/PLATO_(computer_system)"
+  },
+  {
+   "title": "Tektronix 4010",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tektronix_4010"
+  },
+  {
+   "title": "Apple II graphics",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Apple_II_graphics"
+  },
+  {
+   "title": "Color Graphics Adapter",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Color_Graphics_Adapter"
+  },
+  {
+   "title": "Commodore 64",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Commodore_64"
+  },
+  {
+   "title": "Macintosh 128K",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Macintosh_128K"
+  },
+  {
+   "title": "Video Graphics Array",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Video_Graphics_Array"
+  },
+  {
+   "title": "Extended Graphics Array",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/XGA"
+  },
+  {
+   "title": "Game Boy",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Game_Boy"
+  },
+  {
+   "title": "iPhone (1st generation)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/IPhone_(1st_generation)"
+  },
+  {
+   "title": "iPhone 4",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/IPhone_4"
+  },
+  {
+   "title": "E Ink",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/E_Ink"
+  },
+  {
+   "title": "iPhone 15 Pro",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/IPhone_15_Pro"
+  },
+  {
+   "title": "Meta Quest 3",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Meta_Quest_3"
+  },
+  {
+   "title": "High-definition television",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/High-definition_television"
+  },
+  {
+   "title": "4K resolution",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/4K_resolution"
+  },
+  {
+   "title": "8K resolution",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/8K_resolution"
+  },
+  {
+   "title": "Sphere (venue)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sphere_(venue)"
+  },
+  {
+   "title": "Plasma display",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Plasma_display"
+  },
+  {
+   "title": "Mechanical television",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mechanical_television"
+  }
+ ]
+}
