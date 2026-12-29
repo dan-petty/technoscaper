@@ -1,4 +1,4 @@
-import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync, readdirSync } from 'node:fs'; import { said, top, of, spread, race } from './adopt.js';
+import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync, readdirSync } from 'node:fs'; import { said, top, of, spread, race, title, homes, tenth, after, half } from './adopt.js';
 const at = p => new URL(`../../data/${p}`, import.meta.url), read = p => JSON.parse(readFileSync(at(p), 'utf8')), file = read('adoption.json'), tech = new Map(readdirSync(at('tech')).flatMap(f => read(`tech/${f}`).items).map(x => [x.id, x])), ids = new Set(file.items.map(i => i.id));
 test('each line belongs to technologies, says what it counts and goes forward in time', () => {
   assert.equal(ids.size, file.items.length); for (const i of file.items) {
@@ -13,4 +13,9 @@ test('values are short, and a large share stands on a scale to 100%', () => {
 });
 test('the time from 10% to 50% needs the start of the line', () => {
   assert.deepEqual(spread({ points: [[1950, 2], [1960, 10], [1975, 55]] }), { from: 1960, to: 1975, years: 15 }); assert.equal(spread({ points: [[2011, 35], [2014, 55]] }), null); assert.equal(spread({ points: [[2000, 10], [2009, 33]] }), null); const r = race(file); assert.ok(r.length >= 6); assert.ok(r.every((x, n) => !n || x.years >= r[n - 1].years));
+});
+test('the page that compares lines by year or from a tenth has what it needs', () => {
+  const list = homes(file); assert.ok(list.length >= 10); assert.ok(list.every((d, n) => !n || d.points[0][0] >= list[n - 1].points[0][0])); for (const d of list) { assert.ok(title(d).length <= 26 && !/United/.test(title(d)), title(d)); assert.ok(d.points[0][0] >= 1900 && d.points.at(-1)[0] <= 2020, `${d.id}: outside of the ruler`); }
+  assert.equal(half([[2000, 40], [2010, 60]]), 2005); assert.equal(half([[1992, 74], [1998, 85]]), null); assert.equal(half([[2006, 11], [2015, 33]]), null);
+  assert.equal(tenth({ points: [[2011, 35]] }), null); assert.deepEqual(after({ points: [[1990, 4], [1995, 12], [2000, 30]] }), [[1995, 12], [2000, 30]]); assert.equal(after({ points: [[2011, 35]] }), null);
 });
