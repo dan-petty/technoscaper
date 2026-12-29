@@ -90,7 +90,7 @@ All data sets were changed for this project: cut to the area, resampled, simplif
 These records quote single facts, each with a link to its source. No text or table of a source is copied.
 
 - Technology sites: 236 more sources, in `data/hubs.json`.
-- Technologies: 923 references, in `data/tech/`.
+- Technologies: 953 references, in `data/tech/`.
 - Generations of a technology: 30 references, in `data/generations.json`.
 - How a technology spread: 5 more sources ([United Nations](https://unstats.un.org/sdgs/dataportal), [Google](https://www.google.com/intl/en/ipv6/statistics.html), [HTTP Archive](https://httparchive.org/reports/state-of-the-web), [Stack Overflow](https://survey.stackoverflow.co/), [Cloud Native Computing Foundation](https://www.cncf.io/blog/2020/11/17/cloud-native-survey-2020-containers-in-production-jump-300-from-our-first-survey/)), in `data/adoption.json`.
 - Companies: 2094 references, in `data/companies/`.

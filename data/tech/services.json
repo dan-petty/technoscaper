@@ -1500,6 +1500,269 @@
     73,
     74
    ]
+  },
+  {
+   "id": "web-browser",
+   "name": "Web browser",
+   "group": "software",
+   "generation": 5,
+   "from": 1990,
+   "to": null,
+   "family": "web",
+   "medium": "none",
+   "what": "The program that fetches a web page and draws it. You look at this page with one.",
+   "how": "You type an address, and the browser asks a server for the page. It gets text with marks in it: this is a title, this is a picture, this is a link. The browser calculates where each thing goes and draws it. It also runs the programs in the page, but in a closed box, away from your files.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "People who had used one by 2023, about",
+      "value": 5400000000,
+      "unit": "people"
+     },
+     {
+      "name": "Part of Google Chrome, 2026, about",
+      "value": 69,
+      "unit": "percent"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The first browser could also write pages. Its name was WorldWideWeb, and later Nexus, because everybody mixed up the program and the web.",
+     "ref": 77
+    },
+    {
+     "text": "Mosaic of 1993 was the first to show pictures between the text. Before that, each picture opened in a window of its own.",
+     "ref": 78
+    },
+    {
+     "text": "Internet Explorer had more than 95 percent of the market in the early 2000s. Microsoft replaced it in 2015.",
+     "ref": 76
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "world-wide-web",
+     "tls"
+    ],
+    "usedBy": [
+     "webassembly",
+     "video-streaming"
+    ]
+   },
+   "places": [
+    {
+     "name": "Geneva",
+     "lat": 46.23,
+     "lon": 6.05,
+     "why": "Tim Berners-Lee wrote the first browser at CERN in 1990.",
+     "year": 1990
+    },
+    {
+     "name": "Urbana-Champaign, Illinois",
+     "lat": 40.11,
+     "lon": -88.22,
+     "why": "Marc Andreessen and Eric Bina made Mosaic at the university here. It came out in 1993.",
+     "year": 1993
+    }
+   ],
+   "look": "A window with a page: a picture, lines of text and one red link. In front of it lies the same page as the text that came from the network.",
+   "refs": [
+    76,
+    77,
+    78
+   ]
+  },
+  {
+   "id": "search-engine",
+   "name": "Search engine",
+   "group": "software",
+   "generation": 5,
+   "from": 1990,
+   "to": null,
+   "family": "web",
+   "medium": "none",
+   "what": "It reads the web before you ask. So it can answer in less than a second.",
+   "how": "A program goes from link to link and reads the pages. It writes a list for each word: the word is on these pages. When you search, the engine only looks at its lists. The hard part is the order. Google became large with a simple idea: a page is important if important pages link to it.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Searches at Google a day, 2012, more than",
+      "value": 3500000000,
+      "unit": "searches"
+     },
+     {
+      "name": "Part of Google in the world, May 2025, about",
+      "value": 89,
+      "unit": "percent"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The first one is older than the public web. Archie of 1990 searched the names of files. Its name is \"archive\" without the v.",
+     "ref": 79
+    },
+    {
+     "text": "PageRank, the idea behind Google, has two meanings in its name: the web page, and Larry Page.",
+     "ref": 80
+    },
+    {
+     "text": "A website can ask search robots to stay out. It writes that in a small file with the name robots.txt.",
+     "ref": 79
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "world-wide-web"
+    ],
+    "usedBy": [
+     "ai-agents"
+    ]
+   },
+   "places": [
+    {
+     "name": "Montreal",
+     "lat": 45.5,
+     "lon": -73.58,
+     "why": "Alan Emtage wrote Archie as a student at McGill University in 1990.",
+     "year": 1990
+    },
+    {
+     "name": "Stanford, California",
+     "lat": 37.43,
+     "lon": -122.17,
+     "why": "Larry Page and Sergey Brin developed PageRank at the university in 1996.",
+     "year": 1996
+    }
+   ],
+   "look": "A cabinet with many small drawers, the index. One drawer is open, and one card stands out. A magnifying glass leans in front, and three pages stand on steps: first, second and third.",
+   "refs": [
+    79,
+    80,
+    81
+   ]
+  },
+  {
+   "id": "vpn",
+   "name": "VPN",
+   "group": "software",
+   "generation": 5,
+   "from": 1996,
+   "to": null,
+   "family": "security",
+   "medium": "none",
+   "what": "A closed tunnel through the open internet. A computer far away works as if it were in the office.",
+   "how": "The computer puts each packet into a second, encrypted packet and sends it to the other end of the tunnel. There it is opened and goes on. Others on the way see that there is a tunnel, but not what is in it. Companies join offices with it. Private services sell it too: then websites see the address of the service and not yours.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "It does not make you invisible. Your internet provider sees less, but now the VPN company could see more. You only change the one that you trust.",
+     "ref": 83
+    },
+    {
+     "text": "Websites still know you by their cookies, also when your address is hidden.",
+     "ref": 83
+    },
+    {
+     "text": "A man in China was fined about 164 dollars in 2019 because he used a VPN to reach foreign websites.",
+     "ref": 83
+    },
+    {
+     "text": "PPTP, a protocol from Microsoft and others, is out of use now. It has many known holes.",
+     "ref": 84
+    }
+   ],
+   "links": {
+    "earlier": [
+     "leased-line"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "tcp-ip",
+     "public-key-cryptography"
+    ],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "A house and an office. A tunnel goes from one to the other, with a lock on it. The drawing leaves its wall open, so you can see the line inside. The two people outside cannot.",
+   "refs": [
+    82,
+    83,
+    84
+   ]
+  },
+  {
+   "id": "passkey",
+   "name": "Passkey",
+   "group": "software",
+   "generation": 7,
+   "from": 2022,
+   "to": null,
+   "family": "security",
+   "medium": "none",
+   "what": "A login without a password. The secret stays in your phone, so nobody can steal it from a website.",
+   "how": "Your device makes two keys that belong together. The website gets the open one. The secret one stays with you. For a login, the website sends a new puzzle, and only the secret key can solve it. Your finger or face unlocks the key. It belongs to one website, so it does not work on a false copy of the page.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Passkeys in use, October 2026, estimate of the FIDO Alliance",
+      "value": 7000000000,
+      "unit": "passkeys"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Apple made the word known in June 2022. Google followed in October 2022 and Microsoft in September 2023.",
+     "ref": 85
+    },
+    {
+     "text": "New accounts at Microsoft have no password from the start since May 1, 2025.",
+     "ref": 85
+    },
+    {
+     "text": "Seven billion are in use, but many websites still do not offer them.",
+     "ref": 85
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "public-key-cryptography"
+    ],
+    "usedBy": [
+     "smartphone"
+    ]
+   },
+   "places": [],
+   "look": "A phone with a fingerprint and a gold key that stays in front of it. Beside it stands a web page with a lock and no key.",
+   "refs": [
+    85
+   ]
   }
  ],
  "external": [
@@ -1524,6 +1787,7 @@
   "kubernetes",
   "lamp-stack",
   "large-language-model",
+  "leased-line",
   "lithium-ion-battery",
   "lora",
   "lto-tape",
@@ -2085,6 +2349,76 @@
    "url": "https://en.wikipedia.org/wiki/Amazon_Echo",
    "year": null,
    "supports": "Developed at Lab126 in Silicon Valley and in Cambridge, Massachusetts"
+  },
+  {
+   "title": "Web browser",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Web_browser",
+   "year": null,
+   "supports": "First browser in 1990; 5.4 billion people in 2023; Chrome about 69% in 2026; Internet Explorer over 95%, replaced by Edge in 2015; rendering engine"
+  },
+  {
+   "title": "WorldWideWeb",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/WorldWideWeb",
+   "year": null,
+   "supports": "First browser and editor, by Tim Berners-Lee at CERN in 1990; renamed Nexus to avoid confusion"
+  },
+  {
+   "title": "NCSA Mosaic",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/NCSA_Mosaic",
+   "year": null,
+   "supports": "Released in January 1993 by the University of Illinois; first browser with images inline with text"
+  },
+  {
+   "title": "Search engine",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Search_engine",
+   "year": null,
+   "supports": "Crawling, indexing and searching; robots.txt; Archie of September 10, 1990, by Alan Emtage at McGill University; Google about 89 to 90% in May 2025"
+  },
+  {
+   "title": "PageRank",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/PageRank",
+   "year": null,
+   "supports": "Named after web page and Larry Page; developed at Stanford University in 1996; importance from links"
+  },
+  {
+   "title": "Google Search",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Google_Search",
+   "year": null,
+   "supports": "More than 3.5 billion searches per day by 2012"
+  },
+  {
+   "title": "Virtual private network",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Virtual_private_network",
+   "year": null,
+   "supports": "Extends a private network across another; IPsec of 1996; site-to-site and remote access; encryption; does not make users anonymous"
+  },
+  {
+   "title": "VPN service",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/VPN_service",
+   "year": null,
+   "supports": "Trust moves from the internet provider to the VPN provider; cookies; a man in Guangdong fined 1,000 yuan in 2019"
+  },
+  {
+   "title": "Point-to-Point Tunneling Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Point-to-Point_Tunneling_Protocol",
+   "year": null,
+   "supports": "Obsolete, with many well known security issues; made by Microsoft, Ascend, 3Com and others"
+  },
+  {
+   "title": "Passkey (credential)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Passkey_(credential)",
+   "year": null,
+   "supports": "Term from June 2022 at Apple; private key on the device, public key at the application; challenge; seven billion in October 2026; Microsoft passwordless by default from May 1, 2025; resistance to phishing"
   }
  ]
 }

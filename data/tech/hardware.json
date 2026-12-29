@@ -4602,6 +4602,589 @@
    "refs": [
     147
    ]
+  },
+  {
+   "id": "integrated-circuit",
+   "name": "Integrated circuit",
+   "group": "computing",
+   "generation": 3,
+   "from": 1958,
+   "to": null,
+   "family": "chip",
+   "medium": "none",
+   "what": "A complete circuit in one piece of semiconductor: the chip. Before it, people joined each transistor by hand.",
+   "how": "Transistors, resistors and the lines between them are made together, layer by layer, with light. Nobody has to connect them later. That makes a chip small and cheap, and its short paths make it fast. The price is the start: the design and the factory cost so much that only large numbers pay for them.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Transistors on the largest chip, 2023, more than",
+      "value": 5300000000000,
+      "unit": "transistors"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Jack Kilby was new at Texas Instruments in 1958 and had no right to a summer vacation yet. He used the quiet weeks to think about the problem, and found the answer.",
+     "ref": 149
+    },
+    {
+     "text": "On September 12, 1958, he showed his bosses a piece of germanium with an oscilloscope on it. He pressed a switch, and a clean wave appeared.",
+     "ref": 149
+    },
+    {
+     "text": "The computer for the flights to the moon led the way. But it was the Minuteman missile that forced the chip into mass production.",
+     "ref": 148
+    }
+   ],
+   "links": {
+    "earlier": [
+     "transistor"
+    ],
+    "later": [
+     "microprocessor",
+     "dram"
+    ],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Dallas, Texas",
+     "lat": 32.78,
+     "lon": -96.8,
+     "why": "Jack Kilby showed the first working one at Texas Instruments in 1958.",
+     "year": 1958
+    }
+   ],
+   "look": "A large black chip with metal legs. Its case is cut open, and fine wires go from the legs to the small square inside. In front stand the single parts that it replaces.",
+   "refs": [
+    148,
+    149
+   ]
+  },
+  {
+   "id": "graphics-card",
+   "name": "Graphics card",
+   "group": "computing",
+   "generation": 4,
+   "from": 1981,
+   "to": null,
+   "family": "accelerator",
+   "medium": "none",
+   "what": "A card that calculates the picture for the screen. IBM sold its first color card for the PC in 1981.",
+   "how": "A program says what to draw. The card has a processor of its own, the GPU, and its own memory. It calculates many points of the picture at the same time, and the main processor is free for other work. AI needs the same skill: one simple calculation, very often, at the same time.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Power that the slot can give",
+      "value": 75,
+      "unit": "W"
+     },
+     {
+      "name": "Transistors of the GeForce 256, 1999",
+      "value": 23000000,
+      "unit": "transistors"
+     },
+     {
+      "name": "Power at the peak, GeForce RTX 3090, up to",
+      "value": 450,
+      "unit": "W"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The Hercules card of 1982 exists because of a doctoral thesis. Van Suwannukul wanted to write his in Thai, and the cards of IBM could not show the letters well enough.",
+     "ref": 151
+    },
+    {
+     "text": "Nvidia sold the GeForce 256 in 1999 as \"the world's first graphics processing unit\". That was advertising, and the short form GPU stayed.",
+     "ref": 152
+    },
+    {
+     "text": "People also bought the cards to make cryptocurrency. Shops ran out of them, and makers then sold cards only for that work, without a plug for a screen.",
+     "ref": 150
+    }
+   ],
+   "links": {
+    "earlier": [
+     "ibm-pc"
+    ],
+    "later": [
+     "gpu-server"
+    ],
+    "instead": [],
+    "madeOf": [
+     "pci-express",
+     "dram"
+    ],
+    "usedBy": [
+     "workstation",
+     "neural-network"
+    ]
+   },
+   "places": [],
+   "look": "A card stands in its slot. Two fans blow through thin metal fins, and the plugs for the screens are at the left end.",
+   "refs": [
+    150,
+    151,
+    152,
+    153,
+    154
+   ]
+  },
+  {
+   "id": "laptop",
+   "name": "Laptop",
+   "group": "computing",
+   "generation": 4,
+   "from": 1982,
+   "to": null,
+   "family": "computer",
+   "medium": "none",
+   "what": "A computer with a screen, keys and a battery in one case that folds shut.",
+   "how": "Everything in it saves space and power. The flat screen is the lid. The processor slows down when there is little to do. Pipes with a liquid carry the heat to the edge. A battery takes over when no plug is near.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Weight of the Epson HX-20, 1982",
+      "value": 1.6,
+      "unit": "kg"
+     },
+     {
+      "name": "Weight of the GRiD Compass, 1982",
+      "value": 5,
+      "unit": "kg"
+     },
+     {
+      "name": "Price of the GRiD Compass",
+      "value": 8150,
+      "unit": "US dollars"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The GRiD Compass flew with NASA on the Space Shuttle. Bill Moggridge drew it, and it was the first portable computer that folds like a shell.",
+     "ref": 156
+    },
+    {
+     "text": "Instead of a disk, the GRiD Compass had magnetic bubble memory. Its case was of a magnesium alloy.",
+     "ref": 156
+    },
+    {
+     "text": "The Epson HX-20 showed only four lines of 20 letters, but it had a small printer inside.",
+     "ref": 157
+    },
+    {
+     "text": "Alan Kay of Xerox described such a computer in 1968, long before anybody could build it. He called it Dynabook.",
+     "ref": 155
+    }
+   ],
+   "links": {
+    "earlier": [
+     "home-computer",
+     "ibm-pc"
+    ],
+    "later": [
+     "smartphone"
+    ],
+    "instead": [],
+    "madeOf": [
+     "liquid-crystal-display",
+     "lithium-ion-battery",
+     "microprocessor"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Las Vegas, Nevada",
+     "lat": 36.17,
+     "lon": -115.14,
+     "why": "Epson showed the HX-20 at the COMDEX fair in 1981, before the first sale in 1982.",
+     "year": 1981
+    }
+   ],
+   "look": "A dark computer that folds like a shell, with a bright screen. Beside it a smaller one with a strip of paper that comes from its printer.",
+   "refs": [
+    155,
+    156,
+    157
+   ]
+  },
+  {
+   "id": "pager",
+   "name": "Pager",
+   "group": "wireless",
+   "generation": 2,
+   "from": 1950,
+   "to": null,
+   "family": "broadcast",
+   "medium": "none",
+   "what": "A small radio that only listens. It beeps when somebody needs you.",
+   "how": "The sender calls a number, and the network sends the message from all its towers at the same time. Each pager hears all messages and beeps only for its own number. It sends nothing back. That saves power, and the strong signal also reaches deep into buildings. But nobody knows if the message came.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Weight of a pager in New York, 1950",
+      "value": 200,
+      "unit": "g"
+     },
+     {
+      "name": "Price in New York, 1950",
+      "value": 12,
+      "unit": "US dollars a month"
+     },
+     {
+      "name": "Pagers in Japan, 1996, more than",
+      "value": 10000000,
+      "unit": "pagers"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Al Gross made it for doctors, but many doctors did not want it. They were afraid that the beep would upset the patients.",
+     "ref": 159
+    },
+    {
+     "text": "In 2017 the health service of the UK still had about 130,000 pagers. It is thought that this was more than one in ten of all pagers in the world.",
+     "ref": 158
+    },
+    {
+     "text": "The last pager network of Japan went off the air on October 1, 2019.",
+     "ref": 158
+    }
+   ],
+   "links": {
+    "earlier": [
+     "mobile-radio-telephone"
+    ],
+    "later": [
+     "smartphone"
+    ],
+    "instead": [
+     "cellular-2g"
+    ],
+    "madeOf": [],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "New York",
+     "lat": 40.71,
+     "lon": -74.01,
+     "why": "In 1950 doctors here got one of the first services. One tower reached them within 40 km.",
+     "year": 1950
+    }
+   ],
+   "look": "A pager with a number on its small screen and a clip on its back. Behind it a mast sends waves, and no wave comes back.",
+   "refs": [
+    158,
+    159
+   ]
+  },
+  {
+   "id": "fax",
+   "name": "Fax",
+   "group": "wired",
+   "generation": 1,
+   "from": 1865,
+   "to": null,
+   "family": "telegraph",
+   "medium": "none",
+   "what": "It sends a picture of a page over a wire. The first public service is older than the telephone.",
+   "how": "The machine looks at the page line by line and notes what is black and what is white. It sends this as tones over the telephone line. The other machine draws the same lines on its paper. Both must keep the same time. In 1865 two long pendulums did that.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Time for a page, 1966",
+      "value": 6,
+      "unit": "minutes"
+     },
+     {
+      "name": "Time for a page, 1980",
+      "value": 40,
+      "unit": "seconds"
+     },
+     {
+      "name": "Fax machines in the health service of the UK, 2018, at least",
+      "value": 11620,
+      "unit": "machines"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The service of Giovanni Caselli between Paris and Lyon began in 1865, about 11 years before the telephone.",
+     "ref": 160
+    },
+    {
+     "text": "Banks used the machine of Caselli to compare signatures. For a test, it sent the signature of the composer Rossini over 140 km, and he thanked it with a piece for the piano.",
+     "ref": 161
+    },
+    {
+     "text": "In 2025 the fax was still common in Japan. One reason is that many people like to write by hand.",
+     "ref": 160
+    }
+   ],
+   "links": {
+    "earlier": [
+     "electric-telegraph"
+    ],
+    "later": [
+     "smtp-email"
+    ],
+    "instead": [],
+    "madeOf": [
+     "copper-telephone-line",
+     "modem"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Paris",
+     "lat": 48.86,
+     "lon": 2.35,
+     "why": "The first public service began here in 1865 and went to Lyon.",
+     "year": 1865
+    },
+    {
+     "name": "Lyon",
+     "lat": 45.76,
+     "lon": 4.84,
+     "why": "The other end of the line of 1865.",
+     "year": 1865
+    }
+   ],
+   "look": "An office machine with a receiver, a page that goes in and a page that comes out. Behind it stands the frame of 1865 with its long pendulum.",
+   "refs": [
+    160,
+    161
+   ]
+  },
+  {
+   "id": "barcode",
+   "name": "Barcode",
+   "group": "computing",
+   "generation": 4,
+   "from": 1974,
+   "to": null,
+   "family": "tag",
+   "medium": "none",
+   "what": "A number written as thick and thin lines, so that a machine can read it in a moment.",
+   "how": "A beam of light runs over the lines. Dark lines swallow the light and the white between them throws it back. The machine measures how long each part is, and gets the digits. The price is not in the code. The code is only the number of the product, and the computer of the shop looks up the rest.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Price of the first pack, 1974",
+      "value": 67,
+      "unit": "US cents"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "It began on a beach in Florida. Norman Woodland knew Morse code. He drew dots and dashes in the sand and pulled them down into lines.",
+     "ref": 162
+    },
+    {
+     "text": "The first product at a checkout was a pack of Wrigley's chewing gum, at 8:01 in the morning of June 26, 1974, in Troy, Ohio.",
+     "ref": 163
+    },
+    {
+     "text": "Railroads in North America put colored codes on their cars from 1967. Dirt made them hard to read, and the system was given up by 1977.",
+     "ref": 164
+    }
+   ],
+   "links": {
+    "earlier": [
+     "morse-code"
+    ],
+    "later": [
+     "qr-code",
+     "rfid"
+    ],
+    "instead": [],
+    "madeOf": [
+     "laser"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Troy, Ohio",
+     "lat": 40.04,
+     "lon": -84.2,
+     "why": "The first product with a barcode went over a checkout here in 1974.",
+     "year": 1974
+    }
+   ],
+   "look": "A package on a moving belt, with black lines on a white label. A hand scanner in front throws a red line across them.",
+   "refs": [
+    162,
+    163,
+    164
+   ]
+  },
+  {
+   "id": "qr-code",
+   "name": "QR code",
+   "group": "computing",
+   "generation": 5,
+   "from": 1994,
+   "to": null,
+   "family": "tag",
+   "medium": "none",
+   "what": "A code of small squares that a camera reads from any side. It was made for car parts in Japan.",
+   "how": "Three large squares in the corners show the camera where the code is and how it is turned. The small squares are the data: dark is one, white is zero. Part of them is extra data, calculated from the rest. With it the reader can repair a code that is dirty or torn.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Digits in the largest code",
+      "value": 7089,
+      "unit": "digits"
+     },
+     {
+      "name": "Part that may be damaged, at the highest level, about",
+      "value": 30,
+      "unit": "percent"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The idea came from the board game Go, with its black and white stones. Masahiro Hara and his team at Denso Wave made the code in 1994.",
+     "ref": 165
+    },
+    {
+     "text": "The team looked for the pattern of black and white that is least common in print. So a camera takes nothing else for a corner of the code.",
+     "ref": 165
+    },
+    {
+     "text": "A code can have a logo in its middle, because the repair data fills the hole.",
+     "ref": 165
+    },
+    {
+     "text": "A person cannot read it, so a bad code can lead to a bad page. Look at the address before you open it.",
+     "ref": 165
+    }
+   ],
+   "links": {
+    "earlier": [
+     "barcode"
+    ],
+    "later": [],
+    "instead": [
+     "nfc"
+    ],
+    "madeOf": [
+     "image-sensor"
+    ],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "A white sign with a real code. It says TECHNOSCAPER. Its three large squares have a color here. A phone stands in front of it.",
+   "refs": [
+    165
+   ]
+  },
+  {
+   "id": "digital-camera",
+   "name": "Digital camera",
+   "group": "computing",
+   "generation": 4,
+   "from": 1975,
+   "to": null,
+   "family": "computer",
+   "medium": "none",
+   "what": "A camera without film. A chip turns the light into numbers.",
+   "how": "The lens throws the picture on a chip with many small cells. Each cell measures how much light it gets. A small computer in the camera makes a picture from these numbers and writes it to a memory card. You see it at once, and a new picture costs nothing.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Points in the picture of the first one, 1975",
+      "value": 10000,
+      "unit": "points"
+     },
+     {
+      "name": "Time to write one picture, 1975",
+      "value": 23,
+      "unit": "seconds"
+     },
+     {
+      "name": "Compact cameras sold a month, 2011",
+      "value": 10000000,
+      "unit": "cameras"
+     },
+     {
+      "name": "Compact cameras sold a month, 2013, about",
+      "value": 4000000,
+      "unit": "cameras"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Steven Sasson built it at Kodak, the company that lived from film. It had a weight of 8 pounds and wrote each picture to a cassette tape.",
+     "ref": 166
+    },
+    {
+     "text": "Another one of 1975, the Cyclops, had no real camera chip. Its eye was a changed memory chip with 32 by 32 cells.",
+     "ref": 167
+    },
+    {
+     "text": "Phones took its place. But in the early 2020s, young people began to buy the small cameras of the early 2000s again.",
+     "ref": 167
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "smartphone"
+    ],
+    "instead": [],
+    "madeOf": [
+     "image-sensor",
+     "compactflash",
+     "sd-card"
+    ],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "A blue box with a lens and a cassette at its side: the first one. In front of it stands a small camera from the time of the memory card.",
+   "refs": [
+    166,
+    167
+   ]
   }
  ],
  "external": [
@@ -4611,13 +5194,17 @@
   "atm-cash-machine",
   "battery-ups",
   "bluetooth",
+  "cellular-2g",
+  "copper-telephone-line",
   "core-memory",
   "drum-memory",
   "edge-computing",
   "electric-telegraph",
   "ethernet",
   "fiber-ethernet",
+  "floppy-disk",
   "fpga",
+  "gps",
   "gpu-server",
   "home-computer",
   "hyperscale-hall",
@@ -4632,19 +5219,25 @@
   "memory-cache",
   "microprocessor",
   "minicomputer",
+  "mobile-radio-telephone",
   "modem",
+  "morse-code",
+  "mp3",
   "neural-network",
   "nfc",
   "nvme-ssd",
+  "optical-disc",
   "public-cloud",
   "punched-card",
   "punched-tape",
   "rack-server",
   "radar",
+  "rfid",
   "router",
   "smart-meter",
   "smartphone",
   "smartwatch",
+  "smtp-email",
   "solar-cell",
   "teleprinter",
   "television",
@@ -4655,9 +5248,12 @@
   "twisted-pair-ethernet",
   "vacuum-tube",
   "valve-computer",
+  "video-compression",
+  "video-streaming",
   "video-terminal",
   "virtual-machine",
   "wifi",
+  "winchester-disk",
   "workstation"
  ],
  "refs": [
@@ -5696,6 +6292,146 @@
    "url": "https://en.wikipedia.org/wiki/5D_optical_data_storage",
    "year": null,
    "supports": "Shown at the University of Southampton in 2013; up to 360 TB on a 12 cm disc; the Foundation trilogy in the Tesla Roadster, 2018; human genome 2024; Project Silica"
+  },
+  {
+   "title": "Integrated circuit",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Integrated_circuit",
+   "year": null,
+   "supports": "Kilby demonstrated the first working example on September 12, 1958; advantages of size, cost and performance; Minuteman forced mass production; 5.3 trillion transistors per chip in 2023"
+  },
+  {
+   "title": "Jack Kilby",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jack_Kilby",
+   "year": null,
+   "supports": "New employee without a vacation in the summer of 1958; germanium, oscilloscope and sine wave; Texas Instruments in Dallas"
+  },
+  {
+   "title": "Graphics card",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Graphics_card",
+   "year": null,
+   "supports": "Reduces the load of the CPU; 75 W from the slot; RTX 3090 peaks up to 450 W; cryptocurrency mining, stock shortages and mining cards without video output"
+  },
+  {
+   "title": "Hercules Graphics Card",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hercules_Graphics_Card",
+   "year": null,
+   "supports": "Made in 1982 by Van Suwannukul for his doctoral thesis in the Thai alphabet"
+  },
+  {
+   "title": "Graphics processing unit",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Graphics_processing_unit",
+   "year": null,
+   "supports": "The term was marketed by Nvidia in 1999 with the GeForce 256"
+  },
+  {
+   "title": "Color Graphics Adapter",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Color_Graphics_Adapter",
+   "year": null,
+   "supports": "Introduced in 1981, IBM's first color graphics card for the IBM PC"
+  },
+  {
+   "title": "GeForce 256",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/GeForce_256",
+   "year": null,
+   "supports": "Released on October 11, 1999; 23 million transistors"
+  },
+  {
+   "title": "Laptop",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Laptop",
+   "year": null,
+   "supports": "Dynabook idea of Alan Kay in 1968; Epson HX-20 at COMDEX in Las Vegas in 1981, sold from July 1982; heat pipes; battery"
+  },
+  {
+   "title": "Grid Compass",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Grid_Compass",
+   "year": null,
+   "supports": "Released in 1982; first clamshell; Bill Moggridge; NASA on the Space Shuttle; bubble memory; magnesium alloy; 5 kg; 8,150 dollars"
+  },
+  {
+   "title": "Epson HX-20",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Epson_HX-20",
+   "year": null,
+   "supports": "Released in July 1982; 1.6 kg; display of 4 lines with 20 characters"
+  },
+  {
+   "title": "Pager",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pager",
+   "year": null,
+   "supports": "First service in 1950 for physicians in New York: 12 dollars a month, 200 g, 40 km; one-way pagers cannot confirm; NHS 130,000 pagers in 2017; Japan 10 million in 1996, end on October 1, 2019; several transmitters send at the same time"
+  },
+  {
+   "title": "Al Gross (engineer)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Al_Gross_(engineer)",
+   "year": null,
+   "supports": "Telephone pager in 1949; doctors feared that it would upset patients"
+  },
+  {
+   "title": "Fax",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fax",
+   "year": null,
+   "supports": "Caselli's service between Paris and Lyon in 1865, 11 years before the telephone; six minutes in 1966, 40 seconds in 1980; 11,620 machines in the NHS in 2018; Japan in 2025"
+  },
+  {
+   "title": "Pantelegraph",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pantelegraph",
+   "year": null,
+   "supports": "Pendulum in a frame 2 m high; signature verification in banking; signature of Rossini over 140 km and his piece for piano"
+  },
+  {
+   "title": "Barcode",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Barcode",
+   "year": null,
+   "supports": "Woodland and Silver, patent of 1952; Morse code, sand on the beach"
+  },
+  {
+   "title": "Universal Product Code",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Universal_Product_Code",
+   "year": null,
+   "supports": "Wrigley's Juicy Fruit at the Marsh supermarket in Troy, Ohio, at 8:01 a.m. on June 26, 1974, for 67 cents"
+  },
+  {
+   "title": "KarTrak",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/KarTrak",
+   "year": null,
+   "supports": "Labels on railroad cars from 1967; dirt; abandoned by 1977"
+  },
+  {
+   "title": "QR code",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/QR_code",
+   "year": null,
+   "supports": "Invented in 1994 by Masahiro Hara of Denso Wave for automobile parts; Go board; pattern of the corners 1:1:3:1:1 least used in print; level H about 30%, logos; 7,089 digits; malicious codes"
+  },
+  {
+   "title": "Steven Sasson",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Steven_Sasson",
+   "year": null,
+   "supports": "Portable digital camera at Kodak in 1975: 8 pounds, 100 by 100 pixels, 23 seconds to a cassette tape"
+  },
+  {
+   "title": "Digital camera",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Digital_camera",
+   "year": null,
+   "supports": "Cromemco Cyclops with a modified memory chip; sales of 10 million a month in 2011 and 4 million in 2013; cameras in phones; revival in the early 2020s"
   }
  ]
 }
