@@ -18,7 +18,7 @@ export function low(site, elev) {
 }
 /** A piece of a photo as a texture of its own. */
 const piece = (T, tex, [x, y, w, h]) => { const im = tex.image, W = Math.round(im.width * w), H = Math.round(im.height * h), c = new OffscreenCanvas(W, H); c.getContext('2d').drawImage(im, im.width * x, im.height * y, W, H, 0, 0, W, H); const t = new T.CanvasTexture(c); t.flipY = false; t.colorSpace = T.NoColorSpace; return t; };
-/** A slab as a model, without a page: the Section scene, the Company scene and the game use it. lines: also draw the cables. part: { x, z, wide }, a smaller square of the place. */
+/** A slab as a model, without a page: the Sites scene, the Company scene and the game use it. lines: also draw the cables. part: { x, z, wide }, a smaller square of the place. */
 export async function slab({ kit, data, geo }, id, { lift = 1.5, icons = true, lines: cables = true, part } = {}) {
   const photo = geo.maybe(geo.photo(`data/places/${id}.jpg`)), raw = await data(`places/${id}`), [high, all] = await Promise.all([geo.heights(`data/${raw.grid.file}`), photo]), whole = low(raw, high.data), small = part && crop(whole.site, whole.elev, part.x, part.z, part.wide), { site, elev } = small || whole, shot = small && all ? piece(kit.T, all, small.part) : all, { T, KIND, Links, box, at, many, group } = kit;
   const U = .01, half = site.size.map(v => v * U / 2), map = shot && { tex: shot, mode: 'plan', half }, t = terrain(kit, { ...site, grid: { ...site.grid, elev } }, { lift, map }), { W, D } = t, top = group(), base = group(), home = site.campus && campus(site), own = site.buildings.filter(b => b.o), near = home ? Math.min(1, home.high / (W * 2.15)) : 1; // near: how much closer the view starts

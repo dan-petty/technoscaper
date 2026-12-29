@@ -5,7 +5,7 @@ import { catalogue } from '../src/parts/index.js'; import { FOLDER, pageOf, mist
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), at = f => path.join(root, f), json = f => JSON.parse(fs.readFileSync(at(`data/${f}.json`), 'utf8')), there = f => fs.existsSync(at(f));
 export const HOME = fs.readFileSync(at('index.html'), 'utf8').match(/rel="canonical" href="([^"]+)"/)[1];
 const SUITS = Object.fromEntries([...fs.readFileSync(at('src/scenes/index.js'), 'utf8').matchAll(/id: '(\w+)', name: '[^']+', suits: '(\w+)'/g)].map(([, id, s]) => [id, s]));
-const KIND = { assembly: ['Machine', 'Machines'], tech: ['Technology', 'Technologies'], stack: ['Company', 'Companies'], section: ['Place', 'Places'], diagram: ['Diagram', 'Diagrams'], links: ['Signals', 'Signals'], tour: ['Tour', 'Tours'] };
+const KIND = { assembly: ['Machine', 'Machines'], tech: ['Technology', 'Technologies'], stack: ['Company', 'Companies'], section: ['Site', 'Sites'], diagram: ['Diagram', 'Diagrams'], links: ['Topic', 'Topics'], tour: ['Tour', 'Tours'] };
 const LAYERS = [['product', 'Products'], ['data', 'Models and data'], ['platform', 'Platform software'], ['hardware', 'Hardware'], ['sites', 'Sites'], ['network', 'Network'], ['energy', 'Energy']], PROOF = { confirmed: 'Checked by others.', differs: 'Sources differ.', claim: 'Company claim, not confirmed.' };
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const url = u => { if (!/^https?:\/\//.test(u || '')) throw new Error(`not a web address: ${u}`); return esc(u); };
@@ -18,7 +18,7 @@ const sources = refs => part('Sources', list([...new Map(refs.filter(r => r?.url
 export const short = (s, n = 160) => { if (s.length <= n) return s; const cut = s.slice(0, n + 1), dot = cut.lastIndexOf('. '); return dot > n * .5 ? cut.slice(0, dot + 1) : `${cut.slice(0, cut.lastIndexOf(' ', n - 1)).replace(/[,;:]$/, '')}\u2026`; };
 const picture = (scene, id) => { const f = `assets/share/${FOLDER[scene]}-${id}.jpg`; return there(f) ? f : null; };
 
-/** The topics of the Signals scene, and a page for each packet header. */
+/** The pages of the Topics scene, and a page for each packet header. */
 function signals(put, lib) {
   const about = id => (id && lib.has(id) ? `<p>${link(`tech:${id}`, `Read about: ${lib.get(id).name}`)}</p>` : ''), entry = (x, year, ...body) => `<dt id="${esc(x.id)}">${esc(x.name)}${year ? ` (${esc(year)})` : ''}</dt><dd>${body.join('')}</dd>`, dl = l => `<dl>\n${l.join('\n')}\n</dl>`, quirks = x => (x.quirks || [x.quirk]).filter(Boolean).map(q => p(q.text)).join('');
   for (const [id, name, what] of [['cables', 'Network cables', 'The cables of computer networks, from the thick yellow one of 1980 to glass fiber: how fast they are and how far they reach.'], ['wireless', 'Wireless protocols', 'How devices share the air, from a chat between two coils to satellites: how fast they are, how far they reach and which frequencies they use.']]) {
@@ -39,6 +39,8 @@ function signals(put, lib) {
   put('links', 'opensource', F.title, `${F.items.length} open source projects, what each one does, and what runs on it.`, null, `${F.kinds.map(k => part(esc(k.name), dl(F.items.filter(x => x.kind === k.id).sort((a, b) => a.since - b.since).map(x => entry(x, x.when || x.since, p(x.what), p(`Used in: ${x.used.text}`), p(x.more.text), p(`License: ${x.license}`), about(x.tech)))))).join('\n')}${sources(F.refs)}`);
   const Y = json('signals/displays'), kin = new Map(['hardware'].flatMap(f => json(`tech/${f}`).items).map(x => [x.id, x]));
   put('links', 'displays', Y.title, `${Y.items.length} screens from ${Math.min(...Y.items.map(x => x.since))} to today and how many points each one has, and ${Y.kinds.flatMap(k => k.tech).length} kinds of displays.`, null, `${Y.rows.map(k => part(esc(k.name), dl(Y.items.filter(x => x.kind === k.id).map(x => entry(x, x.since, p(`${x.w} x ${x.h} points. ${x.what}`), p(x.more.text), about(x.tech)))))).join('\n')}${p(Y.giant.text)}${Y.kinds.map(k => part(esc(k.name), list(k.tech.map(t => link(`tech:${t}`, kin.get(t).name))))).join('\n')}${sources(Y.refs)}`);
+  const C = json('signals/chip');
+  put('links', 'chip', C.title, `${C.items.length} steps from a piece of rock to a finished chip, and the loop that builds its layers.`, null, `${C.kinds.map(k => part(esc(k.name), dl(C.items.filter(x => x.kind === k.id).map(x => entry(x, '', p(x.what), x.facts.length ? list(x.facts.map(f => `${esc(f.name)}: ${esc(f.text)}`)) : '', p(x.more.text), about(x.tech)))))).join('\n')}${p(C.air.text)}${sources(C.refs)}`);
   const S = json('adoption'), us = homes(S), quick = race(S);
   put('links', 'spread', 'How fast technologies spread', `${us.length} technologies in the United States, from the telephone to the tablet, and how many years each one needed to reach half.`, null, `${part('From 10% to 50%', list(quick.map(r => esc(`${title(r.i)}: ${r.years} years, ${r.from} to ${r.to}`))))}${part('One by one', dl(us.map(x => { const [a, z] = [x.points[0], x.points.at(-1)]; return entry({ id: x.id, name: title(x) }, '', p(`${a[0]}: ${said(a[1], x.unit)}. ${z[0]}: ${said(z[1], x.unit)}.`), p(`${x.counts}.`), ...x.shows.map(about)); })))}${sources(us.map(x => S.refs[x.ref]))}`);
   const Q = json('signals/materials'), M = json('heat/index').maps;

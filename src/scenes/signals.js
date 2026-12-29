@@ -1,4 +1,4 @@
-// Two pages beside Signals: network cables and wireless protocols. Each lane is one of them; a list beside the drawing tells more.
+// Two pages of the Topics scene: network cables and wireless protocols. Each lane is one of them; a list beside the drawing tells more.
 import { PX } from '../core/media.js';
 import { lanes } from '../core/lanes.js';
 import { rowsOf } from '../core/rows.js';

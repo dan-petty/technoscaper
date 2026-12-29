@@ -1,4 +1,4 @@
-// Four pages beside Signals about the rules of a network: its protocols, packets inside packets, one packet header bit by bit, and addresses over time.
+// Four pages of the Topics scene about the rules of a network: its protocols, packets inside packets, one packet header bit by bit, and addresses over time.
 import { lanes } from '../core/lanes.js';
 import { rowsOf } from '../core/rows.js';
 import { dots, bars, table } from '../core/plot.js';
