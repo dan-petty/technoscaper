@@ -38,6 +38,8 @@ Open <http://localhost:8000>. The page loads three.js, Mermaid, ELK, the Hershey
 | Drag with the right button | Turn the drawing |
 | Slide two fingers on a trackpad | On the globe: turn it in any direction. Company and Diagram: move the drawing in any direction. Other scenes: sideways turns the drawing, up and down comes closer or goes away |
 | Pinch, or turn the mouse wheel | Come closer. On the globe, the place under the pointer stays there |
+| One finger on a touch screen | Move the drawing. On the globe: turn the globe |
+| Two fingers on a touch screen | Spread them to come closer, twist them to turn the drawing, slide them to move it. Two fingers side by side that slide up or down tilt the drawing |
 | `Shift` and the mouse wheel | Turn sideways. Company and Diagram: move the drawing sideways |
 | Click a thing or its label | Go to its place, its machine or its technology. The hint at the pointer says which |
 | "Minimize text" and "Expand text" on a phone | Fold the text away or bring it back. The page keeps your choice until you close the tab. Until you use the button, the text folds when you move the drawing and opens when you choose a part |
