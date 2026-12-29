@@ -87,7 +87,7 @@ These records quote single facts, each with a link to its source. No text or tab
 - Generations of a technology: 23 references, in `data/generations.json`.
 - Companies: 2094 references, in `data/companies/`.
 - Backbones over land: 228 references, in `data/backbones.json`. The lines join the cities that the operators name; no map picture is copied.
-- Network cables, wireless protocols, the radio spectrum and fixes against noise: 237 references, in `data/signals/`.
+- Network cables, wireless protocols, the radio spectrum, fixes against noise, raw materials and open source projects: 287 references, in `data/signals/`.
 - Famous failures: 31 references, in `data/failures.json`.
 - Famous security events: 27 references, in `data/security.json`.
 - Who follows you: 27 references, in `data/privacy.json`.

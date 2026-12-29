@@ -17,6 +17,7 @@ export function ways() {
   for (const x of json('signals/spectrum').items) if (x.tech) put(`tech:${x.tech}`, 'signals', `links:spectrum-${x.id}`, `${x.short} on the radio spectrum`);
   for (const x of json('signals/interference').items) if (x.tech) put(`tech:${x.tech}`, 'signals', `links:interference-${x.id}`, `${x.name}, against noise`);
   for (const x of json('signals/materials').items) for (const to of [x.tech && `tech:${x.tech}`, x.part && x.part[0].split('-')[0]]) if (to) put(to, 'signals', `links:materials-${x.id}`, `${x.name}, a raw material`);
+  for (const x of json('signals/opensource').items) for (const to of new Set([x.tech && `tech:${x.tech}`, x.part && x.part[0].split('-')[0]])) if (to) put(to, 'signals', `links:opensource-${x.id}`, `${x.name}, open source`);
   for (const [page, says] of [['headers', 'bit by bit'], ['addresses'], ['protocols', 'among the protocols']]) for (const x of json(`protocols/${page}`).items) if (x.tech && !(page === 'protocols' && x.header)) put(`tech:${x.tech}`, 'signals', `links:${page}-${x.id}`, says ? `${x.name}, ${says}` : x.name);
   for (const k of ['failures', 'security', 'privacy', 'states']) for (const x of json(k).items) for (const [to] of x.doors) put(to, k, `links:${k}-${x.id}`, `${x.name}, ${x.year}`);
   // One entry for each company, and the largest companies first. A part whose name says it comes before a part that only mentions it. Energy parts have the model of a transformer or a generator as a sign for all power, so they do not count.
