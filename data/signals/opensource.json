@@ -136,7 +136,13 @@
    "tech": "world-wide-web",
    "on": [
     "ffmpeg"
-   ]
+   ],
+   "closed": {
+    "id": "chrome",
+    "name": "Google Chrome",
+    "says": "by Google. Most of its code is Chromium, but Chrome itself is closed.",
+    "ref": 54
+   }
   },
   {
    "id": "pytorch",
@@ -289,7 +295,20 @@
     "text": "Its first name was Hudson. After a dispute with Oracle about the name, the project continued as Jenkins.",
     "ref": 11
    },
-   "tech": "continuous-delivery"
+   "tech": "continuous-delivery",
+   "call": {
+    "year": 2011,
+    "who": "Oracle",
+    "what": "claimed the name",
+    "facts": [
+     [
+      "When Oracle bought Sun, it claimed the name Hudson and asked for a trademark. Most of the developers left with the code and called it Jenkins.",
+      58
+     ]
+    ],
+    "reason": "Its view: Hudson went on, and Jenkins was the copy.",
+    "ref": 58
+   }
   },
   {
    "id": "prometheus",
@@ -330,7 +349,13 @@
    "tech": "containers",
    "on": [
     "linux"
-   ]
+   ],
+   "closed": {
+    "id": "dockerdesktop",
+    "name": "Docker Desktop",
+    "says": "by Docker. It is not open, and large companies must pay for it. The engine inside stays open.",
+    "ref": 13
+   }
   },
   {
    "id": "kubernetes",
@@ -368,7 +393,30 @@
     "text": "It exists because HashiCorp changed the license of Terraform in August 2023. Others then continued from the open version.",
     "ref": 15
    },
-   "tech": "infrastructure-as-code"
+   "tech": "infrastructure-as-code",
+   "closed": {
+    "id": "terraform",
+    "name": "Terraform",
+    "says": "by HashiCorp. Since 2023, its license forbids rivals to use it for their business.",
+    "ref": 53
+   },
+   "call": {
+    "year": 2023,
+    "who": "HashiCorp",
+    "what": "closed the work of others",
+    "facts": [
+     [
+      "Outside developers had signed an agreement. It said that it was there to keep the projects open. The same agreement let HashiCorp close Terraform, and then it changed that sentence.",
+      63
+     ],
+     [
+      "In 2024, its lawyers accused OpenTofu of copying code. OpenTofu denied it.",
+      15
+     ]
+    ],
+    "reason": "Its reason: rivals sold products that compete with its own.",
+    "ref": 63
+   }
   },
   {
    "id": "mariadb",
@@ -387,7 +435,13 @@
     "text": "Its founder also started MySQL, and named both after his daughters, My and Maria. He made the copy because he feared that Oracle would restrict MySQL.",
     "ref": 16
    },
-   "tech": "lamp-stack"
+   "tech": "lamp-stack",
+   "closed": {
+    "id": "mysql",
+    "name": "MySQL",
+    "says": "by Oracle. One edition is open. The Enterprise edition has closed parts and costs money.",
+    "ref": 51
+   }
   },
   {
    "id": "zlib",
@@ -469,20 +523,39 @@
    "tech": "data-warehouse"
   },
   {
-   "id": "elasticsearch",
+   "id": "opensearch",
    "kind": "data",
-   "since": 2010,
-   "name": "Elasticsearch",
-   "by": "Shay Banon",
-   "license": "AGPL, or two that are not open",
-   "what": "Searches through large amounts of text and logs.",
-   "ref": 22,
+   "since": 2021,
+   "name": "OpenSearch",
+   "by": "Amazon, from the code of Elasticsearch",
+   "license": "Apache 2.0",
+   "what": "Searches through large amounts of text. It began as a copy of the code of Elasticsearch.",
+   "ref": 50,
    "used": {
-    "text": "search on websites and in companies",
-    "ref": 22
+    "text": "the cloud of Amazon, and more than one billion downloads by 2025",
+    "ref": 50
    },
    "more": {
-    "text": "In 2021, it left its open license. Amazon then made OpenSearch from the last open version. In 2024, an open license came back.",
+    "text": "In 2024, Amazon gave the project to a foundation, so it does not belong to one company.",
+    "ref": 50
+   },
+   "closed": {
+    "id": "elasticsearch",
+    "name": "Elasticsearch",
+    "says": "by Elastic. It left its open license in 2021. Since 2024, an open license is a choice again.",
+    "ref": 22
+   },
+   "call": {
+    "year": 2021,
+    "who": "Elastic",
+    "what": "broke its promise",
+    "facts": [
+     [
+      "Elastic had promised never to change the open license of Elasticsearch. In 2021, it did. For many people, that promise was a reason to give their work.",
+      60
+     ]
+    ],
+    "reason": "Its reason: Amazon sold the program as a service.",
     "ref": 22
    }
   },
@@ -522,7 +595,30 @@
     "text": "Redis changed its license in March 2024. Amazon, Google, Tencent and others then continued the open code under this name.",
     "ref": 24
    },
-   "tech": "memory-cache"
+   "tech": "memory-cache",
+   "closed": {
+    "id": "redis",
+    "name": "Redis",
+    "says": "by Redis Ltd. It left its open license in 2024. Since 2025, an open license is a choice again.",
+    "ref": 52
+   },
+   "call": {
+    "year": 2024,
+    "who": "Redis Ltd.",
+    "what": "broke its promise",
+    "facts": [
+     [
+      "In 2018, it wrote about the license: “It is BSD and will always remain BSD.”",
+      61
+     ],
+     [
+      "In 2024, it left that license. In the two years before, developers of Tencent had made more of the changes than its own.",
+      62
+     ]
+    ],
+    "reason": "Its reason: cloud providers sold Redis and did not pay for it.",
+    "ref": 62
+   }
   },
   {
    "id": "bind",
@@ -661,7 +757,26 @@
     "text": "It was made for sites with very many visitors at the same time, such as the Russian portal Rambler.",
     "ref": 32
    },
-   "tech": "load-balancer"
+   "tech": "load-balancer",
+   "closed": {
+    "id": "nginxplus",
+    "name": "NGINX Plus",
+    "says": "by F5. It costs money and is closed.",
+    "ref": 32
+   },
+   "call": {
+    "year": 2024,
+    "who": "F5",
+    "what": "overruled a volunteer",
+    "facts": [
+     [
+      "A main developer worked on nginx for free. He wrote that managers of F5 ignored the security rules of the project and the view of its developers. He left and started freenginx.",
+      64
+     ]
+    ],
+    "reason": "His letter also says that F5 owns the project and can do what it wants with it.",
+    "ref": 64
+   }
   },
   {
    "id": "wireguard",
@@ -897,7 +1012,20 @@
    "on": [
     "gcc",
     "zlib"
-   ]
+   ],
+   "call": {
+    "year": 2020,
+    "who": "Red Hat",
+    "what": "ended a free system early",
+    "facts": [
+     [
+      "CentOS 8 was a free copy of the Linux that Red Hat sells. Red Hat ended it at the end of 2021, two years after its release. A founder of CentOS then started Rocky Linux.",
+      59
+     ]
+    ],
+    "reason": "Its reason: it wanted to work on CentOS Stream, a preview of its next version.",
+    "ref": 59
+   }
   },
   {
    "id": "freebsd",
@@ -1313,6 +1441,130 @@
    "publisher": "Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Android_(operating_system)",
    "read": "2026-12-29"
+  },
+  {
+   "title": "OpenSearch",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/OpenSearch_(software)",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "MySQL",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/MySQL",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Redis",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Redis",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Terraform",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Terraform_(software)",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Google Chrome",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Google_Chrome",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "The Open Source Definition",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_Open_Source_Definition",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Source-available software",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Source-available_software",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Business Source License",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Business_Source_License",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Hudson",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hudson_(software)",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "CentOS",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/CentOS",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Elastic Changes Licences for Elasticsearch and Kibana: AWS Forks Both",
+   "publisher": "InfoQ",
+   "url": "https://www.infoq.com/news/2021/01/elastic-aws-open-source/",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Redis’ License is BSD and will remain BSD",
+   "publisher": "Redis",
+   "url": "https://redis.io/blog/redis-license-bsd-will-remain-bsd/",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "The race to replace Redis",
+   "publisher": "LWN.net",
+   "url": "https://lwn.net/Articles/966631/",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "HashiCorp, Terraform, and OpenTF",
+   "publisher": "LWN.net",
+   "url": "https://lwn.net/Articles/942346/",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "announcing freenginx.org",
+   "publisher": "nginx-devel",
+   "url": "https://mailman.nginx.org/pipermail/nginx-devel/2024-February/K5IC6VYO2PB7N4HRP2FUQIBIBCGP4WAU.html",
+   "read": "2026-12-29"
   }
- ]
+ ],
+ "clash": {
+  "title": "When companies and communities collide",
+  "text": [
+   [
+    "An open license lets everybody use, change and pass on the code, also for business. So a rival can sell what others built.",
+    55
+   ],
+   [
+    "Elastic said that Amazon sold its program as a service and did not work with it enough.",
+    22
+   ],
+   [
+    "Redis Ltd. said that cloud providers used its program and did not pay enough.",
+    52
+   ],
+   [
+    "Then a company can change the license: you can still read the code, but not compete with it. The Open Source Initiative does not call that open source.",
+    56
+   ],
+   [
+    "Some companies first ask outside developers to sign an agreement. It lets the company put their work under any other license later.",
+    63
+   ],
+   [
+    "The community can answer with a fork: it takes the last open version and continues under a new name. Valkey did this in 2024, with help from Amazon and Google.",
+    24
+   ],
+   [
+    "So the two sides are not always clear: large companies also pay for forks. And the company behind MariaDB invented one of the licenses that are not open.",
+    57
+   ]
+  ],
+  "calls": "What these companies did"
+ }
 }

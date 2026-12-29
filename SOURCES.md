@@ -95,7 +95,7 @@ These records quote single facts, each with a link to its source. No text or tab
 - How a technology spread: 5 more sources ([United Nations](https://unstats.un.org/sdgs/dataportal), [Google](https://www.google.com/intl/en/ipv6/statistics.html), [HTTP Archive](https://httparchive.org/reports/state-of-the-web), [Stack Overflow](https://survey.stackoverflow.co/), [Cloud Native Computing Foundation](https://www.cncf.io/blog/2020/11/17/cloud-native-survey-2020-containers-in-production-jump-300-from-our-first-survey/)), in `data/adoption.json`.
 - Companies: 2094 references, in `data/companies/`.
 - Backbones over land: 228 references, in `data/backbones.json`. The lines join the cities that the operators name; no map picture is copied.
-- Network cables, wireless protocols, the radio spectrum, fixes against noise, raw materials, open source projects and displays: 323 references, in `data/signals/`.
+- Network cables, wireless protocols, the radio spectrum, fixes against noise, raw materials, open source projects and displays: 338 references, in `data/signals/`.
 - Famous failures: 31 references, in `data/failures.json`.
 - Famous security events: 27 references, in `data/security.json`.
 - Who follows you: 27 references, in `data/privacy.json`.
