@@ -1090,7 +1090,18 @@
    "since": 1993,
    "what": "One login for a whole company. A ticket proves to each service who you are.",
    "ref": 33,
-   "port": 88
+   "port": 88,
+   "how": {
+    "text": "You log in once and get a ticket with a time stamp. For each service, your computer shows it to a central server and gets one more ticket, only for that service. No service ever sees your password.",
+    "ref": 137
+   },
+   "quirk": {
+    "text": "It has the name of the dog with three heads that guards the underworld in the Greek stories. All clocks must agree within a limit, or the login fails.",
+    "ref": 137
+   },
+   "over": [
+    "udp"
+   ]
   },
   {
    "id": "ssh",
@@ -1101,7 +1112,18 @@
    "ref": 34,
    "header": "ssh",
    "tech": "ssh",
-   "port": 22
+   "port": 22,
+   "how": {
+    "text": "It encrypts the whole session, passwords too. Other connections can travel inside it, and files can be copied with it.",
+    "ref": 138
+   },
+   "quirk": {
+    "text": "Tatu Ylönen wrote it in 1995 in Finland, after somebody had collected passwords on the network of his university.",
+    "ref": 138
+   },
+   "over": [
+    "tcp"
+   ]
   },
   {
    "id": "ipsec",
@@ -1110,7 +1132,19 @@
    "since": 1995,
    "what": "Encrypts IP packets between two sites.",
    "ref": 35,
-   "header": "esp"
+   "header": "esp",
+   "how": {
+    "text": "There are two ways. In one, only the load of a packet is encrypted. In the other, the whole packet goes into a new one, so nobody on the way sees who inside a site talks to whom.",
+    "ref": 35
+   },
+   "quirk": {
+    "text": "The NSA paid for early work on such protocols from 1986 to 1991. In 1992 the US Navy got money to build it for IPv6.",
+    "ref": 139
+   },
+   "over": [
+    "ipv4",
+    "ipv6"
+   ]
   },
   {
    "id": "socks",
@@ -1120,7 +1154,18 @@
    "what": "A helper at the firewall makes connections for the programs behind it.",
    "ref": 91,
    "tech": "firewall",
-   "port": 1080
+   "port": 1080,
+   "how": {
+    "text": "A program connects to the helper and names the address and port that it wants. The helper checks its rules, makes the connection and passes all data on without a look inside.",
+    "ref": 91
+   },
+   "quirk": {
+    "text": "David Koblas wrote it at the computer maker MIPS. After that company was sold in 1992, he showed it at a conference, and all could use it.",
+    "ref": 140
+   },
+   "over": [
+    "tcp"
+   ]
   },
   {
    "id": "radius",
@@ -1129,7 +1174,18 @@
    "since": 1997,
    "what": "A network asks a server whether it may let a user in. Dial-in lines and Wi-Fi use it.",
    "ref": 36,
-   "port": 1812
+   "port": 1812,
+   "how": {
+    "text": "The access device does not decide itself. It sends the name and the hidden password to a server, gets a yes or a no, and later reports how long the user stayed.",
+    "ref": 141
+   },
+   "quirk": {
+    "text": "With it, universities let in guests from others: the home of the guest checks the password. An attack called Blast-RADIUS works where its messages are not encrypted.",
+    "ref": 141
+   },
+   "over": [
+    "udp"
+   ]
   },
   {
    "id": "ike",
@@ -1137,7 +1193,18 @@
    "layer": "security",
    "since": 1998,
    "what": "Two sides agree on the keys for IPsec before the first protected packet.",
-   "ref": 92
+   "ref": 92,
+   "how": {
+    "text": "It has two phases. In the first one the two sides make a safe channel and check who the other is. In the second one they use that channel to agree on the keys for the data.",
+    "ref": 92
+   },
+   "quirk": {
+    "text": "The keys never travel. Each side sends a part and calculates the same secret, a method from Whitfield Diffie and Martin Hellman. Version 2 came in 2005.",
+    "ref": 142
+   },
+   "over": [
+    "udp"
+   ]
   },
   {
    "id": "tls",
@@ -1148,7 +1215,18 @@
    "ref": 37,
    "header": "tls",
    "tech": "tls",
-   "port": 443
+   "port": 443,
+   "how": {
+    "text": "The server shows a certificate with its name, which a trusted office has signed. The browser checks it, and the two agree on a key that is used only for this session.",
+    "ref": 143
+   },
+   "quirk": {
+    "text": "Netscape made the first versions, under the name SSL. One author said that the new name was to save face for Microsoft. The version of today is 1.3, from 2018.",
+    "ref": 143
+   },
+   "over": [
+    "tcp"
+   ]
   },
   {
    "id": "ieee8021x",
@@ -1157,7 +1235,19 @@
    "since": 2001,
    "what": "A network port stays shut until the device or person proves who they are.",
    "ref": 93,
-   "tech": "network-switch"
+   "tech": "network-switch",
+   "how": {
+    "text": "The switch or the access point works like a guard at a door. It lets through only messages about the login, and asks a server, often with RADIUS. After a yes, the door opens.",
+    "ref": 93
+   },
+   "quirk": {
+    "text": "Its messages first were made for Ethernet, Token Ring and FDDI. Wi-Fi came in the version of 2004.",
+    "ref": 93
+   },
+   "over": [
+    "ethernet",
+    "wifi"
+   ]
   },
   {
    "id": "macsec",
@@ -1166,7 +1256,18 @@
    "since": 2006,
    "what": "Encrypts the frames between two neighbors on an Ethernet.",
    "ref": 94,
-   "tech": "ethernet"
+   "tech": "ethernet",
+   "how": {
+    "text": "Each frame gets a number and a check value. The neighbor sees if a frame was changed, and an old frame that somebody sends again does not count.",
+    "ref": 94
+   },
+   "quirk": {
+    "text": "It protects all that is in the frame and not only IP. So it also helps against tricks on the local network, below IP.",
+    "ref": 94
+   },
+   "over": [
+    "ethernet"
+   ]
   },
   {
    "id": "oauth",
@@ -1174,7 +1275,18 @@
    "layer": "security",
    "since": 2010,
    "what": "Lets one website use your data at another one, without your password.",
-   "ref": 38
+   "ref": 38,
+   "how": {
+    "text": "You log in at the site that has your data and agree. The other site gets a token, a kind of key of its own, and never sees your password.",
+    "ref": 144
+   },
+   "quirk": {
+    "text": "It began in November 2006 with work on a login for Twitter. Version 2.0 does not work together with 1.0.",
+    "ref": 144
+   },
+   "over": [
+    "http"
+   ]
   },
   {
    "id": "wireguard",
@@ -1184,7 +1296,18 @@
    "what": "A small modern tunnel for whole IP packets.",
    "ref": 39,
    "header": "wireguard",
-   "port": 51820
+   "port": 51820,
+   "how": {
+    "text": "Each side makes a pair of keys, and the two swap only the public ones. Each side then gets an address inside the tunnel, and all its packets travel inside UDP.",
+    "ref": 39
+   },
+   "quirk": {
+    "text": "Linus Torvalds called it \"a work of art\", compared with \"the horrors\" of OpenVPN and IPsec. It is a part of Linux since version 5.6, from March 2020.",
+    "ref": 39
+   },
+   "over": [
+    "udp"
+   ]
   },
   {
    "id": "acme",
@@ -1193,7 +1316,19 @@
    "since": 2019,
    "what": "Servers get and renew their certificates by themselves.",
    "ref": 40,
-   "tech": "tls"
+   "tech": "tls",
+   "how": {
+    "text": "The office gives the server a small task, for example to put a certain text on its website. If the text is there, the server controls the name and gets the certificate.",
+    "ref": 40
+   },
+   "quirk": {
+    "text": "It was made for Let's Encrypt, which gives certificates for free. Two teams had the same idea at the same time, heard of each other and joined in 2013.",
+    "ref": 145
+   },
+   "over": [
+    "http",
+    "tls"
+   ]
   },
   {
    "id": "whois",
@@ -1203,7 +1338,18 @@
    "what": "Tells who is behind a name. It began as the address book of the ARPANET.",
    "ref": 95,
    "tech": "arpanet",
-   "port": 43
+   "port": 43,
+   "how": {
+    "text": "The program sends one line with a name, and the server returns text for people to read. Then the connection closes.",
+    "ref": 146
+   },
+   "quirk": {
+    "text": "Elizabeth Feinler and her team made the first directory. Since 2018 many entries hide the names of persons, because the law of the European Union protects them.",
+    "ref": 146
+   },
+   "over": [
+    "tcp"
+   ]
   },
   {
    "id": "dns",
@@ -1214,7 +1360,19 @@
    "ref": 41,
    "header": "dns",
    "tech": "dns",
-   "port": 53
+   "port": 53,
+   "how": {
+    "text": "The question goes down a tree: a root server knows who looks after \"com\", that one knows who looks after the next part, and so on. Answers are kept for a while, so most questions end early.",
+    "ref": 147
+   },
+   "quirk": {
+    "text": "Before it, one text file listed all computers of the network, and an office in California kept it up to date. It grew too large, and it changed too often.",
+    "ref": 41
+   },
+   "over": [
+    "udp",
+    "tcp"
+   ]
   },
   {
    "id": "ntp",
@@ -1225,7 +1383,18 @@
    "ref": 42,
    "header": "ntp",
    "tech": "ntp",
-   "port": 123
+   "port": 123,
+   "how": {
+    "text": "The computer notes when its question leaves and when the answer comes back. The server adds its own two times. From these four, the computer finds the delay and its own error.",
+    "ref": 42
+   },
+   "quirk": {
+    "text": "The first text has a code for where a server gets its time. One of the choices is \"eyeball-and-wristwatch\".",
+    "ref": 42
+   },
+   "over": [
+    "udp"
+   ]
   },
   {
    "id": "bootp",
@@ -1234,7 +1403,21 @@
    "since": 1985,
    "what": "Gave a computer without a disk its address and its system.",
    "ref": 43,
-   "port": 67
+   "port": 67,
+   "how": {
+    "text": "The computer calls out to all: who am I? A server answers with the address and with the name of a file. The computer then loads this file, its system, with another protocol.",
+    "ref": 43
+   },
+   "quirk": {
+    "text": "It had no way to lend an address for a time. DHCP added this and uses the same message form, so old devices could stay.",
+    "ref": 148
+   },
+   "over": [
+    "udp"
+   ],
+   "next": [
+    "dhcp"
+   ]
   },
   {
    "id": "ldap",
@@ -1243,7 +1426,18 @@
    "since": 1993,
    "what": "Looks up people, groups and devices in a directory. It is a lighter way than the one before it, DAP.",
    "ref": 96,
-   "port": 389
+   "port": 389,
+   "how": {
+    "text": "The entries hang on a tree, like folders. A program asks for all entries below a branch that match, for example all people with a certain name.",
+    "ref": 149
+   },
+   "quirk": {
+    "text": "The model comes from the telephone companies, which had printed directories for some 70 years.",
+    "ref": 149
+   },
+   "over": [
+    "tcp"
+   ]
   },
   {
    "id": "syslog",
@@ -1252,7 +1446,18 @@
    "since": 2001,
    "what": "Sends messages of machines to one place. It is older than its first text of 2001.",
    "ref": 44,
-   "port": 514
+   "port": 514,
+   "how": {
+    "text": "Each message has two marks: which part of the system sent it and how serious it is, from \"emergency\" to \"debug\".",
+    "ref": 150
+   },
+   "quirk": {
+    "text": "Eric Allman wrote it in the 1980s for the mail program Sendmail. Others copied it for years without any written rules, so the versions did not always fit together.",
+    "ref": 150
+   },
+   "over": [
+    "udp"
+   ]
   },
   {
    "id": "snmp",
@@ -1262,7 +1467,21 @@
    "what": "Asks routers and switches for their counters.",
    "ref": 45,
    "tech": "snmp",
-   "port": 161
+   "port": 161,
+   "how": {
+    "text": "Each value in a device has a number in a big tree. A program asks for the numbers. In an emergency a device also speaks first; such a message is called a trap.",
+    "ref": 151
+   },
+   "quirk": {
+    "text": "It can also change settings, but few people used it for that. This was one reason to make NETCONF.",
+    "ref": 152
+   },
+   "over": [
+    "udp"
+   ],
+   "next": [
+    "netconf"
+   ]
   },
   {
    "id": "dhcp",
@@ -1273,7 +1492,18 @@
    "ref": 46,
    "tech": "router",
    "port": 67,
-   "header": "dhcp"
+   "header": "dhcp",
+   "how": {
+    "text": "It takes four messages: the computer asks who is there, a server offers an address, the computer asks for it, and the server confirms.",
+    "ref": 153
+   },
+   "quirk": {
+    "text": "The address is only lent. If the computer does not ask again in time, somebody else can have it.",
+    "ref": 153
+   },
+   "over": [
+    "udp"
+   ]
   },
   {
    "id": "ptp",
@@ -1283,7 +1513,19 @@
    "what": "Sets clocks to less than a microsecond, for power grids, factories and trading.",
    "ref": 47,
    "tech": "ptp",
-   "port": 319
+   "port": 319,
+   "how": {
+    "text": "One clock is the grandmaster, and all others follow. They exchange short messages with exact times and so measure the delay of the line. Switches can correct for the time that a message spends in them.",
+    "ref": 47
+   },
+   "quirk": {
+    "text": "It also sets the time for mobile phone towers and for trading. The second version, from 2008, does not work together with the first one.",
+    "ref": 47
+   },
+   "over": [
+    "udp",
+    "ethernet"
+   ]
   },
   {
    "id": "stun",
@@ -1292,7 +1534,18 @@
    "since": 2003,
    "what": "Tells a program which public address it has behind NAT.",
    "ref": 97,
-   "port": 3478
+   "port": 3478,
+   "how": {
+    "text": "The program asks a server on the public Internet: from which address do I seem to come? With the answer, two programs behind different routers can try to reach each other.",
+    "ref": 154
+   },
+   "quirk": {
+    "text": "The letters stayed the same, but the words behind them changed in 2008, from a \"simple traversal\" to \"utilities\". By itself it does not get through every router.",
+    "ref": 154
+   },
+   "over": [
+    "udp"
+   ]
   },
   {
    "id": "netconf",
@@ -1300,7 +1553,18 @@
    "layer": "services",
    "since": 2006,
    "what": "Reads and changes the settings of network devices as structured data.",
-   "ref": 98
+   "ref": 98,
+   "how": {
+    "text": "Settings and commands are XML. A program can lock the settings of a device, change them and let go, so that two programs do not get into each other's way.",
+    "ref": 152
+   },
+   "quirk": {
+    "text": "It began with a talk between the network operators and the engineers in June 2002. Until then, most of them used the command line of each maker, and all of these were different.",
+    "ref": 152
+   },
+   "over": [
+    "ssh"
+   ]
   },
   {
    "id": "mdns",
@@ -1310,7 +1574,18 @@
    "what": "Finds a printer or a speaker on the local network without a server.",
    "ref": 48,
    "tech": "dns",
-   "port": 5353
+   "port": 5353,
+   "how": {
+    "text": "The question goes to all devices on the local network, and the one with the name answers for itself. Such names end in \".local\".",
+    "ref": 48
+   },
+   "quirk": {
+    "text": "A device must first ask if its name is free. If another one has it already, the new one must take a different name.",
+    "ref": 48
+   },
+   "over": [
+    "udp"
+   ]
   },
   {
    "id": "doh",
@@ -1320,7 +1595,19 @@
    "what": "Hides the questions for names inside normal web traffic.",
    "ref": 49,
    "tech": "dns",
-   "port": 443
+   "port": 443,
+   "how": {
+    "text": "A question for a name becomes a normal web request, and so does the answer. To others on the way it looks like any other visit to a website.",
+    "ref": 49
+   },
+   "quirk": {
+    "text": "Firefox turned it on for its users in the United States in February 2020.",
+    "ref": 155
+   },
+   "over": [
+    "http2",
+    "tls"
+   ]
   },
   {
    "id": "telnet",
@@ -1330,7 +1617,21 @@
    "what": "A terminal on another computer. All of it is readable on the way, so SSH replaced it.",
    "ref": 50,
    "tech": "arpanet",
-   "port": 23
+   "port": 23,
+   "how": {
+    "text": "Both sides act as if they were the same simple terminal, a \"network virtual terminal\". Each one translates between that and its real keyboard and screen.",
+    "ref": 156
+   },
+   "quirk": {
+    "text": "The first text, from 1969, calls it a \"shell program\" that lets a teletype far away work like one next to the computer.",
+    "ref": 50
+   },
+   "over": [
+    "tcp"
+   ],
+   "next": [
+    "ssh"
+   ]
   },
   {
    "id": "ftp",
@@ -1339,7 +1640,18 @@
    "since": 1971,
    "what": "Copies files between computers. It uses one connection for commands and one for data.",
    "ref": 51,
-   "port": 21
+   "port": 21,
+   "how": {
+    "text": "For the second connection there are two ways. In active mode the server calls the computer back. In passive mode the computer opens both, which works better with a firewall.",
+    "ref": 157
+   },
+   "quirk": {
+    "text": "Abhay Bhushan wrote it in April 1971, 20 years before the web. Chrome and Firefox dropped it in 2021.",
+    "ref": 157
+   },
+   "over": [
+    "tcp"
+   ]
   },
   {
    "id": "modbus",
@@ -1349,7 +1661,18 @@
    "what": "Reads and writes the numbers in a machine controller. It is open and free to use, so factories still use it.",
    "ref": 71,
    "header": "modbus",
-   "port": 502
+   "port": 502,
+   "how": {
+    "text": "A controller has numbered places. One bit that is switched is called a coil, after the coil of a relay. A request names the place and what to do with it.",
+    "ref": 71
+   },
+   "quirk": {
+    "text": "It has no protection at all: a device follows each command that reaches it. So it belongs on a network of its own.",
+    "ref": 71
+   },
+   "over": [
+    "tcp"
+   ]
   },
   {
    "id": "smtp",
@@ -1359,7 +1682,18 @@
    "what": "Carries mail from server to server.",
    "ref": 52,
    "tech": "smtp-email",
-   "port": 25
+   "port": 25,
+   "how": {
+    "text": "The two servers talk in short words: MAIL says who sends, RCPT says for whom, and DATA starts the text. The other side says yes or no after each one.",
+    "ref": 52
+   },
+   "quirk": {
+    "text": "The first version asked for no proof of who you are. So it was easy to send under a false name, and spam used it.",
+    "ref": 158
+   },
+   "over": [
+    "tcp"
+   ]
   },
   {
    "id": "tftp",
@@ -1368,7 +1702,18 @@
    "since": 1981,
    "what": "Copies files with the least effort: one block, one confirmation, then the next block.",
    "ref": 99,
-   "port": 69
+   "port": 69,
+   "how": {
+    "text": "Each block has 512 bytes. A shorter one means that the file has ended. There is no login and no list of files.",
+    "ref": 99
+   },
+   "quirk": {
+    "text": "The first version had the \"Sorcerer's Apprentice\" fault, named after the story with the broom that brings more and more water. A new version repaired it in 1992.",
+    "ref": 159
+   },
+   "over": [
+    "udp"
+   ]
   },
   {
    "id": "nntp",
@@ -1378,7 +1723,18 @@
    "what": "Carries the discussions of Usenet.",
    "ref": 53,
    "tech": "usenet",
-   "port": 119
+   "port": 119,
+   "how": {
+    "text": "Articles are kept once, on a server near the readers, and each reader gets only the ones that they choose. Servers pass new articles on to each other.",
+    "ref": 53
+   },
+   "quirk": {
+    "text": "Before it, the servers of Usenet mostly called each other over telephone lines, directly from one to the next.",
+    "ref": 160
+   },
+   "over": [
+    "tcp"
+   ]
   },
   {
    "id": "imap",
@@ -1388,7 +1744,18 @@
    "what": "Reads mail that stays on the server, so that all devices show the same.",
    "ref": 54,
    "tech": "smtp-email",
-   "port": 143
+   "port": 143,
+   "how": {
+    "text": "The server keeps all, also what is read and what is not. It tells the program at once when mail arrives or another device changes something.",
+    "ref": 161
+   },
+   "quirk": {
+    "text": "Mark Crispin designed it in 1986. The \"I\" in the name stood first for \"interim\", then for \"interactive\", and today it stands for \"Internet\".",
+    "ref": 161
+   },
+   "over": [
+    "tcp"
+   ]
   },
   {
    "id": "pop3",
@@ -1398,7 +1765,18 @@
    "what": "Fetches mail from the server to one computer.",
    "ref": 55,
    "tech": "smtp-email",
-   "port": 110
+   "port": 110,
+   "how": {
+    "text": "The program logs in, asks for a list, fetches each message and marks it for deletion. The server deletes only when the program says goodbye in the right way.",
+    "ref": 55
+   },
+   "quirk": {
+    "text": "It is made for one computer that keeps the mail. With two devices, one of them misses what the other one has fetched, unless a copy stays on the server.",
+    "ref": 162
+   },
+   "over": [
+    "tcp"
+   ]
   },
   {
    "id": "smb",
@@ -1408,7 +1786,18 @@
    "what": "Shares files and printers in an office.",
    "ref": 56,
    "tech": "client-server",
-   "port": 445
+   "port": 445,
+   "how": {
+    "text": "A program opens a file on another computer. With the same protocol, computers find each other, share printers and let programs talk to each other.",
+    "ref": 56
+   },
+   "quirk": {
+    "text": "Barry Feigenbaum of IBM wrote it for PC DOS. Samba, a free program, does the same on other systems.",
+    "ref": 56
+   },
+   "over": [
+    "tcp"
+   ]
   },
   {
    "id": "sun-rpc",
@@ -1417,7 +1806,19 @@
    "since": 1988,
    "what": "A program calls a function on another computer as if it were its own.",
    "ref": 100,
-   "tech": "client-server"
+   "tech": "client-server",
+   "how": {
+    "text": "A program first asks a helper at port 111 on which port the service is. Numbers and texts travel in one common form, so that different computers understand them.",
+    "ref": 163
+   },
+   "quirk": {
+    "text": "Sun made it in the 1980s as a part of its work on NFS, the network disk.",
+    "ref": 163
+   },
+   "over": [
+    "udp",
+    "tcp"
+   ]
   },
   {
    "id": "nfs",
@@ -1427,7 +1828,18 @@
    "what": "Uses a disk of another computer as if it were in your own.",
    "ref": 57,
    "tech": "client-server",
-   "port": 2049
+   "port": 2049,
+   "how": {
+    "text": "The first versions had a server that remembers nothing about its clients. After a crash it can start again, and the clients just repeat their last request.",
+    "ref": 57
+   },
+   "quirk": {
+    "text": "Version 1 never left Sun. Version 4 gave up the idea of a server without memory.",
+    "ref": 164
+   },
+   "over": [
+    "sun-rpc"
+   ]
   },
   {
    "id": "http",
@@ -1437,7 +1849,21 @@
    "what": "Fetches web pages. The first version had one command: GET.",
    "ref": 58,
    "tech": "world-wide-web",
-   "port": 80
+   "port": 80,
+   "how": {
+    "text": "The browser sends a request, the server sends an answer with a number, such as 200 or 404. The server need not remember who asked before.",
+    "ref": 58
+   },
+   "quirk": {
+    "text": "At first the connection closed after each answer. Version 1.1 made it normal to use one connection for many requests.",
+    "ref": 58
+   },
+   "over": [
+    "tcp"
+   ],
+   "next": [
+    "http2"
+   ]
   },
   {
    "id": "irc",
@@ -1446,7 +1872,18 @@
    "since": 1993,
    "what": "Chat rooms as lines of text.",
    "ref": 59,
-   "port": 6667
+   "port": 6667,
+   "how": {
+    "text": "People meet in channels, and the servers form a network that passes each line on. A line has at most 512 characters.",
+    "ref": 59
+   },
+   "quirk": {
+    "text": "Jarkko Oikarinen wrote it in 1988 at the University of Oulu in Finland. In 1991 people used it to report on the attempted coup in the Soviet Union while the media were blocked.",
+    "ref": 165
+   },
+   "over": [
+    "tcp"
+   ]
   },
   {
    "id": "gopher",
@@ -1455,7 +1892,18 @@
    "since": 1993,
    "what": "Documents behind menus, on servers around the world.",
    "ref": 101,
-   "port": 70
+   "port": 70,
+   "how": {
+    "text": "The computer sends one line. It gets back a document or a menu, and each entry of a menu can lead to a different server.",
+    "ref": 101
+   },
+   "quirk": {
+    "text": "In 1991, when the web was new, it quickly got many servers. In February 1993 the University of Minnesota wanted fees for its server program, and people feared for the others too.",
+    "ref": 166
+   },
+   "over": [
+    "tcp"
+   ]
   },
   {
    "id": "bacnet",
@@ -1463,7 +1911,19 @@
    "layer": "application",
    "since": 1995,
    "what": "The heating, air and light of a building talk to each other.",
-   "ref": 102
+   "ref": 102,
+   "how": {
+    "text": "Each device describes itself as a set of objects, for example a temperature. A device can call \"Who is there?\", and the others answer \"I am\".",
+    "ref": 102
+   },
+   "quirk": {
+    "text": "The work began in June 1987 and took eight years. By 2017 a thousand makers had a number in it.",
+    "ref": 102
+   },
+   "over": [
+    "udp",
+    "ethernet"
+   ]
   },
   {
    "id": "rtp",
@@ -1472,7 +1932,18 @@
    "since": 1996,
    "what": "Carries the sound and pictures of calls.",
    "ref": 60,
-   "header": "rtp"
+   "header": "rtp",
+   "how": {
+    "text": "Each packet has a number and a time. The receiver uses them to sort the packets, to notice a loss and to play the sound evenly, also when packets come at uneven times.",
+    "ref": 167
+   },
+   "quirk": {
+    "text": "A sister protocol, RTCP, reports back how good the line is and keeps sound and picture together.",
+    "ref": 167
+   },
+   "over": [
+    "udp"
+   ]
   },
   {
    "id": "rtsp",
@@ -1481,7 +1952,18 @@
    "since": 1998,
    "what": "The remote control for a stream: play, pause, stop. RTP carries the picture.",
    "ref": 103,
-   "port": 554
+   "port": 554,
+   "how": {
+    "text": "It looks like HTTP, but the server remembers each viewer: a number shows which session a command belongs to.",
+    "ref": 168
+   },
+   "quirk": {
+    "text": "RealNetworks, Netscape and Columbia University made it from two drafts of 1996. The text itself calls it a \"network remote control\".",
+    "ref": 103
+   },
+   "over": [
+    "tcp"
+   ]
   },
   {
    "id": "rdp",
@@ -1490,7 +1972,18 @@
    "since": 1998,
    "what": "Shows the screen of a far Windows computer, and sends your keys and mouse to it.",
    "ref": 104,
-   "port": 3389
+   "port": 3389,
+   "how": {
+    "text": "The programs run on the far computer. Your device gets only what it needs to draw the screen. A document from there can even come out of the printer next to you.",
+    "ref": 104
+   },
+   "quirk": {
+    "text": "It is built on a standard for sharing programs in conferences, T.128. In March 2012 Microsoft had to close a critical security hole in it.",
+    "ref": 104
+   },
+   "over": [
+    "tcp"
+   ]
   },
   {
    "id": "sip",
@@ -1499,7 +1992,19 @@
    "since": 1999,
    "what": "Lets a telephone ring over the Internet. RTP then carries the voice.",
    "ref": 61,
-   "port": 5060
+   "port": 5060,
+   "how": {
+    "text": "A call begins with the word INVITE. The messages are text and look like those of the web and of mail, and an address looks like a mail address.",
+    "ref": 169
+   },
+   "quirk": {
+    "text": "It was first made for group sessions over the test network Mbone. Since 2000 it is a part of the plans for mobile phone networks.",
+    "ref": 169
+   },
+   "over": [
+    "udp",
+    "tcp"
+   ]
   },
   {
    "id": "mqtt",
@@ -1510,7 +2015,18 @@
    "ref": 62,
    "header": "mqtt",
    "tech": "event-log",
-   "port": 1883
+   "port": 1883,
+   "how": {
+    "text": "Senders and receivers do not know each other. A sender gives a message a topic, and the broker passes it to all who asked for that topic.",
+    "ref": 62
+   },
+   "quirk": {
+    "text": "It was made to watch over oil pipelines, through a satellite link that was very expensive. So it had to be short.",
+    "ref": 62
+   },
+   "over": [
+    "tcp"
+   ]
   },
   {
    "id": "bittorrent",
@@ -1518,7 +2034,18 @@
    "layer": "application",
    "since": 2001,
    "what": "A file comes in pieces from many people. Who has a piece gives it to others.",
-   "ref": 105
+   "ref": 105,
+   "how": {
+    "text": "The file is cut into pieces, and each piece has a check value. A computer that has a piece passes it on while it still fetches the others, so more people make it faster.",
+    "ref": 105
+   },
+   "quirk": {
+    "text": "Bram Cohen designed it in April 2001. In 2019 it still made more than a quarter of the data that users sent out to the Internet.",
+    "ref": 105
+   },
+   "over": [
+    "tcp"
+   ]
   },
   {
    "id": "xmpp",
@@ -1527,7 +2054,18 @@
    "since": 2004,
    "what": "Chat between servers of different owners, like mail.",
    "ref": 63,
-   "port": 5222
+   "port": 5222,
+   "how": {
+    "text": "Two servers keep a stream of XML open and send each message through it when it comes. An address looks like one for mail: a name, an @ and a server.",
+    "ref": 170
+   },
+   "quirk": {
+    "text": "Its first name was Jabber. There is no company in the middle: anyone can run a server, and it can reach the others.",
+    "ref": 170
+   },
+   "over": [
+    "tcp"
+   ]
   },
   {
    "id": "iscsi",
@@ -1536,7 +2074,18 @@
    "since": 2004,
    "what": "Commands for disks over TCP: a far disk works like one in the computer.",
    "ref": 106,
-   "port": 3260
+   "port": 3260,
+   "how": {
+    "text": "The computer sends the commands of SCSI, the language of disks, to a far storage device. It gets blocks and not files, so it can use the disk like one of its own.",
+    "ref": 171
+   },
+   "quirk": {
+    "text": "It competes with Fibre Channel, which needs cables of its own. This one uses the network that is already there.",
+    "ref": 171
+   },
+   "over": [
+    "tcp"
+   ]
   },
   {
    "id": "amqp",
@@ -1545,7 +2094,18 @@
    "since": 2006,
    "what": "Message queues that work between the programs of different makers.",
    "ref": 107,
-   "tech": "event-log"
+   "tech": "event-log",
+   "how": {
+    "text": "It fixes the bytes on the line and not the commands in a program. So a sender and a receiver from different makers fit together.",
+    "ref": 107
+   },
+   "quirk": {
+    "text": "It comes from a bank: John O'Hara of JPMorgan Chase began it in London in 2003.",
+    "ref": 107
+   },
+   "over": [
+    "tcp"
+   ]
   },
   {
    "id": "opc-ua",
@@ -1553,7 +2113,18 @@
    "layer": "application",
    "since": 2006,
    "what": "Machines of different makers share their values, with names and types that explain them.",
-   "ref": 108
+   "ref": 108,
+   "how": {
+    "text": "A machine shows its data as a model, with names, types and links. There are ready models for more than 60 kinds of machines.",
+    "ref": 108
+   },
+   "quirk": {
+    "text": "The older OPC ran only on Windows and was hard to set up between computers. The new one was made from the start to run on any system.",
+    "ref": 108
+   },
+   "over": [
+    "tcp"
+   ]
   },
   {
    "id": "websocket",
@@ -1564,7 +2135,18 @@
    "ref": 64,
    "header": "websocket",
    "tech": "world-wide-web",
-   "port": 443
+   "port": 443,
+   "how": {
+    "text": "It begins as a normal web request that asks to change the protocol. If the server agrees, the same connection then carries messages in both directions.",
+    "ref": 172
+   },
+   "quirk": {
+    "text": "The browser must mix each message with a random number before it sends it, so that devices on the way do not take it for a web request.",
+    "ref": 64
+   },
+   "over": [
+    "tcp"
+   ]
   },
   {
    "id": "coap",
@@ -1574,7 +2156,18 @@
    "what": "A tiny web for devices with a battery.",
    "ref": 65,
    "header": "coap",
-   "port": 5683
+   "port": 5683,
+   "how": {
+    "text": "It has the same ideas as the web, such as GET and addresses, but uses UDP. A message can ask for a confirmation; a value that comes again soon can do without.",
+    "ref": 65
+   },
+   "quirk": {
+    "text": "It is easy to translate into HTTP, so a normal website can show the values of a tiny sensor.",
+    "ref": 173
+   },
+   "over": [
+    "udp"
+   ]
   },
   {
    "id": "http2",
@@ -1585,7 +2178,22 @@
    "ref": 66,
    "header": "http2",
    "tech": "world-wide-web",
-   "port": 443
+   "port": 443,
+   "how": {
+    "text": "Requests and answers are cut into frames and mixed on one connection. Headers are packed smaller, and a page can say what it needs first.",
+    "ref": 66
+   },
+   "quirk": {
+    "text": "It grew from SPDY, an experiment by Google.",
+    "ref": 174
+   },
+   "over": [
+    "tcp",
+    "tls"
+   ],
+   "next": [
+    "http3"
+   ]
   },
   {
    "id": "grpc",
@@ -1594,7 +2202,18 @@
    "since": 2016,
    "what": "Programs call functions of each other over HTTP/2.",
    "ref": 67,
-   "tech": "client-server"
+   "tech": "client-server",
+   "how": {
+    "text": "A file describes the functions and their data, and a tool makes the code for each language from it. Data can also flow in both directions for as long as needed.",
+    "ref": 67
+   },
+   "quirk": {
+    "text": "Google had used a system of this kind inside, called Stubby, since about 2001. A web page cannot use gRPC directly and needs a helper in between.",
+    "ref": 67
+   },
+   "over": [
+    "http2"
+   ]
   },
   {
    "id": "http3",
@@ -1604,7 +2223,18 @@
    "what": "The web over QUIC. One lost packet no longer stops all requests.",
    "ref": 68,
    "tech": "quic-http3",
-   "port": 443
+   "port": 443,
+   "how": {
+    "text": "The requests and answers stay as they were. New is what carries them: each one has its own stream in QUIC, and the encryption is built in.",
+    "ref": 175
+   },
+   "quirk": {
+    "text": "In July 2026 more than 95 percent of the browsers in use could speak it, and 40 percent of the ten million top websites.",
+    "ref": 175
+   },
+   "over": [
+    "quic"
+   ]
   },
   {
    "id": "webrtc",
@@ -1612,7 +2242,19 @@
    "layer": "application",
    "since": 2021,
    "what": "Video calls from browser to browser.",
-   "ref": 69
+   "ref": 69,
+   "how": {
+    "text": "The two browsers look for a direct way through their routers with the help of STUN. If there is none, a relay in between, called TURN, passes the data on.",
+    "ref": 176
+   },
+   "quirk": {
+    "text": "Google bought the company Global IP Solutions in 2010 and gave away its technology in 2011 as an open project.",
+    "ref": 176
+   },
+   "over": [
+    "rtp",
+    "stun"
+   ]
   },
   {
    "id": "matter",
@@ -1621,7 +2263,20 @@
    "since": 2022,
    "what": "Home devices of different brands work with each other.",
    "ref": 109,
-   "tech": "matter"
+   "tech": "matter",
+   "how": {
+    "text": "A controller in the home talks to the devices directly over the local network. They can use Wi-Fi, Ethernet or Thread.",
+    "ref": 109
+   },
+   "quirk": {
+    "text": "Amazon, Apple and Google, who compete, began it together in December 2019 with the makers of Zigbee.",
+    "ref": 109
+   },
+   "over": [
+    "thread",
+    "wifi",
+    "ethernet"
+   ]
   },
   {
    "id": "mcp",
@@ -1630,7 +2285,15 @@
    "since": 2024,
    "what": "Connects language models with tools and data.",
    "ref": 70,
-   "tech": "ai-agents"
+   "tech": "ai-agents",
+   "how": {
+    "text": "A program with a model asks a server which tools and data it has, and can then use them. A tool needs only one such server for all programs.",
+    "ref": 70
+   },
+   "quirk": {
+    "text": "Anthropic made it public in November 2024. Competitors such as OpenAI and Google took it up, and in December 2025 it went to a fund of the Linux Foundation.",
+    "ref": 70
+   }
   },
   {
    "id": "a2a",
@@ -1639,7 +2302,18 @@
    "since": 2025,
    "what": "AI agents of different makers find each other and share a task.",
    "ref": 110,
-   "tech": "ai-agents"
+   "tech": "ai-agents",
+   "how": {
+    "text": "Each agent has a card that says what it can do and how to reach it. Others read the card and send it a task over the web, as JSON.",
+    "ref": 110
+   },
+   "quirk": {
+    "text": "Google announced it in April 2025 and gave it to the Linux Foundation two months later.",
+    "ref": 110
+   },
+   "over": [
+    "http"
+   ]
   }
  ],
  "refs": [
@@ -2411,6 +3085,286 @@
    "title": "QUIC",
    "publisher": "Wikipedia",
    "url": "https://en.wikipedia.org/wiki/QUIC",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Kerberos (protocol)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kerberos_(protocol)",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Secure Shell",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Secure_Shell",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "IPsec",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/IPsec",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "SOCKS",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/SOCKS",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "RADIUS",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/RADIUS",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Internet Key Exchange",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Internet_Key_Exchange",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Transport Layer Security",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Transport_Layer_Security",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "OAuth",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/OAuth",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Automatic Certificate Management Environment",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Automatic_Certificate_Management_Environment",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "WHOIS",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/WHOIS",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Domain Name System",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Domain_Name_System",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Bootstrap Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bootstrap_Protocol",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Lightweight Directory Access Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lightweight_Directory_Access_Protocol",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Syslog",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Syslog",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Simple Network Management Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Simple_Network_Management_Protocol",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "NETCONF",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/NETCONF",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Dynamic Host Configuration Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "STUN",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/STUN",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "DNS over HTTPS",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/DNS_over_HTTPS",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Telnet",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Telnet",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "File Transfer Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/File_Transfer_Protocol",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Simple Mail Transfer Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Simple_Mail_Transfer_Protocol",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Trivial File Transfer Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Trivial_File_Transfer_Protocol",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Network News Transfer Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Network_News_Transfer_Protocol",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Internet Message Access Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Internet_Message_Access_Protocol",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Post Office Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Post_Office_Protocol",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Sun RPC",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sun_RPC",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Network File System",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Network_File_System",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "IRC",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/IRC",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Gopher (protocol)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gopher_(protocol)",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Real-time Transport Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Real-time_Transport_Protocol",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Real-Time Streaming Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Real-Time_Streaming_Protocol",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Session Initiation Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Session_Initiation_Protocol",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "XMPP",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/XMPP",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "ISCSI",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/ISCSI",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "WebSocket",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/WebSocket",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Constrained Application Protocol",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Constrained_Application_Protocol",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "HTTP/2",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/HTTP/2",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "HTTP/3",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/HTTP/3",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "WebRTC",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/WebRTC",
    "licence": "CC BY-SA 4.0",
    "read": "2026-12-29"
   }
