@@ -96,7 +96,7 @@ These records quote single facts, each with a link to its source. No text or tab
 - Incidents of the on-call game: 13 references, in `data/oncall/`. The companies and the numbers are made up.
 - Protocols, packet headers and addresses: 172 references, in `data/protocols/`.
 - Heat maps of the globe: 28 references, in `data/heat/`. Each number of the maps comes from a data set in the table.
-- Parts of the machines: 574 references, in `data/parts/`.
+- Parts of the machines: 575 references, in `data/parts/`.
 - Plugs and radio signals of the machines: 25 references, in `data/connections.json`. The signal levels are calculated.
 - Reference diagrams: 627 references, in `data/diagrams/`.
 - Diagrams at real companies: drawn for this project from the [end user architectures of the CNCF](https://endusers.cncf.io/architectures/), which the companies wrote ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The words are new, and each diagram shows only a part of its source. No picture is copied.

@@ -27,7 +27,8 @@ export default k => {
   const chip = group(at(extrude([[-17.6, -3.3], [17.6, -3.3], [17.6, 3.3], [-17.6, 3.3], ...each(9, i => { const a = Q - i * P / 8; return [-17.6 + 1.2 * Math.cos(a), 1.2 * Math.sin(a)]; })], 3.3, black), 0, 0, 0)); chip.children[0].geometry.rotateX(-Q); chip.children[0].position.set(0, 1.2, 0); chip.add(many(box(1.3, .3, 1), legs.map(([x, , z]) => [x, 2.4, z * .97]), tin), many(box(.55, 5, .28), legs.map(([x, , z]) => [x, -2.4, z * 1.08]), tin), b(14, .06, .8, 3, 4.5, -.9, { tone: .7 }), b(10, .06, .8, 1, 4.5, .9, { tone: .7 }));
 
   const usb = group(b(16.4, 10.8, 12.1, 0, 0, 0, tin), b(.2, 8, 8.6, -8.25, 1.4, 0, black), b(1, 3.2, 5.6, -8.2, 4, 0, { tone: .95 }), b(8, .2, 1.2, 0, 10.8, 0, { tone: .5 }));
-  const helper = group(b(5.2, 1, 5.2, 0, 0, 0, black), many(box(.3, .3, .8), [-1, 1].flatMap(j => each(8, i => [(i - 3.5) * .62, .1, j * 2.9])), tin), many(box(.8, .3, .3), [-1, 1].flatMap(j => each(8, i => [j * 2.9, .1, (i - 3.5) * .62])), tin), at(slab(10.6, 3.4, 4.4, 2.2, tin), 0, 0, 9.4), b(5, .06, .7, 0, 3.4, 9.4, { tone: .4 }));
+  const helper = group(b(5.2, 1, 5.2, 0, 0, 0, black), many(box(.3, .3, .8), [-1, 1].flatMap(j => each(8, i => [(i - 3.5) * .62, .1, j * 2.9])), tin), many(box(.8, .3, .3), [-1, 1].flatMap(j => each(8, i => [j * 2.9, .1, (i - 3.5) * .62])), tin));
+  const quartz = group(slab(10.6, 3.4, 4.4, 2.2, tin), b(5, .06, .7, 0, 3.4, 0, { tone: .4 }));
   const jack = group(b(13.4, 8, 9, 0, 0, 0, black), at(alongX(cyl(4.5, 4.5, 13.4, black, 36)), -6.7, 6.4, 0), at(alongX(washer(3.4, 2.9, .3, tin, 32)), -6.95, 6.4, 0), at(alongX(cyl(3, 3, .2, { tone: .02 }, 28)), -6.85, 6.4, 0), at(alongX(cyl(1, 1, .9, tin, 16)), -7.6, 6.4, 0));
   const can = group(b(6.8, .8, 6.8, 0, 0, 0, black), at(cyl(3.2, 3.2, 5.4, tin, 32), 0, .8, 0), at(turn(b(6.2, .06, 1.6, 0, 0, 2.2, black), 0, 0, 0), 0, 6.2, 0)), power = group(at(can, 0, 0, 0), at(can.clone(), 7.6, 0, 0), b(6.5, 1.7, 3.6, 16.2, 0, -.6, black), b(3, .8, 1.6, 16.2, 0, -3.2, tin), many(box(.7, .5, 1.6), [-2.3, 0, 2.3].map(x => [16.2 + x, 0, 2]), tin));
   const reset = group(b(6, 3.4, 6, 0, 0, 0, tin), at(cyl(1.7, 1.7, 1.5, { tone: .55, accent: 3 }, 24), 0, 3.4, 0));
@@ -48,12 +49,13 @@ export default k => {
     part(4, 'Pin sockets', row, back, on(0, 50.8), [X(41) - X(0), 4, 0], [0, 16, -12]),
     part(4, 'Pin sockets', row, front, on(0, 2.5), [X(46) - X(0), 4, 0], [0, 6, 20], undefined, false),
     part(5, 'USB socket', 'Brings the program from the computer, and power too.', usb, on(1.9, 38.1), [0, 5, 0], [-24, 0, 0]),
-    part(6, 'USB chip', 'A second small computer. It translates between USB and the main chip.', helper, on(17.5, 39), [0, .5, 4], [-5, 8, 0]),
+    part(6, 'USB chip', 'A second small computer. It translates between USB and the main chip.', helper, on(17.5, 39), [0, .5, 0], [-4, 7, -4]),
     part(7, 'Power socket', 'For a battery or a power supply, when no computer is near.', jack, on(4.9, 7.6), [0, 5, 0], [-24, 0, 6]),
     part(8, 'Voltage regulator', 'Makes 5 volts from what comes in. The two cans beside it smooth the voltage.', power, on(16, 9), [7, 3, 0], [-4, 14, 24]),
     part(9, 'Reset button', 'Starts the program from its beginning.', reset, on(5.6, 49.3), [0, 2, 0], [-10, 20, -8]),
     part(10, 'Small lamps', 'One shows that the board has power. Another one is for your first program.', lights, on(27, 34), [0, .4, 0], [6, 26, 0]),
     part(11, 'Loading pins', 'Six pins to load the chip directly, without USB.', pins, on(63.5, 27.5), [0, 3, 0], [18, 10, 0]),
     part(12, 'Lamp', 'The program switches this one on and off through pin 13.', group(at(lamp, LX, LY, LZ), wires), [0, 0, 0], [LX, LY + 6, LZ], [0, 18, -14]),
+    part(13, 'Quartz crystal', 'A thin piece of quartz in a metal can. It beats like a very fast clock.', quartz, on(17.5, 48.4).map((q, i) => (i === 2 ? Z(39) + 9.4 : q)), [0, 1.7, 0], [-10, 9, 6]),
   ] });
 };

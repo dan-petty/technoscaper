@@ -3,7 +3,7 @@ export const meta = {
   id: 'cncmill', name: 'CNC machine', tier: 'Interior',
   caption: 'It cuts a part out of a solid block, as a program tells it. The right wall is left out. A ball screw also stands beside it, enlarged and cut open.',
   source: ['https://en.wikipedia.org/wiki/Milling_(machining)', 'https://en.wikipedia.org/wiki/Ball_screw', 'https://en.wikipedia.org/wiki/Computer_numerical_control'],
-  view: { target: [.12, 1.12, .1], height: 3.3, radius: 2.4 },
+  view: { target: [.12, 1.22, .1], height: 3.75, radius: 2.6 },
 };
 export default k => {
   const { T, KIND, group, at, turn, box, slab, cyl, ball, tube, many, extrude, washer, revolve, pack, assembly } = k, P = Math.PI, Q = P / 2, xs = [-1, 1];
@@ -76,7 +76,7 @@ export default k => {
     part(11, 'Tool changer', 'A wheel with other tools. The machine changes them without a person.', wheel, [-.52, 1.62, -.02], [0, 0, 0], [-.35, .55, 0]),
     part(12, 'Cooling', 'A pump sends liquid to the cutter. It cools, and it washes the chips away.', group(at(tank, TX, 0, TZ), hose), O, [TX, .2, TZ], [.55, 0, 0]),
     part(13, 'Control panel', 'The computer of the machine, with a red button that stops everything.', panel, [1.0, 1.15, .95], [0, .25, 0], [.35, 0, .3]),
-    part(14, 'Case', 'Keeps chips and liquid inside and people outside. The door has a window.', wall, O, [WX + .2, 1.2, .6], [-.7, 0, .1]),
+    part(14, 'Case', 'Keeps chips and liquid inside and people outside. The door has a window.', wall, O, [WX + .2, 1.2, .6], [-.35, 0, .25]),
     part(15, 'Ball screw, cut open', 'Enlarged. The bright balls roll in the groove. The pipe at the back brings them to the start again.', large, [1.6, 0, -.85], [0, .4, 0], [.45, 0, -.35]),
   ].map(wrap) });
 };
