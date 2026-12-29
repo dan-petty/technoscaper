@@ -148,8 +148,8 @@ export function terraces(app, file, lib, first, o) {
   const deep = file.layers.map(l => Math.max(...years.map((y, i) => Math.ceil(of(l, y).length / cols[i]))) * D + .35), long = deep.reduce((a, b) => a + b); let z = -long / 2; const order = [], node = new Map();
   file.layers.forEach((l, k) => {
     const y = (file.layers.length - 1 - k) * RISE; root.add(at(box(wide + .3, y + .12, deep[k], { tone: k % 2 ? .72 : .84, cast: false }), 0, -.12, z + deep[k] / 2)); bare.push({ text: l.name, bare: true, align: 'start', at: () => V(wide / 2 + .5, -.11, z0 + .1), right: V(1, 0, 0), down: V(0, 0, 1), w: 2.9, h: 1, big: .44 }); const z0 = z;
-    years.forEach((yr, i) => of(l, yr).forEach((d, j) => {
-      const x = left(i) + .175 + (j % cols[i] + .5) * W, zz = z + .175 + (Math.floor(j / cols[i]) + .5) * D, H = .2 + (o.high?.(d) || 0), g = at(kit.group(box(W - .14, H, D - .14, { tone: o.bright(d) ? .55 : .97, accent: o.bright(d) ? 1 : 0 })), x, y, zz); const n = order.push(d); g.userData = { era: eraOf(d.since), part: { n, name: `${d.name}, ${d.when || d.since}`, note: d.what }, ...(o.enter(d) && { enter: o.enter(d) }) };
+    years.forEach((yr, i) => of(l, yr).forEach((d, k, cell) => {
+      const j = /* the highest ones stand at the back, so that they hide no name */ o.high ? [...cell].sort((a, b) => o.high(b) - o.high(a)).indexOf(d) : k, x = left(i) + .175 + (j % cols[i] + .5) * W, zz = z + .175 + (Math.floor(j / cols[i]) + .5) * D, H = .2 + (o.high?.(d) || 0), g = at(kit.group(box(W - .14, H, D - .14, { tone: o.bright(d) ? .55 : .97, accent: o.bright(d) ? 1 : 0 })), x, y, zz); const n = order.push(d); g.userData = { era: eraOf(d.since), part: { n, name: `${d.name}, ${d.when || d.since}`, note: d.what }, ...(o.enter(d) && { enter: o.enter(d) }) };
       root.add(g); node.set(d, g); names.push({ ...face(kit, d.name, { x, y: y + H + .01, z: zz, w: W - (o.tile ? .04 : .2), d: D - (o.tile ? .06 : .2), big: .6 }), mid: !!o.tile, era: eraOf(d.since) });
     })); z += deep[k];
   });
