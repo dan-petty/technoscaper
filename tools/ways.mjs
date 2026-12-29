@@ -28,6 +28,7 @@ export function ways() {
   for (const x of json('games').items) if (x.tech) put(`tech:${x.tech}`, 'signals', `links:games-${x.id}`, `${x.name}: games and 3D graphics`);
   for (const x of json('science').items) if (x.tech) put(`tech:${x.tech}`, 'signals', `links:science-${x.id}`, `${x.name}: medicine and science tools`);
   for (const x of json('works').items) if (x.tech) put(`tech:${x.tech}`, 'signals', `links:works-${x.id}`, `${x.name}: transport, cities and factories`);
+  for (const x of json('protest').items) if (x.tech) put(`tech:${x.tech}`, 'signals', `links:protest-${x.id}`, `${x.name}: protest online`);
   for (const x of json('standards').items) if (x.tech) put(`tech:${x.tech}`, 'signals', `links:standards-${x.id}`, `${x.name}: how a standard is made`);
   for (const x of homes(json('adoption'))) for (const t of x.shows) put(`tech:${t}`, 'signals', `links:spread-${x.id}`, `${title(x)}, how fast it spread`);
   for (const [page, says] of [['headers', 'bit by bit'], ['addresses'], ['protocols', 'among the protocols']]) for (const x of json(`protocols/${page}`).items) if (x.tech && !(page === 'protocols' && x.header)) put(`tech:${x.tech}`, 'signals', `links:${page}-${x.id}`, says ? `${x.name}, ${says}` : x.name);
