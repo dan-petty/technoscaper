@@ -5,6 +5,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { LIB, HEAT } from './glsl.js';
 import { inkMap } from './labels.js';
 import { source, step, nearer, hold } from './wheel.js';
+import { touch } from './touch.js';
 
 T.ColorManagement.enabled = false;
 export const KIND = { solid: 0, cut: 1, glass: 2, ground: 3, water: 4, signal: 5, screen: 6, heat: 7 };
@@ -221,7 +222,7 @@ export class Engine {
     this.ctl = new OrbitControls(this.cam, canvas);
     Object.assign(this.ctl, { enableDamping: true, dampingFactor: .12, zoomToCursor: true, maxPolarAngle: Math.PI * .495, minPolarAngle: .05 });
     this.ctl.mouseButtons = { LEFT: T.MOUSE.PAN, MIDDLE: T.MOUSE.DOLLY, RIGHT: T.MOUSE.ROTATE };
-    this.ctl.touches = { ONE: T.TOUCH.PAN, TWO: T.TOUCH.DOLLY_ROTATE };
+    this.ctl.touches = { ONE: null, TWO: null }; touch(this, canvas, matchMedia('(prefers-reduced-motion: reduce)').matches); // the controls follow a finger late, and each pinch of theirs also turns the drawing
     this.ctl.addEventListener('change', () => this.touch()); this.steer(false);
     canvas.addEventListener('wheel', e => this.wheel(e), { passive: false, capture: true }); // before the controls see it
     if (!navigator.maxTouchPoints) for (const n of ['gesturestart', 'gesturechange']) canvas.addEventListener(n, e => { e.preventDefault(); if (n === 'gesturechange') this.closer(e.scale / this.pinched, e.offsetX, e.offsetY); this.pinched = e.scale || 1; }); // Safari on a Mac has its own events for a pinch
@@ -327,6 +328,7 @@ export class Engine {
     this.touch();
   }
   home(now) {
+    this.hand = false;
     const v = { az: Math.PI / 4, pol: this.style?.pol ?? ISO, target: [0, 0, 0], height: 10, ...this.content.view, ...(this.flat && !this.globe && this.above()) };
     this.view = { ...v, target: V(...v.target) }; this.radius = this.content.radius || v.height * 1.5; this.ctl.target.copy(this.view.target); this.cam.zoom = v.zoom || 1; this.place(v.az, v.pol); this.fit(); this.ctl.update(); this.touch();
   }
@@ -336,9 +338,9 @@ export class Engine {
     const s = b.getSize(V(0, 0, 0)), w = s.x * 1.06 + .4, d = s.z * 1.06 + .4; return { az: d > 2.5 * w ? Math.PI / 2 : 0 /* a long row runs from left to right */, pol: TOP, target: b.getCenter(V(0, 0, 0)).toArray(), height: d, aspect: w / d, zoom: 1, plan: [w, d] };
   }
   /** From above a turned drawing needs another width and height. */
-  frame() { const p = this.flat && this.view?.plan; if (!p) return; const az = this.looks()[0], c = Math.abs(Math.cos(az)), s = Math.abs(Math.sin(az)), h = p[1] * c + p[0] * s, w = p[0] * c + p[1] * s; if (Math.abs(h - this.view.height) < 1e-3) return; Object.assign(this.view, { height: h, aspect: w / h }); this.fit(); }
+  frame() { const p = this.flat && this.view?.plan; if (!p) return; const az = this.looks()[0], c = Math.abs(Math.cos(az)), s = Math.abs(Math.sin(az)), h = p[1] * c + p[0] * s, w = p[0] * c + p[1] * s; if (Math.abs(h - this.view.height) < 1e-3) return; Object.assign(this.view, { height: h, aspect: w / h }); this.steady(() => this.fit()); }
   /** A globe turns under the pointer around its own middle. Any other drawing moves with the pointer and turns with the right button. */
-  steer(globe) { const c = this.ctl; this.globe = globe; Object.assign(c, { enablePan: !globe, zoomToCursor: !globe, maxPolarAngle: globe ? Math.PI - .05 : Math.PI * .495, minZoom: globe ? .4 : 0, maxZoom: globe ? 60 : Infinity, rotateSpeed: 1 }); c.mouseButtons.LEFT = globe ? T.MOUSE.ROTATE : T.MOUSE.PAN; c.touches.ONE = globe ? T.TOUCH.ROTATE : T.TOUCH.PAN; }
+  steer(globe) { const c = this.ctl; this.globe = globe; Object.assign(c, { enablePan: !globe, zoomToCursor: !globe, maxPolarAngle: globe ? Math.PI - .05 : Math.PI * .495, minZoom: globe ? .4 : 0, maxZoom: globe ? 60 : Infinity, rotateSpeed: 1 }); c.mouseButtons.LEFT = globe ? T.MOUSE.ROTATE : T.MOUSE.PAN; }
   /** Css pixels of one unit of the world. */
   scale() { const c = this.cam; return this.h * c.zoom / (c.top - c.bottom); }
   /** The angles of the view now. The controls know them only after the next frame, and one frame can have many events. */
@@ -354,6 +356,19 @@ export class Engine {
   }
   /** Move the view over the drawing by css pixels, to the right and down. */
   slip(dx, dy) { if (this.anim?.flight) return; const k = 1 / this.scale(), m = this.cam.matrixWorld.elements, v = V(m[0], m[1], m[2]).multiplyScalar(dx * k).add(V(m[4], m[5], m[6]).multiplyScalar(-dy * k)); this.anim = null; this.ctl.target.add(v); this.cam.position.add(v); this.touch(); }
+  /** The same for a finger. The drawing cannot get lost: the view stays near it. */
+  carry(dx, dy) { this.slip(dx, dy); if (!this.view || this.anim?.flight) return; const t = this.ctl.target, off = t.clone().sub(this.view.target), far = off.length() / this.radius; if (far > 1) { off.multiplyScalar(1 - 1 / far); t.sub(off); this.cam.position.sub(off); } }
+  /** The place of the ground under x, y of the stage, or of the plane that faces the reader when the ground is seen from the side. */
+  ground({ x, y }) { const c = this.cam; c.updateMatrixWorld(); const ray = new T.Raycaster(); ray.setFromCamera(new T.Vector2(x / this.w * 2 - 1, 1 - y / this.h * 2), c); const flat = Math.abs(ray.ray.direction.y) > .25, n = flat ? V(0, 1, 0) : ray.ray.direction.clone(); return ray.ray.intersectPlane(new T.Plane().setFromNormalAndCoplanarPoint(n, flat ? this.view.target : this.ctl.target), V(0, 0, 0)); }
+  /** Two fingers: come closer by f, turn and lean by angles. The place under `from` goes to `to`, in css pixels. */
+  pinch(f, turn, from, to, lean = 0) {
+    if (this.anim?.flight) return; const at = this.ground(from), c = this.cam; c.zoom = Math.min(this.ctl.maxZoom, Math.max(this.ctl.minZoom, .2, c.zoom * f)); if (turn || lean) { this.tilt(turn, lean); c.lookAt(this.ctl.target); } c.updateProjectionMatrix(); c.updateMatrixWorld();
+    this.anim = null; const p = at && this.project(at); this.carry(p ? p.x - to.x : from.x - to.x, p ? p.y - to.y : from.y - to.y);
+  }
+  /** Do something that changes the free room. A drawing that the visitor moved by hand stays where it is on the screen. */
+  steady(change) {
+    if (!this.hand || this.globe) return change(); const c = this.cam, put = () => { c.updateProjectionMatrix(); c.updateMatrixWorld(); }; put(); const was = this.scale(), p = this.project(this.ctl.target); change(); c.zoom *= was / this.scale(); put(); const q = this.project(this.ctl.target); this.slip(q.x - p.x, q.y - p.y);
+  }
   /** The wheel and the trackpad. Two fingers that slide turn a globe and move a drawing with `slides`; sideways they turn any other drawing. A pinch or a mouse wheel comes closer. */
   wheel(e) {
     if (e.timeStamp - (this.rolled ?? -1e9) > 200) this.from = source(e); this.rolled = e.timeStamp; const from = e.deltaMode ? 'mouse' : e.ctrlKey || e.metaKey ? 'pinch' : this.from === 'pinch' ? source(e) : this.from, [dx, dy] = step(e), slide = from === 'pad' || (e.shiftKey && from !== 'pinch'), side = Math.abs(dx) > Math.abs(dy) || e.shiftKey;

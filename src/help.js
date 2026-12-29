@@ -6,7 +6,7 @@ export const KEYS = [
   [['c'], 'C', 'Compare all styles'], [['l'], 'L', 'Show or hide the labels'], [['q', 'e'], 'Q and E', 'Turn to the left or right'], [['v'], 'V', 'View from above, or in perspective'], [['arrow'], 'Arrow keys', 'Turn in small steps'], [['+', '=', '-'], '+ and \u2212', 'Come closer or go away'], [['h'], 'H', 'Reset the view'], [['escape'], 'Esc', 'Close what is open, or go back one page'], [['?'], '?', 'This help'],
 ];
 const MOUSE = [['Drag', 'Move the drawing, or turn the globe'], ['Drag with the right button', 'Turn the drawing'], ['Mouse wheel, or pinch', 'Come closer or go away'], ['Click', 'Open a thing or its label. On a chosen part, a second click opens its own page'], ['Right-click', 'Save as a PNG picture']];
-const TOUCH = [['One finger', 'Move the drawing, or turn the globe'], ['Two fingers', 'Turn the drawing'], ['Pinch', 'Come closer or go away'], ['Tap', 'Open a thing or its number. On a chosen part, a second tap opens its own page'], ['Arrow button at the text', 'Fold the text away or bring it back']];
+const TOUCH = [['One finger', 'Move the drawing, or turn the globe'], ['Pinch', 'Come closer or go away. Two fingers also move the drawing'], ['Twist two fingers', 'Turn the drawing'], ['Two fingers side by side, up or down', 'Tilt the drawing'], ['Tap', 'Open a thing or its number. On a chosen part, a second tap opens its own page'], ['Arrow button at the text', 'Fold the text away or bring it back']];
 let dialog = null;
 export function help() {
   if (!dialog) {
