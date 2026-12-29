@@ -249,6 +249,14 @@
     {
      "text": "In June 2012 the bank group RBS removed a faulty upgrade of its batch scheduler. The old and new versions did not fit together, and at least 6.5 million UK customers were affected. That was 10% of the population.",
      "ref": 11
+    },
+    {
+     "text": "IBM made a language to describe such jobs, JCL. Fred Brooks, who led the project, later called it \"the worst computer programming language ever devised by anybody, anywhere\".",
+     "ref": 210
+    },
+    {
+     "text": "A line of JCL can have at most 80 characters. The reason is the punched card: it had 80 columns.",
+     "ref": 210
     }
    ],
    "links": {
@@ -282,7 +290,8 @@
    "refs": [
     157,
     12,
-    11
+    11,
+    210
    ]
   },
   {
@@ -1521,6 +1530,18 @@
     {
      "text": "In the summer of 2012 a technician at the broker Knight Capital put new code on seven of eight servers. On August 1 the eighth woke up an old, unused function and made 4 million trades in 45 minutes. The company lost more than $460 million.",
      "ref": 81
+    },
+    {
+     "text": "In early 2025 Perforce, the owner of the open tool Puppet, moved new builds to a private store. For more than 25 computers they now need a paid license. Many in the community saw a break with open source, and some of them continue the free version as OpenVox.",
+     "ref": 211
+    },
+    {
+     "text": "Perforce gave its own reason for the change at Puppet: the growing risk of security holes in all software. It said that it did not mean to limit access to the source code.",
+     "ref": 212
+    },
+    {
+     "text": "The tool Ansible has its name from a novel. In \"Rocannon's World\" of 1966, Ursula K. Le Guin invented the ansible, a device that sends a message to a far star at once.",
+     "ref": 213
     }
    ],
    "links": {
@@ -1552,7 +1573,10 @@
    "look": "Eight identical servers in a row with a stencil that moves along and checks each one. Seven show a green lamp, and the eighth has an old switch that sticks out.",
    "refs": [
     82,
-    81
+    81,
+    211,
+    212,
+    213
    ]
   },
   {
@@ -2418,6 +2442,14 @@
     {
      "text": "In 2016, three years after the first tests, Google changed one bit in the open part of the QUIC header. One brand of firewall used that part to recognize and block QUIC. After the change it let the first packets through and lost the rest, so Google took the bit back.",
      "ref": 131
+    },
+    {
+     "text": "The name once stood for \"Quick UDP Internet Connections\". The group that made it a standard dropped that. In the standard, QUIC is just a name.",
+     "ref": 214
+    },
+    {
+     "text": "Facebook moved its apps over before the standard was finished. In October 2020 it reported that more than 75 percent of its Internet traffic used QUIC.",
+     "ref": 214
     }
    ],
    "links": {
@@ -2443,7 +2475,8 @@
    "refs": [
     131,
     132,
-    133
+    133,
+    214
    ]
   },
   {
@@ -5157,6 +5190,41 @@
    "url": "https://en.wikipedia.org/wiki/Security_information_and_event_management",
    "year": null,
    "supports": "Term by Mark Nicolett and Amrit Williams of Gartner in 2005; SIM and SEM; central logs; security operations centers; compliance; too many logs are not useful"
+  },
+  {
+   "title": "Job Control Language",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Job_Control_Language",
+   "year": null,
+   "supports": "Quote of Fred Brooks, lines of 80 characters because of punched cards"
+  },
+  {
+   "title": "Puppet (software)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Puppet_(software)",
+   "year": null,
+   "supports": "Perforce bought Puppet in 2022, change of distribution in early 2025, fork OpenVox"
+  },
+  {
+   "title": "Plans for Open Source Puppet in 2025",
+   "publisher": "Puppet by Perforce",
+   "url": "https://www.puppet.com/blog/open-source-puppet-updates-2025",
+   "year": null,
+   "supports": ""
+  },
+  {
+   "title": "Ansible (software)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ansible_(software)",
+   "year": null,
+   "supports": "Origin of the name in the novel of Ursula K. Le Guin"
+  },
+  {
+   "title": "QUIC",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/QUIC",
+   "year": null,
+   "supports": "Name is not an acronym, 75% of the traffic of Facebook in October 2020"
   }
  ]
 }
