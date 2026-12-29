@@ -1763,11 +1763,179 @@
    "refs": [
     85
    ]
+  },
+  {
+   "id": "port-mirroring",
+   "name": "Port mirroring and taps",
+   "group": "wired",
+   "generation": 5,
+   "from": 1999,
+   "to": null,
+   "family": "security",
+   "medium": "none",
+   "what": "A way to listen to a network without a break in it: the switch, or a small box in the cable, makes a copy of all that passes.",
+   "how": "A switch sends each packet only to the port where it belongs. So a computer for monitoring sees nothing. With port mirroring, the switch sends a copy of one port to another port. A tap is a box of its own in the cable, with one more way out for the copy. A tap for glass fiber can work without power: it splits the light in two. The two ends of the line notice nothing. Whoever watches this way needs permission, because the copy holds everything.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "The copy can be incomplete. When the port for the copy is too slow, the switch drops packets, and often the damaged ones that you look for.",
+     "ref": 86
+    },
+    {
+     "text": "Cisco calls it SPAN, and 3Com called it a roving analysis port. Many makers had it before an Internet standard of 1999 described one way to control it.",
+     "ref": 87
+    },
+    {
+     "text": "Some sellers say that TAP stands for \"test access point\". That was made up later: the word comes from tapping a telephone.",
+     "ref": 86
+    }
+   ],
+   "links": {
+    "earlier": [
+     "ethernet"
+    ],
+    "later": [],
+    "instead": [
+     "snmp"
+    ],
+    "madeOf": [
+     "network-switch",
+     "fiber-ethernet"
+    ],
+    "usedBy": [
+     "wireshark",
+     "intrusion-detection"
+    ]
+   },
+   "places": [],
+   "look": "A cable goes straight through a small box. A third cable comes out in front and carries the copy to a screen.",
+   "refs": [
+    86,
+    87,
+    88
+   ]
+  },
+  {
+   "id": "ddos-filter",
+   "name": "Filter against floods (DDoS)",
+   "group": "software",
+   "generation": 5,
+   "from": 1996,
+   "to": null,
+   "family": "security",
+   "medium": "none",
+   "what": "It takes the flood of an attack and lets only the real visitors through.",
+   "how": "In a flood, thousands of computers send so much to one address that nobody else gets through. A small network cannot stop this at its own door, because the cable in front of it is already full. So the traffic goes first to a very large network with many entrances. Filters there look for signs of the flood, such as false senders, strange patterns and too many requests from one place. The rest goes on to the website. A filter can also be wrong and block real people.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "The largest flood made public by January 2026",
+      "value": 31400000000000.0,
+      "unit": "bit/s"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The provider Panix in New York was probably the first victim, on September 6, 1996. It was down for several days, until makers of routers found a defense.",
+     "ref": 89
+    },
+    {
+     "text": "On December 19, 2025, an attack reached 31.4 terabits per second, says Cloudflare, which sells such filters.",
+     "ref": 89
+    },
+    {
+     "text": "Many websites fall over without any attack: a popular page links to them, and too many people come at once. This is the Slashdot effect.",
+     "ref": 91
+    }
+   ],
+   "links": {
+    "earlier": [
+     "firewall"
+    ],
+    "later": [],
+    "instead": [
+     "load-balancer"
+    ],
+    "madeOf": [
+     "bgp",
+     "cdn"
+    ],
+    "usedBy": [
+     "public-cloud"
+    ]
+   },
+   "places": [],
+   "look": "A wide funnel takes in many red balls and a few blue ones. The red ones stay in the bin in front, and the blue ones roll through a pipe to a small server.",
+   "refs": [
+    89,
+    90,
+    91
+   ]
+  },
+  {
+   "id": "data-diode",
+   "name": "Data diode",
+   "group": "wired",
+   "generation": 5,
+   "from": 1990,
+   "to": null,
+   "family": "security",
+   "medium": "none",
+   "what": "A one-way street for data. The way back does not exist, so nobody can come in through it.",
+   "how": "One side has only a lamp, and the other side has only an eye. Light can go from the lamp to the eye and never back. No setting and no broken program can change that. A power plant can show its values to the office, and nobody in the office can reach the plant. Or a secret network can take in news, and no secret gets out. The price: the sender never hears whether the data arrived. So it may send everything more than once.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "The name comes from a part of electronics that lets a current pass in one direction only.",
+     "ref": 92
+    },
+    {
+     "text": "Governments built the first ones in the 1980s and 1990s. Before that, they carried the data across by hand, because the networks did not touch.",
+     "ref": 92
+    },
+    {
+     "text": "In 2013, a working group of the French security agency said that a firewall is not enough between railway switches and an office network. Only a one-way link may stand there.",
+     "ref": 92
+    }
+   ],
+   "links": {
+    "earlier": [
+     "firewall"
+    ],
+    "later": [],
+    "instead": [
+     "vpn"
+    ],
+    "madeOf": [
+     "fiber-ethernet"
+    ],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "Two boxes stand apart. A lamp in the left one shines across the gap into the right one. The arrow between them shows the only way.",
+   "refs": [
+    92
+   ]
   }
  ],
  "external": [
   "ai-agents",
   "atm-cash-machine",
+  "bgp",
   "bluetooth",
   "cable-tv-coax",
   "cdn",
@@ -1778,10 +1946,13 @@
   "distributed-database",
   "dns",
   "dram",
+  "ethernet",
+  "fiber-ethernet",
   "git",
   "gpu-server",
   "helium-disk",
   "infrastructure-as-code",
+  "intrusion-detection",
   "ipv6",
   "iridium",
   "kubernetes",
@@ -1793,6 +1964,7 @@
   "lto-tape",
   "microprocessor",
   "minicomputer",
+  "network-switch",
   "optical-disc",
   "power-line-communication",
   "public-cloud",
@@ -1804,6 +1976,7 @@
   "service-mesh",
   "smart-nic",
   "smartphone",
+  "snmp",
   "ssh",
   "starlink-leo",
   "supercomputer",
@@ -1814,6 +1987,7 @@
   "transistor",
   "wifi",
   "winchester-disk",
+  "wireshark",
   "world-wide-web",
   "zigbee-thread"
  ],
@@ -2419,6 +2593,55 @@
    "url": "https://en.wikipedia.org/wiki/Passkey_(credential)",
    "year": null,
    "supports": "Term from June 2022 at Apple; private key on the device, public key at the application; challenge; seven billion in October 2026; Microsoft passwordless by default from May 1, 2025; resistance to phishing"
+  },
+  {
+   "title": "Network tap",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Network_tap",
+   "year": null,
+   "supports": "Three ports; not detectable on the network; passive fiber taps split the light; SPAN ports drop packets when they are overloaded, also error packets; TAP as a backronym"
+  },
+  {
+   "title": "RFC 2613: Remote Network Monitoring MIB Extensions for Switched Networks",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc2613",
+   "year": null,
+   "supports": "June 1999; many vendors had a port copy feature; copies can cause congestion"
+  },
+  {
+   "title": "Port mirroring",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Port_mirroring",
+   "year": null,
+   "supports": "Copy of one switch port or VLAN to another port; SPAN at Cisco, Roving Analysis Port at 3Com"
+  },
+  {
+   "title": "Denial-of-service attack",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Denial-of-service_attack",
+   "year": null,
+   "supports": "Panix on September 6, 1996; 31.4 Tbit/s on December 19, 2025, according to Cloudflare"
+  },
+  {
+   "title": "DDoS mitigation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/DDoS_mitigation",
+   "year": null,
+   "supports": "Baselines, filters, rate limits, scrubbing through networks with a high capacity; false positives"
+  },
+  {
+   "title": "Slashdot effect",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Slashdot_effect",
+   "year": null,
+   "supports": "Too many visitors after a link on a popular site; the same effect as an attack, but by accident"
+  },
+  {
+   "title": "Unidirectional network",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unidirectional_network",
+   "year": null,
+   "supports": "Developed by governmental organizations in the eighties and nineties; named after the diode; nuclear and railway systems; French working group of 2013 directed by ANSSI"
   }
  ]
 }
