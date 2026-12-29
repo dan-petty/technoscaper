@@ -1,0 +1,1867 @@
+{
+ "id": "samsung",
+ "name": "Samsung Electronics",
+ "ticker": "005930",
+ "self": [
+  "Samsung Electronics",
+  "Samsung Newsroom",
+  "Samsung Semiconductor"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Samsung_Electronics",
+ "asOf": "2026-12-29",
+ "hq": {
+  "name": "Samsung Digital City",
+  "city": "Suwon, South Korea",
+  "lat": 37.2573,
+  "lon": 127.0521,
+  "ref": 3,
+  "note": "129 Samsung-ro, Yeongtong-gu. The position is the middle of the area in OpenStreetMap, way 98440836."
+ },
+ "summary": "Samsung Electronics makes memory chips, phones, TVs and home machines; in 2026, memory for AI computers brings almost all of its profit.",
+ "quirk": {
+  "text": "Samsung and Apple are the two largest rivals in phones. But Samsung Display buys glass for its screens from Apple, and Apple is one of the five largest customers of Samsung.",
+  "ref": 0
+ },
+ "figures": {
+  "revenue": {
+   "value": 234622273000,
+   "unit": "USD/year",
+   "period": "2025",
+   "basis": "reported",
+   "ref": 0,
+   "note": "333.606 trillion won. Samsung itself converts it at 1,421.89 won for a dollar, the average of 2025 in the same report."
+  },
+  "capex": {
+   "value": 37029000000,
+   "unit": "USD/year",
+   "period": "2025",
+   "basis": "reported",
+   "ref": 0,
+   "note": "52.651 trillion won, with 47.476 trillion for the chip division. Converted at 1,421.89 won for a dollar, the average of 2025 in the same report. The cash paid for plants and machines was 47.522 trillion won."
+  },
+  "property-net": {
+   "value": 151422059000,
+   "unit": "USD",
+   "period": "2025-12-31",
+   "basis": "reported",
+   "ref": 0,
+   "note": "215.305 trillion won. Samsung itself converts it at 1,421.89 won for a dollar, the average of 2025 in the same report."
+  },
+  "research-development": {
+   "value": 26542000000,
+   "unit": "USD/year",
+   "period": "2025",
+   "basis": "reported",
+   "ref": 0,
+   "note": "37.740 trillion won after state support. Converted at 1,421.89 won for a dollar, the average of 2025 in the same report."
+  },
+  "employees": {
+   "value": 259149,
+   "unit": "people",
+   "period": "End of 2025",
+   "basis": "reported",
+   "ref": 2,
+   "note": "The parent company in Korea has 128,881 of them."
+  },
+  "electricity-total": {
+   "value": 33509000,
+   "unit": "MWh/year",
+   "period": "2025",
+   "basis": "reported",
+   "ref": 2,
+   "note": "33,509 GWh for the chip and device divisions. The report gives no number for Samsung Display or Harman."
+  },
+  "electricity-datacentres": null,
+  "floor-area-total": null
+ },
+ "components": [
+  {
+   "id": "electricity",
+   "name": "Electricity",
+   "layer": "energy",
+   "what": "Power for the offices and factories. The chip division uses about nine tenths of it.",
+   "how": "The chip plants run day and night all year. Samsung counts 32.5% of the power as renewable: 94.8% in the device division, but only 26.2% in the chip division.",
+   "check": {
+    "kind": "claim",
+    "text": "Samsung counts bought certificates as renewable power. We know of no independent count of the share."
+   },
+   "icon": "transformer",
+   "size": {
+    "value": 33509,
+    "unit": "GWh/year",
+    "measure": "Electricity, chip and device divisions",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 30426,
+     "unit": "GWh/year",
+     "measure": "Chip division",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 3083,
+     "unit": "GWh/year",
+     "measure": "Device division",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 32083,
+     "unit": "GWh/year",
+     "measure": "Electricity, one year before",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 32.5,
+     "unit": "%",
+     "measure": "Counted as renewable",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 6740,
+     "unit": "GWh/year",
+     "measure": "Other energy: gas, steam and fuels",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2,
+    0
+   ]
+  },
+  {
+   "id": "future-power",
+   "name": "Power for the next chip plants",
+   "layer": "energy",
+   "what": "Samsung plans six new chip plants in Yongin. They will need 9 gigawatts; the peak demand of the city of Seoul is 10 to 12.",
+   "how": "The government plans gas power plants on the site first, for 3 gigawatts. Stronger lines should bring 6 gigawatts by 2032 and new lines the full 9 by 2037.",
+   "icon": "generator",
+   "size": {
+    "value": 9,
+    "unit": "GW",
+    "measure": "Power need of the Samsung plants in Yongin",
+    "asOf": "2026-09",
+    "basis": "reported",
+    "ref": 28
+   },
+   "more": [
+    {
+     "value": 6,
+     "unit": "GW",
+     "measure": "Already secured, as reported",
+     "asOf": "2026-09",
+     "basis": "reported",
+     "ref": 28
+    }
+   ],
+   "places": [
+    {
+     "name": "Yongin, South Korea",
+     "lat": 37.2411,
+     "lon": 127.1776,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "dram",
+     "why": "for future plants"
+    }
+   ],
+   "status": null,
+   "refs": [
+    28
+   ]
+  },
+  {
+   "id": "water",
+   "name": "Water for the plants",
+   "layer": "energy",
+   "what": "Fresh water that the sites take in. Chip plants use very clean water to wash the wafers.",
+   "how": "The plants clean and use a part of the water again. Samsung wants the chip plants in Korea to take no more in 2030 than in 2021.",
+   "icon": "tank",
+   "size": {
+    "value": 197720000,
+    "unit": "tonnes/year",
+    "measure": "Water taken in, all sites",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 188540000,
+     "unit": "tonnes/year",
+     "measure": "One year before",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 179010000,
+     "unit": "tonnes/year",
+     "measure": "Chip division",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 134011000,
+     "unit": "tonnes/year",
+     "measure": "Water used again",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    2
+   ]
+  },
+  {
+   "id": "radio-networks",
+   "name": "Mobile network equipment",
+   "layer": "network",
+   "what": "Radios and software for the networks of phone companies. Verizon in the United States and KDDI in Japan are customers.",
+   "how": "Much of the work of a cell site now runs as software on normal servers. At Verizon, one new server can do the work of two older ones.",
+   "check": {
+    "kind": "confirmed",
+    "text": "RCR Wireless reports that Verizon now installs this software at live sites, on HPE servers with Intel chips.",
+    "ref": 27
+   },
+   "icon": "mast",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    27,
+    1
+   ]
+  },
+  {
+   "id": "supply-and-sales",
+   "name": "Suppliers and sales offices",
+   "layer": "network",
+   "what": "The chain around the company: firms that deliver parts and offices that sell the products in the world.",
+   "how": "Phone processors are the largest single purchase of the device division: 13.8 trillion won in 2025, from Qualcomm and MediaTek.",
+   "icon": "globe",
+   "size": {
+    "value": 2473,
+    "unit": "suppliers",
+    "measure": "Suppliers",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 89,
+     "unit": "offices",
+     "measure": "Sales offices",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 33,
+     "unit": "sites",
+     "measure": "Manufacturing sites",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    },
+    {
+     "value": 76,
+     "unit": "countries",
+     "measure": "Countries with operations",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 2
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "galaxy-phones",
+     "why": "parts and sales"
+    }
+   ],
+   "status": null,
+   "refs": [
+    2,
+    0
+   ]
+  },
+  {
+   "id": "head-office",
+   "name": "Samsung Digital City",
+   "layer": "sites",
+   "what": "The head office in Suwon. Group leader Lee Jae-yong is executive chairman of the company.",
+   "how": "A court sentenced Lee in 2021 to 2.5 years in prison for bribing a former president of South Korea; he got a pardon in 2022. In a second case, about a merger, the top court cleared him of all charges in July 2025.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Wikipedia, with press reports, gives the prison sentence, the pardon of August 2022 and the final acquittal of July 17, 2025.",
+    "ref": 13
+   },
+   "icon": "building",
+   "size": {
+    "value": 259149,
+    "unit": "people",
+    "measure": "Employees, whole company",
+    "asOf": "End of 2025",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 128881,
+     "unit": "people",
+     "measure": "Employees of the parent company in Korea",
+     "asOf": "End of 2025",
+     "basis": "reported",
+     "ref": 0
+    }
+   ],
+   "places": [
+    {
+     "name": "Suwon, South Korea",
+     "lat": 37.2573,
+     "lon": 127.0521,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    0,
+    2,
+    3,
+    13
+   ]
+  },
+  {
+   "id": "pyeongtaek",
+   "name": "Pyeongtaek chip plants",
+   "layer": "sites",
+   "what": "A very large chip site south of Seoul. Its main products are memory chips.",
+   "how": "Linde has gas plants for it. In 2020, Linde said that it would become its largest supply site in the world for an electronics customer.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Linde reports two long contracts for very pure gases at these plants.",
+    "ref": 32
+   },
+   "icon": "factory",
+   "size": null,
+   "more": [],
+   "places": [
+    {
+     "name": "Pyeongtaek, South Korea",
+     "lat": 36.9925,
+     "lon": 127.1127,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "one of the large users"
+    },
+    {
+     "to": "water",
+     "why": "washes the wafers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    6,
+    32
+   ]
+  },
+  {
+   "id": "hwaseong-giheung",
+   "name": "Hwaseong and Giheung chip plants",
+   "layer": "sites",
+   "what": "Two chip sites south of Seoul. Hwaseong makes some of the most advanced chips and also tests new methods.",
+   "how": "In 2018 Samsung said sorry to workers who fell ill at its chip and screen plants. It said it had not managed the health risks well enough, and agreed to pay up to 150 million won for leukemia.",
+   "check": {
+    "kind": "confirmed",
+    "text": "CNBC reports the apology and the payments. It adds that Samsung did not fully accept its plants as the direct cause.",
+    "ref": 29
+   },
+   "icon": "factory",
+   "size": {
+    "value": 1590000,
+    "unit": "square meters",
+    "measure": "Land of the Hwaseong site, about",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 25
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Hwaseong, South Korea",
+     "lat": 37.1995,
+     "lon": 126.8312,
+     "kind": "factory"
+    },
+    {
+     "name": "Yongin, South Korea",
+     "lat": 37.2411,
+     "lon": 127.1776,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "electricity",
+     "why": "one of the large users"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    2,
+    25,
+    29
+   ]
+  },
+  {
+   "id": "xian",
+   "name": "Xi'an flash memory plant",
+   "layer": "sites",
+   "what": "A plant in China that makes flash memory.",
+   "how": "The United States limits which chip machines may go to China. Samsung put more money into the plant in 2025, after a pause from 2020 to 2023.",
+   "icon": "factory",
+   "size": {
+    "value": 40,
+    "unit": "%",
+    "measure": "Share of the flash memory output of Samsung",
+    "asOf": "2026-08",
+    "basis": "reported",
+    "ref": 23
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Xi'an, China",
+     "lat": 34.3416,
+     "lon": 108.9398,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "v-nand",
+     "why": "makes a large part of it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    23
+   ]
+  },
+  {
+   "id": "texas",
+   "name": "Austin and Taylor chip plants",
+   "layer": "sites",
+   "what": "Two plants in Austin and a new one in Taylor. They make chips for other companies.",
+   "how": "Samsung said in December 2026 that it will spend much more here, with three more plants in Taylor. Large volumes from the first Taylor plant should come in the second half of 2027.",
+   "icon": "factory",
+   "size": {
+    "value": 133000000000,
+    "unit": "USD",
+    "measure": "Planned spending in Texas in total",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [
+    {
+     "value": 5,
+     "unit": "plants",
+     "measure": "Planned plants in Taylor",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 8
+    }
+   ],
+   "places": [
+    {
+     "name": "Austin, Texas",
+     "lat": 30.2672,
+     "lon": -97.7431,
+     "kind": "factory"
+    },
+    {
+     "name": "Taylor, Texas",
+     "lat": 30.5708,
+     "lon": -97.4094,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "foundry",
+     "why": "makes chips for customers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    8,
+    2
+   ]
+  },
+  {
+   "id": "vietnam",
+   "name": "Vietnam phone factories",
+   "layer": "sites",
+   "what": "Two large sites in Bac Ninh and Thai Nguyen make Galaxy phones. A site in Ho Chi Minh City makes TVs.",
+   "how": "Phone production in Vietnam began in 2009. Phones from there have brought exports of 500 billion dollars since then.",
+   "icon": "factory",
+   "size": {
+    "value": 24000000000,
+    "unit": "USD",
+    "measure": "Money invested in Vietnam",
+    "asOf": "End of 2025",
+    "basis": "reported",
+    "ref": 24
+   },
+   "more": [
+    {
+     "value": 500000000000,
+     "unit": "USD",
+     "measure": "Phone exports since 2009, total",
+     "asOf": "2026-06",
+     "basis": "reported",
+     "ref": 24
+    }
+   ],
+   "places": [
+    {
+     "name": "Bac Ninh, Vietnam",
+     "lat": 21.1861,
+     "lon": 106.0763,
+     "kind": "factory"
+    },
+    {
+     "name": "Thai Nguyen, Vietnam",
+     "lat": 21.5942,
+     "lon": 105.8482,
+     "kind": "factory"
+    },
+    {
+     "name": "Ho Chi Minh City, Vietnam",
+     "lat": 10.7769,
+     "lon": 106.7009,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "galaxy-phones",
+     "why": "builds them"
+    },
+    {
+     "to": "tvs",
+     "why": "builds some of them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    24,
+    0
+   ]
+  },
+  {
+   "id": "computing-center",
+   "name": "Hwaseong computing center",
+   "layer": "sites",
+   "what": "A data center on the Hwaseong site. Engineers use it to design chips, to test them in simulation and for AI.",
+   "how": "It cost 1.5 trillion won and has nine server rooms on twelve floors.",
+   "icon": "datahall",
+   "size": {
+    "value": 116000,
+    "unit": "servers",
+    "measure": "Servers",
+    "asOf": "2026-09",
+    "basis": "reported",
+    "ref": 25
+   },
+   "more": [
+    {
+     "value": 53700,
+     "unit": "square meters",
+     "measure": "Floor area",
+     "asOf": "2026-09",
+     "basis": "reported",
+     "ref": 25
+    }
+   ],
+   "places": [
+    {
+     "name": "Hwaseong, South Korea",
+     "lat": 37.1995,
+     "lon": 126.8312,
+     "kind": "datacenter"
+    }
+   ],
+   "links": [
+    {
+     "to": "dram",
+     "why": "helps to design it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    25
+   ]
+  },
+  {
+   "id": "ai-factory",
+   "name": "AI factory with NVIDIA",
+   "layer": "hardware",
+   "what": "A plan for a large group of graphics processors that help to run the chip plants.",
+   "how": "The computers simulate how light draws a chip, and keep a digital copy of a plant. The copy helps to find faults before a machine stops.",
+   "check": {
+    "kind": "confirmed",
+    "text": "NVIDIA, the supplier, gives the same number. Neither company says how many run today.",
+    "ref": 26
+   },
+   "icon": "rack",
+   "size": {
+    "value": 50000,
+    "unit": "GPUs",
+    "measure": "Planned graphics processors, more than",
+    "asOf": "2025-10",
+    "basis": "reported",
+    "ref": 26
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "pyeongtaek",
+     "why": "data from the machines"
+    }
+   ],
+   "status": null,
+   "refs": [
+    26
+   ]
+  },
+  {
+   "id": "dram",
+   "name": "DRAM memory chips",
+   "layer": "hardware",
+   "what": "The fast working memory of computers and phones. It forgets everything when the power goes off.",
+   "how": "In 2005 Samsung agreed to plead guilty in the United States and to pay 300 million dollars for fixing DRAM prices with rivals. A new U.S. lawsuit of 2026 makes a similar claim; a judge let it go on, but nothing is proven.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Counterpoint Research also puts Samsung first, with 38%. Samsung itself estimates 38.3%.",
+    "ref": 5
+   },
+   "icon": "chip",
+   "size": {
+    "value": 38,
+    "unit": "%",
+    "measure": "Share of world DRAM revenue",
+    "asOf": "2026, third quarter",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 34,
+     "unit": "%",
+     "measure": "Share, one year",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 41.5,
+     "unit": "%",
+     "measure": "Share, one year",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 1
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "hbm",
+     "why": "stacks of these chips"
+    },
+    {
+     "to": "galaxy-phones",
+     "why": "working memory"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    5,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "hbm",
+   "name": "HBM memory stacks",
+   "layer": "hardware",
+   "what": "Many DRAM chips on top of each other, placed next to an AI processor. HBM means high bandwidth memory.",
+   "how": "Tiny vertical wires connect the layers, so much data can move at once. The newest kind, HBM4, has 12 layers on a base chip that Samsung makes itself.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Counterpoint Research data puts Samsung second with 35%. SK hynix leads with 44%, Micron has 21%.",
+    "ref": 5
+   },
+   "icon": "database",
+   "size": {
+    "value": 35,
+    "unit": "%",
+    "measure": "Share of world HBM revenue",
+    "asOf": "2026, third quarter",
+    "basis": "reported",
+    "ref": 5
+   },
+   "more": [
+    {
+     "value": 3.3,
+     "unit": "TB/s",
+     "measure": "Data speed of one HBM4 stack, up to",
+     "asOf": "2026-02",
+     "basis": "reported",
+     "ref": 4
+    },
+    {
+     "value": 36,
+     "unit": "GB",
+     "measure": "Memory in one 12-layer stack, up to",
+     "asOf": "2026-02",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "foundry",
+     "why": "makes the base chip"
+    }
+   ],
+   "status": null,
+   "refs": [
+    4,
+    5,
+    30
+   ]
+  },
+  {
+   "id": "v-nand",
+   "name": "V-NAND flash memory",
+   "layer": "hardware",
+   "what": "Memory that keeps data without power. It is in phones and in the drives of data centers.",
+   "how": "The memory cells stand in layers, like floors of a tall building. More floors give more storage on the same ground.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Counterpoint Research counted a 28% share in the second quarter of 2026, down from 31% a year before.",
+    "ref": 6
+   },
+   "icon": "drive",
+   "size": {
+    "value": 400,
+    "unit": "layers",
+    "measure": "Layers of the newest chips in production",
+    "asOf": "2026",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [
+    {
+     "value": 286,
+     "unit": "layers",
+     "measure": "Layers of the chips before that",
+     "asOf": "2024",
+     "basis": "reported",
+     "ref": 6
+    },
+    {
+     "value": 28,
+     "unit": "%",
+     "measure": "Share of world flash memory revenue",
+     "asOf": "2026, second quarter",
+     "basis": "reported",
+     "ref": 6
+    }
+   ],
+   "places": [],
+   "links": [],
+   "status": null,
+   "refs": [
+    6
+   ]
+  },
+  {
+   "id": "exynos",
+   "name": "Exynos phone processors",
+   "layer": "hardware",
+   "what": "Processors that Samsung designs for phones. The Exynos 2600 has ten processor cores.",
+   "how": "It is made with a 2 nanometer process. The cores use Arm technology.",
+   "check": {
+    "kind": "claim",
+    "text": "Samsung calls its 2 nm process the first in the industry. We did not find an independent test of that."
+   },
+   "icon": "chip",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "galaxy-phones",
+     "why": "runs some models"
+    },
+    {
+     "to": "foundry",
+     "why": "makes it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    9
+   ]
+  },
+  {
+   "id": "image-sensors",
+   "name": "ISOCELL image sensors",
+   "layer": "hardware",
+   "what": "Chips that turn light into a photo. Galaxy phones use them, and also phones from Xiaomi, Vivo and Motorola.",
+   "how": "Samsung sells sensors with up to 200 million light points. In 2025, press reports said that Apple would also get sensors from the plant in Austin.",
+   "check": {
+    "kind": "differs",
+    "text": "Apple named only a new chip technology in Austin. That it is an image sensor comes from unnamed sources in the press.",
+    "ref": 10
+   },
+   "icon": "camera",
+   "size": {
+    "value": 15.4,
+    "unit": "%",
+    "measure": "Share of the world market, second after Sony",
+    "asOf": "2024",
+    "basis": "reported",
+    "ref": 10
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "galaxy-phones",
+     "why": "takes the photos"
+    }
+   ],
+   "status": null,
+   "refs": [
+    10,
+    1
+   ]
+  },
+  {
+   "id": "foundry",
+   "name": "Samsung Foundry",
+   "layer": "hardware",
+   "what": "The part that makes chips which other companies designed, such as AI chips for Tesla.",
+   "how": "Samsung is number two in the world, but far behind TSMC of Taiwan, which has 74%. The Tesla contract is worth 16.5 billion dollars.",
+   "check": {
+    "kind": "confirmed",
+    "text": "TrendForce puts Samsung second with 5.4%. Samsung does not publish the revenue of this part.",
+    "ref": 7
+   },
+   "icon": "wafer",
+   "size": {
+    "value": 5.4,
+    "unit": "%",
+    "measure": "Share of the world market",
+    "asOf": "2026, third quarter",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [
+    {
+     "value": 3430000000,
+     "unit": "USD",
+     "measure": "Revenue in three months, estimate of TrendForce",
+     "asOf": "2026, third quarter",
+     "basis": "reported",
+     "ref": 7
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "hbm",
+     "why": "base chips for it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    8,
+    34
+   ]
+  },
+  {
+   "id": "oled-panels",
+   "name": "Samsung Display OLED screens",
+   "layer": "hardware",
+   "what": "A daughter company makes thin screens in which each point gives its own light. Many phones use them.",
+   "how": "The plants are in Asan and Cheonan. A new line will make larger screens for laptops and tablets.",
+   "check": {
+    "kind": "claim",
+    "text": "The share comes from the report of Samsung, which cites the research firm Omdia. The figure for 2026 is its own estimate."
+   },
+   "icon": "phone",
+   "size": {
+    "value": 46.9,
+    "unit": "%",
+    "measure": "Share of world phone screen revenue",
+    "asOf": "2026, third quarter, estimate of Samsung",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 43.3,
+     "unit": "%",
+     "measure": "Share, one year",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 1
+    },
+    {
+     "value": 29841661000000,
+     "unit": "KRW/year",
+     "measure": "Revenue of Samsung Display",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 0
+    }
+   ],
+   "places": [
+    {
+     "name": "Asan, South Korea",
+     "lat": 36.7898,
+     "lon": 127.0018,
+     "kind": "factory"
+    }
+   ],
+   "links": [
+    {
+     "to": "foldables",
+     "why": "the bending screen"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "one-ui",
+   "name": "One UI",
+   "layer": "platform",
+   "what": "The look and the basic apps that Samsung puts on top of Android, the phone system of Google.",
+   "how": "Since version 8 of 2025, owners can no longer unlock the phone to install another system. Samsung has given no reason.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Droid Developers reports that the unlock switch is gone in every region, and cites several technology sites.",
+    "ref": 20
+   },
+   "icon": "phone",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "galaxy-phones",
+     "why": "runs on them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    20,
+    19
+   ]
+  },
+  {
+   "id": "knox",
+   "name": "Knox",
+   "layer": "platform",
+   "what": "The security system in Galaxy phones. Companies also use it to manage the phones of their employees.",
+   "how": "It starts in the hardware and checks each step when the phone turns on. If someone installs other system software, a tiny fuse changes for good and some apps stop.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Wikipedia and Droid Developers describe the same fuse, which cannot be reset.",
+    "ref": 19
+   },
+   "icon": "lock",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "one-ui",
+     "why": "protects it"
+    },
+    {
+     "to": "samsung-health",
+     "why": "protects private data"
+    }
+   ],
+   "status": null,
+   "refs": [
+    19,
+    17,
+    20
+   ]
+  },
+  {
+   "id": "smartthings",
+   "name": "SmartThings",
+   "layer": "platform",
+   "what": "An app and cloud service that controls lights, locks, TVs and home machines from many brands.",
+   "how": "More than 440 partners work with it, so one app can control things from different makers.",
+   "check": {
+    "kind": "claim",
+    "text": "Samsung counts registered users, not active ones. We know of no independent count."
+   },
+   "icon": "cloud",
+   "size": {
+    "value": 480000000,
+    "unit": "people",
+    "measure": "Registered users, more than",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 17
+   },
+   "more": [
+    {
+     "value": 5500,
+     "unit": "device types",
+     "measure": "Kinds of devices that work with it, more than",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 17
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "appliances",
+     "why": "controls them"
+    },
+    {
+     "to": "tvs",
+     "why": "controls them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    17
+   ]
+  },
+  {
+   "id": "tizen",
+   "name": "Tizen",
+   "layer": "platform",
+   "what": "The system that runs Samsung TVs. Eleven more TV brands signed up to use it, among them JVC and Medion.",
+   "how": "The other TV makers get a license from Samsung. The start screen also shows ads and free channels, which bring in money.",
+   "check": {
+    "kind": "differs",
+    "text": "Samsung calls Tizen number one in Europe. PPC Land notes that it gives no market share and no source for the 75 million.",
+    "ref": 21
+   },
+   "icon": "browser",
+   "size": {
+    "value": 75000000,
+    "unit": "devices",
+    "measure": "Active devices in Europe, more than",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 21
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "tvs",
+     "why": "runs on them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    21
+   ]
+  },
+  {
+   "id": "samsung-health",
+   "name": "Samsung Health",
+   "layer": "data",
+   "what": "An app that keeps data about sleep, sport and the heart, from watches, rings and phones.",
+   "how": null,
+   "check": {
+    "kind": "claim",
+    "text": "The number comes from a Samsung manager. We know of no independent count."
+   },
+   "icon": "watch",
+   "size": {
+    "value": 77000000,
+    "unit": "people",
+    "measure": "Users in a month, more than",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 18
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "galaxy-phones",
+     "why": "comes with them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    18,
+    1
+   ]
+  },
+  {
+   "id": "patents",
+   "name": "Patents",
+   "layer": "data",
+   "what": "Inventions that the law protects for Samsung. Most are about phones, TVs and chips.",
+   "how": "Samsung trades rights with Google, Qualcomm, Nokia, Ericsson and Huawei, so that they do not sue each other. In 2026 it also ended a dispute with Netlist in this way.",
+   "icon": "database",
+   "size": {
+    "value": 281857,
+    "unit": "patents",
+    "measure": "Patents in the world",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 105471,
+     "unit": "patents",
+     "measure": "Patents in the United States",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 0
+    },
+    {
+     "value": 10347,
+     "unit": "patents/year",
+     "measure": "New U.S. patents",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 0
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "dram",
+     "why": "protect its design"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "galaxy-phones",
+   "name": "Galaxy phones",
+   "layer": "product",
+   "what": "Phones in all price classes. Samsung ships more phones than any other company.",
+   "how": "In 2016 batteries of the Galaxy Note 7 caught fire. Samsung took back all of them, also the replacements, and stopped the model; tests found faults in the batteries of two makers.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Counterpoint Research also puts Samsung first, with 23% in the third quarter of 2026. Apple follows with 22%.",
+    "ref": 15
+   },
+   "icon": "phone",
+   "size": {
+    "value": 214259000,
+    "unit": "phones/year",
+    "measure": "Phones made, with related devices",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 126474386000000,
+     "unit": "KRW/year",
+     "measure": "Revenue from phones and related products",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 0
+    },
+    {
+     "value": 23,
+     "unit": "%",
+     "measure": "Share of world shipments",
+     "asOf": "2026, third quarter",
+     "basis": "reported",
+     "ref": 15
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "one-ui",
+     "why": "its software"
+    },
+    {
+     "to": "supply-and-sales",
+     "why": "buys processors"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    1,
+    15,
+    14
+   ]
+  },
+  {
+   "id": "foldables",
+   "name": "Galaxy Z foldable phones",
+   "layer": "product",
+   "what": "Phones with a screen that bends. The first Galaxy Fold came in 2019, and the eighth generation in August 2026.",
+   "how": "The Flip folds from top to bottom, so that it fits in a small pocket. In 2026 a wider Fold8 made up more than half of the foldable phones that Samsung shipped.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Smart Analytics Global counted 69%. The foldable iPhone Duo came after that quarter, on October 23, 2026.",
+    "ref": 16
+   },
+   "icon": "phone",
+   "size": {
+    "value": 69,
+    "unit": "%",
+    "measure": "Share of world shipments of foldable phones",
+    "asOf": "2026, third quarter",
+    "basis": "reported",
+    "ref": 16
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "oled-panels",
+     "why": "its screen"
+    }
+   ],
+   "status": null,
+   "refs": [
+    16,
+    1
+   ]
+  },
+  {
+   "id": "tvs",
+   "name": "TVs",
+   "layer": "product",
+   "what": "TVs from small to 115 inches. Samsung says it has sold the most TVs in the world for 20 years in a row.",
+   "how": "Large and cheap sets both sell well. In May 2026, Samsung decided to stop the sale of TVs and home machines in China.",
+   "check": {
+    "kind": "claim",
+    "text": "The share comes from the report of Samsung, which cites the research firm Omdia. We did not see the data of Omdia."
+   },
+   "icon": "video",
+   "size": {
+    "value": 29.1,
+    "unit": "%",
+    "measure": "Share of world TV revenue",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 1
+   },
+   "more": [
+    {
+     "value": 44361000,
+     "unit": "devices/year",
+     "measure": "TVs, monitors and similar devices made",
+     "asOf": "2025",
+     "basis": "reported",
+     "ref": 0
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "tizen",
+     "why": "its software"
+    }
+   ],
+   "status": null,
+   "refs": [
+    1,
+    0,
+    22
+   ]
+  },
+  {
+   "id": "appliances",
+   "name": "Home appliances",
+   "layer": "product",
+   "what": "Refrigerators, washing machines, air conditioners and other machines for the home.",
+   "how": "Chinese rivals are cheaper and profits are weak. In June 2026 the press reported a plan to leave stick vacuum cleaners, microwaves and dishwashers; Samsung did not comment.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Korea JoongAng Daily reports the plan, from people who asked not to be named.",
+    "ref": 22
+   },
+   "icon": "store",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "smartthings",
+     "why": "controls them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    22
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "nvidia",
+   "kind": "supplies",
+   "what": "HBM and other memory for AI processors",
+   "asOf": "2025-10",
+   "ref": 26
+  },
+  {
+   "to": "nvidia",
+   "kind": "buys",
+   "what": "More than 50,000 GPUs for the AI factory, as planned",
+   "asOf": "2025-10",
+   "ref": 26
+  },
+  {
+   "to": "amd",
+   "kind": "supplies",
+   "what": "HBM4 memory for the MI455X, by memorandum",
+   "asOf": "2026-03",
+   "ref": 30
+  },
+  {
+   "to": "tesla",
+   "kind": "supplies",
+   "what": "AI5 and AI6 chips, to be made in Taylor; contract of 16.5 billion dollars",
+   "asOf": "2026-12",
+   "ref": 8
+  },
+  {
+   "to": "apple",
+   "kind": "supplies",
+   "what": "One of the five largest customers",
+   "asOf": "2026, third quarter",
+   "ref": 1
+  },
+  {
+   "to": "apple",
+   "kind": "buys",
+   "what": "Cover glass for Samsung Display",
+   "asOf": "2025",
+   "ref": 0
+  },
+  {
+   "to": "alphabet",
+   "kind": "supplies",
+   "what": "One of the five largest customers",
+   "asOf": "2026, third quarter",
+   "ref": 1
+  },
+  {
+   "to": "alphabet",
+   "kind": "builds-with",
+   "what": "Google apps on Galaxy phones, by contract in Europe",
+   "asOf": "2026",
+   "ref": 1
+  },
+  {
+   "to": "amazon",
+   "kind": "supplies",
+   "what": "One of the five largest customers",
+   "asOf": "2026, third quarter",
+   "ref": 1
+  },
+  {
+   "to": "qualcomm",
+   "kind": "buys",
+   "what": "Processors for Galaxy phones",
+   "asOf": "2025",
+   "ref": 0
+  },
+  {
+   "to": "qualcomm",
+   "kind": "supplies",
+   "what": "Makes chips and sells memory",
+   "asOf": "FY2026",
+   "ref": 33
+  },
+  {
+   "to": "intel",
+   "kind": "buys",
+   "what": "Chips for the car computers of Harman",
+   "asOf": "2025",
+   "ref": 0
+  },
+  {
+   "to": "ibm",
+   "kind": "supplies",
+   "what": "5 nanometer process for the Telum II chip",
+   "asOf": "2024-08",
+   "ref": 34
+  },
+  {
+   "to": "linde",
+   "kind": "buys",
+   "what": "Pure gases for the Pyeongtaek chip plants",
+   "asOf": "2020-10",
+   "ref": 32
+  },
+  {
+   "to": "openai",
+   "kind": "supplies",
+   "what": "Memory for Stargate data centers, by letter of intent",
+   "asOf": "2026-09",
+   "ref": 31
+  },
+  {
+   "to": "openai",
+   "kind": "buys",
+   "what": "ChatGPT Enterprise and Codex for employees",
+   "asOf": "2026-09",
+   "ref": 31
+  },
+  {
+   "to": "arm",
+   "kind": "buys",
+   "what": "Arm technology in the Exynos processors",
+   "asOf": "2026",
+   "ref": 9
+  },
+  {
+   "to": "applied",
+   "kind": "buys",
+   "what": "Machines for the plant in China",
+   "asOf": "2026-08",
+   "ref": 23
+  },
+  {
+   "to": "lam",
+   "kind": "buys",
+   "what": "Machines for the plant in China",
+   "asOf": "2026-08",
+   "ref": 23
+  },
+  {
+   "to": "Verizon",
+   "kind": "supplies",
+   "what": "Network software for cell sites",
+   "asOf": "2026-12",
+   "ref": 27
+  },
+  {
+   "to": "KDDI",
+   "kind": "supplies",
+   "what": "Network equipment, to be installed in 2027",
+   "asOf": "2026-12",
+   "ref": 27
+  },
+  {
+   "to": "MediaTek",
+   "kind": "buys",
+   "what": "Processors for phones",
+   "asOf": "2025",
+   "ref": 0
+  },
+  {
+   "to": "Siltronic",
+   "kind": "buys",
+   "what": "Silicon wafers",
+   "asOf": "2025",
+   "ref": 0
+  },
+  {
+   "to": "Hewlett Packard Enterprise",
+   "kind": "builds-with",
+   "what": "Servers that run the network software at Verizon",
+   "asOf": "2026-12",
+   "ref": 27
+  }
+ ],
+ "refs": [
+  {
+   "title": "2025 Business Report",
+   "publisher": "Samsung Electronics",
+   "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2025_4Q_Interim_Report.pdf",
+   "kind": "filing",
+   "date": "2026-03",
+   "supports": "Revenue, spending, research, plants, output, suppliers, customers and patents of 2025, and the average rate of 1,421.89 won for a dollar",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "2026 Interim Business Report, third quarter",
+   "publisher": "Samsung Electronics",
+   "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_3Q_Interim_Report.pdf",
+   "kind": "filing",
+   "date": "2026-11",
+   "supports": "Results until September 2026, market shares, largest customers and product news",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Sustainability Report 2026",
+   "publisher": "Samsung Electronics",
+   "url": "https://download.semiconductor.samsung.com/resources/others/Samsung_Electronics_Sustainability_Report_2026_ENG.pdf",
+   "kind": "report",
+   "date": "2026-06",
+   "supports": "Employees, electricity, water, renewable power and number of sites in 2025",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Samsung Digital City, way 98440836",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/98440836",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the head office area in Suwon",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Samsung Ships Industry-First Commercial HBM4",
+   "publisher": "Samsung Newsroom",
+   "url": "https://news.samsung.com/global/samsung-ships-industry-first-commercial-hbm4-with-ultimate-performance-for-ai-computing",
+   "kind": "news",
+   "date": "2026-02",
+   "supports": "Start of HBM4 production, speed, layers and the 4 nm base chip",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "HBM market shares in the third quarter of 2026",
+   "publisher": "Every Megawatt",
+   "url": "https://everymegawatt.com/samsung-hbm4-narrows-sk-hynix-gap-9-points",
+   "kind": "news",
+   "date": "2026-12",
+   "supports": "Counterpoint Research shares of HBM and DRAM revenue",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Samsung Develops World's First 500-Layer NAND Flash",
+   "publisher": "Seoul Economic Daily",
+   "url": "https://en.sedaily.com/business/2026/11/26/samsung-develops-worlds-first-500-layer-nand-flash",
+   "kind": "news",
+   "date": "2026-11",
+   "supports": "Layers of each V-NAND generation and the market share by Counterpoint Research",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Global Top Ten Foundry Revenue, third quarter of 2026",
+   "publisher": "TrendForce",
+   "url": "https://www.trendforce.com/presscenter/news/20261210-13349.html",
+   "kind": "report",
+   "date": "2026-12",
+   "supports": "Revenue and market share of Samsung Foundry and TSMC",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Samsung commits $133 billion to Texas chip expansion",
+   "publisher": "Korea JoongAng Daily",
+   "url": "https://www.koreajoongangdaily.com/business/samsung-commits-133-billion-to-texas-chip-expansion-as-tsmc-tesla-ramp-up-competition/13027722",
+   "kind": "news",
+   "date": "2026-12",
+   "supports": "Plants in Austin and Taylor, dates, spending and the Tesla contract",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Exynos 2600",
+   "publisher": "Samsung Semiconductor",
+   "url": "https://semiconductor.samsung.com/processor/mobile-processor/exynos-2600/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "2 nm process, processor cores and graphics part",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Samsung Tapped to Produce Apple’s New Chips at Austin Fab",
+   "publisher": "TrendForce News",
+   "url": "https://www.trendforce.com/news/2025/08/07/news-samsung-tapped-to-produce-apples-new-chips-at-austin-fab-likely-for-iphone-image-sensors/",
+   "kind": "news",
+   "date": "2025-08",
+   "supports": "Image sensor market shares of 2024, customers and the work with Apple",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Samsung Agrees to Plead Guilty and to Pay $300 Million Criminal Fine",
+   "publisher": "U.S. Department of Justice",
+   "url": "https://www.justice.gov/archive/atr/public/press_releases/2005/212002.htm",
+   "kind": "docs",
+   "date": "2005-10",
+   "supports": "Price fixing of DRAM from 1999 to 2002",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Samsung, SK hynix, and Micron Fail to Get DRAM Antitrust Suit Dismissed",
+   "publisher": "TechPowerUp",
+   "url": "https://www.techpowerup.com/354863/samsung-sk-hynix-and-micron-fail-to-get-dram-antitrust-suit-dismissed",
+   "kind": "news",
+   "date": "2026-11",
+   "supports": "Decision of November 14, 2026 in the new price case",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Lee Jae-yong",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lee_Jae-yong",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Bribery conviction, parole, pardon and the final acquittal in the merger case",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Samsung Galaxy Note 7",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Note_7",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Recall, end of production and cause of the battery fires",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Global Smartphone Shipments Hit a New Low with 20% YoY Decline",
+   "publisher": "Counterpoint Research",
+   "url": "https://counterpointresearch.com/en/insights/global-smartphone-shipments-hit-a-new-low-with-20-percent-yoy-decline-lowest-in-14-years",
+   "kind": "report",
+   "date": "2026-10",
+   "supports": "Phone market shares in the third quarter of 2026",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Analysts: Samsung held two-thirds of the global foldable market in Q3",
+   "publisher": "GSMArena",
+   "url": "https://www.gsmarena.com/analysts_samsung_held_twothirds_of_the_global_foldable_market_in_q3_thanks_to_the_z_fold8-news-75455.php",
+   "kind": "news",
+   "date": "2026-11",
+   "supports": "Foldable phone market by Smart Analytics Global",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Samsung to expand agentic AI across entire DX portfolio",
+   "publisher": "The Korea Times",
+   "url": "https://www.koreatimes.co.kr/business/companies/20261222/samsung-to-expand-agentic-ai-across-entire-dx-portfolio",
+   "kind": "news",
+   "date": "2026-12",
+   "supports": "SmartThings users, partners and device types; Knox parts",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Samsung Highlights Open Ecosystem at VivaTech 2026",
+   "publisher": "Samsung Newsroom",
+   "url": "https://news.samsung.com/us/samsung-highlights-open-ecosystem-accelerate-connected-care-daily-wellness-vivatech-2026/",
+   "kind": "news",
+   "date": "2026-06",
+   "supports": "Monthly users of Samsung Health",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Samsung Knox",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Samsung_Knox",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "How Knox works, the fuse in the phone and Knox Vault",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "OEM Unlocking Missing on Samsung? One UI 8 and 9 Explained",
+   "publisher": "Droid Developers",
+   "url": "https://droid-developers.com/samsung-oem-unlocking-missing/",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "End of the unlock switch with One UI 8",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Samsung calls Tizen Europe's No. 1 TV OS on 75m devices",
+   "publisher": "PPC Land",
+   "url": "https://ppc.land/samsungs-tizen-passes-75-million-european-devices-as-rival-tv-brands-sign-on/",
+   "kind": "news",
+   "date": "2026-12",
+   "supports": "Tizen devices in Europe, other TV brands and missing market share",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Samsung weighs exit from some home appliance businesses",
+   "publisher": "Korea JoongAng Daily",
+   "url": "https://www.koreajoongangdaily.com/business/dandog-samseongjeonja-junggugbal-gyeongjaeng-simhwae-gajeon-ilbu-saeob-cheolsu-geomto/12730778",
+   "kind": "news",
+   "date": "2026-06",
+   "supports": "Stop of TV and appliance sales in China, and plans for vacuum cleaners, microwaves and dishwashers",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Samsung and SK hynix boost China chip production despite U.S. curbs",
+   "publisher": "Korea JoongAng Daily",
+   "url": "https://www.koreajoongangdaily.com/business/samsung-sk-hynix-pour-fresh-investment-into-aging-china-factories-despite-us-curbs/12832376",
+   "kind": "news",
+   "date": "2026-08",
+   "supports": "Share of the Xi'an plant in NAND output",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Samsung phone exports from Vietnam since 2009 hit $500B",
+   "publisher": "VnExpress International",
+   "url": "https://e.vnexpress.net/news/business/companies/samsung-phone-exports-from-vietnam-since-2009-hit-500b-5114455.html",
+   "kind": "news",
+   "date": "2026-08",
+   "supports": "Exports and investment in Vietnam",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Samsung Electronics signs agreement for 1.7 trillion won in Hwaseong",
+   "publisher": "Edaily",
+   "url": "https://en.edaily.co.kr/news/eda202609285341/",
+   "kind": "news",
+   "date": "2026-09",
+   "supports": "Size of the Hwaseong campus and its computing center",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "NVIDIA and Samsung Build AI Factory",
+   "publisher": "NVIDIA Newsroom",
+   "url": "https://nvidianews.nvidia.com/news/samsung-ai-factory",
+   "kind": "news",
+   "date": "2025-10",
+   "supports": "Plan for more than 50,000 GPUs, chip simulation and memory supply",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "vRAN has its moment as Samsung pushes CPU economics with Verizon, KDDI",
+   "publisher": "RCR Wireless",
+   "url": "https://rcrwireless.com/20261217/network-infrastructure/vran-has-its-moment-as-samsung-pushes-cpu-economics-with-verizon-kddi",
+   "kind": "news",
+   "date": "2026-12",
+   "supports": "Network software of Samsung at Verizon and KDDI",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "How will power bottlenecks at the Yongin complex be solved?",
+   "publisher": "The Herald Business",
+   "url": "https://biz.heraldcorp.com/article/10881198",
+   "kind": "news",
+   "date": "2026-09",
+   "supports": "Power needs and supply plan for the chip plants in Yongin",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Samsung apologizes over sicknesses, deaths of some workers",
+   "publisher": "CNBC",
+   "url": "https://www.cnbc.com/2018/11/23/samsung-apologizes-over-sicknesses-deaths-of-some-workers.html",
+   "kind": "news",
+   "date": "2018-11",
+   "supports": "Apology and payments for sick workers of chip and screen plants",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Samsung, AMD Expand Strategic Collaboration",
+   "publisher": "AMD Newsroom",
+   "url": "https://newsroom.amd.com/news/samsung-and-amd-expand-strategic-collaboratio/",
+   "kind": "news",
+   "date": "2026-03",
+   "supports": "HBM4 for the MI455X, by memorandum",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "OpenAI deepens Samsung alliance on next-generation AI chips",
+   "publisher": "Domain-b",
+   "url": "https://www.domain-b.com/technology/artificial-intelligence/openai-samsung-next-generation-ai-chips-partnership-2026",
+   "kind": "news",
+   "date": "2026-09",
+   "supports": "ChatGPT for employees, letters of intent for memory and joint chip work",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Linde Signs Second Long-Term Agreement to Supply Samsung in Pyeongtaek",
+   "publisher": "Linde",
+   "url": "https://www.linde.com/news-and-media/2020/linde-signs-second-long-term-agreement-to-supply-samsung-in-pyeongtaek-south-korea",
+   "kind": "news",
+   "date": "2020-10",
+   "supports": "Gas plants for the chip plants in Pyeongtaek",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Form 10-K, fiscal year 2026",
+   "publisher": "Qualcomm",
+   "url": "https://s204.q4cdn.com/645488518/files/content_files/QCOM-09-27-26-10-K_Final-v2-IR.pdf",
+   "kind": "filing",
+   "date": "2026-11",
+   "supports": "Samsung as a customer and as a supplier of Qualcomm",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "New Telum II processor and Spyre accelerator",
+   "publisher": "IBM",
+   "url": "https://www.ibm.com/new/announcements/telum-ii",
+   "kind": "news",
+   "date": "2024-08",
+   "supports": "Samsung 5 nm technology in the Telum II chip",
+   "opened": "2026-12-29"
+  }
+ ],
+ "gaps": [
+  "Samsung gives the electricity of its chip and device divisions only. It does not say in the report how much Samsung Display and Harman use.",
+  "It does not publish the revenue or profit of the foundry, of HBM or of the network business. The numbers here are estimates of research firms.",
+  "Press reports do not agree on Taylor. One says that the first plant already runs, but large volumes are planned only for the second half of 2027.",
+  "The share of the Xi'an plant in flash memory comes from the press. Samsung does not publish it.",
+  "The number of servers in Hwaseong comes from a Korean newspaper. Samsung does not list its data centers or their electricity.",
+  "Samsung and NVIDIA announced the AI factory in 2025. We found no report on how many of the GPUs work today.",
+  "The new U.S. lawsuit about DRAM prices is still open. The judge has only decided that it may go on."
+ ]
+}

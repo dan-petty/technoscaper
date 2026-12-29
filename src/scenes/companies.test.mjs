@@ -12,7 +12,9 @@ const estimate = (m, what) => {
 
 test('the index names each company once, with a group and a weight', () => {
   assert.equal(new Set(ids).size, ids.length); const groups = new Set(index.groups.map(g => g.id));
-  for (const c of index.companies) { assert.match(c.id, /^[a-z]+$/); assert.ok(groups.has(c.group), c.id); assert.ok(c.nasdaq > 0 || c.tech > 0, c.id); } assert.deepEqual(index.companies.map(c => c.place), ids.map((_, i) => i + 1)); // in the order of their market value
+  for (const c of index.companies) { assert.match(c.id, /^[a-z]+$/); assert.ok(groups.has(c.group), c.id); assert.ok(c.nasdaq > 0 || c.tech > 0 || c.named > 4, c.id); }
+  const ranked = index.companies.filter(c => c.place), of = ranked.map(c => read(c.id).partners.map(p => p.to)); assert.deepEqual(ranked.map(c => c.place), ranked.map((_, i) => i + 1)); // in the order of their market value
+  for (const c of index.companies.filter(c => !c.place)) assert.equal(of.filter(l => l.includes(c.id)).length, c.named, `${c.id}: so many of the ranked companies name it`);
 });
 
 for (const id of only || ids) test(`company ${id}`, { skip: !existsSync(new URL(`../../data/companies/${id}.json`, import.meta.url)) && 'no file yet' }, () => {

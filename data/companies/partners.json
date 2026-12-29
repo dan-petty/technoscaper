@@ -3,6 +3,13 @@
  "links": [
   {
    "from": "apple",
+   "to": "tsmc",
+   "kind": "buys",
+   "what": "Chips that Apple designs, partly from Arizona",
+   "asOf": "2026"
+  },
+  {
+   "from": "apple",
    "to": "broadcom",
    "kind": "buys",
    "what": "Radio parts and custom chips",
@@ -129,10 +136,24 @@
   },
   {
    "from": "microsoft",
+   "to": "tsmc",
+   "kind": "buys",
+   "what": "Maia 200 AI chips, made in 3 nm",
+   "asOf": "2026"
+  },
+  {
+   "from": "microsoft",
    "to": "arista",
    "kind": "buys",
    "what": "Network products, 20% of Arista revenue",
    "asOf": "2024"
+  },
+  {
+   "from": "openai",
+   "to": "microsoft",
+   "kind": "buys",
+   "what": "GB300 GPU clusters on Azure for OpenAI models",
+   "asOf": "2025"
   },
   {
    "from": "anthropic",
@@ -160,6 +181,13 @@
    "to": "qualcomm",
    "kind": "builds-with",
    "what": "Windows PCs with Snapdragon X2 chips",
+   "asOf": "2026"
+  },
+  {
+   "from": "nvidia",
+   "to": "tsmc",
+   "kind": "buys",
+   "what": "Makes the chips that NVIDIA designs",
    "asOf": "2026"
   },
   {
@@ -205,6 +233,13 @@
    "asOf": "2026"
   },
   {
+   "from": "openai",
+   "to": "nvidia",
+   "kind": "buys",
+   "what": "Vera processors for AI work",
+   "asOf": "2026"
+  },
+  {
    "from": "amazon",
    "to": "nvidia",
    "kind": "buys",
@@ -223,6 +258,13 @@
    "to": "amazon",
    "kind": "buys",
    "what": "AWS cloud and Trainium chips for Claude",
+   "asOf": "2026"
+  },
+  {
+   "from": "openai",
+   "to": "amazon",
+   "kind": "buys",
+   "what": "Commitment for about 2 gigawatts of Trainium capacity",
    "asOf": "2026"
   },
   {
@@ -311,6 +353,13 @@
   },
   {
    "from": "broadcom",
+   "to": "tsmc",
+   "kind": "buys",
+   "what": "Makes most of the wafers",
+   "asOf": "2026"
+  },
+  {
+   "from": "broadcom",
    "to": "alphabet",
    "kind": "runs-on",
    "what": "Symantec web security service on Google Cloud",
@@ -322,6 +371,13 @@
    "kind": "builds-with",
    "what": "Several generations of MTIA chips",
    "asOf": "2026"
+  },
+  {
+   "from": "broadcom",
+   "to": "openai",
+   "kind": "builds-with",
+   "what": "10 GW of accelerators that OpenAI designs",
+   "asOf": "2025"
   },
   {
    "from": "meta",
@@ -357,6 +413,13 @@
    "kind": "builds-with",
    "what": "TorchTPU, which runs PyTorch on Google TPUs",
    "asOf": "2026"
+  },
+  {
+   "from": "tesla",
+   "to": "samsung",
+   "kind": "buys",
+   "what": "AI chips, to be made in the U.S.",
+   "asOf": "2025"
   },
   {
    "from": "tesla",
@@ -429,6 +492,27 @@
    "asOf": "2025-10"
   },
   {
+   "from": "openai",
+   "to": "amd",
+   "kind": "buys",
+   "what": "6 GW of GPUs over several years",
+   "asOf": "2025-10"
+  },
+  {
+   "from": "amd",
+   "to": "tsmc",
+   "kind": "buys",
+   "what": "processor and GPU wafers, 7 nm and smaller",
+   "asOf": "2025"
+  },
+  {
+   "from": "amd",
+   "to": "samsung",
+   "kind": "buys",
+   "what": "HBM4 memory for the MI455X, by memorandum",
+   "asOf": "2026-03"
+  },
+  {
    "from": "cisco",
    "to": "nvidia",
    "kind": "builds-with",
@@ -476,6 +560,20 @@
    "kind": "buys",
    "what": "First High NA machine, shipped in December 2023",
    "asOf": "2023-12"
+  },
+  {
+   "from": "tsmc",
+   "to": "asml",
+   "kind": "buys",
+   "what": "Machines and the platform for control software",
+   "asOf": "2026"
+  },
+  {
+   "from": "samsung",
+   "to": "asml",
+   "kind": "buys",
+   "what": "Machines and the platform for control software",
+   "asOf": "2026"
   },
   {
    "from": "asml",
@@ -576,6 +674,13 @@
    "asOf": "2024"
   },
   {
+   "from": "openai",
+   "to": "oracle",
+   "kind": "buys",
+   "what": "AI data centers in the Stargate program",
+   "asOf": "2025"
+  },
+  {
    "from": "oracle",
    "to": "broadcom",
    "kind": "builds-with",
@@ -602,6 +707,13 @@
    "kind": "buys",
    "what": "EMIB packaging for Azure chips",
    "asOf": "2026-12"
+  },
+  {
+   "from": "intel",
+   "to": "tsmc",
+   "kind": "buys",
+   "what": "dies for some of its newest products",
+   "asOf": "2025"
   },
   {
    "from": "arista",
@@ -644,6 +756,13 @@
    "kind": "buys",
    "what": "Network controllers for video servers",
    "asOf": "2026"
+  },
+  {
+   "from": "ibm",
+   "to": "samsung",
+   "kind": "buys",
+   "what": "process that makes the Telum II chip",
+   "asOf": "2024"
   },
   {
    "from": "ibm",
@@ -772,6 +891,20 @@
    "asOf": "2024"
   },
   {
+   "from": "amgen",
+   "to": "databricks",
+   "kind": "runs-on",
+   "what": "Company data lakehouse",
+   "asOf": "2023"
+  },
+  {
+   "from": "tsmc",
+   "to": "applied",
+   "kind": "buys",
+   "what": "Machines and production support, supplier award",
+   "asOf": "2026-11"
+  },
+  {
    "from": "applied",
    "to": "intel",
    "kind": "builds-with",
@@ -798,6 +931,27 @@
    "kind": "runs-on",
    "what": "Databricks data platform on Azure",
    "asOf": "2026"
+  },
+  {
+   "from": "applied",
+   "to": "samsung",
+   "kind": "builds-with",
+   "what": "Joint research at the EPIC Center",
+   "asOf": "2026-10"
+  },
+  {
+   "from": "tsmc",
+   "to": "linde",
+   "kind": "buys",
+   "what": "Gases for chip plants, with new US projects",
+   "asOf": "2026"
+  },
+  {
+   "from": "samsung",
+   "to": "linde",
+   "kind": "buys",
+   "what": "Pure gases for the Pyeongtaek chip plants",
+   "asOf": "2020"
   },
   {
    "from": "shopify",
@@ -898,6 +1052,27 @@
    "asOf": "2026-05"
   },
   {
+   "from": "dell",
+   "to": "openai",
+   "kind": "builds-with",
+   "what": "Codex with data in the AI Data Platform",
+   "asOf": "2026-05"
+  },
+  {
+   "from": "tsmc",
+   "to": "lam",
+   "kind": "buys",
+   "what": "Machines and support, supplier award",
+   "asOf": "2026-11"
+  },
+  {
+   "from": "samsung",
+   "to": "lam",
+   "kind": "buys",
+   "what": "Chip machines; Samsung is a main customer",
+   "asOf": "FY2026"
+  },
+  {
    "from": "micron",
    "to": "lam",
    "kind": "buys",
@@ -937,6 +1112,13 @@
    "to": "microsoft",
    "kind": "buys",
    "what": "Microsoft 365, Copilot Studio and OpenAI models on Azure",
+   "asOf": "2025-06"
+  },
+  {
+   "from": "gilead",
+   "to": "databricks",
+   "kind": "runs-on",
+   "what": "Analysis and AI on the DnA platform",
    "asOf": "2025-06"
   },
   {
@@ -1003,6 +1185,20 @@
    "asOf": "2021-01"
   },
   {
+   "from": "arm",
+   "to": "tsmc",
+   "kind": "buys",
+   "what": "Makes the AGI CPU with 3-nanometer technology",
+   "asOf": "2026-03"
+  },
+  {
+   "from": "openai",
+   "to": "arm",
+   "kind": "buys",
+   "what": "AGI CPU to coordinate AI work",
+   "asOf": "2026-03"
+  },
+  {
    "from": "walmart",
    "to": "pepsico",
    "kind": "buys",
@@ -1050,6 +1246,13 @@
    "kind": "buys",
    "what": "50 Semi trucks, chargers and batteries for Fresno",
    "asOf": "2024"
+  },
+  {
+   "from": "pepsico",
+   "to": "databricks",
+   "kind": "runs-on",
+   "what": "Data processing and Unity Catalog",
+   "asOf": "2025"
   },
   {
    "from": "nvidia",
@@ -1108,11 +1311,46 @@
    "asOf": "2020-08"
   },
   {
+   "from": "tmobile",
+   "to": "openai",
+   "kind": "builds-with",
+   "what": "AI for customer service",
+   "asOf": "2024-09"
+  },
+  {
+   "from": "tmobile",
+   "to": "databricks",
+   "kind": "runs-on",
+   "what": "Data store and rules for data access",
+   "asOf": "2026"
+  },
+  {
+   "from": "tsmc",
+   "to": "kla",
+   "kind": "buys",
+   "what": "Machines and service; about 19% of KLA revenue",
+   "asOf": "FY2026"
+  },
+  {
    "from": "kla",
    "to": "nvidia",
    "kind": "builds-with",
    "what": "Fast image comparison and AI for inspection",
    "asOf": "2026-10"
+  },
+  {
+   "from": "qualcomm",
+   "to": "tsmc",
+   "kind": "buys",
+   "what": "Makes processors and radio chips",
+   "asOf": "2026"
+  },
+  {
+   "from": "qualcomm",
+   "to": "samsung",
+   "kind": "buys",
+   "what": "Makes chips and memory",
+   "asOf": "2026"
   },
   {
    "from": "qualcomm",
@@ -1133,6 +1371,13 @@
    "to": "qualcomm",
    "kind": "buys",
    "what": "C1000 server processors from 2028",
+   "asOf": "2026"
+  },
+  {
+   "from": "adi",
+   "to": "tsmc",
+   "kind": "buys",
+   "what": "Wafers for ADI chips",
    "asOf": "2026"
   },
   {
@@ -1199,6 +1444,13 @@
    "asOf": "2026"
   },
   {
+   "from": "applovin",
+   "to": "samsung",
+   "kind": "builds-with",
+   "what": "Free TV channels on Samsung TVs, through Wurl",
+   "asOf": "2024-06"
+  },
+  {
    "from": "intuitive",
    "to": "nvidia",
    "kind": "builds-with",
@@ -1259,6 +1511,13 @@
    "to": "micron",
    "kind": "buys",
    "what": "Memory",
+   "asOf": "2025-12-31"
+  },
+  {
+   "from": "fortinet",
+   "to": "tsmc",
+   "kind": "buys",
+   "what": "Fortinet chips, through contract manufacturers",
    "asOf": "2025-12-31"
   },
   {
@@ -1445,6 +1704,13 @@
   },
   {
    "from": "accenture",
+   "to": "openai",
+   "kind": "buys",
+   "what": "ChatGPT Enterprise for tens of thousands",
+   "asOf": "2025"
+  },
+  {
+   "from": "accenture",
    "to": "dell",
    "kind": "builds-with",
    "what": "AI servers in the building of customers",
@@ -1507,6 +1773,13 @@
    "asOf": "2024-02"
   },
   {
+   "from": "adp",
+   "to": "databricks",
+   "kind": "buys",
+   "what": "Data and AI platform",
+   "asOf": "2024"
+  },
+  {
    "from": "salesforce",
    "to": "amazon",
    "kind": "runs-on",
@@ -1536,6 +1809,13 @@
   },
   {
    "from": "salesforce",
+   "to": "openai",
+   "kind": "buys",
+   "what": "AI models",
+   "asOf": "2026-12"
+  },
+  {
+   "from": "salesforce",
    "to": "anthropic",
    "kind": "builds-with",
    "what": "Claude models in Agentforce",
@@ -1547,280 +1827,414 @@
    "kind": "builds-with",
    "what": "Nemotron is the base of the Koa model",
    "asOf": "2026-09"
+  },
+  {
+   "from": "salesforce",
+   "to": "databricks",
+   "kind": "builds-with",
+   "what": "Data 360 reads its tables without a copy",
+   "asOf": "2026-06"
+  },
+  {
+   "from": "tsmc",
+   "to": "apple",
+   "kind": "buys",
+   "what": "Chips that Apple designs, over 100 million of them from Arizona",
+   "asOf": "2026"
+  },
+  {
+   "from": "tsmc",
+   "to": "nvidia",
+   "kind": "buys",
+   "what": "Chips that NVIDIA designs; TSMC is its main supplier",
+   "asOf": "2026"
+  },
+  {
+   "from": "tsmc",
+   "to": "amd",
+   "kind": "buys",
+   "what": "Chips that AMD designs, such as Ryzen processors",
+   "asOf": "2026"
+  },
+  {
+   "from": "tsmc",
+   "to": "broadcom",
+   "kind": "buys",
+   "what": "Chips; TSMC is its main supplier",
+   "asOf": "2026"
+  },
+  {
+   "from": "tsmc",
+   "to": "qualcomm",
+   "kind": "buys",
+   "what": "Chips that Qualcomm designs; TSMC is its main supplier",
+   "asOf": "2026"
+  },
+  {
+   "from": "tsmc",
+   "to": "intel",
+   "kind": "buys",
+   "what": "Parts for some of its processors; also a rival",
+   "asOf": "2026"
+  },
+  {
+   "from": "tsmc",
+   "to": "microsoft",
+   "kind": "buys",
+   "what": "Maia 200 AI chip, made in 3 nm",
+   "asOf": "2026-01"
+  },
+  {
+   "from": "tsmc",
+   "to": "microsoft",
+   "kind": "builds-with",
+   "what": "Azure computers for chip design in the cloud",
+   "asOf": "2026"
+  },
+  {
+   "from": "tsmc",
+   "to": "amazon",
+   "kind": "builds-with",
+   "what": "Cloud computers for chip design",
+   "asOf": "2026"
+  },
+  {
+   "from": "tsmc",
+   "to": "alphabet",
+   "kind": "builds-with",
+   "what": "Google Cloud computers for chip design",
+   "asOf": "2026"
+  },
+  {
+   "from": "tsmc",
+   "to": "arm",
+   "kind": "buys",
+   "what": "AGI CPU, made in 3 nm",
+   "asOf": "2026-03"
+  },
+  {
+   "from": "tsmc",
+   "to": "marvell",
+   "kind": "buys",
+   "what": "Chips that Marvell designs",
+   "asOf": "2026"
+  },
+  {
+   "from": "tsmc",
+   "to": "ti",
+   "kind": "buys",
+   "what": "A part of its chips",
+   "asOf": "2026"
+  },
+  {
+   "from": "tsmc",
+   "to": "fortinet",
+   "kind": "buys",
+   "what": "Fortinet chips, through contract manufacturers",
+   "asOf": "2025-12-31"
+  },
+  {
+   "from": "tsmc",
+   "to": "micron",
+   "kind": "buys",
+   "what": "Base chips for the next fast memory, planned for 2027",
+   "asOf": "2026-09"
+  },
+  {
+   "from": "tsmc",
+   "to": "samsung",
+   "kind": "buys",
+   "what": "Some base chips for special memory; press report",
+   "asOf": "2026-09"
+  },
+  {
+   "from": "tsmc",
+   "to": "openai",
+   "kind": "buys",
+   "what": "Planned AI chip in 3 nm; press report, not confirmed",
+   "asOf": "2026-01"
+  },
+  {
+   "from": "asml",
+   "to": "tsmc",
+   "kind": "buys",
+   "what": "Machines that print patterns with light, supplier award",
+   "asOf": "2026-11"
+  },
+  {
+   "from": "applied",
+   "to": "tsmc",
+   "kind": "buys",
+   "what": "Machines and production support, supplier award",
+   "asOf": "2026-11"
+  },
+  {
+   "from": "lam",
+   "to": "tsmc",
+   "kind": "buys",
+   "what": "Machines and support, supplier award",
+   "asOf": "2026-11"
+  },
+  {
+   "from": "kla",
+   "to": "tsmc",
+   "kind": "buys",
+   "what": "Inspection machines; about 19% of KLA revenue",
+   "asOf": "FY2026"
+  },
+  {
+   "from": "linde",
+   "to": "tsmc",
+   "kind": "buys",
+   "what": "Gases, with new projects in the USA",
+   "asOf": "2026-10"
+  },
+  {
+   "from": "microsoft",
+   "to": "openai",
+   "kind": "buys",
+   "what": "AI models for Copilot",
+   "asOf": "2023"
+  },
+  {
+   "from": "openai",
+   "to": "alphabet",
+   "kind": "runs-on",
+   "what": "rented Google TPU chips",
+   "asOf": "2025-06"
+  },
+  {
+   "from": "apple",
+   "to": "openai",
+   "kind": "buys",
+   "what": "ChatGPT features in Apple products",
+   "asOf": "2024-06"
+  },
+  {
+   "from": "spacex",
+   "to": "openai",
+   "kind": "buys",
+   "what": "models in the code tool Grok Build, before called Cursor",
+   "asOf": "2026-12"
+  },
+  {
+   "from": "openai",
+   "to": "intel",
+   "kind": "builds-with",
+   "what": "MRC network protocol",
+   "asOf": "2026-05"
+  },
+  {
+   "from": "openai",
+   "to": "tsmc",
+   "kind": "buys",
+   "what": "makes the Jalapeño chip",
+   "asOf": "2026-08"
+  },
+  {
+   "from": "openai",
+   "to": "samsung",
+   "kind": "buys",
+   "what": "memory chips for the Stargate program (letter of 2025)",
+   "asOf": "2025-10"
+  },
+  {
+   "from": "databricks",
+   "to": "openai",
+   "kind": "buys",
+   "what": "AI models in the Databricks platform",
+   "asOf": "2025-09"
+  },
+  {
+   "from": "nvidia",
+   "to": "samsung",
+   "kind": "buys",
+   "what": "HBM and other memory for AI processors",
+   "asOf": "2025-10"
+  },
+  {
+   "from": "samsung",
+   "to": "nvidia",
+   "kind": "buys",
+   "what": "More than 50,000 GPUs for the AI factory, as planned",
+   "asOf": "2025-10"
+  },
+  {
+   "from": "apple",
+   "to": "samsung",
+   "kind": "buys",
+   "what": "One of the five largest customers",
+   "asOf": "2026, third quarter"
+  },
+  {
+   "from": "samsung",
+   "to": "apple",
+   "kind": "buys",
+   "what": "Cover glass for Samsung Display",
+   "asOf": "2025"
+  },
+  {
+   "from": "alphabet",
+   "to": "samsung",
+   "kind": "buys",
+   "what": "One of the five largest customers",
+   "asOf": "2026, third quarter"
+  },
+  {
+   "from": "samsung",
+   "to": "alphabet",
+   "kind": "builds-with",
+   "what": "Google apps on Galaxy phones, by contract in Europe",
+   "asOf": "2026"
+  },
+  {
+   "from": "amazon",
+   "to": "samsung",
+   "kind": "buys",
+   "what": "One of the five largest customers",
+   "asOf": "2026, third quarter"
+  },
+  {
+   "from": "samsung",
+   "to": "qualcomm",
+   "kind": "buys",
+   "what": "Processors for Galaxy phones",
+   "asOf": "2025"
+  },
+  {
+   "from": "samsung",
+   "to": "intel",
+   "kind": "buys",
+   "what": "Chips for the car computers of Harman",
+   "asOf": "2025"
+  },
+  {
+   "from": "samsung",
+   "to": "openai",
+   "kind": "buys",
+   "what": "ChatGPT Enterprise and Codex for employees",
+   "asOf": "2026-09"
+  },
+  {
+   "from": "samsung",
+   "to": "arm",
+   "kind": "buys",
+   "what": "Arm technology in the Exynos processors",
+   "asOf": "2026"
+  },
+  {
+   "from": "samsung",
+   "to": "applied",
+   "kind": "buys",
+   "what": "Machines for the plant in China",
+   "asOf": "2026-08"
+  },
+  {
+   "from": "databricks",
+   "to": "amazon",
+   "kind": "runs-on",
+   "what": "17 regions of the Amazon cloud",
+   "asOf": "2026-12"
+  },
+  {
+   "from": "databricks",
+   "to": "microsoft",
+   "kind": "runs-on",
+   "what": "45 regions of the Azure cloud",
+   "asOf": "2026-12"
+  },
+  {
+   "from": "databricks",
+   "to": "microsoft",
+   "kind": "builds-with",
+   "what": "Genie in Microsoft products; more use of Cobalt chips",
+   "asOf": "2026-07"
+  },
+  {
+   "from": "databricks",
+   "to": "alphabet",
+   "kind": "runs-on",
+   "what": "15 regions of the Google cloud",
+   "asOf": "2026-12"
+  },
+  {
+   "from": "databricks",
+   "to": "alphabet",
+   "kind": "builds-with",
+   "what": "Gemini models inside Databricks",
+   "asOf": "2025-06"
+  },
+  {
+   "from": "databricks",
+   "to": "anthropic",
+   "kind": "buys",
+   "what": "Claude models inside Databricks, a five-year deal of 100 million USD",
+   "asOf": "2025-03"
+  },
+  {
+   "from": "databricks",
+   "to": "nvidia",
+   "kind": "builds-with",
+   "what": "Faster data work on NVIDIA chips",
+   "asOf": "2024-06"
+  },
+  {
+   "from": "databricks",
+   "to": "spacex",
+   "kind": "builds-with",
+   "what": "Grok models inside Databricks",
+   "asOf": "2026-06"
+  },
+  {
+   "from": "databricks",
+   "to": "palantir",
+   "kind": "builds-with",
+   "what": "Palantir security technology with Unity Catalog and Delta Sharing",
+   "asOf": "2025-03"
+  },
+  {
+   "from": "walmart",
+   "to": "databricks",
+   "kind": "buys",
+   "what": "Data sharing with customers of Walmart",
+   "asOf": "2025"
   }
  ],
  "outside": [
   {
-   "name": "TSMC",
+   "name": "CoreWeave",
    "with": [
-    "apple",
-    "microsoft",
-    "nvidia",
-    "broadcom",
-    "amd",
-    "asml",
-    "intel",
-    "applied",
-    "linde",
-    "lam",
-    "arm",
-    "kla",
-    "qualcomm",
-    "adi",
-    "fortinet"
-   ],
-   "links": [
-    {
-     "from": "apple",
-     "to": "TSMC",
-     "kind": "buys"
-    },
-    {
-     "from": "microsoft",
-     "to": "TSMC",
-     "kind": "buys"
-    },
-    {
-     "from": "nvidia",
-     "to": "TSMC",
-     "kind": "buys"
-    },
-    {
-     "from": "broadcom",
-     "to": "TSMC",
-     "kind": "buys"
-    },
-    {
-     "from": "amd",
-     "to": "TSMC",
-     "kind": "buys"
-    },
-    {
-     "from": "TSMC",
-     "to": "asml",
-     "kind": "buys"
-    },
-    {
-     "from": "intel",
-     "to": "TSMC",
-     "kind": "buys"
-    },
-    {
-     "from": "TSMC",
-     "to": "applied",
-     "kind": "buys"
-    },
-    {
-     "from": "TSMC",
-     "to": "linde",
-     "kind": "buys"
-    },
-    {
-     "from": "TSMC",
-     "to": "lam",
-     "kind": "buys"
-    },
-    {
-     "from": "arm",
-     "to": "TSMC",
-     "kind": "buys"
-    },
-    {
-     "from": "TSMC",
-     "to": "kla",
-     "kind": "buys"
-    },
-    {
-     "from": "qualcomm",
-     "to": "TSMC",
-     "kind": "buys"
-    },
-    {
-     "from": "adi",
-     "to": "TSMC",
-     "kind": "buys"
-    },
-    {
-     "from": "fortinet",
-     "to": "TSMC",
-     "kind": "buys"
-    }
-   ]
-  },
-  {
-   "name": "OpenAI",
-   "with": [
-    "microsoft",
-    "nvidia",
-    "amazon",
-    "broadcom",
-    "amd",
-    "oracle",
-    "dell",
-    "arm",
-    "tmobile",
-    "accenture",
-    "salesforce"
-   ],
-   "links": [
-    {
-     "from": "OpenAI",
-     "to": "microsoft",
-     "kind": "buys"
-    },
-    {
-     "from": "OpenAI",
-     "to": "nvidia",
-     "kind": "buys"
-    },
-    {
-     "from": "OpenAI",
-     "to": "amazon",
-     "kind": "buys"
-    },
-    {
-     "from": "broadcom",
-     "to": "OpenAI",
-     "kind": "builds-with"
-    },
-    {
-     "from": "OpenAI",
-     "to": "amd",
-     "kind": "buys"
-    },
-    {
-     "from": "OpenAI",
-     "to": "oracle",
-     "kind": "buys"
-    },
-    {
-     "from": "dell",
-     "to": "OpenAI",
-     "kind": "builds-with"
-    },
-    {
-     "from": "OpenAI",
-     "to": "arm",
-     "kind": "buys"
-    },
-    {
-     "from": "tmobile",
-     "to": "OpenAI",
-     "kind": "builds-with"
-    },
-    {
-     "from": "accenture",
-     "to": "OpenAI",
-     "kind": "buys"
-    },
-    {
-     "from": "salesforce",
-     "to": "OpenAI",
-     "kind": "buys"
-    }
-   ]
-  },
-  {
-   "name": "Samsung Electronics",
-   "with": [
-    "tesla",
-    "amd",
-    "asml",
+    "meta",
     "ibm",
-    "applied",
-    "linde",
-    "lam",
-    "qualcomm",
-    "applovin"
+    "crowdstrike",
+    "dell",
+    "openai"
    ],
    "links": [
     {
-     "from": "tesla",
-     "to": "Samsung Electronics",
-     "kind": "buys"
-    },
-    {
-     "from": "amd",
-     "to": "Samsung Electronics",
-     "kind": "buys"
-    },
-    {
-     "from": "Samsung Electronics",
-     "to": "asml",
-     "kind": "buys"
+     "from": "meta",
+     "to": "CoreWeave",
+     "kind": "runs-on"
     },
     {
      "from": "ibm",
-     "to": "Samsung Electronics",
-     "kind": "buys"
-    },
-    {
-     "from": "applied",
-     "to": "Samsung Electronics",
-     "kind": "builds-with"
-    },
-    {
-     "from": "Samsung Electronics",
-     "to": "linde",
-     "kind": "buys"
-    },
-    {
-     "from": "Samsung Electronics",
-     "to": "lam",
-     "kind": "buys"
-    },
-    {
-     "from": "qualcomm",
-     "to": "Samsung Electronics",
-     "kind": "buys"
-    },
-    {
-     "from": "applovin",
-     "to": "Samsung Electronics",
-     "kind": "builds-with"
-    }
-   ]
-  },
-  {
-   "name": "Databricks",
-   "with": [
-    "amgen",
-    "gilead",
-    "pepsico",
-    "tmobile",
-    "adp",
-    "salesforce"
-   ],
-   "links": [
-    {
-     "from": "amgen",
-     "to": "Databricks",
+     "to": "CoreWeave",
      "kind": "runs-on"
     },
     {
-     "from": "gilead",
-     "to": "Databricks",
+     "from": "crowdstrike",
+     "to": "CoreWeave",
      "kind": "runs-on"
     },
     {
-     "from": "pepsico",
-     "to": "Databricks",
-     "kind": "runs-on"
-    },
-    {
-     "from": "tmobile",
-     "to": "Databricks",
-     "kind": "runs-on"
-    },
-    {
-     "from": "adp",
-     "to": "Databricks",
+     "from": "CoreWeave",
+     "to": "dell",
      "kind": "buys"
     },
     {
-     "from": "salesforce",
-     "to": "Databricks",
-     "kind": "builds-with"
+     "from": "openai",
+     "to": "CoreWeave",
+     "kind": "runs-on"
     }
    ]
   }

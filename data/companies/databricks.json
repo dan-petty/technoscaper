@@ -1,0 +1,1759 @@
+{
+ "id": "databricks",
+ "name": "Databricks",
+ "ticker": "private",
+ "self": [
+  "Databricks",
+  "Databricks documentation",
+  "Neon"
+ ],
+ "wiki": "https://en.wikipedia.org/wiki/Databricks",
+ "asOf": "2026-12-29",
+ "hq": {
+  "name": "Databricks head office",
+  "city": "San Francisco, California",
+  "lat": 37.7904,
+  "lon": -122.4012,
+  "ref": 1,
+  "note": "1 Sansome Street, Suite 2900. The position is the One Sansome Street building in OpenStreetMap, way 32963344."
+ },
+ "summary": "Databricks sells software to store, study and use large amounts of data for AI. It runs in the clouds of Amazon, Microsoft and Google.",
+ "quirk": {
+  "text": "The founders wanted to give their software away, but no one wanted it. Founder Ali Ghodsi says they then asked an investor for 200,000 dollars to work on it for a year, and he offered 14 million.",
+  "ref": 17
+ },
+ "figures": {
+  "revenue": {
+   "value": 2600000000,
+   "unit": "USD/year",
+   "period": "FY2025, ended 2025-01-31",
+   "basis": "reported",
+   "ref": 4,
+   "note": "The last full year that we found. The finance chief gave it at a meeting that CNBC reported. In December 2026, the company said that its sales now run at more than 8 billion USD a year. That is the newest pace, and not the sales of a full year."
+  },
+  "capex": null,
+  "property-net": null,
+  "research-development": null,
+  "employees": {
+   "value": 12000,
+   "unit": "people",
+   "period": "2026-11",
+   "basis": "reported",
+   "ref": 3,
+   "note": "More than 12,000, reported by the San Francisco Chronicle. Wikipedia gives 11,000 for 2026."
+  },
+  "electricity-total": null,
+  "electricity-datacentres": null,
+  "floor-area-total": null
+ },
+ "components": [
+  {
+   "id": "azure-power",
+   "name": "Power of the Azure cloud",
+   "layer": "energy",
+   "what": "Electricity of Microsoft, whose cloud runs a part of Databricks. The number is for all of Microsoft.",
+   "how": "Databricks rents its computers from cloud companies, so its power use is hidden in their totals. Nobody publishes the share of Databricks.",
+   "icon": "transformer",
+   "size": {
+    "value": 37026353,
+    "unit": "MWh/year",
+    "measure": "Electricity of all of Microsoft, not only for Databricks",
+    "asOf": "FY2025, July 2024 to June 2025",
+    "basis": "reported",
+    "ref": 31
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "azure-regions",
+     "why": "feeds these data centers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    31,
+    8
+   ]
+  },
+  {
+   "id": "google-power",
+   "name": "Power of the Google cloud",
+   "layer": "energy",
+   "what": "Electricity of all Google data centers. Databricks uses only an unknown part of them.",
+   "how": "Google uses the same data centers for its own services and for its cloud customers.",
+   "icon": "transformer",
+   "size": {
+    "value": 42415800,
+    "unit": "MWh/year",
+    "measure": "Electricity of all Google data centers, not only for Databricks",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 32
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "google-regions",
+     "why": "feeds these data centers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    32,
+    9
+   ]
+  },
+  {
+   "id": "aws-power",
+   "name": "Power of the Amazon cloud",
+   "layer": "energy",
+   "what": "Electricity for the Amazon data centers that Databricks rents computers in. The report that we read gives the waste, not the part of each customer.",
+   "how": "For each unit of power that reaches the computers, the site uses 0.14 units more for cooling and other needs. Amazon says that it matched all its electricity with renewable energy over the year.",
+   "icon": "generator",
+   "size": {
+    "value": 1.14,
+    "unit": "ratio",
+    "measure": "Power of the whole site for 1 unit of computer power (PUE)",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 33
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "aws-regions",
+     "why": "feeds these data centers"
+    }
+   ],
+   "status": null,
+   "refs": [
+    33,
+    7
+   ]
+  },
+  {
+   "id": "network-settings",
+   "name": "Network settings service",
+   "layer": "network",
+   "what": "A service that tells each new virtual machine which places on the network it may reach.",
+   "how": "It works out the answers before anyone asks and keeps them ready. In the past, a new machine had to wait while many services were asked one after the other.",
+   "check": {
+    "kind": "claim",
+    "text": "Only Databricks reports these times. Its own article also gives 75 ms in one place and 125 ms in others."
+   },
+   "icon": "router",
+   "size": {
+    "value": 125,
+    "unit": "ms",
+    "measure": "Time for nearly all answers to arrive (99 of 100)",
+    "asOf": "2026-08",
+    "basis": "reported",
+    "ref": 11
+   },
+   "more": [
+    {
+     "value": 5000,
+     "unit": "ms",
+     "measure": "The same time with the old design, about",
+     "asOf": "Before the change",
+     "basis": "reported",
+     "ref": 11
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "serverless",
+     "why": "gives each new machine its settings"
+    },
+    {
+     "to": "unity-catalog",
+     "why": "learns which storage is allowed"
+    }
+   ],
+   "status": null,
+   "refs": [
+    11
+   ]
+  },
+  {
+   "id": "cloud-backbone",
+   "name": "Rented cloud network",
+   "layer": "network",
+   "what": "The links between the control part of Databricks and its computers. They use the private network of the cloud company, not the public internet.",
+   "how": "Customers can add private links to their own systems. They pay for each hour and for the amount of data.",
+   "icon": "cable",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "control-plane",
+     "why": "connects it with the computers"
+    },
+    {
+     "to": "serverless",
+     "why": "carries the data"
+    }
+   ],
+   "status": null,
+   "refs": [
+    13
+   ]
+  },
+  {
+   "id": "head-office",
+   "name": "San Francisco head office",
+   "layer": "sites",
+   "what": "The main office in the One Sansome tower in the Financial District. It opened in November 2026.",
+   "how": "The company was in Berkeley first. It moved to San Francisco in 2015 and used another building until 2026.",
+   "check": {
+    "kind": "confirmed",
+    "text": "The San Francisco Chronicle reported the move, the 10 floors and the size.",
+    "ref": 3
+   },
+   "icon": "building",
+   "size": {
+    "value": 200000,
+    "unit": "square feet",
+    "measure": "Office space on 10 floors, more than",
+    "asOf": "2026-11",
+    "basis": "reported",
+    "ref": 3
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "San Francisco, California",
+     "lat": 37.7904,
+     "lon": -122.4012,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "id": "offices",
+   "name": "Offices in the world",
+   "layer": "sites",
+   "what": "Offices for sales, support and engineering on five continents. Some of them are in shared office buildings.",
+   "how": null,
+   "icon": "building",
+   "size": {
+    "value": 39,
+    "unit": "offices",
+    "measure": "Addresses that we counted in the list of the company",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 2
+   },
+   "more": [
+    {
+     "value": 12000,
+     "unit": "people",
+     "measure": "Employees in the world, more than",
+     "asOf": "2026-11",
+     "basis": "reported",
+     "ref": 3
+    }
+   ],
+   "places": [
+    {
+     "name": "Mountain View, California",
+     "lat": 37.3861,
+     "lon": -122.0839,
+     "kind": "office"
+    },
+    {
+     "name": "Seattle, Washington",
+     "lat": 47.6062,
+     "lon": -122.3321,
+     "kind": "office"
+    },
+    {
+     "name": "New York, New York",
+     "lat": 40.7128,
+     "lon": -74.006,
+     "kind": "office"
+    },
+    {
+     "name": "Amsterdam, Netherlands",
+     "lat": 52.3676,
+     "lon": 4.9041,
+     "kind": "office"
+    },
+    {
+     "name": "Aarhus, Denmark",
+     "lat": 56.1629,
+     "lon": 10.2039,
+     "kind": "office"
+    },
+    {
+     "name": "Belgrade, Serbia",
+     "lat": 44.7866,
+     "lon": 20.4489,
+     "kind": "office"
+    },
+    {
+     "name": "Bengaluru, India",
+     "lat": 12.9716,
+     "lon": 77.5946,
+     "kind": "office"
+    },
+    {
+     "name": "Singapore",
+     "lat": 1.3521,
+     "lon": 103.8198,
+     "kind": "office"
+    },
+    {
+     "name": "Tokyo, Japan",
+     "lat": 35.6762,
+     "lon": 139.6503,
+     "kind": "office"
+    }
+   ],
+   "links": [],
+   "status": null,
+   "refs": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "aws-regions",
+   "name": "Regions in the Amazon cloud",
+   "layer": "sites",
+   "what": "Places where Databricks runs in data centers of Amazon. Databricks does not name any data center of its own.",
+   "how": "A customer chooses a region, and the data is processed there. One region is only for the United States government.",
+   "icon": "datahall",
+   "size": {
+    "value": 17,
+    "unit": "regions",
+    "measure": "Amazon regions in the list",
+    "asOf": "2026-12-23",
+    "basis": "reported",
+    "ref": 7
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Northern Virginia, United States",
+     "lat": 39.0438,
+     "lon": -77.4874,
+     "kind": "region"
+    },
+    {
+     "name": "Oregon, United States",
+     "lat": 45.8399,
+     "lon": -119.7006,
+     "kind": "region"
+    },
+    {
+     "name": "Frankfurt, Germany",
+     "lat": 50.1109,
+     "lon": 8.6821,
+     "kind": "region"
+    },
+    {
+     "name": "Ireland",
+     "lat": 53.3498,
+     "lon": -6.2603,
+     "kind": "region"
+    },
+    {
+     "name": "São Paulo, Brazil",
+     "lat": -23.5505,
+     "lon": -46.6333,
+     "kind": "region"
+    },
+    {
+     "name": "Mumbai, India",
+     "lat": 19.076,
+     "lon": 72.8777,
+     "kind": "region"
+    },
+    {
+     "name": "Tokyo, Japan",
+     "lat": 35.6762,
+     "lon": 139.6503,
+     "kind": "region"
+    },
+    {
+     "name": "Sydney, Australia",
+     "lat": -33.8688,
+     "lon": 151.2093,
+     "kind": "region"
+    },
+    {
+     "name": "Jakarta, Indonesia",
+     "lat": -6.2088,
+     "lon": 106.8456,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "aws-power",
+     "why": "uses it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    7,
+    10
+   ]
+  },
+  {
+   "id": "azure-regions",
+   "name": "Regions in the Microsoft cloud",
+   "layer": "sites",
+   "what": "Places where Databricks runs in data centers of Microsoft. This is the longest list of the three clouds.",
+   "how": "Microsoft sells the service under the name Azure Databricks. In 9 of the regions, the control part stands in a neighbor region.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Microsoft itself publishes this list for its Azure cloud.",
+    "ref": 8
+   },
+   "icon": "datahall",
+   "size": {
+    "value": 45,
+    "unit": "regions",
+    "measure": "Azure regions in the list, with China and government regions",
+    "asOf": "2026-12-23",
+    "basis": "reported",
+    "ref": 8
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Virginia, United States",
+     "lat": 37.4316,
+     "lon": -78.6569,
+     "kind": "region"
+    },
+    {
+     "name": "Iowa, United States",
+     "lat": 41.878,
+     "lon": -93.0977,
+     "kind": "region"
+    },
+    {
+     "name": "Netherlands",
+     "lat": 52.3676,
+     "lon": 4.9041,
+     "kind": "region"
+    },
+    {
+     "name": "Johannesburg, South Africa",
+     "lat": -26.2041,
+     "lon": 28.0473,
+     "kind": "region"
+    },
+    {
+     "name": "Dubai, United Arab Emirates",
+     "lat": 25.2048,
+     "lon": 55.2708,
+     "kind": "region"
+    },
+    {
+     "name": "Pune, India",
+     "lat": 18.5204,
+     "lon": 73.8567,
+     "kind": "region"
+    },
+    {
+     "name": "Singapore",
+     "lat": 1.3521,
+     "lon": 103.8198,
+     "kind": "region"
+    },
+    {
+     "name": "New South Wales, Australia",
+     "lat": -33.8688,
+     "lon": 151.2093,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "azure-power",
+     "why": "uses it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    8,
+    6
+   ]
+  },
+  {
+   "id": "google-regions",
+   "name": "Regions in the Google cloud",
+   "layer": "sites",
+   "what": "Places where Databricks runs in data centers of Google. This part started in 2021.",
+   "how": "Some of these regions have no machines with graphics chips, so not each feature works in each place.",
+   "icon": "datahall",
+   "size": {
+    "value": 15,
+    "unit": "regions",
+    "measure": "Google Cloud regions in the list",
+    "asOf": "2026-12-23",
+    "basis": "reported",
+    "ref": 9
+   },
+   "more": [],
+   "places": [
+    {
+     "name": "Iowa, United States",
+     "lat": 41.878,
+     "lon": -93.0977,
+     "kind": "region"
+    },
+    {
+     "name": "South Carolina, United States",
+     "lat": 33.196,
+     "lon": -80.0131,
+     "kind": "region"
+    },
+    {
+     "name": "Montréal, Canada",
+     "lat": 45.5017,
+     "lon": -73.5673,
+     "kind": "region"
+    },
+    {
+     "name": "Belgium",
+     "lat": 50.4501,
+     "lon": 3.8196,
+     "kind": "region"
+    },
+    {
+     "name": "Dammam, Saudi Arabia",
+     "lat": 26.4207,
+     "lon": 50.0888,
+     "kind": "region"
+    },
+    {
+     "name": "Tokyo, Japan",
+     "lat": 35.6762,
+     "lon": 139.6503,
+     "kind": "region"
+    }
+   ],
+   "links": [
+    {
+     "to": "google-power",
+     "why": "uses it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    9,
+    6
+   ]
+  },
+  {
+   "id": "warehouse-machines",
+   "name": "Machines for questions in SQL",
+   "layer": "hardware",
+   "what": "Rented Amazon servers of the type i3 that answer questions about tables. Databricks does not buy them.",
+   "how": "The smallest group has 1 worker machine and the largest has 512. A group grows by many equal machines, not by one bigger machine. The serverless kind may use other machines.",
+   "icon": "server",
+   "size": {
+    "value": 512,
+    "unit": "machines",
+    "measure": "Workers in the largest size, 5X-Large, on Amazon",
+    "asOf": "2026-12",
+    "basis": "reported",
+    "ref": 15
+   },
+   "more": [
+    {
+     "value": 2112,
+     "unit": "processors",
+     "measure": "Intel Xeon processors in the public speed test",
+     "asOf": "2021-11",
+     "basis": "reported",
+     "ref": 16
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "sql-warehouse",
+     "why": "do the work"
+    },
+    {
+     "to": "aws-regions",
+     "why": "stand there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    15,
+    16
+   ]
+  },
+  {
+   "id": "gpu-machines",
+   "name": "Machines with NVIDIA chips",
+   "layer": "hardware",
+   "what": "Rented servers with graphics chips (GPUs) for training and running AI models. On Amazon, the list goes from the small T4 to the H100.",
+   "how": "The largest listed type has 8 H100 chips with 80 GB of memory each. Databricks trained its own model DBRX on 3,072 H100 chips.",
+   "icon": "rack",
+   "size": {
+    "value": 8,
+    "unit": "chips",
+    "measure": "H100 chips in one machine of the type p5.48xlarge",
+    "asOf": "2026-12-28",
+    "basis": "reported",
+    "ref": 14
+   },
+   "more": [
+    {
+     "value": 3072,
+     "unit": "chips",
+     "measure": "H100 chips used to train DBRX",
+     "asOf": "2024-03",
+     "basis": "reported",
+     "ref": 24
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "dbrx",
+     "why": "trained it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    14,
+    24
+   ]
+  },
+  {
+   "id": "cloud-chips",
+   "name": "Chips made by cloud companies",
+   "layer": "hardware",
+   "what": "Processors that Microsoft and Amazon design for their own clouds. Databricks uses Cobalt at Microsoft and agreed to use Trainium at Amazon.",
+   "how": "Cobalt is a general processor with Arm technology. Trainium is for AI. The deal with Amazon is from October 2024 and runs for five years.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Reuters reported that Databricks will use more Azure and more Cobalt chips, and quoted a Microsoft manager.",
+    "ref": 29
+   },
+   "icon": "chip",
+   "size": {
+    "value": 5,
+    "unit": "years",
+    "measure": "Length of the Trainium deal with Amazon",
+    "asOf": "2024-10",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "azure-regions",
+     "why": "Cobalt works there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    29,
+    6
+   ]
+  },
+  {
+   "id": "spark",
+   "name": "Apache Spark",
+   "layer": "platform",
+   "what": "An open program that splits one large data job over many computers. The people who made it founded Databricks.",
+   "how": "It began in 2009 at the AMPLab of the University of California, Berkeley. The code opened in 2010 and went to the Apache Software Foundation in 2013.",
+   "check": {
+    "kind": "confirmed",
+    "text": "Wikipedia gives the same history. The Apache Software Foundation, not Databricks, has looked after the code since 2013.",
+    "ref": 19
+   },
+   "icon": "function",
+   "size": {
+    "value": 2009,
+    "unit": "year",
+    "measure": "Start of the project",
+    "asOf": "2009",
+    "basis": "reported",
+    "ref": 19
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "delta-lake",
+     "why": "reads and writes the tables"
+    }
+   ],
+   "status": null,
+   "refs": [
+    19,
+    6,
+    18
+   ]
+  },
+  {
+   "id": "photon",
+   "name": "Photon",
+   "layer": "platform",
+   "what": "A fast engine that does the heavy work of a question. It takes over steps from Spark, and programs need no change.",
+   "how": "It handles thousands of rows at once in the language C++. If it does not know a step, Spark does that step.",
+   "check": {
+    "kind": "confirmed",
+    "text": "The test council TPC lists this result. It now calls it historical, because prices and machines have changed since 2021.",
+    "ref": 16
+   },
+   "icon": "generator",
+   "size": {
+    "value": 32941245,
+    "unit": "QphDS",
+    "measure": "Score in the TPC-DS test with 100 TB of data",
+    "asOf": "2021-11-02",
+    "basis": "reported",
+    "ref": 16
+   },
+   "more": [
+    {
+     "value": 5190345,
+     "unit": "USD",
+     "measure": "Price of the tested system",
+     "asOf": "2021-11-02",
+     "basis": "reported",
+     "ref": 16
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "spark",
+     "why": "takes over its steps"
+    },
+    {
+     "to": "warehouse-machines",
+     "why": "runs on them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    18,
+    16
+   ]
+  },
+  {
+   "id": "mlflow",
+   "name": "MLflow",
+   "layer": "platform",
+   "what": "An open tool that keeps notes about AI experiments: the data, the settings and the results. Teams can repeat a test later.",
+   "how": "Databricks made it and gave it to the Linux Foundation in 2020, so that it has a neutral home.",
+   "check": {
+    "kind": "confirmed",
+    "text": "The Linux Foundation says that Databricks created MLflow and that more than 200 people had worked on it by 2020.",
+    "ref": 23
+   },
+   "icon": "chart",
+   "size": {
+    "value": 2000000,
+    "unit": "downloads/month",
+    "measure": "Downloads, more than (old figure)",
+    "asOf": "2020-06",
+    "basis": "reported",
+    "ref": 23
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "dbrx",
+     "why": "kept track of its training"
+    }
+   ],
+   "status": null,
+   "refs": [
+    23,
+    24
+   ]
+  },
+  {
+   "id": "serverless",
+   "name": "Serverless compute",
+   "layer": "platform",
+   "what": "Computers that Databricks starts, controls and stops for the customer. The customer sees no machines.",
+   "how": "In the older way, the machines run in the cloud account of the customer. Here they run in the account of Databricks, with walls between customers.",
+   "check": {
+    "kind": "claim",
+    "text": "The number is from Databricks. A virtual machine is a part of a server and may live only for a short time."
+   },
+   "icon": "container",
+   "size": {
+    "value": 10000000,
+    "unit": "machines/day",
+    "measure": "Virtual machines started; the source says \"tens of millions\"",
+    "asOf": "2026-08",
+    "basis": "reported",
+    "ref": 11
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "aws-regions",
+     "why": "rents machines there"
+    },
+    {
+     "to": "azure-regions",
+     "why": "rents machines there"
+    },
+    {
+     "to": "google-regions",
+     "why": "rents machines there"
+    }
+   ],
+   "status": null,
+   "refs": [
+    11,
+    10
+   ]
+  },
+  {
+   "id": "control-plane",
+   "name": "Control plane",
+   "layer": "platform",
+   "what": "The part that Databricks runs for all customers: the website, the accounts and the plan of the work.",
+   "how": "It is separate from the computers that touch the data. A classic customer keeps the data and the machines in its own cloud account.",
+   "icon": "gear",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "serverless",
+     "why": "starts the work there"
+    },
+    {
+     "to": "notebooks",
+     "why": "shows them on its website"
+    }
+   ],
+   "status": {
+    "url": "https://status.databricks.com/",
+    "format": "page",
+    "covers": "Databricks services, listed by cloud and region",
+    "cors": true
+   },
+   "refs": [
+    10
+   ]
+  },
+  {
+   "id": "dbrx",
+   "name": "DBRX and MosaicML",
+   "layer": "platform",
+   "what": "DBRX is an AI language model that Databricks released for download in 2024. It came from MosaicML, a start-up that Databricks bought in 2023 for about 1.4 billion dollars.",
+   "how": "Five authors say that MosaicML and Databricks copied pirated books for their models. The companies deny it and call the use fair. A judge heard both sides on December 18, 2026; we found no decision.",
+   "check": {
+    "kind": "differs",
+    "text": "Wikipedia writes 136 billion parameters. We use the 132 billion of Databricks, which built the model.",
+    "ref": 6
+   },
+   "icon": "model",
+   "size": {
+    "value": 132000000000,
+    "unit": "parameters",
+    "measure": "Size of DBRX; 36 billion work on each input",
+    "asOf": "2024-03",
+    "basis": "reported",
+    "ref": 24
+   },
+   "more": [
+    {
+     "value": 1400000000,
+     "unit": "USD",
+     "measure": "Price of MosaicML",
+     "asOf": "2023-06",
+     "basis": "reported",
+     "ref": 6
+    },
+    {
+     "value": 12000000000000,
+     "unit": "tokens",
+     "measure": "Pieces of text and code used for training",
+     "asOf": "2024-03",
+     "basis": "reported",
+     "ref": 24
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "gpu-machines",
+     "why": "was trained on them"
+    }
+   ],
+   "status": null,
+   "refs": [
+    24,
+    6,
+    25,
+    26
+   ]
+  },
+  {
+   "id": "monitoring",
+   "name": "Monitoring system",
+   "layer": "platform",
+   "what": "A system that watches all the machines of Databricks and warns the engineers. It covers about 70 cloud regions.",
+   "how": "It is built on the open program Thanos. New values stay in memory, and older ones move to cheaper storage.",
+   "check": {
+    "kind": "claim",
+    "text": "The numbers are from an engineering article of Databricks. We know of no independent count."
+   },
+   "icon": "camera",
+   "size": {
+    "value": 10000000000000,
+    "unit": "samples/day",
+    "measure": "Measured values taken in, more than",
+    "asOf": "2026-05",
+    "basis": "reported",
+    "ref": 12
+   },
+   "more": [
+    {
+     "value": 5000000000,
+     "unit": "series",
+     "measure": "Rows of values watched at the same time, about",
+     "asOf": "2026-05",
+     "basis": "reported",
+     "ref": 12
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "serverless",
+     "why": "watches its machines"
+    }
+   ],
+   "status": null,
+   "refs": [
+    12
+   ]
+  },
+  {
+   "id": "delta-lake",
+   "name": "Delta Lake",
+   "layer": "data",
+   "what": "A way to store tables as files in cheap cloud storage and still change them safely. Each change is a full step or no step.",
+   "how": "It opened in 2019, but some features for speed, such as Z-order, stayed closed. In 2022 Databricks opened the rest and promised to keep all of it open. Its reason: more people should be able to use this kind of storage.",
+   "check": {
+    "kind": "confirmed",
+    "text": "SiliconANGLE also reports that Databricks kept some features closed in 2019 and opened all of Delta Lake in 2022.",
+    "ref": 21
+   },
+   "icon": "database",
+   "size": {
+    "value": 7000,
+    "unit": "organizations",
+    "measure": "Users, more than",
+    "asOf": "2022-06",
+    "basis": "reported",
+    "ref": 20
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "iceberg",
+     "why": "can be read as Iceberg"
+    }
+   ],
+   "status": null,
+   "refs": [
+    20,
+    21
+   ]
+  },
+  {
+   "id": "iceberg",
+   "name": "Apache Iceberg and Tabular",
+   "layer": "data",
+   "what": "Iceberg is the open rival of Delta Lake. In 2024 Databricks bought Tabular, the company of the people who made Iceberg.",
+   "how": "Databricks says that the two formats had grown apart, which was bad for customers. A tool named UniForm lets Iceberg programs read Delta tables.",
+   "check": {
+    "kind": "differs",
+    "text": "The price is not certain: SiliconANGLE names a reported 2 billion dollars.",
+    "ref": 21
+   },
+   "icon": "pallet",
+   "size": {
+    "value": 1000000000,
+    "unit": "USD",
+    "measure": "Price of Tabular, more than",
+    "asOf": "2024",
+    "basis": "reported",
+    "ref": 6
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "unity-catalog",
+     "why": "is listed there too"
+    }
+   ],
+   "status": null,
+   "refs": [
+    21,
+    22,
+    6
+   ]
+  },
+  {
+   "id": "unity-catalog",
+   "name": "Unity Catalog",
+   "layer": "data",
+   "what": "A list of all tables, files and AI models, with rules for who may see what.",
+   "how": "It was closed from 2021. Databricks opened a first version in June 2024 and said that customers want an open base. In December 2026 it said that Unity Ontology, which explains business words to AI, will be part of the open version.",
+   "check": {
+    "kind": "differs",
+    "text": "In October 2024, an analyst in SiliconANGLE called Unity Catalog \"still mostly proprietary\", which means closed. We found no newer independent test.",
+    "ref": 21
+   },
+   "icon": "lock",
+   "size": {
+    "value": 2024,
+    "unit": "year",
+    "measure": "First open version",
+    "asOf": "2024-06",
+    "basis": "reported",
+    "ref": 22
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "delta-lake",
+     "why": "controls access to the tables"
+    },
+    {
+     "to": "genie",
+     "why": "explains the data to it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    22,
+    21,
+    0
+   ]
+  },
+  {
+   "id": "dbfs",
+   "name": "Databricks File System",
+   "layer": "data",
+   "what": "An older way to see files in cloud storage as if they were on a local disk.",
+   "how": "New workspaces no longer get its two main parts. Databricks tells customers to use Unity Catalog, where each person gets only the access that is needed.",
+   "icon": "drive",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "unity-catalog",
+     "why": "is replaced by it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    30
+   ]
+  },
+  {
+   "id": "lakehouse",
+   "name": "Lakehouse platform",
+   "layer": "product",
+   "what": "One place for tables, reports and AI on the same data. It joins a cheap store for raw files (data lake) with a store for clean tables (data warehouse).",
+   "how": "Databricks is a private company and has no public accounts. In December 2026 it announced a new 4 billion dollar investment, led by TPG. Its sales figure is a run rate: recent sales, stretched to a full year.",
+   "check": {
+    "kind": "claim",
+    "text": "The run rate and the number of customers come from Databricks. No published audit confirms them."
+   },
+   "icon": "cloud",
+   "size": {
+    "value": 8000000000,
+    "unit": "USD/year",
+    "measure": "Revenue run rate given by the company, not a full year of sales",
+    "asOf": "2026-12-16",
+    "basis": "reported",
+    "ref": 0
+   },
+   "more": [
+    {
+     "value": 20000,
+     "unit": "organizations",
+     "measure": "Customers, more than",
+     "asOf": "2026-12",
+     "basis": "reported",
+     "ref": 0
+    },
+    {
+     "value": 4000000000,
+     "unit": "USD",
+     "measure": "New investment",
+     "asOf": "2026-12-16",
+     "basis": "reported",
+     "ref": 0
+    },
+    {
+     "value": 236000000000,
+     "unit": "USD",
+     "measure": "Value of the company in this deal",
+     "asOf": "2026-12-16",
+     "basis": "reported",
+     "ref": 0
+    },
+    {
+     "value": 2600000000,
+     "unit": "USD",
+     "measure": "Sales in a full fiscal year, told to CNBC",
+     "asOf": "FY2025, ended January 2025",
+     "basis": "reported",
+     "ref": 4
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "delta-lake",
+     "why": "stores the tables"
+    },
+    {
+     "to": "unity-catalog",
+     "why": "controls access"
+    },
+    {
+     "to": "spark",
+     "why": "runs the data jobs"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    6,
+    4
+   ]
+  },
+  {
+   "id": "sql-warehouse",
+   "name": "SQL Warehouse",
+   "layer": "product",
+   "what": "Computers that answer questions in SQL, the common language for tables. They feed reports and dashboards.",
+   "how": "A customer picks a size, and more machines give faster answers. Photon is the default engine.",
+   "icon": "search",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "photon",
+     "why": "is its engine"
+    },
+    {
+     "to": "delta-lake",
+     "why": "reads the tables"
+    }
+   ],
+   "status": null,
+   "refs": [
+    15,
+    18
+   ]
+  },
+  {
+   "id": "notebooks",
+   "name": "Notebooks",
+   "layer": "product",
+   "what": "Pages in the browser that mix text, program code and results. Teams use them to explore data.",
+   "how": "Databricks stores each notebook and its older versions in the workspace. Its own team used notebooks to prepare the training data of DBRX.",
+   "icon": "laptop",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "spark",
+     "why": "can start jobs on it"
+    },
+    {
+     "to": "serverless",
+     "why": "can run on it"
+    }
+   ],
+   "status": null,
+   "refs": [
+    10,
+    24,
+    11
+   ]
+  },
+  {
+   "id": "lakebase",
+   "name": "Lakebase",
+   "layer": "product",
+   "what": "A Postgres database for apps and AI agents. It is for many small, quick changes, not for large reports.",
+   "how": "It uses technology of Neon, a start-up that Databricks bought in 2025. The part that computes and the part that stores are separate, so the computing part can stop when nobody needs it.",
+   "icon": "queue",
+   "size": {
+    "value": 1000000000,
+    "unit": "USD",
+    "measure": "Price of Neon, about",
+    "asOf": "2025",
+    "basis": "reported",
+    "ref": 4
+   },
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "unity-catalog",
+     "why": "belongs to the same platform"
+    }
+   ],
+   "status": null,
+   "refs": [
+    27,
+    4
+   ]
+  },
+  {
+   "id": "genie",
+   "name": "Genie",
+   "layer": "product",
+   "what": "An AI helper that answers questions about company data in normal language. It can also do long jobs in the background.",
+   "how": "It looks up the meaning of business words first, so that it uses the official numbers. Microsoft builds Genie into its own products.",
+   "check": {
+    "kind": "claim",
+    "text": "Databricks says that this makes the answers right more often. We know of no independent test."
+   },
+   "icon": "chat",
+   "size": null,
+   "more": [],
+   "places": [],
+   "links": [
+    {
+     "to": "unity-catalog",
+     "why": "learns the meaning of the data there"
+    },
+    {
+     "to": "sql-warehouse",
+     "why": "answers come from the same tables"
+    }
+   ],
+   "status": null,
+   "refs": [
+    0,
+    29
+   ]
+  },
+  {
+   "id": "agent-bricks",
+   "name": "Agent Bricks",
+   "layer": "product",
+   "what": "A tool kit to build AI agents, programs that do tasks alone with the data of a company.",
+   "how": "Customers choose from models of OpenAI, Anthropic, Google and others. Databricks must pay for these models, so its profit on each sale goes down when they are used more.",
+   "check": {
+    "kind": "claim",
+    "text": "The number of agents is from Databricks. It does not say how many of them are in daily use."
+   },
+   "icon": "model",
+   "size": {
+    "value": 100000,
+    "unit": "agents",
+    "measure": "Agents built in the first year, more than",
+    "asOf": "2026-06",
+    "basis": "reported",
+    "ref": 28
+   },
+   "more": [
+    {
+     "value": 1700000000,
+     "unit": "USD/year",
+     "measure": "Run rate of all AI products of Databricks",
+     "asOf": "2026-06",
+     "basis": "reported",
+     "ref": 5
+    }
+   ],
+   "places": [],
+   "links": [
+    {
+     "to": "unity-catalog",
+     "why": "sets what an agent may see"
+    }
+   ],
+   "status": null,
+   "refs": [
+    28,
+    5
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "to": "amazon",
+   "kind": "runs-on",
+   "what": "17 regions of the Amazon cloud",
+   "asOf": "2026-12",
+   "ref": 7
+  },
+  {
+   "to": "amazon",
+   "kind": "buys",
+   "what": "Five-year agreement to use the AI chip Trainium",
+   "asOf": "2024-10",
+   "ref": 6
+  },
+  {
+   "to": "microsoft",
+   "kind": "runs-on",
+   "what": "45 regions of the Azure cloud",
+   "asOf": "2026-12",
+   "ref": 8
+  },
+  {
+   "to": "microsoft",
+   "kind": "builds-with",
+   "what": "Genie in Microsoft products; more use of Cobalt chips",
+   "asOf": "2026-07",
+   "ref": 29
+  },
+  {
+   "to": "alphabet",
+   "kind": "runs-on",
+   "what": "15 regions of the Google cloud",
+   "asOf": "2026-12",
+   "ref": 9
+  },
+  {
+   "to": "alphabet",
+   "kind": "builds-with",
+   "what": "Gemini models inside Databricks",
+   "asOf": "2025-06",
+   "ref": 6
+  },
+  {
+   "to": "openai",
+   "kind": "buys",
+   "what": "OpenAI models inside Databricks, a deal of 100 million USD",
+   "asOf": "2025-09",
+   "ref": 6
+  },
+  {
+   "to": "anthropic",
+   "kind": "buys",
+   "what": "Claude models inside Databricks, a five-year deal of 100 million USD",
+   "asOf": "2025-03",
+   "ref": 6
+  },
+  {
+   "to": "nvidia",
+   "kind": "builds-with",
+   "what": "Faster data work on NVIDIA chips",
+   "asOf": "2024-06",
+   "ref": 6
+  },
+  {
+   "to": "spacex",
+   "kind": "builds-with",
+   "what": "Grok models inside Databricks",
+   "asOf": "2026-06",
+   "ref": 28
+  },
+  {
+   "to": "palantir",
+   "kind": "builds-with",
+   "what": "Palantir security technology with Unity Catalog and Delta Sharing",
+   "asOf": "2025-03",
+   "ref": 6
+  },
+  {
+   "to": "salesforce",
+   "kind": "builds-with",
+   "what": "Support for the open Unity Catalog",
+   "asOf": "2024-06",
+   "ref": 22
+  },
+  {
+   "to": "SAP",
+   "kind": "builds-with",
+   "what": "Databricks tools inside SAP Business Data Cloud",
+   "asOf": "2025-02",
+   "ref": 6
+  },
+  {
+   "to": "tmobile",
+   "kind": "supplies",
+   "what": "Data platform for hundreds of terabytes a day",
+   "asOf": "2025",
+   "ref": 34
+  },
+  {
+   "to": "walmart",
+   "kind": "supplies",
+   "what": "Data sharing with customers of Walmart",
+   "asOf": "2025",
+   "ref": 34
+  },
+  {
+   "to": "amgen",
+   "kind": "supplies",
+   "what": "Control of access to data",
+   "asOf": "2025",
+   "ref": 34
+  }
+ ],
+ "refs": [
+  {
+   "title": "Databricks Surpasses $8 Billion Revenue Run-Rate, Growing >70% Year-Over-Year",
+   "publisher": "Databricks",
+   "url": "https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year",
+   "kind": "blog",
+   "date": "2026-12-16",
+   "supports": "Run rate, growth, funding, valuation, customers, Genie and Unity Ontology",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "One Sansome Street, way 32963344",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/32963344",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Position of the head office building; read through the OpenStreetMap search service",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Databricks Office Locations",
+   "publisher": "Databricks",
+   "url": "https://www.databricks.com/company/contact/office-locations",
+   "kind": "docs",
+   "date": "2026",
+   "supports": "Address of the head office and list of all offices",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Databricks opens huge new S.F. headquarters as AI fuels an office market comeback",
+   "publisher": "San Francisco Chronicle",
+   "url": "https://www.sfchronicle.com/realestate/article/databricks-san-francisco-headquarters-ai-office-22525207.php",
+   "kind": "press",
+   "date": "2026-11-11",
+   "supports": "10 floors, more than 200,000 square feet, over 12,000 employees",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Databricks says annualized revenue to reach $3.7 billion by next month",
+   "publisher": "CNBC",
+   "url": "https://www.cnbc.com/2025/06/11/databricks-says-annualized-revenue-to-reach-3point7-billion-by-next-month.html",
+   "kind": "press",
+   "date": "2025-06-11",
+   "supports": "Revenue of 2.6 billion USD in the full fiscal year to January 2025; price of Neon",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Databricks revenue growth tops 80% to $6.9 billion annualized",
+   "publisher": "CNBC",
+   "url": "https://www.cnbc.com/2026/06/16/databricks-revenue-growth-tops-80percent-to-6point9-billion-annualized.html",
+   "kind": "press",
+   "date": "2026-06-16",
+   "supports": "AI products at 1.7 billion USD a year; lower margins; cost of AI models",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Databricks",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Databricks",
+   "kind": "encyclopedia",
+   "date": "2026-12",
+   "supports": "Private company; history, funding rounds, purchases and partners",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Databricks clouds and regions, Databricks on AWS",
+   "publisher": "Databricks documentation",
+   "url": "https://docs.databricks.com/aws/en/resources/supported-regions",
+   "kind": "docs",
+   "date": "2026-12-23",
+   "supports": "List of the AWS regions",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Azure Databricks regions",
+   "publisher": "Microsoft",
+   "url": "https://learn.microsoft.com/en-us/azure/databricks/resources/supported-regions",
+   "kind": "docs",
+   "date": "2026-12-23",
+   "supports": "List of the Azure regions",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Databricks clouds and regions, Databricks on Google Cloud",
+   "publisher": "Databricks documentation",
+   "url": "https://docs.databricks.com/gcp/en/resources/supported-regions",
+   "kind": "docs",
+   "date": "2026-12-23",
+   "supports": "List of the Google Cloud regions",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Databricks high-level architecture",
+   "publisher": "Databricks documentation",
+   "url": "https://docs.databricks.com/aws/en/getting-started/high-level-architecture",
+   "kind": "docs",
+   "date": "2026-12-23",
+   "supports": "Control plane, compute planes and workspace storage",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Databricks Network Configuration delivery to Tens of Millions of Serverless VMs",
+   "publisher": "Databricks",
+   "url": "https://www.databricks.com/blog/databricks-network-configuration-delivery-tens-millions-serverless-vms",
+   "kind": "blog",
+   "date": "2026-08-12",
+   "supports": "Tens of millions of virtual machines a day; delivery of network settings",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "10 trillion samples a day: Scaling beyond traditional monitoring infra at Databricks",
+   "publisher": "Databricks",
+   "url": "https://www.databricks.com/blog/10-trillion-samples-day-scaling-beyond-traditional-monitoring-infra-databricks",
+   "kind": "blog",
+   "date": "2026-05-05",
+   "supports": "Size of the monitoring system; about 70 cloud regions",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Serverless compute plane networking",
+   "publisher": "Databricks documentation",
+   "url": "https://docs.databricks.com/aws/en/security/network/serverless-network-security/",
+   "kind": "docs",
+   "date": "2026-12-23",
+   "supports": "Traffic on the network of the cloud; private endpoints; charges",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "GPU-enabled compute",
+   "publisher": "Databricks documentation",
+   "url": "https://docs.databricks.com/aws/en/compute/gpu",
+   "kind": "docs",
+   "date": "2026-12-28",
+   "supports": "List of the GPU machines on AWS",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "SQL warehouse sizing, scaling, and queuing behavior",
+   "publisher": "Databricks documentation",
+   "url": "https://docs.databricks.com/aws/en/compute/sql-warehouse/warehouse-behavior",
+   "kind": "docs",
+   "date": "2026-12",
+   "supports": "Machine types and number of workers for each warehouse size",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "TPC-DS Result Highlights: Databricks SQL 8.3",
+   "publisher": "Transaction Processing Performance Council",
+   "url": "https://www.tpc.org/tpcds/results/tpcds_result_detail5.asp?id=121103001",
+   "kind": "report",
+   "date": "2021-11-02",
+   "supports": "Audited test result, price of the system and processors",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Databricks valued at $38b - but at first its founder couldn't even *give* his software away",
+   "publisher": "The Stack",
+   "url": "https://www.thestack.technology/databricks-founder-ali-ghodsi/",
+   "kind": "press",
+   "date": "2021-09-13",
+   "supports": "Nobody wanted the free software; the talk with Ben Horowitz",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "What is Photon?",
+   "publisher": "Databricks documentation",
+   "url": "https://docs.databricks.com/aws/en/compute/photon",
+   "kind": "docs",
+   "date": "2026-12-28",
+   "supports": "How the engine works; default engine of the SQL warehouses",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Apache Spark",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Apache_Spark",
+   "kind": "encyclopedia",
+   "date": "2026",
+   "supports": "Start at AMPLab in 2009, open in 2010, gift to the Apache Software Foundation in 2013",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Open Sourcing All of Delta Lake",
+   "publisher": "Databricks",
+   "url": "https://www.databricks.com/blog/2022/06/30/open-sourcing-all-of-delta-lake.html",
+   "kind": "blog",
+   "date": "2022-06-30",
+   "supports": "History of Delta Lake; closed features that were opened; reasons",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Big-data dust-up: Why two AI giants are at war over who's more open",
+   "publisher": "SiliconANGLE",
+   "url": "https://siliconangle.com/2024/10/18/big-data-dust-two-ai-giants-war-open/",
+   "kind": "press",
+   "date": "2024-10-18",
+   "supports": "Closed features of 2019, Unity Catalog, Iceberg and the price of Tabular",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Open Sourcing Unity Catalog",
+   "publisher": "Databricks",
+   "url": "https://www.databricks.com/blog/open-sourcing-unity-catalog",
+   "kind": "blog",
+   "date": "2024-06-13",
+   "supports": "Opening of Unity Catalog, reasons, formats and supporters",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "The MLflow Project Joins Linux Foundation",
+   "publisher": "Linux Foundation",
+   "url": "https://www.linuxfoundation.org/press/press-release/the-mlflow-project-joins-linux-foundation",
+   "kind": "press",
+   "date": "2020-06-25",
+   "supports": "MLflow was created by Databricks; downloads and contributors in 2020",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Introducing DBRX: A New State-of-the-Art Open LLM",
+   "publisher": "Databricks",
+   "url": "https://www.databricks.com/blog/introducing-dbrx-new-state-art-open-llm",
+   "kind": "blog",
+   "date": "2024-03-27",
+   "supports": "Size, design and training of DBRX; use of notebooks",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Databricks & MosaicML AI Copyright Lawsuit: Fair Use Showdown Set for Dec. 18",
+   "publisher": "OpenClassActions.com",
+   "url": "https://openclassactions.com/lawsuits/databricks-mosaic-llm-ai-copyright-class-action-lawsuit.php",
+   "kind": "press",
+   "date": "2026-12-17",
+   "supports": "Claims of the authors, defense of the companies and state of the case",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Judge Breyer says he expects a decision on summary judgment in Mosaic LLM case before Christmas",
+   "publisher": "Chat GPT Is Eating the World",
+   "url": "https://chatgptiseatingtheworld.com/2026/12/18/judge-breyer-says-he-expects-a-decision-on-summary-judgment-in-mosaic-llm-case-before-christmas-coal-for-one-sides-stocking/",
+   "kind": "blog",
+   "date": "2026-12-18",
+   "supports": "Hearing of 18 December 2026",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "The lakebase architecture",
+   "publisher": "Neon",
+   "url": "https://neon.com/docs/introduction/architecture-overview",
+   "kind": "docs",
+   "date": "2026-12-02",
+   "supports": "Lakebase Postgres runs both Neon and Databricks; split of compute and storage",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Agent Bricks: Data + AI Summit 2026",
+   "publisher": "Databricks",
+   "url": "https://www.databricks.com/blog/agent-bricks-dais-2026",
+   "kind": "blog",
+   "date": "2026-06-16",
+   "supports": "Number of agents, models on offer and Grok models of SpaceX",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Databricks expands Microsoft Azure partnership, to use more custom chips",
+   "publisher": "Reuters, in The Star",
+   "url": "https://www.thestar.com.my/tech/tech-news/2026/07/23/databricks-expands-microsoft-azure-partnership-to-use-more-custom-chips",
+   "kind": "press",
+   "date": "2026-07-23",
+   "supports": "More use of Azure and of the Cobalt processors; Genie in Microsoft products",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "What is DBFS?",
+   "publisher": "Databricks documentation",
+   "url": "https://docs.databricks.com/aws/en/dbfs/",
+   "kind": "docs",
+   "date": "2026-12-23",
+   "supports": "What the file system is and why new workspaces do not get it",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "2026 Environmental Data Fact Sheet",
+   "publisher": "Microsoft",
+   "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Electricity of all of Microsoft",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Google 2026 Environmental Report",
+   "publisher": "Google",
+   "url": "https://sustainability.google/files/google-2026-environmental-report.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Electricity of the Google data centers",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "2025 Amazon Sustainability Report",
+   "publisher": "Amazon",
+   "url": "https://sustainability.aboutamazon.com/2025-amazon-sustainability-report.pdf",
+   "kind": "report",
+   "date": "2026",
+   "supports": "Energy overhead of the data centers and renewable electricity",
+   "opened": "2026-12-29"
+  },
+  {
+   "title": "Data Intelligence in Action: 100+ Data and AI Use Cases from Databricks Customers",
+   "publisher": "Databricks",
+   "url": "https://www.databricks.com/blog/data-intelligence-action-100-data-and-ai-use-cases-databricks-customers",
+   "kind": "blog",
+   "date": "2025",
+   "supports": "How T-Mobile, Walmart and Amgen use Databricks",
+   "opened": "2026-12-29"
+  }
+ ],
+ "gaps": [
+  "Databricks is not on a stock exchange on 2026-12-29. It publishes no yearly accounts, so profit, research costs and building costs are unknown.",
+  "The revenue is a run rate of the company. It does not compare exactly with the full-year sales of other companies.",
+  "Databricks publishes no figure that we found for its electricity. The three power figures here are totals of the cloud companies or their data centers, and the part of Databricks is unknown.",
+  "It does not say how many machines it rents, or how its use is divided between Amazon, Microsoft and Google.",
+  "The three lists of cloud regions add up to 77. A Databricks article of May 2026 says about 70, without a list.",
+  "The office page says nineteen countries, but we count 23 in its list. The total office area is not published.",
+  "A judge planned to decide the book case before Christmas 2026. We found no decision, but it may exist."
+ ]
+}
