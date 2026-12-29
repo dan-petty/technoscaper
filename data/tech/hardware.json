@@ -807,7 +807,8 @@
      "infiniband",
      "immersion-cooling",
      "gpu-server",
-     "batch-processing"
+     "batch-processing",
+     "compiler"
     ],
     "usedBy": []
    },
@@ -4779,7 +4780,8 @@
      "fpga",
      "risc-processor",
      "rom-cartridge",
-     "rfid"
+     "rfid",
+     "sim-card"
     ]
    },
    "places": [
@@ -5314,7 +5316,8 @@
      "image-sensor",
      "compactflash",
      "sd-card",
-     "cassette-tape"
+     "cassette-tape",
+     "jpeg"
     ],
     "usedBy": []
    },
@@ -5483,7 +5486,9 @@
    ],
    "links": {
     "earlier": [],
-    "later": [],
+    "later": [
+     "laser-printer"
+    ],
     "instead": [
      "fax"
     ],
@@ -5509,6 +5514,81 @@
     175,
     176,
     177
+   ]
+  },
+  {
+   "id": "laser-printer",
+   "name": "Laser printer",
+   "group": "computing",
+   "generation": 4,
+   "from": 1976,
+   "to": null,
+   "family": "optics",
+   "medium": "none",
+   "what": "A copier without an original. A laser draws the page on the drum, one thin line after the other.",
+   "how": "The computer sends a description of the page, and the printer turns it into dots. A laser beam runs to and fro across an electrically charged drum and writes these dots as charge. Black powder sticks to the pattern. The drum rolls it onto paper, and heat melts it in place.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Speed of the IBM 3800, 1976",
+      "value": 215,
+      "unit": "pages per minute"
+     },
+     {
+      "name": "Speed of the Apple LaserWriter, 1985",
+      "value": 8,
+      "unit": "pages per minute"
+     },
+     {
+      "name": "Price of the Apple LaserWriter",
+      "value": 6995,
+      "unit": "USD"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Gary Starkweather of Xerox had the idea in 1969: why not write on the drum of a copier with a laser? But IBM was the first to sell such a printer, in 1976.",
+     "ref": 178
+    },
+    {
+     "text": "A printer helped to start the free software movement. In 1980, Richard Stallman was not allowed to see the program of a new Xerox printer, so he could not make it report a paper jam as the old one did.",
+     "ref": 179
+    },
+    {
+     "text": "With the LaserWriter and the program PageMaker, a small office could make its own newspaper. Up to 16 Macs could share one printer.",
+     "ref": 180
+    }
+   ],
+   "links": {
+    "earlier": [
+     "photocopier"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "laser",
+     "microprocessor"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Palo Alto",
+     "lat": 37.4,
+     "lon": -122.15,
+     "why": "At Xerox PARC, Gary Starkweather turned a copier into a laser printer from 1971 on",
+     "year": 1971
+    }
+   ],
+   "look": "The side is open. The laser hits a mirror with many sides, and its line falls on the drum. The page comes out in front.",
+   "refs": [
+    178,
+    179,
+    180
    ]
   }
  ],
@@ -6827,6 +6907,27 @@
    "url": "https://en.wikipedia.org/wiki/Photocopier",
    "year": null,
    "supports": "Charge, exposure, toner, transfer and heat; yellow dots with serial number, date and time, documented by the Electronic Frontier Foundation"
+  },
+  {
+   "title": "Laser printing",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Laser_printing",
+   "year": null,
+   "supports": "Idea of 1969 by Gary Starkweather; IBM 3800 of 1976 with 215 pages per minute; Xerox 9700 in 1977; how it works"
+  },
+  {
+   "title": "Xerox 9700",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Xerox_9700",
+   "year": null,
+   "supports": "Richard Stallman and others at MIT were refused the source code in 1980"
+  },
+  {
+   "title": "LaserWriter",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/LaserWriter",
+   "year": null,
+   "supports": "March 1985; 6,995 USD; 8 pages per minute; Motorola 68000; shared by up to 16 Macs; PageMaker and desktop publishing"
   }
  ]
 }

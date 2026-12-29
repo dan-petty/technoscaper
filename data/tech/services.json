@@ -983,7 +983,8 @@
      "microprocessor",
      "lora",
      "zigbee-thread",
-     "wifi"
+     "wifi",
+     "sim-card"
     ],
     "usedBy": []
    },
@@ -1351,7 +1352,8 @@
    ],
    "links": {
     "earlier": [
-     "television"
+     "television",
+     "jpeg"
     ],
     "later": [],
     "instead": [],
@@ -1401,11 +1403,14 @@
    ],
    "links": {
     "earlier": [
-     "world-wide-web"
+     "world-wide-web",
+     "javascript"
     ],
     "later": [],
     "instead": [],
-    "madeOf": [],
+    "madeOf": [
+     "compiler"
+    ],
     "usedBy": [
      "edge-computing",
      "serverless"
@@ -1580,7 +1585,10 @@
     "madeOf": [
      "world-wide-web",
      "tls",
-     "search-engine"
+     "search-engine",
+     "html",
+     "javascript",
+     "jpeg"
     ],
     "usedBy": [
      "webassembly",
@@ -1967,6 +1975,501 @@
    "look": "Two boxes stand apart. A lamp in the left one shines across the gap into the right one. The arrow between them shows the only way.",
    "refs": [
     92
+   ]
+  },
+  {
+   "id": "html",
+   "name": "HTML",
+   "group": "software",
+   "generation": 5,
+   "from": 1991,
+   "to": null,
+   "family": "web",
+   "medium": "none",
+   "what": "The language of web pages. Marks in the text say what is a title, what is a link and where a picture goes.",
+   "how": "A page is plain text that a person can read. Marks in pointed brackets stand around its parts. The browser reads the marks and builds the page from them. HTML says what a part is, and a second language, CSS, says how it looks. So the same page fits on a phone and on a large screen.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Marks in the first description",
+      "value": 18,
+      "unit": "kinds of marks"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Almost all of the first 18 marks were close to those that CERN already used for its own papers. The mark for a link was new, and it made the web.",
+     "ref": 93
+    },
+    {
+     "text": "In 1989, Tim Berners-Lee wrote a memo about such a system for CERN. The first public description of the language, \"HTML Tags\", followed in late 1991.",
+     "ref": 93
+    },
+    {
+     "text": "It has no final version any more. One group calls it a \"living standard\": new things come in, and nothing that works is taken out.",
+     "ref": 93
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "javascript"
+    ],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "world-wide-web",
+     "web-browser"
+    ]
+   },
+   "places": [
+    {
+     "name": "CERN, near Geneva",
+     "lat": 46.23,
+     "lon": 6.05,
+     "why": "Tim Berners-Lee described the language here in 1991"
+    }
+   ],
+   "look": "A page stands between two large pointed brackets. Its title, its picture and its link have different colors.",
+   "refs": [
+    93
+   ]
+  },
+  {
+   "id": "javascript",
+   "name": "JavaScript",
+   "group": "software",
+   "generation": 5,
+   "from": 1995,
+   "to": null,
+   "family": "web",
+   "medium": "none",
+   "what": "The language of the programs in a web page. It lets a page react without a new page from the server.",
+   "how": "The program comes with the page and runs in the browser. It waits for something to happen: a click, a key, an answer from a server. Then it changes the page. Modern browsers translate it into the language of the processor while it runs, so it is fast. It also runs on servers.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Websites that use it, 2025",
+      "value": 98.9,
+      "unit": "percent"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Brendan Eich finished the first version in ten days, because the next Netscape browser was almost ready.",
+     "ref": 95
+    },
+    {
+     "text": "It has little to do with Java. It was called Mocha and then LiveScript. But Java was the fashion of 1995, and Eich himself called the final name a marketing ploy.",
+     "ref": 94
+    },
+    {
+     "text": "In the United States, the name belongs to Oracle, which got it when it bought Sun in 2009. In 2024, well-known programmers asked Oracle in an open letter to give the name free.",
+     "ref": 94
+    }
+   ],
+   "links": {
+    "earlier": [
+     "html"
+    ],
+    "later": [
+     "webassembly"
+    ],
+    "instead": [],
+    "madeOf": [
+     "compiler"
+    ],
+    "usedBy": [
+     "web-browser",
+     "world-wide-web"
+    ]
+   },
+   "places": [],
+   "look": "Two gears turn in a browser window. A pointer has just pressed the button in front of them.",
+   "refs": [
+    94,
+    95
+   ]
+  },
+  {
+   "id": "jpeg",
+   "name": "JPEG photos",
+   "group": "software",
+   "generation": 5,
+   "from": 1992,
+   "to": null,
+   "family": "media",
+   "medium": "none",
+   "what": "Makes the file of a photo about ten times smaller. The eye hardly notices what is missing.",
+   "how": "The program cuts the picture into squares of 8 by 8 points. It describes each square as a sum of waves, from slow to fast. The eye does not see fast changes well, so the program keeps the slow waves and rounds off the fast ones. If it goes too far, you begin to see the squares.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Size of a photo, typical",
+      "value": "1/10",
+      "unit": "of the original"
+     },
+     {
+      "name": "Photos made in a day, 2015, more than",
+      "value": 2,
+      "unit": "billion"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Its heart, the sum of waves, is an idea of Nasir Ahmed. He proposed it in 1972 for pictures, and film and sound use forms of it today.",
+     "ref": 69
+    },
+    {
+     "text": "Each time you change a photo and save it again, it loses a little more. So keep the first file, and work on a copy.",
+     "ref": 96
+    },
+    {
+     "text": "For decades, researchers tested their programs with a cut-out from a Playboy picture of 1972. The woman in it, Lena Forsén, later said: \"It's time I retired from tech.\" Several journals no longer accept it.",
+     "ref": 97
+    },
+    {
+     "text": "In 2002, a company named Forgent said that it owned a patent on the method and that others had to pay. It had not invented it: it had got the patent with a company that it bought.",
+     "ref": 96
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "video-compression"
+    ],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "digital-camera",
+     "web-browser",
+     "smartphone"
+    ]
+   },
+   "places": [
+    {
+     "name": "Kansas State University",
+     "lat": 39.19,
+     "lon": -96.58,
+     "why": "In 1972, Nasir Ahmed proposed the sum of waves that JPEG uses",
+     "year": 1972
+    }
+   ],
+   "look": "The same landscape on one board. On the left it is made of small tiles, and on the right the large squares show.",
+   "refs": [
+    96,
+    69,
+    97
+   ]
+  },
+  {
+   "id": "compiler",
+   "name": "Compiler",
+   "group": "software",
+   "generation": 2,
+   "from": 1952,
+   "to": null,
+   "family": "language",
+   "medium": "none",
+   "what": "A program that translates programs: from a language that people can read into the numbers that a processor runs.",
+   "how": "It reads the text and cuts it into words. It checks if the sentences are correct, and builds a plan of what the program means. Then it looks for shorter ways to do the same thing. At the end it writes the code for one kind of processor. For another kind, it can write other code from the same text.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "First compiler for FORTRAN",
+      "value": "April 1957",
+      "unit": ""
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Grace Hopper had one that worked in 1952. \"Nobody believed that,\" she said later. \"They told me computers could only do arithmetic.\" By today's meaning, it was a program that joins ready-made pieces.",
+     "ref": 98
+    },
+    {
+     "text": "John Backus, who proposed FORTRAN at IBM, did not like to write programs. So he made programs that did the work for him. \"Much of my work has come from being lazy,\" he said in 1979.",
+     "ref": 99
+    },
+    {
+     "text": "A compiler for a new language often has a helper that is soon thrown away: a small, simple compiler that only has to translate the better one.",
+     "ref": 100
+    }
+   ],
+   "links": {
+    "earlier": [
+     "assembly-language"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "valve-computer"
+    ],
+    "usedBy": [
+     "unix",
+     "webassembly",
+     "supercomputer",
+     "javascript",
+     "cobol"
+    ]
+   },
+   "places": [
+    {
+     "name": "University of Pennsylvania",
+     "lat": 39.95,
+     "lon": -75.19,
+     "why": "A plaque has honored the A-0 compiler of Grace Hopper here since 2024",
+     "year": 2024
+    }
+   ],
+   "look": "A page with words goes into a machine with gears. On the other side, a row of black and white blocks comes out: ones and zeros.",
+   "refs": [
+    98,
+    99,
+    100
+   ]
+  },
+  {
+   "id": "sim-card",
+   "name": "SIM card",
+   "group": "wireless",
+   "generation": 5,
+   "from": 1991,
+   "to": null,
+   "family": "phone",
+   "medium": "none",
+   "what": "The small card that tells the network who you are. Put it into another phone, and your number goes with it.",
+   "how": "The card is a tiny computer that keeps a number and a secret key. The network knows the same key. It sends a random number, and the card calculates an answer with the key. If the answer is right, the phone may call. The key itself never leaves the card.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Cards made in 2016",
+      "value": 5.4,
+      "unit": "billion"
+     },
+     {
+      "name": "Length of the secret key",
+      "value": 128,
+      "unit": "bit"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "A maker in Munich sold the first 300 cards in 1991 to a network in Finland, the first one of the new digital kind.",
+     "ref": 101
+    },
+    {
+     "text": "The first ones were as large as a bank card. The plastic shrank several times, but the gold contacts stayed almost the same.",
+     "ref": 101
+    },
+    {
+     "text": "Its successor is no card at all. An eSIM is built into the phone, and the network sends your data to it.",
+     "ref": 101
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "integrated-circuit"
+    ],
+    "usedBy": [
+     "cellular-2g",
+     "smartphone",
+     "internet-of-things"
+    ]
+   },
+   "places": [
+    {
+     "name": "Munich",
+     "lat": 48.14,
+     "lon": 11.58,
+     "why": "Giesecke+Devrient made the first SIM card in 1991"
+    }
+   ],
+   "look": "Four cards of one family, from the size of a bank card to a chip with hardly any plastic. The gold contacts are always the same.",
+   "refs": [
+    101,
+    102
+   ]
+  },
+  {
+   "id": "cobol",
+   "name": "COBOL",
+   "group": "software",
+   "generation": 3,
+   "from": 1960,
+   "to": null,
+   "family": "language",
+   "medium": "none",
+   "what": "A programming language for business that reads almost like English. It is from 1960, and banks still run on it.",
+   "how": "A line can say MOVE one thing TO another. So people who are not mathematicians can read what the program does with the money. A compiler for each make of computer translates the same text. This was the aim: before, each maker had its own language, and a new computer meant new programs.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Card payments with COBOL behind them, 2020",
+      "value": 95,
+      "unit": "percent"
+     },
+     {
+      "name": "Reserved words, more than",
+      "value": 300,
+      "unit": "words"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "In 1959, the work went so slowly that Howard Bromberg bought a gravestone for 15 dollars, had COBOL cut into it, and sent it to the head of the project. It is in the Computer History Museum today.",
+     "ref": 103
+    },
+    {
+     "text": "In December 1960, the same program ran on computers of two makers, with small changes. That was new, and it was the proof that the idea worked.",
+     "ref": 103
+    },
+    {
+     "text": "In 2020, many people lost their work in the pandemic. Several US states then looked for people who knew COBOL, because the old systems for unemployment benefits were written in it.",
+     "ref": 103
+    },
+    {
+     "text": "You often read that 200 billion lines of COBOL exist. The number is said to come from a study of 1997, but the study itself is hard to find.",
+     "ref": 103
+    },
+    {
+     "text": "It took much from FLOW-MATIC, the language of Grace Hopper. She was an adviser. Jean Sammet, one of the designers, did not agree that Hopper was the mother of COBOL.",
+     "ref": 103
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "compiler"
+    ],
+    "usedBy": [
+     "batch-processing",
+     "mainframe-today"
+    ]
+   },
+   "places": [
+    {
+     "name": "University of Pennsylvania",
+     "lat": 39.95,
+     "lon": -75.19,
+     "why": "On 8 April 1959, Mary K. Hawes called a meeting here that asked for one language for business",
+     "year": 1959
+    }
+   ],
+   "look": "The gravestone that an annoyed member sent in 1959. In front of it, the paper of a printer comes out and out.",
+   "refs": [
+    103
+   ]
+  },
+  {
+   "id": "assembly-language",
+   "name": "Assembly language",
+   "group": "software",
+   "generation": 2,
+   "from": 1947,
+   "to": null,
+   "family": "language",
+   "medium": "none",
+   "what": "Short words in the place of bare numbers. One line of the program is, as a rule, one step of the processor.",
+   "how": "Each step of a processor has a number. Assembly language gives each number a short name, such as ADD, and gives names to the places in the memory. A program, the assembler, turns the names back into numbers. Each kind of processor has its own names, so a program for one does not run on another.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Size of the first assembler, in the EDSAC of 1949",
+      "value": 31,
+      "unit": "words of memory"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Kathleen Booth began to work on it in London in 1947, for a computer that she also helped to build. She lived to be 100 years old.",
+     "ref": 105
+    },
+    {
+     "text": "The programs of the EDSAC in Cambridge were holes in a paper tape. The tapes hung on a line and waited for their turn. Some people could read them against the light.",
+     "ref": 106
+    },
+    {
+     "text": "The program that took people to the Moon was written in it. Most of it was woven into the memory as wires, so nobody could change it in flight.",
+     "ref": 107
+    },
+    {
+     "text": "Chris Sawyer wrote 99 percent of the program of RollerCoaster Tycoon in it. The game sold more than four million copies by July 2002.",
+     "ref": 108
+    },
+    {
+     "text": "It is not gone. Programs that pack and unpack video, such as rav1e and dav1d, still have parts in it to be fast.",
+     "ref": 104
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "compiler"
+    ],
+    "instead": [],
+    "madeOf": [
+     "valve-computer"
+    ],
+    "usedBy": [
+     "ibm-pc",
+     "home-computer"
+    ]
+   },
+   "places": [
+    {
+     "name": "Birkbeck College, London",
+     "lat": 51.52,
+     "lon": -0.13,
+     "why": "Kathleen Booth wrote the first assembly language for the computer ARC here"
+    },
+    {
+     "name": "Cambridge, England",
+     "lat": 52.2,
+     "lon": 0.12,
+     "why": "The first assembler ran on the EDSAC here in 1949",
+     "year": 1949
+    }
+   ],
+   "look": "A board with five lines. On the left is a word, and on the right is the row of ones and zeros that it stands for: one word, one row.",
+   "refs": [
+    104,
+    105,
+    106,
+    107,
+    108
    ]
   }
  ],
@@ -2680,6 +3183,118 @@
    "url": "https://en.wikipedia.org/wiki/Unidirectional_network",
    "year": null,
    "supports": "Developed by governmental organizations in the eighties and nineties; named after the diode; nuclear and railway systems; French working group of 2013 directed by ANSSI"
+  },
+  {
+   "title": "HTML",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/HTML",
+   "year": null,
+   "supports": "First public description in late 1991 with 18 elements; strongly influenced by the SGML format of CERN except for the link; living standard of WHATWG; CSS for the presentation"
+  },
+  {
+   "title": "JavaScript",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/JavaScript",
+   "year": null,
+   "supports": "Created in 1995 at Netscape; just-in-time compiled; LiveScript renamed in December 1995; used by 98.9% of websites in 2025; trademark of Oracle, letter of September 2024"
+  },
+  {
+   "title": "Brendan Eich",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Brendan_Eich",
+   "year": null,
+   "supports": "First version in ten days for the Navigator 2.0 beta; called Mocha at first"
+  },
+  {
+   "title": "JPEG",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/JPEG",
+   "year": null,
+   "supports": "Standard of 1992; typically 10:1; blocks of 8 x 8; several billion images a day as of 2015; loss at each new compression; Forgent patent claim of 2002"
+  },
+  {
+   "title": "Lenna",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lenna",
+   "year": null,
+   "supports": "Test picture since 1973, cropped from Playboy of November 1972; discouraged or banned by journals; quote of Lena Forsén"
+  },
+  {
+   "title": "Grace Hopper",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Grace_Hopper",
+   "year": null,
+   "supports": "Operational link-loader in 1952, then called a compiler; quotes; plaque of the IEEE in 2024 at the University of Pennsylvania"
+  },
+  {
+   "title": "Fortran",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fortran",
+   "year": null,
+   "supports": "First compiler delivered in April 1957; John Backus; quote of 1979"
+  },
+  {
+   "title": "Compiler",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Compiler",
+   "year": null,
+   "supports": "Phases of a compiler; bootstrap compiler; FORTRAN as one of the first high-level languages and first optimizing compiler"
+  },
+  {
+   "title": "SIM card",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/SIM_card",
+   "year": null,
+   "supports": "First card in 1991 by Giesecke+Devrient, 300 for Radiolinja; IMSI and 128-bit key; first cards of credit card size; 5.4 billion made in 2016; eSIM"
+  },
+  {
+   "title": "Smart card",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Smart_card",
+   "year": null,
+   "supports": "Card with a built-in chip and metal contacts"
+  },
+  {
+   "title": "COBOL",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/COBOL",
+   "year": null,
+   "supports": "Design from 1959 by CODASYL; first program on 17 August 1960; same program on RCA and Univac computers in December 1960; gravestone; 95% of card swipes as of 2020; shortage of programmers in the pandemic; note about the Gartner number"
+  },
+  {
+   "title": "Assembly language",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Assembly_language",
+   "year": null,
+   "supports": "One statement per machine instruction; first in Coding for A.R.C. of 1947; MS-DOS and Lotus 1-2-3 written in it; home computers; still used in dav1d and rav1e"
+  },
+  {
+   "title": "Kathleen Booth",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kathleen_Booth",
+   "year": null,
+   "supports": "1922 to 2022; co-wrote the first assembly language; helped design and build the ARC"
+  },
+  {
+   "title": "EDSAC",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/EDSAC",
+   "year": null,
+   "supports": "Initial orders of May 1949: first assembler, 31 words; paper tapes on a line"
+  },
+  {
+   "title": "Apollo Guidance Computer",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Apollo_Guidance_Computer",
+   "year": null,
+   "supports": "Software in AGC assembly language, stored in rope memory"
+  },
+  {
+   "title": "RollerCoaster Tycoon (video game)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/RollerCoaster_Tycoon_(video_game)",
+   "year": null,
+   "supports": "99% of the code in x86 assembly language by Chris Sawyer"
   }
  ]
 }
