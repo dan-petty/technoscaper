@@ -13,13 +13,13 @@ export async function page(app, id, first = '') {
   const pick = el('select', null, { id: 'floor', onchange: () => open({ scene: 'links', arg: pick.value === 'fates' ? 'life' : `life-${pick.value}`, swap: true }) }); pick.append(...Object.entries(VIEWS).map(([v, t]) => new Option(t, v, v === view, v === view))); side.append(tag('floor', 'Show'), pick);
   return { title: `${file.title}: ${VIEWS[view].toLowerCase()}`, credits: credits(file.refs), callouts: () => [], radius: 24, ...{ fates, open: places, built }[view](app, file, index) };
 }
-const section = (title, ...nodes) => { const s = el('section', null, { className: 'trend' }); s.append(el('h3', title, { ariaLevel: 2 }), ...nodes); return s; };
+export const section = (title, ...nodes) => { const s = el('section', null, { className: 'trend' }); s.append(el('h3', title, { ariaLevel: 2 }), ...nodes); return s; };
 /** A list beside the drawing: one row for each thing that lights up. more: sections above the list. */
-function beside({ eng, calls, side }, items, more, changed = () => {}) { const panel = el('div', null, { id: 'part-panel', className: 'parts' }), li = rowsOf({ eng, calls, panel, changed: () => {}, lit: changed }, items.map((r, i) => ({ n: i + 1, ...r }))); panel.append(...more, ...li.rows); side.append(panel); return li; }
+export function beside({ eng, calls, side }, items, more, changed = () => {}) { const panel = el('div', null, { id: 'part-panel', className: 'parts' }), li = rowsOf({ eng, calls, panel, changed: () => {}, lit: changed }, items.map((r, i) => ({ n: i + 1, ...r }))); panel.append(...more, ...li.rows); side.append(panel); return li; }
 /** Many small houses, or the empty plots of the ones that are gone. */
 const houses = (kit, at, hint) => kit.many(kit.extrude([[-.2, 0], [.2, 0], [.2, .24], [0, .42], [-.2, .24]], .42, {}), at, { ...hint, eachId: false }), gaps = (kit, at) => kit.many(kit.box(.4, .02, .42, {}), at, { tone: .5, cast: false, eachId: false });
 /** Words that lie on the floor. on: they lie on a slab, not on the background. */
-const floor = (T, x, z, text, w, big, on, h = big * 1.4) => ({ text, bare: !on, align: 'start', at: () => new T.Vector3(x, .01, z), right: new T.Vector3(1, 0, 0), down: new T.Vector3(0, 0, 1), w, h, big });
+export const floor = (T, x, z, text, w, big, on, h = big * 1.4) => ({ text, bare: !on, align: 'start', at: () => new T.Vector3(x, .01, z), right: new T.Vector3(1, 0, 0), down: new T.Vector3(0, 0, 1), w, h, big });
 
 function fates(app, file) {
   const { kit, eng } = app, { T, box, at, group } = kit, root = new T.Group(), F = file.fates, of = hundred(F.items.map(f => f.n)), G = .62, SLAB = 5.4, phone = eng.w <= 620, V = (x, y, z) => new T.Vector3(x, y, z), nodes = [], signs = [], boxes = [], { line } = tools(app, new Map(), file);
