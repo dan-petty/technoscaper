@@ -96,7 +96,7 @@ These records quote single facts, each with a link to its source. No text or tab
 - Companies: 2094 references, in `data/companies/`.
 - Backbones over land: 228 references, in `data/backbones.json`. The lines join the cities that the operators name; no map picture is copied.
 - Network cables, wireless protocols, the radio spectrum, fixes against noise, raw materials, open source projects and displays: 363 references, in `data/signals/`.
-- Famous failures: 35 references, in `data/failures.json`.
+- Famous failures: 51 references, in `data/failures.json`.
 - Famous security events: 39 references, in `data/security.json`.
 - Who follows you: 27 references, in `data/privacy.json`.
 - When states use the network: 28 references, in `data/states.json`.
