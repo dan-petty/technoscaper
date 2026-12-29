@@ -1,12 +1,8 @@
 // How a chip is made: 14 stations on three grounds. The first ground makes the wafer. The second one is a loop: all its stations show the same small piece of the wafer, much enlarged and cut open. The third one makes the chips.
-import { tools, list, frame } from './protocols.js';
-import { rowsOf } from '../core/rows.js';
-import { library } from '../core/tech.js';
-import { go } from '../core/doors.js';
-import { el, credits } from '../core/notes.js';
+import { steps } from './steps.js';
 /** Where each station stands: [x, z]. The way goes right, round the loop to the left and back, and then left. */
 export const SPOTS = { quartz: [-5.1, -6.8], pure: [-2.2, -6.8], crystal: [.7, -6.8], wafer: [3.6, -6.8], film: [3.6, -2.2], resist: [0, -2.2], light: [-3.6, -2.2], etch: [-3.6, 2.4], implant: [0, 2.4], polish: [3.6, 2.4], test: [3.6, 7], dice: [.7, 7], package: [-2.2, 7], done: [-5.1, 7] };
-const FOOT = .72, NAME = .82, t = (tone, accent) => (accent ? { tone, accent } : { tone }), H = Math.PI / 2, times = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+const t = (tone, accent) => (accent ? { tone, accent } : { tone }), H = Math.PI / 2, times = (n, f) => Array.from({ length: n }, (_, i) => f(i));
 
 function stations(kit) {
   const { group, at, box, cyl, ball, bar, many, turn, tube, washer, extrude, KIND } = kit, sig = { kind: KIND.signal, tone: .6 }, glass = tone => ({ kind: KIND.glass, tone }), rock = (r, x, y, z, tone, a) => at(turn(ball(r, t(tone, a), 6), x * 3, z * 5, y * 4), x, y, z);
@@ -32,24 +28,10 @@ function stations(kit) {
   };
 }
 
-export async function page(app, id, first) {
-  const [file, lib] = await Promise.all([app.data('signals/chip'), library(app.data).catch(() => new Map())]), { kit, eng, calls, side, setArg } = app, { T, group, at, box, extrude, KIND } = kit, V = (x, y, z) => new T.Vector3(x, y, z), root = new T.Group(), { line, door, about } = tools(app, lib, file), items = file.items, phone = eng.w <= 620, make = stations(kit), order = items.map(d => d.id);
-  // Three grounds, and an arrow between each station and the next one. In the loop, one more arrow goes back to the start.
-  for (const [w, d, x, z, tone] of [[11.9, 3.1, -1, -6.5, .9], [10.4, 7.9, -.4, .4, .8], [11.9, 3.1, -1, 7.3, .9]]) root.add(at(box(w, .1, d, { tone, cast: false }), x, -.1, z));
-  const arrow = ([ax, az], [bx, bz], hint) => { const l = Math.hypot(bx - ax, bz - az), g = extrude([[0, -.07], [l - .3, -.07], [l - .3, -.2], [l, 0], [l - .3, .2], [l - .3, .07], [0, .07]], .025, hint); g.userData.cast = false; return at(kit.turn(at(kit.turn(g, -H, 0, 0), 0, .015, 0), 0, -Math.atan2(bz - az, bx - ax), 0), ax, 0, az); };
-  const way = (a, b, hint) => { const [p, q] = [SPOTS[a], SPOTS[b]], flat = p[1] === q[1], s = flat ? Math.sign(q[0] - p[0]) : Math.sign(q[1] - p[1]); return flat ? arrow([p[0] + s * .92, p[1]], [q[0] - s * .85, q[1]], hint) : s > 0 ? arrow([p[0], p[1] + NAME + .62], [q[0], q[1] - 1.4], hint) : arrow([p[0], p[1] - 1.2], [q[0], q[1] + NAME + .6], hint); };
-  const loop = items.filter(d => d.kind === 'layers').map(d => d.id), lit = { kind: KIND.signal, tone: .6 }; order.slice(1).forEach((b, i) => root.add(way(order[i], b, loop.includes(b) && loop.includes(order[i]) ? lit : { tone: .35 }))); root.add(way(loop.at(-1), loop[0], lit));
-  const node = new Map(items.map((d, i) => { const [x, z] = SPOTS[d.id], g = at(kit.pack(group(kit.slab(2 * FOOT, .05, 2 * FOOT * .86, .08, { tone: .97 }), make[d.id]())), x, 0, z); g.userData = { era: 6, part: { n: i + 1, name: d.name, note: d.what }, enter: d.part ? go(d.part[0]) : d.tech ? { scene: 'tech', arg: d.tech } : undefined }; root.add(g); return [d, g]; }));
-  const panel = el('div', null, { id: 'part-panel', className: 'parts' }), li = rowsOf({ eng, calls, panel, changed: n => setArg(n == null ? 'chip' : `chip-${items[n - 1].id}`) }, items.map((d, i) => ({ n: i + 1, name: d.name, nodes: () => [node.get(d)], body: [line('p', d.what, d.ref), ...(d.facts.length ? [list('facts', ...d.facts.map(f => line('li', [f.name, f.text], f.ref)))] : []), list('quirks', line('li', d.more.text, d.more.ref)), ...(d.part ? [door(d.part[1], go(d.part[0]).scene, go(d.part[0]).arg)] : []), ...about(d.tech), ...(d === items.at(-1) ? [] : [next(i + 1)])] })));
-  function next(i) { return el('button', `Next step: ${items[i].name}`, { type: 'button', className: 'line', onclick: () => { li.rows[i].open = true; } }); }
-  const head = text => { const s = el('section', null, { className: 'trend' }); s.append(el('h3', text, { ariaLevel: 2 })); return s; }; panel.append(...file.kinds.flatMap(k => { const h = head(k.name); if (k.id === 'layers') h.append(el('p', 'The six stations of the loop show the same small piece of the wafer, much enlarged and cut open. Not each round needs all six.')); return [h, ...li.rows.filter((_, i) => items[i].kind === k.id)]; }));
-  const air = head('Clean air'); air.append(line('p', file.air.text, file.air.ref), door('Raw materials of technology', 'links', 'materials')); panel.append(air); side.append(panel); const one = items.findIndex(d => d.id === first); if (one >= 0) li.rows[one].open = true;
-  const right = V(1, 0, 0), down = V(0, 0, 1), sight = frame(kit, [new T.Box3(V(-6.95, -.1, -8.05), V(5, 1.2, 8.85)), new T.Box3(V(5, -.1, -6), V(phone ? 5 : 7.4, .1, 7))], [.3, .3, .3]);
-  return {
-    root, title: file.title, caption: `${items.length} steps from a piece of rock to a finished chip. The loop in the middle builds the chip, one layer after another.`, radius: 24, ...sight, ...li.ways, credits: credits(file.refs),
-    callouts: () => [],
-    signs: () => [...items.map((d, i) => { const [x, z] = SPOTS[d.id]; return { text: phone ? String(i + 1) : `${i + 1} ${d.name}`, at: () => V(x, .01, z + NAME - .1), right, down, w: 2.7, h: phone ? .62 : .5, big: phone ? .6 : .4 }; }),
-      { text: 'One round for each layer', at: () => V(0, .01, -.55), right, down, w: 5.4, h: .6, big: phone ? .5 : .46 },
-      ...(phone ? [] : file.kinds.map((k, i) => ({ text: k.name, bare: true, align: 'start', at: () => V(5.25, -.09, [-6.9, -.1, 6.9][i]), right, down, w: 2.3, h: 1, big: .46 })))],
-  };
-}
+export const page = (app, id, first) => steps(app, first, {
+  arg: 'chip', file: 'signals/chip', spots: SPOTS, stations, loop: 'layers', grounds: [[11.9, 3.1, -1, -6.5, .9], [10.4, 7.9, -.4, .4, .8], [11.9, 3.1, -1, 7.3, .9]], box: [[-6.95, -.1, -8.05], [5, 1.2, 8.85]], kinds: { x: 5.25, z: [-6.9, -.1, 6.9] },
+  caption: n => `${n} steps from a piece of rock to a finished chip. The loop in the middle builds the chip, one layer after another.`,
+  intro: { layers: 'The six stations of the loop show the same small piece of the wafer, much enlarged and cut open. Not each round needs all six.' },
+  notes: file => [{ name: 'Clean air', ...file.air, door: ['Raw materials of technology', 'links', 'materials'] }],
+  signs: (phone, V) => [{ text: 'One round for each layer', at: () => V(0, .01, -.55), w: 5.4, h: .6, big: phone ? .5 : .46 }],
+});

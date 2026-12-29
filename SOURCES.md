@@ -97,7 +97,7 @@ These records quote single facts, each with a link to its source. No text or tab
 - The life of a tech company: 11 references, in `data/life.json`. Famous acquisitions: 33 references, in `data/deals.json`. Who made the money: 48 references, in `data/money.json`. Who pays for open source: 25 references, in `data/funding.json`. Is this a scam: 30 references, in `data/scams.json`. Games and 3D graphics: 33 references, in `data/games.json`. Medicine and science tools: 36 references, in `data/science.json`. Transport, cities and factories: 48 references, in `data/works.json`. Protest online: 51 references, in `data/protest.json`. Software as a service: 40 references, in `data/saas.json`. The web and its files: 36 references, in `data/web.json`; the browser shares since 2009 are from StatCounter Global Stats, CC BY-SA 3.0. How a standard is made: 37 references, in `data/standards.json`.
 - Companies: 2243 references, in `data/companies/`.
 - Backbones over land: 228 references, in `data/backbones.json`. The lines join the cities that the operators name; no map picture is copied.
-- Network cables, wireless protocols, the radio spectrum, fixes against noise, raw materials, open source projects and displays: 363 references, in `data/signals/`.
+- Network cables, wireless protocols, the radio spectrum, fixes against noise, raw materials, open source projects and displays: 379 references, in `data/signals/`.
 - Famous failures: 76 references, in `data/failures.json`.
 - Famous security events: 39 references, in `data/security.json`.
 - Who follows you: 27 references, in `data/privacy.json`.
