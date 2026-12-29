@@ -36,7 +36,7 @@ These records quote single facts, each with a link to its source. No text or tab
 - Generations of a technology: ${read('generations.json').refs.length} references, in \`data/generations.json\`.
 - Companies: ${firms} references, in \`data/companies/\`.
 - Backbones over land: ${lines} references, in \`data/backbones.json\`. The lines join the cities that the operators name; no map picture is copied.
-- Network cables, wireless protocols, the radio spectrum and fixes against noise: ${waves} references, in \`data/signals/\`.
+- Network cables, wireless protocols, the radio spectrum, fixes against noise, raw materials and open source projects: ${waves} references, in \`data/signals/\`.
 - Famous failures: ${read('failures.json').refs.length} references, in \`data/failures.json\`.
 - Famous security events: ${read('security.json').refs.length} references, in \`data/security.json\`.
 - Who follows you: ${read('privacy.json').refs.length} references, in \`data/privacy.json\`.

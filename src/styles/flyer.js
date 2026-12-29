@@ -6,7 +6,7 @@ import { COOL_TO_RED } from '../core/heat.js';
 export default {
   id: 'flyer', name: 'Flat', scheme: 'light', note: 'Flat colours in clear steps and hard edges, from techno record sleeves and club flyers of the mid 1990s',
   ownEdges: true,
-  css: { 'letters-deep': '#fff', 'name-width': 9.1, paper: '#e6ddd8', ink: '#0c0b1c', soft: '#4f433e', signal: '#1b1f9e', bad: '#ff5000', font: 'Archivo, system-ui, sans-serif', label: 'Archivo, system-ui, sans-serif', 'label-size': '14px', display: 'Michroma, Archivo, sans-serif', 'head-weight': 400 },
+  css: { 'letters-lit-edge': '#fff' /* a lit thing has stripes */, 'letters-deep': '#fff', 'name-width': 9.1, paper: '#e6ddd8', ink: '#0c0b1c', soft: '#4f433e', signal: '#1b1f9e', bad: '#ff5000', font: 'Archivo, system-ui, sans-serif', label: 'Archivo, system-ui, sans-serif', 'label-size': '14px', display: 'Michroma, Archivo, sans-serif', 'head-weight': 400 },
   // aoRadius sets the length of the drop shadow here: it is a world size that fits each scene.
   ss: 2, ao: 0, aoRadius: .013, glow: 0, edge: { sil: 1.6, part: 1.5, crease: 1.5, creaseCos: .82, jump: 6 }, light: [-.45, .8, .35],
   roles: {

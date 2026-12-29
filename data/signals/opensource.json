@@ -1,0 +1,1318 @@
+{
+ "id": "opensource",
+ "title": "Open source that runs it all",
+ "asOf": "2026-12-29",
+ "kinds": [
+  {
+   "id": "show",
+   "name": "See, make, think"
+  },
+  {
+   "id": "ops",
+   "name": "Run many machines"
+  },
+  {
+   "id": "data",
+   "name": "Keep data"
+  },
+  {
+   "id": "net",
+   "name": "Connect, protect"
+  },
+  {
+   "id": "build",
+   "name": "Build programs"
+  },
+  {
+   "id": "os",
+   "name": "Run the machine"
+  }
+ ],
+ "items": [
+  {
+   "id": "blender",
+   "kind": "show",
+   "since": 1994,
+   "name": "Blender",
+   "by": "Ton Roosendaal",
+   "license": "GPL",
+   "what": "Makes 3D models, animations and films, and edits video.",
+   "ref": 0,
+   "used": {
+    "text": "animated films, visual effects, 3D-printed models and video games",
+    "ref": 0
+   },
+   "more": {
+    "text": "In 2002, its users collected 100,000 euros to make the code open. In 2025, the film Flow won an Oscar. It was made entirely in Blender.",
+    "ref": 0
+   },
+   "tech": "3d-printing",
+   "on": [
+    "python",
+    "ffmpeg"
+   ]
+  },
+  {
+   "id": "ffmpeg",
+   "kind": "show",
+   "since": 2000,
+   "name": "FFmpeg",
+   "by": "Fabrice Bellard",
+   "license": "LGPL, parts GPL",
+   "what": "Reads, changes and writes almost any video or sound file.",
+   "ref": 1,
+   "used": {
+    "text": "YouTube, the VLC player and Blender",
+    "ref": 1
+   },
+   "more": {
+    "text": "It is also on Mars: the rover Perseverance uses it to make its pictures and videos smaller before they go to Earth.",
+    "ref": 1
+   },
+   "tech": "video-compression"
+  },
+  {
+   "id": "numpy",
+   "kind": "show",
+   "since": 2006,
+   "name": "NumPy",
+   "by": "Travis Oliphant",
+   "license": "BSD",
+   "what": "Calculates with large tables of numbers. Python alone was not made for that.",
+   "ref": 2,
+   "used": {
+    "text": "science and machine learning with Python",
+    "ref": 2
+   },
+   "more": {
+    "text": "It joined two rival packages, Numeric and Numarray, into one.",
+    "ref": 2
+   },
+   "tech": "neural-network",
+   "on": [
+    "python"
+   ]
+  },
+  {
+   "id": "ros",
+   "kind": "show",
+   "since": 2007,
+   "name": "ROS",
+   "by": "Willow Garage and Stanford",
+   "license": "Apache 2.0",
+   "what": "Carries messages between the parts of a robot, such as its sensors and motors. It is not an operating system, in spite of its name.",
+   "ref": 3,
+   "used": {
+    "text": "robots in research and industry",
+    "ref": 3
+   },
+   "more": {
+    "text": "In 2014, NASA announced the first robot in space that runs it: Robonaut 2 on the International Space Station.",
+    "ref": 3
+   },
+   "tech": "humanoid-robot",
+   "part": [
+    "assembly:robotarm",
+    "Industrial robot"
+   ]
+  },
+  {
+   "id": "chromium",
+   "kind": "show",
+   "since": 2008,
+   "name": "Chromium",
+   "by": "Google",
+   "license": "BSD and others",
+   "what": "Loads web pages, draws them and runs their programs.",
+   "ref": 4,
+   "used": {
+    "text": "Google Chrome, Microsoft Edge, Samsung Browser and Opera",
+    "ref": 4
+   },
+   "more": {
+    "text": "Its first engine came from WebKit of Apple. In 2013, Google made its own version, Blink.",
+    "ref": 4
+   },
+   "tech": "world-wide-web",
+   "on": [
+    "ffmpeg"
+   ]
+  },
+  {
+   "id": "pytorch",
+   "kind": "show",
+   "since": 2016,
+   "name": "PyTorch",
+   "by": "Meta",
+   "license": "BSD",
+   "what": "Builds and trains neural networks, and moves the work to graphics processors.",
+   "ref": 5,
+   "used": {
+    "text": "ChatGPT and Tesla Autopilot, among others",
+    "ref": 5
+   },
+   "more": {
+    "text": "It started at one company. Now the Linux Foundation supports it.",
+    "ref": 5
+   },
+   "tech": "neural-network",
+   "part": [
+    "assembly:accelerator",
+    "AI accelerator"
+   ],
+   "on": [
+    "python"
+   ]
+  },
+  {
+   "id": "llamacpp",
+   "kind": "show",
+   "since": 2023,
+   "name": "llama.cpp",
+   "by": "Georgi Gerganov",
+   "license": "MIT",
+   "what": "Runs large language models on a normal computer.",
+   "ref": 6,
+   "used": {
+    "text": "Ollama, LM Studio and almost all other tools for local models",
+    "ref": 6
+   },
+   "more": {
+    "text": "It began as plain C and C++ code that needs no other library. A goal was to run well without a graphics processor.",
+    "ref": 6
+   },
+   "tech": "large-language-model"
+  },
+  {
+   "id": "qemu",
+   "kind": "ops",
+   "since": 2003,
+   "name": "QEMU",
+   "by": "Fabrice Bellard",
+   "license": "GPL 2.0",
+   "what": "Imitates a whole computer in software, also one with a different processor.",
+   "ref": 7,
+   "used": {
+    "text": "virtual machines, together with KVM",
+    "ref": 7
+   },
+   "more": {
+    "text": "Its author also started FFmpeg.",
+    "ref": 7
+   },
+   "tech": "virtual-machine",
+   "on": [
+    "kvm"
+   ]
+  },
+  {
+   "id": "ceph",
+   "kind": "ops",
+   "since": 2006,
+   "name": "Ceph",
+   "by": "Sage Weil",
+   "license": "LGPL 2.1",
+   "what": "Joins the disks of many servers into one storage. No single server can stop it.",
+   "ref": 8,
+   "used": {
+    "text": "the research center CERN and the cloud companies OVH and DigitalOcean",
+    "ref": 8
+   },
+   "more": {
+    "text": "It began as the doctoral thesis of its author.",
+    "ref": 8
+   },
+   "tech": "object-storage",
+   "part": [
+    "assembly:harddisk",
+    "Hard disk"
+   ]
+  },
+  {
+   "id": "kvm",
+   "kind": "ops",
+   "since": 2007,
+   "name": "KVM",
+   "by": "Qumranet",
+   "license": "GPL or LGPL",
+   "what": "Turns Linux into a host for virtual machines, with help from the processor.",
+   "ref": 9,
+   "used": {
+    "text": "QEMU, Firecracker and Proxmox",
+    "ref": 9
+   },
+   "more": {
+    "text": "It has been a part of the Linux kernel since version 2.6.20. Red Hat bought its maker in 2008.",
+    "ref": 9
+   },
+   "tech": "virtual-machine",
+   "on": [
+    "linux"
+   ]
+  },
+  {
+   "id": "openstack",
+   "kind": "ops",
+   "since": 2010,
+   "name": "OpenStack",
+   "by": "Rackspace and NASA",
+   "license": "Apache 2.0",
+   "what": "Makes a cloud out of your own data center: servers, storage and networks on request.",
+   "ref": 10,
+   "used": {
+    "text": "the cloud of CERN, with more than 300,000 processor cores for the Large Hadron Collider",
+    "ref": 10
+   },
+   "more": {
+    "text": "A part of the first code came from Nebula, a cloud of NASA.",
+    "ref": 10
+   },
+   "tech": "public-cloud",
+   "on": [
+    "python"
+   ]
+  },
+  {
+   "id": "jenkins",
+   "kind": "ops",
+   "since": 2011,
+   "name": "Jenkins",
+   "by": "Kohsuke Kawaguchi",
+   "license": "MIT",
+   "what": "Builds and tests a program after each change, and brings it to the servers.",
+   "ref": 11,
+   "used": {
+    "text": "software teams, with plugins for many tools",
+    "ref": 11
+   },
+   "more": {
+    "text": "Its first name was Hudson. After a dispute with Oracle about the name, the project continued as Jenkins.",
+    "ref": 11
+   },
+   "tech": "continuous-delivery"
+  },
+  {
+   "id": "prometheus",
+   "kind": "ops",
+   "since": 2012,
+   "name": "Prometheus",
+   "by": "SoundCloud",
+   "license": "Apache 2.0",
+   "what": "Asks each program for its numbers, stores them by time and raises alerts.",
+   "ref": 12,
+   "used": {
+    "text": "monitoring, often with Grafana for the charts",
+    "ref": 12
+   },
+   "more": {
+    "text": "The music site SoundCloud made it, because its older tools could not follow so many containers.",
+    "ref": 12
+   },
+   "tech": "opentelemetry"
+  },
+  {
+   "id": "docker",
+   "kind": "ops",
+   "since": 2013,
+   "name": "Docker",
+   "by": "Solomon Hykes",
+   "license": "Apache 2.0 for the engine",
+   "what": "Packs a program with all its files, so that it runs the same way on each computer.",
+   "ref": 13,
+   "used": {
+    "text": "development and servers, on containerd and runc",
+    "ref": 13
+   },
+   "more": {
+    "text": "It started inside dotCloud, a company that rented out places for programs.",
+    "ref": 13
+   },
+   "tech": "containers",
+   "on": [
+    "linux"
+   ]
+  },
+  {
+   "id": "kubernetes",
+   "kind": "ops",
+   "since": 2014,
+   "name": "Kubernetes",
+   "by": "Google",
+   "license": "Apache 2.0",
+   "what": "Places containers on many servers, starts lost ones again and adds more when needed.",
+   "ref": 14,
+   "used": {
+    "text": "clouds and data centers",
+    "ref": 14
+   },
+   "more": {
+    "text": "The wheel in its sign has seven spokes, after Seven of Nine from Star Trek. The model was Borg, a system inside Google.",
+    "ref": 14
+   },
+   "tech": "kubernetes"
+  },
+  {
+   "id": "opentofu",
+   "kind": "ops",
+   "since": 2023,
+   "name": "OpenTofu",
+   "by": "former users of Terraform",
+   "license": "MPL 2.0",
+   "what": "Reads a text that describes servers and networks, and builds them.",
+   "ref": 15,
+   "used": {
+    "text": "the same work as Terraform",
+    "ref": 15
+   },
+   "more": {
+    "text": "It exists because HashiCorp changed the license of Terraform in August 2023. Others then continued from the open version.",
+    "ref": 15
+   },
+   "tech": "infrastructure-as-code"
+  },
+  {
+   "id": "mysql",
+   "kind": "data",
+   "since": 1995,
+   "name": "MySQL",
+   "by": "MySQL AB",
+   "license": "GPL 2.0 or paid",
+   "what": "Keeps data in tables that refer to each other.",
+   "ref": 16,
+   "used": {
+    "text": "WordPress, Facebook and YouTube",
+    "ref": 16
+   },
+   "more": {
+    "text": "My is the name of the daughter of a founder. When Oracle got MySQL, he started MariaDB from its code.",
+    "ref": 16
+   },
+   "tech": "lamp-stack"
+  },
+  {
+   "id": "zlib",
+   "kind": "data",
+   "since": 1995,
+   "name": "zlib",
+   "by": "Jean-loup Gailly and Mark Adler",
+   "license": "zlib License",
+   "what": "Makes data smaller without losing any of it.",
+   "ref": 17,
+   "used": {
+    "text": "Linux, macOS, iOS, PNG pictures and game consoles",
+    "ref": 17
+   },
+   "more": {
+    "text": "Thousands of programs depend on this library, directly or through another program.",
+    "ref": 17
+   }
+  },
+  {
+   "id": "postgresql",
+   "kind": "data",
+   "since": 1996,
+   "name": "PostgreSQL",
+   "by": "University of California, Berkeley",
+   "license": "PostgreSQL License",
+   "what": "Keeps data in tables, and can learn new types of data.",
+   "ref": 18,
+   "used": {
+    "text": "anything from one computer to a data warehouse",
+    "ref": 18
+   },
+   "more": {
+    "text": "The name says that it came after Ingres, an older database of the same university.",
+    "ref": 18
+   },
+   "tech": "relational-database"
+  },
+  {
+   "id": "sqlite",
+   "kind": "data",
+   "since": 2000,
+   "name": "SQLite",
+   "by": "D. Richard Hipp",
+   "license": "Public domain",
+   "what": "A whole database in one library, inside the program that uses it. It needs no server.",
+   "ref": 19,
+   "used": {
+    "text": "every Android phone, every iPhone, every Mac, and Firefox, Chrome and Safari",
+    "ref": 20
+   },
+   "more": {
+    "text": "It was made for a contract with the US Navy, for the damage control of destroyers.",
+    "ref": 19
+   },
+   "tech": "relational-database",
+   "part": [
+    "assembly:phone",
+    "Smartphone"
+   ]
+  },
+  {
+   "id": "hadoop",
+   "kind": "data",
+   "since": 2006,
+   "name": "Hadoop",
+   "by": "Doug Cutting and Mike Cafarella",
+   "license": "Apache 2.0",
+   "what": "Splits very large data over many cheap computers, and sends the work to the data.",
+   "ref": 21,
+   "used": {
+    "text": "Yahoo, for its web search",
+    "ref": 21
+   },
+   "more": {
+    "text": "It has the name of a toy elephant. The toy belonged to the son of an author.",
+    "ref": 21
+   },
+   "tech": "data-warehouse"
+  },
+  {
+   "id": "elasticsearch",
+   "kind": "data",
+   "since": 2010,
+   "name": "Elasticsearch",
+   "by": "Shay Banon",
+   "license": "AGPL, or two that are not open",
+   "what": "Searches through large amounts of text and logs.",
+   "ref": 22,
+   "used": {
+    "text": "search on websites and in companies",
+    "ref": 22
+   },
+   "more": {
+    "text": "In 2021, it left its open license. Amazon then made OpenSearch from the last open version. In 2024, an open license came back.",
+    "ref": 22
+   }
+  },
+  {
+   "id": "kafka",
+   "kind": "data",
+   "since": 2011,
+   "name": "Kafka",
+   "by": "LinkedIn",
+   "license": "Apache 2.0",
+   "what": "Keeps a long list of events, and lets many programs read it at their own speed.",
+   "ref": 23,
+   "used": {
+    "text": "live data between the systems of a company",
+    "ref": 23
+   },
+   "more": {
+    "text": "It has the name of the writer Franz Kafka, because the system is made for writing.",
+    "ref": 23
+   },
+   "tech": "event-log"
+  },
+  {
+   "id": "valkey",
+   "kind": "data",
+   "since": 2024,
+   "name": "Valkey",
+   "by": "users and makers of Redis",
+   "license": "BSD",
+   "what": "Keeps data in memory, for answers without a wait.",
+   "ref": 24,
+   "used": {
+    "text": "Amazon, Google Cloud and Oracle, which support it",
+    "ref": 24
+   },
+   "more": {
+    "text": "Redis changed its license in March 2024. Amazon, Google, Tencent and others then continued the open code under this name.",
+    "ref": 24
+   },
+   "tech": "memory-cache"
+  },
+  {
+   "id": "bind",
+   "kind": "net",
+   "since": 1986,
+   "name": "BIND",
+   "by": "four students in Berkeley",
+   "license": "MPL 2.0",
+   "what": "Answers the question which address belongs to a name on the internet.",
+   "ref": 25,
+   "used": {
+    "text": "name servers on Unix and Linux",
+    "ref": 25
+   },
+   "more": {
+    "text": "The four students wrote it with money from DARPA. The B in its name stands for Berkeley.",
+    "ref": 25
+   },
+   "tech": "dns"
+  },
+  {
+   "id": "apache",
+   "kind": "net",
+   "since": 1995,
+   "name": "Apache HTTP Server",
+   "by": "Robert McCool and others",
+   "license": "Apache 2.0",
+   "what": "Sends web pages to browsers.",
+   "ref": 26,
+   "used": {
+    "text": "more than a fifth of all websites in April 2026",
+    "ref": 26
+   },
+   "more": {
+    "text": "In 2009, it was the first web server with more than 100 million websites. Its name is also a pun: a patchy server.",
+    "ref": 26
+   },
+   "tech": "lamp-stack",
+   "on": [
+    "zlib"
+   ]
+  },
+  {
+   "id": "curl",
+   "kind": "net",
+   "since": 1996,
+   "name": "curl",
+   "by": "Daniel Stenberg",
+   "license": "curl License",
+   "what": "Gets and sends data over the network, by almost any protocol.",
+   "ref": 27,
+   "used": {
+    "text": "cars, televisions, routers, printers and phones: more than twenty billion copies, says the project",
+    "ref": 28
+   },
+   "more": {
+    "text": "Its first names were httpget and urlget. Its author still leads the project.",
+    "ref": 27
+   },
+   "tech": "internet-of-things",
+   "on": [
+    "zlib"
+   ]
+  },
+  {
+   "id": "openssl",
+   "kind": "net",
+   "since": 1998,
+   "name": "OpenSSL",
+   "by": "followers of SSLeay",
+   "license": "Apache 2.0",
+   "what": "Encrypts connections, and checks who is at the other end.",
+   "ref": 29,
+   "used": {
+    "text": "most websites with HTTPS",
+    "ref": 29
+   },
+   "more": {
+    "text": "In 2014, the fault Heartbleed was open on about half a million secure web servers.",
+    "ref": 29
+   },
+   "tech": "tls"
+  },
+  {
+   "id": "wireshark",
+   "kind": "net",
+   "since": 1998,
+   "name": "Wireshark",
+   "by": "Gerald Combs",
+   "license": "GPL 2.0",
+   "what": "Records the packets on a network and shows each field in words.",
+   "ref": 30,
+   "used": {
+    "text": "search for faults, development and teaching",
+    "ref": 30
+   },
+   "more": {
+    "text": "Similar products cost about 1500 dollars, so its author wrote his own. It was first called Ethereal.",
+    "ref": 30
+   },
+   "tech": "ethernet"
+  },
+  {
+   "id": "openssh",
+   "kind": "net",
+   "since": 1999,
+   "name": "OpenSSH",
+   "by": "the OpenBSD project",
+   "license": "BSD",
+   "what": "Opens a safe command line on a far computer.",
+   "ref": 31,
+   "used": {
+    "text": "Windows, macOS and most kinds of Linux",
+    "ref": 31
+   },
+   "more": {
+    "text": "It continues the last free version of the first SSH program. Later versions of that one were not free.",
+    "ref": 31
+   },
+   "tech": "ssh"
+  },
+  {
+   "id": "nginx",
+   "kind": "net",
+   "since": 2004,
+   "name": "nginx",
+   "by": "Igor Sysoev",
+   "license": "BSD",
+   "what": "Sends web pages, and shares the visitors among several servers.",
+   "ref": 32,
+   "used": {
+    "text": "about a third of all websites in April 2026",
+    "ref": 26
+   },
+   "more": {
+    "text": "It was made for sites with very many visitors at the same time, such as the Russian portal Rambler.",
+    "ref": 32
+   },
+   "tech": "load-balancer"
+  },
+  {
+   "id": "wireguard",
+   "kind": "net",
+   "since": 2015,
+   "name": "WireGuard",
+   "by": "Jason A. Donenfeld",
+   "license": "GPL 2.0 in the kernel",
+   "what": "A private tunnel through the internet, with little code.",
+   "ref": 33,
+   "used": {
+    "text": "the Linux kernel, since version 5.6",
+    "ref": 33
+   },
+   "more": {
+    "text": "Linus Torvalds compared it with two older tunnels and called it “a work of art”.",
+    "ref": 33
+   },
+   "tech": "public-key-cryptography",
+   "on": [
+    "linux"
+   ]
+  },
+  {
+   "id": "frr",
+   "kind": "net",
+   "since": 2017,
+   "name": "FRRouting",
+   "by": "makers of Quagga",
+   "license": "GPL 2.0",
+   "what": "Makes a router out of a Linux or Unix computer.",
+   "ref": 34,
+   "used": {
+    "text": "internet providers, large data centers and private clouds",
+    "ref": 35
+   },
+   "more": {
+    "text": "It is the grandchild of GNU Zebra: Zebra led to Quagga, and Quagga led to this project.",
+    "ref": 34
+   },
+   "tech": "bgp",
+   "on": [
+    "linux"
+   ]
+  },
+  {
+   "id": "gnu",
+   "kind": "build",
+   "since": 1983,
+   "name": "GNU",
+   "by": "Richard Stallman",
+   "license": "GPL",
+   "what": "A plan for a whole free operating system: tools, compiler and a license that keeps the code open.",
+   "ref": 36,
+   "used": {
+    "text": "systems with the Linux kernel. Many other projects use its license",
+    "ref": 36
+   },
+   "more": {
+    "text": "The name explains itself without an end: GNU’s Not Unix.",
+    "ref": 36
+   },
+   "tech": "unix"
+  },
+  {
+   "id": "gcc",
+   "kind": "build",
+   "since": 1987,
+   "name": "GCC",
+   "by": "Richard Stallman",
+   "license": "GPL 3.0",
+   "what": "Translates C, C++ and other languages into the language of a processor.",
+   "ref": 37,
+   "used": {
+    "text": "most kinds of Linux, and the Linux kernel",
+    "ref": 37
+   },
+   "more": {
+    "text": "In 2019, it had about 15 million lines of code.",
+    "ref": 37
+   },
+   "tech": "unix",
+   "on": [
+    "gnu"
+   ]
+  },
+  {
+   "id": "python",
+   "kind": "build",
+   "since": 1991,
+   "name": "Python",
+   "by": "Guido van Rossum",
+   "license": "Python License",
+   "what": "A programming language that is easy to read.",
+   "ref": 38,
+   "used": {
+    "text": "tools, websites, science and AI",
+    "ref": 38
+   },
+   "more": {
+    "text": "Its name comes from the comedy group Monty Python, and not from the snake.",
+    "ref": 38
+   }
+  },
+  {
+   "id": "llvm",
+   "kind": "build",
+   "since": 2003,
+   "name": "LLVM",
+   "by": "Chris Lattner and Vikram Adve",
+   "license": "Apache 2.0",
+   "what": "Parts for making compilers: many languages go in, and the code for many processors comes out.",
+   "ref": 39,
+   "used": {
+    "text": "Xcode of Apple, Rust and FreeBSD",
+    "ref": 39
+   },
+   "more": {
+    "text": "It got a new license in 2019. The change was complete only in 2026, because each old contribution needed it too.",
+    "ref": 39
+   }
+  },
+  {
+   "id": "git",
+   "kind": "build",
+   "since": 2005,
+   "name": "Git",
+   "by": "Linus Torvalds",
+   "license": "GPL 2.0",
+   "what": "Remembers each version of a project. Each person has the whole history.",
+   "ref": 40,
+   "used": {
+    "text": "almost 95% of developers in 2022",
+    "ref": 40
+   },
+   "more": {
+    "text": "Torvalds wrote it when Linux lost the free license of its older tool, BitKeeper.",
+    "ref": 40
+   },
+   "tech": "git",
+   "on": [
+    "zlib"
+   ]
+  },
+  {
+   "id": "nodejs",
+   "kind": "build",
+   "since": 2009,
+   "name": "Node.js",
+   "by": "Ryan Dahl",
+   "license": "MIT",
+   "what": "Runs JavaScript outside the browser, for example on a server.",
+   "ref": 41,
+   "used": {
+    "text": "web servers and tools for the command line",
+    "ref": 41
+   },
+   "more": {
+    "text": "It took the engine V8 out of the browser and gave it access to files and networks.",
+    "ref": 41
+   },
+   "tech": "client-server",
+   "on": [
+    "chromium"
+   ]
+  },
+  {
+   "id": "rust",
+   "kind": "build",
+   "since": 2012,
+   "name": "Rust",
+   "by": "Graydon Hoare",
+   "license": "MIT or Apache 2.0",
+   "what": "A language that rejects many memory faults before the program runs.",
+   "ref": 42,
+   "used": {
+    "text": "Firefox and Android",
+    "ref": 42
+   },
+   "more": {
+    "text": "Its author was angry about a broken elevator in his house: its software had crashed.",
+    "ref": 42
+   },
+   "on": [
+    "llvm"
+   ]
+  },
+  {
+   "id": "glibc",
+   "kind": "os",
+   "since": 1987,
+   "name": "glibc",
+   "by": "Roland McGrath",
+   "license": "LGPL 2.1",
+   "what": "The library between programs and the kernel: files, memory, time and text.",
+   "ref": 43,
+   "used": {
+    "text": "many systems with the Linux kernel",
+    "ref": 43
+   },
+   "more": {
+    "text": "Its first author wrote most of it in the summer of 1987, as a teenager.",
+    "ref": 43
+   },
+   "tech": "unix",
+   "on": [
+    "gnu",
+    "linux"
+   ]
+  },
+  {
+   "id": "linux",
+   "kind": "os",
+   "since": 1991,
+   "name": "Linux",
+   "by": "Linus Torvalds",
+   "license": "GPL 2.0",
+   "what": "The kernel: it shares processor, memory and devices among the programs.",
+   "ref": 44,
+   "used": {
+    "text": "most websites, Android phones and all of the 500 fastest supercomputers",
+    "ref": 44
+   },
+   "more": {
+    "text": "In August 2026, it had about 41 million lines of code.",
+    "ref": 44
+   },
+   "tech": "unix",
+   "part": [
+    "assembly:exascale",
+    "Supercomputer of today"
+   ],
+   "on": [
+    "gcc",
+    "zlib"
+   ]
+  },
+  {
+   "id": "freebsd",
+   "kind": "os",
+   "since": 1993,
+   "name": "FreeBSD",
+   "by": "The FreeBSD Project",
+   "license": "BSD",
+   "what": "A whole operating system that comes from the Unix of Berkeley.",
+   "ref": 45,
+   "used": {
+    "text": "Netflix, and in parts macOS and the PlayStation",
+    "ref": 45
+   },
+   "more": {
+    "text": "In 2014, a founder of WhatsApp gave it one million dollars. His company ran on it.",
+    "ref": 45
+   },
+   "tech": "unix",
+   "on": [
+    "llvm"
+   ]
+  },
+  {
+   "id": "busybox",
+   "kind": "os",
+   "since": 1999,
+   "name": "BusyBox",
+   "by": "Bruce Perens",
+   "license": "GPL 2.0",
+   "what": "Many Unix commands in one small program.",
+   "ref": 46,
+   "used": {
+    "text": "small devices with Linux, and OpenWrt",
+    "ref": 46
+   },
+   "more": {
+    "text": "The first goal was a rescue system for Debian that fits on one floppy disk.",
+    "ref": 46
+   },
+   "tech": "floppy-disk"
+  },
+  {
+   "id": "freertos",
+   "kind": "os",
+   "since": 2003,
+   "name": "FreeRTOS",
+   "by": "Richard Barry",
+   "license": "MIT",
+   "what": "A very small system for chips that must react in time.",
+   "ref": 47,
+   "used": {
+    "text": "40 families of microcontrollers",
+    "ref": 47
+   },
+   "more": {
+    "text": "Since 2017, Amazon takes care of it. Its author went along.",
+    "ref": 47
+   },
+   "tech": "internet-of-things"
+  },
+  {
+   "id": "openwrt",
+   "kind": "os",
+   "since": 2004,
+   "name": "OpenWrt",
+   "by": "The OpenWrt Project",
+   "license": "GPL and others",
+   "what": "A Linux for home routers, with more than 9000 extra packages.",
+   "ref": 48,
+   "used": {
+    "text": "routers from many makers",
+    "ref": 48
+   },
+   "more": {
+    "text": "Linksys had used open code in its router WRT54G. So it had to publish its version, and the project grew out of that.",
+    "ref": 48
+   },
+   "tech": "wifi",
+   "part": [
+    "assembly:router",
+    "Home router"
+   ],
+   "on": [
+    "linux",
+    "busybox"
+   ]
+  },
+  {
+   "id": "android",
+   "kind": "os",
+   "since": 2008,
+   "name": "Android",
+   "by": "Android Inc. and Google",
+   "license": "Apache 2.0, kernel GPL 2.0",
+   "what": "A system for phones, tablets and televisions.",
+   "ref": 49,
+   "used": {
+    "text": "more than three billion devices each month",
+    "ref": 49
+   },
+   "more": {
+    "text": "The first plan was a system for digital cameras.",
+    "ref": 49
+   },
+   "tech": "smartphone",
+   "part": [
+    "assembly:phone",
+    "Smartphone"
+   ],
+   "on": [
+    "linux"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "title": "Blender",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Blender_(software)",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "FFmpeg",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/FFmpeg",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "NumPy",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/NumPy",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Robot Operating System",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Robot_Operating_System",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Chromium",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chromium_(web_browser)",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "PyTorch",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/PyTorch",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Llama.cpp",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Llama.cpp",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "QEMU",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/QEMU",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Ceph",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ceph_(software)",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Kernel-based Virtual Machine",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kernel-based_Virtual_Machine",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "OpenStack",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/OpenStack",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Jenkins",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jenkins_(software)",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Prometheus",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Prometheus_(software)",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Docker",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Docker_(software)",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Kubernetes",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kubernetes",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "OpenTofu",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/OpenTofu",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "MySQL",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/MySQL",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Zlib",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Zlib",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "PostgreSQL",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/PostgreSQL",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "SQLite",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/SQLite",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Most Widely Deployed SQL Database Engine",
+   "publisher": "SQLite",
+   "url": "https://www.sqlite.org/mostdeployed.html",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Apache Hadoop",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Apache_Hadoop",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Elasticsearch",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Elasticsearch",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Apache Kafka",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Apache_Kafka",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Valkey",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Valkey",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "BIND",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/BIND",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Apache HTTP Server",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Apache_HTTP_Server",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "CURL",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/CURL",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "curl",
+   "publisher": "curl project",
+   "url": "https://curl.se/",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "OpenSSL",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/OpenSSL",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Wireshark",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Wireshark",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "OpenSSH",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/OpenSSH",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Nginx",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Nginx",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "WireGuard",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/WireGuard",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "FRRouting",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/FRRouting",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "FRRouting Project",
+   "publisher": "FRRouting",
+   "url": "https://frrouting.org/",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "GNU Project",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/GNU_Project",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "GNU Compiler Collection",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/GNU_Compiler_Collection",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Python",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "LLVM",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/LLVM",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Git",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Git",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Node.js",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Node.js",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Rust",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "GNU C Library",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/GNU_C_Library",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Linux kernel",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Linux_kernel",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "FreeBSD",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/FreeBSD",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "BusyBox",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/BusyBox",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "FreeRTOS",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/FreeRTOS",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "OpenWrt",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/OpenWrt",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Android",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Android_(operating_system)",
+   "read": "2026-12-29"
+  }
+ ]
+}
