@@ -1938,14 +1938,1263 @@
     87,
     88
    ]
+  },
+  {
+   "id": "mechanical-television",
+   "group": "computing",
+   "name": "Mechanical television",
+   "generation": 2,
+   "from": 1925,
+   "to": 1939,
+   "family": "display",
+   "medium": "none",
+   "what": "The first television pictures: a spinning disc with holes draws them, line by line.",
+   "how": "A disc with a spiral of small holes turns in front of a lamp. Each hole draws one line of the picture, a little below the line before. The radio signal makes the lamp brighter or darker. The disc in the studio and the disc at home must turn in step.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Lines of the first pictures",
+      "value": 30,
+      "unit": "lines"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The idea came from Paul Nipkow, a student of 23 years. He got a patent for the disc in 1884, but never built it.",
+     "ref": 91
+    },
+    {
+     "text": "John Logie Baird used 30 lines. That is just enough to recognize a face.",
+     "ref": 91
+    },
+    {
+     "text": "In 1928 a picture went from London to New York by radio.",
+     "ref": 91
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "cathode-ray-tube"
+    ],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "television"
+    ]
+   },
+   "places": [
+    {
+     "name": "London, United Kingdom",
+     "lat": 51.51,
+     "lon": -0.15,
+     "why": "Baird showed moving silhouettes in a department store here on March 25, 1925.",
+     "year": 1925
+    }
+   ],
+   "look": "A large disc with a spiral of holes stands in front of a lamp. A small bright picture shows in the frame at its edge.",
+   "refs": [
+    91
+   ]
+  },
+  {
+   "id": "indicator-lamps",
+   "group": "computing",
+   "name": "Indicator lamps",
+   "generation": 2,
+   "from": 1945,
+   "to": null,
+   "family": "display",
+   "medium": "none",
+   "what": "Rows of small lamps on the front of a machine. Each one shows a single on or off.",
+   "how": "Each lamp belongs to one bit of the machine. When the machine stops, the operator reads a number from the row: light means 1, dark means 0. Switches below the lamps put other numbers in. Today a few lamps still say that there is power, or that data moves.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "Fast processors ended the large panels: no person can follow the lamps any more.",
+     "ref": 90
+    },
+    {
+     "text": "A joke sign in false German told visitors to keep their hands away and watch the \"blinkenlights\". IBM had one as early as 1955.",
+     "ref": 90
+    },
+    {
+     "text": "A program could switch some lamps itself. The first Fortran had its own instructions for the lamps of the IBM 704.",
+     "ref": 89
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "video-terminal",
+     "led-display"
+    ],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "valve-computer",
+     "transistor-mainframe",
+     "minicomputer",
+     "arpanet",
+     "network-switch",
+     "modem"
+    ]
+   },
+   "places": [],
+   "look": "A gray panel with three rows of round lamps, some of them lit, and a row of switches below.",
+   "refs": [
+    89,
+    90
+   ]
+  },
+  {
+   "id": "nixie-tube",
+   "group": "computing",
+   "name": "Nixie tube",
+   "generation": 3,
+   "from": 1955,
+   "to": null,
+   "family": "display",
+   "medium": "none",
+   "what": "A glass tube that shows one glowing orange digit.",
+   "how": "Ten thin wires, each in the shape of a digit, stand one behind the other in a tube with neon gas. A voltage on one wire makes the gas around it glow. The other digits stay dark, and the eye looks past them.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Voltage to start the glow",
+      "value": 170,
+      "unit": "V"
+     },
+     {
+      "name": "Life of the last types",
+      "value": 200000,
+      "unit": "hours"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The name comes from \"NIX I\": Numeric Indicator eXperimental number 1. The company may have found this explanation later.",
+     "ref": 92
+    },
+    {
+     "text": "The digits stand at different depths, so a number seems to move back and forth as it counts.",
+     "ref": 92
+    },
+    {
+     "text": "Red light-emitting diodes replaced them in the 1970s, but Soviet factories made them until the 1980s. Hobbyists build clocks from them.",
+     "ref": 92
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "vacuum-fluorescent-display",
+     "led-display"
+    ],
+    "instead": [
+     "split-flap-display"
+    ],
+    "madeOf": [],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "Three glass tubes on a block. Each one holds a glowing digit with the dark shapes of the others behind it.",
+   "refs": [
+    92
+   ]
+  },
+  {
+   "id": "split-flap-display",
+   "group": "computing",
+   "name": "Split-flap display",
+   "generation": 3,
+   "from": 1957,
+   "to": null,
+   "family": "display",
+   "medium": "none",
+   "what": "The rattling board of stations and airports. Each letter is a stack of flaps that fall over.",
+   "how": "Each place has a drum with many flaps, and half a letter is on each side of a flap. A motor turns the drum one flap at a time, until the correct letter shows. To go from C to B, the drum must pass through all the other letters.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "In many countries it is called a Solari board, after the maker in Udine, Italy.",
+     "ref": 93
+    },
+    {
+     "text": "The sound tells everybody that something has changed. Stations in Boston play a recorded rattle with their new screens.",
+     "ref": 93
+    },
+    {
+     "text": "While the text stays the same, it needs little or no power.",
+     "ref": 93
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "led-video-wall"
+    ],
+    "instead": [
+     "flip-disc-display"
+    ],
+    "madeOf": [],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Udine, Italy",
+     "lat": 46.06,
+     "lon": 13.24,
+     "why": "The company Solari built its flap clocks and boards here.",
+     "year": 1957
+    }
+   ],
+   "look": "A dark board with two rows of flaps. Three flaps are falling.",
+   "refs": [
+    93
+   ]
+  },
+  {
+   "id": "head-up-display",
+   "group": "computing",
+   "name": "Head-up display",
+   "generation": 3,
+   "from": 1958,
+   "to": null,
+   "family": "display",
+   "medium": "none",
+   "what": "Shows numbers on a glass plate in front of the eyes, so a pilot or a driver keeps looking ahead.",
+   "how": "A small bright screen sends its picture through a lens to a tilted glass. The glass reflects the picture and also lets the view through. The lens makes the picture appear far away, so the eyes need not refocus.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "Pilots at night lost sight of the dark sky when they looked down at a bright radar screen. In 1942, engineers put the radar picture in front of them.",
+     "ref": 95
+    },
+    {
+     "text": "The British Buccaneer jet brought it into service. Its prototype flew in 1958.",
+     "ref": 95
+    },
+    {
+     "text": "The first car with one was an Oldsmobile of 1988.",
+     "ref": 95
+    }
+   ],
+   "links": {
+    "earlier": [
+     "cathode-ray-tube",
+     "radar"
+    ],
+    "later": [
+     "virtual-reality-headset"
+    ],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "A small projector sends light up to a tilted glass. Glowing lines and a number seem to float in it.",
+   "refs": [
+    95
+   ]
+  },
+  {
+   "id": "vacuum-fluorescent-display",
+   "group": "computing",
+   "name": "Fluorescent display",
+   "generation": 3,
+   "from": 1959,
+   "to": null,
+   "family": "display",
+   "medium": "none",
+   "what": "The blue-green digits of video recorders, car radios and microwave ovens.",
+   "how": "Thin hot wires run in front of the digits, inside a flat glass box without air. The wires send out electrons. A grid lets them pass to one digit, and there they hit segments with a coat that glows. It is a picture tube with a very short way.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Voltage of the electrons",
+      "value": 50,
+      "unit": "V"
+     },
+     {
+      "name": "Life of a green one",
+      "value": 30000,
+      "unit": "hours"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The hot wires empty a battery too fast. So it went mainly into devices with a wall plug, and into cars.",
+     "ref": 96
+    },
+    {
+     "text": "A color picture tube needs thousands of volts. This one needs about 50.",
+     "ref": 96
+    },
+    {
+     "text": "In 2015 a maker of musical instruments used the same technique for a new amplifier tube.",
+     "ref": 96
+    }
+   ],
+   "links": {
+    "earlier": [
+     "cathode-ray-tube",
+     "nixie-tube"
+    ],
+    "later": [
+     "liquid-crystal-display"
+    ],
+    "instead": [],
+    "madeOf": [
+     "vacuum-tube"
+    ],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "A flat glass box with thin wires across its front. The time 12:47 glows inside.",
+   "refs": [
+    96
+   ]
+  },
+  {
+   "id": "flip-disc-display",
+   "group": "computing",
+   "name": "Flip-disc display",
+   "generation": 3,
+   "from": 1961,
+   "to": null,
+   "family": "display",
+   "medium": "none",
+   "what": "A sign of small discs, black on one side and bright on the other. A magnet turns each one over.",
+   "how": "Each disc carries a small magnet and turns on an axle. A short pulse of current through a coil pulls it to one side, or pushes it to the other. Then it stays there, without any power. Sunlight does not make it pale: it only reflects light.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "An airline asked for it, but had lost interest when the patent came in 1961. The stock exchange in Montreal became the first large customer.",
+     "ref": 94
+    },
+    {
+     "text": "Women \"sewed\" the parts by hand, in the same way as the core memory of computers.",
+     "ref": 94
+    },
+    {
+     "text": "The game show Family Feud used one from 1976 to 1995.",
+     "ref": 94
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "led-video-wall"
+    ],
+    "instead": [
+     "split-flap-display"
+    ],
+    "madeOf": [],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Montreal, Canada",
+     "lat": 45.5,
+     "lon": -73.56,
+     "why": "The stock exchange was the first large customer.",
+     "year": 1961
+    }
+   ],
+   "look": "A black panel with rows of round discs. The bright ones form an arrow, and one disc is half turned.",
+   "refs": [
+    94
+   ]
+  },
+  {
+   "id": "storage-tube",
+   "group": "computing",
+   "name": "Storage tube screen",
+   "generation": 3,
+   "from": 1963,
+   "to": null,
+   "family": "display",
+   "medium": "none",
+   "what": "A green screen that remembers its picture itself, so the computer needs no memory for it.",
+   "how": "One electron gun draws the lines. It leaves a charge in the coat of the screen. A second gun sends a weak, wide flood over the whole screen, and only the charged lines keep on glowing. To change one line, the whole picture must go.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Price of a Tektronix 4010",
+      "value": 3950,
+      "unit": "USD"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The screen erased itself in a bright green flash. Users called it \"the mean green flashin' machine\".",
+     "ref": 97
+    },
+    {
+     "text": "Memory for one full picture could cost more than the computer. This tube made graphics possible without it.",
+     "ref": 98
+    },
+    {
+     "text": "Engineers drew with such screens until cheap memory chips came in the 1980s.",
+     "ref": 98
+    }
+   ],
+   "links": {
+    "earlier": [
+     "cathode-ray-tube"
+    ],
+    "later": [
+     "workstation"
+    ],
+    "instead": [
+     "video-terminal"
+    ],
+    "madeOf": [],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "A deep screen with a green line drawing of a part. The two electron guns show at its back.",
+   "refs": [
+    97,
+    98
+   ]
+  },
+  {
+   "id": "plasma-display",
+   "group": "computing",
+   "name": "Plasma screen",
+   "generation": 3,
+   "from": 1964,
+   "to": 2016,
+   "family": "display",
+   "medium": "none",
+   "what": "A flat screen of tiny gas lamps. It was the first large flat television.",
+   "how": "Two glass plates hold thousands of small cells with gas between them. A voltage makes the gas in one cell glow, like a neon lamp. In a color screen, the glow is invisible ultraviolet light. It hits a coat in the cell, and that shines red, green or blue.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Largest screen shown in 2008",
+      "value": 150,
+      "unit": "inches"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "A cell keeps its state by itself. That is why it was invented: the terminals for a school computer had to work without costly memory.",
+     "ref": 99
+    },
+    {
+     "text": "Some portable computers of the 1980s had orange plasma screens. They worked only with a wall socket.",
+     "ref": 99
+    },
+    {
+     "text": "The last ones for the Chinese market were made in 2016.",
+     "ref": 99
+    }
+   ],
+   "links": {
+    "earlier": [
+     "nixie-tube",
+     "cathode-ray-tube"
+    ],
+    "later": [
+     "oled-display"
+    ],
+    "instead": [
+     "liquid-crystal-display"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "television"
+    ]
+   },
+   "places": [
+    {
+     "name": "Urbana, Illinois",
+     "lat": 40.11,
+     "lon": -88.23,
+     "why": "Donald Bitzer, Gene Slottow and Robert Willson invented it at the university here.",
+     "year": 1964
+    }
+   ],
+   "look": "Two glass plates with rows of cells between them. A few cells glow, and wires cross behind them.",
+   "refs": [
+    99
+   ]
+  },
+  {
+   "id": "electroluminescent-display",
+   "group": "computing",
+   "name": "Electroluminescent display",
+   "generation": 3,
+   "from": 1966,
+   "to": null,
+   "family": "display",
+   "medium": "none",
+   "what": "A thin layer that glows between two conductors. The digits of the Apollo spacecraft worked like this.",
+   "how": "A layer of a special material lies between two conducting layers, and one of them is transparent. A high voltage makes the material itself glow: no gas, no hot wire and no lamp behind. The shape of the conductor gives the shape of the light.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Lowest temperature",
+      "value": -60,
+      "unit": "°C"
+     },
+     {
+      "name": "Highest temperature",
+      "value": 105,
+      "unit": "°C"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The astronauts read green digits on the way to the Moon. Relays switched each segment, so a number changed slowly.",
+     "ref": 101
+    },
+    {
+     "text": "The command module had two such units, and the lunar module had one.",
+     "ref": 101
+    },
+    {
+     "text": "It also showed speed and height in Concorde, and floors in elevators.",
+     "ref": 100
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "oled-display"
+    ],
+    "instead": [
+     "led-display"
+    ],
+    "madeOf": [],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "The display and keyboard of a spacecraft: three rows of green digits, signal fields on the left and large keys below.",
+   "refs": [
+    100,
+    101
+   ]
+  },
+  {
+   "id": "led-display",
+   "group": "computing",
+   "name": "LED digits",
+   "generation": 3,
+   "from": 1968,
+   "to": null,
+   "family": "display",
+   "medium": "none",
+   "what": "Numbers made of seven small light bars. They gave the first pocket calculators their red glow.",
+   "how": "A chip of a special crystal gives light when a current flows through it. Seven bars make all digits from 0 to 9. The chip needs only a few volts and has no glass tube, so it fits next to other chips.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Bars for one digit",
+      "value": 7,
+      "unit": "bars"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The seven bars are older than the chip: a boiler room in 1910 had such digits, with lamp bulbs.",
+     "ref": 104
+    },
+    {
+     "text": "Hewlett-Packard showed the first practical one in 1968. The HP-35 calculator was one of the first products with such digits.",
+     "ref": 102
+    },
+    {
+     "text": "They need much power. Liquid crystals took their place in watches and calculators.",
+     "ref": 103
+    }
+   ],
+   "links": {
+    "earlier": [
+     "nixie-tube",
+     "indicator-lamps"
+    ],
+    "later": [
+     "liquid-crystal-display",
+     "led-video-wall"
+    ],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "A block with two digits of seven bars each. The bars of the number 42 glow.",
+   "refs": [
+    102,
+    103,
+    104
+   ]
+  },
+  {
+   "id": "virtual-reality-headset",
+   "group": "computing",
+   "name": "Virtual reality headset",
+   "generation": 3,
+   "from": 1968,
+   "to": null,
+   "family": "display",
+   "medium": "none",
+   "what": "Two small screens in front of the eyes. The picture turns with your head.",
+   "how": "Each eye sees its own picture, a little different from the other one, so the scene has depth. A lens makes the near screen look far away. Sensors measure each movement of the head, and the computer draws the scene again from the new direction.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Width of the view, up to",
+      "value": 110,
+      "unit": "degrees"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The first one hung from the ceiling, because it was heavy and an arm had to measure the head. Its name was the Sword of Damocles, after the sword that hung over a guest.",
+     "ref": 105
+    },
+    {
+     "text": "It showed rooms made of simple lines, and the real room behind them.",
+     "ref": 105
+    },
+    {
+     "text": "Sega announced a headset in 1991 and never sold it. The Oculus Rift began with money from many small backers in 2012.",
+     "ref": 106
+    }
+   ],
+   "links": {
+    "earlier": [
+     "cathode-ray-tube",
+     "head-up-display"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "oled-display",
+     "liquid-crystal-display"
+    ],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "A headset with two round lenses and a strap. A wireframe cube floats in front of it.",
+   "refs": [
+    105,
+    106
+   ]
+  },
+  {
+   "id": "touchscreen",
+   "group": "computing",
+   "name": "Touchscreen",
+   "generation": 4,
+   "from": 1973,
+   "to": null,
+   "family": "display",
+   "medium": "none",
+   "what": "A screen that feels where your finger is.",
+   "how": "A thin transparent conductor covers the glass. Your body also conducts, so a finger changes the electric field at that point. A chip measures the change in rows and columns and finds the position. A cheaper kind has two layers that touch when you press.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "Eric Johnson described the finger screen in 1965. An article of 1968 shows its use for air traffic control.",
+     "ref": 107
+    },
+    {
+     "text": "Two engineers at CERN made a transparent one. It was at work there from 1973.",
+     "ref": 107
+    },
+    {
+     "text": "A school computer of the 1970s had a grid of infrared light in front of a plasma screen. The finger broke the beams.",
+     "ref": 107
+    }
+   ],
+   "links": {
+    "earlier": [
+     "cathode-ray-tube",
+     "plasma-display"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "liquid-crystal-display",
+     "oled-display"
+    ],
+    "usedBy": [
+     "smartphone",
+     "smartwatch",
+     "air-traffic-control"
+    ]
+   },
+   "places": [
+    {
+     "name": "Malvern, United Kingdom",
+     "lat": 52.11,
+     "lon": -2.32,
+     "why": "Eric Johnson worked at the radar laboratory here. In 1965 he described a touchscreen for fingers.",
+     "year": 1965
+    },
+    {
+     "name": "Geneva, Switzerland",
+     "lat": 46.23,
+     "lon": 6.05,
+     "why": "CERN used its transparent touchscreens here from 1973.",
+     "year": 1973
+    }
+   ],
+   "look": "A screen with a grid of thin lines above it. A finger touches it, and rings spread from the point.",
+   "refs": [
+    107
+   ]
+  },
+  {
+   "id": "braille-display",
+   "group": "computing",
+   "name": "Braille display",
+   "generation": 4,
+   "from": 1976,
+   "to": null,
+   "family": "display",
+   "medium": "none",
+   "what": "A line of small pins that rise and fall. Blind people read the screen with their fingers.",
+   "how": "Software reads the text on the screen and changes it into braille. Each character has eight pins. Under each pin sits a crystal that bends when it gets a voltage, and a lever lifts the pin. After each line, all pins move for the next one.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Pins for one character",
+      "value": 8,
+      "unit": "pins"
+     },
+     {
+      "name": "Characters in a long line",
+      "value": 80,
+      "unit": "characters"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Oleg and Andie Tretiakoff sold the first one in Paris in 1976. It kept its texts on a music cassette.",
+     "ref": 108
+    },
+    {
+     "text": "An engineer at IBM had a display with paper tape around 1950.",
+     "ref": 108
+    },
+    {
+     "text": "Each pin needs its own crystal: 640 of them for 80 characters. That makes these displays expensive.",
+     "ref": 109
+    }
+   ],
+   "links": {
+    "earlier": [
+     "punched-tape",
+     "teleprinter"
+    ],
+    "later": [],
+    "instead": [
+     "video-terminal"
+    ],
+    "madeOf": [],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Paris, France",
+     "lat": 48.86,
+     "lon": 2.35,
+     "why": "The first refreshable braille machine for sale came from here.",
+     "year": 1976
+    }
+   ],
+   "look": "A flat box with a row of character cells. Some pins stand up, and a hand reads them.",
+   "refs": [
+    108,
+    109
+   ]
+  },
+  {
+   "id": "vga",
+   "group": "wired",
+   "name": "VGA connector",
+   "generation": 4,
+   "from": 1987,
+   "to": null,
+   "family": "cable",
+   "medium": "copper-pair",
+   "what": "The blue plug with 15 pins. It joined most computers to their screens, until digital plugs took over.",
+   "how": "Three wires carry red, green and blue as a changing voltage: more voltage, more light. Two others tell the screen when a new line and a new picture begin. The signal has the form that a picture tube needs. A flat screen must turn it back into numbers.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Pins",
+      "value": 15,
+      "unit": "pins"
+     },
+     {
+      "name": "Points in a line",
+      "value": 640,
+      "unit": "points"
+     },
+     {
+      "name": "Colors at 320 x 200 points",
+      "value": 256,
+      "unit": "colors"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Pin 9 was missing in the first plugs, and its hole was closed. A cable of today may not fit the first computer that had this socket.",
+     "ref": 110
+    },
+    {
+     "text": "It was the last graphics standard of IBM that almost all other makers followed.",
+     "ref": 111
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "hdmi"
+    ],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "cathode-ray-tube",
+     "liquid-crystal-display",
+     "ibm-pc"
+    ]
+   },
+   "places": [],
+   "look": "A large blue plug with two screws and three rows of pins. Three waves run into it: red, green and blue.",
+   "refs": [
+    110,
+    111
+   ]
+  },
+  {
+   "id": "led-video-wall",
+   "group": "computing",
+   "name": "LED video wall",
+   "generation": 5,
+   "from": 1995,
+   "to": null,
+   "family": "display",
+   "medium": "none",
+   "what": "The giant screens of stadiums and city squares. Each point is a group of real lamps.",
+   "how": "Red, green and blue light-emitting diodes sit close together, thousands on one tile. From far away, the three colors mix to one point. Tiles without a border stand side by side, so a screen can have any size. It gives its own light and works in sunshine.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Lamps above one street in Las Vegas",
+      "value": 12000000,
+      "unit": "lamps"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Only the color blue was missing for years. Three researchers found bright blue light and got the Nobel Prize in 2014.",
+     "ref": 103
+    },
+    {
+     "text": "The band U2 took a huge one on tour in 1997.",
+     "ref": 102
+    },
+    {
+     "text": "A street in Las Vegas changed 2 million light bulbs for 12 million of these lamps in 2004.",
+     "ref": 102
+    }
+   ],
+   "links": {
+    "earlier": [
+     "led-display",
+     "flip-disc-display"
+    ],
+    "later": [
+     "microled-display"
+    ],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Las Vegas, Nevada",
+     "lat": 36.17,
+     "lon": -115.14,
+     "why": "Since 2004, more than 12 million LED lamps make a screen above Fremont Street.",
+     "year": 2004
+    }
+   ],
+   "look": "A wall of square tiles on two posts with a bright picture. One tile stands in front with its groups of three lamps.",
+   "refs": [
+    102,
+    103
+   ]
+  },
+  {
+   "id": "dlp-projector",
+   "group": "computing",
+   "name": "Micromirror projector",
+   "generation": 5,
+   "from": 1997,
+   "to": null,
+   "family": "display",
+   "medium": "none",
+   "what": "Throws a picture on a wall with a chip full of tiny mirrors.",
+   "how": "Each point of the picture has its own mirror, smaller than a hair is thick. It tilts to one side and sends light to the wall, or to the other side, and the point stays dark. It switches thousands of times each second: more time on the bright side gives a brighter point. A wheel adds the colors.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Width of one mirror",
+      "value": 16,
+      "unit": "µm"
+     },
+     {
+      "name": "Tilt",
+      "value": 12,
+      "unit": "degrees"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The first product with such a chip was no projector, but a printer for airline tickets, in 1990.",
+     "ref": 112
+    },
+    {
+     "text": "Around 2011, such mirrors made the picture in about 85 percent of digital cinemas.",
+     "ref": 113
+    },
+    {
+     "text": "Some people see a short rainbow at bright edges, because the colors come one after the other.",
+     "ref": 113
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [
+     "liquid-crystal-display"
+    ],
+    "madeOf": [],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "A chip with a field of small tilted mirrors. A lamp shines on it through a wheel with colors, and a beam goes to a lens.",
+   "refs": [
+    112,
+    113
+   ]
+  },
+  {
+   "id": "electronic-paper",
+   "group": "computing",
+   "name": "Electronic paper",
+   "generation": 5,
+   "from": 1997,
+   "to": null,
+   "family": "display",
+   "medium": "none",
+   "what": "The screen of e-readers. It looks like print, and the page stays without power.",
+   "how": "The page holds tiny capsules with white grains in a black liquid. The grains have an electric charge. A voltage pulls them up to the eye, and that point is white. The other way round they sink, and the black liquid shows. When the voltage goes away, the grains stay.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Width of a capsule",
+      "value": 0.04,
+      "unit": "mm"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Two of the founders of E Ink were still students. They started the company two months before the end of their studies.",
+     "ref": 115
+    },
+    {
+     "text": "In the 1970s a researcher at Xerox used small balls instead: one half white and one half black.",
+     "ref": 114
+    },
+    {
+     "text": "The magazine Esquire had a cover with electronic ink in October 2008. Its battery lasted for 90 days.",
+     "ref": 115
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [
+     "liquid-crystal-display"
+    ],
+    "madeOf": [],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Cambridge, Massachusetts",
+     "lat": 42.36,
+     "lon": -71.09,
+     "why": "The ink with capsules came from a laboratory of MIT here.",
+     "year": 1997
+    }
+   ],
+   "look": "A thin tablet with a page of text. In a row of large capsules in front, the white grains are up or down.",
+   "refs": [
+    114,
+    115
+   ]
+  },
+  {
+   "id": "hdmi",
+   "group": "wired",
+   "name": "HDMI",
+   "generation": 5,
+   "from": 2003,
+   "to": null,
+   "family": "cable",
+   "medium": "copper-pair",
+   "what": "One flat plug for picture and sound, from the computer or the player to the screen.",
+   "how": "The picture goes through the cable as numbers, so a flat screen gets each point exactly. Three pairs of wires carry the data, with the sound in the gaps between the lines. A separate wire lets the devices control each other, so one remote control is enough.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Data rate, version 2.1",
+      "value": 48,
+      "unit": "Gbit/s"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Seven companies made it together, most of them makers of televisions. It had to work with the older DVI plug.",
+     "ref": 116
+    },
+    {
+     "text": "It also carries a copy protection. Intel, the maker of processors, contributed it.",
+     "ref": 116
+    }
+   ],
+   "links": {
+    "earlier": [
+     "vga"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "liquid-crystal-display",
+     "oled-display",
+     "raspberry-pi"
+    ]
+   },
+   "places": [],
+   "look": "A large flat plug with gold contacts and slanted lower corners. Its cable shows the pairs of wires.",
+   "refs": [
+    116
+   ]
+  },
+  {
+   "id": "microled-display",
+   "group": "computing",
+   "name": "MicroLED screen",
+   "generation": 6,
+   "from": 2012,
+   "to": null,
+   "family": "display",
+   "medium": "none",
+   "what": "A screen of tiny inorganic lamps, one for each color of each point. It is bright, lasts long and costs very much.",
+   "how": "Each point has three light-emitting diodes that are only a few thousandths of a millimeter wide. They give their own light, so black is really dark. The material is a crystal like in larger lamps and wears out slowly. The difficulty is to move millions of chips to the glass.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Smallest chips",
+      "value": 5,
+      "unit": "µm"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "To place the chips for one phone screen can take 18 days.",
+     "ref": 117
+    },
+    {
+     "text": "A research group in Kansas made the first ones in 2000. Televisions for homes came 21 years later.",
+     "ref": 117
+    }
+   ],
+   "links": {
+    "earlier": [
+     "led-video-wall",
+     "oled-display"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Manhattan, Kansas",
+     "lat": 39.19,
+     "lon": -96.58,
+     "why": "Hongxing Jiang, Jingyu Lin and their group made the first ones at the university here in 2000.",
+     "year": 2000
+    }
+   ],
+   "look": "A plate with a grid of tiny lamps in three colors. A stamp above it carries the next rows.",
+   "refs": [
+    117
+   ]
+  },
+  {
+   "id": "quantum-dot-display",
+   "group": "computing",
+   "name": "Quantum dot screen",
+   "generation": 6,
+   "from": 2013,
+   "to": null,
+   "family": "display",
+   "medium": "none",
+   "what": "A flat screen with purer colors. Tiny crystals change blue light into exact red and green.",
+   "how": "The lamp behind the screen is blue. In front of it lies a film with crystals of a few millionths of a millimeter. They take in blue light and give out one pure color, and the size of the crystal decides which. Small ones give green, larger ones give red.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Share of the widest color standard",
+      "value": 90,
+      "unit": "%"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Sony sold the first televisions of this kind in 2013.",
+     "ref": 118
+    },
+    {
+     "text": "In a newer kind there is no lamp: organic points give the blue light, and the crystals make the other colors.",
+     "ref": 118
+    }
+   ],
+   "links": {
+    "earlier": [
+     "liquid-crystal-display"
+    ],
+    "later": [],
+    "instead": [
+     "oled-display"
+    ],
+    "madeOf": [
+     "liquid-crystal-display"
+    ],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "A blue lamp plate stands behind a film with small and large balls. Red, green and blue beams leave it.",
+   "refs": [
+    118
+   ]
   }
  ],
  "external": [
   "ai-rack",
+  "air-traffic-control",
+  "arpanet",
+  "atm-cash-machine",
   "battery-ups",
   "bluetooth",
   "core-memory",
   "drum-memory",
+  "edge-computing",
+  "electric-telegraph",
   "ethernet",
   "fiber-ethernet",
   "fpga",
@@ -1956,12 +3205,20 @@
   "immersion-cooling",
   "infiniband",
   "internet-exchange",
+  "internet-of-things",
   "laser",
   "lto-tape",
+  "magnetic-tape-reel",
   "memory-cache",
   "microprocessor",
+  "minicomputer",
+  "modem",
+  "neural-network",
+  "nfc",
   "nvme-ssd",
   "public-cloud",
+  "punched-card",
+  "punched-tape",
   "rack-server",
   "radar",
   "router",
@@ -1969,14 +3226,18 @@
   "smartphone",
   "smartwatch",
   "solar-cell",
+  "teleprinter",
   "television",
   "tensor-processor",
+  "tls",
   "transistor",
   "transistor-mainframe",
   "twisted-pair-ethernet",
   "vacuum-tube",
+  "valve-computer",
   "video-terminal",
   "virtual-machine",
+  "wifi",
   "workstation"
  ],
  "refs": [
@@ -2602,6 +3863,216 @@
    "url": "https://www.figure.ai/news/production-at-bmw",
    "year": 2025,
    "supports": "More than 90,000 parts in more than 1,250 hours at the BMW plant in Spartanburg"
+  },
+  {
+   "title": "Front panel",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Front_panel",
+   "year": null,
+   "supports": "Rows of lamps showed the registers; sense lights of the IBM 704; the change to keyboards and screens after 1977"
+  },
+  {
+   "title": "Blinkenlights",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Blinkenlights",
+   "year": null,
+   "supports": "The mock German sign, at IBM as early as 1955; lamps of the Connection Machine; faster processors made the lamps unreadable"
+  },
+  {
+   "title": "Mechanical television",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mechanical_television",
+   "year": null,
+   "supports": "Nipkow 1884; Baird 1925, 30 lines; London to New York 1928; U.S. stations changed to electronic television by 1939"
+  },
+  {
+   "title": "Nixie tube",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Nixie_tube",
+   "year": null,
+   "supports": "Burroughs 1955; about 170 volts; the name; life of 5,000 to 200,000 hours; replaced in the 1970s; still made in the Soviet Union in the 1980s"
+  },
+  {
+   "title": "Split-flap display",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Split-flap_display",
+   "year": null,
+   "supports": "Solari di Udine; Cifra 5 clock of 1957; use in stations and airports; the sound; generated flapping noise in Boston"
+  },
+  {
+   "title": "Flip-disc display",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Flip-disc_display",
+   "year": null,
+   "supports": "Kenyon Taylor at Ferranti-Packard for Trans-Canada Air Lines; patent 1961; Montreal Stock Exchange; discs stay without power; Family Feud"
+  },
+  {
+   "title": "Head-up display",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Head-up_display",
+   "year": null,
+   "supports": "Buccaneer of 1958; image at infinity; commercial aviation in the 1970s; Oldsmobile Cutlass Supreme 1988"
+  },
+  {
+   "title": "Vacuum fluorescent display",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Vacuum_fluorescent_display",
+   "year": null,
+   "supports": "Philips DM160 of 1959; heated wire, grid and phosphor; about 50 volts; recorders, car radios and microwave ovens; game units"
+  },
+  {
+   "title": "Direct-view bistable storage tube",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Direct-view_bistable_storage_tube",
+   "year": null,
+   "supports": "Two electron guns; the green flash; no erasing of single parts"
+  },
+  {
+   "title": "Tektronix 4010",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tektronix_4010",
+   "year": null,
+   "supports": "First use in the Tektronix 564 oscilloscope in 1963; the 4010 of 1972 at 3,950 dollars; replaced by raster screens in the 1980s"
+  },
+  {
+   "title": "Plasma display",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Plasma_display",
+   "year": null,
+   "supports": "Bitzer, Slottow and Willson 1964 for PLATO; inherent memory; first consumer panels 1997; 150 inches in 2008; end of production 2014 and 2016"
+  },
+  {
+   "title": "Electroluminescent display",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Electroluminescent_display",
+   "year": null,
+   "supports": "Apollo display and keyboard, Concorde, Otis elevators; minus 60 to 105 degrees Celsius"
+  },
+  {
+   "title": "Apollo Guidance Computer",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Apollo_Guidance_Computer",
+   "year": null,
+   "supports": "The DSKY first flew in 1966; green segments switched by relays; two in the command module, one in the lunar module"
+  },
+  {
+   "title": "LED display",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/LED_display",
+   "year": null,
+   "supports": "First practical LED display at Hewlett-Packard in 1968; HP-35 and Pulsar watch; full-color panels 1995; PopMart tour 1997; Fremont Street 2004"
+  },
+  {
+   "title": "Light-emitting diode",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Light-emitting_diode",
+   "year": null,
+   "supports": "Holonyak 1962; numeric displays in the 1970s and 1980s; blue LED and the Nobel Prize of 2014"
+  },
+  {
+   "title": "Seven-segment display",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Seven-segment_display",
+   "year": null,
+   "supports": "Segments in patents of 1903; a boiler room panel with lamp bulbs in 1910"
+  },
+  {
+   "title": "Ivan Sutherland's head-mounted display",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_Sword_of_Damocles_(virtual_reality)",
+   "year": null,
+   "supports": "The first head-mounted display system of 1968; hung from the ceiling; wireframe rooms; the origin of its name"
+  },
+  {
+   "title": "Virtual reality headset",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Virtual_reality_headset",
+   "year": null,
+   "supports": "One picture for each eye; lenses; motion sensors; Sega VR never sold; Oculus Rift crowdfunding 2012, shipped 28 March 2016"
+  },
+  {
+   "title": "Touchscreen",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Touchscreen",
+   "year": null,
+   "supports": "Johnson at Malvern 1965; Beck and Stumpe at CERN, in use from 1973; infrared grid on PLATO IV; how capacitive and resistive screens work"
+  },
+  {
+   "title": "A Brief History of the Refreshable Braille Display",
+   "publisher": "American Printing House for the Blind",
+   "url": "https://www.aph.org/blog/blindness-history-basics-a-brief-history-of-the-refreshable-braille-display/",
+   "year": null,
+   "supports": "Digicassette, the first commercially available paperless braille machine, Paris 1976; the display of James Bryce at IBM around 1950"
+  },
+  {
+   "title": "Refreshable braille display",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Refreshable_braille_display",
+   "year": null,
+   "supports": "One piezoelectric crystal for each dot, eight dots for each character, usually 40 or 80 characters"
+  },
+  {
+   "title": "VGA connector",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/VGA_connector",
+   "year": null,
+   "supports": "15 pins in three rows; analog red, green and blue; IBM PS/2 of 1987; the blocked pin 9"
+  },
+  {
+   "title": "Video Graphics Array",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Video_Graphics_Array",
+   "year": null,
+   "supports": "640 x 480 points with 16 colors, 320 x 200 with 256; introduced in April 1987"
+  },
+  {
+   "title": "Digital micromirror device",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Digital_micromirror_device",
+   "year": null,
+   "supports": "Larry Hornbeck 1987; mirrors of about 16 micrometers that tilt by 10 to 12 degrees; the airline ticket printer of 1990"
+  },
+  {
+   "title": "Digital light processing",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Digital_light_processing",
+   "year": null,
+   "supports": "First projector 1997; about 85 percent of digital cinema around 2011; the rainbow effect"
+  },
+  {
+   "title": "Electronic paper",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Electronic_paper",
+   "year": null,
+   "supports": "Gyricon at Xerox PARC in the 1970s; charged particles; pictures stay without power; E Ink Corporation 1997"
+  },
+  {
+   "title": "E Ink",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/E_Ink",
+   "year": null,
+   "supports": "Founded in 1997 with two students, two months before their graduation; the Esquire cover of October 2008 with a battery for 90 days"
+  },
+  {
+   "title": "HDMI",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/HDMI",
+   "year": null,
+   "supports": "Introduced in 2003 by seven founders; sound and picture in one cable; 48 Gbit/s with version 2.1; control of other devices"
+  },
+  {
+   "title": "MicroLED",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/MicroLED",
+   "year": null,
+   "supports": "Invented in 2000; Sony 2012; first televisions 2021; chips of 5 micrometers; 18 days to place the chips of one phone screen"
+  },
+  {
+   "title": "Quantum dot display",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Quantum_dot_display",
+   "year": null,
+   "supports": "Sony televisions of 2013; blue light becomes red and green; QD-OLED 2022"
   }
  ]
 }

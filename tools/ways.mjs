@@ -3,7 +3,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { PARTS, SITE, KIND, slug, machine } from '../src/core/doors.js'; import { mentions } from '../src/core/tech.js'; import { catalogue } from '../src/parts/index.js';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data'), json = f => JSON.parse(fs.readFileSync(path.join(root, `${f}.json`), 'utf8')), there = f => fs.existsSync(path.join(root, `${f}.json`));
-const MOST = { inside: 5, diagrams: 5, signals: 4, failures: 4, security: 4, privacy: 4, states: 4, companies: 5, places: 4 }; // so many of each kind, the best ones first
+const MOST = { inside: 16, diagrams: 5, signals: 4, failures: 4, security: 4, privacy: 4, states: 4, companies: 5, places: 4 }; // so many of each kind, the best ones first
 const REAL = ['datahall', 'rack', 'server', 'cable', 'satellite']; // models that stand for the thing itself, and not for an idea
 /** Returns { tech: { id: { inside, diagrams, signals, companies } }, machines: { id: { inside, diagrams, companies, places } } }; each entry is [door, name]. */
 export function ways() {
