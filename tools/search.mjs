@@ -19,7 +19,7 @@ export async function lists() {
     { name: 'Company', scene: 'stack', items: json('companies/index').companies.map(c => row(c.id, c.name, c.ticker, c.city)) },
     { name: 'Technology', scene: 'tech', items: fs.readdirSync(path.join(root, 'tech')).sort().flatMap(f => json(`tech/${f.slice(0, -5)}`).items.map(x => row(x.id, x.name, x.family, x.what))) },
     { name: 'Diagram', scene: 'diagram', items: json('diagrams/index').diagrams.map(d => row(d.id, d.name, json(`diagrams/${d.id}`).what)) },
-    { name: 'Place', scene: 'section', items: json('places/index').map(p => row(p.id === 'marseille' ? '' : p.id, p.name, p.country)) },
+    { name: 'Site', scene: 'section', items: json('places/index').map(p => row(p.id === 'marseille' ? '' : p.id, p.name, p.country)) },
     { name: 'Sea cable', scene: 'world', items: json('world').cables.map(c => row(`cable-${slugOf(c.name)}`, c.name, String(c.year), c.landings.map(l => l[0]))) },
     { name: 'Backbone', scene: 'world', items: json('backbones').networks.map(n => row(`net-${n.id}`, n.name, n.operator)) },
     { name: 'Signal', scene: 'links', items: ['cables', 'wireless'].flatMap(p => json(`signals/${p}`).items.map(x => row(`${p}-${x.id}`, x.name, x.standard))) },

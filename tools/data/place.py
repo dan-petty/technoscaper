@@ -3,7 +3,7 @@
 # requires-python = ">=3.11,<3.15"
 # dependencies = ["numpy", "rasterio", "shapely", "pyproj", "pillow", "scipy", "requests", "duckdb", "overturemaps", "pmtiles", "h5py", "fsspec", "aiohttp"]
 # ///
-"""Build a real slab of the Earth for any latitude and longitude, for the Section scene.
+"""Build a real slab of the Earth for any latitude and longitude, for the Sites scene.
 
   uv run tools/data/place.py hongkong svalbard      build places that places.json lists
   uv run tools/data/place.py --at 48.85 2.35 paris  build any other place
