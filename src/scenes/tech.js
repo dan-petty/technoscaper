@@ -1,7 +1,8 @@
 // All technologies. Wide: a walk through seven ages, one plinth for each technology. Deep: one technology in the middle and
 // its relations around it: before it and after it on one line, what uses it above, what it uses below, instead of it behind, and its signal path.
-import { cut, dots, line, table } from '../core/plot.js';
+import { bars, cut, dots, line, table } from '../core/plot.js';
 import { of, race, said, top } from '../core/adopt.js';
+import { decades, happenings, near, stage, turns } from '../core/years.js';
 import { crown } from '../core/seams.js';
 import { lift } from '../core/clear.js';
 import { library, years, plan, PX, GAP, GROUPS } from '../core/tech.js';
@@ -61,11 +62,26 @@ function panel(x, { open, close, ways, fast, ages, spread }) {
   for (const [k, t] of SIDES) if (x.rel[k].length) { const ul = el('ul'); for (const y of x.rel[k]) { const li = el('li'); li.append(go(y.name, { scene: 'tech', arg: y.id }), ` ${y.from}`); ul.append(li); } add(el('h3', t), ul); }
   return box;
 }
+/** The years of the page with all technologies: a slider that shows what was there in one year. What came later is not there yet, and what is gone leaves its empty sheet. The right end of the slider shows all. */
+function overYears({ all, ages, eng, refresh, open, setArg, start }) {
+  const stops = turns(all), decade = decades(happenings({ techs: all, hubs: [], cables: [], networks: [] })), END = stops.length, range = el('input', null, { type: 'range', min: 0, max: END, step: 1, value: END, 'aria-label': 'Year of the technologies' }), out = el('output', 'All'), play = el('button', 'Play', { type: 'button', className: 'play' }), slot = el('div', null, { className: 'picks years through' }), label = el('label'), chart = el('div'), news = el('p', null, { className: 'news', id: 'legend' });
+  let year = null, timer = 0, fresh = []; label.append(range, out); slot.append(label, play, chart);
+  const link = x => el('button', x.name, { type: 'button', className: 'line', onclick: () => open({ scene: 'tech', arg: x.id }) }), group = (title, list) => (list.length ? [el('b', `${title}: `), ...list.flatMap((x, i) => (i ? [', ', link(x)] : [link(x)])), '. '] : []);
+  /** quiet: the page is not on the screen yet. */
+  const show = (y, quiet) => {
+    year = y; fresh = []; for (const a of ages) { for (const o of a.own) { const s = y ? stage(o.x, y) : 'use'; o.t.visible = s !== 'later'; o.model.visible = s !== 'gone'; if (y && o.x.from === y) fresh.push(o.t); } const here = a.own.filter(o => o.t.visible); a.g.visible = !!here.length; a.lettering.set(here.flatMap(o => o.w)); a.dashed.set(here.filter(o => !y || !o.model.visible).flatMap(o => o.e)); }
+    range.value = y ? stops.indexOf(y) : END; out.textContent = y || 'All'; range.setAttribute('aria-valuetext', y ? String(y) : 'All years'); chart.replaceChildren(bars({ items: decade, year: y || 0, go: d => { stop(); show(near(stops, stops.find(s => s >= d) ?? d)); } }));
+    news.replaceChildren(...(y ? [...group('New', all.filter(x => x.from === y)), ...group('Last year of use', all.filter(x => x.to === y)), `${all.filter(x => stage(x, y) === 'use').length} in use. Empty sheet: no longer in use.`] : ['Solid block: still in use. Flat sheet with a dashed edge: retired. Colored rim: it has a machine that comes apart or a packet header.'])); if (quiet) return; setArg(y ? `year-${y}` : ''); lit(); refresh(); eng.touch();
+  };
+  const lit = () => eng.highlight(fresh.length ? fresh : null), stop = () => { clearTimeout(timer); timer = 0; play.textContent = 'Play'; }, next = () => { timer = 0; if (!slot.isConnected) return; const i = year ? stops.indexOf(year) + 1 : 0; if (i >= END) { stop(); return show(null); } show(stops[i]); timer = setTimeout(next, 900); };
+  play.onclick = () => { if (timer) return stop(); play.textContent = 'Pause'; next(); }; let ask = 0; range.oninput = () => { stop(); out.textContent = stops[+range.value] ?? 'All'; cancelAnimationFrame(ask); ask = requestAnimationFrame(() => show(stops[+range.value] ?? null)); };
+  show(start ? near(stops, start) : null, true); return { panel: [slot, news], lit, get on() { return !!year; } };
+}
 const rate = b => { const i = Math.max(0, Math.min(5, Math.floor(Math.log10(b) / 3))); return `${+(b / 1000 ** i).toPrecision(3)} ${['bit/s', 'kbit/s', 'Mbit/s', 'Gbit/s', 'Tbit/s', 'Pbit/s'][i]}`; };
 
 export default {
   async build(app) {
-    const { kit, eng, data, side, arg, open, refresh, still } = app, phone = eng.w <= 620, ISO = Math.acos(1 / Math.sqrt(3)), { T, box, at, group, turn, extrude, Links, weld } = kit, [lib, make, ways, ages, spread] = await Promise.all([library(data), models(), data('ways').catch(() => ({ tech: {} })), data('generations').catch(() => ({ families: [], refs: [] })), arg ? data('adoption').catch(() => ({ items: [], refs: [] })) : null]), all = [...lib.values()].sort((a, b) => a.from - b.from), fast = all.filter(x => x.specs?.bitrate?.value), root = new T.Group();
+    const { kit, eng, data, side, arg, open, refresh, still, setArg } = app, phone = eng.w <= 620, ISO = Math.acos(1 / Math.sqrt(3)), { T, box, at, group, turn, extrude, Links, weld } = kit, [lib, make, ways, ages, spread] = await Promise.all([library(data), models(), data('ways').catch(() => ({ tech: {} })), data('generations').catch(() => ({ families: [], refs: [] })), arg ? data('adoption').catch(() => ({ items: [], refs: [] })) : null]), all = [...lib.values()].sort((a, b) => a.from - b.from), fast = all.filter(x => x.specs?.bitrate?.value), root = new T.Group();
     const find = el('input', null, { type: 'search', placeholder: `Find one of ${all.length} technologies`, 'aria-label': 'Find a technology' }), names = el('datalist', null, { id: 'tech-names' }); names.append(...all.map(x => el('option', null, { value: x.name }))); find.setAttribute('list', 'tech-names'); find.onchange = () => { const v = find.value.trim().toLowerCase(), x = v && (all.find(x => x.name.toLowerCase() === v) || all.find(x => x.name.toLowerCase().includes(v))); if (x) open({ scene: 'tech', arg: x.id }); };
     const dice = el('button', 'Surprise me', { type: 'button', className: 'line' }); dice.onclick = () => open({ scene: 'tech', arg: all[Math.floor(Math.random() * all.length)].id }); const bar = el('div', null, { className: 'find' }); bar.append(find, names, dice); side.append(bar);
     const brim = x => (inner(x.id) ? RIM : 0);
@@ -80,21 +96,22 @@ export default {
 
     async function wide() { // time runs to the upper right, and each age is one step higher
       const ages = [], lanes = GROUPS.map(g => g[0]), STEP = .5; let z0 = 0;
-      side.append(el('p', 'Solid block: still in use. Flat sheet with a dashed edge: retired. Colored rim: it has a machine that comes apart or a packet header.', { id: 'legend' }));
+      bar.classList.add('row');
       for (const a of AGES) {
         await new Promise(r => setTimeout(r)); /* the page that is still open goes on between two ages */ const here = all.filter(x => x.generation === a.era), by = lanes.map(l => here.filter(x => x.group === l)), { W, rows, lanes: spans } = plan(by.map(l => l.length)), WIDE = W + 2, d = rows * PZ + .4, y = (a.era - 1) * STEP, g = at(new T.Group(), 0, y, z0 - d / 2), words = [], dashes = [];
         g.userData.era = a.era; const floor = at(box(WIDE, .5 + y, d, { tone: .95, cast: false }), 0, -.5 - y, 0); floor.userData.label = { name: a.name, note: `${a.years}. ${here.length} technologies. Drawn as a ${a.look}. Click to come closer.`, age: a.era - 1 }; g.add(floor);
-        by.forEach((list, l) => list.forEach((x, i) => { const { n: N, x: left } = spans[l], cx = left + GAP / 2 + (i % N + .5) * PX + ((rows - 1) / 2 - Math.floor(i / N)) * SKEW, cz = d / 2 - .2 - Math.floor(i / N) * PZ - (PZ - PAD / 2); g.add(at(tile(x), cx, 0, cz)); words.push(...name(x, cx, .01, cz + PAD / 2 + brim(x) / 2)); if (x.to) dashes.push(edge(cx, .01, cz, brim(x))); }));
-        g.add(new Links(words, 'letter', ink(a.era)), new Links(dashes, 'assembly', { get color() { return inkOf(eng, a.era); }, hidden: 0 })); root.add(g); ages.push({ a, g, d, W, WIDE, spans, n: here.length }); z0 -= d + .5;
+        const own = []; by.forEach((list, l) => list.forEach((x, i) => { const { n: N, x: left } = spans[l], cx = left + GAP / 2 + (i % N + .5) * PX + ((rows - 1) / 2 - Math.floor(i / N)) * SKEW, cz = d / 2 - .2 - Math.floor(i / N) * PZ - (PZ - PAD / 2); const t = tile(x), w = name(x, cx, .01, cz + PAD / 2 + brim(x) / 2), e = x.to ? [edge(cx, .01, cz, brim(x))] : []; g.add(at(t, cx, 0, cz)); words.push(...w); dashes.push(...e); own.push({ x, t, model: t.children[1], w, e }); }));
+        const lettering = new Links(words, 'letter', ink(a.era)), dashed = new Links(dashes, 'assembly', { get color() { return inkOf(eng, a.era); }, hidden: 0 }); g.add(lettering, dashed); root.add(g); ages.push({ a, g, d, W, WIDE, spans, n: here.length, own, lettering, dashed }); z0 -= d + .5;
       }
       root.position.z = -z0 / 2; let near = -1; const names = []; for (const { g } of ages) for (const t of g.children) if (t.userData.tech) { const { x, z } = t.position, h = z + PAD / 2 + .12, y = g.position.y + .01, k = g.position.z - z0 / 2, w = PX / 2 - .06; names.push({ t, shape: [[-w, h], [w, h], [w, h + .82], [-w, h + .82]].map(([u, v]) => new T.Vector3(x + u, y, k + v)) }); } const spot = i => new T.Vector3(0, ages[i].g.position.y, ages[i].g.position.z - z0 / 2);
       const high = i => Math.max(12, (ages[i].d + ages[i].W) * .5), focus = i => { near = i; eng.fly({ target: spot(i), zoom: eng.view.height / high(i) }, still ? 0 : 800).then(refresh); };
       const whole = kit.framing(ages.map(({ g, d, WIDE }) => new T.Box3(new T.Vector3(-WIDE / 2, g.position.y - .5, g.position.z - z0 / 2 - d / 2), new T.Vector3(WIDE / 2, g.position.y + 1.4, g.position.z - z0 / 2 + d / 2))), Math.PI / 4, ISO, [phone ? .5 : 6.5, .6, .4]);
-      const c = { root, plan: down, title: 'Technologies', caption: `${all.length} technologies in seven ages. Each age is drawn in the technique of its own time.`, radius: 60, view: whole, home() { near = -1; c.view = whole; refresh(); },
+      const c = { root, plan: down, title: 'Technologies', caption: `${all.length} technologies in seven ages. Each age is drawn in the technique of its own time.`, radius: 60, view: whole, home() { near = -1; c.view = whole; refresh(); }, shown: () => years_.lit(),
         act(o) { const i = o.userData.label?.age; return i == null ? undefined : () => focus(i); },
         /** A name on the ground belongs to the machine behind it. */
-        find(x, y, o) { if (o?.userData.label?.age == null || eng.pxW * .17 < 4.5) return null; const n = names.find(n => inside(eng, n.shape, x, y)); return n && { ...n.t.userData.part, node: n.t }; },
-        callouts: () => [...ages.map(({ a, d, n, WIDE }, i) => ({ n: i + 1, text: a.name, sub: `${a.years}, ${n} technologies`, note: `${a.years}, ${n} technologies. Click to come closer.`, act: near === i ? undefined : () => focus(i), dir: .7, at: () => spot(i).add(new T.Vector3(WIDE / 2, -.2, d / 2 - 1)), over: ages[i].g, also: () => [[1, -1], [-1, 1], [-1, -1]].map(([u, v]) => spot(i).add(new T.Vector3(u * WIDE / 2, -.2, v * (d / 2 - 1)))) })), ...(near < 1 ? GROUPS.map(([, t], l) => ({ text: t, row: 'groups', dir: 2, at: () => { const back = Math.cos(eng.ctl.getAzimuthalAngle()) < 0, k = back ? AGES.length - 1 : 0; return spot(k).add(new T.Vector3(ages[k].spans[l].x + ages[k].spans[l].w / 2, -.2, (back ? -1 : 1) * ages[k].d / 2)); } })) : [])] };
+        find(x, y, o) { if (o?.userData.label?.age == null || eng.pxW * .17 < 4.5) return null; const n = names.find(n => n.t.visible && inside(eng, n.shape, x, y)); return n && { ...n.t.userData.part, node: n.t }; },
+        callouts: () => [...ages.map(({ a, d, n, WIDE, own }, i) => ({ n: i + 1, text: a.name, sub: years_.on ? `${own.filter(o => o.model.visible && o.t.visible).length} in use` : `${a.years}, ${n} technologies`, note: `${a.years}, ${n} technologies. Click to come closer.`, act: near === i ? undefined : () => focus(i), dir: .7, at: () => (phone && years_.on ? null : spot(i).add(new T.Vector3(WIDE / 2, -.2, d / 2 - 1))), over: ages[i].g, also: () => (phone && years_.on ? [] : [[1, -1], [-1, 1], [-1, -1]]).map(([u, v]) => spot(i).add(new T.Vector3(u * WIDE / 2, -.2, v * (d / 2 - 1)))) })).filter((_, i) => ages[i].g.visible), ...(near < 1 ? GROUPS.map(([, t], l) => ({ text: t, row: 'groups', dir: 2, at: () => { const back = Math.cos(eng.ctl.getAzimuthalAngle()) < 0, k = back ? ages.findLastIndex(a => a.g.visible) : 0; return spot(k).add(new T.Vector3(ages[k].spans[l].x + ages[k].spans[l].w / 2, -.2, (back ? -1 : 1) * ages[k].d / 2)); } })) : [])] };
+      const years_ = overYears({ all, ages, eng, refresh, open, setArg, start: +(/^year-(\d{4})$/.exec(arg)?.[1] || 0) }); side.append(...years_.panel);
       const from = +(/^age-([1-7])$/.exec(arg)?.[1] || 0) - 1; if (from >= 0) { near = from; c.view = { target: spot(from).toArray(), height: high(from), aspect: whole.aspect }; } return c; // one age, for a visitor who comes from its name
     }
 
