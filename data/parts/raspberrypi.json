@@ -1,0 +1,144 @@
+{
+ "id": "raspberrypi",
+ "asOf": "2026-12-29",
+ "parts": {
+  "Circuit board": {
+   "why": "Everything sits on one board, so no cables run inside. The shape goes back to the Model B+ of 2014, and later models kept it.",
+   "ref": 2,
+   "fact": {
+    "text": "By February 2016, eight million had been sold. No British computer had ever sold better.",
+    "ref": 2
+   }
+  },
+  "Processor": {
+   "why": "One chip holds four processor cores and the graphics. When it has little to do, it runs slower to stay cool.",
+   "ref": 0,
+   "fact": {
+    "text": "It slows itself down before it gets hotter than 85 degrees Celsius.",
+    "ref": 0
+   },
+   "tech": "risc-processor"
+  },
+  "Heat sink": {
+   "why": "The board works without it. It helps when the processor has to work hard for a long time.",
+   "ref": 0,
+   "fact": {
+    "text": "A later version of the chip, from 2021, handles its heat better.",
+    "ref": 1
+   }
+  },
+  "Memory": {
+   "why": "It is a chip of its own beside the processor. The same board is sold with different amounts.",
+   "ref": 1,
+   "fact": {
+    "text": "The first model of 2012 had 256 megabytes. This one has up to 8 gigabytes, 32 times as much.",
+    "ref": 2
+   },
+   "tech": "dram"
+  },
+  "Pins": {
+   "why": "A program can switch them on and off, or read them. So a computer can feel and move things in the real world.",
+   "ref": 0,
+   "fact": {
+    "text": "28 of the 40 pins are free for your own use. They work with 3.3 volts.",
+    "ref": 0
+   },
+   "tech": "internet-of-things"
+  },
+  "USB sockets": {
+   "why": "They connect the keyboard, the mouse and disks. A fast line of its own leads from the processor to their controller.",
+   "ref": 1,
+   "fact": {
+    "text": "All four sockets together can give about 1.1 amperes to the devices.",
+    "ref": 0
+   },
+   "tech": "usb"
+  },
+  "Network socket": {
+   "why": "It has its own line to the processor and reaches one gigabit per second.",
+   "ref": 1,
+   "fact": {
+    "text": "On the Raspberry Pi 3 the network shared a slow USB line, and only 300 megabits per second got through.",
+    "ref": 1
+   },
+   "tech": "ethernet"
+  },
+  "Radio module": {
+   "why": "With radio on the board, the computer needs no cable to join a home network.",
+   "ref": 0,
+   "fact": {
+    "text": "In 2017 a tiny model for 10 dollars, the Zero W, had Wi-Fi and Bluetooth too.",
+    "ref": 2
+   },
+   "tech": "wifi"
+  },
+  "Power socket": {
+   "why": "The board needs a good supply with 5 volts and 3 amperes. With few USB devices, 2.5 amperes are enough.",
+   "ref": 0,
+   "fact": {
+    "text": "Earlier models took their power from the smaller Micro-USB plug.",
+    "ref": 1
+   },
+   "tech": "usb"
+  },
+  "Screen sockets": {
+   "why": "Two small sockets take the place of the one large HDMI socket of earlier boards, so two screens can show different things.",
+   "ref": 1,
+   "fact": {
+    "text": "Both screens can have 4K resolution.",
+    "ref": 0
+   }
+  },
+  "Sound and TV jack": {
+   "why": "One plug carries stereo sound and a picture for an old television. That saves a socket.",
+   "ref": 1,
+   "fact": {
+    "text": "The first model had a round yellow socket for the television. The Model B+ of 2014 joined it with the sound.",
+    "ref": 2
+   }
+  },
+  "Memory card": {
+   "why": "The board has no disk. The card holds the operating system, so another card makes it another computer.",
+   "ref": 2,
+   "fact": {
+    "text": "SanDisk showed this smallest card in 2004 under the name T-Flash.",
+    "ref": 3
+   }
+  },
+  "Camera": {
+   "why": "It has a socket of its own on the board, so the picture does not need a USB socket.",
+   "ref": 0,
+   "fact": {
+    "text": "There is a version without the filter for infrared light. With an infrared lamp it sees at night.",
+    "ref": 2
+   },
+   "tech": "image-sensor"
+  }
+ },
+ "refs": [
+  {
+   "title": "Raspberry Pi 4 Model B Datasheet",
+   "publisher": "Raspberry Pi",
+   "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Raspberry Pi 4",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Raspberry_Pi_4",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Raspberry Pi",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Raspberry_Pi",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "SD card",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/SD_card",
+   "read": "2026-12-29"
+  }
+ ]
+}
