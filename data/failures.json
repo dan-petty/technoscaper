@@ -23,7 +23,9 @@
    "id": "numbers",
    "name": "Numbers and units"
   },
-  { "id": "things", "name": "Heat, materials and wear" }
+  { "id": "things", "name": "Heat, materials and wear" },
+  { "id": "plants", "name": "Power, oil and chemistry" },
+  { "id": "people", "name": "Machines and people" }
  ],
  "items": [
   {
@@ -401,6 +403,196 @@
    ]
   },
   {
+   "id": "threemile",
+   "name": "Three Mile Island",
+   "date": "1979-03-28",
+   "year": 1979,
+   "kind": "plants",
+   "what": "A valve of a nuclear power plant stayed open, but the panel said that it was closed. The staff turned the cooling down, and part of the core melted.",
+   "ref": 57,
+   "story": "At about 4 a.m. on March 28, 1979, pumps failed at the power plant Three Mile Island in Pennsylvania. The reactor shut itself down, and a valve opened to lower the pressure. It then stuck open. The panel showed that it was closed, and no instrument showed the water in the reactor. The staff thought that there was too much water and reduced the cooling. The core lost its water, and part of it melted. Very little radioactivity came out.",
+   "cost": "Part of the core melted. The authority found no effects on health. The cleanup took until 1993 and cost about 1 billion dollars.",
+   "text": [
+    "flowchart LR",
+    "  subgraph plant [The reactor]",
+    "    pump[Water pumps] -->|stop| core[Reactor]",
+    "    core -->|pressure| valve[Relief valve]",
+    "    valve -->|water escapes| floor[Building]",
+    "  end",
+    "  subgraph room [Control room]",
+    "    lamp[Lamp for the valve] -->|\"closed\"| staff[Staff]",
+    "    alarms[Alarms] --> staff",
+    "  end",
+    "  valve -.->|no true signal| lamp",
+    "  staff -->|less cooling| cool[Emergency cooling]",
+    "  cool --> core"
+   ],
+   "draw": {
+    "pump": "gear",
+    "core": "safe",
+    "valve": "funnel",
+    "floor": "building",
+    "lamp": "gauge",
+    "staff": "users",
+    "alarms": "bell",
+    "cool": "drive"
+   },
+   "chain": [
+    {
+     "name": "The pumps stop",
+     "text": "Pumps outside the nuclear part failed. The reactor shut itself down, as planned.",
+     "ref": 57,
+     "on": ["pump", "pump>core"]
+    },
+    {
+     "name": "The valve sticks",
+     "text": "A valve opened because of the pressure. It should have closed again, and it did not.",
+     "ref": 57,
+     "stop": "The valve has a sensor for its true position.",
+     "on": ["core>valve", "valve"],
+     "hit": ["valve"]
+    },
+    {
+     "name": "A lamp that lies",
+     "text": "The lamp only showed whether the valve had electric power. It went out, and so the staff took the valve as closed.",
+     "ref": 58,
+     "stop": "The lamp shows what the valve does, and not what it was told.",
+     "on": ["valve>lamp", "lamp", "lamp>staff"],
+     "hit": ["lamp"],
+     "cut": ["valve>lamp"]
+    },
+    {
+     "name": "Nobody sees the water",
+     "text": "Water went out through the valve. No instrument showed how much water covered the core.",
+     "ref": 57,
+     "stop": "An instrument shows the water in the reactor.",
+     "on": ["valve>floor", "floor", "alarms", "alarms>staff"],
+     "hit": ["floor"]
+    },
+    {
+     "name": "The wrong help",
+     "text": "The staff feared too much water in the system, and turned the emergency cooling down.",
+     "ref": 57,
+     "on": ["staff", "staff>cool", "cool"],
+     "hit": ["staff"]
+    },
+    {
+     "name": "The core melts",
+     "text": "Without enough water, the core became too hot, and part of it melted.",
+     "ref": 57,
+     "on": ["cool>core", "core"],
+     "hit": ["core"],
+     "cut": ["cool>core"]
+    }
+   ],
+   "quirk": {
+    "text": "The other reactor of the plant ran until 2019. It is to start again in 2027 or 2028, to give power to data centers of Microsoft.",
+    "ref": 58
+   },
+   "doors": [
+    ["assembly:reactor", "Take a reactor apart"],
+    ["tech:nuclear-power", "Read about: nuclear power"]
+   ]
+  },
+  {
+   "id": "pinto",
+   "name": "The Ford Pinto",
+   "date": "1978-06-09",
+   "year": 1978,
+   "kind": "things",
+   "what": "The fuel tank of a small car could break in a crash from behind, and burn. A Ford memo weighed the cost of a repair against lives. Ford recalled 1.5 million cars.",
+   "ref": 64,
+   "story": "The Pinto was a small Ford of 1970, developed in 25 months instead of the usual 43. Its fuel tank lay at the back, with little to protect it. In some crashes from behind, it broke and the car burned. In 1977, a magazine printed a Ford memo that compared the cost of safer fuel systems with the value of lives. The public was angry. In June 1978, Ford recalled 1.5 million cars. Later studies say that the Pinto was about as safe as other small cars of its time.",
+   "quote": {
+    "text": "end public concern that has resulted from criticism of the fuel systems in these vehicles",
+    "by": "Ford, on the purpose of the recall, 1978",
+    "ref": 64
+   },
+   "cost": "The road safety agency counted 27 deaths in crashes from behind with fire, from 1970 to the middle of 1977.",
+   "text": [
+    "flowchart LR",
+    "  subgraph make [At Ford]",
+    "    plan[25 months] --> car[Pinto]",
+    "    tests[Crash tests] -->|weak at low speed| makers[Engineers]",
+    "    makers --> car",
+    "    memo[Memo on costs]",
+    "  end",
+    "  subgraph road [On the road]",
+    "    hit[Crash from behind] --> tank[Fuel tank]",
+    "    tank --> fire[Fire]",
+    "  end",
+    "  car --> tank",
+    "  memo -->|printed in 1977| press[Magazine]",
+    "  press --> agency[Road safety agency]",
+    "  fire --> agency",
+    "  agency -->|recall| fix[Shield for the tank]"
+   ],
+   "draw": {
+    "plan": "clock",
+    "car": "truck",
+    "tests": "flask",
+    "makers": "users",
+    "memo": "document",
+    "hit": "warning",
+    "tank": "database",
+    "fire": "fire",
+    "press": "megaphone",
+    "agency": "certificate",
+    "fix": "shield"
+   },
+   "chain": [
+    {
+     "name": "A car in a hurry",
+     "text": "The Pinto was to weigh little and to cost less than 2,000 dollars. It was ready in 25 months.",
+     "ref": 64,
+     "on": ["plan", "plan>car", "car"]
+    },
+    {
+     "name": "Tests with a bad result",
+     "text": "Tests from 1970 on showed weak tanks at fairly low speed. They were made for a planned rule, and no report of the time shows much concern.",
+     "ref": 64,
+     "stop": "A bad result in a test changes the car before it is sold.",
+     "on": ["tests", "tests>makers", "makers", "makers>car"],
+     "hit": ["tests"]
+    },
+    {
+     "name": "A crash from behind",
+     "text": "The tank could break in such a crash, and the fuel could burn.",
+     "ref": 64,
+     "stop": "A plastic shield keeps sharp parts away from the tank. The recall added it.",
+     "on": ["car>tank", "hit", "hit>tank", "tank", "tank>fire", "fire"],
+     "hit": ["tank", "fire"]
+    },
+    {
+     "name": "A price for a life",
+     "text": "The memo set 11 dollars for each of 12.5 million cars, 137 million in all, against a benefit of 49.5 million for 180 lives a year.",
+     "ref": 64,
+     "on": ["memo", "memo>press", "press"],
+     "hit": ["memo"]
+    },
+    {
+     "name": "Pressure",
+     "text": "Readers got a coupon to write to the agency. It first saw too little evidence, and then found a defect.",
+     "ref": 64,
+     "stop": "The agency counts such fires from the first year on.",
+     "on": ["press>agency", "agency", "fire>agency"]
+    },
+    {
+     "name": "The recall",
+     "text": "Ford disagreed, and recalled the cars days before an order. It added a shield, a longer filler tube and a better seal.",
+     "ref": 64,
+     "on": ["agency>fix", "fix"]
+    }
+   ],
+   "quirk": {
+    "text": "The famous memo was not about the Pinto and not about crashes from behind. It was about cars of all makers that roll over. The magazine also claimed 500 to 900 deaths, far more than the agency found.",
+    "ref": 64
+   },
+   "doors": [
+    ["links:failures-note7", "See another recall: the Galaxy Note 7"]
+   ]
+  },
+  {
    "id": "arpanet",
    "name": "The ARPANET stops",
    "date": "1980-10-27",
@@ -498,6 +690,193 @@
     ["assembly:imp", "Open the machine: ARPANET IMP"],
     ["tech:arpanet", "Read about: ARPANET"],
     ["links:headers-arpanet", "See the ARPANET header"]
+   ]
+  },
+  {
+   "id": "petrov",
+   "name": "Five missiles that were not",
+   "date": "1983-09-26",
+   "year": 1983,
+   "kind": "people",
+   "what": "Satellites of the Soviet Union reported five American missiles. The officer on duty did not believe the computer. It was sunlight on high clouds.",
+   "ref": 59,
+   "story": "Shortly after midnight on September 26, 1983, a computer near Moscow reported one missile from the United States, and then four more. The plan of the Soviet Union for such a warning was an immediate counterattack. Stanislav Petrov, the officer on duty, had to pass the warning on. He thought that a real first strike would be much larger than five missiles, and he did not yet trust the new system. He waited for other evidence. None came. The satellites had seen sunlight on high clouds.",
+   "quote": {
+    "text": "I think that this is the closest our country has come to accidental nuclear war.",
+    "by": "Bruce G. Blair, expert on nuclear strategy",
+    "ref": 59
+   },
+   "cost": "Nobody was hurt. A counterattack would probably have led to a full nuclear war.",
+   "text": [
+    "flowchart LR",
+    "  subgraph sky [In space]",
+    "    sun[Sunlight on clouds] --> sat[Warning satellites]",
+    "  end",
+    "  subgraph bunker [Bunker near Moscow]",
+    "    sat -->|five missiles| comp[Computer]",
+    "    comp -->|alarm| man[Officer on duty]",
+    "  end",
+    "  radar[Radar on the ground] -->|sees nothing| man",
+    "  subgraph above [Those who decide]",
+    "    man -.->|not passed on| chief[His superiors]",
+    "    chief -.-> strike[Counterattack]",
+    "  end"
+   ],
+   "draw": {
+    "sun": "cloud",
+    "sat": "satellite",
+    "comp": "computer",
+    "man": "user",
+    "radar": "mast",
+    "chief": "users",
+    "strike": "warning"
+   },
+   "chain": [
+    {
+     "name": "A rare angle of the sun",
+     "text": "The sun, high clouds and the path of the satellites stood in a rare line. The light looked like the start of missiles.",
+     "ref": 59,
+     "stop": "A second satellite looks from another angle. This was added later.",
+     "on": ["sun", "sun>sat", "sat"],
+     "hit": ["sat"]
+    },
+    {
+     "name": "One, then four more",
+     "text": "The computer reported one missile, and soon four more behind it.",
+     "ref": 59,
+     "stop": "The computer compares the satellites with another kind of sensor.",
+     "on": ["sat>comp", "comp"],
+     "hit": ["comp"]
+    },
+    {
+     "name": "It does not fit",
+     "text": "Petrov had learned that a first strike would be massive. Five missiles seemed an illogical start.",
+     "ref": 59,
+     "on": ["comp>man", "man"]
+    },
+    {
+     "name": "The radar sees nothing",
+     "text": "Radar on the ground could not see beyond the horizon. Minutes later, it still showed no missiles.",
+     "ref": 59,
+     "stop": "Two independent sources must agree before an alarm counts.",
+     "on": ["radar", "radar>man"]
+    },
+    {
+     "name": "A person says no",
+     "text": "Petrov treated it as a false alarm and did not send it up the chain of command. So nobody had to decide about a counterattack.",
+     "ref": 59,
+     "on": ["man>chief", "chief", "chief>strike", "strike"],
+     "cut": ["man>chief", "chief>strike"]
+    }
+   ],
+   "quirk": {
+    "text": "Petrov was praised first, and then reprimanded for his paperwork: he had not written the event into the military diary. He said that a reward for him would have meant a punishment for those who built the system.",
+    "ref": 59
+   },
+   "doors": [
+    ["tech:radar", "Read about: radar"],
+    ["assembly:geosat", "Take a satellite apart"]
+   ]
+  },
+  {
+   "id": "bhopal",
+   "name": "Bhopal",
+   "date": "1984-12-03",
+   "year": 1984,
+   "kind": "plants",
+   "what": "Water got into a tank of a pesticide factory in India. Poison gas went over a sleeping city. The safety systems of the factory were broken, off or too small.",
+   "ref": 63,
+   "story": "In the night to December 3, 1984, water got into a tank with 42 tons of methyl isocyanate at the factory of Union Carbide in Bhopal, India. The tank became hot, and about 30 tons of the poison went into the air within an hour. More than 500,000 people were exposed. The cooling of the tanks had been off for almost three years. The tower that burns such gas was under repair. How the water got in is disputed: the company speaks of sabotage, and others of bad maintenance.",
+   "quote": {
+    "text": "Carbide is more interested in getting information from us than in helping our relief work.",
+    "by": "A spokesman of the Indian government, after the leak",
+    "ref": 63
+   },
+   "cost": "The first official number was 2,259 deaths, later 3,787. Others estimate 8,000 and more. The company paid 470 million dollars in 1989.",
+   "text": [
+    "flowchart LR",
+    "  subgraph factory [Factory]",
+    "    water[Water] --> tank[Tank with 42 tons]",
+    "    cooler[Cooling, switched off] -.-> tank",
+    "    tank -->|gas| scrub[Scrubber, on standby]",
+    "    scrub -.->|pipe is missing| flare[Flare tower]",
+    "  end",
+    "  subgraph town [Bhopal]",
+    "    siren[Siren for the city] -.->|soon switched off| people[People]",
+    "  end",
+    "  scrub -->|30 tons| air[Air]",
+    "  air --> people",
+    "  save[Owner] --> cooler"
+   ],
+   "draw": {
+    "water": "drive",
+    "tank": "database",
+    "cooler": "off",
+    "scrub": "funnel",
+    "flare": "fire",
+    "siren": "megaphone",
+    "people": "users",
+    "air": "cloud",
+    "save": "building"
+   },
+   "chain": [
+    {
+     "name": "A tank that is too full",
+     "text": "The rules of the company allowed about 30 tons in such a tank. It held 42, and they could not be pumped out.",
+     "ref": 63,
+     "stop": "No more is made while a tank cannot be emptied.",
+     "on": ["tank"],
+     "hit": ["tank"]
+    },
+    {
+     "name": "The cooling is off",
+     "text": "The cooling was shut down in January 1982. The alarm for a hot tank had been disconnected long before the night of the leak.",
+     "ref": 63,
+     "stop": "The tank stays cold, and the alarm stays on.",
+     "on": ["save", "save>cooler", "cooler", "cooler>tank"],
+     "hit": ["cooler"],
+     "cut": ["cooler>tank"]
+    },
+    {
+     "name": "Water gets in",
+     "text": "Water and the liquid in the tank react and become hot. The pressure rose quickly.",
+     "ref": 63,
+     "on": ["water", "water>tank"],
+     "hit": ["tank"]
+    },
+    {
+     "name": "Nothing stops the gas",
+     "text": "The scrubber was on standby and too small. The flare tower lacked a piece of pipe.",
+     "ref": 63,
+     "stop": "The factory runs only when all its safety systems work.",
+     "on": ["tank>scrub", "scrub", "scrub>flare", "flare"],
+     "hit": ["scrub", "flare"],
+     "cut": ["scrub>flare"]
+    },
+    {
+     "name": "The siren goes silent",
+     "text": "The siren for the city sounded only briefly. By the rules of the factory, it was turned off so that nobody would be alarmed.",
+     "ref": 63,
+     "stop": "The city is warned at once, and knows what to do.",
+     "on": ["siren", "siren>people"],
+     "hit": ["siren"],
+     "cut": ["siren>people"]
+    },
+    {
+     "name": "Over the city",
+     "text": "The gas went over the houses near the factory. Many people noticed it only by breathing it.",
+     "ref": 63,
+     "on": ["scrub>air", "air", "air>people", "people"],
+     "hit": ["people"]
+    }
+   ],
+   "quirk": {
+    "text": "Sirens for the workers and for the city once sounded together. In 1982, they were separated, so that the factory could sound its alarm without the city hearing it.",
+    "ref": 63
+   },
+   "doors": [
+    ["links:failures-texascity", "See another one: Texas City"],
+    ["links:failures-chernobyl", "See another one: Chernobyl"]
    ]
   },
   {
@@ -599,11 +978,107 @@
    ]
   },
   {
+   "id": "challenger",
+   "name": "Challenger",
+   "date": "1986-01-28",
+   "year": 1986,
+   "kind": "people",
+   "what": "A rubber ring in a booster rocket did not seal in the cold. The engineers had said so the evening before. The space shuttle broke apart, and seven people died.",
+   "ref": 51,
+   "story": "On January 28, 1986, the space shuttle Challenger broke apart 73 seconds into its flight. All seven people on board died. Hot gas had passed a rubber ring in a joint of a booster rocket. Such rings had shown damage since the second shuttle flight in 1981. The evening before, engineers of the maker, Morton Thiokol, advised against a launch in the cold. NASA was not pleased. The managers of Thiokol then talked alone and changed the advice. Those who made the final decision never heard of the dispute.",
+   "quote": {
+    "text": "He turned to Bob Lund and asked him to take off his engineering hat and put on his management hat.",
+    "by": "Roger Boisjoly, engineer at Morton Thiokol, to the commission, 1986",
+    "ref": 52
+   },
+   "cost": "Seven people died. No shuttle flew for two years and eight months.",
+   "text": [
+    "flowchart LR",
+    "  subgraph talk [The evening before]",
+    "    eng[Engineers] -->|do not launch| boss[Managers of the maker]",
+    "    center[NASA rocket center] -->|not pleased| boss",
+    "  end",
+    "  subgraph pad [Launch]",
+    "    cold[Cold night] --> ring[Rubber rings]",
+    "    ring --> joint[Joint of the booster]",
+    "    joint -->|hot gas| ship[Space shuttle]",
+    "  end",
+    "  boss -->|launch| lead[Leaders of the launch]",
+    "  old[Damage since 1981] --> center",
+    "  lead --> ship"
+   ],
+   "draw": {
+    "eng": "users",
+    "boss": "building",
+    "center": "building",
+    "cold": "gauge",
+    "ring": "loop",
+    "joint": "gear",
+    "ship": "plane",
+    "lead": "user",
+    "old": "document"
+   },
+   "chain": [
+    {
+     "name": "Damage becomes normal",
+     "text": "After the second flight in 1981, a ring was partly burned. More flights had damage. It was called not desirable, but acceptable.",
+     "ref": 53,
+     "stop": "Flights stop until nobody finds damage any more.",
+     "on": ["old", "old>center"],
+     "hit": ["old"]
+    },
+    {
+     "name": "The engineers say no",
+     "text": "Their experience ended at 53 degrees Fahrenheit (12 °C). They advised not to launch below that.",
+     "ref": 52,
+     "stop": "No launch while the engineers object.",
+     "on": ["eng", "eng>boss"]
+    },
+    {
+     "name": "Another hat",
+     "text": "NASA did not like the advice. The managers of the maker talked alone, and then recommended the launch.",
+     "ref": 52,
+     "on": ["center", "center>boss", "boss"],
+     "hit": ["boss"]
+    },
+    {
+     "name": "The dispute stays below",
+     "text": "Those who made the decision did not know of the first advice, and not of the objections of the engineers.",
+     "ref": 52,
+     "stop": "Each objection goes up to the person who decides.",
+     "on": ["boss>lead", "lead"],
+     "hit": ["lead"]
+    },
+    {
+     "name": "Cold rubber",
+     "text": "Cold rubber is less elastic, so the rings did not close the joint fast enough.",
+     "ref": 51,
+     "on": ["cold", "cold>ring", "ring", "ring>joint"],
+     "hit": ["ring"]
+    },
+    {
+     "name": "73 seconds",
+     "text": "Hot gas came out of the joint and reached the tank. The shuttle broke apart.",
+     "ref": 51,
+     "on": ["joint", "joint>ship", "ship", "lead>ship"],
+     "hit": ["joint", "ship"]
+    }
+   ],
+   "quirk": {
+    "text": "The physicist Richard Feynman showed the cause on television: he put a piece of the rubber into a glass of cold water, and it lost its spring.",
+    "ref": 51
+   },
+   "doors": [
+    ["links:failures-apollo13", "See an earlier one: Apollo 13"],
+    ["assembly:booster", "Take a rocket apart"]
+   ]
+  },
+  {
    "id": "chernobyl",
    "name": "Chernobyl",
    "date": "1986-04-26",
    "year": 1986,
-   "kind": "things",
+   "kind": "plants",
    "what": "A test of the safety systems went wrong at night. The emergency button should have stopped the reactor. Because of how it was built, the button made its power jump.",
    "ref": 50,
    "story": "On April 26, 1986, the crew of reactor 4 at Chernobyl tested if a turbine that runs down could still drive the pumps. The test came many hours late and fell to the night shift. The power had dropped too far, and to raise it, almost all control rods were pulled out. When the crew pressed the emergency button, the rods went in with tips of graphite first. For a moment, these made the reaction stronger. The reactor exploded, and radioactive dust spread over Europe. The government said nothing for two days.",
@@ -1503,6 +1978,90 @@
    ]
   },
   {
+   "id": "california",
+   "name": "California runs short",
+   "date": "2001-01-17",
+   "when": "June 2000 to May 2001",
+   "year": 2001,
+   "kind": "plants",
+   "what": "California had enough power plants, but the lights went out. Traders held electricity back to raise the price. Some cities had blackouts, others brownouts.",
+   "ref": 73,
+   "story": "In 2000 and 2001, California ran short of electricity, although its plants could make much more than it used. The state had opened its market in 1998. Traders, above all of the company Enron, took plants offline on days of high demand and sold their electricity at up to twenty times the normal price. The local suppliers had to buy at any price, but could not charge their customers more. The lights went out in turns, for 1.5 million customers in March 2001. One large supplier went bankrupt.",
+   "cost": "Between 40 and 45 billion dollars. Pacific Gas & Electric went bankrupt, and so did Enron later that year.",
+   "text": [
+    "flowchart LR",
+    "  subgraph market [Market since 1998]",
+    "    trader[Traders] -->|take offline| plant[Power plants]",
+    "    trader -->|high price| supply[Local suppliers]",
+    "  end",
+    "  plant -->|too little| grid[Power grid]",
+    "  subgraph homes [Customers]",
+    "    city[Cities without power]",
+    "    la[Los Angeles, low voltage]",
+    "  end",
+    "  grid -->|in turns| city",
+    "  grid -->|brownout| la",
+    "  supply -->|capped price| city",
+    "  state[State] -->|rules| supply"
+   ],
+   "draw": {
+    "trader": "chart",
+    "plant": "building",
+    "supply": "plug",
+    "grid": "junction",
+    "city": "off",
+    "la": "gauge",
+    "state": "bank"
+   },
+   "chain": [
+    {
+     "name": "New rules",
+     "text": "A law of 1996 opened the market. Customers paid a capped price, but the suppliers had to buy from day to day at the price of the market.",
+     "ref": 73,
+     "stop": "Suppliers may sign long contracts at a fixed price.",
+     "on": ["state", "state>supply"],
+     "hit": ["state"]
+    },
+    {
+     "name": "Plants go offline",
+     "text": "California could make 45 gigawatts and needed 28. Traders let plants stop for maintenance on days with high demand.",
+     "ref": 73,
+     "stop": "Somebody checks why a plant stops on a hot day.",
+     "on": ["trader", "trader>plant", "plant"],
+     "hit": ["plant"]
+    },
+    {
+     "name": "The price explodes",
+     "text": "From April to December 2000, the price between companies rose by 800 percent.",
+     "ref": 73,
+     "stop": "The market has a limit for all prices, also for power from outside the state.",
+     "on": ["trader>supply", "supply"],
+     "hit": ["supply"]
+    },
+    {
+     "name": "Suppliers lose money",
+     "text": "They bought at a high price and sold at a low one. Customers saw no reason to save.",
+     "ref": 73,
+     "on": ["supply>city"]
+    },
+    {
+     "name": "The lights go out",
+     "text": "When there was too little, areas were switched off in turns. Los Angeles had its own supplier, and suffered only brownouts.",
+     "ref": 73,
+     "on": ["plant>grid", "grid", "grid>city", "city", "grid>la", "la"],
+     "hit": ["grid", "city"]
+    }
+   ],
+   "quirk": {
+    "text": "In a brownout, the power does not go away, but the voltage drops. Lamps glow weaker and motors run slower. Computers can misread their own signals and stop in a wrong state.",
+    "ref": 74
+   },
+   "doors": [
+    ["links:failures-blackout", "See another one: the Northeast blackout"],
+    ["tech:smart-meter", "Read about: smart meters"]
+   ]
+  },
+  {
    "id": "capacitors",
    "name": "The leaking capacitors",
    "date": "2002-09-01",
@@ -1676,7 +2235,7 @@
    "name": "The Northeast blackout",
    "date": "2003-08-14",
    "year": 2003,
-   "kind": "timing",
+   "kind": "plants",
    "what": "An alarm system stopped without a word. For more than an hour, nobody in the control room saw that power lines were failing.",
    "ref": 11,
    "story": "On a hot afternoon in August 2003, power lines in Ohio sagged into trees and switched off. The alarm program of the company FirstEnergy had stopped because of a fault, and nobody in the control room knew. So for more than an hour nobody acted, while more lines failed. Then the network broke down step by step. About 55 million people in eight American states and in Ontario lost their power. Most had it back by midnight.",
@@ -1762,6 +2321,106 @@
    ],
    "doors": [
     ["assembly:transformer", "Open the machine: Transformer"]
+   ]
+  },
+  {
+   "id": "texascity",
+   "name": "Texas City",
+   "date": "2005-03-23",
+   "year": 2005,
+   "kind": "plants",
+   "what": "A tower in an oil refinery was filled much too high. The level gauge was wrong, and a second alarm was silent. The vapor exploded, and 15 people died.",
+   "ref": 75,
+   "story": "On March 23, 2005, workers of BP in Texas City started a tower that separates parts of oil. The gauge of the tower was set wrongly and showed less than there was. A second alarm did not sound. Hot liquid ran over, went out of the top of an old vent and formed a cloud. A truck with a running engine probably lit it. All 15 dead were in office trailers that stood too near. For years, money for maintenance had been cut, and earlier warnings had not been followed.",
+   "quote": {
+    "text": "We have never seen a site where the notion ‘I could die today’ was so real.",
+    "by": "Consulting firm Telos, report on the refinery, January 2005",
+    "ref": 75
+   },
+   "cost": "15 people died, and 180 were injured. BP paid 2.1 billion dollars in settlements, and record fines.",
+   "text": [
+    "flowchart LR",
+    "  subgraph unit [The unit]",
+    "    feed[Liquid flows in] --> tower[Tower]",
+    "    tower -->|too full| vent[Old vent without flame]",
+    "  end",
+    "  subgraph room [Control room]",
+    "    gauge[Level gauge] -->|below 100%| oper[One tired operator]",
+    "    alarm[Second alarm] -.->|silent| oper",
+    "  end",
+    "  tower -->|true level| gauge",
+    "  vent --> cloud[Cloud of vapor]",
+    "  truck[Truck, engine running] --> cloud",
+    "  cloud --> trailers[Office trailers]",
+    "  cuts[Budget cuts] --> gauge"
+   ],
+   "draw": {
+    "feed": "funnel",
+    "tower": "database",
+    "vent": "megaphone",
+    "gauge": "gauge",
+    "oper": "user",
+    "alarm": "bell",
+    "cloud": "cloud",
+    "truck": "truck",
+    "trailers": "building",
+    "cuts": "chart"
+   },
+   "chain": [
+    {
+     "name": "Saving on repairs",
+     "text": "After a merger, BP ordered a cut of 25 percent in the costs. Part of it came from maintenance and training.",
+     "ref": 75,
+     "stop": "Known faults are repaired before the unit starts.",
+     "on": ["cuts", "cuts>gauge"],
+     "hit": ["cuts"]
+    },
+    {
+     "name": "A gauge that is wrong",
+     "text": "The gauge was made for a small part of the tower and was not set correctly. It showed less than 100 percent all the time.",
+     "ref": 75,
+     "stop": "A second gauge measures in another way.",
+     "on": ["tower>gauge", "gauge", "gauge>oper"],
+     "hit": ["gauge"]
+    },
+    {
+     "name": "A silent alarm",
+     "text": "A separate alarm for a high level failed. One operator watched three units without a supervisor.",
+     "ref": 75,
+     "stop": "The flow stops by itself when the tower is too full.",
+     "on": ["alarm", "alarm>oper", "oper"],
+     "hit": ["alarm"],
+     "cut": ["alarm>oper"]
+    },
+    {
+     "name": "The tower runs over",
+     "text": "Liquid flowed in, and almost nothing flowed out. Valves opened, and it shot out of the vent.",
+     "ref": 75,
+     "stop": "The vent leads to a flame that burns the gas safely. That was refused in 2002 to save 150,000 dollars.",
+     "on": ["feed", "feed>tower", "tower", "tower>vent", "vent"],
+     "hit": ["tower", "vent"]
+    },
+    {
+     "name": "The truck",
+     "text": "The cloud reached a truck with a running engine. It drew the vapor in and lit it at about 1:20 p.m.",
+     "ref": 75,
+     "on": ["vent>cloud", "cloud", "truck", "truck>cloud"],
+     "hit": ["cloud"]
+    },
+    {
+     "name": "Offices beside the unit",
+     "text": "The trailers stood close to the vent. The people in them had nothing to do with the start.",
+     "ref": 75,
+     "on": ["cloud>trailers", "trailers"],
+     "hit": ["trailers"]
+    }
+   ],
+   "quirk": {
+    "text": "The refinery had its best year in 2004, with more than a billion dollars of profit. The report with the warning is from January 2005, two months before the explosion.",
+    "ref": 75
+   },
+   "doors": [
+    ["links:failures-deepwater", "See the next one: Deepwater Horizon"]
    ]
   },
   {
@@ -1857,6 +2516,403 @@
     ["tech:integrated-circuit", "Read about: integrated circuits"]
    ],
    "when": "November 2005 to 2009"
+  },
+  {
+   "id": "af447",
+   "name": "Air France 447",
+   "date": "2009-06-01",
+   "year": 2009,
+   "kind": "people",
+   "what": "Ice blocked the speed sensors, and the autopilot gave the plane back to the pilots. One of them pulled the nose up. In four minutes, 228 people were dead.",
+   "ref": 56,
+   "story": "On June 1, 2009, an Airbus A330 flew at night from Rio de Janeiro to Paris. Ice crystals blocked the small tubes that measure the speed, so the autopilot switched itself off. The plane itself was in good order. One pilot pulled the nose up and kept it there, until the wings no longer carried the plane. The warning for this stopped when the computer no longer believed the speed. A little over four minutes after the autopilot had gone, the plane hit the Atlantic.",
+   "quote": {
+    "text": "We’ve lost all control of the aeroplane, we don’t understand anything, we’ve tried everything.",
+    "by": "The second pilot to the captain, from the voice recorder",
+    "ref": 56
+   },
+   "cost": "All 228 people died. In May 2026, a court found Airbus and Air France guilty, with a fine of 225,000 euros each.",
+   "text": [
+    "flowchart LR",
+    "  subgraph out [Outside]",
+    "    ice[Ice crystals] --> tube[Speed tubes]",
+    "  end",
+    "  subgraph auto [Computers]",
+    "    tube -->|no good speed| comp[Flight computer]",
+    "    comp -->|switches off| pilot2[Autopilot]",
+    "    comp -->|starts and stops| warn[Stall warning]",
+    "  end",
+    "  subgraph cockpit [Cockpit]",
+    "    right[Pilot who flies] -->|nose up| stick[Two side sticks]",
+    "    left[Second pilot] -->|nose down| stick",
+    "  end",
+    "  pilot2 --> right",
+    "  warn --> left",
+    "  stick --> plane[Airbus A330]"
+   ],
+   "draw": {
+    "ice": "cloud",
+    "tube": "gauge",
+    "comp": "computer",
+    "pilot2": "robot",
+    "warn": "bell",
+    "right": "user",
+    "left": "user",
+    "stick": "gear",
+    "plane": "plane"
+   },
+   "chain": [
+    {
+     "name": "Ice in the tubes",
+     "text": "Airbus had recommended other tubes in 2007 because of water in them. It was not an order, so the airline could choose.",
+     "ref": 56,
+     "stop": "Better tubes are an order for all planes of this type.",
+     "on": ["ice", "ice>tube", "tube"],
+     "hit": ["tube"]
+    },
+    {
+     "name": "The autopilot lets go",
+     "text": "Without a good speed, the computer switched the autopilot off at 02:10:05. The pilots had to fly by hand, at night, in turbulence.",
+     "ref": 56,
+     "stop": "The pilots have trained for this: keep the wings level and wait.",
+     "on": ["tube>comp", "comp", "comp>pilot2", "pilot2", "pilot2>right"],
+     "hit": ["comp"],
+     "cut": ["comp>pilot2"]
+    },
+    {
+     "name": "Nose up",
+     "text": "The pilot pulled his stick back. The plane climbed, lost speed, and the wings lost their lift.",
+     "ref": 56,
+     "on": ["right", "right>stick"],
+     "hit": ["right"]
+    },
+    {
+     "name": "A warning that stops",
+     "text": "The plane stood so steep in the air that the computer took all speeds as wrong, and the warning ended. When the nose went down, it came back.",
+     "ref": 56,
+     "stop": "The warning goes on as long as the danger does.",
+     "on": ["comp>warn", "warn", "warn>left"],
+     "hit": ["warn"]
+    },
+    {
+     "name": "Two sticks",
+     "text": "The second pilot pushed the nose down, while the first still pulled. The sticks do not move together, so nobody felt it.",
+     "ref": 56,
+     "on": ["left", "left>stick", "stick"],
+     "hit": ["stick"]
+    },
+    {
+     "name": "Down to the sea",
+     "text": "The captain came back into the cockpit and understood late. At 02:14:28, the recorders stopped.",
+     "ref": 56,
+     "on": ["stick>plane", "plane"],
+     "hit": ["plane"]
+    }
+   ],
+   "quirk": {
+    "text": "The speed was shown correctly again after about a minute. The plane was in good order, but it was falling with its nose up, and the pilots did not see why.",
+    "ref": 56
+   },
+   "doors": [
+    ["assembly:airliner", "Take an airliner apart"],
+    ["tech:air-traffic-control", "Read about: air traffic control"]
+   ]
+  },
+  {
+   "id": "fukushima",
+   "name": "Fukushima",
+   "date": "2011-03-11",
+   "year": 2011,
+   "kind": "plants",
+   "what": "An earthquake cut the power of a nuclear plant, and a wave drowned its generators. Without power, there was no cooling. Three reactors melted.",
+   "ref": 60,
+   "story": "On March 11, 2011, a strong earthquake cut all power lines to the plant Fukushima Daiichi in Japan. The reactors stopped, and diesel generators started, as planned. About 50 minutes later, a wave of 13 to 14 meters came over the wall. It flooded generators and switches, many of them in basements. The plant lost its cooling, the cores of three reactors melted, and hydrogen exploded. The owner, TEPCO, had calculated a much larger wave than the plant was built for, before the accident. No additional protection was built.",
+   "quote": {
+    "text": "A major factor that contributed to the accident was the widespread assumption in Japan that its nuclear power plants were so safe that an accident of this magnitude was simply unthinkable.",
+    "by": "Yukiya Amano, Director General of the IAEA, 2015",
+    "ref": 60
+   },
+   "cost": "At least 164,000 people had to leave their homes. The evacuation of hospitals and nursing homes led to 51 deaths.",
+   "text": [
+    "flowchart LR",
+    "  subgraph sea [The sea]",
+    "    quake[Earthquake] --> wave[Wave, 13 to 14 m]",
+    "  end",
+    "  subgraph plant [The plant]",
+    "    wall[Sea wall] -.->|too low| diesel[Generators in basements]",
+    "    diesel --> pump[Cooling pumps]",
+    "    pump --> core[Three reactors]",
+    "    core -->|hydrogen| roof[Explosions]",
+    "  end",
+    "  quake -->|cuts| lines[Power lines]",
+    "  lines --> pump",
+    "  wave --> wall",
+    "  study[Study of 2008] -.->|no work follows| wall",
+    "  core --> people[People nearby]"
+   ],
+   "draw": {
+    "quake": "warning",
+    "wave": "chart",
+    "wall": "wall",
+    "diesel": "battery",
+    "pump": "gear",
+    "core": "safe",
+    "roof": "fire",
+    "lines": "cable",
+    "study": "document",
+    "people": "users"
+   },
+   "chain": [
+    {
+     "name": "A calculation is put aside",
+     "text": "A study of the owner in 2008 saw an immediate need for better protection against the sea. Nothing was built before the wave came.",
+     "ref": 61,
+     "stop": "A simple protection is built at once, while the studies go on.",
+     "on": ["study", "study>wall"],
+     "hit": ["study"],
+     "cut": ["study>wall"]
+    },
+    {
+     "name": "The earthquake",
+     "text": "It cut all power lines from outside. The reactors shut down, and the generators started.",
+     "ref": 60,
+     "on": ["quake", "quake>lines", "lines", "lines>pump", "quake>wave"],
+     "cut": ["lines>pump"]
+    },
+    {
+     "name": "The wave",
+     "text": "The plant was protected against 5.5 meters. The wave was more than twice as high.",
+     "ref": 60,
+     "stop": "The wall is higher, or the plant stands higher.",
+     "on": ["wave", "wave>wall", "wall", "wall>diesel"],
+     "hit": ["wall"]
+    },
+    {
+     "name": "Generators under water",
+     "text": "Most generators or their switches were in basements. They failed almost together.",
+     "ref": 61,
+     "stop": "One generator stands high and dry, far from the others. At reactor 6, one did.",
+     "on": ["diesel", "diesel>pump"],
+     "hit": ["diesel"],
+     "cut": ["diesel>pump"]
+    },
+    {
+     "name": "No cooling",
+     "text": "A reactor that is off still makes heat for a long time. Without pumps, the water boiled away and the cores melted.",
+     "ref": 60,
+     "on": ["pump", "pump>core", "core"],
+     "hit": ["pump", "core"],
+     "cut": ["pump>core"]
+    },
+    {
+     "name": "Hydrogen and evacuation",
+     "text": "Hot metal and steam made hydrogen, and it exploded. The people nearby had to leave.",
+     "ref": 61,
+     "on": ["core>roof", "roof", "core>people", "people"],
+     "hit": ["roof", "people"]
+    }
+   ],
+   "quirk": {
+    "text": "The evacuation is accused of having done more harm than it prevented. The IAEA report cites the United Nations: no deaths or acute diseases from radiation were seen among workers and the public.",
+    "ref": 60
+   },
+   "doors": [
+    ["assembly:reactor", "Take a reactor apart"],
+    ["links:failures-chernobyl", "See another one: Chernobyl"]
+   ]
+  },
+  {
+   "id": "deepwater",
+   "name": "Deepwater Horizon",
+   "date": "2010-04-20",
+   "year": 2010,
+   "kind": "plants",
+   "what": "The crew of an oil rig misread a pressure test. Gas came up and exploded. The last safety device at the sea floor had an empty battery. Oil flowed for 87 days.",
+   "ref": 62,
+   "story": "On April 20, 2010, the oil rig Deepwater Horizon was closing a well in the Gulf of Mexico, five weeks late. The cement at the bottom did not hold. One pressure gauge warned of it, but the crew believed another one. Gas rose to the rig and exploded. 11 workers died, and the rig sank two days later. A large device on the sea floor should have cut the pipe and closed the well, but it failed. Oil flowed into the sea for 87 days.",
+   "cost": "11 workers died, and 17 were injured. It is the largest oil spill at sea by accident. BP agreed to pay 18.7 billion dollars in 2015.",
+   "text": [
+    "flowchart LR",
+    "  subgraph deep [Below the sea floor]",
+    "    oil[Oil and gas] --> cement[Cement]",
+    "  end",
+    "  subgraph floor [On the sea floor]",
+    "    cement -->|leaks| shut[Blowout preventer]",
+    "    power[Empty battery] -.-> shut",
+    "  end",
+    "  subgraph rig [Oil rig]",
+    "    test[Pressure test] -->|misread| crew[Crew]",
+    "    gas[Gas alarm] -.->|fails| crew",
+    "    shut --> deck[Deck]",
+    "    deck --> engines[Diesel engines]",
+    "  end",
+    "  cement --> test",
+    "  shut -->|87 days| sea[The sea]"
+   ],
+   "draw": {
+    "oil": "drive",
+    "cement": "wall",
+    "shut": "safe",
+    "power": "battery",
+    "test": "gauge",
+    "crew": "users",
+    "gas": "bell",
+    "deck": "building",
+    "engines": "fire",
+    "sea": "ship"
+   },
+   "chain": [
+    {
+     "name": "The cement does not hold",
+     "text": "A memo of BP had warned that the work with the cement would probably not succeed. Two valves at the bottom did not close either.",
+     "ref": 62,
+     "stop": "The cement is tested before work goes on. It would have cost 128,000 dollars.",
+     "on": ["oil", "oil>cement", "cement"],
+     "hit": ["cement"]
+    },
+    {
+     "name": "Two gauges, two answers",
+     "text": "One pipe showed no flow, another 1,400 psi (97 bar). There was no detailed plan for this test, and the crew believed the first.",
+     "ref": 62,
+     "stop": "A test with two different answers has failed.",
+     "on": ["cement>test", "test", "test>crew"],
+     "hit": ["test"]
+    },
+    {
+     "name": "Seen too late",
+     "text": "More liquid came out of the well than went in. Nobody noticed it soon enough.",
+     "ref": 62,
+     "stop": "An alarm compares what goes in with what comes out.",
+     "on": ["crew", "cement>shut"]
+    },
+    {
+     "name": "Gas on the deck",
+     "text": "The gas alarm failed. Gas got into the diesel engines and probably exploded there.",
+     "ref": 62,
+     "on": ["gas", "gas>crew", "shut>deck", "deck", "deck>engines", "engines"],
+     "hit": ["gas", "engines"],
+     "cut": ["gas>crew"]
+    },
+    {
+     "name": "The last safety device",
+     "text": "The device at the sea floor was to cut the pipe. It had a flat battery and a bad switch.",
+     "ref": 62,
+     "stop": "Somebody tests the device that must never fail.",
+     "on": ["power", "power>shut", "shut"],
+     "hit": ["power", "shut"],
+     "cut": ["power>shut"]
+    },
+    {
+     "name": "87 days",
+     "text": "The rig sank on April 22. The open well could not be closed for 87 days.",
+     "ref": 62,
+     "on": ["shut>sea", "sea"],
+     "hit": ["sea"]
+    }
+   ],
+   "quirk": {
+    "text": "Rigs could have had a remote control that works by sound through the water. In 2003, the authority decided not to require it, because rigs had other ways to close a well.",
+    "ref": 62
+   },
+   "doors": [
+    ["links:failures-texascity", "See an earlier one of BP: Texas City"]
+   ]
+  },
+  {
+   "id": "flashcrash",
+   "name": "The flash crash",
+   "date": "2010-05-06",
+   "year": 2010,
+   "kind": "timing",
+   "what": "A program sold shares worth 4.1 billion dollars and did not look at the price. Other programs passed them on in seconds. Prices fell to one cent, and came back.",
+   "ref": 69,
+   "story": "On May 6, 2010, a fund let a program sell contracts on the US stock market for 4.1 billion dollars. It was told to follow the volume of trade, and not the price or the time. Fast programs bought the contracts and sold them to each other at once. That looked like more trade, so the first program sold even faster. The market lost almost 1,000 points within minutes. A pause of five seconds broke the circle. Most prices were back after about twenty minutes.",
+   "quote": {
+    "text": "the interaction between automated execution programs and algorithmic trading strategies can quickly erode liquidity and result in disorderly markets",
+    "by": "US CFTC and SEC, report of September 2010",
+    "ref": 69
+   },
+   "cost": "Over 20,000 trades at prices far from the true ones. Trades that were 60 percent or more off were cancelled afterward.",
+   "text": [
+    "flowchart LR",
+    "  subgraph fund [A fund]",
+    "    order[Order for 4.1 billion] --> prog[Selling program]",
+    "  end",
+    "  subgraph market [Market for contracts]",
+    "    prog -->|sells| book[Contracts]",
+    "    fast[Fast programs] -->|pass them on| book",
+    "    book -->|more trade| prog",
+    "    stop[Pause of 5 seconds] --> book",
+    "  end",
+    "  book --> shares[Shares]",
+    "  buyer[Buyers] -.->|step back| shares",
+    "  shares -->|one cent| people[Savers]"
+   ],
+   "draw": {
+    "order": "document",
+    "prog": "gear",
+    "book": "queue",
+    "fast": "chip",
+    "stop": "pause",
+    "shares": "chart",
+    "buyer": "users",
+    "people": "user"
+   },
+   "chain": [
+    {
+     "name": "A program without a price",
+     "text": "The program was to sell 9 percent of what was traded each minute. Price and time did not matter to it.",
+     "ref": 69,
+     "stop": "The program has a lowest price.",
+     "on": ["order", "order>prog", "prog"],
+     "hit": ["prog"]
+    },
+    {
+     "name": "A nervous day",
+     "text": "The market was already weak. Few buyers were left for so many contracts.",
+     "ref": 69,
+     "stop": "Large orders are spread over the day. An earlier one of this size took five hours.",
+     "on": ["prog>book"]
+    },
+    {
+     "name": "A hot potato",
+     "text": "Fast programs sold the contracts to each other: 27,000 of them in 14 seconds. Almost nothing went to real buyers.",
+     "ref": 69,
+     "on": ["fast", "fast>book", "book"],
+     "hit": ["book"]
+    },
+    {
+     "name": "The circle",
+     "text": "All this passing on counted as trade. So the first program sold faster and faster.",
+     "ref": 69,
+     "stop": "The program counts only trades with real buyers.",
+     "on": ["book>prog"],
+     "hit": ["prog"]
+    },
+    {
+     "name": "One cent",
+     "text": "Programs that buy shares switched themselves off. Some shares sold for one cent, and others for 100,000 dollars.",
+     "ref": 69,
+     "stop": "A share that falls too fast is paused.",
+     "on": ["book>shares", "shares", "buyer", "buyer>shares", "shares>people", "people"],
+     "hit": ["shares"],
+     "cut": ["buyer>shares"]
+    },
+    {
+     "name": "Five seconds of silence",
+     "text": "At 2:45:28 p.m., the exchange stopped trade in the contracts for five seconds. Buyers came back, and the prices rose.",
+     "ref": 69,
+     "on": ["stop", "stop>book"]
+    }
+   ],
+   "quirk": {
+    "text": "Five years later, a man was charged who had traded from the house of his parents near London. He had placed large orders that he meant to cancel. How much he had to do with the crash is disputed.",
+    "ref": 70
+   },
+   "doors": [
+    ["links:failures-knight", "See another one: Knight Capital"],
+    ["tech:microwave-trading", "Read about: trade by microwave"]
+   ]
   },
   {
    "id": "knight",
@@ -2220,6 +3276,97 @@
    ]
   },
   {
+   "id": "robodebt",
+   "name": "Robodebt",
+   "date": "2016-07-01",
+   "when": "July 2016 to May 2020",
+   "year": 2016,
+   "kind": "people",
+   "what": "A computer in Australia calculated debts of people on welfare from an average that was not true. It sent up to 20,000 letters a week. The method was against the law.",
+   "ref": 66,
+   "story": "From July 2016, Australia let a computer look for people who had received too much welfare money. It took the income of a year from the tax office, and divided it into equal parts. Many people work only in some weeks, so the result was wrong. The letters asked them to prove that they owed nothing. In 2019, the government accepted in court that the method was unlawful. It gave back 470,000 debts. A royal commission heard that lawyers had advised against it before the start.",
+   "quote": {
+    "text": "costly failure of public administration, in both human and economic terms",
+    "by": "Royal Commission into the Robodebt Scheme, July 2023",
+    "ref": 66
+   },
+   "cost": "470,000 wrong debts, and a settlement of 1.8 billion Australian dollars. Critics report suicides after such letters.",
+   "text": [
+    "flowchart LR",
+    "  subgraph office [Welfare office]",
+    "    pay[Payments every two weeks] --> comp[Computer]",
+    "    law[Legal advice] -.->|left as a draft| comp",
+    "    check[Check by a person] -.->|removed| letter[Letter]",
+    "    comp --> letter",
+    "  end",
+    "  tax[Income of a year] -->|average| comp",
+    "  letter -->|prove it| person[Person on welfare]",
+    "  person --> court[Court]",
+    "  court -->|unlawful| back[Money back]"
+   ],
+   "draw": {
+    "pay": "document",
+    "comp": "computer",
+    "law": "certificate",
+    "check": "user",
+    "letter": "mail",
+    "tax": "table",
+    "person": "users",
+    "court": "bank",
+    "back": "card"
+   },
+   "chain": [
+    {
+     "name": "A warning in a draft",
+     "text": "Lawyers wrote before the start that the plan did not follow the law. The advice was left as a draft.",
+     "ref": 66,
+     "stop": "The plan does not start before the lawyers agree.",
+     "on": ["law", "law>comp"],
+     "hit": ["law"],
+     "cut": ["law>comp"]
+    },
+    {
+     "name": "A year is not a week",
+     "text": "Welfare is counted every two weeks. The tax office knows only the income of the whole year, and the computer spread it evenly.",
+     "ref": 66,
+     "stop": "The real income of each two weeks is used.",
+     "on": ["pay", "pay>comp", "tax", "tax>comp", "comp"],
+     "hit": ["comp"]
+    },
+    {
+     "name": "Nobody looks at it",
+     "text": "Before, people had checked about 20,000 cases a year. The computer could send as many letters each week.",
+     "ref": 66,
+     "stop": "A person looks at each debt before the letter goes out.",
+     "on": ["check", "check>letter", "comp>letter", "letter"],
+     "hit": ["check"],
+     "cut": ["check>letter"]
+    },
+    {
+     "name": "Prove that you owe nothing",
+     "text": "People had to find old payslips, some from years for which nobody has to keep them.",
+     "ref": 66,
+     "stop": "The office has to prove the debt.",
+     "on": ["letter>person", "person"],
+     "hit": ["person"]
+    },
+    {
+     "name": "The court",
+     "text": "In November 2019, the government agreed that the average was no lawful basis for a debt. The debts were cancelled and paid back.",
+     "ref": 66,
+     "on": ["person>court", "court", "court>back", "back"]
+    }
+   ],
+   "quirk": {
+    "text": "Some letters went to people who were already dead.",
+    "ref": 66
+   },
+   "doors": [
+    ["tech:batch-processing", "Read about: batch processing"],
+    ["links:failures-postoffice", "See another one: the Post Office"]
+   ]
+  },
+  {
    "id": "note7",
    "name": "The Galaxy Note 7",
    "date": "2016-09-02",
@@ -2415,6 +3562,301 @@
    ]
   },
   {
+   "id": "max737",
+   "name": "Boeing 737 MAX",
+   "date": "2018-10-29",
+   "when": "October 29, 2018 and March 10, 2019",
+   "year": 2018,
+   "kind": "people",
+   "what": "New software pushed the nose of the plane down when one sensor said so. The sensor was wrong, and the pilots did not know the software. Two crashes killed 346 people.",
+   "ref": 54,
+   "story": "The Boeing 737 MAX got larger engines, and they changed how it flies. Boeing added software, MCAS, that pushes the nose down by itself. It listened to only one sensor. Boeing did not describe it in the flight manual. In October 2018 and in March 2019, a wrong value from the sensor started the software again and again, and two planes crashed. Boeing knew from a test in 2012 that a pilot could need more than 10 seconds to react, and that this could be catastrophic.",
+   "quote": {
+    "text": "the horrific culmination of a series of faulty technical assumptions by Boeing’s engineers, a lack of transparency on the part of Boeing’s management, and grossly insufficient oversight by the FAA",
+    "by": "Committee of the US House of Representatives, final report, 2020",
+    "ref": 54
+   },
+   "cost": "346 people died in two crashes. A diver also died in the search for the first plane.",
+   "text": [
+    "flowchart LR",
+    "  subgraph plan [Decisions on the ground]",
+    "    sales[No new training] --> maker[Boeing]",
+    "    maker -->|says too little| faa[Aviation agency]",
+    "  end",
+    "  subgraph plane [In the plane]",
+    "    one[Sensor in use] -->|wrong value| soft[MCAS software]",
+    "    two[Second sensor] -.->|not asked| soft",
+    "    soft -->|nose down| tail[Tail]",
+    "    pilot[Pilots] -->|nose up| tail",
+    "  end",
+    "  maker -->|one sensor is enough| soft",
+    "  faa -->|approves| plane2[737 MAX]",
+    "  tail --> plane2"
+   ],
+   "draw": {
+    "sales": "document",
+    "maker": "building",
+    "faa": "certificate",
+    "one": "gauge",
+    "two": "gauge",
+    "soft": "computer",
+    "tail": "gear",
+    "pilot": "users",
+    "plane2": "plane"
+   },
+   "chain": [
+    {
+     "name": "It must fly like the old one",
+     "text": "Larger engines changed the behavior of the plane. Software was to make it feel like the older 737, so that pilots needed no simulator training.",
+     "ref": 55,
+     "stop": "Pilots train on the new plane.",
+     "on": ["sales", "sales>maker", "maker"],
+     "hit": ["maker"]
+    },
+    {
+     "name": "One sensor decides",
+     "text": "An engineer of Boeing asked in 2015 about the failure of a single sensor. The plane was delivered with a single one in charge.",
+     "ref": 54,
+     "stop": "The software compares both sensors and does nothing if they differ.",
+     "on": ["maker>soft", "two", "two>soft"],
+     "hit": ["soft"],
+     "cut": ["two>soft"]
+    },
+    {
+     "name": "Too little is said",
+     "text": "Boeing did not name the software in the manual, and did not tell the agency about the test with the slow reaction.",
+     "ref": 54,
+     "stop": "Pilots and the agency know each system that can move the tail.",
+     "on": ["maker>faa", "faa", "faa>plane2"]
+    },
+    {
+     "name": "A wrong value",
+     "text": "On both flights, the sensor reported an angle that was much too high. The software believed it.",
+     "ref": 54,
+     "on": ["one", "one>soft"],
+     "hit": ["one"]
+    },
+    {
+     "name": "Again and again",
+     "text": "The pilots pulled the nose up, and the software pushed it down again. They did not know why.",
+     "ref": 54,
+     "on": ["soft", "soft>tail", "tail", "pilot", "pilot>tail"],
+     "hit": ["soft", "tail"]
+    },
+    {
+     "name": "Two crashes in five months",
+     "text": "After the first crash, the planes went on flying. After the second one, they were grounded for 18 months and more.",
+     "ref": 54,
+     "on": ["tail>plane2", "plane2"],
+     "hit": ["plane2"]
+    }
+   ],
+   "quirk": {
+    "text": "A warning light was to tell pilots that the two sensors differ. It did not work on most of the planes. Boeing knew this, and went on delivering them.",
+    "ref": 54
+   },
+   "doors": [
+    ["assembly:airliner", "Take an airliner apart"],
+    ["links:failures-dreamliner", "See another one: the Boeing 787 battery"]
+   ]
+  },
+  {
+   "id": "postoffice",
+   "name": "The Post Office scandal",
+   "date": "2019-12-16",
+   "when": "1999 to 2015, judgment in 2019",
+   "year": 2019,
+   "kind": "people",
+   "what": "The computers of the British Post Office showed missing money that was never gone. More than 900 people were prosecuted, and 236 went to prison.",
+   "ref": 65,
+   "story": "From 1999, post offices in Britain used Horizon, an accounting system of the company Fujitsu. It had faults, and sometimes showed that money was missing. The Post Office believed the computer and not the people who ran its branches. Until 2015, more than 900 of them were prosecuted. The Post Office said that the system was robust, although Fujitsu had known of faults as early as 1999. In 2009, a computer magazine told the story. In 2019, 555 people who ran branches won in court, led by Alan Bates.",
+   "quote": {
+    "text": "bugs, errors and defects",
+    "by": "The High Court on what Horizon contained, 2019",
+    "ref": 65
+   },
+   "cost": "236 people went to prison. The scandal is linked to at least thirteen suicides.",
+   "text": [
+    "flowchart LR",
+    "  subgraph branch [A branch]",
+    "    keeper[Subpostmaster] --> till[Horizon till]",
+    "  end",
+    "  subgraph fuji [Data center of Fujitsu]",
+    "    remote[Technicians] -->|can change them| books[Accounts]",
+    "  end",
+    "  subgraph law [Prosecution]",
+    "    office[Post Office] --> court[Court]",
+    "  end",
+    "  subgraph fight [Ten years later]",
+    "    press[Magazine] --> group[555 people]",
+    "  end",
+    "  till --> books",
+    "  books -->|money is missing| office",
+    "  court -->|prison| keeper",
+    "  remote -.->|faults not told| court",
+    "  group -->|win in 2019| court"
+   ],
+   "draw": {
+    "keeper": "user",
+    "till": "terminal",
+    "books": "database",
+    "remote": "users",
+    "office": "mail",
+    "court": "bank",
+    "press": "megaphone",
+    "group": "users"
+   },
+   "chain": [
+    {
+     "name": "A system with faults",
+     "text": "One fault wrote a withdrawal again each time somebody pressed Enter on a frozen screen.",
+     "ref": 65,
+     "stop": "Each branch can look into its own accounts and check them.",
+     "on": ["keeper", "keeper>till", "till", "till>books", "books"],
+     "hit": ["books"]
+    },
+    {
+     "name": "Money that never was",
+     "text": "The accounts showed a gap. Those who ran the branch were forced to cover it with their own money.",
+     "ref": 65,
+     "stop": "Many equal reports in one system mean: check the system first.",
+     "on": ["books>office"]
+    },
+    {
+     "name": "The computer is right",
+     "text": "The Post Office took people to court itself, in about 700 cases. Courts assume that a computer works, unless somebody shows the opposite.",
+     "ref": 65,
+     "stop": "The one who brings computer data to court must show that they are right.",
+     "on": ["office", "office>court", "court"],
+     "hit": ["office"]
+    },
+    {
+     "name": "What was not told",
+     "text": "Fujitsu could change accounts from outside. The Post Office said that this was not possible.",
+     "ref": 65,
+     "stop": "Known faults must be told to the court.",
+     "on": ["remote", "remote>books", "remote>court"],
+     "hit": ["remote"],
+     "cut": ["remote>court"]
+    },
+    {
+     "name": "Prison",
+     "text": "People lost their work, homes and good name. One of them was told that she was the only one with problems.",
+     "ref": 65,
+     "on": ["court>keeper"],
+     "hit": ["keeper"]
+    },
+    {
+     "name": "Heard after ten years",
+     "text": "Alan Bates brought the people together. Courts have cancelled convictions since 2020, and a law of 2024 cancelled many more.",
+     "ref": 65,
+     "on": ["press", "press>group", "group", "group>court"]
+    }
+   ],
+   "quirk": {
+    "text": "They won 58 million pounds in 2019. After the costs of the case, 12 million were left for 555 people.",
+    "ref": 65
+   },
+   "doors": [
+    ["tech:relational-database", "Read about: relational databases"],
+    ["links:failures-robodebt", "See another one: Robodebt"]
+   ]
+  },
+  {
+   "id": "uber",
+   "name": "The first death by a robot car",
+   "date": "2018-03-18",
+   "year": 2018,
+   "kind": "people",
+   "what": "A test car of Uber saw a woman with a bicycle for 5.6 seconds, and did not know what she was. Its emergency brake was switched off. She died.",
+   "ref": 67,
+   "story": "On the evening of March 18, 2018, Elaine Herzberg pushed a bicycle over a wide street in Tempe, Arizona. A test car of Uber drove itself toward her. It detected her 5.6 seconds before the crash, and took her for a vehicle, an unknown object and a bicycle in turns. Each time, it calculated her path anew. When it understood, 1.2 seconds were left, and it was not allowed to brake hard. The person at the wheel was to watch the road, and was looking at a phone.",
+   "quote": {
+    "text": "the system design did not include consideration for jaywalking pedestrians",
+    "by": "US National Transportation Safety Board, 2019",
+    "ref": 67
+   },
+   "cost": "Elaine Herzberg died. The person at the wheel got three years of probation, and Uber sold this part of the company in 2020.",
+   "text": [
+    "flowchart LR",
+    "  subgraph street [Street in Tempe]",
+    "    walker[Woman with bicycle]",
+    "  end",
+    "  subgraph car [Test car]",
+    "    eyes[Sensors] --> brain[Driving computer]",
+    "    brain -.->|1 second of waiting| brake[Brakes]",
+    "    volvo[Brake system of Volvo] -.->|switched off| brake",
+    "    phone[Video on a phone] --> driver[Person at the wheel]",
+    "  end",
+    "  walker --> eyes",
+    "  driver -.->|looks up too late| brake",
+    "  uber[Uber] -->|only one person| driver",
+    "  uber -->|fear of false alarms| brain"
+   ],
+   "draw": {
+    "walker": "user",
+    "eyes": "lens",
+    "brain": "chip",
+    "brake": "pause",
+    "volvo": "shield",
+    "phone": "phone",
+    "driver": "user",
+    "uber": "building"
+   },
+   "chain": [
+    {
+     "name": "One instead of two",
+     "text": "Test cars once had two people on board. Uber changed that to one.",
+     "ref": 67,
+     "stop": "Two people are in the car: one watches the road, and one the computer.",
+     "on": ["uber", "uber>driver"],
+     "hit": ["uber"]
+    },
+    {
+     "name": "What is it?",
+     "text": "The computer changed its mind several times. With each new name for the object, it forgot how it had moved.",
+     "ref": 67,
+     "stop": "An unknown thing that moves toward the lane is a reason to slow down.",
+     "on": ["walker", "walker>eyes", "eyes", "eyes>brain"],
+     "hit": ["brain"]
+    },
+    {
+     "name": "One second of waiting",
+     "text": "Because of many false alarms, the computer was made to wait one second before hard braking. It did not warn the person.",
+     "ref": 67,
+     "stop": "The car warns the person and brakes at once.",
+     "on": ["uber>brain", "brain", "brain>brake"],
+     "hit": ["brain"],
+     "cut": ["brain>brake"]
+    },
+    {
+     "name": "The second system is off",
+     "text": "The Volvo had its own emergency brake. It was switched off as soon as the computer drove.",
+     "ref": 67,
+     "stop": "The brake of the maker stays on as a last resort.",
+     "on": ["volvo", "volvo>brake"],
+     "hit": ["volvo"],
+     "cut": ["volvo>brake"]
+    },
+    {
+     "name": "Eyes on a video",
+     "text": "The person looked down until about one second before the crash. The investigators call it a typical effect of trust in a machine.",
+     "ref": 67,
+     "on": ["phone", "phone>driver", "driver", "driver>brake", "brake"],
+     "hit": ["driver"],
+     "cut": ["driver>brake"]
+    }
+   ],
+   "quirk": {
+    "text": "She was the first pedestrian killed by a self-driving car. The person at the wheel pleaded guilty in 2023. Uber itself was not charged with a crime.",
+    "ref": 68
+   },
+   "doors": [
+    ["tech:neural-network", "Read about: neural networks"],
+    ["tech:radar", "Read about: radar"]
+   ]
+  },
+  {
    "id": "facebook",
    "name": "Facebook disappears",
    "date": "2021-10-04",
@@ -2599,6 +4041,104 @@
    "doors": [
     ["tech:firewall", "Read about: Firewall"],
     ["tech:continuous-delivery", "Read about: Continuous delivery"]
+   ]
+  },
+  {
+   "id": "iberia",
+   "name": "Spain and Portugal go dark",
+   "date": "2025-04-28",
+   "year": 2025,
+   "kind": "plants",
+   "what": "The voltage in the Spanish grid rose too high. Plants switched themselves off to protect themselves, and that made it worse. Two countries lost their power.",
+   "ref": 71,
+   "story": "On April 28, 2025, at 12:33, the electricity went out in all of mainland Spain and Portugal. The voltage in the grid had swung, and then it rose. Plants that felt too much voltage switched off, one after the other. Each loss made the voltage rise more. Trains stopped, and traffic lights and telephones failed. About 35,000 passengers had to be rescued. Portugal had its power back shortly after midnight, and Spain at 4 a.m. Experts from all over Europe published the causes in March 2026.",
+   "quote": {
+    "text": "The problem is not renewable energy, but voltage control, regardless of the type of generation.",
+    "by": "The chair of ENTSO-E, the European association of grid operators, March 2026",
+    "ref": 72
+   },
+   "cost": "About ten hours without power in most places, and up to 16 in some. At least eight people may have died, for example by fumes of generators and by candles.",
+   "text": [
+    "flowchart LR",
+    "  subgraph spain [Grid of Spain]",
+    "    swing[Swings in the grid] --> volt[Voltage too high]",
+    "    control[Voltage control] -.->|gaps| volt",
+    "    volt -->|switch off| plants[Power plants]",
+    "    plants -->|makes it worse| volt",
+    "  end",
+    "  plants --> dark[Spain]",
+    "  plants --> port[Portugal]",
+    "  subgraph help [Restart]",
+    "    hydro[Water power] --> dark",
+    "    france[Lines from France] --> dark",
+    "  end",
+    "  dark --> trains[Trains and telephones]"
+   ],
+   "draw": {
+    "swing": "gauge",
+    "volt": "warning",
+    "control": "gear",
+    "plants": "plug",
+    "dark": "building",
+    "port": "building",
+    "hydro": "battery",
+    "france": "cable",
+    "trains": "mast"
+   },
+   "chain": [
+    {
+     "name": "The grid swings",
+     "text": "Just after noon, the grid began to swing, and the operators calmed it down. It swung a second time at 12:19. At 12:32:57, the trouble began.",
+     "ref": 72,
+     "stop": "Large batteries and other devices calm the swings down by themselves.",
+     "on": ["swing", "swing>volt"]
+    },
+    {
+     "name": "Not enough control",
+     "text": "Plants can pull the voltage down. Many were set to a fixed mode, and did not react to it.",
+     "ref": 72,
+     "stop": "All plants, also those for sun and wind, help to hold the voltage.",
+     "on": ["control", "control>volt", "volt"],
+     "hit": ["control"],
+     "cut": ["control>volt"]
+    },
+    {
+     "name": "A cascade",
+     "text": "Plants switched off to protect themselves. Each one that went made the voltage rise more, and the next one followed.",
+     "ref": 71,
+     "stop": "Plants stand a high voltage for longer before they switch off.",
+     "on": ["volt>plants", "plants", "plants>volt"],
+     "hit": ["volt", "plants"]
+    },
+    {
+     "name": "Two countries",
+     "text": "Spain and Portugal are one large grid. The connection to France opened, and both went dark.",
+     "ref": 72,
+     "on": ["plants>dark", "dark", "plants>port", "port"],
+     "hit": ["dark", "port"]
+    },
+    {
+     "name": "Life without power",
+     "text": "All trains stopped, traffic lights failed, and airports and telephones had problems. People had to be brought out of trains and metros.",
+     "ref": 72,
+     "on": ["dark>trains", "trains"],
+     "hit": ["trains"]
+    },
+    {
+     "name": "A start from nothing",
+     "text": "Lines from France and Morocco came back first. Water power plants can start without a grid, and they woke up the others.",
+     "ref": 72,
+     "on": ["hydro", "hydro>dark", "france", "france>dark"]
+    }
+   ],
+   "quirk": {
+    "text": "It was the first blackout in this grid of Europe in which the voltage rose and plants switched off one after the other.",
+    "ref": 71
+   },
+   "doors": [
+    ["links:failures-blackout", "See another one: the Northeast blackout"],
+    ["assembly:transformer", "Take a transformer apart"],
+    ["tech:solar-cell", "Read about: solar cells"]
    ]
   },
   {
@@ -3222,6 +4762,173 @@
    "title": "Chernobyl disaster",
    "publisher": "Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Chernobyl_disaster",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Space Shuttle Challenger disaster",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Space_Shuttle_Challenger_disaster",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Report of the Presidential Commission on the Space Shuttle Challenger Accident, chapter 5",
+   "publisher": "NASA",
+   "url": "https://www.nasa.gov/history/rogersrep/v1ch5.htm",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Report of the Presidential Commission on the Space Shuttle Challenger Accident, chapter 6",
+   "publisher": "NASA",
+   "url": "https://www.nasa.gov/history/rogersrep/v1ch6.htm",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Final Committee Report: The Design, Development and Certification of the Boeing 737 MAX",
+   "publisher": "US House Committee on Transportation and Infrastructure",
+   "url": "https://democrats-transportation.house.gov/imo/media/doc/2020.09.15%20FINAL%20737%20MAX%20Report%20for%20Public%20Release.pdf",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Maneuvering Characteristics Augmentation System",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Maneuvering_Characteristics_Augmentation_System",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Air France Flight 447",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Air_France_Flight_447",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Backgrounder on the Three Mile Island Accident",
+   "publisher": "US Nuclear Regulatory Commission",
+   "url": "https://www.nrc.gov/reading-rm/doc-collections/fact-sheets/3mile-isle.html",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Three Mile Island accident",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Three_Mile_Island_accident",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "1983 Soviet nuclear false alarm incident",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/1983_Soviet_nuclear_false_alarm_incident",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "The Fukushima Daiichi Accident: Report by the Director General",
+   "publisher": "International Atomic Energy Agency",
+   "url": "https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1710-ReportByTheDG-Web.pdf",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Fukushima nuclear accident",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fukushima_nuclear_accident",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Deepwater Horizon explosion",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Deepwater_Horizon_explosion",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Bhopal disaster",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bhopal_disaster",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Ford Pinto",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ford_Pinto",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "British Post Office scandal",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/British_Post_Office_scandal",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Robodebt scheme",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Robodebt_scheme",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Collision Between Vehicle Controlled by Developmental Automated Driving System and Pedestrian",
+   "publisher": "US National Transportation Safety Board",
+   "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1903.pdf",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Death of Elaine Herzberg",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Death_of_Elaine_Herzberg",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Findings Regarding the Market Events of May 6, 2010",
+   "publisher": "US CFTC and SEC",
+   "url": "https://www.sec.gov/news/studies/2010/marketevents-report.pdf",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "2010 flash crash",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2010_flash_crash",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "28 April 2025 Iberian blackout",
+   "publisher": "ENTSO-E",
+   "url": "https://www.entsoe.eu/publications/blackout/28-april-2025-iberian-blackout/",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "2025 Iberian Peninsula blackout",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2025_Iberian_Peninsula_blackout",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "2000–2001 California electricity crisis",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2000–2001_California_electricity_crisis",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Brownout (electricity)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Brownout_(electricity)",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Texas City refinery explosion",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Texas_City_refinery_explosion",
    "licence": "CC BY-SA 4.0",
    "read": "2026-12-29"
   }
