@@ -295,7 +295,9 @@
    "links": {
     "earlier": [],
     "later": [],
-    "instead": [],
+    "instead": [
+     "nuclear-battery"
+    ],
     "madeOf": [],
     "usedBy": [
      "telstar",
@@ -1367,6 +1369,73 @@
     91,
     92
    ]
+  },
+  {
+   "id": "nuclear-battery",
+   "name": "Nuclear battery",
+   "group": "wireless",
+   "generation": 3,
+   "from": 1961,
+   "to": null,
+   "family": "power",
+   "medium": "none",
+   "what": "Makes electric power for decades from a warm piece of metal. It has no moving parts, and it needs no sunlight.",
+   "how": "A radioactive material such as plutonium-238 gets hot by itself as its atoms decay. Pairs of two different materials sit between the hot inside and the cold outside. The difference in temperature drives a current through them. Fins on the outside keep it cold.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Time until half of the plutonium-238 is gone",
+      "value": 87.7,
+      "unit": "years"
+     },
+     {
+      "name": "Plutonium in the first one in space, 1961",
+      "value": 96,
+      "unit": "g"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The Soviet Union built 1,007 of them for lighthouses and beacons on lonely coasts. After 1991, nobody looked after them, and some were lost to thieves or to the sea. The last ones were taken away by 2021.",
+     "ref": 100
+    },
+    {
+     "text": "You cannot turn it off. It makes the same heat whether you need the power or not, and a little less each year.",
+     "ref": 100
+    },
+    {
+     "text": "The ones on the Voyager probes lose 4 watts per year. They have been at work since 1977.",
+     "ref": 101
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [
+     "solar-cell"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "voyager"
+    ]
+   },
+   "places": [
+    {
+     "name": "Miamisburg, Ohio",
+     "lat": 39.63,
+     "lon": -84.29,
+     "why": "The Mound Laboratories developed the first ones for the United States"
+    }
+   ],
+   "look": "A cylinder with fins, cut open. Hot balls of plutonium glow in the middle, and a ring of small blocks around them makes the current.",
+   "refs": [
+    100,
+    101
+   ]
   }
  ],
  "external": [
@@ -2139,6 +2208,20 @@
    "url": "https://en.wikipedia.org/wiki/Atomic_clock",
    "year": null,
    "supports": "National Physical Laboratory, Teddington, 1955"
+  },
+  {
+   "title": "Radioisotope thermoelectric generator",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Radioisotope_thermoelectric_generator",
+   "year": null,
+   "supports": "Principle; Transit 4A in 1961 with 96 g of plutonium-238; half-life of 87.7 years; 1,007 units for lighthouses and beacons of the Soviet Union, removed by 2021"
+  },
+  {
+   "title": "Voyager: Frequently asked questions",
+   "publisher": "NASA",
+   "url": "https://science.nasa.gov/mission/voyager/frequently-asked-questions/",
+   "year": null,
+   "supports": "4 watts less each year"
   }
  ]
 }
