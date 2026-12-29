@@ -1,0 +1,2534 @@
+{
+ "id": "states",
+ "title": "When states use the network",
+ "asOf": "2026-12-29",
+ "kinds": [
+  {
+   "id": "censor",
+   "name": "Censorship"
+  },
+  {
+   "id": "spy",
+   "name": "Espionage"
+  },
+  {
+   "id": "disrupt",
+   "name": "Disruption"
+  },
+  {
+   "id": "drone",
+   "name": "Drones"
+  }
+ ],
+ "items": [
+  {
+   "id": "youtube",
+   "name": "Pakistan and YouTube",
+   "date": "2008-02-24",
+   "year": 2008,
+   "kind": "censor",
+   "what": "One country wanted to block YouTube at home. Its route went out to the world, and YouTube went away for about two hours.",
+   "ref": 0,
+   "story": "On February 24, 2008, Pakistan Telecom announced a route to a part of the addresses of YouTube. It had no right to do so. Its provider PCCW passed the route on to the rest of the internet. Routers prefer the more exact route, so they sent the traffic for YouTube to Pakistan. YouTube answered with routes that were just as exact, and then with even more exact ones. After two hours and 14 minutes, PCCW took the wrong routes back.",
+   "cost": "YouTube traffic from around the world went the wrong way for up to two hours.",
+   "text": [
+    "flowchart LR",
+    "  subgraph pk [Pakistan]",
+    "    ptcl[Pakistan Telecom] --> home[Viewers in Pakistan]",
+    "  end",
+    "  ptcl -->|exact route| pccw[Provider PCCW]",
+    "  pccw -->|passes it on| world[Routers of the world]",
+    "  viewer[Viewer elsewhere] --> world",
+    "  world -->|to the wrong place| hole[No video here]",
+    "  world -.->|the right way| yt[YouTube]",
+    "  yt -->|more exact route| world"
+   ],
+   "draw": {
+    "ptcl": "router",
+    "home": "users",
+    "pccw": "router",
+    "world": "globe",
+    "viewer": "user",
+    "hole": "off",
+    "yt": "server"
+   },
+   "chain": [
+    {
+     "name": "A route to nowhere",
+     "text": "Pakistan Telecom announces a small block of the addresses of YouTube, as if they were its own. Viewers in Pakistan cannot reach the site.",
+     "ref": 0,
+     "on": [
+      "ptcl",
+      "ptcl>home",
+      "home"
+     ]
+    },
+    {
+     "name": "The route leaves the country",
+     "text": "The provider PCCW takes the announcement and passes it on. In two minutes it is almost everywhere.",
+     "ref": 0,
+     "stop": "The provider accepts from a customer only the addresses that belong to that customer.",
+     "on": [
+      "ptcl>pccw",
+      "pccw"
+     ]
+    },
+    {
+     "name": "Routers believe it",
+     "text": "The new route covers fewer addresses than that of YouTube. A more exact route always wins.",
+     "ref": 0,
+     "stop": "Each router checks a signature that says who may announce these addresses.",
+     "on": [
+      "pccw>world",
+      "world"
+     ]
+    },
+    {
+     "name": "Video requests get lost",
+     "text": "Viewers in other countries want to see YouTube. Their requests go to Pakistan.",
+     "ref": 0,
+     "on": [
+      "viewer",
+      "viewer>world",
+      "world>hole",
+      "hole"
+     ]
+    },
+    {
+     "name": "YouTube answers",
+     "text": "After 80 minutes, YouTube announces the same small block. Eleven minutes later, it announces two halves of it, and they win.",
+     "ref": 0,
+     "on": [
+      "yt",
+      "yt>world"
+     ],
+     "hit": []
+    },
+    {
+     "name": "The right way is back",
+     "text": "At 21:01 UTC, PCCW withdraws the routes of Pakistan Telecom. The traffic goes to YouTube again.",
+     "ref": 0,
+     "on": [
+      "world>yt",
+      "yt",
+      "pccw"
+     ],
+     "hit": []
+    }
+   ],
+   "quirk": {
+    "text": "One provider did not cut Pakistan off. It removed only the routes that Pakistan Telecom itself announced, and other networks of the country stayed connected.",
+    "ref": 0
+   },
+   "doors": [
+    [
+     "diagram:how-bgp",
+     "See how networks find a route"
+    ],
+    [
+     "diagram:net-leak",
+     "See a route leak"
+    ],
+    [
+     "tech:bgp",
+     "Read about: BGP"
+    ],
+    [
+     "links:failures-as7007",
+     "AS 7007: the same fault in 1997"
+    ]
+   ]
+  },
+  {
+   "id": "egypt",
+   "name": "Egypt goes dark",
+   "date": "2011-01-28",
+   "year": 2011,
+   "when": "January 28 to February 2, 2011",
+   "kind": "censor",
+   "what": "During mass protests, five providers of one country left the internet in 13 minutes.",
+   "ref": 1,
+   "story": "Protests against the government of Egypt began on January 25, 2011. The government first blocked Twitter, and later Facebook. In the night to January 28, Telecom Egypt, Vodafone, Link Egypt, Etisalat Misr and Internet Egypt went dark one after the other, between 22:12 and 22:25 UTC. About 93 percent of the networks of Egypt could not be reached. The connections came back on February 2.",
+   "cost": "About 93 percent of the networks of a whole country were away for five days.",
+   "text": [
+    "flowchart LR",
+    "  gov[Government] -->|order| big[Five large providers]",
+    "  gov -->|order later| noor[Provider Noor]",
+    "  subgraph eg [In Egypt]",
+    "    people[People] --> big",
+    "    office[Offices] --> noor",
+    "    line[Telephone line]",
+    "  end",
+    "  big --> world[Internet]",
+    "  noor --> world",
+    "  people -.-> line",
+    "  line -.->|modem call| fdn[French Data Network]",
+    "  fdn --> world"
+   ],
+   "draw": {
+    "gov": "building",
+    "big": "router",
+    "noor": "router",
+    "people": "users",
+    "office": "building",
+    "line": "phone",
+    "world": "globe",
+    "fdn": "server"
+   },
+   "chain": [
+    {
+     "name": "Two sites are blocked",
+     "text": "People use Twitter and Facebook to speak about the protests. On January 25 and 26 the government blocks Twitter, and later Facebook too.",
+     "ref": 1,
+     "stop": "People reach a site on another way that the provider cannot read.",
+     "on": [
+      "gov",
+      "people",
+      "people>big"
+     ],
+     "hit": [
+      "people"
+     ]
+    },
+    {
+     "name": "Five providers go dark",
+     "text": "From 22:12 UTC, one provider after the other takes its routes back. The rest of the world does not know a way to Egypt any more.",
+     "ref": 1,
+     "stop": "Many independent ways out of the country: no single order reaches them all.",
+     "on": [
+      "gov>big",
+      "big",
+      "big>world"
+     ]
+    },
+    {
+     "name": "One goes on for some days",
+     "text": "The provider Noor stays connected. Its routes start to go away in the evening of January 31.",
+     "ref": 1,
+     "on": [
+      "office",
+      "office>noor",
+      "noor",
+      "gov>noor",
+      "noor>world"
+     ]
+    },
+    {
+     "name": "Old modems help",
+     "text": "The French Data Network gives free access by modem. Anyone in Egypt with an international telephone line can call it.",
+     "ref": 1,
+     "on": [
+      "people>line",
+      "line",
+      "line>fdn",
+      "fdn",
+      "fdn>world"
+     ],
+     "hit": []
+    },
+    {
+     "name": "The network returns",
+     "text": "On February 2, the four main providers announce their routes again.",
+     "ref": 1,
+     "on": [
+      "big>world",
+      "world"
+     ],
+     "hit": []
+    }
+   ],
+   "quirk": {
+    "text": "Many reports name the Ramses Exchange in Cairo. The main lines of the city, the sea cables and the largest internet exchange of the region all meet in this one building.",
+    "ref": 1
+   },
+   "doors": [
+    [
+     "tech:modem",
+     "Read about: Modem"
+    ],
+    [
+     "diagram:how-bgp",
+     "See how networks find a route"
+    ],
+    [
+     "tech:internet-exchange",
+     "Read about: Internet exchange"
+    ]
+   ]
+  },
+  {
+   "id": "cannon",
+   "name": "The Great Cannon",
+   "date": "2015-03-26",
+   "year": 2015,
+   "when": "March 2015",
+   "kind": "censor",
+   "what": "Visitors of ordinary websites became an attack on GitHub, and did not know it.",
+   "ref": 2,
+   "story": "In March 2015, a flood of requests hit servers of GreatFire.org, a group that makes blocked websites available in China. On March 26 it also hit two pages of the group on GitHub. Researchers of the Citizen Lab found a system next to the Great Firewall. It exchanged a script on its way from the Chinese company Baidu to people outside China. Their browsers then asked for the pages of the group again and again. The researchers see compelling evidence that the Chinese government operates it.",
+   "quote": {
+    "text": "the normalization of widespread use of an attack tool to enforce censorship by weaponizing users",
+    "by": "Citizen Lab, April 10, 2015",
+    "ref": 2
+   },
+   "cost": "A flood against GitHub and GreatFire.org that came from the browsers of people who only visited a website.",
+   "text": [
+    "flowchart LR",
+    "  visitor[Visitor outside China] --> site[Any website]",
+    "  site -->|uses a script of Baidu| cannon[Great Cannon]",
+    "  subgraph cn [Network border of China]",
+    "    cannon",
+    "    wall[Great Firewall]",
+    "  end",
+    "  cannon -->|most requests| baidu[Baidu]",
+    "  cannon -->|another script| browser[Browser of the visitor]",
+    "  browser -->|again and again| github[GitHub]",
+    "  github --> pages[Pages of GreatFire]",
+    "  wall -.->|blocks| pages"
+   ],
+   "draw": {
+    "visitor": "user",
+    "site": "document",
+    "cannon": "switch",
+    "wall": "wall",
+    "baidu": "server",
+    "browser": "browser",
+    "github": "branch",
+    "pages": "document"
+   },
+   "chain": [
+    {
+     "name": "Pages that show blocked sites",
+     "text": "GreatFire.org rents servers that make blocked websites available in China. It also has two pages on GitHub.",
+     "ref": 2,
+     "on": [
+      "wall",
+      "wall>pages",
+      "pages"
+     ],
+     "hit": []
+    },
+    {
+     "name": "A visitor reads a page",
+     "text": "A person outside China opens a website. The site uses a script for ads or statistics from Baidu.",
+     "ref": 2,
+     "stop": "The site loads the script over HTTPS. Then nobody on the way can read or exchange it.",
+     "on": [
+      "visitor",
+      "visitor>site",
+      "site",
+      "site>cannon"
+     ],
+     "hit": []
+    },
+    {
+     "name": "The script is exchanged",
+     "text": "The system answers 1.75 percent of such requests itself, with another script. The rest goes on to Baidu.",
+     "ref": 2,
+     "stop": "HTTPS: the browser refuses an answer without the right key.",
+     "on": [
+      "cannon",
+      "cannon>baidu",
+      "baidu",
+      "cannon>browser"
+     ],
+     "hit": [
+      "cannon"
+     ]
+    },
+    {
+     "name": "Browsers start to knock",
+     "text": "The new script tells the browser to load the pages of the group over and over.",
+     "ref": 2,
+     "stop": "The site under attack sends a small test that a real visitor passes and a loop does not.",
+     "on": [
+      "browser",
+      "browser>github"
+     ]
+    },
+    {
+     "name": "A flood at GitHub",
+     "text": "Many browsers do the same, all over the world. The requests come from ordinary people, not from one place that one can block.",
+     "ref": 2,
+     "on": [
+      "github",
+      "github>pages"
+     ]
+    }
+   ],
+   "quirk": {
+    "text": "The system was seen again: in 2017 against a news website, and in December 2019 against a forum in Hong Kong.",
+    "ref": 3
+   },
+   "doors": [
+    [
+     "links:headers-tls",
+     "See a TLS header"
+    ],
+    [
+     "diagram:how-tls",
+     "See a private connection"
+    ],
+    [
+     "tech:tls",
+     "Read about: TLS"
+    ],
+    [
+     "links:security-mirai",
+     "Mirai: a flood from cameras"
+    ]
+   ]
+  },
+  {
+   "id": "telegram",
+   "name": "Russia blocks Telegram",
+   "date": "2018-04-16",
+   "year": 2018,
+   "when": "April 16, 2018, to June 2020",
+   "kind": "censor",
+   "what": "A state blocked 19 million addresses to stop one app. Shops and banks had trouble, and the app went on.",
+   "ref": 4,
+   "story": "The security service FSB wanted keys to read the messages of Telegram. The app did not give them, and on April 13, 2018, a court in Moscow permitted the block. Three days later it began. Telegram moved from address to address in the clouds of Amazon and Google. The authority blocked over 19 million addresses, and with them many services that had nothing to do with it. Telegram itself stayed available for most people. In June 2020 the block officially ended.",
+   "cost": "Over 19 million addresses were blocked. Shops, a card security service and other apps had trouble.",
+   "text": [
+    "flowchart LR",
+    "  court[Court in Moscow] --> rkn[Authority]",
+    "  rkn -->|list of addresses| isp[Providers in Russia]",
+    "  subgraph ru [In Russia]",
+    "    user[Telegram user] --> isp",
+    "    shopper[Shopper] --> isp",
+    "  end",
+    "  isp --> cloud[Large clouds]",
+    "  cloud --> tg[Telegram]",
+    "  cloud --> shop[Shops and banks]",
+    "  user -.-> vpn[VPN]",
+    "  vpn -.-> tg"
+   ],
+   "draw": {
+    "court": "building",
+    "rkn": "document",
+    "isp": "router",
+    "user": "phone",
+    "shopper": "user",
+    "cloud": "cloud",
+    "tg": "chat",
+    "shop": "cart",
+    "vpn": "lock"
+   },
+   "chain": [
+    {
+     "name": "A demand for keys",
+     "text": "The FSB wants to read messages. Telegram says that it does not have the keys of secret chats: they are only on the phones.",
+     "ref": 4,
+     "on": [
+      "court",
+      "tg"
+     ],
+     "hit": [
+      "court"
+     ]
+    },
+    {
+     "name": "The block begins",
+     "text": "The court permits it. The authority gives the providers a list of addresses, and they block these.",
+     "ref": 4,
+     "stop": "An independent higher court looks at the demand first.",
+     "on": [
+      "court>rkn",
+      "rkn",
+      "rkn>isp",
+      "isp"
+     ]
+    },
+    {
+     "name": "The app moves",
+     "text": "Telegram uses addresses in the clouds of Amazon and Google, next to thousands of other customers.",
+     "ref": 4,
+     "on": [
+      "user",
+      "user>isp",
+      "isp>cloud",
+      "cloud>tg",
+      "cloud"
+     ],
+     "hit": []
+    },
+    {
+     "name": "The net gets wider",
+     "text": "The authority blocks whole ranges of the clouds: over 19 million addresses.",
+     "ref": 4,
+     "stop": "Block one name, not a whole range that others share.",
+     "on": [
+      "rkn",
+      "isp",
+      "cloud"
+     ]
+    },
+    {
+     "name": "Others are hit",
+     "text": "Shops, a card security service and other apps use the same clouds. They fail for customers in Russia.",
+     "ref": 4,
+     "on": [
+      "shopper",
+      "shopper>isp",
+      "cloud>shop",
+      "shop"
+     ]
+    },
+    {
+     "name": "The app goes on",
+     "text": "Many people use a VPN. In 2020 the government itself gives information on the blocked app, and in June it ends the block.",
+     "ref": 4,
+     "on": [
+      "user>vpn",
+      "vpn",
+      "vpn>tg"
+     ],
+     "hit": []
+    }
+   ],
+   "after": {
+    "text": "In February 2026 the authority confirmed that it slows Telegram down again.",
+    "ref": 4
+   },
+   "doors": [
+    [
+     "tech:public-cloud",
+     "Read about: Public cloud"
+    ],
+    [
+     "tech:public-key-cryptography",
+     "Read about: Public-key cryptography"
+    ],
+    [
+     "diagram:net-address",
+     "Two machines with one address"
+    ]
+   ]
+  },
+  {
+   "id": "iran",
+   "name": "A country of its own",
+   "date": "2019-11-16",
+   "year": 2019,
+   "when": "November 16 to 23, 2019",
+   "kind": "censor",
+   "what": "For about a week, people in Iran could use banks and taxis online, but not the rest of the world.",
+   "ref": 5,
+   "story": "In November 2019, the price of fuel went up in Iran, and protests began in many cities. On November 16, the connection to the global internet went away. It took about 24 hours to cut off all providers. The national network went on: banks, local messengers and taxi apps still worked. On November 20, only 5 percent of the usual connections were there. On November 23, they were back at 64 percent.",
+   "cost": "Estimates of the damage to the economy go from $1 billion to $1.5 billion.",
+   "text": [
+    "flowchart LR",
+    "  council[Security council] -->|order| gate[Way out of the country]",
+    "  subgraph ir [National network of Iran]",
+    "    people[People] --> mobile[Mobile providers]",
+    "    mobile --> bank[Banks]",
+    "    mobile --> taxi[Taxi apps]",
+    "    mobile --> gate",
+    "  end",
+    "  gate --> world[Global internet]",
+    "  family[Family abroad] --> world",
+    "  sat[Television satellite] -.->|files, one way| people"
+   ],
+   "draw": {
+    "council": "building",
+    "gate": "gateway",
+    "people": "users",
+    "mobile": "mast",
+    "bank": "bank",
+    "taxi": "car",
+    "world": "globe",
+    "family": "user",
+    "sat": "satellite"
+   },
+   "chain": [
+    {
+     "name": "First cuts",
+     "text": "On November 15, protests begin. People in Mashhad notice that connections fail.",
+     "ref": 6,
+     "on": [
+      "people",
+      "people>mobile"
+     ],
+     "hit": []
+    },
+    {
+     "name": "The order",
+     "text": "The Supreme National Security Council orders the shutdown. The ministry has to reach many providers, and this takes about a day.",
+     "ref": 6,
+     "stop": "A law that no office can switch off the network, and courts that enforce it.",
+     "on": [
+      "council",
+      "council>gate",
+      "gate"
+     ]
+    },
+    {
+     "name": "The world is away",
+     "text": "Some providers take back their routes. Others keep the routes and stop the traffic. On November 20, 5 percent of the connections are left.",
+     "ref": 6,
+     "stop": "Ways out that do not go through one gate, for example direct links to satellites.",
+     "on": [
+      "mobile",
+      "mobile>gate",
+      "gate>world",
+      "world"
+     ]
+    },
+    {
+     "name": "The inside goes on",
+     "text": "Banks and taxi apps have servers in the country. They work, so life goes on in part, and the shutdown can take longer.",
+     "ref": 6,
+     "on": [
+      "mobile>bank",
+      "bank",
+      "mobile>taxi",
+      "taxi"
+     ],
+     "hit": []
+    },
+    {
+     "name": "No word from home",
+     "text": "Families abroad cannot reach their relatives. Currency exchanges and travel agencies close.",
+     "ref": 6,
+     "on": [
+      "family",
+      "family>world"
+     ]
+    },
+    {
+     "name": "News from the sky",
+     "text": "Some people use Toosheh. It sends files by satellite, and a normal television dish receives them. On November 21, the network slowly returns.",
+     "ref": 7,
+     "on": [
+      "sat",
+      "sat>people"
+     ],
+     "hit": []
+    }
+   ],
+   "quirk": {
+    "text": "Top politicians still had access to the internet during the shutdown.",
+    "ref": 6
+   },
+   "doors": [
+    [
+     "tech:vsat",
+     "Read about: VSAT"
+    ],
+    [
+     "tech:starlink-leo",
+     "Read about: Starlink"
+    ],
+    [
+     "links:live",
+     "See which countries are connected now"
+    ]
+   ]
+  },
+  {
+   "id": "firewall",
+   "name": "The answer that comes first",
+   "date": "2021-08-11",
+   "year": 2021,
+   "when": "Study of August 2021",
+   "kind": "censor",
+   "what": "Ask for a blocked name, and a wrong address arrives before the right one.",
+   "ref": 8,
+   "story": "The Great Firewall between China and the rest of the internet has several methods. One of them works with names. Researchers tested on average 411 million domain names per day for nine months, and published the result in August 2021. The firewall answered 311,000 names with a wrong address. It does not stop the right answer. Its own answer is only faster, because it is nearer. Some of the wrong addresses belong to companies like Facebook, Dropbox and Twitter.",
+   "cost": "311,000 names were blocked, and 41,000 of them only because they look like another name.",
+   "text": [
+    "flowchart LR",
+    "  subgraph cn [In China]",
+    "    user[Reader] --> phone[Phone]",
+    "  end",
+    "  phone -->|where is this name?| border[Network border]",
+    "  border --> resolver[Name server abroad]",
+    "  border -->|copy| wall[Great Firewall]",
+    "  wall -->|wrong address, fast| phone",
+    "  resolver -->|right address, late| phone",
+    "  phone -->|goes to| wrong[Server of another company]",
+    "  resolver -.-> memory[Memory of name servers]"
+   ],
+   "draw": {
+    "user": "user",
+    "phone": "phone",
+    "border": "router",
+    "resolver": "dns",
+    "wall": "wall",
+    "wrong": "server",
+    "memory": "cache"
+   },
+   "chain": [
+    {
+     "name": "A question",
+     "text": "A phone asks a name server for the address of a website. The question is a short, open message.",
+     "ref": 8,
+     "stop": "The question goes through an encrypted connection. The network border cannot read it.",
+     "on": [
+      "user",
+      "user>phone",
+      "phone",
+      "phone>border"
+     ],
+     "hit": []
+    },
+    {
+     "name": "The wall reads along",
+     "text": "The question passes the border. The firewall gets a copy and finds the name on its list.",
+     "ref": 8,
+     "stop": "Encrypted questions: the wall sees that there is a message, but not the name.",
+     "on": [
+      "border",
+      "border>wall",
+      "wall"
+     ],
+     "hit": [
+      "wall"
+     ]
+    },
+    {
+     "name": "Two answers",
+     "text": "The firewall sends a wrong address at once. The right answer is still on its long way.",
+     "ref": 8,
+     "stop": "Signed answers: the phone notices that the first one is not genuine and waits for the next one.",
+     "on": [
+      "wall>phone",
+      "border>resolver",
+      "resolver"
+     ],
+     "hit": [
+      "wall"
+     ]
+    },
+    {
+     "name": "The first one wins",
+     "text": "The phone takes the first answer. The right one comes later and is thrown away.",
+     "ref": 8,
+     "on": [
+      "resolver>phone",
+      "phone"
+     ],
+     "hit": [
+      "phone"
+     ]
+    },
+    {
+     "name": "Visitors for nobody",
+     "text": "The phone goes to a server that does not know this website. Its operators see requests that make no sense.",
+     "ref": 8,
+     "on": [
+      "phone>wrong",
+      "wrong"
+     ]
+    },
+    {
+     "name": "It leaks to others",
+     "text": "Wrong answers for 77,000 names were also in the memory of public name servers outside China.",
+     "ref": 8,
+     "on": [
+      "resolver>memory",
+      "memory"
+     ]
+    }
+   ],
+   "quirk": {
+    "text": "The project began in 1998. Its later part, the Golden Shield, got much of its hardware from US companies.",
+    "ref": 9
+   },
+   "doors": [
+    [
+     "diagram:how-dns",
+     "From a name to an address"
+    ],
+    [
+     "links:headers-dns",
+     "See a DNS header"
+    ],
+    [
+     "tech:dns",
+     "Read about: DNS"
+    ]
+   ]
+  },
+  {
+   "id": "zimmermann",
+   "name": "The Zimmermann telegram",
+   "date": "1917-01-17",
+   "year": 1917,
+   "when": "January 17 to April 6, 1917",
+   "kind": "spy",
+   "what": "A secret offer went over the cables of the enemy. It helped to bring the United States into a war.",
+   "ref": 10,
+   "story": "In January 1917, the German foreign minister Arthur Zimmermann sent a secret telegram to Mexico. He offered land in the United States if Mexico joined a war against them. Great Britain had cut the German sea cables in 1914. So the message went through the lines of neutral diplomats, and Britain listened to these too. The code experts of Room 40 in London read it. On March 1 it was in American newspapers. On April 6 the United States declared war on Germany.",
+   "quote": {
+    "text": "No other single cryptanalysis has had such enormous consequences.",
+    "by": "David Kahn, author of The Codebreakers",
+    "ref": 10
+   },
+   "cost": "The telegram helped to draw the United States into the First World War.",
+   "text": [
+    "flowchart LR",
+    "  subgraph de [Berlin]",
+    "    berlin[Foreign office]",
+    "  end",
+    "  berlin -->|in code| neutral[Neutral diplomats]",
+    "  neutral --> cable[Cable through Britain]",
+    "  berlin -.->|cut in 1914| own[German sea cable]",
+    "  cable --> wash[Embassy in Washington]",
+    "  wash -->|old code| office[Telegraph office, Mexico]",
+    "  cable -->|copy| room[Room 40]",
+    "  office -->|copy| room",
+    "  room -->|clear text| us[US government]",
+    "  us --> press[Newspapers]"
+   ],
+   "draw": {
+    "berlin": "building",
+    "neutral": "users",
+    "cable": "cable",
+    "own": "off",
+    "wash": "building",
+    "office": "terminal",
+    "room": "lens",
+    "us": "building",
+    "press": "document"
+   },
+   "chain": [
+    {
+     "name": "No cable of its own",
+     "text": "Britain has cut the German cables at the start of the war. Berlin must ask others to carry its messages.",
+     "ref": 11,
+     "on": [
+      "own",
+      "berlin",
+      "berlin>own"
+     ]
+    },
+    {
+     "name": "A favor of neutrals",
+     "text": "The United States and Sweden carry messages for German diplomats. Washington thinks that they are about peace.",
+     "ref": 11,
+     "stop": "Send a letter with a messenger. It is slow, but nobody can copy it on the way.",
+     "on": [
+      "berlin>neutral",
+      "neutral",
+      "neutral>cable"
+     ],
+     "hit": [
+      "berlin",
+      "own"
+     ]
+    },
+    {
+     "name": "It passes through Britain",
+     "text": "The Swedish message goes over British sea cables. Britain also listens to the diplomatic lines of the United States. Room 40 gets a copy.",
+     "ref": 11,
+     "on": [
+      "cable",
+      "cable>wash",
+      "wash",
+      "cable>room",
+      "room"
+     ]
+    },
+    {
+     "name": "An old code",
+     "text": "The embassy sends the message on to Mexico in an older code. Room 40 has worked on this code for years.",
+     "ref": 11,
+     "stop": "Change codes often, and never send the same text in an old and a new code.",
+     "on": [
+      "wash>office",
+      "office",
+      "office>room"
+     ],
+     "hit": [
+      "office"
+     ]
+    },
+    {
+     "name": "How to tell it",
+     "text": "Britain cannot say that it reads the cables of its friends. A copy from the telegraph office in Mexico is the cover story.",
+     "ref": 11,
+     "on": [
+      "room",
+      "room>us",
+      "us"
+     ],
+     "hit": [
+      "room"
+     ]
+    },
+    {
+     "name": "In the newspapers",
+     "text": "The text appears on March 1. Two days later, Zimmermann himself says that it is genuine.",
+     "ref": 11,
+     "on": [
+      "us>press",
+      "press"
+     ]
+    }
+   ],
+   "quirk": {
+    "text": "The word Arizona was not in the German code book. It had to be put together from syllables.",
+    "ref": 11
+   },
+   "doors": [
+    [
+     "assembly:telegraph",
+     "Take a telegraph apart"
+    ],
+    [
+     "tech:submarine-telegraph-cable",
+     "Read about: Telegraph cable under the sea"
+    ],
+    [
+     "tech:cipher-machine",
+     "Read about: Cipher machine"
+    ]
+   ]
+  },
+  {
+   "id": "ivybells",
+   "name": "A listener on the sea floor",
+   "date": "1971-10-01",
+   "year": 1971,
+   "when": "October 1971 to 1981",
+   "kind": "spy",
+   "what": "Divers put a recorder around a Soviet sea cable. They came back each month to change the tapes.",
+   "ref": 12,
+   "story": "In October 1971, a US submarine went deep into the Sea of Okhotsk, which the Soviet Union claimed for itself. Divers put a device around a telephone cable of the Soviet navy. It recorded the calls and did not cut the cable. Each month, divers brought the tapes back. Most of the calls were not encrypted, because the navy felt safe. In January 1980, Ronald Pelton, who had worked for the NSA, sold the secret to the KGB.",
+   "cost": "The recordings went on for about ten years. In 1981 the device was gone.",
+   "text": [
+    "flowchart LR",
+    "  subgraph base [Two Soviet bases]",
+    "    one[Base at Petropavlovsk] --> cable[Sea cable]",
+    "    cable --> two[Headquarters]",
+    "  end",
+    "  cable -->|field of the wire| pod[Recorder]",
+    "  pod --> tape[Tapes]",
+    "  sub[Submarine with divers] -->|each month| tape",
+    "  tape --> nsa[NSA]",
+    "  pelton[Former NSA worker] -->|for money| kgb[KGB]",
+    "  kgb --> ship[Soviet salvage ship]",
+    "  ship --> pod"
+   ],
+   "draw": {
+    "one": "building",
+    "two": "building",
+    "cable": "cable",
+    "pod": "drive",
+    "tape": "queue",
+    "sub": "ship",
+    "nsa": "lens",
+    "pelton": "user",
+    "kgb": "building",
+    "ship": "ship"
+   },
+   "chain": [
+    {
+     "name": "A cable that feels safe",
+     "text": "The cable lies in waters that are closed to foreign ships. Devices on the sea floor listen for intruders. Most calls are open.",
+     "ref": 12,
+     "stop": "Encrypt each call, also on a cable of your own. Then the tapes say nothing.",
+     "on": [
+      "one",
+      "one>cable",
+      "cable",
+      "cable>two",
+      "two"
+     ],
+     "hit": []
+    },
+    {
+     "name": "Divers find the cable",
+     "text": "The submarine brings divers down. They put a device around the cable, and the cable stays whole.",
+     "ref": 12,
+     "on": [
+      "cable>pod",
+      "pod",
+      "sub"
+     ]
+    },
+    {
+     "name": "New tapes each month",
+     "text": "The divers take the full tapes and put in new ones. The tapes go to the NSA in the United States.",
+     "ref": 12,
+     "stop": "Inspect the cable on the sea floor at times that nobody knows.",
+     "on": [
+      "pod>tape",
+      "tape",
+      "sub>tape",
+      "tape>nsa",
+      "nsa"
+     ],
+     "hit": [
+      "pod"
+     ]
+    },
+    {
+     "name": "A man with debts",
+     "text": "Pelton has left the NSA and has no money. He walks into the Soviet embassy in Washington and tells what he knows.",
+     "ref": 12,
+     "on": [
+      "pelton",
+      "pelton>kgb",
+      "kgb"
+     ],
+     "hit": [
+      "pelton"
+     ]
+    },
+    {
+     "name": "The device is gone",
+     "text": "In 1981, satellites show Soviet ships above the place. A US submarine goes there, and the divers find nothing.",
+     "ref": 12,
+     "on": [
+      "kgb>ship",
+      "ship",
+      "ship>pod"
+     ],
+     "hit": []
+    }
+   ],
+   "quirk": {
+    "text": "The KGB paid Pelton 5,000 dollars for this operation, and 35,000 dollars for all that he told.",
+    "ref": 12
+   },
+   "doors": [
+    [
+     "assembly:oldcable",
+     "Take a sea cable apart"
+    ],
+    [
+     "tech:submarine-coax-cable",
+     "Read about: Coaxial sea cable"
+    ],
+    [
+     "links:privacy-room641a",
+     "Room 641A: a copy of the light"
+    ]
+   ]
+  },
+  {
+   "id": "cryptoag",
+   "name": "The company with two owners",
+   "date": "1970-06-01",
+   "year": 1970,
+   "when": "June 1970 to 2018",
+   "kind": "spy",
+   "what": "More than 120 countries bought cipher machines from a Swiss company. Two secret services owned it.",
+   "ref": 13,
+   "story": "Crypto AG from Switzerland sold cipher machines to more than 120 countries. In June 1970, the CIA and the West German service BND bought the company in secret. The two services could then easily break the codes of its machines. The BND left about 1993, and the CIA stayed until about 2018. On February 11, 2020, the Washington Post and the broadcasters ZDF and SRF made it public. A Swiss inquiry found that the Swiss services had known of it.",
+   "cost": "For decades, governments paid for machines that two other governments could read.",
+   "text": [
+    "flowchart LR",
+    "  subgraph owners [Secret owners]",
+    "    cia[CIA]",
+    "    bnd[BND]",
+    "  end",
+    "  cia --> firm[Crypto AG]",
+    "  bnd --> firm",
+    "  firm -->|sells machines| ministry[Ministry of a customer]",
+    "  subgraph land [One of 120 countries]",
+    "    ministry -->|secret message| embassy[Its embassy]",
+    "  end",
+    "  ministry -.->|radio, for all to hear| ear[Listening station]",
+    "  ear -->|easy to break| cia",
+    "  press[Newspaper, broadcasters] --> firm"
+   ],
+   "draw": {
+    "cia": "building",
+    "bnd": "building",
+    "firm": "factory",
+    "ministry": "lock",
+    "embassy": "building",
+    "ear": "mast",
+    "press": "document"
+   },
+   "chain": [
+    {
+     "name": "A company with a good name",
+     "text": "Switzerland is neutral. Many governments trust a Swiss company more than one from a large power.",
+     "ref": 13,
+     "on": [
+      "firm"
+     ],
+     "hit": []
+    },
+    {
+     "name": "A secret sale",
+     "text": "In June 1970, the two services buy the company. The customers do not hear of it.",
+     "ref": 13,
+     "stop": "A rule that the maker must name its real owners.",
+     "on": [
+      "cia",
+      "cia>firm",
+      "bnd",
+      "bnd>firm",
+      "firm"
+     ],
+     "hit": [
+      "cia",
+      "bnd"
+     ]
+    },
+    {
+     "name": "Machines for the world",
+     "text": "The company sells to more than 120 countries, among them India, Pakistan, Iran and countries of Latin America.",
+     "ref": 13,
+     "stop": "Buy only a method that is public and that many experts have tested.",
+     "on": [
+      "firm>ministry",
+      "ministry"
+     ],
+     "hit": [
+      "firm"
+     ]
+    },
+    {
+     "name": "Safe, they think",
+     "text": "A ministry sends secret messages to its embassy. Everybody can receive the radio signal, but it seems to be protected.",
+     "ref": 13,
+     "stop": "Encrypt a second time, with a method from another source.",
+     "on": [
+      "ministry>embassy",
+      "embassy",
+      "ministry>ear",
+      "ear"
+     ],
+     "hit": [
+      "firm",
+      "ministry"
+     ]
+    },
+    {
+     "name": "The owners read along",
+     "text": "The services know the machines, so they can break the codes with ease.",
+     "ref": 13,
+     "on": [
+      "ear>cia",
+      "cia"
+     ]
+    },
+    {
+     "name": "It comes out",
+     "text": "In 2020, reporters publish the story. The company has been split up and sold since 2018.",
+     "ref": 13,
+     "on": [
+      "press",
+      "press>firm"
+     ],
+     "hit": []
+    }
+   ],
+   "quirk": {
+    "text": "The operation had three names: Thesaurus, then Rubicon at the BND, and Minerva at the CIA.",
+    "ref": 13
+   },
+   "doors": [
+    [
+     "assembly:enigma",
+     "Take an Enigma apart"
+    ],
+    [
+     "tech:cipher-machine",
+     "Read about: Cipher machine"
+    ],
+    [
+     "tech:public-key-cryptography",
+     "Read about: Public-key cryptography"
+    ]
+   ]
+  },
+  {
+   "id": "pegasus",
+   "name": "The message he did not open",
+   "date": "2016-08-10",
+   "year": 2016,
+   "when": "August 10 and 11, 2016",
+   "kind": "spy",
+   "what": "A man got a link that would have made his phone a spy. He sent it to researchers instead.",
+   "ref": 14,
+   "story": "Ahmed Mansoor, who defends human rights in the United Arab Emirates, got text messages on August 10 and 11, 2016. They promised secrets about torture in prisons, behind a link. He did not click. He sent the messages to the Citizen Lab in Toronto. The researchers found three unknown faults in the iPhone, and spyware from the Israeli company NSO Group. Apple closed the faults with iOS 9.3.5. The researchers named the government of the Emirates as the likely operator.",
+   "cost": "This attack failed. Later research found the spyware on many other phones.",
+   "text": [
+    "flowchart LR",
+    "  gov[Customer: a government] --> nso[Spyware system]",
+    "  nso -->|text message, link| phone[Phone of Mansoor]",
+    "  phone --> man[Ahmed Mansoor]",
+    "  subgraph inside [What it would reach]",
+    "    mic[Microphone and camera]",
+    "    chats[Calls and chats]",
+    "    place[Location]",
+    "  end",
+    "  phone -.-> mic",
+    "  phone -.-> chats",
+    "  phone -.-> place",
+    "  man -->|sends the link| lab[Citizen Lab]",
+    "  lab -->|report| apple[Apple]",
+    "  apple -->|update| phone"
+   ],
+   "draw": {
+    "gov": "building",
+    "nso": "server",
+    "phone": "phone",
+    "man": "user",
+    "mic": "camera",
+    "chats": "chat",
+    "place": "globe",
+    "lab": "lens",
+    "apple": "code"
+   },
+   "chain": [
+    {
+     "name": "A tool for governments",
+     "text": "NSO Group sells its spyware to governments. The export needs a permission of the Israeli ministry of defense.",
+     "ref": 15,
+     "stop": "No permission to sell to states that use it against critics.",
+     "on": [
+      "gov",
+      "gov>nso",
+      "nso"
+     ],
+     "hit": [
+      "gov"
+     ]
+    },
+    {
+     "name": "A tempting message",
+     "text": "The text promises new secrets about people in prison. The subject is exactly the work of Mansoor.",
+     "ref": 14,
+     "stop": "Do not open links from strangers, and ask an expert. Mansoor did so.",
+     "on": [
+      "nso>phone",
+      "phone"
+     ],
+     "hit": [
+      "nso"
+     ]
+    },
+    {
+     "name": "One click would do",
+     "text": "The page would use three faults that Apple does not know. Then the spyware could install itself.",
+     "ref": 14,
+     "stop": "Fast updates, and a mode of the phone that switches off the parts that are attacked most.",
+     "on": [
+      "phone"
+     ],
+     "hit": [
+      "nso"
+     ]
+    },
+    {
+     "name": "A spy in the pocket",
+     "text": "The phone could then record sound and pictures, calls, chats and movements.",
+     "ref": 14,
+     "on": [
+      "phone>mic",
+      "mic",
+      "phone>chats",
+      "chats",
+      "phone>place",
+      "place"
+     ]
+    },
+    {
+     "name": "He sends it on",
+     "text": "In this case, Mansoor asks the Citizen Lab. The researchers open the link on a phone of their own.",
+     "ref": 14,
+     "on": [
+      "phone>man",
+      "man",
+      "man>lab",
+      "lab"
+     ],
+     "hit": []
+    },
+    {
+     "name": "The fault is closed",
+     "text": "The researchers tell Apple. An update closes the three faults for all iPhones.",
+     "ref": 14,
+     "on": [
+      "lab>apple",
+      "apple",
+      "apple>phone"
+     ],
+     "hit": []
+    }
+   ],
+   "after": {
+    "text": "In December 2024, a US court found NSO Group liable for hacking 1,400 users of WhatsApp.",
+    "ref": 15
+   },
+   "doors": [
+    [
+     "assembly:phone",
+     "Take a phone apart"
+    ],
+    [
+     "tech:smartphone",
+     "Read about: Smartphone"
+    ],
+    [
+     "links:protect",
+     "Protect yourself"
+    ]
+   ]
+  },
+  {
+   "id": "salt",
+   "name": "Inside the phone companies",
+   "date": "2024-11-13",
+   "year": 2024,
+   "kind": "spy",
+   "what": "The FBI said that hackers of a state were in the networks of several phone companies.",
+   "ref": 17,
+   "story": "On November 13, 2024, the FBI and the cybersecurity agency CISA said that actors with ties to the People’s Republic of China were in the networks of several telecommunications companies. They took records of calls, and private communications of a small number of people, mostly in government or politics. They also copied information about requests of US police and courts. In August 2025, agencies of many countries warned that such actors go for the large routers of providers around the world.",
+   "quote": {
+    "text": "a broad and significant cyber espionage campaign",
+    "by": "Joint statement of the FBI and CISA, November 13, 2024",
+    "ref": 17
+   },
+   "cost": "Call records of customers, and private communications of a limited number of people.",
+   "text": [
+    "flowchart LR",
+    "  actor[Group with ties to a state] -->|known fault| edge[Router of a provider]",
+    "  subgraph telco [Telephone company]",
+    "    edge --> core[Backbone routers]",
+    "    core --> list[Call records]",
+    "    core --> talk[Calls and messages]",
+    "    core --> court[Requests of the police]",
+    "  end",
+    "  customer[Customers] --> talk",
+    "  list -->|hidden way out| away[Server abroad]",
+    "  talk --> away",
+    "  court --> away",
+    "  hunter[Agencies, 2025] -->|advice| core"
+   ],
+   "draw": {
+    "actor": "users",
+    "edge": "router",
+    "core": "router",
+    "list": "table",
+    "talk": "chat",
+    "court": "document",
+    "customer": "phone",
+    "away": "server",
+    "hunter": "shield"
+   },
+   "chain": [
+    {
+     "name": "An open door",
+     "text": "The actors use faults that have been known for some time. The agencies have not seen the use of an unknown one.",
+     "ref": 16,
+     "stop": "Install the updates of routers at once. The agencies ask for this most urgently.",
+     "on": [
+      "actor",
+      "actor>edge",
+      "edge"
+     ],
+     "hit": [
+      "actor"
+     ]
+    },
+    {
+     "name": "From router to router",
+     "text": "They go on to the large routers of the backbone, and change them so that they can stay for a long time.",
+     "ref": 16,
+     "stop": "Settings of routers can be changed only from a separate network, and each change raises an alarm.",
+     "on": [
+      "edge>core",
+      "core"
+     ],
+     "hit": [
+      "actor",
+      "edge"
+     ]
+    },
+    {
+     "name": "Who called whom",
+     "text": "They take records of the calls of customers.",
+     "ref": 17,
+     "on": [
+      "core>list",
+      "list",
+      "customer"
+     ],
+     "hit": [
+      "list"
+     ]
+    },
+    {
+     "name": "Some people in particular",
+     "text": "They also get at the private communications of a few people in government and politics.",
+     "ref": 17,
+     "stop": "Encryption from phone to phone. The network then carries only text that nobody can read.",
+     "on": [
+      "customer>talk",
+      "talk",
+      "core>talk"
+     ],
+     "hit": [
+      "actor",
+      "edge",
+      "core",
+      "list"
+     ]
+    },
+    {
+     "name": "What the police asked",
+     "text": "They copy information that courts had ordered the companies to give to the police.",
+     "ref": 17,
+     "on": [
+      "core>court",
+      "court"
+     ]
+    },
+    {
+     "name": "It leaves the company",
+     "text": "The data goes away in hidden connections. In 2025 the agencies publish signs with which companies can look for the group.",
+     "ref": 16,
+     "on": [
+      "list>away",
+      "talk>away",
+      "court>away",
+      "away",
+      "hunter",
+      "hunter>core"
+     ],
+     "hit": [
+      "away"
+     ]
+    }
+   ],
+   "quirk": {
+    "text": "The agencies say that the group has worked around the world since at least 2021. They link it to several companies in China.",
+    "ref": 16
+   },
+   "doors": [
+    [
+     "assembly:router",
+     "Take a router apart"
+    ],
+    [
+     "diagram:how-call",
+     "A call from phone to phone"
+    ],
+    [
+     "links:privacy-calls",
+     "Who called whom"
+    ],
+    [
+     "tech:router",
+     "Read about: Router"
+    ]
+   ]
+  },
+  {
+   "id": "estonia",
+   "name": "Estonia under a flood",
+   "date": "2007-04-27",
+   "year": 2007,
+   "when": "April 27 to May 2007",
+   "kind": "disrupt",
+   "what": "A dispute about a monument became weeks of attacks on the websites of a whole country.",
+   "ref": 18,
+   "story": "In April 2007, Estonia moved a Soviet war memorial, the Bronze Soldier of Tallinn, against the will of Russia. From April 27, floods of requests hit the websites of the parliament, ministries, banks and newspapers. They lasted for more than three weeks. Estonia first accused the Kremlin. Its defense minister later said that he had no proof, and Russia denied it. One student in Tallinn got a fine. In 2008, NATO opened a center for cyber defense in Tallinn.",
+   "quote": {
+    "text": "more like a cyber riot than a military attack",
+    "by": "James Hendler, former chief scientist at DARPA",
+    "ref": 18
+   },
+   "cost": "The website of the second largest bank was away for about an hour and a half. Newspapers and ministries were hit too.",
+   "text": [
+    "flowchart LR",
+    "  subgraph out [Outside Estonia]",
+    "    forum[Calls in web forums] --> many[People with simple tools]",
+    "    bots[Rented botnets]",
+    "  end",
+    "  many --> border[Lines into Estonia]",
+    "  bots --> border",
+    "  subgraph ee [In Estonia]",
+    "    border --> gov[Parliament, ministries]",
+    "    border --> bank[Banks]",
+    "    border --> news[Newspapers]",
+    "    people[People] --> bank",
+    "  end",
+    "  cert[Emergency team] -->|filter| border"
+   ],
+   "draw": {
+    "forum": "chat",
+    "many": "users",
+    "bots": "robot",
+    "border": "router",
+    "gov": "building",
+    "bank": "bank",
+    "news": "document",
+    "people": "user",
+    "cert": "shield"
+   },
+   "chain": [
+    {
+     "name": "A call to join",
+     "text": "In forums, people share lists of Estonian addresses and ask others to take part.",
+     "ref": 19,
+     "on": [
+      "forum",
+      "forum>many",
+      "many"
+     ]
+    },
+    {
+     "name": "Floods from botnets",
+     "text": "Rented networks of infected computers join. Their owners do not know that they take part.",
+     "ref": 18,
+     "stop": "Clean up infected computers: the provider warns their owners.",
+     "on": [
+      "bots",
+      "bots>border"
+     ],
+     "hit": [
+      "forum",
+      "many"
+     ]
+    },
+    {
+     "name": "The lines are full",
+     "text": "Requests from many countries arrive at the same time. Those of real visitors get lost.",
+     "ref": 18,
+     "stop": "Filters at large providers abroad stop the flood before it gets to the country.",
+     "on": [
+      "many>border",
+      "border"
+     ],
+     "hit": [
+      "forum",
+      "many",
+      "bots"
+     ]
+    },
+    {
+     "name": "The state is offline",
+     "text": "The websites of the parliament and of ministries fail. Newspapers have trouble too.",
+     "ref": 18,
+     "on": [
+      "border>gov",
+      "gov",
+      "border>news",
+      "news"
+     ]
+    },
+    {
+     "name": "No bank today",
+     "text": "The website of the second largest bank is away for about an hour and a half. People abroad wait longer.",
+     "ref": 19,
+     "on": [
+      "border>bank",
+      "bank",
+      "people",
+      "people>bank"
+     ]
+    },
+    {
+     "name": "The country learns",
+     "text": "The emergency team filters the traffic, and the lines get more capacity. The next waves do less harm.",
+     "ref": 19,
+     "on": [
+      "cert",
+      "cert>border"
+     ],
+     "hit": []
+    }
+   ],
+   "quirk": {
+    "text": "Experts who studied the attacks later wrote the Tallinn Manual: 95 rules on how international law applies to conflicts on networks.",
+    "ref": 18
+   },
+   "doors": [
+    [
+     "diagram:net-flood",
+     "See a flood of connections"
+    ],
+    [
+     "links:security-mirai",
+     "Mirai: a flood from cameras"
+    ],
+    [
+     "links:live",
+     "See the live operations room"
+    ]
+   ]
+  },
+  {
+   "id": "kasat",
+   "name": "The hour of the invasion",
+   "date": "2022-02-24",
+   "year": 2022,
+   "kind": "disrupt",
+   "what": "Tens of thousands of satellite modems went silent on the morning when Russia invaded Ukraine.",
+   "ref": 20,
+   "story": "On February 24, 2022, at about 03:02 UTC, modems of the satellite network KA-SAT began to drop out. The attackers had come into the management network through a VPN with a wrong setting, says the operator Viasat. From there they sent commands that wiped data in the modems. Thousands of customers in Ukraine lost their connection, and tens of thousands elsewhere in Europe. On May 10, the European Union, the United States and the United Kingdom condemned it as a Russian operation.",
+   "cost": "Tens of thousands of modems in Europe went silent. 5,800 wind turbines in Germany could not be controlled from afar.",
+   "text": [
+    "flowchart LR",
+    "  actor[Attackers] --> vpn[VPN with a wrong setting]",
+    "  subgraph ground [Management on the ground]",
+    "    vpn --> admin[Management network]",
+    "  end",
+    "  admin -->|command| sat[Satellite KA-SAT]",
+    "  sat --> ua[Modems in Ukraine]",
+    "  sat --> eu[Modems in Europe]",
+    "  eu --> wind[Wind turbines]",
+    "  ua --> people[Customers]",
+    "  store[New modems] --> people"
+   ],
+   "draw": {
+    "actor": "users",
+    "vpn": "lock",
+    "admin": "server",
+    "sat": "satellite",
+    "ua": "router",
+    "eu": "router",
+    "wind": "generator",
+    "people": "users",
+    "store": "parcel"
+   },
+   "chain": [
+    {
+     "name": "A wrong setting",
+     "text": "A VPN is the door for the people who take care of the network. One setting is wrong, and the attackers come in.",
+     "ref": 20,
+     "stop": "Check the settings of each door from outside, and ask for a second proof at login.",
+     "on": [
+      "actor",
+      "actor>vpn",
+      "vpn"
+     ],
+     "hit": [
+      "actor"
+     ]
+    },
+    {
+     "name": "Into the management",
+     "text": "They go on to the part of the network from which the modems are controlled.",
+     "ref": 20,
+     "stop": "Separate networks: nobody gets from the door to the controls without a new check.",
+     "on": [
+      "vpn>admin",
+      "admin"
+     ],
+     "hit": [
+      "actor",
+      "vpn"
+     ]
+    },
+    {
+     "name": "One command for all",
+     "text": "They send real commands to a large number of modems at the same time. The satellite itself is not attacked.",
+     "ref": 20,
+     "stop": "A second person must confirm a command to thousands of devices.",
+     "on": [
+      "admin>sat",
+      "sat"
+     ],
+     "hit": [
+      "actor",
+      "vpn",
+      "admin"
+     ]
+    },
+    {
+     "name": "Silent modems",
+     "text": "The commands write over data in the memory of the modems. They cannot join the network any more.",
+     "ref": 20,
+     "on": [
+      "sat>ua",
+      "ua",
+      "ua>people",
+      "people"
+     ],
+     "hit": [
+      "ua",
+      "people"
+     ]
+    },
+    {
+     "name": "Not only Ukraine",
+     "text": "Modems in Germany and other countries are hit too. 5,800 wind turbines turn on, but their operator cannot reach them.",
+     "ref": 21,
+     "on": [
+      "sat>eu",
+      "eu",
+      "eu>wind",
+      "wind"
+     ]
+    },
+    {
+     "name": "Back again",
+     "text": "Some modems get an update through the air. For the others, Viasat ships tens of thousands of new ones.",
+     "ref": 20,
+     "on": [
+      "store",
+      "store>people"
+     ],
+     "hit": []
+    }
+   ],
+   "quirk": {
+    "text": "The modems were not broken for ever. Viasat says that a factory reset repairs them fully.",
+    "ref": 20
+   },
+   "doors": [
+    [
+     "assembly:geosat",
+     "Take such a satellite apart"
+    ],
+    [
+     "tech:vsat",
+     "Read about: VSAT"
+    ],
+    [
+     "links:security-notpetya",
+     "NotPetya: an update that spread"
+    ]
+   ]
+  },
+  {
+   "id": "gpsjam",
+   "name": "The sky without GPS",
+   "date": "2023-01-01",
+   "year": 2023,
+   "when": "Since December 2022, in the Baltic region",
+   "kind": "disrupt",
+   "what": "A strong radio signal on the ground hides the weak ones from the satellites, and planes must find another way.",
+   "ref": 22,
+   "story": "The signals of navigation satellites are very weak when they arrive. A radio on the ground can drown them out. In December 2022 and January 2023, this was noticed in northern Poland, southern Sweden, southeastern Finland and the Baltic countries, after the Russian invasion of Ukraine. In 2024, the signal of a British plane with the defense secretary on board was jammed near Russian airspace. South Korea accuses North Korea of 329 days of jamming without a break, up to August 2025.",
+   "cost": "Planes and ships lose their position, and networks that take the time from the satellites can fail too.",
+   "text": [
+    "flowchart LR",
+    "  sats[Navigation satellites] -->|very weak| plane[Plane]",
+    "  jammer[Strong transmitter] -->|noise| plane",
+    "  sats --> ship[Ship]",
+    "  jammer --> ship",
+    "  subgraph cockpit [In the cockpit]",
+    "    plane --> pilot[Pilot]",
+    "    gyro[Inertial navigation] --> pilot",
+    "  end",
+    "  beacon[Checklist] --> pilot",
+    "  ship --> chart[Ships on the map]"
+   ],
+   "draw": {
+    "sats": "satellite",
+    "plane": "plane",
+    "jammer": "mast",
+    "ship": "ship",
+    "pilot": "user",
+    "gyro": "gear",
+    "beacon": "document",
+    "chart": "globe"
+   },
+   "chain": [
+    {
+     "name": "A whisper from space",
+     "text": "A receiver listens to several satellites at the same time. It gets its position from their signals.",
+     "ref": 22,
+     "on": [
+      "sats",
+      "sats>plane",
+      "sats>ship"
+     ],
+     "hit": []
+    },
+    {
+     "name": "Noise on the same channel",
+     "text": "A transmitter on the ground sends on the same frequency. For the receiver, it is much louder.",
+     "ref": 22,
+     "stop": "International rules forbid harmful interference, and states follow them. Today nobody can enforce them.",
+     "on": [
+      "jammer",
+      "jammer>plane",
+      "jammer>ship"
+     ],
+     "hit": []
+    },
+    {
+     "name": "The position is gone",
+     "text": "The plane does not know its position from the satellites any more. It cannot send it to others either.",
+     "ref": 22,
+     "stop": "A receiver with several frequency bands and an antenna that ignores signals from below.",
+     "on": [
+      "plane",
+      "plane>pilot"
+     ],
+     "hit": [
+      "jammer"
+     ]
+    },
+    {
+     "name": "Ships on land",
+     "text": "In 2026, ships near the Strait of Hormuz seem to be on land. Nobody knows for sure who caused it.",
+     "ref": 22,
+     "on": [
+      "ship",
+      "ship>chart",
+      "chart"
+     ]
+    },
+    {
+     "name": "The old ways work",
+     "text": "Pilots have checklists for this. Inertial navigation, for example, feels each movement and does not need a satellite.",
+     "ref": 22,
+     "on": [
+      "gyro",
+      "gyro>pilot",
+      "beacon",
+      "beacon>pilot",
+      "pilot"
+     ],
+     "hit": []
+    }
+   ],
+   "quirk": {
+    "text": "Jamming only hides the signal. A false signal is worse: the receiver shows a wrong position and does not notice it.",
+    "ref": 22
+   },
+   "doors": [
+    [
+     "diagram:how-gps",
+     "How a receiver finds its place"
+    ],
+    [
+     "links:interference",
+     "Noise, errors and their fixes"
+    ],
+    [
+     "assembly:gpssat",
+     "Take a GPS satellite apart"
+    ],
+    [
+     "tech:gps",
+     "Read about: GPS"
+    ]
+   ]
+  },
+  {
+   "id": "sentinel",
+   "name": "The drone that landed",
+   "date": "2011-12-04",
+   "year": 2011,
+   "when": "December 4 and 5, 2011",
+   "kind": "drone",
+   "what": "A secret US drone stood in Iran, almost whole. Both sides tell a different story.",
+   "ref": 23,
+   "story": "On December 5, 2011, Iran said that it had an American RQ-170, a secret drone that radar can hardly see. It said that its cyber unit had taken control and landed it. The United States first said that it had lost contact with a drone over western Afghanistan. President Obama later asked for the drone back. An Iranian engineer told a newspaper that false GPS signals had led it down. US engineers say that this drone does not mainly steer by GPS.",
+   "cost": "Iran kept the drone and later showed copies. What brought it down is still not proven.",
+   "text": [
+    "flowchart LR",
+    "  pilot[Pilot far away] --> link[Radio link by satellite]",
+    "  link --> drone[Drone RQ-170]",
+    "  gps[GPS satellites] --> drone",
+    "  gyro[Inertial navigation] --> drone",
+    "  subgraph ir [In Iran, as Iran tells it]",
+    "    unit[Cyber unit] -->|noise| link",
+    "    unit -->|false position| gps",
+    "  end",
+    "  drone --> field[Landing in Iran]",
+    "  field --> copy[Copies of the drone]"
+   ],
+   "draw": {
+    "pilot": "user",
+    "link": "satellite",
+    "drone": "drone",
+    "gps": "satellite",
+    "gyro": "gear",
+    "unit": "mast",
+    "field": "flag",
+    "copy": "factory"
+   },
+   "chain": [
+    {
+     "name": "A flight at the border",
+     "text": "The drone flies for the CIA near the border of Afghanistan and Iran. Its pilots are far away.",
+     "ref": 23,
+     "on": [
+      "pilot",
+      "pilot>link",
+      "link",
+      "link>drone",
+      "drone"
+     ],
+     "hit": []
+    },
+    {
+     "name": "The link is gone",
+     "text": "The pilots lose control. Iran says that it was noise from its unit. A retired US general speaks of a problem with the aircraft.",
+     "ref": 23,
+     "stop": "A second link on another frequency and another way.",
+     "on": [
+      "unit",
+      "unit>link",
+      "link"
+     ],
+     "hit": [
+      "unit"
+     ]
+    },
+    {
+     "name": "A false position?",
+     "text": "According to an Iranian engineer, the drone then got false GPS signals, and took a place in Iran for its home base.",
+     "ref": 23,
+     "stop": "Signed signals, as military receivers use them. A false signal then has no valid key.",
+     "on": [
+      "unit>gps",
+      "gps",
+      "gps>drone"
+     ],
+     "hit": [
+      "unit",
+      "link"
+     ]
+    },
+    {
+     "name": "The other view",
+     "text": "US engineers do not believe this. They say that the drone finds its way with inertial navigation, not mainly with GPS.",
+     "ref": 23,
+     "on": [
+      "gyro",
+      "gyro>drone"
+     ],
+     "hit": []
+    },
+    {
+     "name": "Almost whole",
+     "text": "Iranian television shows the drone. Some US officials say that it was in three pieces and had been put together again.",
+     "ref": 23,
+     "on": [
+      "drone>field",
+      "field",
+      "drone"
+     ]
+    },
+    {
+     "name": "Copies",
+     "text": "Iran later shows drones that look like it. Sources who know the original called the one of May 2014 a model that cannot fly. In November, Iran reported a flight.",
+     "ref": 23,
+     "on": [
+      "field>copy",
+      "copy"
+     ],
+     "hit": [
+      "copy"
+     ]
+    }
+   ],
+   "quirk": {
+    "text": "An Iranian company said that it would send President Obama a small toy version of the drone.",
+    "ref": 23
+   },
+   "doors": [
+    [
+     "diagram:how-gps",
+     "How a receiver finds its place"
+    ],
+    [
+     "tech:gps",
+     "Read about: GPS"
+    ],
+    [
+     "tech:geostationary-relay",
+     "Read about: Geostationary relay"
+    ]
+   ]
+  },
+  {
+   "id": "gatwick",
+   "name": "The drone that nobody filmed",
+   "date": "2018-12-19",
+   "year": 2018,
+   "when": "December 19 to 21, 2018",
+   "kind": "drone",
+   "what": "Reports of a drone closed the second busiest airport of the United Kingdom before Christmas. No drone was ever found.",
+   "ref": 24,
+   "story": "Shortly after 9 p.m. on December 19, 2018, a security officer at Gatwick Airport near London reported two drones. The runway closed. Each time the airport wanted to open it again, new reports came in. About 1,000 flights and 140,000 passengers were affected. The police arrested a couple from the area who had nothing to do with it. 170 sightings were reported, but there is no photo and no video. The investigation ended in September 2019 without a result.",
+   "cost": "About 1,000 flights were canceled or went to other airports. The investigation cost 800,000 pounds.",
+   "text": [
+    "flowchart LR",
+    "  officer[Security officer] -->|two drones| tower[Airport control]",
+    "  thing[Drone, or no drone?] -.-> officer",
+    "  subgraph lgw [Gatwick Airport]",
+    "    tower --> runway[Runway]",
+    "    runway --> planes[Planes]",
+    "  end",
+    "  planes --> guests[Passengers]",
+    "  tower -->|asks| police[Police]",
+    "  more[More reports] --> tower",
+    "  police --> couple[Innocent couple]",
+    "  army[Royal Air Force] --> tower"
+   ],
+   "draw": {
+    "officer": "user",
+    "thing": "drone",
+    "tower": "mast",
+    "runway": "off",
+    "planes": "plane",
+    "guests": "users",
+    "police": "shield",
+    "more": "bell",
+    "couple": "users",
+    "army": "lens"
+   },
+   "chain": [
+    {
+     "name": "Lights in the dark",
+     "text": "A security officer waits at a bus stop and reports two drones. One is above a vehicle, and the other one near the fence.",
+     "ref": 24,
+     "on": [
+      "thing",
+      "thing>officer",
+      "officer"
+     ]
+    },
+    {
+     "name": "The runway closes",
+     "text": "A drone in an engine could bring down a plane. So the airport stops all flights.",
+     "ref": 24,
+     "stop": "A device that receives the radio signal of drones shows at once if there is one.",
+     "on": [
+      "officer>tower",
+      "tower",
+      "tower>runway",
+      "runway"
+     ],
+     "hit": [
+      "thing",
+      "officer"
+     ]
+    },
+    {
+     "name": "Again and again",
+     "text": "Each time the runway is ready to open, new reports arrive. The drone is never in a photo.",
+     "ref": 24,
+     "stop": "Compare each report with a detector and a camera before the runway closes again.",
+     "on": [
+      "more",
+      "more>tower"
+     ],
+     "hit": [
+      "thing",
+      "officer",
+      "tower",
+      "runway"
+     ]
+    },
+    {
+     "name": "Stuck before Christmas",
+     "text": "About 1,000 flights and 140,000 passengers are affected.",
+     "ref": 24,
+     "on": [
+      "runway>planes",
+      "planes",
+      "planes>guests",
+      "guests"
+     ]
+    },
+    {
+     "name": "The wrong people",
+     "text": "The police hold a couple for almost 36 hours. They live near the airport and like model aircraft. Later they get money for the wrong arrest.",
+     "ref": 24,
+     "on": [
+      "tower>police",
+      "police",
+      "police>couple",
+      "couple"
+     ]
+    },
+    {
+     "name": "Open again",
+     "text": "A regiment of the Royal Air Force brings equipment against drones. On December 21, the planes fly again. Nobody knows what the people had seen.",
+     "ref": 24,
+     "on": [
+      "army",
+      "army>tower"
+     ],
+     "hit": []
+    }
+   ],
+   "after": {
+    "text": "In the United States, a registered drone must now send its identity and its position by radio while it flies.",
+    "ref": 25
+   },
+   "doors": [
+    [
+     "tech:radar",
+     "Read about: Radar"
+    ],
+    [
+     "tech:air-traffic-control",
+     "Read about: Air traffic control"
+    ],
+    [
+     "assembly:airliner",
+     "Take an airliner apart"
+    ]
+   ]
+  },
+  {
+   "id": "fiberdrone",
+   "name": "A drone on a thread",
+   "date": "2024-03-01",
+   "year": 2024,
+   "when": "Since spring 2024",
+   "kind": "drone",
+   "what": "Both sides of a war jam the radio of drones. Then drones came that pull a glass fiber behind them.",
+   "ref": 26,
+   "story": "In the war in Ukraine, both armies use small drones that a pilot steers through a camera. Both also jam the radio signals of these drones. In the spring of 2024, Russia began to use drones with a thin optical fiber that unrolls in flight. Ukraine followed soon. The picture and the commands go through the fiber, so noise on the radio does nothing. The fiber can get caught or break, and the drone can carry less. The fibers stay on fields and in forests.",
+   "cost": "Radio noise does not stop them. Long plastic fibers stay on the land where they flew.",
+   "text": [
+    "flowchart LR",
+    "  pilot[Pilot] --> radio[Radio link]",
+    "  radio --> old[Drone with radio]",
+    "  jam[Jammer] -->|noise| radio",
+    "  subgraph line [Since 2024]",
+    "    pilot --> fiber[Optical fiber]",
+    "    fiber --> new[Drone with a fiber]",
+    "  end",
+    "  jam -.->|no effect| fiber",
+    "  net[Nets and lookouts] --> new",
+    "  fiber --> field[Fibers on the fields]"
+   ],
+   "draw": {
+    "pilot": "user",
+    "radio": "mast",
+    "old": "drone",
+    "jam": "mast",
+    "fiber": "cable",
+    "new": "drone",
+    "net": "shield",
+    "field": "warning"
+   },
+   "chain": [
+    {
+     "name": "A camera that flies",
+     "text": "A pilot sees through the camera of a small drone. The picture and the commands go by radio.",
+     "ref": 26,
+     "on": [
+      "pilot",
+      "pilot>radio",
+      "radio>old"
+     ],
+     "hit": []
+    },
+    {
+     "name": "Noise on the radio",
+     "text": "Both sides jam these signals. The pilot loses the picture, and the drone gets lost.",
+     "ref": 26,
+     "on": [
+      "jam",
+      "jam>radio",
+      "radio",
+      "old"
+     ]
+    },
+    {
+     "name": "Back to the cable",
+     "text": "The new drone pulls a fiber behind it. The light in the fiber sends no signal that a receiver could find.",
+     "ref": 26,
+     "stop": "The fiber is thin. Barriers and wire can catch or break it on the ground.",
+     "on": [
+      "pilot>fiber",
+      "fiber",
+      "fiber>new",
+      "new"
+     ],
+     "hit": [
+      "radio",
+      "old"
+     ]
+    },
+    {
+     "name": "The jammer is useless",
+     "text": "Noise does not get into a glass fiber. The defense must find other ways.",
+     "ref": 26,
+     "stop": "Find the drone by its sound or with cameras, because it sends nothing by radio.",
+     "on": [
+      "jam",
+      "jam>fiber"
+     ],
+     "hit": [
+      "radio",
+      "old"
+     ]
+    },
+    {
+     "name": "Nets against drones",
+     "text": "People protect themselves with nets and barriers. New devices listen and look for drones.",
+     "ref": 26,
+     "on": [
+      "net",
+      "net>new"
+     ],
+     "hit": []
+    },
+    {
+     "name": "Threads on the fields",
+     "text": "The fibers stay behind. Most of them are plastic, and they may become a large source of waste.",
+     "ref": 26,
+     "on": [
+      "fiber>field",
+      "field"
+     ]
+    }
+   ],
+   "quirk": {
+    "text": "In the early 2000s, a US research agency already had the idea of a weapon on a glass fiber. It was never used.",
+    "ref": 26
+   },
+   "doors": [
+    [
+     "tech:optical-fiber",
+     "Read about: Optical fiber"
+    ],
+    [
+     "links:interference",
+     "Noise, errors and their fixes"
+    ],
+    [
+     "links:spectrum",
+     "Who uses which frequency"
+    ]
+   ]
+  },
+  {
+   "id": "spiderweb",
+   "name": "Drones from trucks",
+   "date": "2025-06-01",
+   "year": 2025,
+   "kind": "drone",
+   "what": "Ukraine attacked five air bases deep in Russia with small drones that came on trucks.",
+   "ref": 27,
+   "story": "On June 1, 2025, the Ukrainian security service attacked five air bases in Russia, one of them in eastern Siberia. According to Ukraine, 117 small drones took part. They had come near the bases in wooden cabins on trucks. The drivers did not know what they carried. Ukraine says that it hit more than 40 aircraft. US officials told the news agency Reuters that about 20 were hit and 10 of them destroyed. Ukraine had prepared the operation for a year and a half.",
+   "cost": "About 20 military aircraft were hit and 10 of them destroyed, according to US officials.",
+   "text": [
+    "flowchart LR",
+    "  subgraph ua [In Ukraine]",
+    "    pilots[Pilots]",
+    "  end",
+    "  pilots --> cell[Mobile network]",
+    "  subgraph ru [In Russia]",
+    "    cabin[Wooden cabins] --> truck[Trucks]",
+    "    truck --> drones[Small drones]",
+    "    cell --> drones",
+    "    drones --> base[Five air bases]",
+    "    guard[Air defense] -.->|looks far and high| base",
+    "  end",
+    "  base --> sats[Satellite pictures]",
+    "  sats --> world[Newspapers]"
+   ],
+   "draw": {
+    "pilots": "users",
+    "cell": "mast",
+    "cabin": "parcel",
+    "truck": "truck",
+    "drones": "drone",
+    "base": "plane",
+    "guard": "mast",
+    "sats": "satellite",
+    "world": "document"
+   },
+   "chain": [
+    {
+     "name": "Cabins like any other",
+     "text": "The drones come into Russia in parts. They are hidden under the roofs of wooden cabins, as trucks often carry them.",
+     "ref": 27,
+     "on": [
+      "cabin",
+      "cabin>truck",
+      "truck"
+     ]
+    },
+    {
+     "name": "Drivers who know nothing",
+     "text": "The drivers are hired for a normal trip. On the phone, somebody tells each one where to stop.",
+     "ref": 27,
+     "stop": "Look into trucks that stop near a base.",
+     "on": [
+      "truck>drones",
+      "drones"
+     ],
+     "hit": [
+      "cabin"
+     ]
+    },
+    {
+     "name": "Pilots far away",
+     "text": "Ukraine says that each drone had its own pilot. An expert thinks that the mobile network of Russia carried the pictures.",
+     "ref": 27,
+     "stop": "Notice many devices in one place that send video at the same time.",
+     "on": [
+      "pilots",
+      "pilots>cell",
+      "cell",
+      "cell>drones"
+     ],
+     "hit": [
+      "cabin",
+      "truck"
+     ]
+    },
+    {
+     "name": "Below the radar",
+     "text": "Air defense waits for large aircraft from far away. The small drones start near the bases.",
+     "ref": 27,
+     "stop": "Aircraft stand in closed halls, not in the open.",
+     "on": [
+      "guard",
+      "guard>base",
+      "drones>base"
+     ],
+     "hit": [
+      "cabin",
+      "truck",
+      "drones",
+      "cell"
+     ]
+    },
+    {
+     "name": "Aircraft on fire",
+     "text": "Drones reach bases in several time zones on one day. The planes stand in the open.",
+     "ref": 27,
+     "on": [
+      "base"
+     ]
+    },
+    {
+     "name": "Everyone counts",
+     "text": "The sides give different numbers. Satellite pictures show a part of the damage to the public.",
+     "ref": 27,
+     "on": [
+      "base>sats",
+      "sats",
+      "sats>world",
+      "world"
+     ],
+     "hit": []
+    }
+   ],
+   "quirk": {
+    "text": "People near one of the trucks threw stones at the drones that came out of it.",
+    "ref": 27
+   },
+   "doors": [
+    [
+     "tech:cellular-4g",
+     "Read about: 4G"
+    ],
+    [
+     "tech:radar",
+     "Read about: Radar"
+    ],
+    [
+     "links:states-kasat",
+     "The hour of the invasion"
+    ]
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "title": "YouTube Hijacking: A RIPE NCC RIS case study",
+   "publisher": "RIPE NCC",
+   "url": "https://www.ripe.net/about-us/news/youtube-hijacking-a-ripe-ncc-ris-case-study/",
+   "licence": "Link only",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Internet in Egypt",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Internet_in_Egypt",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "China’s Great Cannon",
+   "publisher": "Citizen Lab, University of Toronto",
+   "url": "https://citizenlab.ca/2015/04/chinas-great-cannon/",
+   "licence": "Link only",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Great Cannon",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Great_Cannon",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Blocking of Telegram in Russia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Blocking_of_Telegram_in_Russia",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Iran’s nation-wide Internet blackout: Measurement data and technical observations",
+   "publisher": "OONI",
+   "url": "https://ooni.org/post/2019-iran-internet-blackout/",
+   "licence": "Link only",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "2019 Internet blackout in Iran",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2019_Internet_blackout_in_Iran",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Toosheh",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Toosheh",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "How Great is the Great Firewall? Measuring China’s DNS Censorship",
+   "publisher": "USENIX Security Symposium",
+   "url": "https://www.usenix.org/system/files/sec21-hoang.pdf",
+   "licence": "Link only",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Great Firewall",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Great_Firewall",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "The Zimmermann Telegram",
+   "publisher": "US National Archives",
+   "url": "https://www.archives.gov/education/lessons/zimmermann",
+   "licence": "Public domain (US government)",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Zimmermann Telegram",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Zimmermann_Telegram",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Operation Ivy Bells",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Operation_Ivy_Bells",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Crypto AG",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Crypto_AG",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "The Million Dollar Dissident",
+   "publisher": "Citizen Lab, University of Toronto",
+   "url": "https://citizenlab.ca/2016/08/million-dollar-dissident-iphone-zero-day-nso-group-uae/",
+   "licence": "Link only",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Pegasus (spyware)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pegasus_(spyware)",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Countering Chinese State-Sponsored Actors Compromise of Networks Worldwide",
+   "publisher": "CISA and partners",
+   "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a",
+   "licence": "Public domain (US government)",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Joint Statement from FBI and CISA on PRC Targeting of Commercial Telecommunications Infrastructure",
+   "publisher": "CISA",
+   "url": "https://www.cisa.gov/news-events/news/joint-statement-fbi-and-cisa-peoples-republic-china-prc-targeting-commercial-telecommunications",
+   "licence": "Public domain (US government)",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "2007 cyberattacks on Estonia",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2007_cyberattacks_on_Estonia",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "International Cyber Incidents: Legal Considerations",
+   "publisher": "NATO CCDCOE",
+   "url": "https://ccdcoe.org/uploads/2018/10/legalconsiderations_0.pdf",
+   "licence": "Link only",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "KA-SAT Network cyber attack overview",
+   "publisher": "Viasat",
+   "url": "https://news.viasat.com/blog/corporate/ka-sat-network-cyber-attack-overview",
+   "licence": "Link only",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Viasat hack",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Viasat_hack",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "GPS jamming",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/GPS_jamming",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Iran–U.S. RQ-170 incident",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Iran%E2%80%93U.S._RQ-170_incident",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Gatwick Airport drone incident",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gatwick_Airport_drone_incident",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Remote Identification of Drones",
+   "publisher": "Federal Aviation Administration",
+   "url": "https://www.faa.gov/uas/getting_started/remote_id",
+   "licence": "Public domain (US government)",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Fiber optic drone",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fiber_optic_drone",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Operation Spiderweb",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Operation_Spiderweb",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  }
+ ]
+}
