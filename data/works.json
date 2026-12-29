@@ -1,0 +1,856 @@
+{
+ "id": "works",
+ "title": "Transport, cities and factories",
+ "asOf": "2026-12-29",
+ "layers": [
+  {
+   "id": "make",
+   "name": "Making things"
+  },
+  {
+   "id": "rails",
+   "name": "On rails"
+  },
+  {
+   "id": "road",
+   "name": "On the road"
+  },
+  {
+   "id": "far",
+   "name": "By sea, air and space"
+  },
+  {
+   "id": "city",
+   "name": "Bridges, water and power"
+  }
+ ],
+ "items": [
+  {
+   "id": "jacquard",
+   "layer": "make",
+   "since": 1804,
+   "name": "Jacquard loom",
+   "what": "A chain of cards with holes tells a loom which threads to lift. One card is one row of the pattern. Joseph Marie Jacquard took out a patent in 1804.",
+   "after": "A portrait of him, woven in silk, needed 24,000 cards. Charles Babbage owned one, and took the idea of the cards for his calculating engine.",
+   "lesson": "The first programs were not for numbers, but for cloth.",
+   "ref": 0,
+   "tech": "punched-card",
+   "first": true
+  },
+  {
+   "id": "blocks",
+   "layer": "make",
+   "since": 1803,
+   "name": "Parts that all fit",
+   "what": "Sailing ships needed very many pulley blocks. In Portsmouth, Marc Brunel and Henry Maudslay built machines that made them from parts that fit each other without work by hand.",
+   "after": "Eli Whitney is famous for this idea, for his muskets of 1798. But researchers found that he never really did it.",
+   "lesson": "The famous name is not always the one who made it work.",
+   "ref": 1,
+   "first": true
+  },
+  {
+   "id": "steel",
+   "layer": "make",
+   "since": 1856,
+   "name": "Bessemer steel",
+   "what": "Henry Bessemer blew air through melted iron. The air burns what makes the iron brittle. Three to five tons became steel in 10 to 20 minutes, not in a full day.",
+   "after": "In the United States, a ton of steel rails cost 100 dollars in 1873 and 18 dollars in the 1890s. William Kelly said that he had found the same before.",
+   "lesson": "When a material gets cheap, people build things nobody planned.",
+   "ref": 2,
+   "first": true
+  },
+  {
+   "id": "molding",
+   "layer": "make",
+   "since": 1872,
+   "name": "Injection molding",
+   "what": "A machine presses hot plastic into a mold, where it gets cold and hard. John Wesley Hyatt and his brother Isaiah took out a patent for an early one. It worked like a large syringe.",
+   "after": "It made buttons and combs. In 1946, James Watson Hendry built one with a screw, which mixes the plastic and controls it much better.",
+   "lesson": "The mold is expensive. Each part from it is cheap.",
+   "ref": 3
+  },
+  {
+   "id": "line",
+   "layer": "make",
+   "since": 1913,
+   "name": "Moving assembly line",
+   "what": "At Ford, the car moved to the workers, and each one did one of 45 steps. A Model T was ready in 93 minutes. The idea came from the slaughterhouses of Chicago, where animals were taken apart.",
+   "after": "Ransom Olds had used a line for cars in 1901, but it did not move by itself. At Ford, the cars came faster than the paint could dry.",
+   "lesson": "A good idea may come from a very different trade.",
+   "ref": 4,
+   "first": true
+  },
+  {
+   "id": "toyota",
+   "layer": "make",
+   "since": 1948,
+   "name": "Just in time",
+   "what": "Taiichi Ohno saw how a supermarket fills only what customers took from the shelf. At Toyota, each step takes parts from the step before it in this way, and only when it needs them.",
+   "after": "When there is a problem, the work stops until the cause is found. Lean manufacturing, which many companies use now, grew out of this way of work.",
+   "lesson": "Large stocks hide problems.",
+   "ref": 5
+  },
+  {
+   "id": "plc",
+   "layer": "make",
+   "since": 1969,
+   "name": "Programs, not wires",
+   "what": "General Motors wanted something better than walls of relays, which had to be wired again for each new model. Dick Morley and his team built the Modicon 084, which can be programmed.",
+   "after": "His company also made the protocol Modbus. It became an open standard and still connects many industrial machines.",
+   "lesson": "To change a program is easier than to change the wires.",
+   "ref": 6,
+   "tech": "relay-computer",
+   "first": true
+  },
+  {
+   "id": "stockton",
+   "layer": "rails",
+   "since": 1825,
+   "name": "Steam on rails",
+   "what": "On 27 September 1825, the Stockton and Darlington Railway opened in England. George Stephenson's engine Locomotion No. 1 pulled the first train.",
+   "after": "Standing steam engines pulled the wagons over the hills with ropes. The railway had cost much more than planned.",
+   "lesson": "A new thing starts as a mix with the old one.",
+   "ref": 7,
+   "first": true
+  },
+  {
+   "id": "block",
+   "layer": "rails",
+   "since": 1841,
+   "name": "One train at a time",
+   "what": "A line is cut into blocks, and only one train may be in a block. With the telegraph, a signalman could tell the next one that a train had passed and the block was free.",
+   "after": "For a long time, each railway chose for itself. After the Armagh accident in 1889, a law in the United Kingdom required it for all passenger lines.",
+   "lesson": "Safety rules are often written after an accident.",
+   "ref": 8,
+   "tech": "electric-telegraph",
+   "first": true
+  },
+  {
+   "id": "metro",
+   "layer": "rails",
+   "since": 1863,
+   "name": "The first subway",
+   "what": "On 10 January 1863, the Metropolitan Railway opened in London. It was the first passenger railway under the ground. The streets were dug open, and closed again above the tunnel.",
+   "after": "Later lines run in deep round tubes, with electric trains. The tubes are narrow, so on most lines there is no space for air conditioning.",
+   "lesson": "A size that was chosen once stays for more than a hundred years.",
+   "ref": 9,
+   "more": 10,
+   "first": true
+  },
+  {
+   "id": "airbrake",
+   "layer": "rails",
+   "since": 1869,
+   "name": "Air brake",
+   "what": "George Westinghouse used air pressure to hold the brakes open. Each car has its own tank. If a hose breaks and the pressure falls, all cars brake by themselves.",
+   "after": "Nearly all railways of the world use a form of it today.",
+   "lesson": "Build it so that a fault makes it stop, not run away.",
+   "ref": 11,
+   "first": true
+  },
+  {
+   "id": "shinkansen",
+   "layer": "rails",
+   "since": 1964,
+   "name": "Shinkansen",
+   "what": "Japan built a new line only for fast trains, from Tokyo to Osaka. It opened days before the Olympic Games, with 210 km/h.",
+   "after": "In more than 60 years, no passenger died in a collision or derailment. In 2016, the average delay was 24 seconds, with storms and earthquakes counted.",
+   "lesson": "Fast and safe go together, if slow traffic has another way.",
+   "ref": 12,
+   "first": true
+  },
+  {
+   "id": "maglev",
+   "layer": "rails",
+   "since": 2002,
+   "name": "Train without wheels",
+   "what": "In Shanghai, magnets lift a train and pull it. It took passengers from the airport over 30 km in 7 minutes and 20 seconds, with up to 431 km/h.",
+   "after": "It needs its own track, and old lines are of no use to it. In 2015, a test train in Japan reached 603 km/h.",
+   "lesson": "The best technology can lose to the one that fits what is there.",
+   "ref": 13
+  },
+  {
+   "id": "trafficlight",
+   "layer": "road",
+   "since": 1868,
+   "name": "Traffic light",
+   "what": "The first one stood in front of Parliament in London. By day it had arms, and at night red and green gas lamps. After less than a month, it exploded.",
+   "after": "In 1920, the police officer William Potts in Detroit added yellow, for a light with three colors on four sides.",
+   "lesson": "The second try, fifty years later, can win.",
+   "ref": 14,
+   "first": true
+  },
+  {
+   "id": "bike",
+   "layer": "road",
+   "since": 1885,
+   "name": "Safety bicycle",
+   "what": "Before it, bicycles had a very high front wheel, and a fall was dangerous. The Rover of John Kemp Starley had two low wheels and a chain to the back wheel.",
+   "after": "It was lighter and cheaper than a tricycle. Many women began to ride, and in the 1890s everybody wanted one. Bicycles still look like this.",
+   "lesson": "Safe and simple brings in people who could not take part before.",
+   "ref": 15,
+   "first": true
+  },
+  {
+   "id": "electric",
+   "layer": "road",
+   "since": 1900,
+   "name": "Electric cars, 1900",
+   "what": "In 1900, 28 percent of the cars on the road in the United States were electric. They were quiet, and nobody had to turn a crank to start them.",
+   "after": "Cars with gasoline went farther and became cheaper. From 1912, an electric motor started them, so the crank was gone too. Electric cars almost disappeared.",
+   "lesson": "Being first and better in one thing is not enough.",
+   "ref": 16,
+   "tech": "lithium-ion-battery"
+  },
+  {
+   "id": "toronto",
+   "layer": "road",
+   "since": 1967,
+   "name": "Lights by computer",
+   "what": "Toronto let a computer control its traffic lights. It was connected to 159 of them by telephone lines, and it could notice the cars.",
+   "after": "Many traffic lights notice a car by a loop of wire in the road: the metal of the car changes the current in the loop.",
+   "lesson": "The street became one of the first sensors of a city.",
+   "ref": 14,
+   "more": 17,
+   "tech": "minicomputer"
+  },
+  {
+   "id": "croydon",
+   "layer": "far",
+   "since": 1920,
+   "name": "Control tower",
+   "what": "Croydon Airport near London was the first with air traffic control. The tower was a hut of wood, about 5 m high, with windows on all sides.",
+   "after": "It told pilots about traffic, weather and their place. Today, controllers use radar and radio, and keep a free space around each plane.",
+   "lesson": "Rules for the air began with a hut and a good view.",
+   "ref": 18,
+   "tech": "radar",
+   "first": true
+  },
+  {
+   "id": "comet",
+   "layer": "far",
+   "since": 1952,
+   "name": "De Havilland Comet",
+   "what": "It was the first passenger jet in service: quiet, fast and high. Within a year, three of them were lost. Two had broken in the air, because the metal got tired.",
+   "after": "Engineers put a whole cabin in a tank of water and changed the pressure thousands of times. The place where it broke showed the cause. Other makers learned from it too.",
+   "lesson": "Share what an accident taught you. It helps all.",
+   "ref": 19,
+   "first": true
+  },
+  {
+   "id": "container",
+   "layer": "far",
+   "since": 1956,
+   "name": "The container",
+   "what": "Malcom McLean put 58 boxes from trucks on an old tanker, the Ideal X. It sailed from Newark to Houston. Nobody had to pack or unpack each piece in the port.",
+   "after": "Shipping became much cheaper, and world trade grew. Thousands of dock workers lost their work.",
+   "lesson": "The box is simple. The hard part was that all had to use the same one.",
+   "ref": 20,
+   "more": 21,
+   "first": true
+  },
+  {
+   "id": "flybywire",
+   "layer": "far",
+   "since": 1988,
+   "name": "Fly-by-wire",
+   "what": "In the Airbus A320, the pilot moves a stick, and a computer moves the wings. It does not let the plane go beyond safe limits. NASA had tested it in 1972 with a computer from Apollo.",
+   "after": "Wires are lighter than steel cables and pipes. Boeing followed with the 777.",
+   "lesson": "The computer helps the pilot, and also says no.",
+   "ref": 22,
+   "tech": "integrated-circuit"
+  },
+  {
+   "id": "ais",
+   "layer": "far",
+   "since": 2002,
+   "name": "Where is that ship?",
+   "what": "Large ships must send their name, place and direction by radio. Others nearby see them on a screen, and satellites hear them too. The rule covered about 100,000 ships.",
+   "after": "The messages have no proof of who sent them, so false ones are possible. That is why radar stays the first tool against collisions.",
+   "lesson": "Data that anyone can send need a second look.",
+   "ref": 23,
+   "tech": "gps"
+  },
+  {
+   "id": "falcon",
+   "layer": "far",
+   "since": 2015,
+   "name": "The rocket returns",
+   "what": "In December 2015, the first stage of a Falcon 9 landed upright after it had sent satellites to orbit. Until then, such stages were lost after one flight.",
+   "after": "Since 2018, SpaceX uses them again as a matter of routine.",
+   "lesson": "Try to keep the most expensive part.",
+   "ref": 24,
+   "first": true
+  },
+  {
+   "id": "suez",
+   "layer": "far",
+   "since": 2021,
+   "name": "One ship in the way",
+   "what": "The Ever Given, 400 m long, got stuck across the Suez Canal in strong wind. It closed the canal for six days, and at least 369 ships had to wait.",
+   "after": "It held up goods worth about 9.6 billion dollars a day. Fourteen tugs pulled it free.",
+   "lesson": "Look for the one place where everything must pass.",
+   "ref": 25
+  },
+  {
+   "id": "sewers",
+   "layer": "city",
+   "since": 1859,
+   "name": "Sewers of London",
+   "what": "In the summer of 1858, the river smelled so bad that Parliament agreed to act. Joseph Bazalgette built six large sewers, almost 160 km long, that took the dirt out of the city.",
+   "after": "London had had several outbreaks of cholera. Many people still believed that bad air was the cause. The sewers helped anyway, because they kept the dirt out of the water.",
+   "lesson": "You can do the right thing for a wrong reason.",
+   "ref": 26
+  },
+  {
+   "id": "elevator",
+   "layer": "city",
+   "since": 1857,
+   "name": "Safe elevator",
+   "what": "Elisha Otis built an elevator that does not fall when its cable breaks. He showed it himself at a fair in New York. In 1857, the first one for passengers ran in a shop on Broadway.",
+   "after": "The house of Peter Cooper had an elevator shaft four years before that. He was sure that somebody would invent the elevator. He made it round, and elevators became square.",
+   "lesson": "People trust what they see fail safely.",
+   "ref": 27,
+   "first": true
+  },
+  {
+   "id": "concrete",
+   "layer": "city",
+   "since": 1867,
+   "name": "Steel in concrete",
+   "what": "Joseph Monier, a gardener in France, wanted flower pots that do not break. He put a net of wire into the concrete. Later he had patents for columns and beams too.",
+   "after": "Concrete is strong when it is pressed, and steel when it is pulled. The concrete also protects the steel from rust. Now it is one of the most used materials.",
+   "lesson": "Two materials together can do what neither can alone.",
+   "ref": 28
+  },
+  {
+   "id": "brooklyn",
+   "layer": "city",
+   "since": 1883,
+   "name": "Brooklyn Bridge",
+   "what": "It took over 13 years. Workers dug under the river in boxes full of pressed air, and many got sick when they came up. The engineer Emily Warren Roebling helped to finish it.",
+   "after": "A supplier sold bad wire for the cables. It was found too late to take it out, but the bridge holds. In 1884, 21 elephants walked over it, to show that it is safe.",
+   "lesson": "Plan for more strength than you need. Something will be bad.",
+   "ref": 29
+  },
+  {
+   "id": "panama",
+   "layer": "city",
+   "since": 1914,
+   "name": "Panama Canal locks",
+   "what": "The locks lift ships 26 m up to a lake and down again. No pump is needed: water runs down from the lake by itself. A chamber can fill in ten minutes.",
+   "after": "For a hundred years, ships were built to fit these locks. Larger ones opened in 2016.",
+   "lesson": "The size of a gate decides the size of what comes after.",
+   "ref": 30,
+   "more": 31,
+   "first": true
+  },
+  {
+   "id": "hvdc",
+   "layer": "city",
+   "since": 1954,
+   "name": "Power under the sea",
+   "what": "A cable with direct current brought power to the island of Gotland in Sweden. It was the start of modern lines of this kind.",
+   "after": "They can also connect two grids that do not run in step. The longest one, in China, is more than 3,000 km long, with 1.1 million volts.",
+   "lesson": "Edison's direct current came back, for long distances.",
+   "ref": 32
+  },
+  {
+   "id": "delta",
+   "layer": "city",
+   "since": 1997,
+   "name": "Delta Works",
+   "what": "After the flood of 1953, the Netherlands built dams and barriers for almost forty years. In 1997, a barrier with two large gates closed the last gap, at Rotterdam.",
+   "after": "One dam would have killed the salt water life behind it. Fishers and others protested, and a barrier was built that closes only in a storm.",
+   "lesson": "People who object can make the plan better.",
+   "ref": 33
+  }
+ ],
+ "under": {
+  "what": "Most of what a city needs lies under the street. The pipes and cables often have different owners and lie at different depths, so it is hard to know everything that is there.",
+  "warn": "This is an example, not a plan of a real street. The order and the depth differ from city to city. Always ask before you dig.",
+  "items": [
+   {
+    "id": "road",
+    "name": "Loop in the road",
+    "what": "A loop of wire lies in a cut in the road before many traffic lights. A car above it changes the current, and the light knows that somebody waits.",
+    "fact": "The loop notices metal, not weight.",
+    "ref": 17
+   },
+   {
+    "id": "telecom",
+    "name": "Phone and fiber",
+    "what": "Cables lie in empty pipes, called ducts. A new cable is pulled from one manhole to the next, so nobody has to dig.",
+    "fact": "Pressed air can blow a cable through a duct, at 40 to 50 m in a minute.",
+    "door": [
+     "Take a street duct apart",
+     "assembly",
+     "streetduct"
+    ],
+    "ref": 47
+   },
+   {
+    "id": "power",
+    "name": "Electric power",
+    "what": "Under the ground, a cable is safe from storms and ice. But it costs several times more than a line on masts.",
+    "fact": "Thomas Edison put his first cables under the streets. In 1880, they were wrapped in jute, a plant fiber.",
+    "ref": 34
+   },
+   {
+    "id": "gas",
+    "name": "Gas",
+    "what": "Gas comes under pressure through pipes of steel or plastic. The first large systems of street lights burned gas from coal.",
+    "fact": "Natural gas has no smell. Where the rules ask for it, a strong smell is added, so that people notice a leak.",
+    "ref": 35,
+    "more": 36
+   },
+   {
+    "id": "heat",
+    "name": "Steam and heat",
+    "what": "Some cities send heat from one plant to many houses. In New York, steam has run under the streets since 1882. It heats, and it also cools and cleans.",
+    "fact": "Steam that rises from the streets of New York is known from many films.",
+    "ref": 37
+   },
+   {
+    "id": "rain",
+    "name": "Storm drain",
+    "what": "Rain runs from the street through a grate into this pipe. Often it flows to a river without cleaning.",
+    "fact": "So paint or oil that somebody pours into the grate gets into the river.",
+    "ref": 38
+   },
+   {
+    "id": "water",
+    "name": "Drinking water",
+    "what": "The water is always under pressure. So it reaches every house, and dirty water from the ground cannot get in through a small leak.",
+    "fact": "Tanks at the highest place of a town keep the pressure, even when a pump stands still.",
+    "ref": 39
+   },
+   {
+    "id": "sewer",
+    "name": "Sewer",
+    "what": "Waste water flows down by its own weight, so this pipe must always go a little downhill. That is one reason why it lies deep.",
+    "fact": "In 2017, workers found a block of fat and wet wipes in London. It weighed 130 tons and was more than 250 m long.",
+    "ref": 40,
+    "more": 41
+   },
+   {
+    "id": "subway",
+    "name": "Subway",
+    "what": "Old lines lie just under the road, because the street was dug open for them. Deep ones are drilled by a machine and are round.",
+    "fact": "Before the street is opened, all the pipes and cables above must move to another place.",
+    "ref": 10,
+    "more": 9
+   }
+  ]
+ },
+ "ships": {
+  "what": "Containers are counted as if they were all 20 feet long, about 6 m. Each block on a ship stands for 500 of them. All ships are drawn at one scale.",
+  "warn": "The first ship carried less than a quarter of one block.",
+  "items": [
+   {
+    "id": "ideal",
+    "name": "Ideal X",
+    "year": 1956,
+    "teu": 96,
+    "long": 160,
+    "wide": 21,
+    "say": "about 100",
+    "what": "An old tanker with 58 containers of 33 feet. That is as much as about 96 of the short containers that people count today. This is our own calculation.",
+    "ref": 21
+   },
+   {
+    "id": "panamax",
+    "name": "Panamax",
+    "year": 1914,
+    "teu": 5000,
+    "long": 294,
+    "wide": 32,
+    "say": "up to 5,000",
+    "what": "Not one ship, but a limit: the largest size that fits the first locks of the Panama Canal, which opened in 1914.",
+    "ref": 31
+   },
+   {
+    "id": "emma",
+    "name": "Emma Maersk",
+    "year": 2006,
+    "teu": 14770,
+    "long": 397,
+    "wide": 56,
+    "say": "14,770",
+    "what": "The largest container ship when it was launched. A crew of 13 is enough. By another way to count, it is 11,000 containers.",
+    "ref": 42
+   },
+   {
+    "id": "triplee",
+    "name": "Triple E",
+    "year": 2013,
+    "teu": 18270,
+    "long": 399,
+    "wide": 59,
+    "say": "18,270",
+    "what": "Almost the same size outside, but with more space for boxes. It was made to go slower and use less fuel.",
+    "ref": 43
+   },
+   {
+    "id": "oocl",
+    "name": "OOCL Hong Kong",
+    "year": 2017,
+    "teu": 21413,
+    "long": 400,
+    "wide": 59,
+    "say": "21,413",
+    "what": "The first ship for more than 21,000 containers. They stand in 23 rows side by side.",
+    "ref": 44
+   },
+   {
+    "id": "irina",
+    "name": "MSC Irina",
+    "year": 2023,
+    "teu": 24346,
+    "long": 400,
+    "wide": 61,
+    "say": "24,346",
+    "what": "The largest one, as of January 2024. Ships do not get much longer now: ports, the Suez Canal and the Strait of Singapore set the limit.",
+    "ref": 45,
+    "more": 46
+   }
+  ]
+ },
+ "refs": [
+  {
+   "title": "Jacquard machine",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jacquard_machine",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Interchangeable parts",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Interchangeable_parts",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Bessemer process",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bessemer_process",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Injection moulding",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Injection_moulding",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Assembly line",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Assembly_line",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Toyota Production System",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Toyota_Production_System",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Programmable logic controller",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Programmable_logic_controller",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Stockton and Darlington Railway",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Stockton_and_Darlington_Railway",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Railway signalling",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Railway_signalling",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "London Underground",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/London_Underground",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Rapid transit",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Rapid_transit",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Railway air brake",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Railway_air_brake",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Shinkansen",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Shinkansen",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Maglev",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Maglev",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Traffic light",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Traffic_light",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Safety bicycle",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Safety_bicycle",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "History of the electric vehicle",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_electric_vehicle",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Induction loop",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Induction_loop",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Air traffic control",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Air_traffic_control",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "De Havilland Comet",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/De_Havilland_Comet",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Containerization",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Containerization",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "SS Ideal X",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/SS_Ideal_X",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Fly-by-wire",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fly-by-wire",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Automatic identification system",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Automatic_identification_system",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Falcon 9",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Falcon_9",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "2021 Suez Canal obstruction",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2021_Suez_Canal_obstruction",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "London sewer system",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/London_sewer_system",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Elevator",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Elevator",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Reinforced concrete",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Reinforced_concrete",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Brooklyn Bridge",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Brooklyn_Bridge",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Panama Canal locks",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Panama_Canal_locks",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Panamax",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Panamax",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "High-voltage direct current",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/High-voltage_direct_current",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Delta Works",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Delta_Works",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Underground power line",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Underground_power_line",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Pipeline",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pipeline",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Street light",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Street_light",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "New York City steam system",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/New_York_City_steam_system",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Storm drain",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Storm_drain",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Water supply network",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Water_supply_network",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Sanitary sewer",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sanitary_sewer",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Fatberg",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fatberg",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Emma Mærsk",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Emma_Mærsk",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Triple E-class container ship",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Triple_E-class_container_ship",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "OOCL Hong Kong",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/OOCL_Hong_Kong",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "List of largest container ships",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_largest_container_ships",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Container ship",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Container_ship",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Outside Plant Construction: Underground Cable Installation",
+   "publisher": "The Fiber Optic Association",
+   "url": "https://www.foa.org/tech/ref/OSP_Construction/Underground_Installation.html",
+   "read": "2026-12-26"
+  }
+ ]
+}
