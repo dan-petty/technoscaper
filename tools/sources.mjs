@@ -13,6 +13,7 @@ const heat = files('heat').map(read).flatMap(f => Object.values(f.refs || {})), 
 for (const r of heat) if (r.use === 'data') add('Heat maps of the globe', [r.name, r.notice].filter(Boolean).map(t => t.replace(/\.$/, '')).join('. '), { url: r.url, licence: r.license, licenceUrl: r.licenseUrl });
 add('Heat maps of the globe', map.source, map);
 const alike = files('heat').flatMap(f => Object.values(read(f).refs || {}).filter(r => r.use === 'data' && /BY-SA/.test(r.license)).map(r => ` The file \`data/${f}\` is adapted from data of the ${link(r.name.replace(/^Adapted from (the )?|[,(].*$/g, '').trim(), r.url)}. It is under the license of that data, ${link(r.license, r.licenseUrl)}.`)).join(''); // such data asks for the same license for each changed version
+const spread = read('adoption.json').refs; for (const r of spread) if (r.licence) add('How a technology spread', `${r.publisher}: ${r.title}`, r);
 for (const a of read('status.json').attribution) add('Provider status', a.text, a);
 const table = [...rows.values()].map(r => `| ${[...r.parts].join(', ')} | ${link(r.text, r.url)} | ${r.licence ? link(r.licence, r.licenceUrl) : 'See the source'} |`), facts = read('hubs.json').sources.filter(s => /^No open licence/.test(s.licence || '')).length, tech = files('tech').reduce((n, f) => n + read(f).refs.length, 0), firms = files('companies').reduce((n, f) => n + (read(f).refs || []).length, 0), lines = read('backbones.json').refs.length, rules = files('protocols').reduce((n, f) => n + read(f).refs.length, 0), waves = files('signals').reduce((n, f) => n + read(f).refs.length, 0), parts = files('parts').reduce((n, f) => n + read(f).refs.length, 0), plans = files('diagrams').reduce((n, f) => n + (read(f).refs || []).length, 0), quoted = heat.filter(r => r.use !== 'data').length;
 fs.writeFileSync(path.join(root, 'SOURCES.md'), `# Sources
@@ -34,6 +35,7 @@ These records quote single facts, each with a link to its source. No text or tab
 - Technology sites: ${facts} more sources, in \`data/hubs.json\`.
 - Technologies: ${tech} references, in \`data/tech/\`.
 - Generations of a technology: ${read('generations.json').refs.length} references, in \`data/generations.json\`.
+- How a technology spread: ${spread.filter(r => !r.licence).length} more sources (${spread.filter(r => !r.licence).map(r => link(r.publisher, r.url)).join(', ')}), in \`data/adoption.json\`.
 - Companies: ${firms} references, in \`data/companies/\`.
 - Backbones over land: ${lines} references, in \`data/backbones.json\`. The lines join the cities that the operators name; no map picture is copied.
 - Network cables, wireless protocols, the radio spectrum, fixes against noise, raw materials, open source projects and displays: ${waves} references, in \`data/signals/\`.

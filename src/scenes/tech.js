@@ -1,6 +1,7 @@
 // All technologies. Wide: a walk through seven ages, one plinth for each technology. Deep: one technology in the middle and
 // its relations around it: before it and after it on one line, what uses it above, what it uses below, instead of it behind, and its signal path.
-import { dots, table } from '../core/plot.js';
+import { cut, dots, line, table } from '../core/plot.js';
+import { of, race, said, top } from '../core/adopt.js';
 import { crown } from '../core/seams.js';
 import { lift } from '../core/clear.js';
 import { library, years, plan, PX, GAP, GROUPS } from '../core/tech.js';
@@ -34,8 +35,20 @@ function generations(f, id, refs, { go, link, open }) {
   return [el('p', f.what), ...(f.unit ? dots({ items: f.items.map(i => ({ id: i.name, name: i.name, year: i.year, value: i.value })), one: own.name, go: visit, short: say, marks: Array.from({ length: 16 }, (_, k) => 10 ** (k * tens)), what: 'versions' }) : []), t, ...(f.counts || from.length < 2 ? [end] : [])];
 }
 
+/** How far one technology spread: a line over the years for each count, the same numbers as a table, and beside the lines of the United States how fast the others went. */
+function adoption(file, id, { go, link }) {
+  const own = of(file, id); if (!own.length) return []; const short = i => i.title.replace(/ in the United States$/, ''), door = i => (i.shows.includes(id) ? short(i) : go(short(i), { scene: 'tech', arg: i.shows[0] }));
+  return [el('h3', 'How it spread'), ...own.flatMap(i => {
+    const near = (i.near || []).map(n => file.items.find(x => x.id === n)), all = [i, ...near], years = all.flatMap(x => x.points.map(p => p[0])), tell = v => said(v, i.unit), end = el('p', `${i.counts}. `, { className: 'when' });
+    const out = [el('p', i.title, { className: 'count' }), line({ from: Math.min(...years), to: Math.max(...years), lines: all.map((x, k) => ({ look: k ? 'world' : 'own', runs: cut([x.points], x.cuts) })), short: tell, full: i.unit === '%' && top(all) === 100 ? 100 : 0 }), end]; end.append(link(file.refs[i.ref].publisher, file.refs[i.ref]));
+    if (near.length) { const p = el('p', 'The thin lines: ', { className: 'when' }); near.forEach((n, k) => p.append(k ? ', ' : '', go(n.title.match(/\dG/)[0], { scene: 'tech', arg: n.shows[0] }))); out.push(p); }
+    out.push(table('The same numbers as a table', ['Year', i.unit === '%' ? 'Share' : i.unit[0].toUpperCase() + i.unit.slice(1)], [...i.points].reverse().map(([y, v]) => [y, tell(v)])));
+    const r = i.id.startsWith('us-') ? race(file) : [], mine = r.findIndex(x => x.i === i); if (mine >= 0) { const t = table('From 10% to 50% in the United States', ['Technology', 'Took', 'From', 'To'], r.map(x => [door(x.i), `${x.years} years`, x.from, x.to]), mine); t.open = true; out.push(t); } return out;
+  })];
+}
+
 /** The page beside a deep drawing. */
-function panel(x, { open, close, ways, fast, ages }) {
+function panel(x, { open, close, ways, fast, ages, spread }) {
   const box = el('section', null, { id: 'part-panel' }), add = (...n) => box.append(...n.filter(Boolean)), link = (t, r) => r && el('a', t, { href: /^https?:/.test(r.url) ? r.url : null, target: '_blank', rel: 'noopener', title: r.title }), go = (t, to) => { const b = el('button', t, { type: 'button' }); b.onclick = () => open(to); return b; };
   const shut = el('button', 'All', { type: 'button', className: 'close' }); shut.onclick = close; add(shut, el('h2', x.name), el('p', `${AGES[x.generation - 1].name}, ${years(x)}`, { className: 'when' }), el('p', x.what)); if (hasPlaces(`tech-${x.id}`, x, ways)) add(Object.assign(go('Where is it?', { scene: 'world', arg: `tech-${x.id}` }), { className: 'line' }));
   if (x.quirks.length) { const ul = el('ul', null, { className: 'quirks' }); for (const q of x.quirks) { const li = el('li', `${q.text} `); li.append(link(q.ref?.publisher || 'source', q.ref) || ''); ul.append(li); } add(el('h3', 'Good to know'), ul); }
@@ -43,7 +56,7 @@ function panel(x, { open, close, ways, fast, ages }) {
   const n = new Intl.NumberFormat('en', { maximumSignificantDigits: 4 }), row = (k, v) => { const li = el('li', `${k}: `); li.append(el('b', v)); return li; }, ul = el('ul'), s = x.specs || {};
   if (s.bitrate) ul.append(row('Speed', `${rate(s.bitrate.value)}`), el('li', `${s.bitrate.counts}, ${s.bitrate.year}`, { className: 'when' })); if (s.speedOfLight) ul.append(row('Signal speed', `${+(s.speedOfLight * 100).toFixed(1)}% of light speed`)); if (s.hopKm) ul.append(row('One hop', `${n.format(s.hopKm)} km`)); for (const o of s.other || []) ul.append(row(o.name, `${typeof o.value === 'number' ? n.format(o.value) : o.value} ${o.unit || ''}`)); if (ul.childNodes.length) add(el('h3', 'Numbers'), ul);
   if (s.bitrate?.value) { const all = fast.map(t => ({ id: t.id, name: t.name, year: t.specs.bitrate.year, value: t.specs.bitrate.value })), visit = id => open({ scene: 'tech', arg: id }), rows = [...fast].sort((a, b) => b.specs.bitrate.value - a.specs.bitrate.value); add(el('h3', 'Speed beside the others'), ...dots({ items: all, one: x.id, go: visit, short: rate, marks: [1, 1e3, 1e6, 1e9, 1e12, 1e15] }), table(`All ${fast.length} speeds`, ['Technology', 'Speed', 'Year', 'What it counts'], rows.map(t => [go(t.name, { scene: 'tech', arg: t.id }), rate(t.specs.bitrate.value), t.specs.bitrate.year, t.specs.bitrate.counts]), rows.indexOf(x)), el('p', 'Each speed counts something else, so read the last column before you compare two of them.', { className: 'when' })); }
-  for (const f of ages.families.filter(f => f.shows.includes(x.id))) add(el('h3', `Generations of ${f.name}`), ...generations(f, x.id, ages.refs, { go, link, open }));
+  add(...adoption(spread, x.id, { go, link })); for (const f of ages.families.filter(f => f.shows.includes(x.id))) add(el('h3', `Generations of ${f.name}`), ...generations(f, x.id, ages.refs, { go, link, open }));
   if (APART[x.id]) add(go(`Take apart: ${machineOf(APART[x.id]).name}`, { scene: 'assembly', arg: APART[x.id] })); if (NET[x.id]) add(go('See its network on the globe', { scene: 'world', arg: `net-${NET[x.id]}` })); add(...waysOf(ways.tech[x.id], open)); if (x.places?.length) { const ul = el('ul'); for (const p of x.places) ul.append(el('li', `${p.name}: ${p.why}`)); add(el('h3', 'Places'), ul); }
   for (const [k, t] of SIDES) if (x.rel[k].length) { const ul = el('ul'); for (const y of x.rel[k]) { const li = el('li'); li.append(go(y.name, { scene: 'tech', arg: y.id }), ` ${y.from}`); ul.append(li); } add(el('h3', t), ul); }
   return box;
@@ -52,7 +65,7 @@ const rate = b => { const i = Math.max(0, Math.min(5, Math.floor(Math.log10(b) /
 
 export default {
   async build(app) {
-    const { kit, eng, data, side, arg, open, refresh, still } = app, phone = eng.w <= 620, ISO = Math.acos(1 / Math.sqrt(3)), { T, box, at, group, turn, extrude, Links, weld } = kit, [lib, make, ways, ages] = await Promise.all([library(data), models(), data('ways').catch(() => ({ tech: {} })), data('generations').catch(() => ({ families: [], refs: [] }))]), all = [...lib.values()].sort((a, b) => a.from - b.from), fast = all.filter(x => x.specs?.bitrate?.value), root = new T.Group();
+    const { kit, eng, data, side, arg, open, refresh, still } = app, phone = eng.w <= 620, ISO = Math.acos(1 / Math.sqrt(3)), { T, box, at, group, turn, extrude, Links, weld } = kit, [lib, make, ways, ages, spread] = await Promise.all([library(data), models(), data('ways').catch(() => ({ tech: {} })), data('generations').catch(() => ({ families: [], refs: [] })), arg ? data('adoption').catch(() => ({ items: [], refs: [] })) : null]), all = [...lib.values()].sort((a, b) => a.from - b.from), fast = all.filter(x => x.specs?.bitrate?.value), root = new T.Group();
     const find = el('input', null, { type: 'search', placeholder: `Find one of ${all.length} technologies`, 'aria-label': 'Find a technology' }), names = el('datalist', null, { id: 'tech-names' }); names.append(...all.map(x => el('option', null, { value: x.name }))); find.setAttribute('list', 'tech-names'); find.onchange = () => { const v = find.value.trim().toLowerCase(), x = v && (all.find(x => x.name.toLowerCase() === v) || all.find(x => x.name.toLowerCase().includes(v))); if (x) open({ scene: 'tech', arg: x.id }); };
     const dice = el('button', 'Surprise me', { type: 'button', className: 'line' }); dice.onclick = () => open({ scene: 'tech', arg: all[Math.floor(Math.random() * all.length)].id }); const bar = el('div', null, { className: 'find' }); bar.append(find, names, dice); side.append(bar);
     const brim = x => (inner(x.id) ? RIM : 0);
@@ -107,7 +120,7 @@ export default {
         callouts: () => [{ text: x.name, sub: years(x), ...(apart && { enter: apart }), at: () => new T.Vector3(HALF, -.15, HALF), also: () => [new T.Vector3(HALF, -.15, .6), new T.Vector3(-.6, -.15, HALF), new T.Vector3(-HALF, -.15, HALF)] }, ...all.map((p, i) => { const q = phone ? .2 : 0, /* without names on the plates the dot stands on the plate */ on = (e, z = D / 2) => p.g.position.clone().add(new T.Vector3(e * (p.w / 2 - q), q ? .01 : -.08, z - Math.sign(z) * q)); return { n: i + 1, text: p.title, sub: p.more ? `and ${p.more} more in the list` : null, at: () => on(-1), also: () => [on(1), on(1, -D / 2), on(-1, -D / 2)] }; }), ...(m ? [{ n: all.length + 1, text: m.name || 'Signal path', enter: { scene: 'links' }, sub: m.sub || `${+(m.c * 100).toFixed(1)}% of light speed`, at: () => end.position.clone().add(new T.Vector3(.75, .08, .75)), also: () => [new T.Vector3(-.75, .08, .75).add(end.position), new T.Vector3(.75, .08, -.75).add(end.position)] }] : [])],
         credits: x.refs.map(r => ({ text: r.title, url: r.url, what: r.publisher })),
       };
-      side.append(panel(x, { open, ways, fast, ages, close: () => open({ scene: 'tech', arg: '' }) })); return c;
+      side.append(panel(x, { open, ways, fast, ages, spread, close: () => open({ scene: 'tech', arg: '' }) })); return c;
     }
   },
 };

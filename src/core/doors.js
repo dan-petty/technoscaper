@@ -33,7 +33,7 @@ export const HEADER = { 'tcp-ip': 'ipv4', ipv6: 'ipv6', 'quic-http3': 'quic', tl
 export const inner = id => (APART[id] ? { scene: 'assembly', arg: APART[id] } : HEADER[id] ? { scene: 'links', arg: `headers-${HEADER[id]}` } : null);
 /** Parts of the machines, by their names. */
 export const PARTS = {
-  raspberrypi: { Processor: 'tech:risc-processor', Memory: 'tech:dram', 'USB sockets': 'tech:usb', 'Network socket': 'tech:twisted-pair-ethernet', 'Radio module': 'tech:wifi', Camera: 'assembly:camerachip', 'Screen sockets': 'tech:hdmi' },
+  raspberrypi: { Processor: 'tech:risc-processor', Memory: 'tech:dram', 'Memory card': 'tech:sd-card', 'USB sockets': 'tech:usb', 'Network socket': 'tech:twisted-pair-ethernet', 'Radio module': 'tech:wifi', Camera: 'assembly:camerachip', 'Screen sockets': 'tech:hdmi' },
   arduino: { 'Small lamps': 'tech:indicator-lamps', Lamp: 'tech:led-display', Microcontroller: 'tech:microprocessor', 'USB socket': 'tech:usb' },
   humanoid: { Head: 'assembly:camerachip', Computer: 'tech:neural-network', Battery: 'assembly:battery', ...all(['Joints', 'Arms'], 'assembly:robotarm') },
   opticaltower: all(['Regulator', 'Indicator arms'], 'tech:optical-telegraph'), radiotower: { ...all(['Antennas and roof', 'Waveguides', 'Radio bays'], 'tech:microwave-relay'), 'Open radio bay': 'assembly:tube', 'Emergency engine': 'assembly:generator' },
@@ -66,7 +66,7 @@ export const PARTS = {
   repeater: { 'Amplifier section': 'tech:erbium-amplifier', 'Sea cable': 'assembly:cable' },
   cable: { 'Copper conductor': 'assembly:repeater', ...all(['Fiber tube', 'Optical fibers'], 'tech:optical-fiber') },
   processor: { 'Silicon chip': 'tech:microprocessor', Socket: 'assembly:server' },
-  ssd: { ...all(['Controller', 'Flash memory'], 'tech:nvme-ssd'), Slot: 'assembly:towerpc' },
+  ssd: { Controller: 'tech:nvme-ssd', 'Flash memory': 'tech:flash-memory', Slot: 'assembly:towerpc' },
   optic: { Lasers: 'tech:laser', 'Signal processor': 'tech:microprocessor', 'Photonic chip': 'tech:coherent-optics', 'Fiber ribbon': 'tech:optical-fiber', 'Circuit board': 'tech:router' },
   tape: { Tape: 'tech:lto-tape' },
   floppy: { 'Magnetic disk': 'tech:floppy-disk' },
@@ -93,7 +93,7 @@ export const PARTS = {
   terminal: { ...all(['Picture tube', 'Video monitor board'], 'tech:cathode-ray-tube'), 'Keyboard cover': 'tech:indicator-lamps', 'Terminal controller': 'assembly:processor', 'Access cover': 'tech:modem', Keyboard: 'tech:ascii' },
   appleii: { Processor: 'assembly:processor', 'Working memory': 'tech:dram' },
   eniac: { ...all(['Number lamps', 'Program lamps'], 'tech:indicator-lamps'), 'Decade unit': 'assembly:tube', 'Program tubes': 'assembly:tube', 'Other decades': 'tech:vacuum-tube' },
-  homecomputer: { Processor: 'assembly:processor', 'Main board': 'tech:dram', Datasette: 'assembly:tapedrive', 'Television cable': 'tech:coaxial-cable', 'Video chip': 'tech:television' },
+  homecomputer: { Processor: 'assembly:processor', 'Main board': 'tech:dram', Datasette: 'tech:cassette-tape', 'Television cable': 'tech:coaxial-cable', 'Video chip': 'tech:television' },
   exascale: { 'Open blade': 'assembly:accelerator', 'Switch blades': 'assembly:switch', 'Network cables': 'assembly:optic', 'Compute blades': 'tech:blade-server', Cabinet: 'tech:supercomputer' },
 };
 /** Where a part of a machine leads: its own door, or the technology in its note (data/parts). */
