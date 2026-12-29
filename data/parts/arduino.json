@@ -1,0 +1,148 @@
+{
+ "id": "arduino",
+ "asOf": "2026-12-29",
+ "parts": {
+  "Circuit board": {
+   "why": "Students in Ivrea in Italy needed a cheap and easy way to build things that sense and move. The project began in 2005.",
+   "ref": 1,
+   "fact": {
+    "text": "The name comes from a bar in Ivrea where some of the founders met. The bar is named after Arduin of Ivrea.",
+    "ref": 1
+   }
+  },
+  "Microcontroller": {
+   "why": "One chip holds the processor, the memory and the program, so a simple device needs no other computer.",
+   "ref": 2,
+   "fact": {
+    "text": "The program has 32 kilobytes of space, and the running data has 2 kilobytes. The chip works at 16 megahertz.",
+    "ref": 0
+   }
+  },
+  "Chip socket": {
+   "why": "This form of the chip has 28 legs in two rows. A socket takes the legs, so no solder holds the chip.",
+   "ref": 2,
+   "fact": {
+    "text": "The same chip also comes in a small flat form with 32 legs.",
+    "ref": 2
+   }
+  },
+  "Pin sockets": {
+   "why": "Each hole leads to a leg of the chip. Fourteen are for on and off, and six can measure a voltage.",
+   "ref": 0,
+   "fact": {
+    "text": "Other boards, the shields, plug into these rows from above. Some can be stacked.",
+    "ref": 1
+   }
+  },
+  "USB socket": {
+   "why": "One cable does two jobs: it loads the program from the computer, and it brings power.",
+   "ref": 0,
+   "fact": {
+    "text": "The board has the square type B socket. A newer model, the Uno R4, uses USB-C.",
+    "ref": 0
+   }
+  },
+  "USB chip": {
+   "why": "The main chip speaks a simple serial language. This chip translates it to USB.",
+   "ref": 0,
+   "fact": {
+    "text": "Earlier boards had a chip of the company FTDI for this. The Uno uses a second microcontroller with its own program.",
+    "ref": 0
+   }
+  },
+  "Power socket": {
+   "why": "Away from a computer, the board runs from a battery or a power supply of 7 to 12 volts.",
+   "ref": 4,
+   "fact": {
+    "text": "A diode behind this socket protects the board when plus and minus are the wrong way round.",
+    "ref": 0
+   }
+  },
+  "Voltage regulator": {
+   "why": "The chip works at 5 volts, but a battery gives more. This part brings the voltage down.",
+   "ref": 1,
+   "fact": {
+    "text": "In extreme heat or cold, this part, the clock and one of the memories may not work as expected, says the maker.",
+    "ref": 4
+   }
+  },
+  "Reset button": {
+   "why": "A program here has no end: its main part runs again and again. This button starts it from the first line.",
+   "ref": 1,
+   "fact": {
+    "text": "You need not press it before you load a program. The computer can do that through the USB cable.",
+    "ref": 0
+   }
+  },
+  "Small lamps": {
+   "why": "One lamp belongs to pin 13, so a first program can show a result without any other part.",
+   "ref": 0,
+   "fact": {
+    "text": "The usual first program only makes this lamp blink.",
+    "ref": 1
+   }
+  },
+  "Loading pins": {
+   "why": "The chip comes with a small program that accepts others over USB. These pins are for a separate loading tool, without it.",
+   "ref": 0,
+   "fact": {
+    "text": "Pins like these stand 2.54 millimeters apart: one tenth of an inch.",
+    "ref": 3
+   }
+  },
+  "Lamp": {
+   "why": "A pin can switch a small lamp by itself: it gives up to 20 milliamperes.",
+   "ref": 0,
+   "fact": {
+    "text": "When the program sets the pin high, the lamp is on. When it sets it low, the lamp is off.",
+    "ref": 0
+   }
+  },
+  "Quartz crystal": {
+   "why": "Quartz changes its shape a little under a voltage. So it can swing at a steady rate, and the chip works in time with it.",
+   "ref": 5,
+   "fact": {
+    "text": "This one swings 16 million times each second.",
+    "ref": 1
+   }
+  }
+ },
+ "refs": [
+  {
+   "title": "Arduino Uno",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Arduino_Uno",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Arduino",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Arduino",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "ATmega328",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/ATmega328",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Pin header",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pin_header",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Arduino UNO R3: product reference manual",
+   "publisher": "Arduino",
+   "url": "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Crystal oscillator",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Crystal_oscillator",
+   "read": "2026-12-29"
+  }
+ ]
+}

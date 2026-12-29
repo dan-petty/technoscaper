@@ -1,0 +1,194 @@
+{
+ "id": "cncmill",
+ "asOf": "2026-12-29",
+ "parts": {
+  "Base": {
+   "why": "In a bed mill, the table sits on a stout bed on the floor. That is more rigid than a table that hangs on the column.",
+   "ref": 1,
+   "fact": {
+    "text": "A crash of the tool into the table can be hard enough to crack or bend the structure of a machine.",
+    "ref": 0
+   }
+  },
+  "Column": {
+   "why": "It holds the spindle upright above the table. That gives this type its name: vertical milling machine.",
+   "ref": 1,
+   "fact": {
+    "text": "The spindle can go down to the block, or the table can go up. The cut is the same.",
+    "ref": 1
+   }
+  },
+  "Guide rails": {
+   "why": "Each rail permits movement in one direction only. Balls or rollers keep the friction low.",
+   "ref": 3,
+   "fact": {
+    "text": "A crash of the tool can bend them.",
+    "ref": 0
+   }
+  },
+  "Ball screws": {
+   "why": "A motor turns, but the table must slide. A screw changes one movement into the other.",
+   "ref": 2,
+   "fact": {
+    "text": "The balls can sit so tightly that nothing wiggles between screw and nut.",
+    "ref": 2
+   }
+  },
+  "Servo motors": {
+   "why": "Each one reports its position. The control compares it with the plan and corrects the error.",
+   "ref": 4,
+   "fact": {
+    "text": "Cheaper machines leave out this report. They are less accurate, because the control does not notice an error.",
+    "ref": 0
+   }
+  },
+  "Table": {
+   "why": "The cutter stays in one place, and the table moves the block below it.",
+   "ref": 1,
+   "fact": {
+    "text": "Many machines do not know where their table is when you turn them on. They must first find their zero point.",
+    "ref": 0
+   }
+  },
+  "Vise": {
+   "why": "One jaw is fixed and the other one moves on a screw. Together they hold the block during the cut.",
+   "ref": 5,
+   "fact": {
+    "text": "A wrong move of the machine can bend or break the vise, the clamps and the cutter.",
+    "ref": 0
+   }
+  },
+  "Workpiece": {
+   "why": "A drawing in a computer gives the sizes, and other software turns it into the movements of the machine.",
+   "ref": 0,
+   "fact": {
+    "text": "Milling takes material away. A 3D printer does the opposite and adds it.",
+    "ref": 1
+   }
+  },
+  "Spindle head": {
+   "why": "The spindle is the turning axis of the machine. Its bearings keep the cutter in line.",
+   "ref": 10,
+   "fact": {
+    "text": "Some machines measure the load on the spindle and can stop when something is wrong. Others do not notice.",
+    "ref": 0
+   }
+  },
+  "Cutter": {
+   "why": "The sharp edges cut small chips. The grooves between them pull the chips up and away.",
+   "ref": 6,
+   "fact": {
+    "text": "The grooves have a name: flutes. A cutter with four teeth can remove material twice as fast as one with two.",
+    "ref": 6
+   }
+  },
+  "Tool changer": {
+   "why": "One part needs many tools: wide, thin and pointed ones. The machine changes them quickly by itself.",
+   "ref": 7,
+   "fact": {
+    "text": "It can also replace a tool that is worn out or broken.",
+    "ref": 7
+   }
+  },
+  "Cooling": {
+   "why": "A cut makes heat. The liquid cools the metal and the tool, and it lets the chips slide.",
+   "ref": 8,
+   "fact": {
+    "text": "Air can do this too. It clears the chips away, but it cools badly.",
+    "ref": 8
+   }
+  },
+  "Control panel": {
+   "why": "The program is a list of instructions. The machine follows them blindly, so a person must be able to stop it.",
+   "ref": 0,
+   "fact": {
+    "text": "The language of these programs is G-code. Its standard is from 1963, and 3D printers use it too.",
+    "ref": 9
+   }
+  },
+  "Case": {
+   "why": "Older machines were open. The large box is there for safety, and the glass lets you watch.",
+   "ref": 0,
+   "fact": {
+    "text": "Often there are also safety locks. They make sure that the person is far enough away while the machine works.",
+    "ref": 0
+   }
+  },
+  "Ball screw, cut open": {
+   "why": "Balls roll where a plain screw slides. About 90 percent of the work arrives, against 20 to 25 percent for a plain screw.",
+   "ref": 2,
+   "fact": {
+    "text": "Two inventors got patents for it in 1898. Today it also helps to steer cars.",
+    "ref": 2
+   }
+  }
+ },
+ "refs": [
+  {
+   "title": "Computer numerical control",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Computer_numerical_control",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Milling (machining)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Milling_(machining)",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Ball screw",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ball_screw",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Linear-motion bearing",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Linear-motion_bearing",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Servomotor",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Servomotor",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Vise",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Vise",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Milling cutter",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Milling_cutter",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Automatic tool changer",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Automatic_tool_changer",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Cutting fluid",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cutting_fluid",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "G-code",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/G-code",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Spindle (tool)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Spindle_(tool)",
+   "read": "2026-12-29"
+  }
+ ]
+}

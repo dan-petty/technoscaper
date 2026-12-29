@@ -8,7 +8,7 @@ const all = (names, door) => Object.fromEntries(names.map(n => [n, door]));
 
 /** The technology page of each machine. */
 export const ABOUT = {
-  raspberrypi: 'raspberry-pi', printer3d: '3d-printing',
+  raspberrypi: 'raspberry-pi', printer3d: '3d-printing', arduino: 'arduino', cncmill: 'cnc-machine', humanoid: 'humanoid-robot',
   opticaltower: 'optical-telegraph', radiotower: 'microwave-relay', telstar: 'telstar',
   cesiumclock: 'atomic-clock', ethertap: 'ethernet', cdplayer: 'optical-disc',
   delayline: 'delay-line-memory', drummemory: 'drum-memory', imp: 'arpanet',
@@ -25,7 +25,7 @@ export const APART = { 'optical-telegraph': 'opticaltower', 'microwave-relay': '
   'reusable-rocket': 'booster', 'nuclear-power': 'reactor', 'network-switch': 'switch', 'industrial-robot': 'robotarm', 'euv-lithography': 'scanner', 'quantum-computer': 'cryostat', 'lithium-ion-battery': 'battery', 'gpu-server': 'accelerator', 'high-bandwidth-memory': 'accelerator', dram: 'memory', 'smart-nic': 'nic',
   'electric-telegraph': 'telegraph', 'morse-code': 'telegraph-morse-key', 'copper-telephone-line': 'wallphone', 'manual-switchboard': 'switchboard', 'step-by-step-exchange': 'stepswitch', 'spark-gap-telegraphy': 'sparkgap', teleprinter: 'teleprinter', 'relay-computer': 'relay', transistor: 'transistor', 'magnetic-tape-reel': 'tapedrive',
   'ramac-disk': 'ramac', laser: 'rubylaser', minicomputer: 'minicomputer', 'transistor-mainframe': 'system360', supercomputer: 'cray', 'mainframe-today': 'mainframe',
-  'raspberry-pi': 'raspberrypi', '3d-printing': 'printer3d' };
+  'raspberry-pi': 'raspberrypi', '3d-printing': 'printer3d', arduino: 'arduino', 'cnc-machine': 'cncmill', 'humanoid-robot': 'humanoid' };
 /** The packet header of a technology that is a protocol. A family of protocols opens the one that carries the others. */
 export const HEADER = { 'tcp-ip': 'ipv4', ipv6: 'ipv6', 'quic-http3': 'quic', tls: 'tls', ssh: 'ssh', dns: 'dns', ntp: 'ntp', bgp: 'bgp', 'world-wide-web': 'http2', ethernet: 'ethernet', wifi: 'wifi', arpanet: 'arpanet' };
 /** What a second click on a technology opens: the machine that comes apart, or else its packet header. */
@@ -33,6 +33,8 @@ export const inner = id => (APART[id] ? { scene: 'assembly', arg: APART[id] } : 
 /** Parts of the machines, by their names. */
 export const PARTS = {
   raspberrypi: { Processor: 'tech:risc-processor', Memory: 'tech:dram', 'USB sockets': 'tech:usb', 'Network socket': 'tech:twisted-pair-ethernet', 'Radio module': 'tech:wifi', Camera: 'assembly:camerachip' },
+  arduino: { Microcontroller: 'tech:microprocessor', 'USB socket': 'tech:usb' },
+  humanoid: { Head: 'assembly:camerachip', Computer: 'tech:neural-network', Battery: 'assembly:battery', ...all(['Joints', 'Arms'], 'assembly:robotarm') },
   opticaltower: all(['Regulator', 'Indicator arms'], 'tech:optical-telegraph'), radiotower: { ...all(['Antennas and roof', 'Waveguides', 'Radio bays'], 'tech:microwave-relay'), 'Open radio bay': 'assembly:tube', 'Emergency engine': 'assembly:generator' },
   telstar: { ...all(['Upper skin', 'Lower skin'], 'tech:solar-cell'), ...all(['Receiving antenna', 'Transmitting antenna'], 'tech:telstar') },
   cesiumclock: all(['Cesium oven', 'Microwave cavity', 'Detector'], 'tech:atomic-clock'), ethertap: { 'Cable jacket': 'tech:ethernet', 'Center wire': 'tech:coaxial-cable', 'Interface card': 'assembly:nic' }, cdplayer: { Disc: 'tech:optical-disc', 'Laser pickup': 'tech:laser' },
