@@ -1,6 +1,6 @@
 // A small screen: how close a drawing starts, where it goes on outside the screen, and when the text folds.
 /** How much closer than "all of it" a drawing starts. w, h: the free room in css pixels; height, aspect: the drawing. A drawing that fills only a strip of the room comes closer. */
-export const closer = (w, h, { height, aspect = 1.35 }, globe) => { if (!(w > 0 && h > 0)) return 1; const a = h / height, b = w / (height * aspect); return 1.2 * (globe ? 1.45 : Math.min(1.65, Math.max(1.35, Math.max(a, b) / Math.min(a, b)))); };
+export const closer = (w, h, { height, aspect = 1.35 }, globe) => { if (!(w > 0 && h > 0)) return 1; const a = h / height, b = w / (height * aspect); return 1.08 * (globe ? 1.45 : Math.min(1.65, Math.max(1.35, Math.max(a, b) / Math.min(a, b)))); };
 /** How far the view must move, in css pixels, so that the chosen thing stays in the free room when the drawing comes closer by f. points: its corners now, as { x, y }; box: { l, t, r, b }. A thing that is larger than the room stands in its middle. */
 export const keep = (points, { l, t, r, b }, f, free = 8) => {
   const way = (all, lo, hi) => { const c = (lo + hi) / 2, a = c + (Math.min(...all) - c) * f - free, z = c + (Math.max(...all) - c) * f + free; return z - a > hi - lo ? (a + z) / 2 - c : a < lo ? a - lo : z > hi ? z - hi : 0; };
