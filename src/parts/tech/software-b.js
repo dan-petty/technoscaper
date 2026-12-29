@@ -213,4 +213,18 @@ export default {
     return pack(group(cyl(.61, .61, y, { tone: .6 }, 64), many(box(.028, .014, .13), span(24, i => { const t = i * TAU / 24; return [Math.sin(t) * R, y, Math.cos(t) * R, t]; }), { tone: .3, eachId: false }), [R - .04, R + .025].map(r => at(washer(r + .015, r, .03, { tone: .9 }, 64), 0, y, 0)),
       at(turn(robot, 0, H / 2, 0), 0, y, 0), at(turn(book, 0, H / 2, 0), .36, y, .36), at(turn(tools, 0, H / 2, 0), .39, y, -.33), at(turn(view, 0, H / 2 + .35, 0), -.4, y, .27)));
   },
+  // The planner's board at the back, three workers with their tools, and the server that they want.
+  'artex': k => {
+    const { group, at, box, ball, bar, cyl, many, slab, turn, washer, pack } = k, z = -.4, coat = { accent: 2, tone: .35 };
+    const P = [[-.4, .92], [-.2, 1.12], [-.12, .8], [.1, .98], [.16, 1.2], [.32, .82], [.42, 1.08]], L = [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4], [3, 5], [5, 6]];
+    const board = group([-.42, .42].map(x => bar([x, .05, z], [x, .7, z], .025, { tone: .3 }, 10)), at(box(1.08, .66, .05, { tone: .12 }), 0, .67, z), at(box(1.0, .58, .012, { tone: .95 }), 0, .71, z + .028),
+      L.map(([a, b], i) => bar([...P[a], z + .045], [...P[b], z + .045], .011, i < 5 ? { tone: .3 } : sig(k), 6)), P.map(([x, y], i) => at(ball(i === 6 ? .05 : .036, i === 6 ? sig(k) : { accent: 1, tone: .6 }, 16), x, y, z + .05)));
+    const robot = tool => group([-.045, .045].map(x => at(box(.05, .06, .09, { tone: .2 }), x, 0, 0)), at(slab(.19, .17, .14, .04, coat), 0, .06, 0), at(slab(.22, .15, .16, .04, { tone: .93 }), 0, .25, 0), at(box(.17, .08, .012, { tone: .06 }), 0, .285, .078), many(box(.035, .035, .01), [[-.04, .307, .084], [.04, .307, .084]], sig(k)), bar([0, .4, 0], [0, .46, 0], .009, { tone: .4 }), at(ball(.02, sig(k), 10), 0, .47, 0),
+      bar([.095, .19, .02], [.15, .19, .13], .022, coat, 10), bar([-.095, .19, 0], [-.13, .1, .04], .022, coat, 10), at(tool, .15, .19, .14));
+    const lens = group(bar([0, -.06, 0], [0, .06, 0], .016, { tone: .2 }, 10), at(turn(washer(.07, .052, .02, { tone: .2 }, 28), H, 0, 0), 0, .125, -.01), at(turn(cyl(.052, .052, .006, { kind: k.KIND.glass, tone: .8 }, 24), H, 0, 0), 0, .125, 0));
+    const key = group(bar([0, -.05, 0], [0, .1, 0], .013, { accent: 3, tone: .7 }, 10), at(turn(washer(.05, .024, .02, { accent: 3, tone: .7 }, 24), H, 0, 0), 0, .14, -.01), many(box(.045, .018, .02), [[.025, -.045, 0], [.025, -.012, 0]], { accent: 3, tone: .7 }));
+    const crow = group(bar([0, -.08, 0], [0, .15, 0], .014, { tone: .25 }, 10), bar([0, .15, 0], [.055, .175, 0], .014, { tone: .25 }, 10));
+    const server = group(slab(.34, .5, .3, .02, { tone: .4 }), [.06, .2, .34].map(y => at(box(.28, .1, .012, { tone: .8 }), 0, y, .152)), many(box(.025, .025, .01), [.1, .24, .38].map(y => [.1, y, .16]), { accent: 1, tone: .7 }), at(box(.15, .12, .05, { accent: 3, tone: .7 }), -.03, .16, .18), at(turn(washer(.055, .035, .03, { tone: .55 }, 28), H, 0, 0), -.03, .28, .165));
+    return pack(group(slab(1.3, .05, 1.2, .06, { tone: .88 }), board, at(turn(robot(lens), 0, .7, 0), -.45, .05, .02), at(turn(robot(key), 0, .8, 0), -.25, .05, .36), at(turn(robot(crow), 0, .9, 0), .16, .05, .42), at(server, .38, .05, -.12)));
+  },
 };
