@@ -47,11 +47,12 @@ export default k => {
   // Memory card and its slot below the board.
   const slot = group(b(12, 1.4, 13, 6.5, 0, 0, tin), b(.8, 1, 11.4, .6, .1, 0, dark)), card = group(at(turn(extrude([[-7.5, -5.5], [7.5, -5.5], [7.5, 3.9], [2.2, 3.9], [1.2, 5.5], [-7.5, 5.5]], .75, dark), -Q, 0, 0), 0, .4, 0), b(6, .05, 7, -2.6, .78, 0, { tone: .6, accent: 1 }), b(.7, .3, 9, -7, .78, 0, { tone: .4 }));
 
-  // The flat cable goes up from its holder, over the edge of the board, and down to the camera on its foot.
-  const way = new T.CatmullRomCurve3([[2.5, 4.6], [2.2, 20], [-8, 39], [-31, 47], [-52, 42], [-59.6, 28.6]].map(([x, y]) => new T.Vector3(x, y, 0)), false, 'centripetal'), line = each(49, i => { const p = way.getPoint(i / 48), t = way.getTangent(i / 48); return [p.x, p.y, -t.y, t.x]; }), ribbon = extrude([...line.map(([x, y, a, c]) => [x + a * .2, y + c * .2]), ...line.map(([x, y, a, c]) => [x - a * .2, y - c * .2]).reverse()], 16, { tone: .95 });
+  // The flat cable goes up from its holder and over the edge of the board. One fold turns it to the front, and it goes down behind the camera, which looks away from it.
+  const band = points => { const way = new T.CatmullRomCurve3(points.map(([x, y]) => new T.Vector3(x, y, 0)), false, 'centripetal'), line = each(37, i => { const p = way.getPoint(i / 36), t = way.getTangent(i / 36); return [p.x, p.y, -t.y, t.x]; }); return extrude([...line.map(([x, y, a, c]) => [x + a * .2, y + c * .2]), ...line.map(([x, y, a, c]) => [x - a * .2, y - c * .2]).reverse()], 16, { tone: .95 }); };
+  const TIP = 44, FRONT = 18, ribbon = group(band([[2.5, 4.6], [2.2, 20], [-6, 36], [-24, 43.4], [-40, TIP], [-54, TIP]]), at(turn(extrude([[-54, -8], [-54, 8], [-70, 8]], .4, { tone: .95 }), Q, 0, 0), 0, TIP, 0), at(turn(band([[-8, TIP], [-12, TIP - .8], [1.4 - FRONT, TIP - 6], [1.4 - FRONT, 25.6]]), 0, Q, 0), -62, 0, 0));
   const face = o => turn(o, 0, Q, 0), lens = o => at(turn(o, 0, 0, -Q), 0, 0, 0); // face: from +z to +x; lens: along +x
-  const eye = group(at(face(extrude([[-12.5, -12], [12.5, -12], [12.5, 12], [-12.5, 12]], 1, { tone: .45, accent: 2 }, [[-10.5, -2], [10.5, -2], [-10.5, 10], [10.5, 10]].map(([x, y]) => disc(x, y, 1.1, 16)))), 0, 0, 0), b(3.4, 8.5, 8.5, 2, -6.6, 0, dark), at(lens(cyl(3.6, 3.3, 2.2, { tone: .25 }, 32)), 3.7, -2.3, 0), at(lens(cyl(2, 2, .12, { kind: KIND.glass, tone: .3 }, 24)), 5.9, -2.3, 0), b(2.6, 2.4, 18, 1.6, 7.6, 0, { tone: .92 }), b(.8, 2.2, 18.4, 3, 9.2, 0, dark), many(box(.6, .6, 1), each(5, i => [.7, 4.8, -8 + i * 4]), { tone: .8 }));
-  const holder = group(b(2.8, 4, 20, 2.5, 0, 0, { tone: .92 }), b(1.3, 1.4, 20.4, 3.9, 3.4, 0, dark)), foot = group(s(18, 2.4, 26, 2, -62, 0, 0, { tone: .3 }), many(box(3.4, 10, 3), xs.map(i => [-62, 2.4, i * 10.4]), { tone: .3 }));
+  const eye = group(at(face(extrude([[-12.5, -12], [12.5, -12], [12.5, 12], [-12.5, 12]], 1, { tone: .45, accent: 2 }, [[-10.5, -2], [10.5, -2], [-10.5, 10], [10.5, 10]].map(([x, y]) => disc(x, y, 1.1, 16)))), 0, 0, 0), b(3.4, 8.5, 8.5, 2, -6.6, 0, dark), at(lens(cyl(3.6, 3.3, 2.2, { tone: .25 }, 32)), 3.7, -2.3, 0), at(lens(cyl(2, 2, .12, { kind: KIND.glass, tone: .3 }, 24)), 5.9, -2.3, 0), b(2.6, 2.4, 18, -1.4, 7.6, 0, { tone: .92 }), b(.8, 2.2, 18.4, -3, 9.2, 0, dark), many(box(.6, .6, 1), each(5, i => [.7, 4.8, -8 + i * 4]), { tone: .8 }));
+  const holder = group(b(2.8, 4, 20, 2.5, 0, 0, { tone: .92 }), b(1.3, 1.4, 20.4, 3.9, 3.4, 0, dark)), foot = group(s(18, 2.4, 26, 2, 0, 0, 0, { tone: .3 }), many(box(3.4, 10, 3), xs.map(i => [0, 2.4, i * 10.4]), { tone: .3 }));
 
   const mm = o => { const g = k.pack(group(o)); g.scale.setScalar(.001); return g; }, m3 = v => v.map(q => q / 1000);
   /** pos: the place of the part. c: its middle, from pos. */
@@ -71,6 +72,6 @@ export default k => {
     part(10, 'Screen sockets', 'Two small HDMI sockets for two screens.', screens, on(32.75, 3), [0, 1.6, 0], [0, 0, 26]),
     part(11, 'Sound and TV jack', 'One round plug for headphones and for an old television.', jack, on(54, 6), [0, 3, 0], [0, 0, 26]),
     part(12, 'Memory card', 'Holds the operating system and your files. The slot is below the board.', group(slot, at(card, 5, -.1, 0)), [X(0), B - 1.4, Z(28)], [4, .7, 0], [-34, 0, 8]),
-    part(13, 'Camera', 'A small camera on a flat cable of 15 thin lines.', group(holder, ribbon, at(eye, -62, 18, 0), at(foot, 0, -TOP, 0)), [0, TOP, Z(11.5)], [-30, 24, 0], [-22, 26, 34]),
+    part(13, 'Camera', 'A small camera on a flat cable of 15 thin lines.', group(holder, ribbon, at(turn(eye, 0, -Q, 0), -62, 18, FRONT), at(turn(foot, 0, Q, 0), -62, -TOP, FRONT)), [0, TOP, Z(11.5)], [-30, 24, 0], [-22, 26, 34]),
   ] });
 };
