@@ -1,0 +1,970 @@
+{
+ "id": "money",
+ "title": "Who made the money",
+ "asOf": "2026-12-29",
+ "layers": [
+  {
+   "id": "rich",
+   "name": "The inventor grew rich"
+  },
+  {
+   "id": "share",
+   "name": "The inventor got a part"
+  },
+  {
+   "id": "little",
+   "name": "The inventor got almost nothing"
+  },
+  {
+   "id": "home",
+   "name": "The employer or another company"
+  },
+  {
+   "id": "free",
+   "name": "Free for everybody"
+  }
+ ],
+ "items": [
+  {
+   "id": "telegraph",
+   "layer": "rich",
+   "since": 1837,
+   "name": "Morse telegraph",
+   "who": "Samuel Morse",
+   "got": "400,000 francs from nine states, about 80,000 USD",
+   "others": "Telegraph companies",
+   "what": "Many countries in Europe used his telegraph for years, and rarely paid him.",
+   "after": "In 1858, nine governments agreed to pay him together. Each one gave a share that followed its number of Morse machines.",
+   "ref": 0,
+   "tech": "electric-telegraph"
+  },
+  {
+   "id": "regeneration",
+   "layer": "rich",
+   "since": 1922,
+   "name": "Radio circuits",
+   "who": "Edwin Armstrong",
+   "got": "200,000 USD and 60,000 shares of RCA, for one patent",
+   "others": "RCA and other radio makers",
+   "what": "He sold his super-regeneration patent in 1922, and became the largest shareholder of RCA.",
+   "after": "His next invention, FM radio, led to years in court against RCA. The fight took his health and his money. He died in 1954, and his widow then won several cases.",
+   "ref": 1,
+   "tech": "fm-radio"
+  },
+  {
+   "id": "photocopy",
+   "layer": "rich",
+   "since": 1938,
+   "name": "Photocopy",
+   "who": "Chester Carlson",
+   "got": "About 1/16 of a cent for each Xerox copy, from 1956 to 1965",
+   "others": "Xerox",
+   "what": "A patent clerk made the first dry copy in a rented room. A small company, later called Xerox, took the idea.",
+   "after": "Fortune magazine called him one of the richest people in America. He wrote back that it was 150 million USD too much, because he had given most of it away.",
+   "ref": 2,
+   "tech": "photocopier",
+   "large": true
+  },
+  {
+   "id": "cpm",
+   "layer": "rich",
+   "since": 1974,
+   "name": "CP/M",
+   "who": "Gary Kildall",
+   "got": "Millions, when Novell bought his company in 1991",
+   "others": "Microsoft, with a similar system",
+   "what": "CP/M was the leading system for small computers. His company had yearly sales of 5.4 million USD in 1981.",
+   "after": "IBM and his company did not agree on a contract. IBM took a system that worked much like CP/M, from Microsoft.",
+   "ref": 3,
+   "tech": "home-computer"
+  },
+  {
+   "id": "bitcoin",
+   "layer": "rich",
+   "since": 2008,
+   "name": "Bitcoin",
+   "who": "Satoshi Nakamoto, a false name",
+   "got": "About 1.1 million bitcoins, never touched since 2010",
+   "others": "Early owners and exchanges",
+   "what": "The unknown inventor made the first coins while almost nobody else took part.",
+   "after": "In July 2025, these coins had a price of nearly 135 billion USD. Nobody knows if anyone can still use them.",
+   "ref": 4,
+   "tech": "blockchain",
+   "large": true
+  },
+  {
+   "id": "whatsapp",
+   "layer": "rich",
+   "since": 2009,
+   "name": "WhatsApp",
+   "who": "Jan Koum and Brian Acton",
+   "got": "Shares of a sale for 19.3 billion USD",
+   "others": "Facebook, now Meta",
+   "what": "Koum bought an iPhone in 2009 and saw that apps would become a business.",
+   "after": "Facebook bought the company in 2014. In 2023, Forbes put the fortune of Koum at 15.1 billion USD.",
+   "ref": 5,
+   "tech": "smartphone",
+   "company": "meta",
+   "large": true
+  },
+  {
+   "id": "minecraft",
+   "layer": "rich",
+   "since": 2009,
+   "name": "Minecraft",
+   "who": "Markus Persson",
+   "got": "71% of a company that sold for 2.5 billion USD",
+   "others": "Microsoft",
+   "what": "One programmer began the game, and a small company grew around it.",
+   "after": "Microsoft bought the company in 2014, and Persson became a billionaire.",
+   "ref": 6,
+   "company": "microsoft",
+   "large": true
+  },
+  {
+   "id": "audion",
+   "layer": "share",
+   "since": 1906,
+   "name": "Radio tube",
+   "who": "Lee de Forest",
+   "got": "140,000 USD from AT&T, in two sales",
+   "others": "AT&T",
+   "what": "His tube could make weak signals stronger. In 1913, AT&T bought the rights for telephone wires for 50,000 USD, through a man who hid who the buyer was.",
+   "after": "He needed money and could not ask for more. In 1914 he sold the rights for radio too, for 90,000 USD. AT&T used the tube in the first calls across America.",
+   "ref": 7,
+   "tech": "vacuum-tube"
+  },
+  {
+   "id": "television",
+   "layer": "share",
+   "since": 1927,
+   "name": "Electronic TV",
+   "who": "Philo Farnsworth",
+   "got": "A license of 1 million USD in total",
+   "others": "RCA",
+   "what": "He had the idea at 14 and sent the first picture at 21. In 1931, he refused 100,000 USD and a job from RCA.",
+   "after": "After more than ten years in court, RCA agreed in 1939 to pay for a license. He never became wealthy.",
+   "ref": 8,
+   "tech": "television"
+  },
+  {
+   "id": "laser",
+   "layer": "share",
+   "since": 1957,
+   "name": "Laser",
+   "who": "Gordon Gould",
+   "got": "Several million dollars, after 30 years",
+   "others": "The laser industry",
+   "what": "He wrote the idea in a notebook in 1957, but others got the first patent.",
+   "after": "He won his first large case in 1987. To pay for the courts, he had signed away 80% of the income. The delay made the patents worth much more.",
+   "ref": 9,
+   "tech": "laser"
+  },
+  {
+   "id": "walkman",
+   "layer": "share",
+   "since": 1977,
+   "name": "Walkman idea",
+   "who": "Andreas Pavel",
+   "got": "More than 10 million USD, as the press estimates",
+   "others": "Sony",
+   "what": "He asked for a patent on a music player for the belt in 1977. He showed it to several companies, but none of them made it.",
+   "after": "He began a case against Sony in 1989 and lost his British patent. The two sides agreed on a payment about 15 years later, and the sum is secret.",
+   "ref": 10,
+   "tech": "cassette-tape",
+   "more": 11
+  },
+  {
+   "id": "flash",
+   "layer": "share",
+   "since": 1980,
+   "name": "Flash memory",
+   "who": "Fujio Masuoka",
+   "got": "A bonus of a few hundred dollars, then 758,000 USD",
+   "others": "Intel and Toshiba",
+   "what": "He invented flash memory as an employee of Toshiba.",
+   "after": "Intel made billions of dollars in sales with related technology. Masuoka went to court, and Toshiba paid him 87 million yen in 2006.",
+   "ref": 12,
+   "tech": "flash-memory"
+  },
+  {
+   "id": "blueled",
+   "layer": "share",
+   "since": 1993,
+   "name": "Blue LED",
+   "who": "Shuji Nakamura",
+   "got": "20,000 yen, as he said, then 840 million yen",
+   "others": "Nichia",
+   "what": "His company told him to stop. He went on, and made the blue light that white LED lamps need.",
+   "after": "Sales of Nichia went from 20 billion yen in 1993 to 80 billion in 2001. A court gave him 20 billion yen. The two sides settled for 840 million, about 8.1 million USD.",
+   "ref": 13,
+   "tech": "led-display"
+  },
+  {
+   "id": "hopping",
+   "layer": "little",
+   "since": 1942,
+   "name": "Frequency hopping",
+   "who": "Hedy Lamarr and George Antheil",
+   "got": "Nothing that our source names",
+   "others": "Nobody, while the patent was valid",
+   "what": "A film star and a composer patented a radio control for torpedoes that jumps between frequencies.",
+   "after": "The US Navy said that it was too large for a torpedo. Similar systems came into use in 1962, three years after the patent ended.",
+   "ref": 14,
+   "tech": "bluetooth"
+  },
+  {
+   "id": "barcode",
+   "layer": "little",
+   "since": 1949,
+   "name": "Barcode",
+   "who": "Norman Woodland and Bernard Silver",
+   "got": "15,000 USD for the patent",
+   "others": "Makers of scanners, and shops",
+   "what": "IBM found that the idea could not become a product yet. The two sold the patent in 1952.",
+   "after": "The patent ended in 1969, before shops used barcodes. Woodland later worked on the code of today at IBM.",
+   "ref": 15,
+   "tech": "barcode"
+  },
+  {
+   "id": "digitaldisc",
+   "layer": "little",
+   "since": 1966,
+   "name": "Digital disc",
+   "who": "James Russell",
+   "got": "No money from his patents",
+   "others": "The owners of the patents, then Sony and Philips",
+   "what": "He patented a way to keep digital data as light and dark spots. An investor got the rights.",
+   "after": "Another company bought the patents in 1985 and collected from Sony and Philips. In 1992, it got 30 million USD from Time Warner.",
+   "ref": 16,
+   "tech": "optical-disc"
+  },
+  {
+   "id": "mouse",
+   "layer": "little",
+   "since": 1967,
+   "name": "Computer mouse",
+   "who": "Douglas Engelbart",
+   "got": "No royalties",
+   "others": "Computer makers",
+   "what": "His research institute owned the patent. He said that it \"really had no idea of its value\".",
+   "after": "He said that the institute gave Apple a license for something like 40,000 USD. In 1997, he won a prize of 500,000 USD.",
+   "ref": 17,
+   "tech": "workstation"
+  },
+  {
+   "id": "lithium",
+   "layer": "little",
+   "since": 1980,
+   "name": "Lithium battery",
+   "who": "John Goodenough",
+   "got": "No royalties",
+   "others": "A British state laboratory, Sony and battery makers",
+   "what": "He found the material that doubled the capacity of the battery. The University of Oxford refused to patent it.",
+   "after": "A state laboratory took the patent, on terms with no royalty for the inventors. It gave Sony a license in 1990. He shared the Nobel Prize in 2019.",
+   "ref": 18,
+   "tech": "lithium-ion-battery"
+  },
+  {
+   "id": "tetris",
+   "layer": "little",
+   "since": 1985,
+   "name": "Tetris",
+   "who": "Alexey Pajitnov",
+   "got": "Nothing for about ten years",
+   "others": "Game publishers",
+   "what": "He made the game at work in Moscow. He was an employee of the Soviet Academy of Sciences, so he got no royalties.",
+   "after": "The rights came back to him in 1995 or 1996, and he began to earn. By 2022, 520 million copies had been sold.",
+   "ref": 19,
+   "tech": "home-computer",
+   "more": 20
+  },
+  {
+   "id": "alto",
+   "layer": "home",
+   "since": 1973,
+   "name": "Windows on a screen",
+   "who": "Researchers of Xerox",
+   "got": "Their salary",
+   "others": "Apple, more than Xerox",
+   "what": "The Alto had windows and a mouse in 1973. Xerox showed it to Apple in 1979, and could buy Apple stock in exchange.",
+   "after": "Apple used the ideas in the Lisa and the Macintosh. Xerox sold an office computer of its own from 1981.",
+   "ref": 21,
+   "tech": "workstation",
+   "company": "apple"
+  },
+  {
+   "id": "dos",
+   "layer": "home",
+   "since": 1980,
+   "name": "DOS",
+   "who": "Tim Paterson, at Seattle Computer Products",
+   "got": "His company got 75,000 USD, and later 925,000",
+   "others": "Microsoft",
+   "what": "Microsoft bought the right to sell the system for 25,000 USD, and then all rights for 50,000. The IBM PC came out 16 days later.",
+   "after": "The small company went to court over its own license. Microsoft paid 925,000 USD to end the case.",
+   "ref": 22,
+   "tech": "ibm-pc",
+   "company": "microsoft"
+  },
+  {
+   "id": "mp3",
+   "layer": "home",
+   "since": 1992,
+   "name": "MP3",
+   "who": "Karlheinz Brandenburg and many others",
+   "got": "Not published",
+   "others": "The Fraunhofer Society",
+   "what": "A German research society and its partners owned the main patents. Makers of players and programs paid for a license.",
+   "after": "The licenses brought the society about 100 million euros in 2005. The program ended in 2017, with the last patent.",
+   "ref": 23,
+   "tech": "mp3",
+   "large": true
+  },
+  {
+   "id": "wifi",
+   "layer": "home",
+   "since": 1996,
+   "name": "Wi-Fi patent",
+   "who": "John O'Sullivan and his team",
+   "got": "Not published",
+   "others": "CSIRO, the science agency of Australia",
+   "what": "Radio astronomers found a way to send data fast inside buildings. The US patent came in 1996.",
+   "after": "The agency went to court in the USA. It got 205 million USD from 14 companies in 2009, and 229 million from nine more by 2012. Critics called it a patent troll.",
+   "ref": 24,
+   "tech": "wifi",
+   "large": true,
+   "more": 25
+  },
+  {
+   "id": "pagerank",
+   "layer": "home",
+   "since": 1996,
+   "name": "PageRank",
+   "who": "Larry Page and Sergey Brin",
+   "got": "Their fortune came from Google, not from the patent",
+   "others": "Stanford University",
+   "what": "The rule that sorts web pages by their links belongs to the university where the two were students.",
+   "after": "Google gave Stanford 1.8 million shares for the license. The university sold them in 2005 for 336 million USD.",
+   "ref": 26,
+   "tech": "search-engine",
+   "company": "alphabet",
+   "large": true
+  },
+  {
+   "id": "phonepatents",
+   "layer": "home",
+   "since": 1985,
+   "name": "Phone radio patents",
+   "who": "Engineers of Qualcomm",
+   "got": "Their salary",
+   "others": "Qualcomm",
+   "what": "Phones need its patents to follow the mobile standards. The price is about 5%, or 30 USD, for each device.",
+   "after": "Fortune magazine wrote that this is 5 to 10 times more than other owners ask. Qualcomm says that its patents are more important.",
+   "ref": 27,
+   "tech": "cellular-3g",
+   "company": "qualcomm",
+   "large": true
+  },
+  {
+   "id": "eniac",
+   "layer": "free",
+   "since": 1945,
+   "name": "Electronic computer",
+   "who": "John Mauchly and Presper Eckert",
+   "got": "No royalties after 1973",
+   "others": "All computer makers",
+   "what": "The builders of ENIAC asked for a patent in 1947 and got it in 1964.",
+   "after": "In 1973, a court said that the main ideas came from John Atanasoff. It ended the patent, and the electronic computer belonged to everybody.",
+   "ref": 28,
+   "tech": "valve-computer"
+  },
+  {
+   "id": "ethernet",
+   "layer": "free",
+   "since": 1973,
+   "name": "Ethernet",
+   "who": "Robert Metcalfe and David Boggs, at Xerox",
+   "got": "Metcalfe founded a company, 3Com",
+   "others": "All makers of network devices",
+   "what": "Xerox owned the patents.",
+   "after": "Xerox gave its patents to the standards body IEEE. Anyone can build Ethernet, and the cards became cheap.",
+   "ref": 29,
+   "tech": "ethernet"
+  },
+  {
+   "id": "gps",
+   "layer": "free",
+   "since": 1973,
+   "name": "GPS",
+   "who": "The US Department of Defense",
+   "got": "Paid by taxes",
+   "others": "Everybody with a receiver",
+   "what": "The state pays for the satellites and asks for no fee.",
+   "after": "A study by RTI International found a benefit of about 1.4 trillion USD for the United States alone. It calls that number a rough one.",
+   "ref": 30,
+   "tech": "gps",
+   "more": 31
+  },
+  {
+   "id": "web",
+   "layer": "free",
+   "since": 1989,
+   "name": "World Wide Web",
+   "who": "Tim Berners-Lee, at CERN",
+   "got": "No patent and no royalties",
+   "others": "Everybody, and the companies of the web",
+   "what": "He gave the idea away for free.",
+   "after": "The group that keeps the web standards decided that they must be free of royalties too.",
+   "ref": 32,
+   "tech": "world-wide-web"
+  },
+  {
+   "id": "linux",
+   "layer": "free",
+   "since": 1991,
+   "name": "Linux",
+   "who": "Linus Torvalds and thousands of others",
+   "got": "Stock options as a thank-you, briefly worth 20 million USD",
+   "others": "Cloud and software companies",
+   "what": "His first license did not allow anyone to make money with it. He changed to a free one.",
+   "after": "In 1999, Red Hat and VA Linux gave him stock options. Both went public that year.",
+   "ref": 33,
+   "tech": "unix"
+  },
+  {
+   "id": "qr",
+   "layer": "free",
+   "since": 1994,
+   "name": "QR code",
+   "who": "Masahiro Hara, at Denso Wave",
+   "got": "Not published",
+   "others": "Shops, payment services, everybody",
+   "what": "A supplier of car parts needed a code that holds more than a barcode.",
+   "after": "Denso Wave has patents, but it does not use its rights against codes that follow the standard. So the code spread to all phones.",
+   "ref": 34,
+   "tech": "qr-code"
+  }
+ ],
+ "share": {
+  "what": "The economist William Nordhaus asked who gains from new technology. For the United States from 1948 to 2001, he estimated that the makers keep about 2.2% of the total benefit.",
+  "why": "The rest goes to the people who use it, mostly as lower prices. Other companies soon copy an idea, and then the price falls.",
+  "warn": "This is an average and an estimate. With strong patents, as for medicines, the makers can keep much more.",
+  "ref": 45,
+  "rows": [
+   {
+    "id": "all",
+    "name": "All new technology",
+    "keep": 2,
+    "keeper": "the makers",
+    "rest": "everybody else",
+    "what": "Of 100 dollars of benefit, about 2 stay with the companies that made the new thing.",
+    "ref": 45
+   },
+   {
+    "id": "gould",
+    "name": "One inventor: the laser",
+    "keep": 20,
+    "keeper": "the inventor",
+    "rest": "his backers",
+    "what": "Gordon Gould fought for his patents for almost 30 years. To pay for the courts, he signed away 80 of each 100 dollars that the patents would bring.",
+    "ref": 9
+   }
+  ]
+ },
+ "year": {
+  "what": "These companies say in their reports how much one kind of product brought in a year. It is all the money that came in, not the profit.",
+  "warn": "The years of the companies end in different months.",
+  "items": [
+   {
+    "id": "iphone",
+    "name": "iPhone",
+    "company": "apple",
+    "part": "iphone",
+    "value": 254098000000,
+    "when": "FY2026",
+    "measure": "Net sales of iPhone",
+    "what": "One product line, and more than half of all sales of Apple.",
+    "ref": 35
+   },
+   {
+    "id": "searchads",
+    "name": "Search ads",
+    "company": "alphabet",
+    "part": "search",
+    "value": 224532000000,
+    "when": "2025",
+    "measure": "Revenue of Google Search and other",
+    "what": "The search is free. Companies pay to stand above the results.",
+    "ref": 36
+   },
+   {
+    "id": "socialads",
+    "name": "Social media ads",
+    "company": "meta",
+    "part": "ads",
+    "value": 196175000000,
+    "when": "2025",
+    "measure": "Revenue from advertising",
+    "what": "Facebook and Instagram cost the reader nothing. The ads bring almost all of the money of Meta.",
+    "ref": 37
+   },
+   {
+    "id": "aichips",
+    "name": "AI chips",
+    "company": "nvidia",
+    "part": "dc-compute",
+    "value": 162361000000,
+    "when": "FY2026",
+    "measure": "Revenue from data center compute",
+    "what": "The buyers are mostly large cloud companies. A year before, it was 102 billion USD.",
+    "ref": 38
+   },
+   {
+    "id": "azure",
+    "name": "Azure and servers",
+    "company": "microsoft",
+    "part": "azure-cloud",
+    "value": 129425000000,
+    "when": "FY2026",
+    "measure": "Revenue of Server products and cloud services (includes GitHub cloud services)",
+    "what": "Rented computers, and programs for the servers of a company.",
+    "ref": 39
+   },
+   {
+    "id": "aws",
+    "name": "Amazon cloud",
+    "company": "amazon",
+    "part": "aws-cloud",
+    "value": 128725000000,
+    "when": "2025",
+    "measure": "Net sales of the AWS segment",
+    "what": "Rented computers. In 2025, 45.6 billion USD of it stayed as operating profit.",
+    "ref": 40
+   },
+   {
+    "id": "office",
+    "name": "Office programs",
+    "company": "microsoft",
+    "part": "microsoft-365",
+    "value": 101997000000,
+    "when": "FY2026",
+    "measure": "Revenue of Microsoft 365 Commercial products and cloud services",
+    "what": "Companies pay each month for each person who uses the programs.",
+    "ref": 39
+   },
+   {
+    "id": "cars",
+    "name": "Electric cars",
+    "company": "tesla",
+    "part": "car-business",
+    "value": 69526000000,
+    "when": "2025",
+    "measure": "Automotive revenue",
+    "what": "All car sales of Tesla, with leases and credits.",
+    "ref": 41
+   },
+   {
+    "id": "gcloud",
+    "name": "Google cloud",
+    "company": "alphabet",
+    "part": "google-cloud",
+    "value": 58705000000,
+    "when": "2025",
+    "measure": "Revenue of the Google Cloud segment",
+    "what": "Rented computers, and the office programs of Google.",
+    "ref": 36
+   },
+   {
+    "id": "streaming",
+    "name": "Films by stream",
+    "company": "netflix",
+    "part": "streaming",
+    "value": 45183036000,
+    "when": "FY2025",
+    "measure": "Total revenue",
+    "what": "Monthly fees and ads.",
+    "ref": 42
+   },
+   {
+    "id": "youtube",
+    "name": "YouTube ads",
+    "company": "alphabet",
+    "part": "youtube",
+    "value": 40367000000,
+    "when": "2025",
+    "measure": "Revenue from YouTube ads",
+    "what": "Ads before and in the videos. The paid version is not in this number.",
+    "ref": 36
+   },
+   {
+    "id": "phonechips",
+    "name": "Phone chips",
+    "company": "qualcomm",
+    "part": "handsets",
+    "value": 24072000000,
+    "when": "FY2026",
+    "measure": "Revenue from handsets",
+    "what": "Processors, modems and radio parts. Apple and Samsung are the largest buyers.",
+    "ref": 43
+   },
+   {
+    "id": "starlink",
+    "name": "Starlink",
+    "company": "spacex",
+    "part": "starlink-service",
+    "value": 11387000000,
+    "when": "FY2025",
+    "measure": "Revenue of the Connectivity segment",
+    "what": "The Connectivity part of SpaceX, with the Starlink network.",
+    "ref": 44
+   },
+   {
+    "id": "license",
+    "name": "Phone patents",
+    "company": "qualcomm",
+    "part": "licensing",
+    "value": 5556000000,
+    "when": "FY2026",
+    "measure": "Revenue from licensing",
+    "what": "No thing is sold here: phone makers pay for the right to use ideas.",
+    "ref": 43
+   }
+  ],
+  "world": [
+   {
+    "name": "All chips of the world, 2025",
+    "text": "791.7 billion USD",
+    "ref": 46
+   },
+   {
+    "name": "All advertising of the world, 2025",
+    "text": "1.08 trillion USD, a forecast from June 2025",
+    "ref": 47
+   }
+  ]
+ },
+ "refs": [
+  {
+   "title": "Samuel Morse",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Samuel_Morse",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Edwin Howard Armstrong",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Edwin_Howard_Armstrong",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Chester Carlson",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chester_Carlson",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Gary Kildall",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gary_Kildall",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Satoshi Nakamoto",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Satoshi_Nakamoto",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Jan Koum",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jan_Koum",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Markus Persson",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Markus_Persson",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Lee de Forest",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lee_de_Forest",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Philo Farnsworth",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Philo_Farnsworth",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Gordon Gould",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gordon_Gould",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Andreas Pavel",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Andreas_Pavel",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Walkman",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Walkman",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Fujio Masuoka",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fujio_Masuoka",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Shuji Nakamura",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Shuji_Nakamura",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Hedy Lamarr",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hedy_Lamarr",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Norman Joseph Woodland",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Norman_Joseph_Woodland",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "James Russell (inventor)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/James_Russell_(inventor)",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Douglas Engelbart",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Douglas_Engelbart",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "John B. Goodenough",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/John_B._Goodenough",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Alexey Pajitnov",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Alexey_Pajitnov",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Tetris",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tetris",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Xerox Alto",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Xerox_Alto",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Seattle Computer Products",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Seattle_Computer_Products",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "MP3",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/MP3",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "How the Aussie government \"invented WiFi\" and sued its way to $430 million",
+   "publisher": "Ars Technica",
+   "url": "https://arstechnica.com/tech-policy/2012/04/how-the-aussie-government-invented-wifi-and-sued-its-way-to-430-million/",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "CSIRO",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/CSIRO",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "PageRank",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/PageRank",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Qualcomm",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Qualcomm",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "ENIAC",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/ENIAC",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Ethernet",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ethernet",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Economic Benefits of the Global Positioning System (GPS)",
+   "publisher": "RTI International",
+   "url": "https://www.rti.org/publication/economic-benefits-global-positioning-system-gps",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Global Positioning System",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Global_Positioning_System",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Tim Berners-Lee",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tim_Berners-Lee",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Linus Torvalds",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Linus_Torvalds",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "QR code",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/QR_code",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Apple Q4 fiscal 2026 results, Exhibit 99.1",
+   "publisher": "Apple / SEC",
+   "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Alphabet Form 10-K for fiscal year 2025",
+   "publisher": "Alphabet",
+   "url": "https://s206.q4cdn.com/479360582/files/doc_financials/2025/q4/GOOG-10-K-2025.pdf",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Meta Platforms Form 10-K for fiscal year 2025",
+   "publisher": "Meta / SEC",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "NVIDIA Form 10-K for fiscal year 2026",
+   "publisher": "NVIDIA / SEC",
+   "url": "https://investor.nvidia.com/files/doc_financials/2026/q4/10K-NVDA.pdf",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Microsoft 2026 Annual Report",
+   "publisher": "Microsoft",
+   "url": "https://www.microsoft.com/investor/reports/ar26/index.html",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Amazon 2025 Annual Report, with Form 10-K for 2025",
+   "publisher": "Amazon",
+   "url": "https://s2.q4cdn.com/299287126/files/doc_financials/2026/ar/Amazon-2025-Annual-Report.pdf",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Tesla Q4 2025 update",
+   "publisher": "Tesla",
+   "url": "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q4-2025-Update.pdf",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Annual Report on Form 10-K for 2025",
+   "publisher": "Netflix, Inc.",
+   "url": "https://s22.q4cdn.com/959853165/files/doc_financials/2025/ar/99482238-46b2-4d0d-b292-40e6781bdf03.pdf",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Form 10-K, fiscal year 2026",
+   "publisher": "Qualcomm",
+   "url": "https://s204.q4cdn.com/645488518/files/content_files/QCOM-09-27-26-10-K_Final-v2-IR.pdf",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Preliminary prospectus (Form S-1/A)",
+   "publisher": "Space Exploration Technologies Corp.",
+   "url": "https://www.fidelity.com/bin-public/600_Fidelity_Institutional/fidelityinstitutional/Application/AP154833/documents/clients/SPCXLV/SPCXLVred.pdf",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Who Gains from Innovation?",
+   "publisher": "NBER Digest, October 2004",
+   "url": "https://www.nber.org/digest/oct04/who-gains-innovation",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Global Annual Semiconductor Sales Increase 25.6% to $791.7 Billion in 2025",
+   "publisher": "Semiconductor Industry Association",
+   "url": "https://www.semiconductors.org/global-annual-semiconductor-sales-increase-25-6-to-791-7-billion-in-2025/",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "This Year Next Year: midyear forecast 2025",
+   "publisher": "WPP Media",
+   "url": "https://www.wppmedia.com/thought-leadership/this-year-next-year/tyny-midyear-2025-research",
+   "read": "2026-12-29"
+  }
+ ]
+}

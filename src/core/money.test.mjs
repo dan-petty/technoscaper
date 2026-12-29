@@ -1,0 +1,8 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
+const read = f => JSON.parse(readFileSync(new URL(`../../data/${f}.json`, import.meta.url), 'utf8')), money = read('money'), firms = read('companies/index').companies.map(c => c.id);
+test('every invention says who made it, what they got and who else earned', () => {
+  const ids = new Set(); for (const d of money.items) { assert.match(d.id, /^[a-z0-9]+$/); assert.ok(!ids.has(d.id) && !['share', 'year'].includes(d.id), d.id); ids.add(d.id); assert.ok(d.who && d.got && d.others && d.what && d.after, d.id); assert.ok(d.name.length <= 20 && d.what.length <= 200 && d.after.length <= 260, d.id); assert.ok(d.since >= 1830 && d.since < 2027, d.id); if (d.company) assert.ok(firms.includes(d.company), d.id); }
+  for (const l of money.layers) assert.ok(money.items.filter(d => d.layer === l.id).length > 4, l.id); assert.ok(money.items.every(d => money.layers.some(l => l.id === d.layer)));
+});
+test('every source is used', () => { const used = new Set([money.share.ref, ...money.items.flatMap(d => [d.ref, d.more ?? d.ref]), ...money.share.rows.map(r => r.ref), ...money.year.items.map(d => d.ref), ...money.year.world.map(w => w.ref)]); assert.deepEqual([...used].sort((a, b) => a - b), money.refs.map((_, i) => i)); });
+test('the money of a year is the same number as on the page of the company', () => { for (const d of money.year.items) { const c = read(`companies/${d.company}`).components.find(c => c.id === d.part); assert.ok([c.size, ...(c.more || [])].some(m => m?.value === d.value && m.unit === 'USD/year' && m.asOf.startsWith(d.when)), d.id); } });

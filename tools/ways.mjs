@@ -21,6 +21,7 @@ export function ways() {
   { const F = json('signals/displays'), said = new Set(); for (const x of F.items) for (const to of [x.tech && `tech:${x.tech}`, x.part && x.part[0]]) if (to && !said.has(to)) { said.add(to); put(to, 'signals', `links:displays-${x.id}`, `${x.name}, point by point`); } }
   for (const x of json('signals/chip').items) for (const to of [x.tech && `tech:${x.tech}`, x.part && x.part[0]]) if (to) put(to, 'signals', `links:chip-${x.id}`, `${x.name}: how a chip is made`);
   for (const x of json('deals').items) if (x.tech) put(`tech:${x.tech}`, 'signals', `links:deals-${x.id}`, `${x.name} and ${x.buyer}, an acquisition`);
+  for (const x of json('money').items) if (x.tech) put(`tech:${x.tech}`, 'signals', `links:money-${x.id}`, `${x.name}: who made the money`);
   for (const x of homes(json('adoption'))) for (const t of x.shows) put(`tech:${t}`, 'signals', `links:spread-${x.id}`, `${title(x)}, how fast it spread`);
   for (const [page, says] of [['headers', 'bit by bit'], ['addresses'], ['protocols', 'among the protocols']]) for (const x of json(`protocols/${page}`).items) if (x.tech && !(page === 'protocols' && x.header)) put(`tech:${x.tech}`, 'signals', `links:${page}-${x.id}`, says ? `${x.name}, ${says}` : x.name);
   for (const k of ['failures', 'security', 'privacy', 'states']) for (const x of json(k).items) for (const [to] of x.doors) put(to, k, `links:${k}-${x.id}`, `${x.name}, ${x.year}`);
