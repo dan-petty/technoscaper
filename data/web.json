@@ -1,0 +1,1263 @@
+{
+ "id": "web",
+ "title": "The web and its files",
+ "asOf": "2026-12-29",
+ "formats": {
+  "layers": [
+   {
+    "id": "words",
+    "name": "Words and pages"
+   },
+   {
+    "id": "pictures",
+    "name": "Pictures"
+   },
+   {
+    "id": "programs",
+    "name": "Programs and data"
+   }
+  ],
+  "items": [
+   {
+    "id": "html",
+    "layer": "words",
+    "since": 1991,
+    "name": "HTML",
+    "what": "Tim Berners-Lee described a language for linked pages at CERN. The first public text, \"HTML Tags\", had only 18 elements.",
+    "after": "Marks such as <p> say what a part of the text is, and the browser decides how to draw it. Eleven of the first elements were still there in HTML 4.",
+    "lesson": "A small and simple start can grow for decades.",
+    "ref": 0,
+    "tech": "world-wide-web",
+    "use": true
+   },
+   {
+    "id": "pdf",
+    "layer": "words",
+    "since": 1993,
+    "name": "PDF",
+    "what": "Adobe made a file that looks the same on every computer and every printer. It carries its own text, fonts and pictures.",
+    "after": "Adobe gave the description away for free and kept control of it. In 2008, it became the open standard ISO 32000.",
+    "lesson": "A page of the web fits the screen. A PDF keeps the form of paper.",
+    "ref": 1,
+    "use": true
+   },
+   {
+    "id": "signature",
+    "layer": "words",
+    "since": 1995,
+    "name": "Email signature",
+    "what": "A few lines at the end of a message say who wrote it. The rules of good behavior from 1995 advise no more than four lines, because many people pay for each minute online.",
+    "after": "Two hyphens and a space on a line of their own mark the start, so that a program can cut the signature off. Today, many carry legal warnings. It is unclear what weight these have in law.",
+    "lesson": "Small habits become rules, and the rules live longer than the reason.",
+    "ref": 2,
+    "more": 3,
+    "tech": "smtp-email",
+    "use": true
+   },
+   {
+    "id": "css",
+    "layer": "words",
+    "since": 1996,
+    "name": "CSS",
+    "what": "Håkon Wium Lie proposed in 1994 to keep the look of a page apart from its text. With Bert Bos, this became the first CSS standard in 1996.",
+    "after": "It took more than three years until a browser could do nearly all of it. For years, designers needed tricks, because each browser made other mistakes.",
+    "lesson": "A standard helps only when the browsers follow it.",
+    "ref": 4,
+    "use": true
+   },
+   {
+    "id": "gif",
+    "layer": "pictures",
+    "since": 1987,
+    "name": "GIF",
+    "what": "CompuServe made a picture file that was small enough for slow modems. It has up to 256 colors and can hold several pictures.",
+    "after": "Unisys had a patent on its compression and asked for money from 1994. The last patents ended in 2004. Its maker, Steve Wilhite, said it like \"jif\". Most people do not.",
+    "lesson": "A patent inside a popular format is a trap for everybody who uses it.",
+    "ref": 5,
+    "use": true
+   },
+   {
+    "id": "jpeg",
+    "layer": "pictures",
+    "since": 1992,
+    "name": "JPEG",
+    "what": "A group of experts made a file for photographs. It leaves out what the eye hardly sees, and a photograph often gets ten times smaller.",
+    "after": "From 2002, the company Forgent claimed an old patent and got about 105 million dollars from some 30 companies. In 2006, the patent office found it not valid, and said that Forgent had known of older work and kept quiet.",
+    "lesson": "You can throw away a lot of a picture before anybody sees it.",
+    "ref": 6,
+    "use": true
+   },
+   {
+    "id": "png",
+    "layer": "pictures",
+    "since": 1996,
+    "name": "PNG",
+    "what": "Seven days after the news about the GIF patent, Thomas Boutell asked for ideas for a free format in a newsgroup. The web standard came in 1996.",
+    "after": "It loses nothing of the picture. Its name was first a joke: \"PING is not GIF\".",
+    "lesson": "A claim for money can give a rival its reason to exist.",
+    "ref": 7,
+    "use": true
+   },
+   {
+    "id": "svg",
+    "layer": "pictures",
+    "since": 2001,
+    "name": "SVG",
+    "what": "Six groups of companies sent different proposals for drawings on the web in 1998. The W3C made one new format from this work.",
+    "after": "The file is text that describes lines and forms, so it stays sharp at every size. Internet Explorer did not show it for ten years, and few pages used it before 2011.",
+    "lesson": "One browser that does not take part can hold back a standard.",
+    "ref": 8,
+    "use": true
+   },
+   {
+    "id": "webp",
+    "layer": "pictures",
+    "since": 2010,
+    "name": "WebP",
+    "what": "Google took the way in which its video format stores one picture, and made a picture file from it. It is smaller than a JPEG of similar quality.",
+    "after": "Apple added it to Safari only in 2020. Now all large browsers can show it.",
+    "lesson": "A new format needs all browsers, and that can take ten years.",
+    "ref": 9,
+    "use": true
+   },
+   {
+    "id": "java",
+    "layer": "programs",
+    "since": 1995,
+    "name": "Java",
+    "what": "James Gosling and others at Sun made a language that runs on any computer: \"write once, run anywhere\". Browsers could run small Java programs, called applets, inside a page.",
+    "after": "Applets are gone: the last parts left Java in 2026. The language itself is still one of the most popular ones.",
+    "lesson": "A thing can fail at its first job and do well at another one.",
+    "ref": 10,
+    "use": true
+   },
+   {
+    "id": "javascript",
+    "layer": "programs",
+    "since": 1995,
+    "name": "JavaScript",
+    "what": "Netscape wanted a simple language for people who are not programmers. Brendan Eich made it. It was called LiveScript at first.",
+    "after": "It has little to do with Java, but it took its name. In 2025, it was the most used language on GitHub. The name is still a trademark of Oracle, and thousands of people asked Oracle to give it up.",
+    "lesson": "A name can sell a thing, and confuse people for decades.",
+    "ref": 11,
+    "tech": "web-browser",
+    "use": true
+   },
+   {
+    "id": "flash",
+    "layer": "programs",
+    "since": 1996,
+    "name": "Flash",
+    "what": "A small program, first called FutureSplash, brought moving drawings to the web. Games and whole websites were made with it, and later video.",
+    "after": "It needed an extra program in the browser, with many security holes. In 2010, Steve Jobs wrote why the iPhone would not have it. Adobe ended its player in 2020.",
+    "lesson": "What belongs to one company also ends when this company stops.",
+    "ref": 12
+   },
+   {
+    "id": "ajax",
+    "layer": "programs",
+    "since": 1999,
+    "name": "Ajax",
+    "what": "A team for Microsoft's web mail wanted a page that gets new data without loading again. The part for this came with Internet Explorer 5.",
+    "after": "Few people noticed it until Gmail in 2004 and Google Maps in 2005. After that, a web page could work like a program.",
+    "lesson": "A good idea can wait for years until somebody shows its use.",
+    "ref": 13,
+    "use": true
+   },
+   {
+    "id": "json",
+    "layer": "programs",
+    "since": 2001,
+    "name": "JSON",
+    "what": "Douglas Crockford and Chip Morningstar sent the first message in April 2001. It uses the way in which JavaScript writes its data.",
+    "after": "Many languages can read it now, and many web services speak it. An early license said: \"The Software shall be used for Good, not Evil\". This joke made trouble for lawyers.",
+    "lesson": "The simplest format that does the job often wins.",
+    "ref": 14,
+    "use": true
+   },
+   {
+    "id": "node",
+    "layer": "programs",
+    "since": 2009,
+    "name": "Node.js",
+    "what": "Ryan Dahl took the JavaScript engine of the Chrome browser and made it run without a browser, on a server.",
+    "after": "Now one language can do both sides of a website. It was not the first try: Netscape had JavaScript on a server about 13 years before.",
+    "lesson": "The same idea can fail early and work later.",
+    "ref": 15,
+    "use": true
+   },
+   {
+    "id": "wasm",
+    "layer": "programs",
+    "since": 2017,
+    "name": "WebAssembly",
+    "what": "It is a small machine language for the browser. Programs in many languages can be translated into it. The first version was ready in March 2017.",
+    "after": "It became a web standard in 2019. Mozilla, Microsoft, Google and Apple work on it together.",
+    "lesson": "After the browser wars, the rivals built a new thing together.",
+    "ref": 16,
+    "tech": "webassembly",
+    "use": true
+   }
+  ]
+ },
+ "sharing": {
+  "layers": [
+   {
+    "id": "share",
+    "name": "People share files"
+   },
+   {
+    "id": "court",
+    "name": "In court"
+   },
+   {
+    "id": "shop",
+    "name": "What came after"
+   }
+  ],
+  "items": [
+   {
+    "id": "napster",
+    "layer": "share",
+    "since": 1999,
+    "name": "Napster",
+    "what": "Shawn Fanning and Sean Parker wrote a program that let people copy MP3 songs from the computers of other people. A central list knew who had which song.",
+    "after": "In February 2001, 26.4 million people used it. In some colleges, it was 61% of the traffic to the outside. The courts said that it had to block protected songs. It closed in July 2001.",
+    "lesson": "A central list makes it simple to find a song, and simple to stop it.",
+    "ref": 17,
+    "tech": "mp3",
+    "use": true
+   },
+   {
+    "id": "gnutella",
+    "layer": "share",
+    "since": 2000,
+    "name": "Gnutella",
+    "what": "Two people at a company that AOL had just bought put out a program without a central list. Each computer asks its neighbors.",
+    "after": "AOL took it down the next day. But others worked out how it speaks and wrote their own programs. In late 2007, it was the most popular network for sharing files.",
+    "lesson": "What has no center is hard to switch off.",
+    "ref": 18,
+    "use": true
+   },
+   {
+    "id": "kazaa",
+    "layer": "share",
+    "since": 2001,
+    "name": "Kazaa",
+    "what": "Programmers from Estonia wrote it for two founders from Sweden and Denmark. It was free and brought advertising programs along.",
+    "after": "A site against bad software called it spyware. Its owners paid 100 million dollars to the music companies in 2006.",
+    "lesson": "When a program is free, look at who pays for it.",
+    "ref": 19,
+    "use": true
+   },
+   {
+    "id": "bittorrent",
+    "layer": "share",
+    "since": 2001,
+    "name": "BitTorrent",
+    "what": "Bram Cohen cut a file into many pieces. Everybody who loads it also gives the pieces that they have to others.",
+    "after": "More readers make it faster, not slower. One study said that it was a third of all internet traffic in 2004. The maker of World of Warcraft sent out updates with it. But most files in several studies were protected works.",
+    "lesson": "A crowd that helps is stronger than one large server.",
+    "ref": 20,
+    "use": true
+   },
+   {
+    "id": "piratebay",
+    "layer": "share",
+    "since": 2003,
+    "name": "The Pirate Bay",
+    "what": "A group from Sweden opened a list of files for BitTorrent. The site has no films or songs of its own, only the way to them.",
+    "after": "The police took its servers in 2006, and it was back three days later. In 2009, a court sentenced four people to a year in prison. A higher court made the prison terms shorter and the fine larger. The site moved from address to address.",
+    "lesson": "A court can reach people more easily than a website.",
+    "ref": 21,
+    "more": 20,
+    "use": true
+   },
+   {
+    "id": "metallica",
+    "layer": "court",
+    "since": 2000,
+    "name": "Metallica",
+    "what": "The band heard its song \"I Disappear\" on the radio before it was out. A copy had been on Napster. It went to court in April 2000.",
+    "after": "It brought nearly 60,000 pages with 335,000 names of users to Napster. The two sides settled in July 2001.",
+    "lesson": "A copy can be on the radio before the song is for sale.",
+    "ref": 17
+   },
+   {
+    "id": "thomas",
+    "layer": "court",
+    "since": 2007,
+    "name": "One user, 24 songs",
+    "what": "Music companies took many users to court. Jammie Thomas-Rasset was the first one with a jury, for 24 songs on Kazaa.",
+    "after": "The first jury said 222,000 dollars, and the second one 1.92 million. After six years, it was 222,000 dollars again. She had refused to settle for 5,000 dollars.",
+    "lesson": "A fine for one person did not stop millions of others.",
+    "ref": 22
+   },
+   {
+    "id": "limewire",
+    "layer": "court",
+    "since": 2010,
+    "name": "LimeWire closes",
+    "what": "LimeWire was a program for the Gnutella network, with a free and a paid version. In October 2010, a judge ordered the company to stop it.",
+    "after": "New versions could be switched off from far away. Older ones still worked, because the network needs no company.",
+    "lesson": "The law can stop a company, but not a rule that computers follow.",
+    "ref": 23,
+    "more": 18
+   },
+   {
+    "id": "itunes",
+    "layer": "shop",
+    "since": 2003,
+    "name": "iTunes Store",
+    "what": "Apple opened a shop for single songs. Until 2009, most songs had a lock and worked only on some devices.",
+    "after": "It was the largest music shop of the United States in 2008, and of the world in 2010. By 2014, it had sold 35 billion songs.",
+    "lesson": "Many people pay when buying is as simple as copying.",
+    "ref": 24,
+    "use": true
+   },
+   {
+    "id": "skype",
+    "layer": "shop",
+    "since": 2003,
+    "name": "Skype",
+    "what": "The makers of Kazaa used the same idea for telephone calls: the computers of the users carry the calls.",
+    "after": "eBay bought it for 2.6 billion dollars in 2005, and Microsoft for 8.5 billion in 2011. Microsoft moved the calls to its own servers, and closed Skype in 2025.",
+    "lesson": "A method is not good or bad by itself. It depends on the use.",
+    "ref": 25,
+    "more": 19
+   },
+   {
+    "id": "spotify",
+    "layer": "shop",
+    "since": 2008,
+    "name": "Spotify",
+    "what": "A company from Sweden wanted to be a legal way that is better than copying. People listen from the network and own no file.",
+    "after": "It says that it pays about 70% of its income to the owners of the rights. Some musicians like it, and others say that too little of it reaches them.",
+    "lesson": "When people pay again, the next question is who gets the money.",
+    "ref": 26,
+    "use": true
+   }
+  ]
+ },
+ "wars": {
+  "what": "Four browsers have led the web, one after the other: Mosaic, Netscape, Internet Explorer and Chrome. The first three are gone.",
+  "warn": "No source counts the whole time, so each ribbon has gaps where the source changes. 1994 and 1995: surveys among users. 1996 to 1998: visitors of one server of a university in Illinois. 2000 to 2008: the counter TheCounter.com, second quarter. From 2009: StatCounter, with telephones and tablets, one number for each year. Compare only inside one part.",
+  "counts": [
+   [
+    1994,
+    1995,
+    "Surveys among users"
+   ],
+   [
+    1996,
+    1998,
+    "Visitors of one university server"
+   ],
+   [
+    2000,
+    2008,
+    "TheCounter.com, second quarter"
+   ],
+   [
+    2009,
+    2026,
+    "StatCounter, all devices"
+   ]
+  ],
+  "refs": [
+   34,
+   35
+  ],
+  "items": [
+   {
+    "id": "ie",
+    "name": "Internet Explorer",
+    "since": 1995,
+    "runs": [
+     [
+      [
+       1996,
+       9.6
+      ],
+      [
+       1997,
+       27.7
+      ],
+      [
+       1998,
+       43.2
+      ]
+     ],
+     [
+      [
+       2000,
+       80.3
+      ],
+      [
+       2001,
+       88.0
+      ],
+      [
+       2002,
+       92.5
+      ],
+      [
+       2003,
+       94.4
+      ],
+      [
+       2004,
+       95.0
+      ],
+      [
+       2005,
+       90.9
+      ],
+      [
+       2006,
+       86.3
+      ],
+      [
+       2007,
+       83.0
+      ],
+      [
+       2008,
+       78.3
+      ]
+     ],
+     [
+      [
+       2009,
+       59.1
+      ],
+      [
+       2010,
+       49.9
+      ],
+      [
+       2011,
+       40.3
+      ],
+      [
+       2012,
+       29.7
+      ],
+      [
+       2013,
+       23.1
+      ],
+      [
+       2014,
+       15.5
+      ],
+      [
+       2015,
+       11.2
+      ],
+      [
+       2016,
+       6.2
+      ],
+      [
+       2017,
+       4.0
+      ],
+      [
+       2018,
+       3.0
+      ],
+      [
+       2019,
+       2.2
+      ],
+      [
+       2020,
+       1.4
+      ],
+      [
+       2021,
+       0.6
+      ],
+      [
+       2022,
+       0.4
+      ],
+      [
+       2023,
+       0.2
+      ],
+      [
+       2024,
+       0.1
+      ],
+      [
+       2025,
+       0.1
+      ]
+     ]
+    ],
+    "what": "It came free with every Windows. After it had won, Microsoft let more than five years pass between version 6 and version 7.",
+    "ref": 27,
+    "maker": "Microsoft"
+   },
+   {
+    "id": "chrome",
+    "name": "Chrome",
+    "since": 2008,
+    "runs": [
+     [
+      [
+       2009,
+       3.2
+      ],
+      [
+       2010,
+       9.9
+      ],
+      [
+       2011,
+       19.8
+      ],
+      [
+       2012,
+       29.3
+      ],
+      [
+       2013,
+       34.7
+      ],
+      [
+       2014,
+       38.9
+      ],
+      [
+       2015,
+       44.9
+      ],
+      [
+       2016,
+       49.1
+      ],
+      [
+       2017,
+       54.0
+      ],
+      [
+       2018,
+       59.1
+      ],
+      [
+       2019,
+       63.3
+      ],
+      [
+       2020,
+       64.6
+      ],
+      [
+       2021,
+       64.5
+      ],
+      [
+       2022,
+       64.8
+      ],
+      [
+       2023,
+       63.9
+      ],
+      [
+       2024,
+       65.8
+      ],
+      [
+       2025,
+       68.9
+      ],
+      [
+       2026,
+       69.1
+      ]
+     ]
+    ],
+    "what": "Google announced it with a comic book. It was fast, and its open part, Chromium, is the base of many other browsers today.",
+    "ref": 28,
+    "maker": "Google",
+    "company": "alphabet"
+   },
+   {
+    "id": "netscape",
+    "name": "Netscape",
+    "since": 1994,
+    "runs": [
+     [
+      [
+       1994,
+       18
+      ],
+      [
+       1995,
+       54
+      ]
+     ],
+     [
+      [
+       1996,
+       82.8
+      ],
+      [
+       1997,
+       69.8
+      ],
+      [
+       1998,
+       53.6
+      ]
+     ],
+     [
+      [
+       2000,
+       17.5
+      ],
+      [
+       2001,
+       7.5
+      ],
+      [
+       2002,
+       4.1
+      ],
+      [
+       2003,
+       1.5
+      ],
+      [
+       2004,
+       0.3
+      ]
+     ]
+    ],
+    "what": "It showed a page while it was still loading, and it was free for private use. For a short time, it was the web for most people.",
+    "ref": 29,
+    "maker": "Netscape"
+   },
+   {
+    "id": "safari",
+    "name": "Safari",
+    "since": 2003,
+    "runs": [
+     [
+      [
+       2005,
+       1.0
+      ],
+      [
+       2006,
+       1.9
+      ],
+      [
+       2007,
+       2.9
+      ],
+      [
+       2008,
+       3.4
+      ]
+     ],
+     [
+      [
+       2009,
+       3.4
+      ],
+      [
+       2010,
+       4.9
+      ],
+      [
+       2011,
+       6.4
+      ],
+      [
+       2012,
+       9.0
+      ],
+      [
+       2013,
+       10.9
+      ],
+      [
+       2014,
+       13.8
+      ],
+      [
+       2015,
+       13.1
+      ],
+      [
+       2016,
+       13.3
+      ],
+      [
+       2017,
+       14.5
+      ],
+      [
+       2018,
+       14.4
+      ],
+      [
+       2019,
+       15.9
+      ],
+      [
+       2020,
+       17.8
+      ],
+      [
+       2021,
+       18.9
+      ],
+      [
+       2022,
+       18.9
+      ],
+      [
+       2023,
+       19.8
+      ],
+      [
+       2024,
+       18.2
+      ],
+      [
+       2025,
+       16.0
+      ],
+      [
+       2026,
+       16.3
+      ]
+     ]
+    ],
+    "what": "Apple built it on KHTML, an open project of the Linux desktop KDE.",
+    "ref": 30,
+    "maker": "Apple"
+   },
+   {
+    "id": "firefox",
+    "name": "Firefox",
+    "since": 2004,
+    "runs": [
+     [
+      [
+       2002,
+       1.1
+      ],
+      [
+       2003,
+       2.2
+      ],
+      [
+       2004,
+       2.4
+      ],
+      [
+       2005,
+       6.0
+      ],
+      [
+       2006,
+       9.0
+      ],
+      [
+       2007,
+       12.4
+      ],
+      [
+       2008,
+       16.4
+      ]
+     ],
+     [
+      [
+       2009,
+       30.2
+      ],
+      [
+       2010,
+       30.4
+      ],
+      [
+       2011,
+       26.5
+      ],
+      [
+       2012,
+       21.3
+      ],
+      [
+       2013,
+       16.6
+      ],
+      [
+       2014,
+       13.2
+      ],
+      [
+       2015,
+       10.5
+      ],
+      [
+       2016,
+       8.0
+      ],
+      [
+       2017,
+       6.2
+      ],
+      [
+       2018,
+       5.2
+      ],
+      [
+       2019,
+       4.6
+      ],
+      [
+       2020,
+       4.2
+      ],
+      [
+       2021,
+       3.6
+      ],
+      [
+       2022,
+       3.4
+      ],
+      [
+       2023,
+       3.0
+      ],
+      [
+       2024,
+       2.8
+      ],
+      [
+       2025,
+       2.4
+      ],
+      [
+       2026,
+       2.6
+      ]
+     ]
+    ],
+    "what": "Netscape opened its code, and a community made a new browser from it. Its first name was Phoenix, the bird that rises from the ashes. The numbers before 2004 are for its forerunners from Mozilla.",
+    "ref": 31,
+    "maker": "Mozilla"
+   },
+   {
+    "id": "edge",
+    "name": "Edge",
+    "since": 2015,
+    "runs": [
+     [
+      [
+       2015,
+       0.3
+      ],
+      [
+       2016,
+       1.4
+      ],
+      [
+       2017,
+       1.9
+      ],
+      [
+       2018,
+       1.9
+      ],
+      [
+       2019,
+       2.1
+      ],
+      [
+       2020,
+       2.8
+      ],
+      [
+       2021,
+       3.8
+      ],
+      [
+       2022,
+       4.3
+      ],
+      [
+       2023,
+       5.1
+      ],
+      [
+       2024,
+       5.2
+      ],
+      [
+       2025,
+       5.0
+      ],
+      [
+       2026,
+       5.3
+      ]
+     ]
+    ],
+    "what": "Microsoft started again with Edge. In 2020, it gave up its own engine and took Chromium, from its rival Google.",
+    "ref": 30,
+    "maker": "Microsoft"
+   },
+   {
+    "id": "mosaic",
+    "name": "Mosaic",
+    "since": 1993,
+    "runs": [
+     [
+      [
+       1994,
+       68
+      ],
+      [
+       1995,
+       9
+      ]
+     ],
+     [
+      [
+       1996,
+       6.9
+      ],
+      [
+       1997,
+       0.4
+      ]
+     ]
+    ],
+    "what": "A university center in Illinois wrote it. One of its makers, Marc Andreessen, left and started Netscape.",
+    "ref": 30,
+    "maker": "NCSA"
+   }
+  ],
+  "events": [
+   {
+    "year": 1994,
+    "name": "Netscape",
+    "what": "Version 1.0 comes in December. It is free for schools and for people at home.",
+    "ref": 29
+   },
+   {
+    "year": 1995,
+    "name": "IE is free",
+    "what": "Microsoft builds Internet Explorer from Mosaic code. Everybody with Windows gets it for free, companies too.",
+    "ref": 30
+   },
+   {
+    "year": 1997,
+    "name": "The big \"e\"",
+    "what": "After the party for version 4, Microsoft people put a ten-foot \"e\" on the lawn of Netscape. Netscape people knocked it over and put their dinosaur on top.",
+    "ref": 30
+   },
+   {
+    "year": 1998,
+    "name": "In court",
+    "what": "The United States take Microsoft to court. In 2000, a judge orders to split the company. A higher court overturns this in 2001, and the parties settle.",
+    "ref": 32
+   },
+   {
+    "year": 2001,
+    "name": "Version 6",
+    "what": "Internet Explorer 6 comes with nearly no rival left. PC World later calls it one of the worst technology products of all time.",
+    "ref": 27
+   },
+   {
+    "year": 2004,
+    "name": "Firefox 1.0",
+    "what": "A free browser from volunteers and a foundation takes people away from Internet Explorer.",
+    "ref": 30
+   },
+   {
+    "year": 2008,
+    "name": "Chrome",
+    "what": "Google starts its own browser.",
+    "ref": 28
+   },
+   {
+    "year": 2010,
+    "name": "Free choice",
+    "what": "In the European Union, Windows has to show a list of browsers. It is missing on 28 million computers for 14 months. Microsoft pays 561 million euros for this in 2013.",
+    "ref": 33
+   },
+   {
+    "year": 2020,
+    "name": "New Edge",
+    "what": "Microsoft gives up its own engine for Edge. Now Chrome and Edge have the same base, and the web has fewer engines.",
+    "ref": 30
+   }
+  ]
+ },
+ "refs": [
+  {
+   "title": "HTML",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/HTML",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "PDF",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/PDF",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "RFC 1855: Netiquette Guidelines",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1855",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Signature block",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Signature_block",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "CSS",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/CSS",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "GIF",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/GIF",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "JPEG",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/JPEG",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "PNG",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/PNG",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "SVG",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/SVG",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "WebP",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/WebP",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Java (programming language)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Java_(programming_language)",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "JavaScript",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/JavaScript",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Adobe Flash",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Adobe_Flash",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Ajax (programming)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ajax_(programming)",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "JSON",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/JSON",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Node.js",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Node.js",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "WebAssembly",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/WebAssembly",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Napster",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Napster",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Gnutella",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gnutella",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Kazaa",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kazaa",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "BitTorrent",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/BitTorrent",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "The Pirate Bay",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_Pirate_Bay",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Capitol Records, Inc. v. Thomas-Rasset",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Capitol_Records,_Inc._v._Thomas-Rasset",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "LimeWire",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/LimeWire",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "ITunes Store",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/ITunes_Store",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Skype",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Skype",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Spotify",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Spotify",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Internet Explorer 6",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Internet_Explorer_6",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Google Chrome",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Google_Chrome",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Netscape Navigator",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Netscape_Navigator",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Browser wars",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Browser_wars",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Firefox",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Firefox",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "United States v. Microsoft Corp.",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/United_States_v._Microsoft_Corp.",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "BrowserChoice.eu",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/BrowserChoice.eu",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Usage share of web browsers",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Usage_share_of_web_browsers",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Browser market share worldwide, by year",
+   "publisher": "StatCounter Global Stats",
+   "url": "https://gs.statcounter.com/browser-market-share/all/worldwide/",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://gs.statcounter.com/faq",
+   "read": "2026-12-29"
+  }
+ ]
+}

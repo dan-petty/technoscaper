@@ -1,0 +1,73 @@
+{
+ "id": "how-share",
+ "name": "Who knows where the file is?",
+ "group": "protocols",
+ "asOf": "2026-12-29",
+ "what": "In a network of equal computers, the files are at the homes of the users. The hard part is to find them. Napster, Gnutella and BitTorrent each had another answer, and the answer decided how simple it was to stop the network.",
+ "text": [
+  "flowchart LR",
+  "  subgraph nap [Napster, 1999]",
+  "    index[Central list]",
+  "    ann[Ann]",
+  "    ben[Ben]",
+  "  end",
+  "  subgraph gnu [Gnutella, 2000]",
+  "    near[Neighbor]",
+  "    far[Its neighbor]",
+  "    eve[Eve]",
+  "  end",
+  "  subgraph bit [BitTorrent, 2001]",
+  "    tracker[Tracker]",
+  "    seed[Has all pieces]",
+  "    ida[Ida]",
+  "    peer[Has some pieces]",
+  "  end",
+  "  ann -->|who has it?| index",
+  "  ben -->|the file| ann",
+  "  eve -->|who has it?| near",
+  "  near -->|asks on| far",
+  "  far -->|the file| eve",
+  "  ida -->|who takes part?| tracker",
+  "  seed -->|pieces| ida",
+  "  peer <-->|swap| ida",
+  "  seed -->|pieces| peer"
+ ],
+ "plan": {"direction":"LR","of":"ff03000b"},
+ "draw": {"index": "database", "ann": "user", "ben": "computer", "near": "computer", "far": "computer", "eve": "user", "tracker": "catalog", "seed": "computer", "ida": "user", "peer": "computer"},
+ "notes": {
+  "nap": {"text": "One company runs the list. The songs never pass through it.", "ref": 0},
+  "index": {"text": "It knows all songs of all users who are online.", "ref": 0},
+  "ann": {"text": "Ann looks for a song.", "ref": 0},
+  "ben": {"text": "Ben has the song. It goes straight from this computer to Ann.", "ref": 0},
+  "gnu": {"text": "There is no center and no company in the middle.", "ref": 1},
+  "near": {"text": "It answers if it has the file, and it passes the question on.", "ref": 1},
+  "far": {"text": "In the first version, a question went at most seven steps far.", "ref": 1},
+  "eve": {"text": "Eve knows only a few other computers.", "ref": 1},
+  "bit": {"text": "Everybody who loads a file also gives it to others.", "ref": 2},
+  "tracker": {"text": "It knows the addresses of the users who share this one file. It does not have the file.", "ref": 2},
+  "seed": {"text": "A user with the whole file is called a seed.", "ref": 2},
+  "ida": {"text": "Ida gets pieces from several computers at the same time.", "ref": 2},
+  "peer": {"text": "It has other pieces than Ida, so both can give something.", "ref": 2}
+ },
+ "doors": {"index": "links:web-sharing-napster", "near": "links:web-sharing-gnutella", "tracker": "links:web-sharing-bittorrent", "ben": "tech:mp3"},
+ "how": [
+  {"text": "Napster: Ann asks the central list who has the song.", "ref": 0, "on": ["ann", "ann>index", "index"]},
+  {"text": "The list names Ben, and the song comes straight from that computer.", "ref": 0, "on": ["index", "ben", "ben>ann", "ann"]},
+  {"text": "When the court stopped the list in 2001, the whole network stopped.", "ref": 0, "on": ["index"]},
+  {"text": "Gnutella: Eve asks a neighbor, and the neighbor asks its own neighbors.", "ref": 1, "on": ["eve", "eve>near", "near", "near>far", "far"]},
+  {"text": "One of them has the file and sends it. There is no center to close, but the many questions fill the lines.", "ref": 1, "on": ["far", "far>eve", "eve"]},
+  {"text": "BitTorrent: a tracker tells Ida who shares this file.", "ref": 2, "on": ["ida", "ida>tracker", "tracker"]},
+  {"text": "The file is cut into pieces. They come from many users at once, and Ida gives pieces to others.", "ref": 2, "on": ["seed", "seed>ida", "peer", "peer>ida", "seed>peer", "ida"]}
+ ],
+ "quirks": [
+  {"text": "BitTorrent often asks for the rarest piece first, so that no piece gets lost.", "ref": 2},
+  {"text": "Since 2005, BitTorrent can also work without a tracker: the users keep the list together.", "ref": 2}
+ ],
+ "see": ["how-dns", "net-crowd", "cloud-cdn"],
+ "tech": ["mp3", "cdn"],
+ "refs": [
+  {"title": "Napster", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Napster", "licence": "CC BY-SA 4.0", "read": "2026-12-29"},
+  {"title": "Gnutella", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Gnutella", "licence": "CC BY-SA 4.0", "read": "2026-12-29"},
+  {"title": "BitTorrent", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/BitTorrent", "licence": "CC BY-SA 4.0", "read": "2026-12-29"}
+ ]
+}

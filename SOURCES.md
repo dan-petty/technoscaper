@@ -94,7 +94,7 @@ These records quote single facts, each with a link to its source. No text or tab
 - Technologies: 998 references, in `data/tech/`.
 - Generations of a technology: 30 references, in `data/generations.json`.
 - How a technology spread: 5 more sources ([United Nations](https://unstats.un.org/sdgs/dataportal), [Google](https://www.google.com/intl/en/ipv6/statistics.html), [HTTP Archive](https://httparchive.org/reports/state-of-the-web), [Stack Overflow](https://survey.stackoverflow.co/), [Cloud Native Computing Foundation](https://www.cncf.io/blog/2020/11/17/cloud-native-survey-2020-containers-in-production-jump-300-from-our-first-survey/)), in `data/adoption.json`.
-- The life of a tech company: 11 references, in `data/life.json`. Famous acquisitions: 33 references, in `data/deals.json`. Who made the money: 48 references, in `data/money.json`. Who pays for open source: 25 references, in `data/funding.json`. Is this a scam: 30 references, in `data/scams.json`. How a standard is made: 37 references, in `data/standards.json`.
+- The life of a tech company: 11 references, in `data/life.json`. Famous acquisitions: 33 references, in `data/deals.json`. Who made the money: 48 references, in `data/money.json`. Who pays for open source: 25 references, in `data/funding.json`. Is this a scam: 30 references, in `data/scams.json`. The web and its files: 36 references, in `data/web.json`; the browser shares since 2009 are from StatCounter Global Stats, CC BY-SA 3.0. How a standard is made: 37 references, in `data/standards.json`.
 - Companies: 2243 references, in `data/companies/`.
 - Backbones over land: 228 references, in `data/backbones.json`. The lines join the cities that the operators name; no map picture is copied.
 - Network cables, wireless protocols, the radio spectrum, fixes against noise, raw materials, open source projects and displays: 363 references, in `data/signals/`.
@@ -108,7 +108,7 @@ These records quote single facts, each with a link to its source. No text or tab
 - Heat maps of the globe: 28 references, in `data/heat/`. Each number of the maps comes from a data set in the table.
 - Parts of the machines: 575 references, in `data/parts/`.
 - Plugs and radio signals of the machines: 25 references, in `data/connections.json`. The signal levels are calculated.
-- Reference diagrams: 635 references, in `data/diagrams/`.
+- Reference diagrams: 638 references, in `data/diagrams/`.
 - Diagrams at real companies: drawn for this project from the [end user architectures of the CNCF](https://endusers.cncf.io/architectures/), which the companies wrote ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The words are new, and each diagram shows only a part of its source. No picture is copied.
 - Diagrams on AWS: drawn for this project from the [AWS Reference Architecture Diagrams](https://docs.aws.amazon.com/reference-architecture-diagrams/) and the [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). They are changed: the words are new, and each diagram shows only a part of its source. The files `data/diagrams/aws-*.json` are under the same license. No picture and no AWS icon is copied.
 - Icons of the diagrams: 3D models made for this project. The Kubernetes parts stand on a seven-sided plate, as in the [Kubernetes icon set](https://github.com/kubernetes/community/tree/main/icons) (Apache-2.0 or CC BY 4.0). No drawing of that set is copied.
