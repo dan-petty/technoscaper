@@ -1,0 +1,786 @@
+{
+ "id": "standards",
+ "title": "How a standard is made",
+ "asOf": "2026-12-29",
+ "layers": [
+  {
+   "id": "states",
+   "name": "States decide"
+  },
+  {
+   "id": "table",
+   "name": "Experts at one table"
+  },
+  {
+   "id": "company",
+   "name": "Companies lead"
+  },
+  {
+   "id": "trouble",
+   "name": "Misused or ignored"
+  }
+ ],
+ "items": [
+  {
+   "id": "telegraph",
+   "layer": "states",
+   "since": 1865,
+   "name": "Telegraph treaty",
+   "what": "Each country had its own telegraph rules. At the border, each message had to stop and be translated into the next system. 20 states met in Paris.",
+   "after": "They agreed on Morse code, common prices and the right of everybody to use the telegraph. Their union still exists: it is the ITU, the oldest agency of the United Nations.",
+   "lesson": "Neighbors gain most when all of them agree at once.",
+   "ref": 0,
+   "more": 1,
+   "tech": "electric-telegraph",
+   "world": true
+  },
+  {
+   "id": "secam",
+   "layer": "states",
+   "since": 1967,
+   "name": "SECAM color TV",
+   "what": "France started color TV with a system of its own. The Soviet Union and East Germany chose it too, and West Germany took PAL.",
+   "after": "Films and TV sets had to handle several systems for decades. Many people see politics behind the choice of East Germany: a normal set there showed western programs only in black and white.",
+   "lesson": "A standard can also be a border.",
+   "ref": 2
+  },
+  {
+   "id": "gsm",
+   "layer": "states",
+   "since": 1987,
+   "name": "GSM",
+   "what": "People from 13 European countries signed a paper in Copenhagen: one digital mobile phone system for all. European rules made it a must.",
+   "after": "The first network started in Finland in 1991. In the end, it had more than 90% of the world market.",
+   "lesson": "Early agreement made a large market.",
+   "ref": 3,
+   "tech": "cellular-2g",
+   "world": true
+  },
+  {
+   "id": "tdscdma",
+   "layer": "states",
+   "since": 2009,
+   "name": "TD-SCDMA",
+   "what": "China built its own radio system for 3G, so that it would depend less on foreign patents. In 2009, China Mobile got the license to run it.",
+   "after": "It was part of the world standard, but hardly any other country used it.",
+   "lesson": "A country can go its own way, but then it pays for the way alone.",
+   "ref": 4,
+   "tech": "cellular-3g"
+  },
+  {
+   "id": "charger",
+   "layer": "states",
+   "since": 2022,
+   "name": "One charger",
+   "what": "In 2009, phone makers promised the European Union one common plug. Apple signed too, but kept its own plug and offered an adapter.",
+   "after": "A law of 2022 made USB-C a must for new phones from the end of 2024, and for laptops from 2026.",
+   "lesson": "When a promise is not enough, a law can follow.",
+   "ref": 5,
+   "world": true
+  },
+  {
+   "id": "hoses",
+   "layer": "table",
+   "since": 1904,
+   "name": "Fire hoses",
+   "what": "Baltimore burned for 30 hours. Fire engines came by train from other cities, but many of their hoses did not fit the hydrants.",
+   "after": "American cities used more than 600 sizes of hose couplings at that time. The fire gave a strong push to a common one.",
+   "lesson": "Many standards begin with a disaster.",
+   "ref": 6
+  },
+  {
+   "id": "iec",
+   "layer": "table",
+   "since": 1906,
+   "name": "IEC",
+   "what": "Engineers from many countries needed the same words and units for electricity. Lord Kelvin became the first president of their commission.",
+   "after": "The IEC helped to spread units such as the hertz, and a system of units that grew into the SI.",
+   "lesson": "First agree on the words.",
+   "ref": 7,
+   "world": true
+  },
+  {
+   "id": "a4",
+   "layer": "table",
+   "since": 1922,
+   "name": "A4 paper",
+   "what": "A German engineer, Walter Porstmann, tied paper to the metric system. Fold a sheet in half, and the form stays the same.",
+   "after": "It was a German standard first. It became a world standard in 1975. The United States and Canada still use other sizes.",
+   "lesson": "A simple idea can take 50 years.",
+   "ref": 8,
+   "world": true
+  },
+  {
+   "id": "iso",
+   "layer": "table",
+   "since": 1947,
+   "name": "ISO",
+   "what": "After the Second World War, the standards bodies of many countries founded a common one.",
+   "after": "It has published more than 26,000 standards, for nearly all areas of technology. Each country sends one body.",
+   "lesson": "Rules for making rules.",
+   "ref": 9,
+   "world": true
+  },
+  {
+   "id": "rfc",
+   "layer": "table",
+   "since": 1969,
+   "name": "Request for comments",
+   "what": "Steve Crocker wrote down the first notes about the ARPANET. They were unofficial, and he called them \"Request for Comments\".",
+   "after": "The rules of the internet still have this name, and everybody can read them for free.",
+   "lesson": "An open question can be stronger than an order.",
+   "ref": 10,
+   "more": 11,
+   "world": true
+  },
+  {
+   "id": "w3c",
+   "layer": "table",
+   "since": 1994,
+   "name": "W3C",
+   "what": "Tim Berners-Lee founded a consortium for the rules of the web. Companies, universities and offices of states are members.",
+   "after": "Members must give the patents that a web standard needs without a fee. So anybody can build a browser.",
+   "lesson": "Free to use is a decision, not luck.",
+   "ref": 12,
+   "more": 13,
+   "tech": "world-wide-web",
+   "world": true
+  },
+  {
+   "id": "threegpp",
+   "layer": "table",
+   "since": 1998,
+   "name": "3GPP",
+   "what": "Standards bodies of Europe, the United States, Japan, Korea, China and later India work on one set of rules for mobile networks.",
+   "after": "They wrote 3G, 4G and 5G. A phone from one side of the world works on the other side.",
+   "lesson": "Rivals can share one book of rules.",
+   "ref": 14,
+   "tech": "cellular-5g",
+   "world": true
+  },
+  {
+   "id": "whitworth",
+   "layer": "company",
+   "since": 1841,
+   "name": "Whitworth screws",
+   "what": "Each workshop made its own screws, so a nut of one did not fit the bolt of another. Joseph Whitworth measured, and proposed one form.",
+   "after": "It became the first national screw standard. The United States chose a form with another angle in 1864.",
+   "lesson": "The first one who writes it down often wins.",
+   "ref": 15,
+   "more": 16
+  },
+  {
+   "id": "container",
+   "layer": "company",
+   "since": 1965,
+   "name": "Container",
+   "what": "Each shipping company had boxes of its own size. Malcom McLean gave the patents for his corner lock away in 1963, so that all could use it.",
+   "after": "After long fights over size, the world standard came in 1968. Now one crane lifts the boxes of all.",
+   "lesson": "To give a patent away can bring more than to keep it.",
+   "ref": 17,
+   "world": true
+  },
+  {
+   "id": "vhs",
+   "layer": "company",
+   "since": 1976,
+   "name": "VHS and Betamax",
+   "what": "Sony and JVC sold two video systems with cassettes that did not fit each other. No committee chose: the buyers did.",
+   "after": "VHS could record for longer, and many makers built it. By 1987 it had 90% of the American market. People with Betamax had to buy again.",
+   "lesson": "When the market decides, the losers pay.",
+   "ref": 18,
+   "tech": "vhs"
+  },
+  {
+   "id": "whatwg",
+   "layer": "company",
+   "since": 2004,
+   "name": "WHATWG",
+   "what": "Apple, Mozilla and Opera make browsers. They started a group of their own for the language of the web, beside the W3C.",
+   "after": "From 2012, there were two texts for one language. Since 2019, the one of the browser makers is the only one.",
+   "lesson": "The one who builds it has the last word.",
+   "ref": 19,
+   "tech": "web-browser"
+  },
+  {
+   "id": "plug",
+   "layer": "trouble",
+   "since": 1986,
+   "name": "World plug",
+   "what": "The IEC published one plug that all countries could use.",
+   "after": "Only South Africa has made it a must so far. Brazil built a plug that is similar but not the same. The European Union looked at it in 2017 and said no: the change would cost too much.",
+   "lesson": "A standard that comes too late stays paper.",
+   "ref": 20
+  },
+  {
+   "id": "wapi",
+   "layer": "trouble",
+   "since": 2003,
+   "name": "WAPI",
+   "what": "China wanted its own lock for Wi-Fi in all devices. Foreign makers could learn how it works only through one of 11 Chinese companies.",
+   "after": "After a protest from the United States, China put the plan on hold. The ISO voted against it in 2006.",
+   "lesson": "A secret rule is not a standard.",
+   "ref": 21,
+   "tech": "wifi"
+  },
+  {
+   "id": "rambus",
+   "layer": "trouble",
+   "since": 2002,
+   "name": "Rambus",
+   "what": "Memory makers wrote a common standard. Rambus sat with them, and later asked for money for patents that the standard needed. An American agency sued.",
+   "after": "The agency saw deception, but the courts did not follow it, and Rambus won in 2008. The European Commission used the word \"patent ambush\".",
+   "lesson": "Good rules ask at the start: who has a patent on this?",
+   "ref": 22,
+   "tech": "dram"
+  },
+  {
+   "id": "dualec",
+   "layer": "trouble",
+   "since": 2006,
+   "name": "A weak standard",
+   "what": "The American institute NIST published four ways to make random numbers for encryption. Experts warned that one of them could have a hidden back door.",
+   "after": "In 2013, the New York Times wrote that the secret service NSA had put it there. NIST took it out in 2014. It had been a standard for seven years.",
+   "lesson": "Open review works only if somebody listens.",
+   "ref": 23,
+   "tech": "public-key-cryptography"
+  },
+  {
+   "id": "ooxml",
+   "layer": "trouble",
+   "since": 2008,
+   "name": "Office Open XML",
+   "what": "Microsoft brought its file format to the ISO on a fast track: about 6,000 pages. The first vote failed.",
+   "after": "It passed in 2008, and four countries appealed. In Sweden, an employee of Microsoft had offered partners \"marketing contributions\" for a yes. The company said that this was against its rules, and took it back.",
+   "lesson": "A vote is only as good as the people who may vote.",
+   "ref": 24
+  }
+ ],
+ "paths": {
+  "what": "Each body has its own way from an idea to a standard. The big questions are the same: who may speak, who decides, and who may read the result?",
+  "rows": [
+   {
+    "id": "ietf",
+    "name": "Internet (IETF)",
+    "who": "Anybody. You join as a person, not for a company or a country.",
+    "decides": "There is no vote. The group looks for rough consensus: every objection must get an answer, but not everybody must agree.",
+    "price": "Free to read.",
+    "refs": [
+     25,
+     26
+    ],
+    "steps": [
+     {
+      "name": "Draft",
+      "text": "Anybody can send one."
+     },
+     {
+      "name": "Working group",
+      "text": "People discuss it by e-mail and in meetings."
+     },
+     {
+      "name": "Last call",
+      "text": "Everybody may object.",
+      "vote": true
+     },
+     {
+      "name": "RFC",
+      "text": "It has a number now, and it is a proposed standard."
+     },
+     {
+      "name": "Standard",
+      "text": "Independent programs work together, and it is in wide use.",
+      "end": true
+     }
+    ]
+   },
+   {
+    "id": "web",
+    "name": "Web (W3C)",
+    "who": "Members, which are mostly companies and universities, and invited experts. The public can comment.",
+    "decides": "Consensus in the group, and then a review by all members.",
+    "price": "Free to read, and free of patent fees.",
+    "refs": [
+     13
+    ],
+    "steps": [
+     {
+      "name": "Working draft",
+      "text": "It is public from the start."
+     },
+     {
+      "name": "Candidate",
+      "text": "Now browser makers try to build it."
+     },
+     {
+      "name": "Review",
+      "text": "All members look at it.",
+      "vote": true
+     },
+     {
+      "name": "Recommendation",
+      "text": "The web can use it.",
+      "end": true
+     }
+    ]
+   },
+   {
+    "id": "ieee",
+    "name": "Ethernet, Wi-Fi (IEEE)",
+    "who": "Anybody may come to the meetings of a working group. To vote at the end, you must be a member or pay a fee.",
+    "decides": "At least 75% of the voters must answer, and 75% of the answers must be yes.",
+    "refs": [
+     27
+    ],
+    "steps": [
+     {
+      "name": "Project",
+      "text": "A board must allow the work."
+     },
+     {
+      "name": "Working group",
+      "text": "The meetings are open."
+     },
+     {
+      "name": "Draft",
+      "text": "The group writes the text."
+     },
+     {
+      "name": "Ballot",
+      "text": "75% must say yes. If not, back to the draft.",
+      "vote": true
+     },
+     {
+      "name": "Board",
+      "text": "It checks that all rules were kept."
+     },
+     {
+      "name": "Standard",
+      "text": "It is published.",
+      "end": true
+     }
+    ]
+   },
+   {
+    "id": "iso",
+    "name": "Countries (ISO)",
+    "who": "One body for each country, for example the BSI for the United Kingdom. It sends the experts.",
+    "decides": "Two thirds of the active countries must say yes, and not more than a quarter of all votes may be no.",
+    "price": "You buy the text.",
+    "refs": [
+     9
+    ],
+    "steps": [
+     {
+      "name": "Proposal",
+      "text": "A country asks for a standard."
+     },
+     {
+      "name": "Preparation",
+      "text": "Experts write a draft."
+     },
+     {
+      "name": "Committee",
+      "text": "The countries of the committee comment."
+     },
+     {
+      "name": "Enquiry",
+      "text": "All countries vote and comment for five months.",
+      "vote": true
+     },
+     {
+      "name": "Approval",
+      "text": "A last vote of two months: yes or no.",
+      "vote": true
+     },
+     {
+      "name": "Standard",
+      "text": "It is published.",
+      "end": true
+     }
+    ]
+   }
+  ]
+ },
+ "places": {
+  "what": "In some countries the state writes the rules, and in others companies do. The color marks places where a rule can be a must by itself or through a law.",
+  "warn": "The map shows eight examples. Nearly every country has a standards body.",
+  "items": [
+   {
+    "id": "world",
+    "name": "World: ISO, IEC, ITU",
+    "city": "Geneva",
+    "lat": 46.2,
+    "lon": 6.15,
+    "tile": [
+     -4,
+     73
+    ],
+    "since": 1865,
+    "what": "Three world bodies have their home in and near Geneva. Countries are the members of all three. They publish the rules, but no country has to use them.",
+    "ref": 0,
+    "more": 9
+   },
+   {
+    "id": "usa",
+    "name": "United States: ANSI",
+    "city": "Washington",
+    "lat": 38.9,
+    "lon": -77.04,
+    "tile": [
+     -117,
+     49
+    ],
+    "since": 1918,
+    "what": "The state does not write the rules. ANSI is a private organization without profit. It checks and accepts the work of many other groups. The rules are voluntary, until a law or a contract names them.",
+    "ref": 28
+   },
+   {
+    "id": "europe",
+    "name": "Europe: ETSI",
+    "city": "Sophia Antipolis",
+    "lat": 43.62,
+    "lon": 7.05,
+    "tile": [
+     -34,
+     34
+    ],
+    "since": 1988,
+    "must": true,
+    "what": "Three bodies write rules for all of Europe, and ETSI does it for networks. It has more than 900 members from 65 countries. The European Union asks them for rules that support its laws.",
+    "ref": 29,
+    "more": 5
+   },
+   {
+    "id": "russia",
+    "name": "Russia: GOST",
+    "city": "Moscow",
+    "lat": 55.75,
+    "lon": 37.6,
+    "tile": [
+     84,
+     64
+    ],
+    "since": 1925,
+    "must": true,
+    "what": "In the Soviet Union, an agency of the state wrote the rules, down to recipes for food. Today, several countries of the region keep them together. Rules about safety can be a must, and others are advice.",
+    "ref": 30
+   },
+   {
+    "id": "china",
+    "name": "China: GB",
+    "city": "Beijing",
+    "lat": 39.9,
+    "lon": 116.4,
+    "tile": [
+     150,
+     52
+    ],
+    "since": 2001,
+    "must": true,
+    "what": "A state office leads the work. The letters GB mark a rule that is a must, and GB/T one that is only advice. Products under a must-rule need a test and the mark CCC before anybody may sell them.",
+    "ref": 31,
+    "more": 32
+   },
+   {
+    "id": "japan",
+    "name": "Japan: JIS",
+    "city": "Tokyo",
+    "lat": 35.68,
+    "lon": 139.7,
+    "tile": [
+     166,
+     22
+    ],
+    "since": 1949,
+    "what": "First, companies made their own rules, and the state had some for what it bought. A law of 1949 is the base of today's system. Committees from the whole country write the rules, and a mark on the product shows that it keeps them.",
+    "ref": 33
+   },
+   {
+    "id": "india",
+    "name": "India: BIS",
+    "city": "New Delhi",
+    "lat": 28.6,
+    "lon": 77.2,
+    "tile": [
+     76,
+     1
+    ],
+    "since": 1947,
+    "must": true,
+    "what": "It began in the year of independence. Since 2020, the government has made many more rules a must. It says that this keeps bad goods out. Critics say that it also keeps foreign goods out.",
+    "ref": 34
+   },
+   {
+    "id": "africa",
+    "name": "Africa: ARSO",
+    "city": "Nairobi",
+    "lat": -1.29,
+    "lon": 36.82,
+    "tile": [
+     68,
+     -24
+    ],
+    "since": 1977,
+    "what": "21 governments founded a common body in Accra, Ghana. It has more than 40 member countries now, and its office is in Nairobi. Its aim is trade: goods should cross a border without a second test.",
+    "ref": 35,
+    "more": 36
+   }
+  ]
+ },
+ "refs": [
+  {
+   "title": "International Telecommunication Union",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/International_Telecommunication_Union",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Overview of ITU's History",
+   "publisher": "International Telecommunication Union",
+   "url": "https://www.itu.int/en/history/Pages/ITUsHistory.aspx",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "SECAM",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/SECAM",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "GSM",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/GSM",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "UMTS",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/UMTS",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Common external power supply",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Common_external_power_supply",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Great Baltimore Fire",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Great_Baltimore_Fire",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "International Electrotechnical Commission",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/International_Electrotechnical_Commission",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "ISO 216",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/ISO_216",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "International Organization for Standardization",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/International_Organization_for_Standardization",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Request for Comments",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Request_for_Comments",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "RFC 1: Host Software",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc1",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "World Wide Web Consortium",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/World_Wide_Web_Consortium",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "W3C Process Document",
+   "publisher": "World Wide Web Consortium",
+   "url": "https://www.w3.org/policies/process/",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "3GPP",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/3GPP",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "British Standard Whitworth",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/British_Standard_Whitworth",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Screw thread",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Screw_thread",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Containerization",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Containerization",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Videotape format war",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Videotape_format_war",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "WHATWG",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/WHATWG",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "IEC 60906-1",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/IEC_60906-1",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "WLAN Authentication and Privacy Infrastructure",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/WLAN_Authentication_and_Privacy_Infrastructure",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Rambus",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Rambus",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Dual EC DRBG",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dual_EC_DRBG",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Standardization of Office Open XML",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Standardization_of_Office_Open_XML",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "RFC 2026: The Internet Standards Process",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc2026",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "RFC 7282: On Consensus and Humming in the IETF",
+   "publisher": "RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc7282",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "IEEE Standards Association",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/IEEE_Standards_Association",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "American National Standards Institute",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/American_National_Standards_Institute",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "European Telecommunications Standards Institute",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/European_Telecommunications_Standards_Institute",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "GOST",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/GOST",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "National Standardization Administration",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/National_Standardization_Administration",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Guobiao standards",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Guobiao_standards",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Japanese Industrial Standards",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Japanese_Industrial_Standards",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Bureau of Indian Standards",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bureau_of_Indian_Standards",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "African Organisation for Standardisation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/African_Organisation_for_Standardisation",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Contact ARSO",
+   "publisher": "African Organisation for Standardisation",
+   "url": "https://library.arso-oran.org/contact",
+   "read": "2026-12-29"
+  }
+ ]
+}
