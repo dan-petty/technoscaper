@@ -1289,6 +1289,655 @@
     55,
     56
    ]
+  },
+  {
+   "id": "arduino",
+   "name": "Arduino",
+   "group": "computing",
+   "generation": 5,
+   "from": 2005,
+   "to": null,
+   "family": "control",
+   "medium": "none",
+   "what": "A small, cheap board that lets beginners connect a program to lights, motors and sensors.",
+   "how": "You write a short program on a computer and send it to the board through USB. From then on the board runs only that program, again and again. Rows of sockets lead to the pins of the chip: some switch a voltage on or off, others measure one. The plans of the board are open, so everyone may build it.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Working memory, Uno R3",
+      "value": 2,
+      "unit": "kB"
+     },
+     {
+      "name": "Clock, up to",
+      "value": 16,
+      "unit": "MHz"
+     },
+     {
+      "name": "Pins that switch or sense",
+      "value": 14,
+      "unit": "pins"
+     },
+     {
+      "name": "Inputs that measure",
+      "value": 6,
+      "unit": "inputs"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "It has the name of a bar in Ivrea, Italy, where its cofounder Massimo Banzi used to go. The bar has the name of a king of the year 1002.",
+     "ref": 57
+    },
+    {
+     "text": "The price had to be that of a dinner in a pizza place: 30 dollars. Other boards were often green, so this one became blue, with a small map of Italy on the back.",
+     "ref": 57
+    },
+    {
+     "text": "A student, Hernando Barragán, came first. His board and software, Wiring, began as his thesis in 2003, at the same school.",
+     "ref": 59
+    }
+   ],
+   "links": {
+    "earlier": [
+     "microprocessor"
+    ],
+    "later": [],
+    "instead": [
+     "raspberry-pi"
+    ],
+    "madeOf": [
+     "microprocessor",
+     "usb"
+    ],
+    "usedBy": [
+     "internet-of-things"
+    ]
+   },
+   "places": [
+    {
+     "name": "Ivrea, Italy",
+     "lat": 45.47,
+     "lon": 7.88,
+     "why": "The first boards were made for the students of a design school here.",
+     "year": 2005
+    }
+   ],
+   "look": "A blue board with a silver USB socket, a black power socket and one long chip. Two wires go from its sockets to a large lamp that is on.",
+   "refs": [
+    57,
+    58,
+    59
+   ]
+  },
+  {
+   "id": "raspberry-pi",
+   "name": "Raspberry Pi",
+   "group": "computing",
+   "generation": 6,
+   "from": 2012,
+   "to": null,
+   "family": "computer",
+   "medium": "none",
+   "what": "A full computer on a board the size of a credit card, first made to get children to program.",
+   "how": "One chip holds the processor and the graphics, and the memory sits beside it. A small memory card takes the place of the disk. You add a screen, a keyboard and power. It runs a full operating system, and 40 pins at the edge connect it to lamps, motors and sensors.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Price of the first one, 2012",
+      "value": 35,
+      "unit": "US dollars"
+     },
+     {
+      "name": "Clock of the Raspberry Pi 5, four cores",
+      "value": 2.4,
+      "unit": "GHz"
+     },
+     {
+      "name": "Memory of the Raspberry Pi 5, up to",
+      "value": 16,
+      "unit": "GB"
+     },
+     {
+      "name": "Sold until early 2026, more than, says the company",
+      "value": 75,
+      "unit": "million"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "It went on sale on a leap day, February 29, 2012. So many people wanted one that the websites of both shops broke down.",
+     "ref": 60
+    },
+    {
+     "text": "Two of them went to the International Space Station in 2015, in metal cases with sensors. Newer ones have replaced them. Teams on Earth do experiments with them.",
+     "ref": 63
+    },
+    {
+     "text": "In 2025 the company shipped more of its small control chips than of its computers, for the first time: 8.4 million.",
+     "ref": 62
+    }
+   ],
+   "links": {
+    "earlier": [
+     "home-computer"
+    ],
+    "later": [],
+    "instead": [
+     "arduino"
+    ],
+    "madeOf": [
+     "risc-processor",
+     "dram",
+     "usb",
+     "ethernet"
+    ],
+    "usedBy": [
+     "internet-of-things",
+     "edge-computing"
+    ]
+   },
+   "places": [
+    {
+     "name": "Cambridge, England",
+     "lat": 52.21,
+     "lon": 0.12,
+     "why": "Eben Upton and others wanted more students for computer science at the university here.",
+     "year": 2012
+    }
+   ],
+   "look": "A green board with a double row of pins, a silver processor and three tall sockets at one end. A flat cable goes up to a small camera.",
+   "refs": [
+    60,
+    61,
+    62,
+    63
+   ]
+  },
+  {
+   "id": "3d-printing",
+   "name": "3D printing",
+   "group": "computing",
+   "generation": 4,
+   "from": 1983,
+   "to": null,
+   "family": "control",
+   "medium": "none",
+   "what": "A machine that makes an object from a computer drawing, one thin layer on top of the other.",
+   "how": "A program cuts the drawing into thin flat slices. The common printers melt a plastic thread and draw each slice with it, and then go up a little for the next one. The first process was different: a beam of ultraviolet light makes a liquid hard, layer after layer. The first printer for sale, of 1987, worked like that.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Printed parts of the RepRap \"Darwin\", without screws",
+      "value": 48,
+      "unit": "percent"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "A printer can make parts of a printer. On May 29, 2008, the RepRap \"Darwin\" had made a copy of all its printed parts, and the copy made its first part some hours later.",
+     "ref": 66
+    },
+    {
+     "text": "The first part printed in space was a part for the printer itself: a plate for its print head, on November 24, 2014.",
+     "ref": 65
+    },
+    {
+     "text": "It is also used for things that fit only one person, such as hearing aids and braces for teeth.",
+     "ref": 64
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [
+     "cnc-machine",
+     "industrial-robot"
+    ],
+    "madeOf": [
+     "laser",
+     "microprocessor"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Bath, England",
+     "lat": 51.38,
+     "lon": -2.33,
+     "why": "The RepRap project for a printer that copies itself began at the university here in 2005.",
+     "year": 2005
+    }
+   ],
+   "look": "A frame with a print head on a bar. Below the hot tip grows a vase, half done, and you see its layers. A roll of plastic thread hangs on top.",
+   "refs": [
+    64,
+    65,
+    66,
+    67
+   ]
+  },
+  {
+   "id": "wifi-pineapple",
+   "name": "Wi-Fi Pineapple",
+   "group": "computing",
+   "generation": 6,
+   "from": 2008,
+   "to": null,
+   "family": "security",
+   "medium": "none",
+   "what": "A small radio box for security tests. It shows how easily phones and laptops trust a Wi-Fi name.",
+   "how": "A phone joins a network by itself if it knows the name from before. It cannot see who is behind the name. The box uses that: it offers a known name, and the traffic of the device then goes through the box. Testers use it with permission, to find weak spots. Without permission this is an attack, and it has the name \"evil twin\".",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "It helps less than before. Most websites now encrypt their traffic, so the US consumer agency calls public Wi-Fi usually safe. Look for the lock or \"https\" in the address bar.",
+     "ref": 70
+    },
+    {
+     "text": "The Dutch military intelligence service stopped a Russian team beside a chemical weapons watchdog in The Hague in 2018. It says that one of them had such a box in his backpack.",
+     "ref": 71
+    },
+    {
+     "text": "With its antennas, some people say, it looks more like a spider than like a pineapple.",
+     "ref": 69
+    }
+   ],
+   "links": {
+    "earlier": [
+     "wifi"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "wifi",
+     "microprocessor"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "The Hague, Netherlands",
+     "lat": 52.08,
+     "lon": 4.31,
+     "why": "A team was stopped here in April 2018 with equipment to break into a Wi-Fi network, says the Dutch service.",
+     "year": 2018
+    }
+   ],
+   "look": "A flat black box with four antennas. The phone in front has the choice between the real access point at the back and the box, and its line goes to the box.",
+   "refs": [
+    68,
+    69,
+    70,
+    71
+   ]
+  },
+  {
+   "id": "usb-rubber-ducky",
+   "name": "USB Rubber Ducky",
+   "group": "computing",
+   "generation": 6,
+   "from": 2010,
+   "to": null,
+   "family": "security",
+   "medium": "none",
+   "what": "It looks like a USB drive, but it tells the computer that it is a keyboard, and types by itself.",
+   "how": "A computer trusts a keyboard at once, because a person sits behind it. This stick uses that trust: when it is plugged in, it sends stored keystrokes, much faster than a person types. Security testers use it with permission. The defense is simple: do not plug in a stick that you found or did not order, and lock the screen when you leave.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "USB drives left on a campus for a study",
+      "value": 297,
+      "unit": "drives"
+     },
+     {
+      "name": "Of these, plugged in at least",
+      "value": 45,
+      "unit": "percent"
+     },
+     {
+      "name": "Time until the first one was plugged in, less than",
+      "value": 6,
+      "unit": "minutes"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "It began as a help for boring work. Its maker, Darren Kitchen, used it at his IT job to repair printers and network drives, says his company.",
+     "ref": 72
+    },
+    {
+     "text": "Researchers left 297 USB drives on a university campus. People plugged in 45 to 98 percent of them. The look of the drive made no difference.",
+     "ref": 73
+    },
+    {
+     "text": "In 2014 researchers showed that a normal USB drive can do the same trick after a change of the program in its control chip.",
+     "ref": 74
+    },
+    {
+     "text": "The FBI warned in 2020 of sticks that came by mail, with a letter and a fake gift card.",
+     "ref": 75
+    }
+   ],
+   "links": {
+    "earlier": [
+     "usb"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "usb",
+     "microprocessor"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Urbana-Champaign, Illinois",
+     "lat": 40.11,
+     "lon": -88.23,
+     "why": "For a study of 2016, researchers left 297 USB drives on the campus here to see who plugs them in.",
+     "year": 2016
+    }
+   ],
+   "look": "An open USB stick with a chip inside. Keys of a keyboard fly from it, in a curve, to a screen where lines of text appear.",
+   "refs": [
+    72,
+    73,
+    74,
+    75
+   ]
+  },
+  {
+   "id": "magnetic-card-cloner",
+   "name": "Magnetic card cloner",
+   "group": "computing",
+   "generation": 3,
+   "from": 1969,
+   "to": null,
+   "family": "security",
+   "medium": "none",
+   "what": "A reader and a writer for the dark stripe on a card. It shows why banks moved to the chip.",
+   "how": "The stripe is a piece of magnetic tape with three tracks. It says the same thing each time, so a machine that reads it can also write it to another card, and a shop cannot see the difference. A chip is better: it calculates a new answer for each payment, so an old answer is worth nothing. The same machines have honest uses too, such as writing loyalty cards.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Tracks on the stripe",
+      "value": 3,
+      "unit": "tracks"
+     },
+     {
+      "name": "Bits on tracks 1 and 3",
+      "value": 210,
+      "unit": "per inch"
+     },
+     {
+      "name": "Bits on track 2",
+      "value": 75,
+      "unit": "per inch"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "An iron solved the first problem. Forrest Parry of IBM could not fix the tape to a plastic card, and his wife melted it on with her iron.",
+     "ref": 76
+    },
+    {
+     "text": "Thieves hide a second reader on a gas pump or cash machine. The US consumer agency says: look at the seal, and try to wiggle the reader before you use it.",
+     "ref": 78
+    },
+    {
+     "text": "The chip did not stop the copies at once. For years, machines took both, so a copy with only a stripe still worked.",
+     "ref": 79
+    },
+    {
+     "text": "Mastercard wants no stripe on any of its cards by 2033.",
+     "ref": 80
+    }
+   ],
+   "links": {
+    "earlier": [
+     "magnetic-tape-reel"
+    ],
+    "later": [],
+    "instead": [
+     "nfc"
+    ],
+    "madeOf": [],
+    "usedBy": [
+     "atm-cash-machine"
+    ]
+   },
+   "places": [
+    {
+     "name": "Chicago, Illinois",
+     "lat": 41.98,
+     "lon": -87.9,
+     "why": "In 1970 travelers could buy tickets with a stripe card at a machine in the airport.",
+     "year": 1970
+    }
+   ],
+   "look": "A box with a slot. A card with a dark stripe slides through it, and three rows of bits go over to a second, blank card.",
+   "refs": [
+    76,
+    77,
+    78,
+    79,
+    80
+   ]
+  },
+  {
+   "id": "cnc-machine",
+   "name": "CNC machine",
+   "group": "computing",
+   "generation": 2,
+   "from": 1952,
+   "to": null,
+   "family": "control",
+   "medium": "none",
+   "what": "A machine tool that a program controls. It cuts a part out of a solid block, the same way each time.",
+   "how": "A program is a long list of positions. Motors move the table and the turning cutter from one position to the next, and the cutter takes away what is not needed. That is the opposite of a 3D printer, which adds material, but both can read the same language, G-code. Today a computer makes the list from a drawing.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Points on the outline that Parsons got",
+      "value": 17,
+      "unit": "points"
+     },
+     {
+      "name": "Points that he wanted from the punched-card machines",
+      "value": 200,
+      "unit": "points"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "It began with helicopter blades. John Parsons got only 17 points for a curve and had to draw the rest by hand. So he let punched-card machines calculate 200 points.",
+     "ref": 81
+    },
+    {
+     "text": "MIT built the first one and left Parsons out. He said later that he \"never dreamed\" that MIT would take over his project.",
+     "ref": 81
+    },
+    {
+     "text": "To show the press what the machine could do, the team gave each reporter an ashtray cut from aluminum, in 1959.",
+     "ref": 81
+    },
+    {
+     "text": "Many of these machines do not know what is around them. They follow the program, even into the clamp that holds the part.",
+     "ref": 82
+    }
+   ],
+   "links": {
+    "earlier": [
+     "punched-card"
+    ],
+    "later": [],
+    "instead": [
+     "3d-printing",
+     "industrial-robot"
+    ],
+    "madeOf": [
+     "microprocessor"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Cambridge, Massachusetts",
+     "lat": 42.36,
+     "lon": -71.09,
+     "why": "MIT showed its controlled milling machine to the public here.",
+     "year": 1952
+    },
+    {
+     "name": "Traverse City, Michigan",
+     "lat": 44.76,
+     "lon": -85.62,
+     "why": "The Parsons company made helicopter blades here. John Parsons had the idea in the years before 1952.",
+     "year": 1952
+    }
+   ],
+   "look": "A heavy frame holds a cutter over a table. The cutter follows a path in a block of metal, chips lie around it, and a control panel stands beside it.",
+   "refs": [
+    81,
+    82,
+    83
+   ]
+  },
+  {
+   "id": "humanoid-robot",
+   "name": "Humanoid robot",
+   "group": "computing",
+   "generation": 4,
+   "from": 1973,
+   "to": null,
+   "family": "operations",
+   "medium": "none",
+   "what": "A robot with two arms and two legs, made for places that were built for people.",
+   "how": "Doors, stairs and shelves fit a human body, so a robot of that shape can use them without a change. The hard part is balance: with each step the robot almost falls, and its motors must catch it many times in a second. Cameras and sensors tell it where it is. Newer ones learn movements from examples.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Height of ASIMO, 2000",
+      "value": 120,
+      "unit": "cm"
+     },
+     {
+      "name": "Weight of ASIMO",
+      "value": 43,
+      "unit": "kg"
+     },
+     {
+      "name": "Joints that move, ASIMO",
+      "value": 26,
+      "unit": "joints"
+     },
+     {
+      "name": "Top speed of ASIMO, 2000",
+      "value": 1.6,
+      "unit": "km/h"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "ASIMO was 120 cm high for a reason: at that height it reached light switches, door handles and tables.",
+     "ref": 85
+    },
+    {
+     "text": "All ASIMO robots together walked 7,907 km in more than 20 years of shows, says Honda.",
+     "ref": 86
+    },
+    {
+     "text": "The team of WABOT-1 compared its mind with that of a child of one and a half years. It could walk, grip things and speak some Japanese.",
+     "ref": 84
+    },
+    {
+     "text": "Some have a job now. By 2025, one type had moved more than 100,000 boxes in a warehouse in Georgia, says its maker.",
+     "ref": 87
+    },
+    {
+     "text": "Another type put more than 90,000 metal parts in place in a car plant, in shifts of ten hours. This number, too, comes from the maker.",
+     "ref": 88
+    }
+   ],
+   "links": {
+    "earlier": [
+     "industrial-robot"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "image-sensor",
+     "lithium-ion-battery",
+     "neural-network"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Tokyo, Japan",
+     "lat": 35.71,
+     "lon": 139.72,
+     "why": "WABOT-1, the first one of full size, was built at Waseda University.",
+     "year": 1973
+    },
+    {
+     "name": "Flowery Branch, Georgia",
+     "lat": 34.18,
+     "lon": -83.93,
+     "why": "Robots moved more than 100,000 boxes in a warehouse here by 2025, says their maker.",
+     "year": 2025
+    },
+    {
+     "name": "Spartanburg, South Carolina",
+     "lat": 34.95,
+     "lon": -81.93,
+     "why": "Robots put metal parts in place in a car plant here until 2025.",
+     "year": 2025
+    }
+   ],
+   "look": "A robot of human shape takes a step and carries a box. Behind it stands a shelf with more boxes. Its joints and its face are lit.",
+   "refs": [
+    84,
+    85,
+    86,
+    87,
+    88
+   ]
   }
  ],
  "external": [
@@ -1729,6 +2378,230 @@
    "url": "https://en.wikipedia.org/wiki/ARM_architecture_family",
    "year": null,
    "supports": "First chips tested on April 26, 1985; more than 230 billion chips by 2024; Acorn"
+  },
+  {
+   "title": "The Making of Arduino",
+   "publisher": "IEEE Spectrum",
+   "url": "https://spectrum.ieee.org/the-making-of-arduino",
+   "year": 2011,
+   "supports": "Released in 2005 for the students of the design institute in Ivrea; the bar; price goal of 30 dollars; 300 blank boards; blue board with a map of Italy"
+  },
+  {
+   "title": "Arduino UNO R3, product reference manual",
+   "publisher": "Arduino",
+   "url": "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+   "year": 2026,
+   "supports": "ATmega328P, up to 16 MHz, 32 kB flash, 2 kB SRAM; 14 digital pins and 6 analog inputs"
+  },
+  {
+   "title": "The Untold History of Arduino",
+   "publisher": "Hernando Barragán",
+   "url": "https://arduinohistory.github.io/",
+   "year": 2016,
+   "supports": "Wiring, started in 2003 as a master thesis in Ivrea, with Massimo Banzi as a supervisor"
+  },
+  {
+   "title": "Raspberry Pi",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Raspberry_Pi",
+   "year": null,
+   "supports": "Model B on February 29, 2012, for 35 dollars; two shop sites crashed; the origin of the name; BBC Micro"
+  },
+  {
+   "title": "Raspberry Pi 5, product brief",
+   "publisher": "Raspberry Pi",
+   "url": "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf",
+   "year": 2026,
+   "supports": "Four Arm cores at 2.4 GHz, 1 to 16 GB of memory, list prices"
+  },
+  {
+   "title": "Final results 2025",
+   "publisher": "Raspberry Pi Holdings",
+   "url": "https://investors.raspberrypi.com/reports/11/document",
+   "year": 2026,
+   "supports": "Over 75 million units sold to date; 8.4 million microcontrollers in 2025, for the first time more than boards and modules"
+  },
+  {
+   "title": "The Astro Pi computers",
+   "publisher": "Astro Pi",
+   "url": "https://astro-pi.org/about/the-computers",
+   "year": null,
+   "supports": "Raspberry Pi computers with sensors and a camera, sent to the space station in 2015"
+  },
+  {
+   "title": "Stereolithography, a historic mechanical engineering landmark",
+   "publisher": "ASME",
+   "url": "https://www.asme.org/wwwasmeorg/media/resourcefiles/aboutasme/who%20we%20are/engineering%20history/landmarks/261-stereolithography.pdf",
+   "year": 2016,
+   "supports": "Chuck Hull, 1983; the SLA-1 of 1987, the first 3D printer made for sale; hearing aids and dental aligners"
+  },
+  {
+   "title": "3-D Printer Creates First Object in Space on International Space Station",
+   "publisher": "NASA",
+   "url": "https://www.nasa.gov/missions/station/open-for-business-3-d-printer-creates-first-object-in-space-on-international-space-station/",
+   "year": 2014,
+   "supports": "November 24, 2014: a faceplate for the printer itself; plastic filament, one layer at a time"
+  },
+  {
+   "title": "RepRap",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/RepRap",
+   "year": null,
+   "supports": "Started in 2005 at the University of Bath; on May 29, 2008, Darwin made all of its own printed parts, 48 percent of the parts without fasteners"
+  },
+  {
+   "title": "3D printing",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/3D_printing",
+   "year": null,
+   "supports": "Printing with a plastic filament: developed in 1988 by Scott Crump, the most common process as of 2020"
+  },
+  {
+   "title": "About the WiFi Pineapple NANO and TETRA",
+   "publisher": "Hak5",
+   "url": "https://docs.hak5.org/wifi-pineapple-6th-gen-nano-tetra/getting-started/about-the-wifi-pineapple-nano-tetra/",
+   "year": null,
+   "supports": "In development since 2008; devices join known networks by themselves; responsible audits"
+  },
+  {
+   "title": "What is a Wi-Fi Pineapple?",
+   "publisher": "TechTarget",
+   "url": "https://www.techtarget.com/news/Wi-Fi-Pineapple/838100/",
+   "year": 2022,
+   "supports": "Penetration tests; evil twin; looks more like a spider; HTTPS and VPN as protection"
+  },
+  {
+   "title": "Are Public Wi-Fi Networks Safe? What You Need To Know",
+   "publisher": "US Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know",
+   "year": null,
+   "supports": "Most websites use encryption today, so public Wi-Fi is usually safe"
+  },
+  {
+   "title": "Remarks of the Dutch military intelligence service on the operation in The Hague",
+   "publisher": "US Department of Justice",
+   "url": "https://www.justice.gov/opa/page/file/1098576/download",
+   "year": 2018,
+   "supports": "April 13, 2018: a team beside the OPCW; a Wi-Fi Pineapple in a backpack"
+  },
+  {
+   "title": "USB Rubber Ducky, payload library",
+   "publisher": "Hak5",
+   "url": "https://github.com/hak5/usbrubberducky-payloads",
+   "year": null,
+   "supports": "Introduced in 2010; made by Darren Kitchen for boring tasks at his IT job; a keyboard is trusted"
+  },
+  {
+   "title": "Users Really Do Plug in USB Drives They Find",
+   "publisher": "IEEE Symposium on Security and Privacy",
+   "url": "https://zakird.com/papers/usb.pdf",
+   "year": 2016,
+   "supports": "297 drives on a campus, 45 to 98 percent connected, the first one in less than six minutes"
+  },
+  {
+   "title": "USB peripherals can turn against their users",
+   "publisher": "SRLabs",
+   "url": "https://srlabs.de/blog-post/usb-peripherals-turn",
+   "year": 2014,
+   "supports": "The controller chip of a normal USB drive can be changed so that it acts as a keyboard"
+  },
+  {
+   "title": "BadUSB",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/BadUSB",
+   "year": null,
+   "supports": "FBI warning of March 2020: USB drives in the mail with a fake gift card"
+  },
+  {
+   "title": "The magnetic stripe",
+   "publisher": "IBM",
+   "url": "https://www.ibm.com/history/magnetic-stripe",
+   "year": null,
+   "supports": "Forrest Parry and the iron; US standard of 1969; Chicago, 1970; stripes carry static data"
+  },
+  {
+   "title": "Digital card",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Digital_card",
+   "year": null,
+   "supports": "Three tracks; 210 bits per inch on tracks 1 and 3, 75 on track 2"
+  },
+  {
+   "title": "Watch out for card skimming at the gas pump",
+   "publisher": "US Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/consumer-alerts/2018/08/watch-out-card-skimming-gas-pump",
+   "year": 2018,
+   "supports": "Skimmers on card readers; look at the seal and wiggle the reader"
+  },
+  {
+   "title": "Chip and Skim: cloning EMV cards with the pre-play attack",
+   "publisher": "University of Cambridge, arXiv",
+   "url": "https://arxiv.org/pdf/1209.2531",
+   "year": 2012,
+   "supports": "Chip cards came against copied stripes; copies with a stripe still worked where machines took both"
+  },
+  {
+   "title": "Why magnetic stripes are being retired",
+   "publisher": "Mastercard",
+   "url": "https://www.mastercard.com/global/en/news-and-trends/stories/2021/swiping-left-on-magnetic-stripes.html",
+   "year": 2021,
+   "supports": "No stripe needed in most markets from 2024, none at all by 2033"
+  },
+  {
+   "title": "History of numerical control",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/History_of_numerical_control",
+   "year": null,
+   "supports": "Parsons and Stulen, helicopter blades, 17 and 200 points; MIT shows its mill in September 1952; the ashtray of 1959"
+  },
+  {
+   "title": "Computer numerical control",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Numerical_control",
+   "year": null,
+   "supports": "Programs in G-code, also for 3D printers; axes; a machine follows its program without knowing what is around it"
+  },
+  {
+   "title": "John T. Parsons, Numerical Control",
+   "publisher": "National Inventors Hall of Fame",
+   "url": "https://www.invent.org/inductees/john-t-parsons",
+   "year": null,
+   "supports": "Numerical control, with Frank Stulen, for helicopter rotor blades"
+  },
+  {
+   "title": "WABOT, development of Waseda robots",
+   "publisher": "Waseda University",
+   "url": "https://www.humanoid.waseda.ac.jp/booklet/kato_2.html",
+   "year": null,
+   "supports": "WABOT-1 of 1973: first full-scale robot with a human shape; compared with a child of one and a half years"
+  },
+  {
+   "title": "Honda Debuts New Humanoid Robot \"ASIMO\"",
+   "publisher": "Honda",
+   "url": "https://global.honda/en/newsroom/news/2000/c001120b-eng.html",
+   "year": 2000,
+   "supports": "120 cm high, so that it reaches switches and door handles; 43 kg; 26 joints; up to 1.6 km/h"
+  },
+  {
+   "title": "ASIMO",
+   "publisher": "Honda",
+   "url": "https://global.honda/en/robotics/asimo/",
+   "year": null,
+   "supports": "All units together: 33.26 million steps, 7,907 km in more than 20 years"
+  },
+  {
+   "title": "Digit Moves Over 100,000 Totes in Commercial Deployment",
+   "publisher": "Agility Robotics",
+   "url": "https://www.agilityrobotics.com/content/digit-moves-over-100k-totes",
+   "year": 2025,
+   "supports": "More than 100,000 boxes in a GXO warehouse in Flowery Branch"
+  },
+  {
+   "title": "F.02 Contributed to the Production of 30,000 Cars at BMW",
+   "publisher": "Figure",
+   "url": "https://www.figure.ai/news/production-at-bmw",
+   "year": 2025,
+   "supports": "More than 90,000 parts in more than 1,250 hours at the BMW plant in Spartanburg"
   }
  ]
 }

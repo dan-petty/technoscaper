@@ -31,6 +31,7 @@ const WORDS = {
   'reusable-rocket': /\bFalcon (9|Heavy|rocket)|Starship\b/, 'neural-network': /neural network|machine learning/i, firewall: /\bfirewalls?\b/i, 'load-balancer': /load balanc/i, 'memory-cache': /Memcached?\b|\bRedis\b|\bValkey\b/, 'object-storage': /object stor(e|age)/i, 'data-warehouse': /data warehouse|lakehouse|BigQuery|Snowflake/i,
   'continuous-delivery': /CI\/CD|continuous (integration|delivery)|Spinnaker|deployment pipelines?/i, 'video-streaming': /video streaming|streaming service|Prime Video/i, 'network-switch': /\bswitches\b|\bEthernet switch\b/i, 'solar-cell': /\bsolar\b/i,
   usb: /\bUSB\b/, 'pci-express': /PCI Express|\bPCIe\b/, 'cathode-ray-tube': /cathode-ray/i, 'liquid-crystal-display': /\bLCDs?\b|liquid crystal/i, 'oled-display': /\bOLEDs?\b/, 'risc-processor': /\bRISC\b|\bArm (chips?|processors?|cores?)\b/, 'public-key-cryptography': /public[- ]key/i, 'video-compression': /\bH\.26[45]\b|video (coding|compression)/i, webassembly: /WebAssembly|\bWasm\b/, 'vector-database': /vector (database|search|store)/i, blockchain: /blockchain|\bBitcoin\b/i,
+  arduino: /\bArduino\b/, 'cnc-machine': /\bCNC\b/, 'humanoid-robot': /\bhumanoids?\b/i, 'raspberry-pi': /\bRaspberry Pi\b/, '3d-printing': /\b3D[- ]print(er|ers|ed|ing)?\b/i, 'wifi-pineapple': /Wi-?Fi Pineapple/i, 'usb-rubber-ducky': /Rubber Ducky|BadUSB/i, 'magnetic-card-cloner': /magnetic stripe|card skimm/i,
 };
 /** Ids of the technologies that a text names. */
 export const mentions = text => Object.keys(WORDS).filter(id => WORDS[id].test(text));
