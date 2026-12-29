@@ -4,7 +4,7 @@ export const FOLDER = { assembly: 'machine', tech: 'technology', stack: 'company
 /** The topics of the Signals scene that have a text page. Only a packet header and a failure have a page of their own: the others are short, and stand together. */
 const TOPIC = /^(cables|wireless|spectrum|interference|materials|opensource|displays|spread|connect|oncall|protocols|packets|addresses|headers|failures|security|privacy|protect|states|live)(-|$)/;
 /** Addresses that are lists, examples or private things, and not one thing with a page. */
-const NONE = { tech: /^$|^age-/, stack: /^$|^all\b/, assembly: /^$/, tour: /^$/, diagram: /^[^-]*$/ /* the examples and the drawing of the visit have one word */ };
+const NONE = { tech: /^$|^(age|year)-/, stack: /^$|^all\b/, assembly: /^$/, tour: /^$/, diagram: /^[^-]*$/ /* the examples and the drawing of the visit have one word */ };
 /** The page of a door, from the start of the site, or null. A part of a machine or a company leads to the page of the whole. */
 export function pageOf(scene, arg = '') {
   if (!FOLDER[scene] || NONE[scene]?.test(arg)) return null; if (scene === 'section' && !arg) arg = 'marseille'; if (scene === 'assembly' || scene === 'stack') arg = arg.split('-')[0];

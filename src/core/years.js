@@ -26,3 +26,7 @@ export function decades(all) {
   const some = all.filter(e => e.year >= FIRST && isNew(e)), at = y => Math.floor(y / 10) * 10, last = at(some.at(-1).year);
   return Array.from({ length: (last - at(FIRST)) / 10 + 1 }, (_, i) => { const from = at(FIRST) + 10 * i; return { from, n: some.filter(e => at(e.year) === from).length }; });
 }
+/** The years in which a technology began or was used for the last time. */
+export const turns = techs => [...new Set(techs.flatMap(t => [t.from, ...(t.to ? [t.to] : [])]))].sort((a, b) => a - b);
+/** What a technology is in a year: it comes 'later', it is in 'use', or it is 'gone'. */
+export const stage = (t, year) => (t.from > year ? 'later' : t.to && t.to < year ? 'gone' : 'use');

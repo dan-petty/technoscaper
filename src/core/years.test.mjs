@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync, readdirSync } from 'node:fs';
-import { FIRST, START, decades, happenings, isNew, near, standing, stops, yearsArg } from './years.js';
+import { FIRST, START, decades, happenings, isNew, near, standing, stops, yearsArg, turns, stage } from './years.js';
 const json = f => JSON.parse(readFileSync(new URL(`../../data/${f}`, import.meta.url))), techs = readdirSync(new URL('../../data/tech/', import.meta.url)).filter(f => f.endsWith('.json')).flatMap(f => json(`tech/${f}`).items), hubs = json('hubs.json').hubs, cables = json('world.json').cables, networks = json('backbones.json').networks, all = happenings({ techs, hubs, cables, networks });
 
 test('the address names a year, or the start', () => {
@@ -25,4 +25,8 @@ test('the map of one year of a network stays until the next map of it, or until 
 });
 test('the bars count each new thing in its decade', () => {
   const d = decades(all); assert.equal(d.reduce((s, x) => s + x.n, 0), all.filter(e => e.year >= FIRST && isNew(e)).length); assert.equal(d[0].from, 1790); assert.equal(d.at(-1).from, 2020); assert.ok(d.every((x, i) => x.from === 1790 + 10 * i));
+});
+test('a technology comes, is in use up to its last year, and is gone after it', () => {
+  const t = { from: 1969, to: 1990 }; assert.deepEqual([1968, 1969, 1990, 1991].map(y => stage(t, y)), ['later', 'use', 'use', 'gone']); assert.equal(stage({ from: 1969, to: null }, 2026), 'use');
+  const s = turns(techs); assert.deepEqual(s, [...new Set(s)].sort((a, b) => a - b)); assert.ok(s.includes(1969) && s.every(Number.isInteger)); assert.ok(techs.some(t => stage(t, s[0]) === 'use'));
 });
