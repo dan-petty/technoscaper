@@ -427,7 +427,8 @@
     ],
     "usedBy": [
      "smartphone",
-     "industrial-robot"
+     "industrial-robot",
+     "photocopier"
     ]
    },
    "places": [
@@ -1135,7 +1136,8 @@
     ],
     "instead": [],
     "madeOf": [
-     "transistor"
+     "transistor",
+     "electroluminescent-display"
     ],
     "usedBy": [
      "smartphone",
@@ -1508,7 +1510,8 @@
     ],
     "madeOf": [
      "laser",
-     "microprocessor"
+     "microprocessor",
+     "dlp-projector"
     ],
     "usedBy": []
    },
@@ -2212,7 +2215,9 @@
      "virtual-reality-headset"
     ],
     "instead": [],
-    "madeOf": [],
+    "madeOf": [
+     "dlp-projector"
+    ],
     "usedBy": []
    },
    "places": [],
@@ -2320,7 +2325,8 @@
      "led-video-wall"
     ],
     "instead": [
-     "split-flap-display"
+     "split-flap-display",
+     "electronic-paper"
     ],
     "madeOf": [],
     "usedBy": []
@@ -2514,7 +2520,9 @@
      "led-display"
     ],
     "madeOf": [],
-    "usedBy": []
+    "usedBy": [
+     "liquid-crystal-display"
+    ]
    },
    "places": [],
    "look": "The display and keyboard of a spacecraft: three rows of green digits, signal fields on the left and large keys below.",
@@ -2817,6 +2825,10 @@
     {
      "text": "It was the last graphics standard of IBM that almost all other makers followed.",
      "ref": 111
+    },
+    {
+     "text": "You cannot connect it to an HDMI socket with a simple plug. One speaks in voltages and the other in numbers, so a small converter with a chip has to translate.",
+     "ref": 110
     }
    ],
    "links": {
@@ -2951,8 +2963,13 @@
     "instead": [
      "liquid-crystal-display"
     ],
-    "madeOf": [],
-    "usedBy": []
+    "madeOf": [
+     "integrated-circuit"
+    ],
+    "usedBy": [
+     "3d-printing",
+     "head-up-display"
+    ]
    },
    "places": [],
    "look": "A chip with a field of small tilted mirrors. A lamp shines on it through a wheel with colors, and a beam goes to a lens.",
@@ -3002,9 +3019,12 @@
     "earlier": [],
     "later": [],
     "instead": [
-     "liquid-crystal-display"
+     "liquid-crystal-display",
+     "flip-disc-display"
     ],
-    "madeOf": [],
+    "madeOf": [
+     "transistor"
+    ],
     "usedBy": []
    },
    "places": [
@@ -3042,6 +3062,11 @@
       "name": "Data rate, version 2.1",
       "value": 48,
       "unit": "Gbit/s"
+     },
+     {
+      "name": "Data rate, version 2.2",
+      "value": 96,
+      "unit": "Gbit/s"
      }
     ]
    },
@@ -3052,6 +3077,14 @@
     },
     {
      "text": "It also carries a copy protection. Intel, the maker of processors, contributed it.",
+     "ref": 116
+    },
+    {
+     "text": "The rules name no greatest length for the cable. But a long cable makes the signal weak, and beyond 13 meters it is difficult to get one approved.",
+     "ref": 116
+    },
+    {
+     "text": "A maker who wants to use the plug pays for it each year: 10,000 dollars, or less for small numbers. By January 2026, nearly 14 billion devices with HDMI had been sold.",
      "ref": 116
     }
    ],
@@ -3104,6 +3137,10 @@
     },
     {
      "text": "A research group in Kansas made the first ones in 2000. Televisions for homes came 21 years later.",
+     "ref": 117
+    },
+    {
+     "text": "Apple is said to have spent billions of dollars on it, and wanted to begin with its largest watch. In the end it gave up the plan, because it decided that it was not workable.",
      "ref": 117
     }
    ],
@@ -3161,6 +3198,10 @@
     },
     {
      "text": "In a newer kind there is no lamp: organic points give the blue light, and the crystals make the other colors.",
+     "ref": 118
+    },
+    {
+     "text": "The name QLED on a television promises more than is in it. In all such sets on sale in mid-2025, the crystals only change the color of light from a lamp. Screens whose crystals glow by themselves existed only in laboratories.",
      "ref": 118
     }
    ],
@@ -3351,7 +3392,9 @@
      "cassette-tape",
      "optical-disc"
     ],
-    "instead": [],
+    "instead": [
+     "wire-recording"
+    ],
     "madeOf": [],
     "usedBy": []
    },
@@ -3417,7 +3460,9 @@
      "magnetic-tape-reel",
      "cassette-tape"
     ],
-    "instead": [],
+    "instead": [
+     "phonograph-record"
+    ],
     "madeOf": [],
     "usedBy": []
    },
@@ -3841,6 +3886,10 @@
     {
      "text": "The CD came four years later and is based on it.",
      "ref": 136
+    },
+    {
+     "text": "It was a success in Japan, where about 10 percent of homes had a player by 1999. In the United States it was about 2 percent. In Hong Kong it was the normal way to rent a film in the 1990s.",
+     "ref": 136
     }
    ],
    "links": {
@@ -3911,6 +3960,14 @@
     {
      "text": "It was common in Japan, but in most other countries few people had one.",
      "ref": 137
+    },
+    {
+     "text": "The first computers with such a drive came from NeXT, the company that Steve Jobs founded after he had left Apple.",
+     "ref": 137
+    },
+    {
+     "text": "Hospitals kept medical pictures on it, and offices their legal papers. Machines with 16 or more disks took out the right one by themselves.",
+     "ref": 137
     }
    ],
    "links": {
@@ -3971,6 +4028,10 @@
     {
      "text": "Each write wears the cell a little. So a drive spreads its writes over all cells.",
      "ref": 138
+    },
+    {
+     "text": "Fujio Masuoka invented it at Toshiba in 1980, but the company sold it only from 1987. The kind in cards and drives today, NAND, was first shown in that same year.",
+     "ref": 138
     }
    ],
    "links": {
@@ -4028,6 +4089,10 @@
     },
     {
      "text": "From about 1996, it had a strong rival: the CD that you could record yourself.",
+     "ref": 139
+    },
+    {
+     "text": "A bump makes an old CD player jump. This player reads ahead into a small memory, faster than you listen. So the music goes on while the laser finds its place again.",
      "ref": 139
     }
    ],
@@ -4102,6 +4167,10 @@
     {
      "text": "Its thicker slot also took hard disks so small that they fit into a camera.",
      "ref": 140
+    },
+    {
+     "text": "Its time in large cameras is coming to an end. In 2022, the newest top cameras of Canon and Nikon used CFexpress cards, because video in 8K needs a faster card.",
+     "ref": 140
     }
    ],
    "links": {
@@ -4161,6 +4230,14 @@
     },
     {
      "text": "It was popular, but it never replaced the floppy disk.",
+     "ref": 141
+    },
+    {
+     "text": "The magazine PC World put it on two lists. In 2006 it was the 15th worst technology product of all time, and in 2007 the 23rd best.",
+     "ref": 141
+    },
+    {
+     "text": "It stayed in the air long after it had left the office. Until at least 2014, some airplanes got the new data for their navigation computers on Zip disks.",
      "ref": 141
     }
    ],
@@ -4364,6 +4441,10 @@
     },
     {
      "text": "The first known one was sold by a company from Singapore. It called it ThumbDrive, and the word stayed.",
+     "ref": 143
+    },
+    {
+     "text": "It does not live forever. Depending on the chip, you can write some of them up to 100,000 times. In a drawer, one is thought to last between 10 and 100 years.",
      "ref": 143
     }
    ],
@@ -4650,7 +4731,9 @@
     ],
     "instead": [],
     "madeOf": [],
-    "usedBy": []
+    "usedBy": [
+     "dlp-projector"
+    ]
    },
    "places": [
     {
@@ -4728,7 +4811,8 @@
     ],
     "usedBy": [
      "workstation",
-     "neural-network"
+     "neural-network",
+     "blockchain"
     ]
    },
    "places": [],
@@ -5348,7 +5432,10 @@
     "instead": [
      "fax"
     ],
-    "madeOf": [],
+    "madeOf": [
+     "image-sensor",
+     "laser"
+    ],
     "usedBy": []
    },
    "places": [
