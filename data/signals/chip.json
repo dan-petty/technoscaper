@@ -1,0 +1,387 @@
+{
+ "id": "chip",
+ "title": "How a chip is made",
+ "asOf": "2026-12-29",
+ "kinds": [
+  {
+   "id": "wafer",
+   "name": "Make the wafer"
+  },
+  {
+   "id": "layers",
+   "name": "Build the layers"
+  },
+  {
+   "id": "chip",
+   "name": "Make the chips"
+  }
+ ],
+ "air": {
+  "text": "All this happens in very clean air. A cubic meter of city air holds 35 million particles of 0.0005 mm or more. The cleanest rooms allow none of them.",
+  "ref": 15
+ },
+ "items": [
+  {
+   "id": "quartz",
+   "kind": "wafer",
+   "name": "Quartz rock",
+   "what": "A chip begins as quartzite, a hard rock. Raw silicon is made from it, but this silicon is not clean enough for a chip.",
+   "ref": 0,
+   "more": {
+    "text": "Most silicon never becomes a chip: it goes into steel and aluminum.",
+    "ref": 1
+   },
+   "facts": []
+  },
+  {
+   "id": "pure",
+   "kind": "wafer",
+   "name": "Pure silicon",
+   "what": "The raw silicon becomes a gas, and the gas is distilled like a strong drink. On hot rods it turns back into silicon, now extremely clean.",
+   "ref": 0,
+   "more": {
+    "text": "The rods are usually broken into chunks. The chunks are packed in a clean room, so that no dirt gets back in.",
+    "ref": 0
+   },
+   "facts": [
+    {
+     "name": "Length of a rod",
+     "text": "2 to 3 m",
+     "ref": 0
+    },
+    {
+     "name": "Foreign atoms",
+     "text": "fewer than one in a billion",
+     "ref": 0
+    }
+   ]
+  },
+  {
+   "id": "crystal",
+   "kind": "wafer",
+   "name": "One large crystal",
+   "what": "A small crystal touches a pot of melted silicon. A machine turns it and pulls it up slowly, and the silicon that freezes to it continues the same crystal.",
+   "ref": 2,
+   "more": {
+    "text": "Jan Czochralski found this by accident in 1915. He dipped his pen into melted tin and not into the ink, and pulled out a thin thread of metal: one single crystal.",
+    "ref": 2
+   },
+   "facts": [
+    {
+     "name": "Heat of the melt",
+     "text": "1,425 °C",
+     "ref": 2
+    },
+    {
+     "name": "Length of a crystal",
+     "text": "up to 2 m",
+     "ref": 2
+    },
+    {
+     "name": "Weight",
+     "text": "several hundred kilograms",
+     "ref": 2
+    }
+   ]
+  },
+  {
+   "id": "wafer",
+   "kind": "wafer",
+   "name": "Wafer",
+   "what": "A wire with diamonds cuts the crystal into thin round plates. Then each plate is polished until it is almost perfectly flat.",
+   "ref": 3,
+   "more": {
+    "text": "Bumps on the polished surface are smaller than 0.2 nm. A notch at the edge shows how the crystal lies.",
+    "ref": 3
+   },
+   "facts": [
+    {
+     "name": "Width",
+     "text": "300 mm",
+     "ref": 3
+    },
+    {
+     "name": "Thickness",
+     "text": "0.775 mm",
+     "ref": 3
+    }
+   ],
+   "tech": "wafer-fab"
+  },
+  {
+   "id": "film",
+   "kind": "layers",
+   "name": "Add a film",
+   "what": "Gases take turns above the wafer. Each one leaves a layer on the surface that is one atom thick, and then it stops by itself.",
+   "ref": 4,
+   "more": {
+    "text": "To make the film thicker, the machine repeats the cycle. So it can count the thickness of the film.",
+    "ref": 4
+   },
+   "facts": [],
+   "tech": "wafer-fab"
+  },
+  {
+   "id": "resist",
+   "kind": "layers",
+   "name": "Coat it for light",
+   "what": "A liquid that reacts to light falls on the wafer. The wafer spins, and the liquid spreads into a thin, even coat.",
+   "ref": 5,
+   "more": {
+    "text": "The rooms for this work are lit in yellow, because blue and ultraviolet light would spoil the coat.",
+    "ref": 5
+   },
+   "facts": []
+  },
+  {
+   "id": "light",
+   "kind": "layers",
+   "name": "Print the pattern",
+   "what": "Light goes to the wafer by way of a mask that carries the pattern. Where the light arrives, the coat changes, and a liquid washes these places away.",
+   "ref": 6,
+   "more": {
+    "text": "The newest machines make their light from tin: a laser hits about 50,000 drops of melted tin each second.",
+    "ref": 7
+   },
+   "facts": [
+    {
+     "name": "Wavelength of the newest machines",
+     "text": "13.5 nm",
+     "ref": 7
+    }
+   ],
+   "tech": "euv-lithography",
+   "part": [
+    "assembly:scanner",
+    "Take the printing machine apart"
+   ]
+  },
+  {
+   "id": "etch",
+   "kind": "layers",
+   "name": "Etch",
+   "what": "A plasma eats the film where the coat is gone. The coat protects all other places, so the pattern goes into the film.",
+   "ref": 8,
+   "more": {
+    "text": "Until the late 1980s, wafers went into baths of acid. But acid also eats sideways, under the coat.",
+    "ref": 8
+   },
+   "facts": []
+  },
+  {
+   "id": "implant",
+   "kind": "layers",
+   "name": "Shoot atoms into it",
+   "what": "A machine shoots charged atoms, for example boron, into the open places. There, the silicon conducts in a new way.",
+   "ref": 9,
+   "more": {
+    "text": "The shots damage the crystal. So the wafer is heated afterwards, and the new atoms find their places.",
+    "ref": 9
+   },
+   "facts": [
+    {
+     "name": "Energy of an atom",
+     "text": "10 to 500 keV",
+     "ref": 9
+    }
+   ],
+   "tech": "transistor",
+   "part": [
+    "assembly:transistor",
+    "Take a transistor apart"
+   ]
+  },
+  {
+   "id": "polish",
+   "kind": "layers",
+   "name": "Wire and polish",
+   "what": "Copper fills the open places and becomes wire. A turning pad with a rough liquid then polishes the wafer flat, so that the next layer can begin.",
+   "ref": 10,
+   "more": {
+    "text": "Then the loop starts again. A modern chip has eleven or more levels of metal, made in more than 300 steps.",
+    "ref": 11
+   },
+   "facts": [
+    {
+     "name": "Metal of the wires",
+     "text": "copper, in the past aluminum",
+     "ref": 11
+    }
+   ]
+  },
+  {
+   "id": "test",
+   "kind": "chip",
+   "name": "Test",
+   "what": "Fine needles touch the contacts of each chip, and a computer checks if it works.",
+   "ref": 12,
+   "more": {
+    "text": "In the past, bad chips got a dot of ink. Today a file remembers where they are.",
+    "ref": 12
+   },
+   "facts": [
+    {
+     "name": "Good chips on a wafer",
+     "text": "in bad cases only 30%",
+     "ref": 11
+    }
+   ]
+  },
+  {
+   "id": "dice",
+   "kind": "chip",
+   "name": "Cut",
+   "what": "A saw blade with diamonds cuts the wafer into chips. A sticky tape under the wafer holds all pieces in place.",
+   "ref": 13,
+   "more": {
+    "text": "Water cools the blade. The makers leave free streets between the chips for the cut.",
+    "ref": 13
+   },
+   "facts": [
+    {
+     "name": "Speed of the blade",
+     "text": "30,000 turns per minute",
+     "ref": 13
+    },
+    {
+     "name": "Width of a street",
+     "text": "about 0.075 mm",
+     "ref": 13
+    }
+   ]
+  },
+  {
+   "id": "package",
+   "kind": "chip",
+   "name": "Package",
+   "what": "The chip goes into a case that keeps out water and carries its heat away. Many chips lie upside down on small balls of metal, which connect them.",
+   "ref": 14,
+   "more": {
+    "text": "Other chips have fine wires from their edges to the case. This is cheaper.",
+    "ref": 14
+   },
+   "facts": []
+  },
+  {
+   "id": "done",
+   "kind": "chip",
+   "name": "Finished chip",
+   "what": "After a last test, the chip is ready for a phone, a car or a server.",
+   "ref": 14,
+   "more": {
+    "text": "All this takes time: in the newest factories, up to 15 weeks for one wafer.",
+    "ref": 11
+   },
+   "facts": [
+    {
+     "name": "Usual time in the factory",
+     "text": "11 to 13 weeks",
+     "ref": 11
+    }
+   ],
+   "tech": "microprocessor",
+   "part": [
+    "assembly:processor",
+    "Take a processor apart"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "title": "Polycrystalline silicon",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Polycrystalline_silicon",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Mineral Commodity Summaries 2026",
+   "publisher": "U.S. Geological Survey",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf",
+   "read": "2026-12-28"
+  },
+  {
+   "title": "Czochralski method",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Czochralski_method",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Wafer (electronics)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Wafer_(electronics)",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Atomic layer deposition",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Atomic_layer_deposition",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Photolithography",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Photolithography",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Photoresist",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Photoresist",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "EUV lithography",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Extreme_ultraviolet_lithography",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Etching (microfabrication)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Etching_(microfabrication)",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Ion implantation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ion_implantation",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Chemical-mechanical polishing",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chemical-mechanical_polishing",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Semiconductor device fabrication",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Semiconductor_device_fabrication",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Wafer testing",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Wafer_testing",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Die singulation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Wafer_dicing",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Integrated circuit packaging",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Integrated_circuit_packaging",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Cleanroom",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cleanroom",
+   "read": "2026-12-29"
+  }
+ ]
+}
