@@ -8,8 +8,14 @@ import { lanes } from '../core/lanes.js';
 import { tag } from '../core/notes.js';
 const speed = c => `${+(c * 100).toFixed(c > .99 && c < 1 ? 1 : 0)}%`, L = 8, AXIS = .32, TIP = L - .95; // AXIS and TIP: where the core of a cut cable comes out
 /** The pages of this scene. The first one has no name in the address. */
-const PAGES = { '': 'Ways to carry a signal', cables: 'Network cables', wireless: 'Wireless protocols', spectrum: 'Who uses which frequency', interference: 'Noise, errors and their fixes', materials: 'Raw materials of technology', chip: 'How a chip is made', opensource: 'Open source that runs it all', displays: 'Displays over time', spread: 'How fast technologies spread', protocols: 'Network protocols', packets: 'Packets inside packets', headers: 'Packet headers', addresses: 'Addresses over time', failures: 'Famous failures', security: 'Famous security events', privacy: 'Who follows you', protect: 'Protect yourself', states: 'When states use the network', live: 'Operations room, live', connect: 'Game: connect it', oncall: 'Game: on call' }, LATER = ['protocols', 'packets', 'headers', 'addresses'];
-function chooser(page, open) { const s = document.createElement('select'); s.id = 'signals'; s.append(...Object.entries(PAGES).map(([v, t]) => new Option(t, v, v === page, v === page))); s.onchange = () => open({ scene: 'links', arg: s.value, swap: true }); return s; }
+const GROUPS = {
+  'Signals': { '': 'Ways to carry a signal', cables: 'Network cables', wireless: 'Wireless protocols', spectrum: 'Who uses which frequency', interference: 'Noise, errors and their fixes' },
+  'Networks': { protocols: 'Network protocols', packets: 'Packets inside packets', headers: 'Packet headers', addresses: 'Addresses over time' },
+  'Making and using technology': { materials: 'Raw materials of technology', chip: 'How a chip is made', displays: 'Displays over time', opensource: 'Open source that runs it all', spread: 'How fast technologies spread' },
+  'Failures, security and privacy': { failures: 'Famous failures', security: 'Famous security events', privacy: 'Who follows you', protect: 'Protect yourself', states: 'When states use the network' },
+  'Live and games': { live: 'Operations room, live', connect: 'Game: connect it', oncall: 'Game: on call' },
+}, PAGES = Object.assign({}, ...Object.values(GROUPS)), LATER = ['protocols', 'packets', 'headers', 'addresses'];
+function chooser(page, open) { const s = document.createElement('select'); s.id = 'signals'; s.append(...Object.entries(GROUPS).map(([label, pages]) => { const g = Object.assign(document.createElement('optgroup'), { label }); g.append(...Object.entries(pages).map(([v, t]) => new Option(t, v, v === page, v === page))); return g; })); s.onchange = () => open({ scene: 'links', arg: s.value, swap: true }); return s; }
 export default {
   async build(app) {
     const { kit, eng, refresh, still, side, arg = '', open } = app, [name, ...item] = arg.split('-'), page = PAGES[name] ? name : ''; side.append(tag('signals', 'Topic'), chooser(page, open)); if (page) return (await (['failures', 'security', 'privacy', 'states'].includes(page) ? import('./failures.js') : page === 'protect' ? import('./protect.js') : page === 'live' ? import('./desk.js') : page === 'spectrum' ? import('./spectrum.js') : page === 'interference' ? import('./interference.js') : page === 'materials' ? import('./materials.js') : page === 'opensource' ? import('./opensource.js') : page === 'displays' ? import('./displays.js') : page === 'chip' ? import('./chip.js') : page === 'spread' ? import('./spread.js') : page === 'connect' ? import('./connect-it.js') : page === 'oncall' ? import('./oncall.js') : LATER.includes(page) ? import('./protocols.js') : import('./signals.js'))).page(app, page, item.join('-'));
@@ -39,7 +45,7 @@ export default {
     }
     const l = lanes({ kit, eng, refresh, still }, rows, { L, SPACE });
     return {
-      root, title: 'Signals', caption: 'Twelve ways to carry a signal across the same distance. The pulses move at their real relative speed.', radius: 30, view: l.view, aim: l.aim, tick: l.tick,
+      root, title: PAGES[''], caption: 'Twelve ways to carry a signal across the same distance. The pulses move at their real relative speed.', radius: 30, view: l.view, aim: l.aim, tick: l.tick,
       callouts: () => rows.map((r, i) => ({ n: i + 1, text: r.name, sub: r.m.sub || `${speed(r.m.c)} of light speed`, inline: true, row: 'lanes', enter: r.enter, at: l.label(r) })),
     };
   },

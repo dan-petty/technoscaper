@@ -5,7 +5,7 @@ import { catalogue } from '../src/parts/index.js'; import { FOLDER, pageOf, mist
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), at = f => path.join(root, f), json = f => JSON.parse(fs.readFileSync(at(`data/${f}.json`), 'utf8')), there = f => fs.existsSync(at(f));
 export const HOME = fs.readFileSync(at('index.html'), 'utf8').match(/rel="canonical" href="([^"]+)"/)[1];
 const SUITS = Object.fromEntries([...fs.readFileSync(at('src/scenes/index.js'), 'utf8').matchAll(/id: '(\w+)', name: '[^']+', suits: '(\w+)'/g)].map(([, id, s]) => [id, s]));
-const KIND = { assembly: ['Machine', 'Machines'], tech: ['Technology', 'Technologies'], stack: ['Company', 'Companies'], section: ['Place', 'Places'], diagram: ['Diagram', 'Diagrams'], links: ['Signals', 'Signals'], tour: ['Tour', 'Tours'] };
+const KIND = { assembly: ['Machine', 'Machines'], tech: ['Technology', 'Technologies'], stack: ['Company', 'Companies'], section: ['Place', 'Places'], diagram: ['Diagram', 'Diagrams'], links: ['Topic', 'Topics'], tour: ['Tour', 'Tours'] };
 const LAYERS = [['product', 'Products'], ['data', 'Models and data'], ['platform', 'Platform software'], ['hardware', 'Hardware'], ['sites', 'Sites'], ['network', 'Network'], ['energy', 'Energy']], PROOF = { confirmed: 'Checked by others.', differs: 'Sources differ.', claim: 'Company claim, not confirmed.' };
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const url = u => { if (!/^https?:\/\//.test(u || '')) throw new Error(`not a web address: ${u}`); return esc(u); };
@@ -18,7 +18,7 @@ const sources = refs => part('Sources', list([...new Map(refs.filter(r => r?.url
 export const short = (s, n = 160) => { if (s.length <= n) return s; const cut = s.slice(0, n + 1), dot = cut.lastIndexOf('. '); return dot > n * .5 ? cut.slice(0, dot + 1) : `${cut.slice(0, cut.lastIndexOf(' ', n - 1)).replace(/[,;:]$/, '')}\u2026`; };
 const picture = (scene, id) => { const f = `assets/share/${FOLDER[scene]}-${id}.jpg`; return there(f) ? f : null; };
 
-/** The topics of the Signals scene, and a page for each packet header. */
+/** The pages of the Topics scene, and a page for each packet header. */
 function signals(put, lib) {
   const about = id => (id && lib.has(id) ? `<p>${link(`tech:${id}`, `Read about: ${lib.get(id).name}`)}</p>` : ''), entry = (x, year, ...body) => `<dt id="${esc(x.id)}">${esc(x.name)}${year ? ` (${esc(year)})` : ''}</dt><dd>${body.join('')}</dd>`, dl = l => `<dl>\n${l.join('\n')}\n</dl>`, quirks = x => (x.quirks || [x.quirk]).filter(Boolean).map(q => p(q.text)).join('');
   for (const [id, name, what] of [['cables', 'Network cables', 'The cables of computer networks, from the thick yellow one of 1980 to glass fiber: how fast they are and how far they reach.'], ['wireless', 'Wireless protocols', 'How devices share the air, from a chat between two coils to satellites: how fast they are, how far they reach and which frequencies they use.']]) {

@@ -1,4 +1,4 @@
-// The ends of the ways to carry a signal: what stands where a line begins or ends. The Signals scene and the technology scene use them.
+// The ends of the ways to carry a signal: what stands where a line begins or ends. The Topics scene and the technology scene use them.
 import { all } from './icons-tech.js';
 const H = Math.PI / 2;
 /** The layers of a cable, stripped in steps from the end: [radius, tone, length]. */
