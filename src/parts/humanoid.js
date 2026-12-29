@@ -3,7 +3,7 @@ export const meta = {
   id: 'humanoid', name: 'Humanoid robot', tier: 'Interior',
   caption: 'A robot with two arms and two legs, for places made for people. One of its joints also stands beside it, enlarged, with its pieces in a row.',
   source: ['https://en.wikipedia.org/wiki/Humanoid_robot', 'https://en.wikipedia.org/wiki/Strain_wave_gearing', 'https://en.wikipedia.org/wiki/Atlas_(robot)'],
-  view: { target: [.22, .92, .1], height: 2.5, radius: 1.8 },
+  view: { target: [.22, 1.0, .1], height: 2.7, radius: 1.8 },
 };
 export default k => {
   const { T, KIND, group, at, turn, box, slab, cyl, ball, tube, many, extrude, washer, revolve, pack, assembly } = k, P = Math.PI, Q = P / 2, xs = [-1, 1];
