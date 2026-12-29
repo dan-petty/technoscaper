@@ -40,6 +40,7 @@ These records quote single facts, each with a link to its source. No text or tab
 - Famous failures: ${read('failures.json').refs.length} references, in \`data/failures.json\`.
 - Famous security events: ${read('security.json').refs.length} references, in \`data/security.json\`.
 - Who follows you: ${read('privacy.json').refs.length} references, in \`data/privacy.json\`.
+- Protect yourself: ${read('protect.json').refs.length} references, in \`data/protect.json\`.
 - Incidents of the on-call game: ${read('oncall/index.json').refs.length} references, in \`data/oncall/\`. The companies and the numbers are made up.
 - Protocols, packet headers and addresses: ${rules} references, in \`data/protocols/\`.
 - Heat maps of the globe: ${quoted} references, in \`data/heat/\`. Each number of the maps comes from a data set in the table.
