@@ -2867,6 +2867,566 @@
     179,
     181
    ]
+  },
+  {
+   "id": "buffer-overflow",
+   "name": "Buffer overflow",
+   "generation": 4,
+   "from": 1972,
+   "to": null,
+   "family": "security",
+   "medium": "none",
+   "what": "More data goes into a place in memory than fits there. The rest runs over into the next place. It is one of the oldest holes in software.",
+   "how": "A program keeps a small place, a buffer, for an answer. If nobody checks the length, a long answer also overwrites what lies behind it. That can be the note that tells the program where to go next, so a stranger can steer it. Many languages check the length each time. C and C++ do not. Modern systems also help: they put things in random places, set a guard value that must not change, and do not run code from places for data.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "From the first report to the Morris worm",
+      "value": 16,
+      "unit": "years"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "A report on computer security described the trick in 1972. The Morris worm used it in 1988, Code Red in 2001 and SQL Slammer in 2003.",
+     "ref": 182
+    },
+    {
+     "text": "The guard value is called a canary. Miners took a canary into the mine: when the bird fell, they knew that the air was bad.",
+     "ref": 183
+    },
+    {
+     "text": "In 2003, holes of this kind in licensed games let people run their own programs on the Xbox.",
+     "ref": 182
+    }
+   ],
+   "links": {
+    "earlier": [
+     "time-sharing"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "microprocessor"
+    ],
+    "usedBy": [
+     "rootkit",
+     "metasploit"
+    ]
+   },
+   "places": [],
+   "look": "Ten small boxes stand in a row, and eight of them are for the answer. Too many blocks fall in, and the last ones push into the two red boxes behind.",
+   "refs": [
+    182,
+    183
+   ]
+  },
+  {
+   "id": "keylogger",
+   "name": "Keylogger",
+   "generation": 4,
+   "from": 1976,
+   "to": null,
+   "family": "security",
+   "medium": "none",
+   "what": "It writes down each key that you press. It can be a small plug behind the computer or a hidden program.",
+   "how": "The plug sits between the keyboard and the computer and passes everything on, so nothing looks wrong. A program does the same inside the computer. Later, somebody reads the list and finds passwords in it. A look at the back of a shared computer finds the plug. A passkey or a second step helps too, because a copied password is then not enough.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Typewriters with a hidden bug, found in 1984",
+      "value": 16,
+      "unit": "typewriters"
+     },
+     {
+      "name": "Time that they were in use, at least",
+      "value": 8,
+      "unit": "years"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The Soviet Union hid bugs in electric typewriters of the United States embassy in Moscow. They felt how the print head turned, and sent the letters by radio in short bursts.",
+     "ref": 185
+    },
+    {
+     "text": "A program that did this was posted for everybody to read on Usenet, on November 17, 1983.",
+     "ref": 184
+    },
+    {
+     "text": "The programs are legal in themselves. Many are made for bosses who want to watch the computers of their staff.",
+     "ref": 184
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "usb-rubber-ducky"
+    ],
+    "instead": [],
+    "madeOf": [
+     "microprocessor",
+     "flash-memory"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Moscow",
+     "lat": 55.75,
+     "lon": 37.58,
+     "why": "Typewriters in the United States embassy here carried the hidden bugs from 1976 to 1984.",
+     "year": 1976
+    }
+   ],
+   "look": "The cable of the keyboard goes through a small red plug before it reaches the computer. A paper strip comes out of the plug, with a mark for each key.",
+   "refs": [
+    184,
+    185
+   ]
+  },
+  {
+   "id": "rootkit",
+   "name": "Rootkit",
+   "generation": 5,
+   "from": 1990,
+   "to": null,
+   "family": "security",
+   "medium": "none",
+   "what": "A set of programs that hides an intruder. The computer itself then lies about what runs on it.",
+   "how": "On Unix, the user with all rights is called root. The first rootkits replaced the tools of the administrator with copies that left something out: the files, programs and connections of the intruder. Newer ones sit deeper, in the core of the system or in the chip that starts it. The system that you ask is the one that was changed. So you start the computer from another, clean system and look from outside. Often only a new installation helps.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Music CDs of Sony BMG with hidden copy protection, about",
+      "value": 22000000,
+      "unit": "CDs"
+     },
+     {
+      "name": "Phones tapped in Greece, more than",
+      "value": 100,
+      "unit": "phones"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "In 2005, music CDs of Sony BMG secretly changed Windows to stop copies. The program hid itself, and other malware used the hiding place. The first tool to remove it opened a worse hole. After lawsuits, Sony BMG settled and recalled about a tenth of the CDs.",
+     "ref": 187
+    },
+    {
+     "text": "Researchers found code of open projects in the Sony BMG software, such as the LAME music encoder. It seems that Sony BMG did not keep to their licenses. So a program against copying was partly a copy.",
+     "ref": 187
+    },
+    {
+     "text": "A manager of Sony BMG said on the radio: \"Most people, I think, don't even know what a rootkit is, so why should they care about it?\"",
+     "ref": 187
+    },
+    {
+     "text": "In 2004 and 2005, a rootkit in a telephone network tapped more than 100 mobile phones in Greece. Most belonged to members of the government and high officials.",
+     "ref": 186
+    },
+    {
+     "text": "Lenovo sold computers in 2015 that put its own programs back after a clean installation. The code was in the chip that starts the computer. After protests, Lenovo gave out a tool to remove it.",
+     "ref": 186
+    }
+   ],
+   "links": {
+    "earlier": [
+     "buffer-overflow"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "unix"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Athens",
+     "lat": 37.98,
+     "lon": 23.73,
+     "why": "Phones of the Greek government were tapped here from August 2004 to March 2005.",
+     "year": 2004
+    }
+   ],
+   "look": "The computer on the table looks healthy, and its list shows nothing. Red roots grow below the floor and hold it.",
+   "refs": [
+    186,
+    187
+   ]
+  },
+  {
+   "id": "honeypot",
+   "name": "Honeypot",
+   "generation": 5,
+   "from": 1991,
+   "to": null,
+   "family": "security",
+   "medium": "none",
+   "what": "A computer that is a trap. It looks weak and full of good things, but nobody has a reason to be there except an intruder.",
+   "how": "It stands beside the real servers and pretends to be one of them. The people who work there never use it. So each visit is a warning, almost without false alarms. The trap is locked in, so that the guest cannot go on from there. All that the guest does is written down: the tools, the passwords, the way in. Companies use small ones as an alarm. Researchers build large ones to learn.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "On January 7, 1991, a stranger tried to get the password file of Bell Labs. Bill Cheswick and his colleagues played along for months, and watched the stranger in a \"jail\" that they had built.",
+     "ref": 188
+    },
+    {
+     "text": "The earliest traps of this kind are described in The Cuckoo's Egg, a book of 1989 by Clifford Stoll.",
+     "ref": 188
+    },
+    {
+     "text": "Police use them too. In 2023 the British crime agency said that it ran false websites that offered attacks for money, and wrote down who came.",
+     "ref": 188
+    },
+    {
+     "text": "A Slavic word for bear is medved: \"honey eater\".",
+     "ref": 188
+    }
+   ],
+   "links": {
+    "earlier": [
+     "firewall"
+    ],
+    "later": [
+     "artex"
+    ],
+    "instead": [],
+    "madeOf": [
+     "unix",
+     "virtual-machine"
+    ],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "A honey pot stands among the servers, with a network socket in its belly. Two small robots come for the honey, and a camera watches them.",
+   "refs": [
+    188
+   ]
+  },
+  {
+   "id": "nmap",
+   "name": "Nmap",
+   "generation": 5,
+   "from": 1997,
+   "to": null,
+   "family": "security",
+   "medium": "none",
+   "what": "It knocks on the doors of a network and draws a map: which computers are there, and which services are open.",
+   "how": "Each computer has 65,536 numbered doors, called ports, for each way of sending. Nmap sends small packets to them. An answer means open, a refusal means closed, and silence can mean a firewall. From small habits in the answers it guesses the operating system too. Administrators use it to find forgotten servers in their own network. Knock only where you have permission.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Length of a port number",
+      "value": 16,
+      "unit": "bits"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "In 2003 the Supreme Court of Finland decided that a scan of a bank's network was an attempted break-in.",
+     "ref": 189
+    },
+    {
+     "text": "It is a film star. In The Matrix Reloaded, Trinity uses it to find an open door in a power plant. The scene was praised as an unusually realistic one.",
+     "ref": 189
+    },
+    {
+     "text": "It was first printed as source code in the magazine Phrack, in September 1997.",
+     "ref": 189
+    },
+    {
+     "text": "Since 2020 it has its own license, and makers of closed products must pay. The project says that the license is open. Fedora did not accept it and went back to an older version in 2024.",
+     "ref": 189
+    }
+   ],
+   "links": {
+    "earlier": [
+     "snmp"
+    ],
+    "later": [],
+    "instead": [
+     "wireshark"
+    ],
+    "madeOf": [
+     "tcp-ip"
+    ],
+    "usedBy": [
+     "kali-linux",
+     "artex"
+    ]
+   },
+   "places": [],
+   "look": "A small radar stands before a wall of numbered doors. Balls fly to the doors. Three doors are open, and red light comes out.",
+   "refs": [
+    189,
+    190
+   ]
+  },
+  {
+   "id": "wireshark",
+   "name": "Wireshark",
+   "generation": 5,
+   "from": 1998,
+   "to": null,
+   "family": "security",
+   "medium": "none",
+   "what": "It shows each packet that passes your computer, taken apart into its layers. It is the microscope of network people.",
+   "how": "The network card hands over a copy of all packets. Wireshark knows the form of each protocol, so it cuts the bits into fields and gives them names. The window has three parts: the list of packets, the layers of one packet, and its raw bytes. What is encrypted stays closed, so you see who talks to whom, but not what they say.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Price of such tools in the late 1990s, about",
+      "value": 1500,
+      "unit": "USD"
+     },
+     {
+      "name": "People who wrote parts of it, more than",
+      "value": 2000,
+      "unit": "authors"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Gerald Combs worked for a small internet provider. The tools to buy cost about 1,500 dollars and did not run on its computers, so he wrote one.",
+     "ref": 191
+    },
+    {
+     "text": "It was called Ethereal until 2006. When Combs changed his job, the old company kept the name. He owned most of the code, so the code moved and got a new name.",
+     "ref": 191
+    },
+    {
+     "text": "The project moved into a foundation of its own in 2023.",
+     "ref": 191
+    }
+   ],
+   "links": {
+    "earlier": [
+     "ethernet"
+    ],
+    "later": [],
+    "instead": [
+     "snmp"
+    ],
+    "madeOf": [
+     "ethernet",
+     "tcp-ip"
+    ],
+    "usedBy": [
+     "kali-linux"
+    ]
+   },
+   "places": [],
+   "look": "Packets run through an open pipe. A magnifier shows one of them, and the screen behind has the three parts of the window.",
+   "refs": [
+    191
+   ]
+  },
+  {
+   "id": "metasploit",
+   "name": "Metasploit",
+   "generation": 5,
+   "from": 2003,
+   "to": null,
+   "family": "security",
+   "medium": "none",
+   "what": "A test bench for known holes. It shows if a hole in your own system is a real danger or only a line in a report.",
+   "how": "It is a collection of parts that fit together. One part fits one known hole. Another part says what happens when the hole opens, for example a message that proves it. A tester with permission picks the two, tries them on the own system, repairs the hole and tries again. Attackers can use the same parts. So a hole with a part in the collection is more urgent.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Known holes covered, about",
+      "value": 900,
+      "unit": "modules"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "H. D. Moore wrote the first version in the language Perl in 2003. By 2007 it was written again from the start in Ruby.",
+     "ref": 192
+    },
+    {
+     "text": "The company Rapid7 bought it in 2009. The framework stayed open. Rapid7 then added a closed edition for money, called Pro.",
+     "ref": 192
+    },
+    {
+     "text": "When a hole becomes known, a part for Metasploit often comes with the news. That helps the defenders to test, and it gives them less time.",
+     "ref": 192
+    }
+   ],
+   "links": {
+    "earlier": [
+     "nmap"
+    ],
+    "later": [
+     "artex"
+    ],
+    "instead": [],
+    "madeOf": [
+     "buffer-overflow",
+     "relational-database"
+    ],
+    "usedBy": [
+     "kali-linux"
+    ]
+   },
+   "places": [],
+   "look": "A padlock is held in a vise on a workbench. An arm carries a test key, and more tools stand ready in the rack.",
+   "refs": [
+    192
+   ]
+  },
+  {
+   "id": "rainbow-table",
+   "name": "Rainbow table",
+   "generation": 5,
+   "from": 2003,
+   "to": null,
+   "family": "security",
+   "medium": "none",
+   "what": "A large list, made in advance, that leads from a scrambled password back to the password. A pinch of salt makes it useless.",
+   "how": "A good service does not keep your password, only its fingerprint, the hash. Nobody can calculate back from it. But you can calculate many passwords forward, once, and keep them. To save space, the table makes long chains and keeps only the first and the last link. The defense is salt: some random letters are added to each password before the hash. Then each password needs a table of its own.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Tables needed for old Unix passwords, with a salt of 12 bits",
+      "value": 4096,
+      "unit": "tables"
+     },
+     {
+      "name": "Salt in modern Linux passwords",
+      "value": 128,
+      "unit": "bits"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The name is about colors. Each column mixes in its own way. Give each way a color, and the table looks like a rainbow.",
+     "ref": 193
+    },
+    {
+     "text": "Philippe Oechslin showed it in 2003. It makes an idea of Martin Hellman better. Hellman is also one of the fathers of public-key cryptography.",
+     "ref": 193
+    },
+    {
+     "text": "It is a trade of time for space: faster than trying all passwords, and smaller than a list of all answers.",
+     "ref": 193
+    },
+    {
+     "text": "The salt is not a secret. It stands beside the hash for all to read. It only has to be different for each person.",
+     "ref": 194
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [
+     "passkey"
+    ],
+    "madeOf": [
+     "winchester-disk"
+    ],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "A real table with chains on it. Each column has its own color, and only the white ends are kept. The red chain leads back to a key. The salt shaker beside it spoils it all.",
+   "refs": [
+    193,
+    194,
+    195
+   ]
+  },
+  {
+   "id": "kali-linux",
+   "name": "Kali Linux",
+   "generation": 6,
+   "from": 2013,
+   "to": null,
+   "family": "security",
+   "medium": "none",
+   "what": "A Linux system that comes with the tools of security testers. It is the toolbox of people who break in with permission.",
+   "how": "It is based on Debian. The tools are already installed and sorted, such as Nmap, Wireshark and Metasploit. You can start it from a USB stick and leave the disk of the computer as it was. That is good for tests, and also for the search for evidence after a crime. It is not made for daily work, say its makers.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "The makers say that the name has no deeper meaning. It is not about the Hindu goddess.",
+     "ref": 196
+    },
+    {
+     "text": "It plays itself in several episodes of the TV series Mr. Robot.",
+     "ref": 196
+    },
+    {
+     "text": "It began as BackTrack in 2006, which was made from two older systems: WHAX and Auditor.",
+     "ref": 197
+    },
+    {
+     "text": "Since 2023 there is Kali Purple, with tools for the defenders.",
+     "ref": 196
+    }
+   ],
+   "links": {
+    "earlier": [
+     "unix"
+    ],
+    "later": [
+     "artex"
+    ],
+    "instead": [],
+    "madeOf": [
+     "nmap",
+     "wireshark",
+     "metasploit"
+    ],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "An open tool case. The lid is the screen, and each tool has its place: a lens, a key, an antenna, a hammer and a USB stick.",
+   "refs": [
+    196,
+    197,
+    198,
+    199
+   ]
   }
  ],
  "external": [
@@ -2879,6 +3439,8 @@
   "electric-telegraph",
   "electronic-exchange",
   "ethernet",
+  "firewall",
+  "flash-memory",
   "floppy-disk",
   "frame-relay",
   "gps",
@@ -2895,6 +3457,7 @@
   "minitel",
   "modem",
   "optical-telegraph",
+  "passkey",
   "punched-card",
   "punched-tape",
   "raised-floor-room",
@@ -2905,6 +3468,7 @@
   "teleprinter",
   "teletype-33",
   "transistor-mainframe",
+  "usb-rubber-ducky",
   "valve-computer",
   "winchester-disk",
   "workstation"
@@ -4183,6 +4747,132 @@
    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
    "year": 2026,
    "supports": "ARTEX frequently writes its name and an intent number into the commands it runs"
+  },
+  {
+   "title": "Buffer overflow",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Buffer_overflow",
+   "year": null,
+   "supports": "Documented by 1972 in the Computer Security Technology Planning Study; Morris worm 1988; Code Red 2001; SQL Slammer 2003; Xbox games 2003; C and C++ without bounds checking; memory randomization, canaries and executable-space protection"
+  },
+  {
+   "title": "Buffer overflow protection",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Buffer_overflow_protection",
+   "year": null,
+   "supports": "Canaries are named after the canary in a coal mine"
+  },
+  {
+   "title": "Keystroke logging",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Keystroke_logging",
+   "year": null,
+   "supports": "Hardware or software; the selectric bug in typewriters of the US Embassy in the mid-1970s; program by Perry Kivolowitz on Usenet, November 17, 1983; legal programs for employers; mostly used to steal passwords"
+  },
+  {
+   "title": "IBM Selectric bug",
+   "publisher": "Crypto Museum",
+   "url": "https://www.cryptomuseum.com/covert/bugs/selectric/index.htm",
+   "year": null,
+   "supports": "16 typewriters at the US Embassy in Moscow and the consulate in Leningrad, from 1976 to 1984; data by radio in short bursts"
+  },
+  {
+   "title": "Rootkit",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Rootkit",
+   "year": null,
+   "supports": "Earliest known rootkit in 1990 by Lane Davis and Steven Dake for SunOS; modified administrative tools; detection from a trusted system; reinstallation; Greek wiretapping case 2004-2005; Lenovo Service Engine 2015"
+  },
+  {
+   "title": "Sony BMG copy protection rootkit scandal",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sony_BMG_copy_protection_rootkit_scandal",
+   "year": null,
+   "supports": "About 22 million CDs; open source code against its licenses; the uninstaller; recall and settlements; quote of Thomas Hesse on NPR"
+  },
+  {
+   "title": "Honeypot (computing)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Honeypot_(computing)",
+   "year": null,
+   "supports": "Bill Cheswick at AT&T Bell Laboratories on January 7, 1991; The Cuckoo's Egg of 1989; UK National Crime Agency in March 2023; production and research honeypots; the bear and the Slavic word medved"
+  },
+  {
+   "title": "Nmap",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Nmap",
+   "year": null,
+   "supports": "Released in September 1997 in Phrack by Gordon Lyon; host, service and operating system detection; ruling of the Supreme Court of Finland in 2003; The Matrix Reloaded; Nmap Public Source License since October 2020; Fedora"
+  },
+  {
+   "title": "Port (computer networking)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Port_(computer_networking)",
+   "year": null,
+   "supports": "A port number is a 16-bit number, from 0 to 65535"
+  },
+  {
+   "title": "Wireshark",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Wireshark",
+   "year": null,
+   "supports": "First version of Ethereal on July 14, 1998, by Gerald Combs; products for about $1500; new name in May 2006 because of the trademark; Wireshark Foundation in 2023; more than 2000 authors; packet capture and protocols"
+  },
+  {
+   "title": "Metasploit",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Metasploit",
+   "year": null,
+   "supports": "Created by H. D. Moore in 2003 in Perl; rewritten in Ruby by 2007; bought by Rapid7 on October 21, 2009; open framework and proprietary Pro edition; about 900 exploits; legitimate and unauthorized use; modules with advisories"
+  },
+  {
+   "title": "Rainbow table",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Rainbow_table",
+   "year": null,
+   "supports": "Philippe Oechslin, Crypto 2003; based on an algorithm by Martin Hellman; colors for the reduction functions; space-time tradeoff; 4096 tables for a 12-bit salt; 128-bit salts today"
+  },
+  {
+   "title": "Salt (cryptography)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Salt_(cryptography)",
+   "year": null,
+   "supports": "Random data for each password, stored with the hash; defense against precomputed tables"
+  },
+  {
+   "title": "Martin Hellman",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Martin_Hellman",
+   "year": null,
+   "supports": "Co-invented public-key cryptography with Whitfield Diffie and Ralph Merkle"
+  },
+  {
+   "title": "Kali Linux",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kali_Linux",
+   "year": null,
+   "supports": "Released on March 13, 2013, by Offensive Security; Mati Aharoni and Devon Kearns; based on Debian testing; name without a deeper meaning; Mr. Robot; Raspberry Pi; Kali Purple in 2023; forensics and penetration tests"
+  },
+  {
+   "title": "BackTrack",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/BackTrack",
+   "year": null,
+   "supports": "Released on May 26, 2006; preceded by WHAX and Auditor Security Collection; succeeded by Kali Linux"
+  },
+  {
+   "title": "Making a Kali bootable USB drive on Windows",
+   "publisher": "Kali Linux",
+   "url": "https://www.kali.org/docs/usb/live-usb-install-with-windows/",
+   "year": null,
+   "supports": "Runs from a USB drive without a change to the disk of the computer"
+  },
+  {
+   "title": "Should I use Kali Linux?",
+   "publisher": "Kali Linux",
+   "url": "https://www.kali.org/docs/introduction/should-i-use-kali-linux/",
+   "year": null,
+   "supports": "Made for professional testers, not for a general desktop"
   }
  ]
 }
