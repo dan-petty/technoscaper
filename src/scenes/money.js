@@ -22,19 +22,24 @@ function inventions(app, file, lib, first, firm) {
   });
 }
 
-/** A hundred coins in each row: the ones that the maker keeps, and all others. */
-function benefit(app, file) {
-  const { kit, eng } = app, { T, box, cyl, at, group } = kit, root = new T.Group(), S = file.share, G = .56, phone = eng.w <= 620, { line, door } = tools(app, new Map(), file), nodes = [], signs = [], boxes = [], ROWS = 7, DEEP = ROWS * G + 1.2, V = (x, y, z) => new T.Vector3(x, y, z), wide = n => Math.max(6, Math.ceil(n / ROWS)) * G + .4;
-  S.rows.forEach((r, i) => {
-    const z = (i - (S.rows.length - 1) / 2) * (DEEP + 1.7), all = [[r.keep, r.keeper, 1], [100 - r.keep, r.rest, 0]], g = group(), left = -(wide(r.keep) + .7 + wide(100 - r.keep)) / 2; let x = left;
-    for (const [n, who, accent] of all) {
+/** Rows of a hundred coins on one slab for each part. rows: [{ name, what, parts: [[count, words, accent], …] }]. Returns the drawing and the group of each row. */
+export function coins(app, rows) {
+  const { kit, eng } = app, { T, box, cyl, at, group } = kit, root = new T.Group(), G = .56, phone = eng.w <= 620, nodes = [], signs = [], boxes = [], ROWS = 7, DEEP = ROWS * G + 1.2, V = (x, y, z) => new T.Vector3(x, y, z), wide = n => Math.max(6, Math.ceil(n / ROWS)) * G + .4;
+  rows.forEach((r, i) => {
+    const z = (i - (rows.length - 1) / 2) * (DEEP + 1.7), g = group(), left = -(r.parts.reduce((s, [n]) => s + wide(n) + .7, -.7)) / 2; let x = left;
+    for (const [n, who, accent] of r.parts) {
       const w = wide(n), cols = Math.ceil(n / ROWS), places = plots(n, cols, G).map(([a, b]) => [x + w / 2 + a, 0, z - DEEP / 2 + .4 + b]); g.add(at(box(w, .12, DEEP, { tone: .9, cast: false }), x + w / 2, -.12, z), kit.many(cyl(.21, .21, .12, {}, 14), places, { tone: .6, accent, eachId: false }));
       signs.push(floor(T, x + .15, z + DEEP / 2 - .85, `${n} ${who}`, w - .2, phone ? .62 : .54, true)); boxes.push(new T.Box3(V(x, -.12, z - DEEP / 2), V(x + w, .2, z + DEEP / 2))); x += w + .7;
     }
     signs.push(floor(T, left + .1, z + DEEP / 2 + .32, r.name, 9, phone ? .74 : .6)); g.userData = { era: 6, part: { n: i + 1, name: r.name, note: r.what } }; root.add(g); nodes.push(g);
   });
+  return { nodes, signs: () => signs, root, ...frame(kit, boxes, [.5, .8, .6]) };
+}
+/** How much of a benefit the maker keeps. */
+function benefit(app, file) {
+  const S = file.share, { line, door } = tools(app, new Map(), file), { nodes, ...drawn } = coins(app, S.rows.map(r => ({ ...r, parts: [[r.keep, r.keeper, 1], [100 - r.keep, r.rest, 0]] })));
   const li = beside(app, S.rows.map((r, i) => ({ name: r.name, nodes: () => [nodes[i]], body: [line('p', r.what, r.ref), ...(r.id === 'gould' ? [door('See the story of the laser', 'links', 'money-laser')] : [])] })), [section('Who gets the benefit?', line('p', S.what, S.ref), line('p', S.why), line('p', S.warn)), door(`See who earned with ${file.items.length} inventions`, 'links', 'money')]);
-  return { root, caption: 'Each coin is one of 100 dollars that a new thing brings. The coins with the color stay with the one who made it.', ...frame(kit, boxes, [.5, .8, .6]), ...li.ways, signs: () => signs };
+  return { ...drawn, ...li.ways, caption: 'Each coin is one of 100 dollars that a new thing brings. The coins with the color stay with the one who made it.' };
 }
 
 /** One tower for each kind of product: all the money of a year. */
