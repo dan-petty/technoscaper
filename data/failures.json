@@ -22,9 +22,197 @@
   {
    "id": "numbers",
    "name": "Numbers and units"
-  }
+  },
+  { "id": "things", "name": "Heat, materials and wear" }
  ],
  "items": [
+  {
+   "id": "cable1858",
+   "name": "The first Atlantic cable",
+   "date": "1858-08-16",
+   "year": 1858,
+   "kind": "things",
+   "what": "The first cable between Europe and America worked for about three weeks. It was badly made, and then a high voltage finished it.",
+   "ref": 35,
+   "story": "On August 16, 1858, the first message went through a cable below the Atlantic. Queen Victoria sent 98 words to the American president, and they took 16 hours. New York celebrated with fireworks and set its Town Hall on fire. The signals became weaker. Wildman Whitehouse, a doctor who had taught himself electricity, raised the voltage to push them through. After about three weeks, the cable was dead. Tests of samples showed that in places the copper was not in the middle, so the cover was thin there.",
+   "quote": {
+    "text": "May the Atlantic telegraph, under the blessing of Heaven, prove to be a bond of perpetual peace and friendship between the kindred nations",
+    "by": "James Buchanan, President of the United States, in his answer to the Queen",
+    "ref": 35
+   },
+   "cost": "The cable was lost. It took until 1866 before a new one worked, and it lasted.",
+   "text": [
+    "flowchart LR",
+    "  subgraph ireland [Ireland]",
+    "    chief[Whitehouse] -->|high voltage| send[Sending station]",
+    "    adviser[William Thomson] -->|weak current| send",
+    "  end",
+    "  subgraph sea [On the sea floor]",
+    "    send --> cable[Copper in tree gum]",
+    "    cable --> thin[Thin place]",
+    "  end",
+    "  thin -->|weaker each day| receive[Newfoundland]",
+    "  receive --> press[New York]"
+   ],
+   "draw": {
+    "chief": "user",
+    "adviser": "user",
+    "send": "terminal",
+    "cable": "cable",
+    "thin": "warning",
+    "receive": "terminal",
+    "press": "document"
+   },
+   "chain": [
+    {
+     "name": "Made in a hurry",
+     "text": "In places, the copper was far from the middle of the cover of tree gum. A part of the cable was left over from the year before.",
+     "ref": 35,
+     "stop": "Each piece is tested under water before it is laid.",
+     "on": ["cable"],
+     "hit": ["cable"]
+    },
+    {
+     "name": "Old and new together",
+     "text": "It was stored, loaded, laid and pulled. This can press the copper through a thin cover.",
+     "ref": 35,
+     "stop": "A cable with a fault stays on land.",
+     "on": ["cable>thin", "thin"],
+     "hit": ["thin"]
+    },
+    {
+     "name": "16 hours for 98 words",
+     "text": "The signals arrived so weak and blurred that nobody could read them fast. The city celebrated all the same.",
+     "ref": 35,
+     "on": ["send", "send>cable", "thin>receive", "receive", "receive>press", "press"]
+    },
+    {
+     "name": "Two men, two opinions",
+     "text": "William Thomson wanted weak currents and a very sensitive instrument. Whitehouse wanted more voltage. They worked against each other.",
+     "ref": 35,
+     "stop": "One person decides, and measurements settle the argument.",
+     "on": ["adviser", "adviser>send", "chief"]
+    },
+    {
+     "name": "More voltage",
+     "text": "Whitehouse raised the voltage. Where the cover has a hole, high voltage burns a larger one. A test under water showed that later.",
+     "ref": 35,
+     "stop": "The voltage has a limit that nobody may pass.",
+     "on": ["chief>send", "send", "send>cable", "cable>thin"],
+     "hit": ["thin"]
+    },
+    {
+     "name": "Silence",
+     "text": "After about three weeks, no more signals came. Whitehouse was dismissed. The cable might have failed in any case.",
+     "ref": 35,
+     "on": ["receive", "thin>receive"],
+     "hit": ["receive"],
+     "cut": ["thin>receive"]
+    }
+   ],
+   "quirk": {
+    "text": "Whitehouse was a surgeon in Brighton before he became the chief electrician of the cable.",
+    "ref": 36
+   },
+   "doors": [
+    ["assembly:oldcable", "Take a telegraph cable apart"],
+    ["tech:atlantic-cable-1858", "Read about: the cable of 1858"]
+   ]
+  },
+  {
+   "id": "telstar",
+   "name": "Telstar and the bomb",
+   "date": "1962-07-09",
+   "year": 1962,
+   "kind": "things",
+   "what": "A nuclear test in space filled the orbit of the first television satellite with radiation, one day before its start. Its transistors failed after four months.",
+   "ref": 37,
+   "story": "On July 9, 1962, the United States exploded a nuclear bomb 400 km above the Pacific. The next day, Telstar 1 started into the same region of space. It sent the first live television across the Atlantic. But the bomb had left a belt of fast particles around the Earth, and more tests followed. They slowly destroyed the transistors. In November, Telstar stopped. Engineers brought it back in January 1963 with a trick, and lost it for good on February 21. Other satellites failed too.",
+   "cost": "At least six satellites failed. In Hawaii, 1,450 km away, about 300 street lamps went out.",
+   "text": [
+    "flowchart LR",
+    "  subgraph ground [It goes up]",
+    "    test[Test island]",
+    "    us[Station in Maine]",
+    "  end",
+    "  subgraph space [In space]",
+    "    bomb[Bomb, 400 km up] --> belt[Belt of particles]",
+    "    belt -->|hits transistors| star[Telstar 1]",
+    "    belt --> others[Other satellites]",
+    "  end",
+    "  subgraph down [It comes down]",
+    "    hawaii[Hawaii]",
+    "    fr[Station in France]",
+    "  end",
+    "  test -->|rocket| bomb",
+    "  bomb -->|pulse| hawaii",
+    "  us -->|television| star",
+    "  star --> fr"
+   ],
+   "draw": {
+    "test": "mast",
+    "hawaii": "building",
+    "us": "mast",
+    "fr": "mast",
+    "bomb": "fire",
+    "belt": "loop",
+    "star": "satellite",
+    "others": "satellite"
+   },
+   "chain": [
+    {
+     "name": "A bomb in space",
+     "text": "The test had the name Starfish Prime. Its force was 1.4 million tons of TNT. It took place 400 km up.",
+     "ref": 38,
+     "stop": "No nuclear tests in space. A treaty said so one year later.",
+     "on": ["test", "test>bomb", "bomb"]
+    },
+    {
+     "name": "Lamps go out in Hawaii",
+     "text": "The explosion sent out a strong electric pulse. It put out about 300 street lamps, set off burglar alarms and damaged a telephone link.",
+     "ref": 38,
+     "on": ["bomb>hawaii", "hawaii"],
+     "hit": ["hawaii"]
+    },
+    {
+     "name": "The particles stay",
+     "text": "Fast particles were caught in the magnetic field of the Earth. They made a belt that stayed there.",
+     "ref": 38,
+     "on": ["bomb>belt", "belt"]
+    },
+    {
+     "name": "Telstar starts a day later",
+     "text": "It carried the first live television between America and Europe, telephone calls and pictures by fax.",
+     "ref": 37,
+     "stop": "The start waits until the radiation has been measured.",
+     "on": ["us", "us>star", "star", "star>fr", "fr"]
+    },
+    {
+     "name": "The transistors age",
+     "text": "In each orbit, the particles hit the electronics. More tests followed, one of them by the Soviet Union in October. Other satellites failed too.",
+     "ref": 37,
+     "stop": "The transistors get a shield, and are tested with radiation.",
+     "on": ["belt>star", "star", "belt>others", "others"],
+     "hit": ["star", "others"]
+    },
+    {
+     "name": "A short return",
+     "text": "In November 1962, it stopped. In January 1963, the engineers got it to work again. On February 21, the next transistor failed.",
+     "ref": 37,
+     "on": ["us>star", "star>fr"],
+     "hit": ["star"],
+     "cut": ["us>star", "star>fr"]
+    }
+   ],
+   "quirk": {
+    "text": "Telstar 1 is still in orbit around the Earth. It has been silent since 1963.",
+    "ref": 37
+   },
+   "doors": [
+    ["assembly:telstar", "Take Telstar apart"],
+    ["tech:telstar", "Read about: Telstar"]
+   ]
+  },
   {
    "id": "mariner",
    "name": "Mariner 1",
@@ -108,6 +296,108 @@
    },
    "doors": [
     ["tech:deep-space-network", "Read about: Deep Space Network"]
+   ]
+  },
+  {
+   "id": "apollo13",
+   "name": "Apollo 13",
+   "date": "1970-04-13",
+   "year": 1970,
+   "kind": "things",
+   "what": "An oxygen tank burst on the way to the moon. Its heater switch had been made for 28 volts and got 65. Three men came home in the ship that was built for the landing.",
+   "ref": 49,
+   "story": "On April 13, 1970, about 56 hours after the start, the crew of Apollo 13 turned on fans in an oxygen tank. A damaged wire set its cover on fire, and the tank burst. The ship lost its oxygen and its electricity. The damage was weeks old: during a test on the ground, a switch had failed because it got more voltage than it was made for, and a heater had burned the wires. The crew moved into the lunar module, flew around the moon and landed safely on April 17.",
+   "quote": {
+    "text": "Houston, we've had a problem.",
+    "by": "Jim Lovell, commander of Apollo 13",
+    "ref": 49
+   },
+   "cost": "No moon landing. All three men came back alive.",
+   "text": [
+    "flowchart LR",
+    "  subgraph ground [Before the start]",
+    "    power[65 volts] --> switch[Switch for 28 volts]",
+    "    switch -->|does not open| heater[Heater]",
+    "    gauge[Gauge up to 29 degrees] --> crew[Technician]",
+    "  end",
+    "  subgraph ship [Service module]",
+    "    tank[Oxygen tank 2] -->|bursts| other[Oxygen tank 1]",
+    "    other --> cells[Fuel cells]",
+    "  end",
+    "  heater -->|burned wires| tank",
+    "  cells -->|no power| cabin[Command module]",
+    "  lunar[Lunar module] -->|air and power| men[Three men]",
+    "  cabin --> men",
+    "  houston[Houston] -->|new plans| lunar"
+   ],
+   "draw": {
+    "power": "plug",
+    "switch": "gear",
+    "heater": "fire",
+    "gauge": "gauge",
+    "crew": "user",
+    "tank": "database",
+    "other": "database",
+    "cells": "battery",
+    "cabin": "module",
+    "lunar": "satellite",
+    "men": "users",
+    "houston": "computer"
+   },
+   "chain": [
+    {
+     "name": "The wrong switch",
+     "text": "From 1965 on, the tanks were to work with 65 volts on the ground. The maker still put in switches for 28 volts, and nobody noticed.",
+     "ref": 49,
+     "stop": "Each part is checked again when the plan changes.",
+     "on": ["power", "power>switch", "switch"],
+     "hit": ["switch"]
+    },
+    {
+     "name": "Hours of heat",
+     "text": "Before the start, the tank did not empty as it should. So people heated the oxygen out. The switch failed and did not turn the heater off.",
+     "ref": 49,
+     "stop": "A tank that does not work as it should is replaced.",
+     "on": ["switch>heater", "heater"],
+     "hit": ["heater"]
+    },
+    {
+     "name": "A gauge with an end",
+     "text": "Inside, it may have become 540 degrees Celsius hot. The gauge could show only up to 29, so the technician saw nothing unusual.",
+     "ref": 49,
+     "stop": "The gauge shows more than what is normal.",
+     "on": ["gauge", "gauge>crew", "crew"]
+    },
+    {
+     "name": "One turn of the fans",
+     "text": "In space, the fans mixed the oxygen. A bare wire made a spark, and the tank burst. The other tank lost its oxygen too.",
+     "ref": 49,
+     "stop": "No material that can burn is inside the tank.",
+     "on": ["heater>tank", "tank", "tank>other", "other"],
+     "hit": ["tank", "other"]
+    },
+    {
+     "name": "No air, no power",
+     "text": "Oxygen also makes the electricity and the water of the ship. The command module had to be turned off.",
+     "ref": 49,
+     "on": ["other>cells", "cells", "cells>cabin", "cabin", "cabin>men"],
+     "hit": ["cells", "cabin"],
+     "cut": ["cells>cabin"]
+    },
+    {
+     "name": "A lifeboat for the way home",
+     "text": "The lunar module was built for two men and two days. Houston found ways to keep three men alive in it for four days.",
+     "ref": 49,
+     "on": ["houston", "houston>lunar", "lunar", "lunar>men", "men"]
+    }
+   ],
+   "quirk": {
+    "text": "The filters for the air of one ship did not fit into the other. The crew built an adapter from things on board, by instructions from Houston.",
+    "ref": 49
+   },
+   "doors": [
+    ["assembly:booster", "Take a rocket apart"],
+    ["tech:integrated-circuit", "Read about: the chip that flew to the moon"]
    ]
   },
   {
@@ -309,6 +599,104 @@
    ]
   },
   {
+   "id": "chernobyl",
+   "name": "Chernobyl",
+   "date": "1986-04-26",
+   "year": 1986,
+   "kind": "things",
+   "what": "A test of the safety systems went wrong at night. The emergency button should have stopped the reactor. Because of how it was built, the button made its power jump.",
+   "ref": 50,
+   "story": "On April 26, 1986, the crew of reactor 4 at Chernobyl tested if a turbine that runs down could still drive the pumps. The test came many hours late and fell to the night shift. The power had dropped too far, and to raise it, almost all control rods were pulled out. When the crew pressed the emergency button, the rods went in with tips of graphite first. For a moment, these made the reaction stronger. The reactor exploded, and radioactive dust spread over Europe. The government said nothing for two days.",
+   "quote": {
+    "text": "Apparently, there was a widespread view that the conditions under which the positive scram effect would be important would never occur.",
+    "by": "Report INSAG-7 of the International Atomic Energy Agency",
+    "ref": 50
+   },
+   "cost": "2 workers died in the explosion and 28 of radiation sickness soon after. Estimates of later deaths go from 4,000 to 16,000. About 117,000 people had to leave their homes.",
+   "text": [
+    "flowchart LR",
+    "  subgraph design [Known before]",
+    "    other[Reactor at Ignalina] -->|warning of 1983| office[Ministry and designers]",
+    "  end",
+    "  subgraph plant [Reactor 4]",
+    "    grid[Power grid] -->|wait| shift[Night shift]",
+    "    shift -->|pulls rods out| core[Reactor]",
+    "    shift -->|emergency button| rods[Rods with graphite tips]",
+    "    rods --> core",
+    "  end",
+    "  office -->|does not tell| shift",
+    "  core -->|explosion| cloud[Radioactive dust]",
+    "  cloud --> town[Town of Pripyat]",
+    "  cloud --> sweden[Sweden]"
+   ],
+   "draw": {
+    "other": "gauge",
+    "office": "building",
+    "grid": "plug",
+    "shift": "users",
+    "core": "gear",
+    "rods": "off",
+    "cloud": "cloud",
+    "town": "building",
+    "sweden": "lens"
+   },
+   "chain": [
+    {
+     "name": "A warning from Lithuania",
+     "text": "In 1983, a reactor of the same kind jumped in power when its rods went in. No measures followed.",
+     "ref": 50,
+     "stop": "The rods are changed in all reactors of this kind.",
+     "on": ["other", "other>office", "office"],
+     "hit": ["office"]
+    },
+    {
+     "name": "The operators do not know",
+     "text": "The authors of the test did not know how this reactor behaves in such a state. They thought of it as an electrical test. The designers were not asked.",
+     "ref": 50,
+     "stop": "The designers of the reactor must agree to the test.",
+     "on": ["office>shift"]
+    },
+    {
+     "name": "The test comes late",
+     "text": "Kyiv needed electricity, so the test had to wait. The day shift had prepared for it. The night shift had very little time to do so.",
+     "ref": 50,
+     "stop": "A test that is late is planned again for another day.",
+     "on": ["grid", "grid>shift", "shift"]
+    },
+    {
+     "name": "An unstable reactor",
+     "text": "The power dropped almost to zero. To raise it, nearly all of the 211 rods were pulled out. More steam now meant more power, and that made more steam.",
+     "ref": 50,
+     "stop": "With too few rods inside, the reactor turns itself off.",
+     "on": ["shift>core", "core"],
+     "hit": ["core"]
+    },
+    {
+     "name": "The button",
+     "text": "At 1:23, the emergency button was pressed. The tips of graphite pushed water away, and the power jumped. Seconds later, the reactor exploded.",
+     "ref": 50,
+     "stop": "The rods have no tips that raise the power.",
+     "on": ["shift>rods", "rods", "rods>core", "core"],
+     "hit": ["rods", "core"]
+    },
+    {
+     "name": "Two days of silence",
+     "text": "The first 49,000 people had to leave after 36 hours. The government spoke only when Sweden had measured the radiation.",
+     "ref": 50,
+     "on": ["core>cloud", "cloud", "cloud>town", "town", "cloud>sweden", "sweden"],
+     "hit": ["town"]
+    }
+   ],
+   "quirk": {
+    "text": "The other reactors of this kind were changed after the accident. A number of them still make electricity in Russia.",
+    "ref": 50
+   },
+   "doors": [
+    ["tech:nuclear-power", "Read about: nuclear power"],
+    ["assembly:reactor", "Take a reactor apart"]
+   ]
+  },
+  {
    "id": "morris",
    "name": "The Morris worm",
    "date": "1988-11-02",
@@ -396,7 +784,7 @@
   },
   {
    "id": "att",
-   "name": "The long-distance crash",
+   "name": "The AT&T crash",
    "date": "1990-01-15",
    "year": 1990,
    "kind": "networks",
@@ -424,7 +812,7 @@
     "  people[Callers] --> all"
    ],
    "draw": {
-    "line": "junction",
+    "line": "warning",
     "one": "switch",
     "two": "switch",
     "three": "switch",
@@ -486,6 +874,91 @@
    "doors": [
     ["tech:digital-exchange", "Read about: digital exchanges"],
     ["links:failures-facebook", "See a later one: Facebook disappears"]
+   ]
+  },
+  {
+   "id": "hubble",
+   "name": "The mirror of Hubble",
+   "date": "1990-04-24",
+   "year": 1990,
+   "kind": "numbers",
+   "what": "The mirror of the space telescope was polished very exactly, but to the wrong shape. The instrument that checked it had been put together with an error of 1.3 mm.",
+   "ref": 39,
+   "story": "The Hubble Space Telescope started on April 24, 1990. Within weeks, its pictures showed that something was wrong: stars were blurred. The main mirror was too flat at its edge, by about 1/450 of a millimeter. The company had used a special instrument to guide the polishing, and one lens in it was 1.3 mm out of place. Simpler instruments had shown the error during the work. Nobody believed them, because the special one was thought to be better. In December 1993, astronauts put in new parts that correct it.",
+   "cost": "More than three years with blurred pictures, until astronauts repaired it in space.",
+   "text": [
+    "flowchart LR",
+    "  subgraph factory [The factory]",
+    "    test[Testing instrument] -->|guides the work| mirror[Main mirror]",
+    "    simple[Simpler instruments] -->|they show an error| team[Experts]",
+    "    team --> mirror",
+    "  end",
+    "  mirror -->|start in 1990| hubble",
+    "  subgraph orbit [In orbit]",
+    "    hubble[Hubble] --> image[Blurred pictures]",
+    "    crew[Astronauts] -->|new parts| hubble",
+    "  end"
+   ],
+   "draw": {
+    "test": "gauge",
+    "mirror": "lens",
+    "simple": "flask",
+    "team": "users",
+    "hubble": "telescope",
+    "image": "camera",
+    "crew": "users"
+   },
+   "chain": [
+    {
+     "name": "A lens in the wrong place",
+     "text": "One lens of the instrument stood 1.3 mm off. A worker saw a gap and filled it with a simple metal washer.",
+     "ref": 39,
+     "stop": "The worker asks why there is a gap.",
+     "on": ["test"],
+     "hit": ["test"]
+    },
+    {
+     "name": "Exactly wrong",
+     "text": "The instrument guided the polishing. The mirror became one of the smoothest in the world, with the wrong shape.",
+     "ref": 39,
+     "on": ["test>mirror", "mirror"],
+     "hit": ["mirror"]
+    },
+    {
+     "name": "Other tests disagree",
+     "text": "Two simpler instruments showed the error. The experts thought that these instruments were wrong, and went on.",
+     "ref": 39,
+     "stop": "Two tests disagree, so somebody finds out why.",
+     "on": ["simple", "simple>team", "team", "team>mirror"]
+    },
+    {
+     "name": "Nobody checks again",
+     "text": "The maker did not bring in the designers of the optics. NASA accepted the result of one single instrument.",
+     "ref": 39,
+     "stop": "The customer orders one more test, with another method.",
+     "on": ["team"]
+    },
+    {
+     "name": "Blurred stars",
+     "text": "Within weeks after the start, the pictures showed the problem. It was too late to change the mirror.",
+     "ref": 39,
+     "on": ["mirror>hubble", "hubble", "hubble>image", "image"],
+     "hit": ["image"]
+    },
+    {
+     "name": "Glasses for Hubble",
+     "text": "The error was known exactly. So new parts could have the same error in the other direction. Astronauts put them in, in December 1993.",
+     "ref": 39,
+     "on": ["crew", "crew>hubble"]
+    }
+   ],
+   "quirk": {
+    "text": "A comedy film of 1991 shows Hubble on a wall of disasters, beside the Titanic and the Hindenburg.",
+    "ref": 39
+   },
+   "doors": [
+    ["links:failures-orbiter", "See another one: Mars Climate Orbiter"],
+    ["tech:image-sensor", "Read about: image sensors"]
    ]
   },
   {
@@ -1029,6 +1502,93 @@
    ]
   },
   {
+   "id": "capacitors",
+   "name": "The leaking capacitors",
+   "date": "2002-09-01",
+   "year": 2002,
+   "kind": "things",
+   "what": "For years, small parts on the main boards of computers swelled, leaked and burst. The liquid inside had a wrong recipe, perhaps from a theft that went wrong.",
+   "ref": 40,
+   "story": "A capacitor stores a little electricity and keeps the voltage steady. Between 1999 and 2007, very many of them failed early, above all from some makers in Taiwan. The liquid inside made gas until the can burst. Newspapers told a story of spies: a scientist took a secret recipe from a Japanese company to China, his colleagues took it to Taiwan, and the copy was not complete. Computers of Dell, HP, Apple, IBM and Intel had these parts.",
+   "cost": "Dell alone spent about 420 million dollars in 2005 to replace main boards and to find the bad ones.",
+   "text": [
+    "flowchart LR",
+    "  subgraph recipe [The recipe]",
+    "    japan[Maker in Japan] -->|a scientist leaves| china[Company in China]",
+    "    china -->|copy with a gap| taiwan[Makers in Taiwan]",
+    "  end",
+    "  taiwan --> part[Capacitors]",
+    "  subgraph product [The products]",
+    "    part --> board[Main boards]",
+    "    board --> dell[Dell, HP, Apple, IBM]",
+    "  end",
+    "  dell --> desk[Computers in offices]"
+   ],
+   "draw": {
+    "japan": "flask",
+    "china": "document",
+    "taiwan": "building",
+    "part": "battery",
+    "board": "chip",
+    "dell": "parcel",
+    "desk": "computer"
+   },
+   "chain": [
+    {
+     "name": "A recipe travels",
+     "text": "In 2001, a scientist left the company Rubycon in Japan and took his knowledge to a company in China. That is what newspapers reported.",
+     "ref": 40,
+     "on": ["japan", "japan>china", "china"]
+    },
+    {
+     "name": "The copy has a gap",
+     "text": "Colleagues took the recipe to Taiwan. It lacked the substances that keep the liquid stable.",
+     "ref": 40,
+     "stop": "The maker tests the parts for as long as they must last.",
+     "on": ["china>taiwan", "taiwan"],
+     "hit": ["taiwan"]
+    },
+    {
+     "name": "Gas in a small can",
+     "text": "Tests of failed parts found too much water and too little protection. The metal reacted with the water and made hydrogen.",
+     "ref": 40,
+     "stop": "The buyer opens samples and checks what is inside.",
+     "on": ["taiwan>part", "part"],
+     "hit": ["part"]
+    },
+    {
+     "name": "Cheap parts everywhere",
+     "text": "The parts cost less, and many makers bought them without knowing the fault. They went into boards, graphics cards and power supplies.",
+     "ref": 40,
+     "stop": "A maker buys the same part from more than one source.",
+     "on": ["part>board", "board", "board>dell"]
+    },
+    {
+     "name": "Computers of a big brand",
+     "text": "From May 2003 to July 2005, Dell sold 11.8 million office computers of a series that suffered from these parts.",
+     "ref": 41,
+     "on": ["dell", "dell>desk"],
+     "hit": ["dell"]
+    },
+    {
+     "name": "They burst after years",
+     "text": "Most of the parts were made until 2003 and failed between 2002 and 2005. The computers became unstable or stopped.",
+     "ref": 40,
+     "on": ["desk", "board"],
+     "hit": ["desk", "board"]
+    }
+   ],
+   "quirk": {
+    "text": "A magazine for makers of such parts gave the first warning in September 2002. Most people learned of it later, from a man who tuned computers for speed.",
+    "ref": 40
+   },
+   "doors": [
+    ["assembly:towerpc", "Take a computer apart"],
+    ["tech:ibm-pc", "Read about: the PC"]
+   ],
+   "when": "1999 to 2007"
+  },
+  {
    "id": "slammer",
    "name": "SQL Slammer",
    "date": "2003-01-25",
@@ -1203,6 +1763,100 @@
    ]
   },
   {
+   "id": "redring",
+   "name": "The red ring of the Xbox",
+   "date": "2005-11-22",
+   "year": 2005,
+   "kind": "things",
+   "what": "Three red lights on an Xbox 360 meant that it was dead. Tiny solder joints cracked, because the chip became warm and cold again and again.",
+   "ref": 42,
+   "story": "The Xbox 360 came in November 2005, before Christmas and in a hurry. The first ones failed almost at once, with three red lights in a ring. In the factory, warnings had come early, and an engineer had asked to stop the line. Microsoft spoke of single cases. In July 2007, it accepted the problem and gave three years of warranty. The cause became public only in 2021: joints inside the graphics chip broke, not from the highest heat but from the change between warm and cold.",
+   "quote": {
+    "text": "If we hadn't made that decision there and then, and tried to fudge over this problem, then the Xbox brand and Xbox One wouldn't exist today.",
+    "by": "Peter Moore of Microsoft, in 2015, on paying for the repair",
+    "ref": 42
+   },
+   "cost": "1.15 billion dollars for repairs and shipping. One estimate of 2009 says that about 24 percent failed.",
+   "text": [
+    "flowchart LR",
+    "  subgraph maker [Microsoft]",
+    "    engineer[Engineer] -->|stop the line| boss[Management]",
+    "    boss -->|must be on time| line[Factory]",
+    "  end",
+    "  line --> box",
+    "  subgraph home [At home]",
+    "    user[Player] -->|on and off| box[Xbox 360]",
+    "    box --> gpu[Graphics chip]",
+    "    gpu -->|warm, cold, warm| joint[Solder joints]",
+    "  end",
+    "  joint -->|cracks| ring[Three red lights]",
+    "  ring -->|sent back| boss"
+   ],
+   "draw": {
+    "engineer": "user",
+    "boss": "building",
+    "line": "gear",
+    "user": "user",
+    "box": "module",
+    "gpu": "chip",
+    "joint": "link",
+    "ring": "warning"
+   },
+   "chain": [
+    {
+     "name": "A tight date",
+     "text": "The design changed late. A hard disk was added and stood in the way of the air. There was not enough time for tests.",
+     "ref": 42,
+     "stop": "The date moves when the tests are not done.",
+     "on": ["boss", "boss>line", "line"]
+    },
+    {
+     "name": "An early warning",
+     "text": "In August 2005, Microsoft knew of many problems. An engineer asked to stop the line. It went on, so that the shops would get their boxes.",
+     "ref": 42,
+     "stop": "The line stops when an engineer asks for it.",
+     "on": ["engineer", "engineer>boss"],
+     "hit": ["boss"]
+    },
+    {
+     "name": "Warm and cold",
+     "text": "Each time the box is turned on and off, the chip and its base grow and shrink, and not by the same amount.",
+     "ref": 42,
+     "stop": "A test turns the box on and off thousands of times.",
+     "on": ["line>box", "box", "user", "user>box", "box>gpu", "gpu"]
+    },
+    {
+     "name": "The joints crack",
+     "text": "Tiny balls of solder hold the chip. They cracked. For years, people blamed another solder, the one without lead.",
+     "ref": 42,
+     "on": ["gpu>joint", "joint"],
+     "hit": ["joint"]
+    },
+    {
+     "name": "Three red lights",
+     "text": "The box was dead. Microsoft first spoke of single cases and of a normal rate of faults.",
+     "ref": 42,
+     "on": ["joint>ring", "ring"],
+     "hit": ["ring"]
+    },
+    {
+     "name": "The bill",
+     "text": "In July 2007, Microsoft gave three years of warranty for this fault. It cost 1.15 billion dollars.",
+     "ref": 42,
+     "on": ["ring>boss", "boss"]
+    }
+   ],
+   "quirk": {
+    "text": "In December 2024, Microsoft sold a Christmas sweater with the red ring on it.",
+    "ref": 42
+   },
+   "doors": [
+    ["tech:graphics-card", "Read about: graphics cards"],
+    ["tech:integrated-circuit", "Read about: integrated circuits"]
+   ],
+   "when": "November 2005 to 2009"
+  },
+  {
    "id": "knight",
    "name": "Knight Capital",
    "date": "2012-08-01",
@@ -1284,6 +1938,102 @@
    "doors": [
     ["tech:continuous-delivery", "Read about: Continuous delivery"],
     ["diagram:cloud-delivery", "See a safe way to deliver"]
+   ]
+  },
+  {
+   "id": "dreamliner",
+   "name": "The Boeing 787 battery",
+   "date": "2013-01-07",
+   "year": 2013,
+   "kind": "things",
+   "what": "In one month, the batteries of two new airplanes burned. For the first time since 1979, a whole type of airliner had to stay on the ground.",
+   "ref": 43,
+   "story": "On January 7, 2013, a battery burned in an empty Boeing 787 at the airport of Boston. Nine days later, another 787 landed in Japan with smoke from a battery. The authority kept all of them on the ground. One cell had a short circuit inside. It became hot, and its heat set off the next cells. Boeing had expected such a failure once in 10 million hours of flight. Two came in 52,000 hours. The aircraft flew again with a heavy case around each battery.",
+   "quote": {
+    "text": "an internal short circuit within a cell [...] which led to a thermal runaway that cascaded to adjacent cells, resulting in the release of smoke and fire",
+    "by": "US National Transportation Safety Board, 2014, on the probable cause",
+    "ref": 43
+   },
+   "cost": "All 50 aircraft were grounded. For the airline ANA alone, that was estimated at over 1.1 million dollars a day.",
+   "text": [
+    "flowchart LR",
+    "  subgraph before [Before the first flight]",
+    "    maker[Maker of the cells]",
+    "    boeing[Boeing] -->|once in 10 million hours| faa[Authority FAA]",
+    "  end",
+    "  subgraph plane [Boeing 787]",
+    "    cell[One cell] -->|heat| next[Next cells]",
+    "    next -->|smoke and fire| bay[Electronics bay]",
+    "  end",
+    "  maker --> cell",
+    "  faa -->|permit| air[Airliner]",
+    "  bay --> air",
+    "  fix[Heavy case] -->|added in 2013| next"
+   ],
+   "draw": {
+    "maker": "gear",
+    "cell": "battery",
+    "boeing": "building",
+    "faa": "certificate",
+    "next": "battery",
+    "bay": "fire",
+    "air": "plane",
+    "fix": "safe"
+   },
+   "chain": [
+    {
+     "name": "A small fault in a cell",
+     "text": "The way the cells were made could leave faults that the inspection did not find, says the investigation.",
+     "ref": 43,
+     "stop": "The inspection looks inside each cell.",
+     "on": ["maker", "maker>cell", "cell"],
+     "hit": ["cell"]
+    },
+    {
+     "name": "A number on paper",
+     "text": "Boeing expected one such event in 10 million hours. It did not test the worst case, and the authority did not demand it.",
+     "ref": 43,
+     "stop": "A test sets one cell on fire and watches the others.",
+     "on": ["boeing", "boeing>faa", "faa", "faa>air"]
+    },
+    {
+     "name": "A short circuit",
+     "text": "On January 7, 2013, one cell in a parked aircraft had a short circuit and became very hot.",
+     "ref": 43,
+     "on": ["cell"],
+     "hit": ["cell"]
+    },
+    {
+     "name": "One lights the next",
+     "text": "The heat went to the next cells, and they burned too. Batteries of this kind also give oxygen to the fire.",
+     "ref": 43,
+     "stop": "Walls between the cells keep the heat in one of them.",
+     "on": ["cell>next", "next"],
+     "hit": ["next"]
+    },
+    {
+     "name": "Smoke in the air",
+     "text": "On January 16, a 787 of the airline ANA landed at once, after a warning of smoke. The passengers left it over the slides.",
+     "ref": 43,
+     "stop": "A strong case leads smoke and heat outside.",
+     "on": ["next>bay", "bay", "bay>air", "air"],
+     "hit": ["bay", "air"]
+    },
+    {
+     "name": "A heavy box",
+     "text": "The new case weighs 84 kg. It used up the weight that the light battery had saved.",
+     "ref": 43,
+     "on": ["fix", "fix>next"]
+    }
+   ],
+   "quirk": {
+    "text": "The two batteries failed after 52,000 hours of flight in all aircraft together. The calculation had said 10 million.",
+    "ref": 43
+   },
+   "doors": [
+    ["assembly:battery", "Take a battery apart"],
+    ["assembly:airliner", "Take an airliner apart"],
+    ["tech:lithium-ion-battery", "Read about: the lithium-ion battery"]
    ]
   },
   {
@@ -1465,6 +2215,99 @@
    "doors": [
     ["tech:git", "Read about: Git"],
     ["tech:continuous-delivery", "Read about: Continuous delivery"]
+   ]
+  },
+  {
+   "id": "note7",
+   "name": "The Galaxy Note 7",
+   "date": "2016-09-02",
+   "year": 2016,
+   "kind": "things",
+   "what": "A new phone caught fire because the layers in its battery touched. Samsung replaced it with phones that had another battery, and those burned too.",
+   "ref": 44,
+   "story": "Samsung sold the Galaxy Note 7 from August 2016. On September 2, it stopped the sale, because phones had caught fire. In the batteries of the first maker, the layers were bent at a corner and could touch. Customers got new phones with a battery from a second maker. That company had to deliver quickly, and its welding left sharp points that pushed through the thin film between the layers. The new phones burned as well. On October 11, Samsung ended the product.",
+   "cost": "Analysts expected about 17 billion dollars less in sales. In the United States, 92 batteries had overheated by September 15.",
+   "text": [
+    "flowchart LR",
+    "  subgraph first [First battery]",
+    "    one[Maker 1] -->|bent layers| cell1[Battery 1]",
+    "  end",
+    "  subgraph second [Second battery]",
+    "    two[Maker 2] -->|sharp weld points| cell2[Battery 2]",
+    "  end",
+    "  cell1 --> old[First phones]",
+    "  cell2 --> new[New phones]",
+    "  samsung[Samsung] -->|exchange| new",
+    "  samsung -->|hurry| two",
+    "  old --> user[Owners]",
+    "  new --> user",
+    "  user -->|not on board| plane[Airlines]"
+   ],
+   "draw": {
+    "one": "gear",
+    "cell1": "battery",
+    "two": "gear",
+    "cell2": "battery",
+    "old": "phone",
+    "new": "phone",
+    "samsung": "building",
+    "user": "users",
+    "plane": "plane"
+   },
+   "chain": [
+    {
+     "name": "Too little room",
+     "text": "In the first battery, the layers were bent at the upper right corner. Plus and minus could touch.",
+     "ref": 44,
+     "stop": "An X-ray picture of each battery shows bent layers.",
+     "on": ["one", "one>cell1", "cell1"],
+     "hit": ["cell1"]
+    },
+    {
+     "name": "Phones on fire",
+     "text": "Samsung stopped the sale on September 2, 2016. By September 15, it knew of 92 hot batteries in the United States. In 26 cases, people were burned.",
+     "ref": 45,
+     "on": ["cell1>old", "old", "old>user", "user"],
+     "hit": ["old"]
+    },
+    {
+     "name": "A quick exchange",
+     "text": "Samsung promised new phones and ordered many more batteries from a second maker.",
+     "ref": 44,
+     "stop": "The exchange waits until the cause is known for certain.",
+     "on": ["samsung", "samsung>two", "two"]
+    },
+    {
+     "name": "Another fault",
+     "text": "The work was done in a hurry. The welding left points that could go through the film, and some batteries had no insulating tape.",
+     "ref": 44,
+     "stop": "The new battery passes the same tests as a new product.",
+     "on": ["two>cell2", "cell2"],
+     "hit": ["cell2"]
+    },
+    {
+     "name": "The new ones burn too",
+     "text": "In October, new phones caught fire. Airlines did not let them on board.",
+     "ref": 44,
+     "on": ["cell2>new", "new", "samsung>new", "new>user", "user>plane", "plane"],
+     "hit": ["new"]
+    },
+    {
+     "name": "The end after two months",
+     "text": "On October 11, Samsung ended the phone. An update then stopped the last ones from charging, so that people would send them back.",
+     "ref": 44,
+     "on": ["samsung", "old", "new"],
+     "hit": ["old", "new"]
+    }
+   ],
+   "quirk": {
+    "text": "Samsung sent out fireproof boxes for the way back.",
+    "ref": 44
+   },
+   "doors": [
+    ["assembly:battery", "Take a battery apart"],
+    ["assembly:phone", "Take a phone apart"],
+    ["tech:lithium-ion-battery", "Read about: the lithium-ion battery"]
    ]
   },
   {
@@ -1757,8 +2600,103 @@
    ]
   },
   {
+   "id": "daejeon",
+   "name": "The cloud that burned",
+   "date": "2025-09-26",
+   "year": 2025,
+   "kind": "things",
+   "what": "Workers moved batteries in a data center of the South Korean government. One exploded. The fire destroyed 96 systems, and one of them had no copy.",
+   "ref": 46,
+   "story": "On September 26, 2025, workers took batteries out of a government data center in Daejeon, to bring them to the basement. One exploded and set others on fire. 709 systems of the government went offline. 96 were destroyed. For 95 of them there was a copy. The last one was G-Drive, where officials kept their documents: 858 terabytes were probably lost for good. The police found that the workers had no experience with such work, and five people were charged with negligence.",
+   "quote": {
+    "text": "The G-Drive couldn't have a backup system due to its large capacity.",
+    "by": "An official who was not named, to the newspaper The Chosun",
+    "ref": 46
+   },
+   "cost": "709 systems offline and 384 battery cells burned. After two weeks, 31 percent of the systems worked again.",
+   "text": [
+    "flowchart LR",
+    "  subgraph work [The work of that evening]",
+    "    crew[Workers without practice] -->|cables off| ups[Batteries]",
+    "    aux[Second power supply] -->|still on| ups",
+    "  end",
+    "  ups -->|explosion| fire[Fire]",
+    "  subgraph hall [Data hall, fifth floor]",
+    "    fire --> many[95 systems]",
+    "    fire --> drive[G-Drive]",
+    "  end",
+    "  many -->|copy| safe[Copies]",
+    "  state[Officials] -->|all documents| drive"
+   ],
+   "draw": {
+    "crew": "users",
+    "ups": "battery",
+    "aux": "plug",
+    "fire": "fire",
+    "many": "rack",
+    "drive": "drive",
+    "safe": "bucket",
+    "state": "users"
+   },
+   "chain": [
+    {
+     "name": "Batteries beside servers",
+     "text": "The batteries stood in the same hall as the servers, on the fifth floor. They were to go to the basement.",
+     "ref": 47,
+     "stop": "The batteries have a room of their own, behind a wall that resists fire.",
+     "on": ["ups"]
+    },
+    {
+     "name": "Not all power is off",
+     "text": "The main power was off for an hour. Witnesses say that a second supply was still on. The battery was 80 to 90 percent full, too much for a move.",
+     "ref": 47,
+     "stop": "Somebody measures that all power is off, and the batteries are drained.",
+     "on": ["aux", "aux>ups"],
+     "hit": ["ups"]
+    },
+    {
+     "name": "No practice",
+     "text": "The police say that the workers had no experience with this, and that the order had been passed on to other companies against the law.",
+     "ref": 48,
+     "stop": "Only trained people may do this work.",
+     "on": ["crew", "crew>ups"]
+    },
+    {
+     "name": "One explodes",
+     "text": "While the workers took off the cables, a battery exploded. In the end, 384 cells had burned.",
+     "ref": 47,
+     "on": ["ups>fire", "fire"],
+     "hit": ["fire"]
+    },
+    {
+     "name": "95 have a copy",
+     "text": "The fire destroyed 96 systems. For 95 of them, there were copies.",
+     "ref": 46,
+     "on": ["fire>many", "many", "many>safe", "safe"],
+     "hit": ["many"]
+    },
+    {
+     "name": "One does not",
+     "text": "G-Drive had no copy, because it was so large. Some offices had kept all their work only there.",
+     "ref": 46,
+     "on": ["fire>drive", "drive", "state", "state>drive"],
+     "hit": ["drive"],
+     "cut": ["state>drive"]
+    }
+   ],
+   "quirk": {
+    "text": "G-Drive is not a product of Google. The name is short for Government Drive.",
+    "ref": 46
+   },
+   "doors": [
+    ["tech:battery-ups", "Read about: batteries for data centers"],
+    ["assembly:datacenter", "Take a data center apart"],
+    ["links:failures-gitlab", "See copies that did not work: GitLab"]
+   ]
+  },
+  {
    "id": "aws",
-   "name": "An empty address at Amazon",
+   "name": "Amazon loses an address",
    "date": "2025-10-20",
    "year": 2025,
    "kind": "timing",
@@ -2174,6 +3112,114 @@
    "title": "Year 2000 problem",
    "publisher": "Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Year_2000_problem",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Transatlantic telegraph cable",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Transatlantic_telegraph_cable",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Wildman Whitehouse",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Wildman_Whitehouse",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Telstar",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Telstar",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Starfish Prime",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Starfish_Prime",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Hubble Space Telescope",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Capacitor plague",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Capacitor_plague",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Dell",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dell",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Xbox 360 technical problems",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Xbox_360_technical_problems",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "2013 Boeing 787 Dreamliner grounding",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2013_Boeing_787_Dreamliner_grounding",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Samsung Galaxy Note 7",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Note_7",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Samsung Recalls Galaxy Note7 Smartphones",
+   "publisher": "US Consumer Product Safety Commission",
+   "url": "https://www.cpsc.gov/Recalls/2016/samsung-recalls-galaxy-note7-smartphones",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "858TB of government data may be lost for good after South Korea data center fire",
+   "publisher": "DCD",
+   "url": "https://www.datacenterdynamics.com/en/news/858tb-of-government-data-may-be-lost-for-good-after-south-korea-data-center-fire/",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Auxiliary power remained connected during South Korea data center fire, police believe",
+   "publisher": "DCD",
+   "url": "https://www.datacenterdynamics.com/en/news/auxiliary-power-remained-connected-during-south-korea-data-center-fire-police-believe/",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "South Korea charges 5 with negligence for data center fire",
+   "publisher": "Anadolu Agency",
+   "url": "https://www.aa.com.tr/en/asia-pacific/south-korea-charges-5-with-negligence-for-data-center-fire-that-destroyed-858-terabytes-of-data/3723864",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Apollo 13",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Apollo_13",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Chernobyl disaster",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chernobyl_disaster",
    "licence": "CC BY-SA 4.0",
    "read": "2026-12-29"
   }

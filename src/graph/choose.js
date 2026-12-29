@@ -28,7 +28,7 @@ const words = {
   model: 'models?|ai|llms?|gpt|claude|neural|ml|embeddings?|inference|brain',
   robot: 'agents?|sub ?agents?|assistant|bots?|robots?', chat: 'chat ?bots?|chat|conversation|slack|comments?',
   mast: 'radio|antennas?|wi ?fi|wireless|cell|masts?|towers?|base station|bluetooth|lora\\w*|[345]g',
-  satellite: 'satellites?|gps|gnss|orbit', drone: 'drones?|uavs?|quadcopters?', plane: '(air)?planes?|aircraft|airliners?', ship: 'ships?|vessels?|boats?|submarines?',
+  satellite: 'satellites?|gps|gnss|orbit', drone: 'drones?|uavs?|quadcopters?', plane: '(air)?planes?|aircraft|airliners?', battery: 'batter(y|ies)|ups', telescope: 'telescopes?', cable: '(sea|submarine|undersea) cables?', fire: 'fires?', ship: 'ships?|vessels?|boats?|submarines?',
   lens: 'search|find|crawler|query|queries|inspect\\w*|scan(ner)?|explore',
   hospital: 'hospitals?|clinics?|doctors?', megaphone: 'ads?|adverts?|advertis(ing|ement|ements|er|ers)|marketing|campaigns?',
   bank: 'banks?|treasury|acquirer|issuer',
