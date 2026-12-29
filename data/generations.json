@@ -566,7 +566,9 @@
    "id": "disc",
    "name": "optical discs",
    "shows": [
-    "optical-disc"
+    "optical-disc",
+    "dvd",
+    "blu-ray"
    ],
    "what": "All of them are 12 cm wide. What changed is the color of the laser: a shorter wave reads smaller marks.",
    "unit": "B",
@@ -585,21 +587,24 @@
      "year": 1996,
      "value": 4700000000,
      "new": "A whole film on one disc",
-     "ref": 18
+     "ref": 18,
+     "tech": "dvd"
     },
     {
      "name": "Blu-ray",
      "year": 2006,
      "value": 25000000000,
      "new": "Film in high definition, with a violet laser",
-     "ref": 19
+     "ref": 19,
+     "tech": "blu-ray"
     },
     {
      "name": "BDXL",
      "year": 2010,
      "value": 100000000000,
      "new": "Three or four layers",
-     "ref": 19
+     "ref": 19,
+     "tech": "blu-ray"
     }
    ]
   },
@@ -753,6 +758,96 @@
      "ref": 22
     }
    ]
+  },
+  {
+   "id": "carry",
+   "name": "storage that you carry",
+   "shows": [
+    "floppy-disk",
+    "magneto-optical-disk",
+    "zip-disk",
+    "dvd",
+    "sd-card",
+    "usb-flash-drive",
+    "blu-ray"
+   ],
+   "what": "Disks and sticks for the pocket, by the room on one of them. From the floppy disk of 1987 to the stick of 2024, it grew more than two million times.",
+   "unit": "B",
+   "counts": "One disk, disc, card or stick",
+   "items": [
+    {
+     "name": "Magneto-optical disk",
+     "year": 1985,
+     "value": 650000000,
+     "new": "A laser and a magnet write it together",
+     "ref": 24,
+     "tech": "magneto-optical-disk"
+    },
+    {
+     "name": "Floppy disk, 3.5 inches",
+     "year": 1987,
+     "value": 1440000,
+     "new": "Twice the room of the one before, in a hard case",
+     "ref": 23,
+     "tech": "floppy-disk"
+    },
+    {
+     "name": "Zip disk",
+     "year": 1995,
+     "value": 100000000,
+     "new": "As much as 70 floppy disks",
+     "ref": 25,
+     "tech": "zip-disk"
+    },
+    {
+     "name": "DVD, one layer",
+     "year": 1996,
+     "value": 4700000000,
+     "new": "A whole film on one disc",
+     "ref": 28,
+     "tech": "dvd"
+    },
+    {
+     "name": "First SD card",
+     "year": 2000,
+     "value": 8000000,
+     "new": "As small as a stamp",
+     "ref": 26,
+     "tech": "sd-card"
+    },
+    {
+     "name": "First USB stick",
+     "year": 2000,
+     "value": 8000000,
+     "new": "It needs no drive, only a USB socket",
+     "ref": 27,
+     "tech": "usb-flash-drive"
+    },
+    {
+     "name": "Blu-ray, one layer",
+     "year": 2006,
+     "value": 25000000000,
+     "new": "A film in high definition",
+     "ref": 29,
+     "tech": "blu-ray"
+    },
+    {
+     "name": "Blu-ray, four layers",
+     "year": 2010,
+     "value": 128000000000,
+     "new": "Four layers in one disc",
+     "ref": 29,
+     "tech": "blu-ray"
+    },
+    {
+     "name": "Largest USB stick",
+     "year": 2024,
+     "value": 4000000000000,
+     "new": "As much as 850 DVDs",
+     "ref": 27,
+     "tech": "usb-flash-drive"
+    }
+   ]
   }
  ],
  "refs": [
@@ -893,6 +988,48 @@
    "publisher": "Wikipedia",
    "url": "https://en.wikipedia.org/wiki/USB",
    "read": "2026-12-28"
+  },
+  {
+   "title": "Floppy disk",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Floppy_disk",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Magneto-optical drive",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Magneto-optical_drive",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Zip drive",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Zip_drive",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "SD card",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/SD_card",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "USB flash drive",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/USB_flash_drive",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "DVD",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/DVD",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Blu-ray",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Blu-ray",
+   "read": "2026-12-29"
   }
  ]
 }
