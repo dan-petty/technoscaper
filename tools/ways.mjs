@@ -21,6 +21,7 @@ export function ways() {
   { const F = json('signals/displays'), said = new Set(); for (const x of F.items) for (const to of [x.tech && `tech:${x.tech}`, x.part && x.part[0]]) if (to && !said.has(to)) { said.add(to); put(to, 'signals', `links:displays-${x.id}`, `${x.name}, point by point`); } }
   for (const x of json('signals/chip').items) for (const to of [x.tech && `tech:${x.tech}`, x.part && x.part[0]]) if (to) put(to, 'signals', `links:chip-${x.id}`, `${x.name}: how a chip is made`);
   for (const x of json('signals/fiber').items) for (const to of [x.tech && `tech:${x.tech}`, x.part && x.part[0]]) if (to) put(to, 'signals', `links:fiber-${x.id}`, `${x.name}: how a glass fiber is made and laid`);
+  for (const x of json('signals/battery').items) for (const to of [x.tech && `tech:${x.tech}`, x.part && x.part[0]]) if (to) put(to, 'signals', `links:battery-${x.id}`, `${x.name}: how a battery is made`);
   for (const x of json('deals').items) if (x.tech) put(`tech:${x.tech}`, 'signals', `links:deals-${x.id}`, `${x.name} and ${x.buyer}, an acquisition`);
   for (const x of json('money').items) if (x.tech) put(`tech:${x.tech}`, 'signals', `links:money-${x.id}`, `${x.name}: who made the money`);
   for (const x of json('scams').items) if (x.tech) put(`tech:${x.tech}`, 'signals', `links:scams-${x.id}`, `${x.name}: is this a scam?`);
