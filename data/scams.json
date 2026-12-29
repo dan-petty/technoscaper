@@ -1,0 +1,860 @@
+{
+ "id": "scams",
+ "title": "Is this a scam?",
+ "asOf": "2026-12-29",
+ "layers": [
+  {
+   "id": "machine",
+   "name": "The machine does not work"
+  },
+  {
+   "id": "money",
+   "name": "It promises you money"
+  },
+  {
+   "id": "mask",
+   "name": "It plays somebody else"
+  },
+  {
+   "id": "late",
+   "name": "Vaporware: late, or never"
+  },
+  {
+   "id": "hype",
+   "name": "Real, but not worth it"
+  }
+ ],
+ "items": [
+  {
+   "id": "turk",
+   "layer": "machine",
+   "since": 1770,
+   "name": "The Turk",
+   "what": "A machine that played chess, and played it well. It toured for 84 years.",
+   "after": "A chess master sat inside and moved the arm with levers and magnets. A full explanation came out in 1857, after a fire had destroyed the machine.",
+   "tell": "Nobody may look inside.",
+   "ref": 0
+  },
+  {
+   "id": "keely",
+   "layer": "machine",
+   "since": 1872,
+   "name": "Keely motor",
+   "what": "John Keely said that he had found an unknown force. A company with a capital of 5 million USD was formed to build his motor.",
+   "after": "He showed machines for 25 years. After his death, people found hidden tubes in the walls and a steel sphere of three tons in the basement, for compressed air.",
+   "tell": "The product is always almost ready, and the method is a secret.",
+   "ref": 1
+  },
+  {
+   "id": "moneybox",
+   "layer": "machine",
+   "since": 1925,
+   "name": "Money box",
+   "what": "Victor Lustig sold a box that seemed to copy bank notes. It needed six hours for each copy.",
+   "after": "He had put a few real notes inside. The six hours gave him time to disappear.",
+   "tell": "A machine that makes money, and somebody wants to sell it.",
+   "ref": 2
+  },
+  {
+   "id": "ade",
+   "layer": "machine",
+   "since": 2005,
+   "name": "Fake bomb detector",
+   "what": "A handle with an antenna, sold to find explosives. Iraq is said to have spent 52 million pounds on it.",
+   "after": "There was nothing inside that could detect anything. Police used it at checkpoints, and bombs got through. The seller went to prison.",
+   "tell": "No independent test, and an explanation that no expert accepts.",
+   "ref": 3,
+   "large": true
+  },
+  {
+   "id": "theranos",
+   "layer": "machine",
+   "since": 2003,
+   "name": "Theranos",
+   "what": "A small device that would do many blood tests with a few drops. Investors gave more than 700 million USD.",
+   "after": "A newspaper found that the company used ordinary machines of others for its tests. The founder got more than 11 years in prison.",
+   "tell": "Experts say that nobody published any proof.",
+   "ref": 4,
+   "large": true
+  },
+  {
+   "id": "nikola",
+   "layer": "machine",
+   "since": 2016,
+   "name": "Nikola truck",
+   "what": "A video showed an electric truck on the road. In 2020, the company was worth more than Ford for a time.",
+   "after": "The truck had no working drive: it rolled down a hill. A court found the founder guilty of fraud in 2022. The president pardoned him in 2025.",
+   "tell": "The film shows it moving, but nobody says that it drives.",
+   "ref": 5,
+   "large": true
+  },
+  {
+   "id": "prisoner",
+   "layer": "money",
+   "since": 1800,
+   "name": "Spanish prisoner",
+   "what": "A letter asks for help to free a rich person from a prison in Spain, for a share of the fortune.",
+   "after": "There was no prisoner. The same story came back by fax and then by e-mail, with a prince or a bank director.",
+   "tell": "You must pay a little first to get a lot later.",
+   "ref": 6,
+   "tech": "smtp-email"
+  },
+  {
+   "id": "ponzi",
+   "layer": "money",
+   "since": 1920,
+   "name": "Ponzi scheme",
+   "what": "Charles Ponzi promised profit from postage coupons. In truth, he paid the first investors with the money of the next ones.",
+   "after": "It works only while more people join. When many want their money back, it falls.",
+   "tell": "High profit, always, and without risk.",
+   "ref": 7
+  },
+  {
+   "id": "onecoin",
+   "layer": "money",
+   "since": 2014,
+   "name": "OneCoin",
+   "what": "A new digital coin, sold in packages at large events. Prosecutors say that it brought in about 4 billion USD.",
+   "after": "It had no blockchain, only a database of the company. The founder disappeared in 2017.",
+   "tell": "You earn more if you bring in your friends.",
+   "ref": 8,
+   "tech": "blockchain",
+   "large": true
+  },
+  {
+   "id": "romance",
+   "layer": "money",
+   "since": 2016,
+   "name": "Fattening the pig",
+   "what": "A stranger writes to you, becomes a friend or a lover, and shows you a great way to invest.",
+   "after": "The website of the investment is false, and the profit on the screen too. Many of the writers are prisoners themselves, forced to work in scam centers.",
+   "tell": "You have never met, and the talk turns to money.",
+   "ref": 9,
+   "tech": "smartphone",
+   "large": true
+  },
+  {
+   "id": "ftx",
+   "layer": "money",
+   "since": 2022,
+   "name": "FTX",
+   "what": "One of the three largest exchanges for digital coins. It was valued at 32 billion USD.",
+   "after": "It had lent the money of its customers to a sister company. About 8 billion USD was missing. A court found the founder guilty of fraud in 2023.",
+   "tell": "Your money lies with a company that nobody checks.",
+   "ref": 10,
+   "tech": "blockchain",
+   "large": true
+  },
+  {
+   "id": "scareware",
+   "layer": "mask",
+   "since": 2008,
+   "name": "False virus alarm",
+   "what": "A window says that your computer is full of viruses, and offers a program that removes them.",
+   "after": "The program is false, or it is the virus. In one case, sellers earned more than 150,000 USD in 10 days.",
+   "tell": "A website cannot see viruses on your computer.",
+   "ref": 11,
+   "tech": "web-browser"
+  },
+  {
+   "id": "support",
+   "layer": "mask",
+   "since": 2008,
+   "name": "False support call",
+   "what": "Someone calls from a well-known company. Your computer has a problem, and they need to get in to repair it.",
+   "after": "They show you a normal list of messages as proof. In 2025, people in the USA reported losses of 2.1 billion USD.",
+   "tell": "Real support does not call you first.",
+   "ref": 12,
+   "tech": "copper-telephone-line",
+   "large": true
+  },
+  {
+   "id": "invoice",
+   "layer": "mask",
+   "since": 2013,
+   "name": "Invoices to Google",
+   "what": "A man sent e-mails in the name of Quanta, a real supplier. He was charged with taking 23 million USD from Google and 98 million from Facebook.",
+   "after": "He had set up a company in Latvia with the same name as the supplier, so the bills looked right.",
+   "tell": "A supplier has a new bank account, and tells you by e-mail.",
+   "ref": 13,
+   "tech": "smtp-email",
+   "large": true
+  },
+  {
+   "id": "parcel",
+   "layer": "mask",
+   "since": 2024,
+   "name": "Parcel message",
+   "what": "A text message says that a parcel could not be delivered, with a link to pay a small fee.",
+   "after": "The link leads to a copy of a real website that collects card numbers. Text scams cost people in the USA 470 million USD in 2024.",
+   "tell": "The message does not say which parcel, or from whom.",
+   "ref": 14,
+   "tech": "smartphone"
+  },
+  {
+   "id": "deepfake",
+   "layer": "mask",
+   "since": 2024,
+   "name": "A copy of the boss",
+   "what": "A computer copies the face or the voice of a real person. The person seems to speak, but says what a scammer wants.",
+   "after": "The engineering company Arup lost 25 million USD to a scam of this kind in 2024.",
+   "tell": "An order that is secret and urgent. Call back on a number that you know.",
+   "ref": 15,
+   "tech": "neural-network"
+  },
+  {
+   "id": "xanadu",
+   "layer": "late",
+   "since": 1960,
+   "name": "Xanadu",
+   "what": "Ted Nelson had the idea of linked texts on computers, long before the web.",
+   "after": "The first incomplete version came out in 1998. Wired magazine called it the longest story of vaporware in the industry.",
+   "tell": "The plan grows faster than the product.",
+   "ref": 16,
+   "tech": "world-wide-web"
+  },
+  {
+   "id": "ovation",
+   "layer": "late",
+   "since": 1983,
+   "name": "Ovation",
+   "what": "An office program with a great demonstration at trade shows. The press loved it.",
+   "after": "The program did not exist. The demonstration was made to find money to finish it.",
+   "tell": "You can watch it, but you cannot touch it.",
+   "ref": 17,
+   "tech": "ibm-pc"
+  },
+  {
+   "id": "osborne",
+   "layer": "late",
+   "since": 1983,
+   "name": "Osborne computer",
+   "what": "The company told people about its next computers too early, and many stopped buying the old one.",
+   "after": "It went bankrupt in the same year. Former workers say that there were more reasons than that.",
+   "tell": "A better one is coming soon, but there is no date.",
+   "ref": 18,
+   "tech": "home-computer"
+  },
+  {
+   "id": "duke",
+   "layer": "late",
+   "since": 1997,
+   "name": "Duke Nukem Forever",
+   "what": "A game that was announced in 1997, and then again and again.",
+   "after": "It came out in 2011, after 14 years. Most reviews were bad.",
+   "tell": "The date moves each year.",
+   "ref": 19,
+   "tech": "graphics-card"
+  },
+  {
+   "id": "phantom",
+   "layer": "late",
+   "since": 2003,
+   "name": "Phantom console",
+   "what": "A game console that would load all games from the network. It missed one date after the other.",
+   "after": "It never came out, and the company lost more than 62 million USD. It did sell a keyboard in the end.",
+   "tell": "They announce a date, but no games and no shops.",
+   "ref": 20
+  },
+  {
+   "id": "roadster",
+   "layer": "late",
+   "since": 2017,
+   "name": "Tesla Roadster",
+   "what": "A very fast car, shown in 2017 and planned for 2020. Buyers could pay 50,000 USD in advance.",
+   "after": "In October 2026, Tesla showed a new version, now planned for 2028. So it is late, and it may still come.",
+   "tell": "You pay today for a thing without a sure date.",
+   "ref": 21,
+   "tech": "lithium-ion-battery"
+  },
+  {
+   "id": "hyperloop",
+   "layer": "late",
+   "since": 2014,
+   "name": "Hyperloop One",
+   "what": "Trains in tubes with almost no air. The company built a test track of 500 meters.",
+   "after": "Two people rode in it in 2020, at 172 km/h. The company closed at the end of 2023.",
+   "tell": "A short test is not a railway.",
+   "ref": 22
+  },
+  {
+   "id": "gizmondo",
+   "layer": "hype",
+   "since": 2005,
+   "name": "Gizmondo",
+   "what": "A small game console with a satellite receiver, and parties with stars to sell it.",
+   "after": "Fewer than 25,000 were sold. The company closed in 2006 with a debt of 300 million USD.",
+   "tell": "More money for the show than for the product.",
+   "ref": 23
+  },
+  {
+   "id": "juicero",
+   "layer": "hype",
+   "since": 2016,
+   "name": "Juicero",
+   "what": "A juice press with a network connection for 699 USD. Investors had given 120 million.",
+   "after": "Reporters pressed the juice packs with their hands. It worked just as well. The company offered the money back and closed in 2017.",
+   "tell": "Ask what happens without the device.",
+   "ref": 24,
+   "tech": "internet-of-things"
+  },
+  {
+   "id": "quibi",
+   "layer": "hype",
+   "since": 2020,
+   "name": "Quibi",
+   "what": "Short films for the phone, with 1.75 billion USD from investors.",
+   "after": "It closed after about eight months, with far too few viewers.",
+   "tell": "Famous names, but no answer to the question who needs it.",
+   "ref": 25,
+   "tech": "video-streaming",
+   "large": true
+  },
+  {
+   "id": "aipin",
+   "layer": "hype",
+   "since": 2024,
+   "name": "Humane AI Pin",
+   "what": "A computer to wear on the chest, for 699 USD, that would replace the phone.",
+   "after": "For some months, more came back than were sold. HP bought most of the company in 2025 and ended the product.",
+   "tell": "The prize came before the test: a magazine praised it without a device to try.",
+   "ref": 26,
+   "tech": "ai-agents"
+  }
+ ],
+ "tells": {
+  "mask": {
+   "name": "Plays somebody you know",
+   "text": "Scammers use the name of a real office, bank or company. The number or the address that you see can be false.",
+   "ref": 27
+  },
+  "problem": {
+   "name": "A problem or a prize",
+   "text": "You are in trouble, or you have won. Both make you act before you think.",
+   "ref": 27
+  },
+  "pressure": {
+   "name": "No time to think",
+   "text": "Honest companies give you time to decide.",
+   "ref": 27
+  },
+  "pay": {
+   "name": "Pay in one special way",
+   "text": "Gift cards, digital coins or a money transfer: this money is hard to get back.",
+   "ref": 27
+  },
+  "address": {
+   "name": "The address does not fit",
+   "text": "An unusual address is a sign. Read the name of a website from the right: the end says who owns it.",
+   "ref": 28
+  },
+  "secret": {
+   "name": "Tell nobody",
+   "text": "Talk to someone you trust. It helps you to see the scam, and that is why they do not want it.",
+   "ref": 27
+  },
+  "profit": {
+   "name": "Profit without risk",
+   "text": "Nobody can promise that.",
+   "ref": 7
+  },
+  "entry": {
+   "name": "Let me into your computer",
+   "text": "With remote control, a stranger can see and do all that you can.",
+   "ref": 12
+  }
+ },
+ "messages": [
+  {
+   "id": "parcel",
+   "name": "Text message: a parcel",
+   "scam": true,
+   "lines": [
+    {
+     "text": "From: +00 555 0142",
+     "why": "A number alone proves nothing. It can be false, or it can be real."
+    },
+    {
+     "text": "Post: your parcel is on hold",
+     "tell": "problem",
+     "why": "It does not say which parcel, or who sent it."
+    },
+    {
+     "text": "Pay 1.99 today or it goes back",
+     "tell": "pressure",
+     "why": "A small sum and a short time. They want the number of your card, not the 1.99."
+    },
+    {
+     "text": "post.example.com.parcel-fee.example",
+     "tell": "address",
+     "why": "The real owner stands at the end: parcel-fee.example, and not the post."
+    }
+   ],
+   "do": "Do not use the link. Open the website of the post yourself, and type in the number of your parcel."
+  },
+  {
+   "id": "bank",
+   "name": "Phone call: your bank",
+   "scam": true,
+   "lines": [
+    {
+     "text": "Hello, this is your bank",
+     "tell": "mask",
+     "why": "Anybody can say that, and the number on your screen can be false."
+    },
+    {
+     "text": "Someone is taking your money",
+     "tell": "problem",
+     "why": "Fear works faster than thinking."
+    },
+    {
+     "text": "Move it to a safe account now",
+     "tell": "pressure",
+     "why": "There is no such thing. A bank can lock your account by itself."
+    },
+    {
+     "text": "Do not talk to the branch about it",
+     "tell": "secret",
+     "why": "A real bank has no secret from its own people."
+    }
+   ],
+   "do": "End the call. Then call the number on the back of your card."
+  },
+  {
+   "id": "dentist",
+   "name": "Text message: the dentist",
+   "scam": false,
+   "lines": [
+    {
+     "text": "Dr. Example: see you Tuesday, 10:00",
+     "why": "It names a date that you made yourself."
+    },
+    {
+     "text": "Can you not come? Please call us",
+     "why": "It gives you no link, and it asks for no money."
+    },
+    {
+     "text": "You have our number on your card",
+     "why": "It sends you to a number that you already have. That is what an honest message does."
+    }
+   ],
+   "do": "This one is real. It fits what you know, and it wants nothing from you."
+  },
+  {
+   "id": "support",
+   "name": "Window on a website: virus",
+   "scam": true,
+   "lines": [
+    {
+     "text": "WARNING: 5 viruses found",
+     "tell": "problem",
+     "why": "A website cannot look for viruses on your computer."
+    },
+    {
+     "text": "Do not turn off the computer",
+     "tell": "pressure",
+     "why": "Turning it off or closing the window is just what helps."
+    },
+    {
+     "text": "Call our experts: 555 0199",
+     "tell": "mask",
+     "why": "Real warnings of a computer have no phone number."
+    },
+    {
+     "text": "They will connect and repair it",
+     "tell": "entry",
+     "why": "So a stranger gets your files, your mail and your bank."
+    },
+    {
+     "text": "Payment by gift card",
+     "tell": "pay",
+     "why": "No honest company wants to be paid with gift cards."
+    }
+   ],
+   "do": "Close the window. If it does not close, end the browser. Do not call."
+  },
+  {
+   "id": "boss",
+   "name": "E-mail: the boss",
+   "scam": true,
+   "lines": [
+    {
+     "text": "From: the boss <boss@mail.example>",
+     "tell": "address",
+     "why": "The name is right, but the address is not the one of your company."
+    },
+    {
+     "text": "I am in a meeting, I cannot talk",
+     "why": "It can be true. But it also stops you from calling."
+    },
+    {
+     "text": "Pay this invoice in one hour",
+     "tell": "pressure",
+     "why": "Even a boss can wait for a check."
+    },
+    {
+     "text": "Our supplier has a new account",
+     "tell": "problem",
+     "why": "This is the heart of the trick. Ask the supplier, with a number from an old letter."
+    },
+    {
+     "text": "Keep it between us for now",
+     "tell": "secret",
+     "why": "A payment that must stay secret should not be made."
+    }
+   ],
+   "do": "Call the boss on the number that you know. Two people should check each new bank account."
+  },
+  {
+   "id": "invest",
+   "name": "Chat: a new friend",
+   "scam": true,
+   "lines": [
+    {
+     "text": "Sorry, wrong number! Who are you?",
+     "tell": "mask",
+     "why": "The mistake is the first step. The friend is a role."
+    },
+    {
+     "text": "My uncle knows the coin market",
+     "why": "A story to make you ask for more."
+    },
+    {
+     "text": "I made 30% in a week, no risk",
+     "tell": "profit",
+     "why": "High profit with no risk does not exist."
+    },
+    {
+     "text": "Start small, with this app",
+     "tell": "entry",
+     "why": "The app is theirs. It shows any profit that they like."
+    },
+    {
+     "text": "Send digital coins to begin",
+     "tell": "pay",
+     "why": "Once sent, nobody can bring them back."
+    }
+   ],
+   "do": "Do not send money to people that you have never met. If you already did, tell your bank and the police quickly."
+  },
+  {
+   "id": "shop",
+   "name": "E-mail: a shop",
+   "scam": false,
+   "lines": [
+    {
+     "text": "Shop Example: order 4417 is on its way",
+     "why": "You ordered this, and the number is the same as in the shop."
+    },
+    {
+     "text": "One lamp, blue, 24.90, already paid",
+     "why": "It knows what you bought, and it asks for nothing."
+    },
+    {
+     "text": "Follow it in your account at the shop",
+     "why": "It asks you to go there yourself. It has no link and no hurry."
+    }
+   ],
+   "do": "This one is real. If you are not sure, open the shop yourself and look there."
+  }
+ ],
+ "check": {
+  "what": "Read the message on the table, line by line. Then decide.",
+  "warn": "All these messages are made up for this page. The names and addresses are not real."
+ },
+ "loss": {
+  "what": "People told the FBI of losses of 20.9 billion USD in 2025, in more than a million reports. People of 60 years and older lost 7.7 billion of it.",
+  "warn": "These are only the cases that people reported to the FBI. Nobody knows the true sum.",
+  "ref": 29,
+  "items": [
+   {
+    "id": "investment",
+    "name": "Investment",
+    "value": 8648617756,
+    "what": "High profit that does not exist, often with digital coins.",
+    "story": "romance"
+   },
+   {
+    "id": "business-e-mail",
+    "name": "Business e-mail",
+    "value": 3046598558,
+    "what": "A false message in the name of a boss or a supplier.",
+    "story": "invoice"
+   },
+   {
+    "id": "false-support",
+    "name": "False support",
+    "value": 2134675818,
+    "what": "A call or a window about a problem with your computer.",
+    "story": "support"
+   },
+   {
+    "id": "stolen-personal-data",
+    "name": "Stolen personal data",
+    "value": 1314923988,
+    "what": "Somebody got your data and used it."
+   },
+   {
+    "id": "false-love",
+    "name": "False love",
+    "value": 929287469,
+    "what": "A person who does not exist needs money.",
+    "story": "romance"
+   },
+   {
+    "id": "false-officials",
+    "name": "False officials",
+    "value": 797943193,
+    "what": "A call from a tax office, the police or a court that is not one."
+   },
+   {
+    "id": "not-paid-not-sent",
+    "name": "Not paid, not sent",
+    "value": 503373587,
+    "what": "You pay and get nothing, or you send and get no money."
+   },
+   {
+    "id": "false-jobs",
+    "name": "False jobs",
+    "value": 362934762,
+    "what": "A job that costs you money."
+   },
+   {
+    "id": "houses-and-rent",
+    "name": "Houses and rent",
+    "value": 275110419,
+    "what": "A flat that is not for rent, or a bank account that is not the one of the seller."
+   },
+   {
+    "id": "false-messages",
+    "name": "False messages",
+    "value": 215843126,
+    "what": "Messages and websites that ask for passwords.",
+    "story": "parcel"
+   },
+   {
+    "id": "lottery-inheritance",
+    "name": "Lottery, inheritance",
+    "value": 194147851,
+    "what": "You have won or inherited, and must pay first.",
+    "story": "prisoner"
+   },
+   {
+    "id": "pay-first",
+    "name": "Pay first",
+    "value": 155910852,
+    "what": "A small payment opens the way to a large one that never comes.",
+    "story": "prisoner"
+   }
+  ]
+ },
+ "refs": [
+  {
+   "title": "Mechanical Turk",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mechanical_Turk",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "John Ernst Worrell Keely",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/John_Ernst_Worrell_Keely",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Victor Lustig",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Victor_Lustig",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "ADE 651",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/ADE_651",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Theranos",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Theranos",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Nikola Corporation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Nikola_Corporation",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Advance-fee scam",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Advance-fee_scam",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Ponzi scheme",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ponzi_scheme",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "OneCoin",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/OneCoin",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Pig butchering scam",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pig_butchering_scam",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Bankruptcy of FTX",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bankruptcy_of_FTX",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Rogue security software",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Rogue_security_software",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Technical support scam",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Technical_support_scam",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Business email compromise",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Business_email_compromise",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "SMS phishing",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/SMS_phishing",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Deepfake",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Deepfake",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Project Xanadu",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Project_Xanadu",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Vaporware",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Vaporware",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Osborne effect",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Osborne_effect",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Duke Nukem Forever",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Duke_Nukem_Forever",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Phantom (game console)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Phantom_(game_console)",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Tesla Roadster (second generation)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tesla_Roadster_(second_generation)",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Hyperloop One",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hyperloop_One",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Gizmondo",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gizmondo",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Juicero",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Juicero",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Quibi",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Quibi",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Humane AI Pin",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Humane_AI_Pin",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "How To Avoid a Scam",
+   "publisher": "US Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/articles/how-avoid-scam",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Phishing: spot and report scam emails, texts, websites and calls",
+   "publisher": "UK National Cyber Security Centre",
+   "url": "https://www.ncsc.gov.uk/collection/phishing-scams/spot-scams",
+   "read": "2026-12-29"
+  },
+  {
+   "title": "Internet Crime Report 2025",
+   "publisher": "FBI Internet Crime Complaint Center",
+   "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
+   "read": "2026-12-29"
+  }
+ ]
+}

@@ -36,7 +36,7 @@ These records quote single facts, each with a link to its source. No text or tab
 - Technologies: ${tech} references, in \`data/tech/\`.
 - Generations of a technology: ${read('generations.json').refs.length} references, in \`data/generations.json\`.
 - How a technology spread: ${spread.filter(r => !r.licence).length} more sources (${spread.filter(r => !r.licence).map(r => link(r.publisher, r.url)).join(', ')}), in \`data/adoption.json\`.
-- The life of a tech company: ${read('life.json').refs.length} references, in \`data/life.json\`. Famous acquisitions: ${read('deals.json').refs.length} references, in \`data/deals.json\`. Who made the money: ${read('money.json').refs.length} references, in \`data/money.json\`. Who pays for open source: ${read('funding.json').refs.length} references, in \`data/funding.json\`.
+- The life of a tech company: ${read('life.json').refs.length} references, in \`data/life.json\`. Famous acquisitions: ${read('deals.json').refs.length} references, in \`data/deals.json\`. Who made the money: ${read('money.json').refs.length} references, in \`data/money.json\`. Who pays for open source: ${read('funding.json').refs.length} references, in \`data/funding.json\`. Is this a scam: ${read('scams.json').refs.length} references, in \`data/scams.json\`.
 - Companies: ${firms} references, in \`data/companies/\`.
 - Backbones over land: ${lines} references, in \`data/backbones.json\`. The lines join the cities that the operators name; no map picture is copied.
 - Network cables, wireless protocols, the radio spectrum, fixes against noise, raw materials, open source projects and displays: ${waves} references, in \`data/signals/\`.
