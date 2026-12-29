@@ -592,6 +592,14 @@
     {
      "text": "The cable was too fast for the usual equipment. The test at more than 1,900 letters a minute needed a special recorder. The test text was plain: one line said \"freshest eggs at bottom market prices\".",
      "ref": 12
+    },
+    {
+     "text": "The metal for the tape was found by Gustav Elmen of the Bell telephone company in 1914. It takes up magnetism far more easily than ordinary steel. Later it also shielded devices against magnetic fields.",
+     "ref": 126
+    },
+    {
+     "text": "Oliver Buckley, one of the people behind this cable, led Bell Labs from 1940. He later got a medal for his part in the telephone cable across the Atlantic.",
+     "ref": 127
     }
    ],
    "links": {
@@ -625,7 +633,9 @@
    "look": "An undersea cable cut open in steps. The inner copper has a shiny silver tape wound around it, then black insulation, jute and iron wires.",
    "refs": [
     12,
-    13
+    13,
+    126,
+    127
    ]
   },
   {
@@ -1712,6 +1722,14 @@
     {
      "text": "One chemical element helped to choose the color of the internet. Erbium amplifies best near 1,530 to 1,565 nanometers, and that easy gain made this infrared band the main one for long fiber lines.",
      "ref": 71
+    },
+    {
+     "text": "David Payne was in the team at Southampton that invented it. He also led teams that turned the glass fiber itself into a laser. One of these fiber lasers was the first with more than a kilowatt.",
+     "ref": 124
+    },
+    {
+     "text": "You use it when you open a page from a different continent. A modern sea cable has such an amplifier in each repeater, in most cases with erbium.",
+     "ref": 128
     }
    ],
    "links": {
@@ -1749,7 +1767,8 @@
     71,
     100,
     101,
-    124
+    124,
+    128
    ]
   },
   {
@@ -1947,6 +1966,14 @@
     {
      "text": "The newest Ethernet still keeps a rule from the shared yellow cable. A frame must have at least 64 bytes, so that a station can hear a collision. Collisions are impossible on these links, but the goals of the 1.6 terabit project kept the same size.",
      "ref": 104
+    },
+    {
+     "text": "With 10 gigabits, in 2002, Ethernet gave up its oldest idea, a line that all machines share. Since then, a fast link joins just two machines, and both can send at the same time.",
+     "ref": 129
+    },
+    {
+     "text": "The small plug-in modules follow an agreement between many makers, so they fit devices of all of them. The common one, SFP, took the place of a larger one, the GBIC.",
+     "ref": 130
     }
    ],
    "links": {
@@ -1980,7 +2007,9 @@
     59,
     104,
     105,
-    106
+    106,
+    129,
+    130
    ]
   },
   {
@@ -2018,6 +2047,14 @@
     {
      "text": "One old television stopped the broadband of a whole Welsh village for 18 months. It came on at 7 each morning and sent out electric noise that disturbed the lines. New cables did not help, and only a noise detector found it.",
      "ref": 64
+    },
+    {
+     "text": "Joseph Lechleider at Bellcore saw that a line can carry more than twice as much if one direction is fast and the other one slow. That is why a DSL line brings pages faster than it sends pictures.",
+     "ref": 131
+    },
+    {
+     "text": "Each telephone in the house needs a small filter in front of it. Without it, the telephone and the data disturb each other.",
+     "ref": 131
     }
    ],
    "links": {
@@ -2057,7 +2094,8 @@
     63,
     64,
     108,
-    109
+    109,
+    131
    ]
   },
   {
@@ -2152,12 +2190,26 @@
     },
     "speedOfLight": 0.667,
     "hopKm": 20,
-    "other": []
+    "other": [
+     {
+      "name": "GPON from the homes, shared",
+      "value": 1200000000,
+      "unit": "bit/s"
+     }
+    ]
    },
    "quirks": [
     {
      "text": "Your home box receives the data of your neighbors too. The network sends everything to everybody and uses encryption to keep it private. The way back is different: other homes cannot see it, so the standard lets a home send its secret key without encryption.",
      "ref": 84
+    },
+    {
+     "text": "One fiber carries both directions, each in its own color. In the common GPON kind, light of 1,490 nanometers goes to the homes and light of 1,310 nanometers comes back.",
+     "ref": 132
+    },
+    {
+     "text": "All homes behind a splitter share one line. With GPON these are typically 16 to 64, and at most 128, and together they have 2.4 gigabits per second.",
+     "ref": 132
     }
    ],
    "links": {
@@ -2188,7 +2240,8 @@
     26,
     83,
     84,
-    107
+    107,
+    132
    ]
   },
   {
@@ -2215,6 +2268,14 @@
     {
      "text": "The same receivers can feel earthquakes. A shake turns the polarization of the light in an ocean cable, and the receiver already tracks that. In January 2020 Google saw a magnitude 7.7 earthquake near Jamaica in a cable 1,500 km away, with no extra sensor.",
      "ref": 75
+    },
+    {
+     "text": "Nortel announced the first system for sale in March 2008. By the count of the maker Ciena, one color now carries 40 times as much as then, and each bit takes less than a twentieth of the power.",
+     "ref": 74
+    },
+    {
+     "text": "The whole receiver with its math now fits into a module that a person can plug into a router. So links between two data centers often need no separate box for the light.",
+     "ref": 74
     }
    ],
    "links": {
@@ -2273,6 +2334,11 @@
       "name": "Length",
       "value": 6400,
       "unit": "km"
+     },
+     {
+      "name": "Capacity of Dunant",
+      "value": 250,
+      "unit": "Tbit/s"
      }
     ]
    },
@@ -2280,6 +2346,14 @@
     {
      "text": "The step to a record cable was to share, not to speed up. Older cables gave each fiber pair its own pump lasers. Dunant lets fiber pairs share them, and so 12 pairs fit where 6 or 8 were normal.",
      "ref": 76
+    },
+    {
+     "text": "Google named Dunant after Henry Dunant, the founder of the Red Cross. It says that the cable could send the whole digitized Library of Congress three times in each second.",
+     "ref": 76
+    },
+    {
+     "text": "The number still grows. In 2026 sea cables have 24 fiber pairs. A cable on land can have 3,456 fibers.",
+     "ref": 133
     }
    ],
    "links": {
@@ -2323,7 +2397,8 @@
    "refs": [
     26,
     76,
-    77
+    77,
+    133
    ]
   },
   {
@@ -3336,6 +3411,62 @@
    "url": "https://en.wikipedia.org/wiki/CableLabs",
    "year": null,
    "supports": "Headquarters in Louisville, Colorado"
+  },
+  {
+   "title": "Permalloy",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Permalloy",
+   "year": null,
+   "supports": "Gustav Elmen, 1914, permeability, magnetic shielding"
+  },
+  {
+   "title": "Oliver Buckley",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Oliver_Buckley",
+   "year": null,
+   "supports": "Permalloy tape for telegraph cables, head of Bell Labs from 1940, IEEE Edison Medal"
+  },
+  {
+   "title": "Submarine communications cable",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Submarine_communications_cable",
+   "year": null,
+   "supports": "Modern repeaters use an optical amplifier, usually with erbium"
+  },
+  {
+   "title": "10 Gigabit Ethernet",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/10_Gigabit_Ethernet",
+   "year": null,
+   "supports": "IEEE 802.3ae of 2002, only full-duplex links between two points"
+  },
+  {
+   "title": "Small Form-factor Pluggable",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Small_Form-factor_Pluggable",
+   "year": null,
+   "supports": "Multi-source agreement, SFP replaced GBIC"
+  },
+  {
+   "title": "Digital subscriber line",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Digital_subscriber_line",
+   "year": null,
+   "supports": "Asymmetric arrangement by Joseph Lechleider, filters at each telephone"
+  },
+  {
+   "title": "GPON",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/GPON",
+   "year": null,
+   "supports": "1490 nm and 1310 nm, 2.4 and 1.2 Gbit/s, 16 to 64 homes and at most 128"
+  },
+  {
+   "title": "Space-division multiplexing",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Space-division_multiplexing",
+   "year": null,
+   "supports": "24 fiber pairs in sea cables in 2026, up to 3,456 fibers on land"
   }
  ]
 }
