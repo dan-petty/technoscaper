@@ -91,7 +91,7 @@ All data sets were changed for this project: cut to the area, resampled, simplif
 These records quote single facts, each with a link to its source. No text or table of a source is copied.
 
 - Technology sites: 236 more sources, in `data/hubs.json`.
-- Technologies: 1050 references, in `data/tech/`.
+- Technologies: 1060 references, in `data/tech/`.
 - Generations of a technology: 30 references, in `data/generations.json`.
 - How a technology spread: 5 more sources ([United Nations](https://unstats.un.org/sdgs/dataportal), [Google](https://www.google.com/intl/en/ipv6/statistics.html), [HTTP Archive](https://httparchive.org/reports/state-of-the-web), [Stack Overflow](https://survey.stackoverflow.co/), [Cloud Native Computing Foundation](https://www.cncf.io/blog/2020/11/17/cloud-native-survey-2020-containers-in-production-jump-300-from-our-first-survey/)), in `data/adoption.json`.
 - The life of a tech company: 11 references, in `data/life.json`. Famous acquisitions: 33 references, in `data/deals.json`. Who made the money: 48 references, in `data/money.json`. Who pays for open source: 25 references, in `data/funding.json`. Is this a scam: 30 references, in `data/scams.json`. Games and 3D graphics: 33 references, in `data/games.json`. Medicine and science tools: 36 references, in `data/science.json`. Transport, cities and factories: 48 references, in `data/works.json`. Protest online: 51 references, in `data/protest.json`. Software as a service: 40 references, in `data/saas.json`. The web and its files: 36 references, in `data/web.json`; the browser shares since 2009 are from StatCounter Global Stats, CC BY-SA 3.0. How a standard is made: 37 references, in `data/standards.json`.
