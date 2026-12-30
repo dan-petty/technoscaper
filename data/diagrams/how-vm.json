@@ -40,7 +40,7 @@
   "shelf": { "text": "The store from which a host gets its images.", "ref": 2 },
   "image": { "text": "A packed set of files. Containers share its layers and write only to a thin layer of their own.", "ref": 4 }
  },
- "doors": { "metal": "assembly:server", "hyp": "tech:virtual-machine", "k1": "tech:mainframe-vm", "k2": "tech:unix", "c1": "tech:containers", "c2": "diagram:k8s-pod", "image": "diagram:cloud-delivery" },
+ "doors": { "metal": "assembly:server", "hyp": "tech:virtual-machine", "k1": "tech:mainframe-vm", "k2": "tech:linux", "c1": "tech:containers", "c2": "diagram:k8s-pod", "image": "diagram:cloud-delivery" },
  "how": [
   { "text": "The hypervisor runs directly on the hardware, without another operating system. It divides the processors, the memory and the disks of the real server.", "ref": 0, "on": ["metal", "metal>hyp", "hyp"] },
   { "text": "Each virtual machine gets virtual hardware and starts a complete operating system on it.", "ref": 1, "on": ["hyp", "hyp>k1", "k1", "hyp>k2", "k2"] },
@@ -55,7 +55,7 @@
   { "text": "On a Mac or a Windows PC, a Linux container needs a virtual machine after all. Docker Desktop starts a small one with Linux, because Linux containers need a Linux kernel.", "ref": 2 }
  ],
  "see": ["k8s-pod", "k8s-cluster", "run-swisscom", "cloud-kubernetes"],
- "tech": ["virtual-machine", "containers", "mainframe-vm"],
+ "tech": ["virtual-machine", "containers", "linux", "mainframe-vm"],
  "refs": [
   { "title": "SP 800-125: Guide to Security for Full Virtualization Technologies", "publisher": "NIST", "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-125.pdf", "read": "2026-12-26" },
   { "title": "SP 800-190: Application Container Security Guide", "publisher": "NIST", "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-190.pdf", "read": "2026-12-26" },
