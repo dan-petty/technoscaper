@@ -26,6 +26,8 @@ export function ways() {
     const page = v.id ? `links:roots-${v.id}` : 'links:roots'; put(`tech:${v.tech}`, 'signals', page, `What the ${v.short} is built on`);
     for (const d of built.items) if (d.view === v.id) for (const s of d.steps) put(`tech:${s.tech}`, 'signals', `${v.id ? page : 'links:roots'}-${d.id}`, `Inside the ${v.short}: ${d.name.toLowerCase()}`);
   }
+  for (const x of json('signals/senses').items) if (x.tech) put(`tech:${x.tech}`, 'signals', `links:senses-${x.id}`, `${x.full}: how a phone feels the world`);
+  put('tech:smartphone', 'signals', 'links:senses', 'How a phone feels the world');
   for (const x of json('signals/power').items) for (const to of [x.tech && `tech:${x.tech}`, x.part && x.part[0]]) if (to) put(to, 'signals', `links:power-${x.id}`, `${x.name}: how power reaches a chip`);
   for (const x of json('signals/screen').items) for (const to of [x.tech && `tech:${x.tech}`, x.part && x.part[0]]) if (to) put(to, 'signals', `links:screen-${x.id}`, `${x.name}: how a screen is made`);
   for (const x of json('deals').items) if (x.tech) put(`tech:${x.tech}`, 'signals', `links:deals-${x.id}`, `${x.name} and ${x.buyer}, an acquisition`);
