@@ -254,6 +254,26 @@
    ]
   },
   {
+   "id": "balance",
+   "view": "drone",
+   "name": "Balance",
+   "what": "A drone must feel each push of the wind.",
+   "steps": [
+    {
+     "tech": "motion-sensor",
+     "name": "Motion sensor",
+     "why": "A sensor like this helps a drone to fly level. It is a tiny weight on springs that feels each push.",
+     "ref": 15
+    },
+    {
+     "tech": "integrated-circuit",
+     "name": "Chip",
+     "why": "The weight and its circuit are on one small chip. The airbag of cars was the reason for that.",
+     "ref": 16
+    }
+   ]
+  },
+  {
    "id": "power",
    "view": "satellite",
    "name": "Power",
@@ -283,7 +303,7 @@
      "tech": "laser",
      "name": "Laser",
      "why": "The data travels on a beam of laser light.",
-     "ref": 15
+     "ref": 17
     }
    ]
   },
@@ -297,13 +317,13 @@
      "tech": "laser-crosslink",
      "name": "Laser link",
      "why": "A link has a sender, a receiver, and parts that find the partner and follow it.",
-     "ref": 15
+     "ref": 17
     },
     {
      "tech": "telescope",
      "name": "Telescope",
      "why": "A telescope points the light at the partner. There, another telescope collects it.",
-     "ref": 15
+     "ref": 17
     }
    ]
   },
@@ -317,7 +337,7 @@
      "tech": "reusable-rocket",
      "name": "Reusable rocket",
      "why": "The Falcon 9 carries these satellites. Its largest part flies again, and one of them has made more than 30 flights.",
-     "ref": 16
+     "ref": 18
     }
    ]
   },
@@ -331,7 +351,7 @@
      "tech": "microprocessor",
      "name": "Processor",
      "why": "NVIDIA says that the graphics processor in this rack has 208 billion transistors.",
-     "ref": 17
+     "ref": 19
     },
     {
      "tech": "integrated-circuit",
@@ -357,13 +377,13 @@
      "tech": "dram",
      "name": "DRAM",
      "why": "The stack is made of 4 to 16 chips of dynamic memory.",
-     "ref": 18
+     "ref": 20
     },
     {
      "tech": "transistor",
      "name": "Transistor",
      "why": "Each bit has one transistor as its gate and one small store of charge.",
-     "ref": 19
+     "ref": 21
     }
    ]
   },
@@ -377,19 +397,19 @@
      "tech": "infiniband",
      "name": "InfiniBand",
      "why": "One provider connects up to 110,000 of these processors with this network.",
-     "ref": 20
+     "ref": 22
     },
     {
      "tech": "optical-fiber",
      "name": "Glass fiber",
      "why": "A cable of glass carries the data as light when the way is long.",
-     "ref": 21
+     "ref": 23
     },
     {
      "tech": "laser",
      "name": "Laser",
      "why": "Small lasers on a chip made it possible to send light through long glass fibers.",
-     "ref": 21
+     "ref": 23
     }
    ]
   },
@@ -403,13 +423,13 @@
      "tech": "euv-lithography",
      "name": "EUV light",
      "why": "The maker TSMC draws layers of its 5 nm chips with this extreme ultraviolet light. Its 4 nm types, the family of the chips in this rack, came from there.",
-     "ref": 22
+     "ref": 24
     },
     {
      "tech": "laser",
      "name": "Laser",
      "why": "A laser hits small drops of tin, up to 50,000 times in one second. The hot tin gives off the light.",
-     "ref": 23
+     "ref": 25
     }
    ]
   }
@@ -512,6 +532,19 @@
    "title": "DJI Mini 4 Pro: specs",
    "publisher": "DJI",
    "url": "https://www.dji.com/mini-4-pro/specs",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Accelerometer",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Accelerometer",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "The History of the Accelerometer",
+   "publisher": "Sound and Vibration (copy)",
+   "url": "https://www.qringtech.com/wp-content/uploads/2014/01/HistoryOfTheAccelerometer.pdf",
    "read": "2026-12-30"
   },
   {

@@ -132,7 +132,8 @@
      "dram",
      "image-sensor",
      "tensor-processor",
-     "light-emitting-diode"
+     "light-emitting-diode",
+     "motion-sensor"
     ]
    },
    "places": [
@@ -434,7 +435,8 @@
      "smartphone",
      "industrial-robot",
      "photocopier",
-     "dna-sequencing"
+     "dna-sequencing",
+     "fingerprint-reader"
     ]
    },
    "places": [
@@ -513,7 +515,9 @@
     "earlier": [],
     "later": [],
     "instead": [],
-    "madeOf": [],
+    "madeOf": [
+     "thermistor"
+    ],
     "usedBy": [
      "smartphone",
      "battery-ups"
@@ -1536,7 +1540,8 @@
     "madeOf": [
      "laser",
      "microprocessor",
-     "dlp-projector"
+     "dlp-projector",
+     "thermistor"
     ],
     "usedBy": []
    },
@@ -1933,7 +1938,8 @@
      "image-sensor",
      "lithium-ion-battery",
      "neural-network",
-     "electric-motor"
+     "electric-motor",
+     "motion-sensor"
     ],
     "usedBy": []
    },
@@ -2680,7 +2686,8 @@
     "instead": [],
     "madeOf": [
      "oled-display",
-     "liquid-crystal-display"
+     "liquid-crystal-display",
+     "motion-sensor"
     ],
     "usedBy": []
    },
@@ -3355,7 +3362,8 @@
      "lithium-ion-battery",
      "gps",
      "microprocessor",
-     "electric-motor"
+     "electric-motor",
+     "motion-sensor"
     ],
     "usedBy": []
    },
@@ -3524,7 +3532,8 @@
      "phonograph-record"
     ],
     "madeOf": [
-     "electromagnet"
+     "electromagnet",
+     "microphone"
     ],
     "usedBy": []
    },
@@ -4820,7 +4829,8 @@
      "rfid",
      "sim-card",
      "voyager",
-     "pocket-calculator"
+     "pocket-calculator",
+     "motion-sensor"
     ]
    },
    "places": [
@@ -4978,7 +4988,8 @@
      "lithium-ion-battery",
      "microprocessor",
      "bubble-memory",
-     "electroluminescent-display"
+     "electroluminescent-display",
+     "fingerprint-reader"
     ],
     "usedBy": []
    },
@@ -6127,6 +6138,318 @@
    "refs": [
     190,
     146
+   ]
+  },
+  {
+   "id": "light-sensor",
+   "name": "Light sensor",
+   "group": "computing",
+   "generation": 1,
+   "from": 1873,
+   "to": null,
+   "family": "optics",
+   "medium": "none",
+   "what": "A part that lets more current through when more light falls on it. It turns street lamps on at night and makes the screen of a phone brighter in the sun.",
+   "how": "Light gives the electrons in some materials enough energy to move. So the resistance falls when it gets brighter, and a simple circuit can measure that. The common cheap type has a zigzag line of cadmium sulfide on a small disc. Chips do the same job with a tiny diode.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Resistance in the dark, up to",
+      "value": "Several million ohms",
+      "unit": ""
+     },
+     {
+      "name": "Resistance in the light, down to",
+      "value": "A few hundred ohms",
+      "unit": ""
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "It was found by accident. In 1873 Willoughby Smith needed a high resistance to test sea cables, and tried bars of selenium. Their values changed, until he saw that the light in the room was the cause.",
+     "ref": 192
+    },
+    {
+     "text": "Smith put a bar in a box. When he took the cover off, the bar carried 15 to 100 percent more current. The brighter the light, the more it was.",
+     "ref": 192
+    },
+    {
+     "text": "In many street lamps in the US, the sensor works with a small heater. By day the heater holds the lamp off. At night it cools down, and the lamp goes on.",
+     "ref": 191
+    },
+    {
+     "text": "Europe has strict limits on the common cheap type, because it contains cadmium, a hazardous metal.",
+     "ref": 191
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "smartphone"
+    ]
+   },
+   "places": [],
+   "look": "A round disc on two legs, much larger than real. A colored line runs in a zigzag over its face.",
+   "refs": [
+    191,
+    192,
+    193
+   ]
+  },
+  {
+   "id": "microphone",
+   "name": "Microphone",
+   "group": "computing",
+   "generation": 1,
+   "from": 1878,
+   "to": null,
+   "family": "media",
+   "medium": "none",
+   "what": "It turns sound into an electric signal. The telephone, the radio and the voice assistant all begin with one.",
+   "how": "Sound moves a thin plate, and the plate changes a current or a voltage. In the first good type, the plate pressed on carbon, and pressed carbon lets more current through. In a phone of today, a tiny plate on a chip of silicon moves near another one, and the chip measures the distance.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Time of the carbon type in telephones, about",
+      "value": "1890 to the 1980s",
+      "unit": ""
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Three people found the carbon microphone at about the same time: David Hughes in England, and Emile Berliner and Thomas Edison in the US. Edison got the first patent.",
+     "ref": 195
+    },
+    {
+     "text": "The carbon microphone can also make a signal stronger. Before vacuum tubes, telephone companies put one beside an earphone in the middle of a long line, and the voice went on louder.",
+     "ref": 195
+    },
+    {
+     "text": "A loudspeaker is nearly the same thing the other way around. One type of microphone has the same coil and magnet, only the sound moves the coil.",
+     "ref": 194
+    },
+    {
+     "text": "In 1961 two men at Bell Laboratories used a thin foil that keeps its electric charge. Their microphone became the most common type.",
+     "ref": 196
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "copper-telephone-line",
+     "am-radio",
+     "wire-recording",
+     "cellular-1g",
+     "smart-speaker",
+     "smartphone"
+    ]
+   },
+   "places": [],
+   "look": "A round microphone of the early radio. Springs hold it in the middle of a ring, on a heavy foot.",
+   "refs": [
+    194,
+    195,
+    196
+   ]
+  },
+  {
+   "id": "thermistor",
+   "name": "Temperature sensor",
+   "group": "computing",
+   "generation": 2,
+   "from": 1930,
+   "to": null,
+   "family": "control",
+   "medium": "none",
+   "what": "A small bead that measures heat: its resistance changes when it gets warmer. It watches batteries, engines and rooms.",
+   "how": "The usual type is a ceramic. Heat frees some of its electrons, so more current goes through. A chip measures this and gets the temperature from a table. Another type works the other way: its resistance rises, so it slows a current that gets too strong.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": []
+   },
+   "quirks": [
+    {
+     "text": "Michael Faraday saw the effect in 1833. He warmed silver sulfide, and it carried current better.",
+     "ref": 197
+    },
+    {
+     "text": "It took almost 100 years to become a product. The material was hard to make, and few people needed it. Samuel Ruben made a useful one in 1930.",
+     "ref": 197
+    },
+    {
+     "text": "Your battery pack may have one. It watches the heat while the battery charges.",
+     "ref": 197
+    },
+    {
+     "text": "In a 3D printer, one sits at the hot end and keeps the plastic at the right temperature.",
+     "ref": 197
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "lithium-ion-battery",
+     "3d-printing"
+    ]
+   },
+   "places": [],
+   "look": "A flat drop of ceramic on two wires, much larger than real. Behind it stands a glass thermometer.",
+   "refs": [
+    197
+   ]
+  },
+  {
+   "id": "fingerprint-reader",
+   "name": "Fingerprint reader",
+   "group": "computing",
+   "generation": 4,
+   "from": 1988,
+   "to": null,
+   "family": "security",
+   "medium": "none",
+   "what": "It takes a picture of a fingertip without ink and compares it with a stored one. Now it unlocks phones and laptops.",
+   "how": "The skin of a finger has fine lines. One type takes a photo of them through glass. The type in many phones has a grid of tiny electric sensors: a line that touches it gives another value than the gap beside it. The device stores a set of numbers and not the picture.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Chance that a wrong finger opens Touch ID, says Apple",
+      "value": "1 in 50,000",
+      "unit": ""
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The police in San Francisco got the first device of this kind in 1988. Before that, each finger was rolled in ink and pressed on a card.",
+     "ref": 198
+    },
+    {
+     "text": "Apple says that Touch ID never stores a picture of the finger, and that nobody can rebuild one from the stored numbers.",
+     "ref": 199
+    },
+    {
+     "text": "All types can be fooled with a copy of the finger, made from a photo or with a 3D printer.",
+     "ref": 200
+    },
+    {
+     "text": "You can change a password, but not a finger. So an iPhone lets you try only five times with a finger, and then it wants the password.",
+     "ref": 199
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "image-sensor"
+    ],
+    "usedBy": [
+     "smartphone",
+     "laptop",
+     "passkey"
+    ]
+   },
+   "places": [
+    {
+     "name": "San Francisco, California",
+     "lat": 37.77,
+     "lon": -122.42,
+     "why": "The police here got the first device that reads a finger without ink, in 1988",
+     "year": 1988
+    }
+   ],
+   "look": "A small desk device with a tilted plate of glass. The lines of a fingertip shine on it.",
+   "refs": [
+    198,
+    199,
+    200
+   ]
+  },
+  {
+   "id": "motion-sensor",
+   "name": "Motion sensor",
+   "group": "computing",
+   "generation": 5,
+   "from": 1991,
+   "to": null,
+   "family": "control",
+   "medium": "none",
+   "what": "A chip with moving parts that feels a push, a turn or a fall. It turns the picture of your phone when you turn the phone.",
+   "how": "A tiny weight of silicon hangs on springs of silicon. When the chip speeds up or slows down, the weight stays behind a little. Fine fingers on the weight stand between fixed ones, and the chip measures the changed gap. For turns, the weight vibrates all the time, and a turn pushes it to the side.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Size of the first one, a square of",
+      "value": 5,
+      "unit": "mm"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The first job was the airbag. A chip of 1991 with the name ADXL50 felt the crash and gave the signal. It took the place of several mechanical sensors with long cables, which cost more than 100 dollars.",
+     "ref": 202
+    },
+    {
+     "text": "The idea is much older. In 1923, a sensor of this kind with stacks of carbon already measured bridges and aircraft.",
+     "ref": 201
+    },
+    {
+     "text": "In free fall it shows zero. Some computers used that: when one fell off a table, the head of its hard disk moved to a safe place before the hit.",
+     "ref": 203
+    },
+    {
+     "text": "Flies have organs that work much like the sensor for turns. Their name is halteres, and they are a pair of small knobs that vibrate.",
+     "ref": 204
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "integrated-circuit",
+     "wafer-fab"
+    ],
+    "usedBy": [
+     "smartphone",
+     "drone",
+     "virtual-reality-headset",
+     "humanoid-robot"
+    ]
+   },
+   "places": [],
+   "look": "A chip without its lid, much larger than real. A plate with fine fingers hangs on springs between two fixed combs.",
+   "refs": [
+    201,
+    202,
+    203,
+    204
    ]
   }
  ],
@@ -7536,6 +7859,104 @@
    "url": "https://en.wikipedia.org/wiki/DNA_sequencing",
    "year": null,
    "supports": "Sanger, 1977, MRC in Cambridge; two Nobel Prizes; phiX174 of 1977; cameras; nanopores; 3.1 billion base pairs; 100 million dollars in 2001, 10,000 in 2011"
+  },
+  {
+   "title": "Photoresistor",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Photoresistor",
+   "year": null,
+   "supports": "Resistance from megaohms in the dark to a few hundred ohms in light; cadmium sulfide; street lights with a heater; RoHS limits; Willoughby Smith as inventor"
+  },
+  {
+   "title": "Photoresistor",
+   "publisher": "Mamurius",
+   "url": "https://mamurius.com/tools/photoresistor/",
+   "year": null,
+   "supports": "Letter of Willoughby Smith of February 4, 1873: selenium bars for the test of submarine cables; box with a cover; 15 to 100 percent more conductivity"
+  },
+  {
+   "title": "Sensors overview",
+   "publisher": "Android Developers",
+   "url": "https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview",
+   "year": null,
+   "supports": "The light sensor of a phone measures the light around it and controls the brightness of the screen"
+  },
+  {
+   "title": "Microphone",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Microphone",
+   "year": null,
+   "supports": "Reis 1861, Bell and Gray 1876; dynamic microphone as a loudspeaker in reverse; MEMS microphones in smartphones, most with a capacitor"
+  },
+  {
+   "title": "Carbon microphone",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Carbon_microphone",
+   "year": null,
+   "supports": "Hughes, Berliner and Edison around 1878; first patent to Edison in 1877; telephones from 1890 until the 1980s; carbon amplifier in telephone repeaters; early AM radio"
+  },
+  {
+   "title": "Electret microphone",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Electret_microphone",
+   "year": null,
+   "supports": "Foil electret type by Gerhard Sessler and James West at Bell Laboratories in 1961; became the most common type"
+  },
+  {
+   "title": "Thermistor",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Thermistor",
+   "year": null,
+   "supports": "Faraday, 1833, silver sulfide; Samuel Ruben, 1930; NTC and PTC types; use in battery packs while charging, 3D printers, cars and digital thermostats"
+  },
+  {
+   "title": "The Fingerprint Sourcebook",
+   "publisher": "US National Institute of Justice",
+   "url": "https://www.ojp.gov/pdffiles1/nij/225326.pdf",
+   "year": 2011,
+   "supports": "Chapter 6: Fingermatrix installed the first livescan device in the San Francisco Police Identification Bureau in 1988; fingerprint sensors since the early 1970s; optical, capacitive, thermal and ultrasound types"
+  },
+  {
+   "title": "About Touch ID advanced security technology",
+   "publisher": "Apple",
+   "url": "https://support.apple.com/en-us/105095",
+   "year": null,
+   "supports": "Capacitive sensor under sapphire; 1 in 50,000 for one finger; five attempts; mathematical representation and no image"
+  },
+  {
+   "title": "Fingerprint scanner",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fingerprint_scanner",
+   "year": null,
+   "supports": "Optical, capacitive, ultrasonic and thermal types; all can be spoofed with copies from photographs and 3D printing; laptops and phones"
+  },
+  {
+   "title": "The History of the Accelerometer",
+   "publisher": "Sound and Vibration, January 2007 (copy)",
+   "url": "https://www.qringtech.com/wp-content/uploads/2014/01/HistoryOfTheAccelerometer.pdf",
+   "year": 2007,
+   "supports": "Carbon stack accelerometer in bridges, dynamometers and aircraft by 1923; ADXL50 introduced in 1991, in volume production by 1993, 5 mm square, with its circuit on the same chip"
+  },
+  {
+   "title": "ADI: Microelectromechanical Systems",
+   "publisher": "Tuck School of Business at Dartmouth",
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/chris.trimble/osi/downloads/20018_MEMS.pdf",
+   "year": null,
+   "supports": "The older system of several electromechanical sensors and long cables cost over 100 dollars; the ADXL-50 started the airbag"
+  },
+  {
+   "title": "Accelerometer",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Accelerometer",
+   "year": null,
+   "supports": "A weight on a spring; zero in free fall; parks the head of a hard disk; turns the picture on a phone; stabilizes drones"
+  },
+  {
+   "title": "Vibrating structure gyroscope",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Vibrating_structure_gyroscope",
+   "year": null,
+   "supports": "Works like the halteres of flies; Coriolis effect; used in smartphones, game controllers and cameras"
   }
  ]
 }
