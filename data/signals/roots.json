@@ -1,0 +1,577 @@
+{
+ "id": "roots",
+ "title": "What everything is built on",
+ "asOf": "2026-12-30",
+ "what": "Take a new device apart, and follow each part back in time to the older idea inside it.",
+ "again": "New devices look different, but they share many old ideas. The years show when each idea came into use.",
+ "devices": [
+  {
+   "id": "",
+   "name": "Smartphone",
+   "short": "phone",
+   "tech": "smartphone",
+   "what": "A phone is many devices in one case. The iPhone 11, for example, has a touch screen, cameras and satellite navigation.",
+   "ref": 0
+  },
+  {
+   "id": "drone",
+   "name": "Drone",
+   "short": "drone",
+   "tech": "drone",
+   "what": "The usual drone has four rotors. Two turn to the left and two to the right.",
+   "ref": 1
+  },
+  {
+   "id": "satellite",
+   "name": "Internet satellite",
+   "short": "satellite",
+   "tech": "starlink-leo",
+   "what": "A small satellite that brings the internet to a dish at home. Thousands of them fly close to the Earth.",
+   "ref": 2
+  },
+  {
+   "id": "rack",
+   "name": "AI rack",
+   "short": "rack",
+   "tech": "ai-rack",
+   "what": "One cabinet with 72 graphics processors that work as one. It uses about 120 kW.",
+   "ref": 3
+  }
+ ],
+ "items": [
+  {
+   "id": "screen",
+   "view": "",
+   "name": "Screen",
+   "what": "The picture needs a light behind it.",
+   "steps": [
+    {
+     "tech": "liquid-crystal-display",
+     "name": "LCD screen",
+     "why": "Many phones have a screen of liquid crystal. One example is the iPhone 11.",
+     "ref": 0
+    },
+    {
+     "tech": "light-emitting-diode",
+     "name": "LED",
+     "why": "Liquid crystals make no light of their own. In a handheld device, small light-emitting diodes shine from behind.",
+     "ref": 4
+    }
+   ]
+  },
+  {
+   "id": "camera",
+   "view": "",
+   "name": "Camera",
+   "what": "Each point of the picture is a small light meter.",
+   "steps": [
+    {
+     "tech": "image-sensor",
+     "name": "Camera chip",
+     "why": "Research for smaller cameras in spacecraft led to the chip in most phone cameras.",
+     "ref": 5
+    },
+    {
+     "tech": "transistor",
+     "name": "Transistor",
+     "why": "Each point of this chip makes its own signal stronger. Transistors do that work.",
+     "ref": 5
+    }
+   ]
+  },
+  {
+   "id": "place",
+   "view": "",
+   "name": "Place",
+   "what": "The map knows where you are because of very good clocks.",
+   "steps": [
+    {
+     "tech": "gps",
+     "name": "GPS",
+     "why": "A phone needs the signals of four satellites. The place comes from their positions and the time.",
+     "ref": 6
+    },
+    {
+     "tech": "atomic-clock",
+     "name": "Atomic clock",
+     "why": "Each of these satellites carries atomic clocks. Clocks on the ground keep them right.",
+     "ref": 6
+    }
+   ]
+  },
+  {
+   "id": "clock",
+   "view": "",
+   "name": "Clock",
+   "what": "A chip works in steps. Something must give the beat.",
+   "steps": [
+    {
+     "tech": "microprocessor",
+     "name": "Processor",
+     "why": "Processors of this kind are in personal computers and in phones.",
+     "ref": 7
+    },
+    {
+     "tech": "piezoelectric-crystal",
+     "name": "Crystal",
+     "why": "A small piece of quartz vibrates at a steady rate. Digital chips take their beat from it.",
+     "ref": 8
+    }
+   ]
+  },
+  {
+   "id": "system",
+   "view": "",
+   "name": "System",
+   "what": "Old ideas live on in software too.",
+   "steps": [
+    {
+     "tech": "linux",
+     "name": "Linux",
+     "why": "The core of Android comes from Linux. Google adds its own changes.",
+     "ref": 9
+    },
+    {
+     "tech": "unix",
+     "name": "Unix",
+     "why": "Linux was first made as a clone of Unix, so it has the same ideas inside.",
+     "ref": 10
+    }
+   ]
+  },
+  {
+   "id": "shake",
+   "view": "",
+   "name": "Shake",
+   "what": "A silent call is a motor with bad balance.",
+   "steps": [
+    {
+     "tech": "electric-motor",
+     "name": "Electric motor",
+     "why": "A small motor turns a weight that is not in the center. That shakes the phone.",
+     "ref": 11
+    },
+    {
+     "tech": "electromagnet",
+     "name": "Electromagnet",
+     "why": "A coil of wire on an iron core becomes a magnet when a current flows. Magnets like this turn a motor.",
+     "ref": 12
+    }
+   ]
+  },
+  {
+   "id": "rotors",
+   "view": "drone",
+   "name": "Rotors",
+   "what": "Four motors hold the drone in the air and steer it.",
+   "steps": [
+    {
+     "tech": "electric-motor",
+     "name": "Electric motor",
+     "why": "The usual drone has four rotors, and motors turn them. It steers with their speed.",
+     "ref": 1
+    },
+    {
+     "tech": "electromagnet",
+     "name": "Electromagnet",
+     "why": "In a motor without brushes, a circuit switches coils on and off at the right moment. The coils pull the motor around.",
+     "ref": 13
+    }
+   ]
+  },
+  {
+   "id": "place",
+   "view": "drone",
+   "name": "Place",
+   "what": "The drone can stay at one point in the wind.",
+   "steps": [
+    {
+     "tech": "gps",
+     "name": "GPS",
+     "why": "With satellites, one small drone stays within about half a meter of its height, says its maker.",
+     "ref": 14
+    },
+    {
+     "tech": "atomic-clock",
+     "name": "Atomic clock",
+     "why": "Each of these satellites carries atomic clocks. Clocks on the ground keep them right.",
+     "ref": 6
+    }
+   ]
+  },
+  {
+   "id": "eye",
+   "view": "drone",
+   "name": "Eye",
+   "what": "A drone is often a camera that can fly.",
+   "steps": [
+    {
+     "tech": "image-sensor",
+     "name": "Camera chip",
+     "why": "A drone with four rotors and a camera was designed in 1999. The camera chip is older than that.",
+     "ref": 1
+    },
+    {
+     "tech": "transistor",
+     "name": "Transistor",
+     "why": "In a modern camera chip, each point makes its own signal stronger. Transistors do that work.",
+     "ref": 5
+    }
+   ]
+  },
+  {
+   "id": "brain",
+   "view": "drone",
+   "name": "Brain",
+   "what": "A small computer keeps the drone level.",
+   "steps": [
+    {
+     "tech": "microprocessor",
+     "name": "Processor",
+     "why": "Cheap and light flight computers came from about 2005 to 2010. They made small drones possible.",
+     "ref": 1
+    },
+    {
+     "tech": "integrated-circuit",
+     "name": "Chip",
+     "why": "The first processors came when a whole one could fit on one chip.",
+     "ref": 7
+    }
+   ]
+  },
+  {
+   "id": "battery",
+   "view": "drone",
+   "name": "Battery",
+   "what": "The weight of the battery sets the time in the air.",
+   "steps": [
+    {
+     "tech": "lithium-ion-battery",
+     "name": "Li-ion battery",
+     "why": "One drone stayed in the air for two and a half hours in 2016, a record. It had this type of battery.",
+     "ref": 1
+    }
+   ]
+  },
+  {
+   "id": "power",
+   "view": "satellite",
+   "name": "Power",
+   "what": "No cable and no fuel for the electronics: only the sun.",
+   "steps": [
+    {
+     "tech": "solar-cell",
+     "name": "Solar cell",
+     "why": "The first of these satellites had one long wing of solar cells. The newer ones have two, and each is longer.",
+     "ref": 2
+    }
+   ]
+  },
+  {
+   "id": "beam",
+   "view": "satellite",
+   "name": "Beam",
+   "what": "Light carries data from satellite to satellite.",
+   "steps": [
+    {
+     "tech": "laser-crosslink",
+     "name": "Laser link",
+     "why": "The first of these satellites had no laser links. Tests of the links worked in late 2020.",
+     "ref": 2
+    },
+    {
+     "tech": "laser",
+     "name": "Laser",
+     "why": "The data travels on a beam of laser light.",
+     "ref": 15
+    }
+   ]
+  },
+  {
+   "id": "aim",
+   "view": "satellite",
+   "name": "Aim",
+   "what": "A thin beam must hit a small thing far away.",
+   "steps": [
+    {
+     "tech": "laser-crosslink",
+     "name": "Laser link",
+     "why": "A link has a sender, a receiver, and parts that find the partner and follow it.",
+     "ref": 15
+    },
+    {
+     "tech": "telescope",
+     "name": "Telescope",
+     "why": "A telescope points the light at the partner. There, another telescope collects it.",
+     "ref": 15
+    }
+   ]
+  },
+  {
+   "id": "trip",
+   "view": "satellite",
+   "name": "Trip",
+   "what": "Thousands of satellites need many flights.",
+   "steps": [
+    {
+     "tech": "reusable-rocket",
+     "name": "Reusable rocket",
+     "why": "The Falcon 9 carries these satellites. Its largest part flies again, and one of them has made more than 30 flights.",
+     "ref": 16
+    }
+   ]
+  },
+  {
+   "id": "math",
+   "view": "rack",
+   "name": "Math",
+   "what": "The rack does very many small sums at the same time.",
+   "steps": [
+    {
+     "tech": "microprocessor",
+     "name": "Processor",
+     "why": "NVIDIA says that the graphics processor in this rack has 208 billion transistors.",
+     "ref": 17
+    },
+    {
+     "tech": "integrated-circuit",
+     "name": "Chip",
+     "why": "All of them are on chips. The first chip of 1958 had its parts on one small piece of germanium.",
+     "ref": 7
+    }
+   ]
+  },
+  {
+   "id": "memory",
+   "view": "rack",
+   "name": "Memory",
+   "what": "The numbers must wait close to the processor.",
+   "steps": [
+    {
+     "tech": "high-bandwidth-memory",
+     "name": "Stacked memory",
+     "why": "The rack has 13.5 terabytes of this fast memory for its graphics processors.",
+     "ref": 3
+    },
+    {
+     "tech": "dram",
+     "name": "DRAM",
+     "why": "The stack is made of 4 to 16 chips of dynamic memory.",
+     "ref": 18
+    },
+    {
+     "tech": "transistor",
+     "name": "Transistor",
+     "why": "Each bit has one transistor as its gate and one small store of charge.",
+     "ref": 19
+    }
+   ]
+  },
+  {
+   "id": "network",
+   "view": "rack",
+   "name": "Network",
+   "what": "Many racks work on one task.",
+   "steps": [
+    {
+     "tech": "infiniband",
+     "name": "InfiniBand",
+     "why": "One provider connects up to 110,000 of these processors with this network.",
+     "ref": 20
+    },
+    {
+     "tech": "optical-fiber",
+     "name": "Glass fiber",
+     "why": "A cable of glass carries the data as light when the way is long.",
+     "ref": 21
+    },
+    {
+     "tech": "laser",
+     "name": "Laser",
+     "why": "Small lasers on a chip made it possible to send light through long glass fibers.",
+     "ref": 21
+    }
+   ]
+  },
+  {
+   "id": "finelines",
+   "view": "rack",
+   "name": "Fine lines",
+   "what": "The smallest parts of a chip are drawn with light.",
+   "steps": [
+    {
+     "tech": "euv-lithography",
+     "name": "EUV light",
+     "why": "The maker TSMC draws layers of its 5 nm chips with this extreme ultraviolet light. Its 4 nm types, the family of the chips in this rack, came from there.",
+     "ref": 22
+    },
+    {
+     "tech": "laser",
+     "name": "Laser",
+     "why": "A laser hits small drops of tin, up to 50,000 times in one second. The hot tin gives off the light.",
+     "ref": 23
+    }
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "title": "iPhone 11: Tech Specs",
+   "publisher": "Apple",
+   "url": "https://support.apple.com/en-us/111865",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Quadcopter",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Quadcopter",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Starlink",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Starlink",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "One rack. 120kW of compute. Taking a closer look at Nvidia's DGX GB200 NVL72 beast",
+   "publisher": "The Register",
+   "url": "https://www.theregister.com/2024/03/21/nvidia_dgx_gb200_nvk72/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Light-emitting diode",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Light-emitting_diode",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "CMOS Sensors Enable Phone Cameras, HD Video",
+   "publisher": "NASA Spinoff",
+   "url": "https://spinoff.nasa.gov/Spinoff2017/cg_1.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "A Brief History of Atomic Time",
+   "publisher": "National Institute of Standards and Technology",
+   "url": "https://www.nist.gov/atomic-clocks/brief-history-atomic-time",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Integrated circuit",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Integrated_circuit",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Crystal oscillator",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Crystal_oscillator",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Kernel overview",
+   "publisher": "Android Open Source Project",
+   "url": "https://source.android.com/docs/core/architecture/kernel",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Linux",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Linux",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Vibrating alert",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Vibrating_alert",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Electromagnet",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Electromagnet",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Brushless DC electric motor",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Brushless_DC_electric_motor",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "DJI Mini 4 Pro: specs",
+   "publisher": "DJI",
+   "url": "https://www.dji.com/mini-4-pro/specs",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Laser communication in space",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Laser_communication_in_space",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "List of Falcon 9 first-stage boosters",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Falcon_9_first-stage_boosters",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "NVIDIA Blackwell Platform Arrives to Power a New Era of Computing",
+   "publisher": "NVIDIA",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-blackwell-platform-arrives-to-power-a-new-era-of-computing",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "High Bandwidth Memory",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/High_Bandwidth_Memory",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Dynamic random-access memory",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dynamic_random-access_memory",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "CoreWeave Becomes First Cloud Provider with Generally Available NVIDIA GB200 NVL72 Instances",
+   "publisher": "CoreWeave",
+   "url": "https://www.coreweave.com/news/coreweave-first-cloud-provider-to-announce-general-availability-of-nvidia-gb200-nvl72-instances",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Fiber-optic communication",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fiber-optic_communication",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Smartphone platform: advanced technology",
+   "publisher": "TSMC",
+   "url": "https://www.tsmc.com/english/dedicatedFoundry/technology/platform_smartphone_tech_advancedTech",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "EUV lithography systems",
+   "publisher": "ASML",
+   "url": "https://www.asml.com/en/products/euv-lithography-systems",
+   "read": "2026-12-30"
+  }
+ ]
+}

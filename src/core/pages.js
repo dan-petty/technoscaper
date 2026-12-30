@@ -2,7 +2,7 @@
 /** The folder of each scene that has text pages. */
 export const FOLDER = { assembly: 'machine', tech: 'technology', stack: 'company', section: 'place', diagram: 'diagram', links: 'signal', oss: 'signal', tour: 'tour' };
 /** The pages of the Topics scene that have a text page. Only a packet header and a failure have a page of their own: the others are short, and stand together. */
-const TOPIC = /^(cables|wireless|spectrum|interference|materials|chip|fiber|battery|screen|power|opensource|displays|spread|life|deals|money|connect|oncall|protocols|packets|addresses|headers|failures|security|privacy|protect|states|scams|standards|web|games|science|leaving|towers|works|protest|saas|live)(-|$)/;
+const TOPIC = /^(cables|wireless|spectrum|interference|materials|roots|chip|fiber|battery|screen|power|opensource|displays|spread|life|deals|money|connect|oncall|protocols|packets|addresses|headers|failures|security|privacy|protect|states|scams|standards|web|games|science|leaving|towers|works|protest|saas|live)(-|$)/;
 /** The scene and the thing of an address today. Open source was a page of the Topics scene before it had its own: the old addresses still lead there. */
 export const today = (scene, arg = '') => (scene === 'links' && /^opensource(-|$)/.test(arg) ? ['oss', arg.slice(11)] : [scene, arg]);
 /** Addresses that are lists, examples or private things, and not one thing with a page. */
