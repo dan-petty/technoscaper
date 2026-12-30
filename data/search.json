@@ -993,6 +993,27 @@
 ["battery-rest","Wait: how a battery is made","lithium-ion, cell, cathode, anode, manufacturing The cells lie on shelves until the liquid is everywhere and the skin is firm. Gas from the first charge is let out, and then the cells are closed for good."],
 ["battery-pack","Build the battery: how a battery is made","lithium-ion, cell, cathode, anode, manufacturing One cell gives about 3.7 volts. For a car, many cells are joined one after the other, and together they give several hundred volts."]
 ]},
+{"name":"Sensors","scene":"links","items":[
+["senses","How a phone feels the world","sensors, sensor, smartphone, senses, measure, tilt, my sensors A phone has a dozen ways to feel what happens around it. Each one measures one thing and turns it into numbers."],
+["senses-touch","Touchscreen of a phone","position sensor, where the finger is A thin clear conductor lies on the glass. Your body also conducts, so a finger changes the electric field at that point."],
+["senses-finger","Fingerprint reader of a phone","yes or no sensor, the lines of a finger It reads the fine lines of a finger with electric fields. Then the phone compares them with the stored finger."],
+["senses-near","Distance sensor of a phone","cm sensor, how near an object is, proximity sensor It tells how far away an object is from the screen. The phone uses it to know when you hold it to your ear."],
+["senses-voice","Microphone of a phone","sound sensor, fast changes of air pressure Sound moves a tiny plate, cut from silicon. A chip beside it turns the movement into numbers."],
+["senses-light","Light sensor of a phone","lux sensor, how bright it is It measures how bright the room is. The phone uses it to set the brightness of the screen."],
+["senses-camera","Camera chip of a phone","picture sensor, light, point by point Each cell of the chip measures the light that falls on it. Together they make the picture."],
+["senses-air","Pressure sensor of a phone","hPa sensor, the weight of the air, barometer, altitude It is a barometer, as in a weather station. Fewer phones have one than have a motion sensor."],
+["senses-heat","Temperature sensor of a phone","°C sensor, how warm a part is, thermometer, thermistor Its resistance changes with the heat. In a battery pack, it watches the temperature while the battery charges."],
+["senses-push","Motion sensor for a push of a phone","m/s² sensor, speeding up, and gravity, accelerometer, tilt, shake A tiny weight on springs. It feels how the phone speeds up, in three directions, and it always feels gravity too."],
+["senses-turn","Motion sensor for a turn of a phone","rad/s sensor, how fast the phone turns, gyroscope, gyro It measures how fast the phone turns around each of its three axes. A tiny weight vibrates in it, and a turn pushes the weight aside."],
+["senses-north","Magnetic sensor of a phone","μT sensor, the magnetic field, magnetometer, compass It measures the magnetic field of the Earth in three directions. From that, the phone finds north."],
+["senses-place","Satellite receiver of a phone","position sensor, time signals from space, GPS, GNSS, location It receives the exact time from satellites. From the delay of at least four signals it finds the place and the time."],
+["senses-jobs-north","Find north: sensors that work together","sensors, phone The compass alone is not enough, because nobody holds a phone level. The motion sensor tells which way is down, and with both the phone knows its direction to magnetic north."],
+["senses-jobs-steps","Count your steps: sensors that work together","sensors, phone Each step gives the phone a small push. A part that needs little power counts them, so the phone can sleep."],
+["senses-jobs-call","Make a call: sensors that work together","sensors, phone The microphone hears you. The distance sensor tells the phone that it is at your ear."],
+["senses-jobs-photo","Take a steady photo: sensors that work together","sensors, phone Your hand always shakes a little. A sensor for turns measures the shaking, and the camera can work against it."],
+["senses-jobs-quake","Warn of an earthquake: sensors that work together","sensors, phone A phone that lies still feels the first fast wave of an earthquake. It sends a signal and its rough place to a server, and the server looks at many phones at the same time."],
+["senses-jobs-sleep","Watch while the phone sleeps: sensors that work together","sensors, phone In the iPhone 5s of 2013, a small extra chip collects the numbers of three sensors. The main chip can sleep, and this saves power."]
+]},
 {"name":"Built on","scene":"links","items":[
 ["roots","Smartphone: what it is built on","history, origin, ancestors, inside, invention, older idea, foundation A phone is many devices in one case. The iPhone 11, for example, has a touch screen, cameras and satellite navigation."],
 ["roots-screen","Smartphone, screen: what it is built on","LED LCD screen, LED"],

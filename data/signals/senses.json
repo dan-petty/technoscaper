@@ -1,0 +1,373 @@
+{
+ "id": "senses",
+ "title": "How a phone feels the world",
+ "asOf": "2026-12-30",
+ "what": "A phone has a dozen ways to feel what happens around it. Each one measures one thing and turns it into numbers.",
+ "groups": [
+  {
+   "id": "you",
+   "name": "You"
+  },
+  {
+   "id": "world",
+   "name": "The world"
+  },
+  {
+   "id": "move",
+   "name": "Motion and place"
+  }
+ ],
+ "live": "This page can show what the sensors of your own device measure now. The numbers stay in your browser.",
+ "items": [
+  {
+   "id": "touch",
+   "side": "you",
+   "name": "Touch",
+   "full": "Touchscreen",
+   "tech": "touchscreen",
+   "what": "A thin clear conductor lies on the glass. Your body also conducts, so a finger changes the electric field at that point.",
+   "reads": "where the finger is",
+   "unit": "position",
+   "ref": 10,
+   "more": {
+    "text": "The first phone with this kind of screen was the LG Prada of May 2007. The first iPhone came shortly after it.",
+    "ref": 10
+   }
+  },
+  {
+   "id": "finger",
+   "side": "you",
+   "name": "Fingerprint",
+   "full": "Fingerprint reader",
+   "tech": "fingerprint-reader",
+   "what": "It reads the fine lines of a finger with electric fields. Then the phone compares them with the stored finger.",
+   "reads": "the lines of a finger",
+   "unit": "yes or no",
+   "ref": 4,
+   "more": {
+    "text": "Apple says that one other finger in 50,000 could match by chance. After five wrong tries, the phone wants the password.",
+    "ref": 4
+   }
+  },
+  {
+   "id": "near",
+   "side": "you",
+   "name": "Distance",
+   "full": "Distance sensor",
+   "tech": null,
+   "what": "It tells how far away an object is from the screen. The phone uses it to know when you hold it to your ear.",
+   "reads": "how near an object is",
+   "unit": "cm",
+   "ref": 1,
+   "more": {
+    "text": "Most give the distance in centimeters, but some only say near or far. If it sits under the screen, you can sometimes see a blinking dot there.",
+    "ref": 1
+   }
+  },
+  {
+   "id": "voice",
+   "side": "you",
+   "name": "Microphone",
+   "full": "Microphone",
+   "tech": "microphone",
+   "what": "Sound moves a tiny plate, cut from silicon. A chip beside it turns the movement into numbers.",
+   "reads": "fast changes of air pressure",
+   "unit": "sound",
+   "ref": 11,
+   "more": {
+    "text": "The plate is etched out of a disc of silicon, like the parts of a computer chip. An amplifier usually sits right beside it.",
+    "ref": 11
+   }
+  },
+  {
+   "id": "light",
+   "side": "world",
+   "name": "Light",
+   "full": "Light sensor",
+   "tech": "light-sensor",
+   "what": "It measures how bright the room is. The phone uses it to set the brightness of the screen.",
+   "reads": "how bright it is",
+   "unit": "lux",
+   "ref": 0,
+   "more": {
+    "text": "No two phone models must have the same sensors. An app has to ask the phone which ones it has.",
+    "ref": 0
+   }
+  },
+  {
+   "id": "camera",
+   "side": "world",
+   "name": "Camera",
+   "full": "Camera chip",
+   "tech": "image-sensor",
+   "what": "Each cell of the chip measures the light that falls on it. Together they make the picture.",
+   "reads": "light, point by point",
+   "unit": "picture",
+   "ref": 8,
+   "more": {
+    "text": "NASA wanted small cameras for spacecraft. Their chip needs little power, and phones became its largest use by far.",
+    "ref": 8
+   }
+  },
+  {
+   "id": "air",
+   "side": "world",
+   "name": "Air pressure",
+   "full": "Pressure sensor",
+   "tech": null,
+   "what": "It is a barometer, as in a weather station. Fewer phones have one than have a motion sensor.",
+   "reads": "the weight of the air",
+   "unit": "hPa",
+   "ref": 0,
+   "more": {
+    "text": "The higher you are, the lower the pressure. So Android has a function that turns the pressure into the height in meters.",
+    "ref": 3
+   }
+  },
+  {
+   "id": "heat",
+   "side": "world",
+   "name": "Heat",
+   "full": "Temperature sensor",
+   "tech": "thermistor",
+   "what": "Its resistance changes with the heat. In a battery pack, it watches the temperature while the battery charges.",
+   "reads": "how warm a part is",
+   "unit": "°C",
+   "ref": 14,
+   "more": {
+    "text": "Only some phones also have a thermometer for the air around them, so few apps can show the warmth of a room.",
+    "ref": 0
+   }
+  },
+  {
+   "id": "push",
+   "side": "move",
+   "name": "Push",
+   "full": "Motion sensor for a push",
+   "tech": "motion-sensor",
+   "what": "A tiny weight on springs. It feels how the phone speeds up, in three directions, and it always feels gravity too.",
+   "reads": "speeding up, and gravity",
+   "unit": "m/s²",
+   "ref": 0,
+   "more": {
+    "text": "Because it feels gravity, it knows which side is down. That is how a phone turns the picture when you turn the phone.",
+    "ref": 12
+   }
+  },
+  {
+   "id": "turn",
+   "side": "move",
+   "name": "Turn",
+   "full": "Motion sensor for a turn",
+   "tech": "motion-sensor",
+   "what": "It measures how fast the phone turns around each of its three axes. A tiny weight vibrates in it, and a turn pushes the weight aside.",
+   "reads": "how fast the phone turns",
+   "unit": "rad/s",
+   "ref": 13,
+   "more": {
+    "text": "It is drawn here as a wheel in a ring, the classic form of a gyroscope. In a phone, nothing spins.",
+    "ref": 13
+   }
+  },
+  {
+   "id": "north",
+   "side": "move",
+   "name": "Compass",
+   "full": "Magnetic sensor",
+   "tech": null,
+   "what": "It measures the magnetic field of the Earth in three directions. From that, the phone finds north.",
+   "reads": "the magnetic field",
+   "unit": "μT",
+   "ref": 0,
+   "more": {
+    "text": "Apple warns that magnets and the things around you can disturb it, and that you should use it only for simple navigation.",
+    "ref": 5
+   }
+  },
+  {
+   "id": "place",
+   "side": "move",
+   "name": "Place",
+   "full": "Satellite receiver",
+   "tech": "gps",
+   "what": "It receives the exact time from satellites. From the delay of at least four signals it finds the place and the time.",
+   "reads": "time signals from space",
+   "unit": "position",
+   "ref": 9,
+   "more": {
+    "text": "It only listens. The satellites carry atomic clocks, and 31 of them belong to the American system GPS.",
+    "ref": 9
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": "north",
+   "name": "Find north",
+   "with": [
+    "north",
+    "push"
+   ],
+   "what": "The compass alone is not enough, because nobody holds a phone level. The motion sensor tells which way is down, and with both the phone knows its direction to magnetic north.",
+   "ref": 1
+  },
+  {
+   "id": "steps",
+   "name": "Count your steps",
+   "with": [
+    "push"
+   ],
+   "what": "Each step gives the phone a small push. A part that needs little power counts them, so the phone can sleep.",
+   "ref": 2,
+   "more": {
+    "text": "Android asks for a count within 10 percent of the real one after a full day. It must not count when you ride a bicycle or a car.",
+    "ref": 2
+   }
+  },
+  {
+   "id": "call",
+   "name": "Make a call",
+   "with": [
+    "near",
+    "voice"
+   ],
+   "what": "The microphone hears you. The distance sensor tells the phone that it is at your ear.",
+   "ref": 1
+  },
+  {
+   "id": "photo",
+   "name": "Take a steady photo",
+   "with": [
+    "camera",
+    "turn"
+   ],
+   "what": "Your hand always shakes a little. A sensor for turns measures the shaking, and the camera can work against it.",
+   "ref": 13
+  },
+  {
+   "id": "quake",
+   "name": "Warn of an earthquake",
+   "with": [
+    "push"
+   ],
+   "what": "A phone that lies still feels the first fast wave of an earthquake. It sends a signal and its rough place to a server, and the server looks at many phones at the same time.",
+   "ref": 7,
+   "more": {
+    "text": "Google says that this system sent alerts for more than 2,000 earthquakes. In 2023 in Nepal, the first alert came 15.6 seconds after the start.",
+    "ref": 7
+   }
+  },
+  {
+   "id": "sleep",
+   "name": "Watch while the phone sleeps",
+   "with": [
+    "push",
+    "turn",
+    "north"
+   ],
+   "what": "In the iPhone 5s of 2013, a small extra chip collects the numbers of three sensors. The main chip can sleep, and this saves power.",
+   "ref": 6,
+   "more": {
+    "text": "A sensor that nobody switches off can empty the battery in a few hours. So Android tells apps to stop each sensor that they do not need.",
+    "ref": 0
+   }
+  }
+ ],
+ "refs": [
+  {
+   "title": "Sensors overview",
+   "publisher": "Android Developers",
+   "url": "https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Position sensors",
+   "publisher": "Android Developers",
+   "url": "https://developer.android.com/develop/sensors-and-location/sensors/sensors_position",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Sensor types",
+   "publisher": "Android Open Source Project",
+   "url": "https://source.android.com/docs/core/interaction/sensors/sensor-types",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "SensorManager",
+   "publisher": "Android Developers",
+   "url": "https://developer.android.com/reference/android/hardware/SensorManager",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "About Touch ID advanced security technology",
+   "publisher": "Apple",
+   "url": "https://support.apple.com/en-us/105095",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Use the compass on iPhone",
+   "publisher": "Apple",
+   "url": "https://support.apple.com/guide/iphone/use-the-compass-iph1ac0b663/ios",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Apple Announces iPhone 5s",
+   "publisher": "Apple",
+   "url": "https://www.apple.com/newsroom/2013/09/10Apple-Announces-iPhone-5s-The-Most-Forward-Thinking-Smartphone-in-the-World/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Android Earthquake Alerts: a global system for early warning",
+   "publisher": "Google Research",
+   "url": "https://research.google/blog/android-earthquake-alerts-a-global-system-for-early-warning/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "CMOS Sensors Enable Phone Cameras, HD Video",
+   "publisher": "NASA Spinoff",
+   "url": "https://spinoff.nasa.gov/Spinoff2017/cg_1.html",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Satellite Navigation: GPS, how it works",
+   "publisher": "US Federal Aviation Administration",
+   "url": "https://www.faa.gov/about/office_org/headquarters_offices/ato/service_units/techops/navservices/gnss/gps/howitworks",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Touchscreen",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Touchscreen",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Microphone",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Microphone",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Accelerometer",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Accelerometer",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Vibrating structure gyroscope",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Vibrating_structure_gyroscope",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Thermistor",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Thermistor",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  }
+ ]
+}
