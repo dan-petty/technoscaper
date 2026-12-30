@@ -131,7 +131,8 @@
      "microprocessor",
      "dram",
      "image-sensor",
-     "tensor-processor"
+     "tensor-processor",
+     "light-emitting-diode"
     ]
    },
    "places": [
@@ -432,7 +433,8 @@
     "usedBy": [
      "smartphone",
      "industrial-robot",
-     "photocopier"
+     "photocopier",
+     "dna-sequencing"
     ]
    },
    "places": [
@@ -581,7 +583,8 @@
     "later": [],
     "instead": [],
     "madeOf": [
-     "drum-memory"
+     "drum-memory",
+     "electric-motor"
     ],
     "usedBy": [
      "lto-tape"
@@ -1088,7 +1091,9 @@
      "liquid-crystal-display"
     ],
     "instead": [],
-    "madeOf": [],
+    "madeOf": [
+     "electromagnet"
+    ],
     "usedBy": [
      "television",
      "radar",
@@ -1150,12 +1155,14 @@
     "instead": [],
     "madeOf": [
      "transistor",
-     "electroluminescent-display"
+     "electroluminescent-display",
+     "light-emitting-diode"
     ],
     "usedBy": [
      "smartphone",
      "smart-meter",
-     "television"
+     "television",
+     "pocket-calculator"
     ]
    },
    "places": [
@@ -1828,7 +1835,8 @@
      "industrial-robot"
     ],
     "madeOf": [
-     "microprocessor"
+     "microprocessor",
+     "electric-motor"
     ],
     "usedBy": []
    },
@@ -1924,7 +1932,8 @@
     "madeOf": [
      "image-sensor",
      "lithium-ion-battery",
-     "neural-network"
+     "neural-network",
+     "electric-motor"
     ],
     "usedBy": []
    },
@@ -2057,7 +2066,8 @@
     "earlier": [],
     "later": [
      "video-terminal",
-     "led-display"
+     "led-display",
+     "light-emitting-diode"
     ],
     "instead": [],
     "madeOf": [],
@@ -2129,7 +2139,9 @@
      "split-flap-display"
     ],
     "madeOf": [],
-    "usedBy": []
+    "usedBy": [
+     "pocket-calculator"
+    ]
    },
    "places": [],
    "look": "Three glass tubes on a block. Each one holds a glowing digit with the dark shapes of the others behind it.",
@@ -2176,7 +2188,9 @@
     "instead": [
      "flip-disc-display"
     ],
-    "madeOf": [],
+    "madeOf": [
+     "electric-motor"
+    ],
     "usedBy": []
    },
    "places": [
@@ -2300,7 +2314,8 @@
     ],
     "usedBy": [
      "vhs",
-     "microwave-oven"
+     "microwave-oven",
+     "pocket-calculator"
     ]
    },
    "places": [],
@@ -2349,7 +2364,9 @@
      "split-flap-display",
      "electronic-paper"
     ],
-    "madeOf": [],
+    "madeOf": [
+     "electromagnet"
+    ],
     "usedBy": []
    },
    "places": [
@@ -2602,8 +2619,12 @@
      "led-video-wall"
     ],
     "instead": [],
-    "madeOf": [],
-    "usedBy": []
+    "madeOf": [
+     "light-emitting-diode"
+    ],
+    "usedBy": [
+     "pocket-calculator"
+    ]
    },
    "places": [],
    "look": "A block with two digits of seven bars each. The bars of the number 42 glow.",
@@ -2790,7 +2811,9 @@
     "instead": [
      "video-terminal"
     ],
-    "madeOf": [],
+    "madeOf": [
+     "piezoelectric-crystal"
+    ],
     "usedBy": []
    },
    "places": [
@@ -2921,7 +2944,9 @@
      "microled-display"
     ],
     "instead": [],
-    "madeOf": [],
+    "madeOf": [
+     "light-emitting-diode"
+    ],
     "usedBy": []
    },
    "places": [
@@ -3176,7 +3201,9 @@
     ],
     "later": [],
     "instead": [],
-    "madeOf": [],
+    "madeOf": [
+     "light-emitting-diode"
+    ],
     "usedBy": [
      "television"
     ]
@@ -3241,7 +3268,8 @@
      "oled-display"
     ],
     "madeOf": [
-     "liquid-crystal-display"
+     "liquid-crystal-display",
+     "light-emitting-diode"
     ],
     "usedBy": [
      "television"
@@ -3326,7 +3354,8 @@
      "image-sensor",
      "lithium-ion-battery",
      "gps",
-     "microprocessor"
+     "microprocessor",
+     "electric-motor"
     ],
     "usedBy": []
    },
@@ -3494,7 +3523,9 @@
     "instead": [
      "phonograph-record"
     ],
-    "madeOf": [],
+    "madeOf": [
+     "electromagnet"
+    ],
     "usedBy": []
    },
    "places": [
@@ -4645,7 +4676,9 @@
      "lto-tape",
      "glass-storage"
     ],
-    "madeOf": [],
+    "madeOf": [
+     "dna-sequencing"
+    ],
     "usedBy": []
    },
    "places": [
@@ -4786,7 +4819,8 @@
      "rom-cartridge",
      "rfid",
      "sim-card",
-     "voyager"
+     "voyager",
+     "pocket-calculator"
     ]
    },
    "places": [
@@ -5594,6 +5628,505 @@
     178,
     179,
     180
+   ]
+  },
+  {
+   "id": "telescope",
+   "name": "Telescope",
+   "group": "wireless",
+   "generation": 1,
+   "from": 1608,
+   "to": null,
+   "family": "optics",
+   "medium": "none",
+   "what": "A tube with lenses or mirrors that makes far things look near. The first network of messages by sight needed one in each tower.",
+   "how": "A large lens or mirror at the front collects more light than an eye can, and brings it to a point. A small lens at the eye makes that small picture large. It works in the other direction too: light that enters at the eye end leaves the front as a narrow beam, so satellites send data through one.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "First use of the word \"telescope\"",
+      "value": "1611",
+      "unit": ""
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The oldest record is a request for a patent of 1608, by Hans Lipperhey, a maker of eyeglasses in Middelburg. Nobody knows who really invented it.",
+     "ref": 181
+    },
+    {
+     "text": "Galileo heard about it and built his own in 1609. With it he looked at the sky, and wrote a book about what he saw.",
+     "ref": 181
+    },
+    {
+     "text": "The name comes from a party. A Greek mathematician made it up in 1611, at a banquet in honor of one of Galileo's instruments.",
+     "ref": 181
+    },
+    {
+     "text": "In a line of signal towers, the distance from tower to tower depended on the power of the telescope.",
+     "ref": 182
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "optical-telegraph",
+     "laser-crosslink",
+     "free-space-optics"
+    ]
+   },
+   "places": [
+    {
+     "name": "Middelburg, Netherlands",
+     "lat": 51.5,
+     "lon": 3.61,
+     "why": "Hans Lipperhey, a maker of eyeglasses here, asked for a patent"
+    }
+   ],
+   "look": "A brass tube of three parts on a wooden stand with three legs. It points up to the sky.",
+   "refs": [
+    181,
+    182
+   ]
+  },
+  {
+   "id": "electromagnet",
+   "name": "Electromagnet",
+   "group": "wired",
+   "generation": 1,
+   "from": 1824,
+   "to": null,
+   "family": "power",
+   "medium": "none",
+   "what": "A magnet that you can switch. A wire around a piece of iron makes it a magnet, but only while a current flows.",
+   "how": "A current in a wire makes a weak magnetic field. In a coil, the fields of all turns add up, and iron in the middle makes the field much stronger. Without the current, the iron lets go. So a wire can move a thing at its far end: a telegraph, a relay, a loudspeaker or the arm in a hard disk.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Turns of wire on the first one, about",
+      "value": 18,
+      "unit": "turns"
+     },
+     {
+      "name": "Field with an iron core, at most about",
+      "value": 2,
+      "unit": "tesla"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "William Sturgeon made the first one from a bent piece of iron. It weighed seven ounces and could lift nine pounds, with the current of a single cell.",
+     "ref": 183
+    },
+    {
+     "text": "Wire with a cover did not exist yet. Sturgeon varnished the iron and kept the turns of bare copper apart, or the current would have taken the short way.",
+     "ref": 183
+    },
+    {
+     "text": "Joseph Henry put silk thread around the wire in about 1830. Now many layers of wire could lie on top of each other, and his magnets lifted hundreds of pounds.",
+     "ref": 183
+    },
+    {
+     "text": "The strongest ones have no iron. Iron is full at about 2 tesla and cannot help any more.",
+     "ref": 183
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "electric-telegraph",
+     "electric-motor",
+     "step-by-step-exchange",
+     "cathode-ray-tube",
+     "wire-recording",
+     "relay-computer",
+     "flip-disc-display",
+     "winchester-disk"
+    ]
+   },
+   "places": [],
+   "look": "A bent iron bar, like a horseshoe, hangs from a frame. Copper wire runs around both legs, and nails and a weight stick to its ends.",
+   "refs": [
+    183
+   ]
+  },
+  {
+   "id": "electric-motor",
+   "name": "Electric motor",
+   "group": "computing",
+   "generation": 1,
+   "from": 1834,
+   "to": null,
+   "family": "power",
+   "medium": "none",
+   "what": "It turns electric current into motion. About half of the world's electricity goes into motors.",
+   "how": "Magnets push and pull each other. In a motor, at least one of them is a coil. When the turning part has nearly reached the place where it would stop, the current changes its direction, and the pull goes on. At first a sliding contact did that. In a disk drive, a chip does it.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Sales in 2022, about",
+      "value": 800000000,
+      "unit": "motors"
+     },
+     {
+      "name": "Best efficiency",
+      "value": 98,
+      "unit": "percent"
+     },
+     {
+      "name": "Power of the largest, more than",
+      "value": 100,
+      "unit": "megawatts"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Moritz von Jacobi built the first really useful one in 1834. Four years later, a stronger one moved a boat with 14 people across a wide river.",
+     "ref": 184
+    },
+    {
+     "text": "Thomas and Emily Davenport, in the United States, ran a printing press with one, and got a patent in 1837. The batteries cost too much for a good business.",
+     "ref": 184
+    },
+    {
+     "text": "The smallest common ones sit in wristwatches with hands. They have a single coil. The largest move ships.",
+     "ref": 184
+    },
+    {
+     "text": "A motor also works the other way around: turn it, and it makes current. An electric car does this when it brakes.",
+     "ref": 184
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "electromagnet"
+    ],
+    "usedBy": [
+     "teleprinter",
+     "split-flap-display",
+     "rotary-ups",
+     "industrial-robot",
+     "cnc-machine",
+     "winchester-disk",
+     "humanoid-robot",
+     "drone"
+    ]
+   },
+   "places": [
+    {
+     "name": "Richmond, Virginia",
+     "lat": 37.54,
+     "lon": -77.44,
+     "why": "The first electric trolley system, by Frank Sprague, ran here in 1888",
+     "year": 1888
+    }
+   ],
+   "look": "A motor with its front open. Coils sit in the ring that stands still, and a shaft carries the part that turns.",
+   "refs": [
+    184
+   ]
+  },
+  {
+   "id": "piezoelectric-crystal",
+   "name": "Piezoelectric crystal",
+   "group": "computing",
+   "generation": 1,
+   "from": 1880,
+   "to": null,
+   "family": "time",
+   "medium": "none",
+   "what": "A crystal that makes a voltage when you press it, and moves when it gets a voltage. It keeps the time in watches, radios and computers.",
+   "how": "Pressure moves the charges inside the crystal, so one side becomes positive and the other negative. The effect also works backward. A thin piece of quartz has its own tone, like a bell. A small circuit keeps it ringing and counts the swings, and that gives an exact clock.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Swings of the crystal in nearly all quartz watches",
+      "value": "32,768",
+      "unit": "per second"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The brothers Jacques and Pierre Curie found the effect in 1880. They tested quartz, topaz and also crystals of cane sugar.",
+     "ref": 185
+    },
+    {
+     "text": "Its first real job was in the First World War. In 1917 Paul Langevin put thin quartz between two steel plates to find submarines by their echo.",
+     "ref": 185
+    },
+    {
+     "text": "The number 32,768 is 2 multiplied by itself 15 times. A simple counter halves it 15 times, and one beat per second is left.",
+     "ref": 186
+    },
+    {
+     "text": "The spark in many gas lighters comes from it. A small hammer hits the crystal, and no battery is needed.",
+     "ref": 185
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": [
+     "braille-display",
+     "delay-line-memory",
+     "microprocessor",
+     "smartwatch",
+     "smartphone"
+    ]
+   },
+   "places": [],
+   "look": "A large quartz crystal with six sides and a point. In front of it stands a tiny fork of quartz with metal on its arms, as in a watch.",
+   "refs": [
+    185,
+    186,
+    187,
+    109
+   ]
+  },
+  {
+   "id": "light-emitting-diode",
+   "name": "Light-emitting diode",
+   "group": "computing",
+   "generation": 3,
+   "from": 1962,
+   "to": null,
+   "family": "optics",
+   "medium": "none",
+   "what": "The LED: a small chip that gives light when a current flows through it. It has no hot wire and no gas.",
+   "how": "Two kinds of the same crystal touch. When a current pushes electrons across the border, they fall to a lower energy and give the difference away as light. The material sets the color. A blue chip under a yellow powder gives white light, for lamps and for the back of flat screens.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Year of the first bright blue ones",
+      "value": "Early 1990s",
+      "unit": ""
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "H. J. Round saw it in 1907, at Marconi: a crystal of silicon carbide gave a yellow light. Nobody made a product of it for more than 50 years.",
+     "ref": 103
+    },
+    {
+     "text": "Red and green came long before blue. In the early 1990s Shuji Nakamura, Hiroshi Amano and Isamu Akasaki made a bright blue one. That made white LEDs possible, and won the Nobel Prize in 2014.",
+     "ref": 103
+    },
+    {
+     "text": "It can switch on and off so fast that it can send data, unseen by the eye.",
+     "ref": 103
+    }
+   ],
+   "links": {
+    "earlier": [
+     "indicator-lamps"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "wafer-fab"
+    ],
+    "usedBy": [
+     "led-display",
+     "led-video-wall",
+     "liquid-crystal-display",
+     "microled-display",
+     "quantum-dot-display"
+    ]
+   },
+   "places": [],
+   "look": "Three LEDs in three colors, much larger than real. Each has a round lens and two legs in a board.",
+   "refs": [
+    103
+   ]
+  },
+  {
+   "id": "pocket-calculator",
+   "name": "Electronic calculator",
+   "group": "computing",
+   "generation": 3,
+   "from": 1961,
+   "to": null,
+   "family": "computer",
+   "medium": "none",
+   "what": "First a heavy box on a desk, ten years later a thing for the pocket. An order for calculator chips led to the first processor on one chip.",
+   "how": "Each key sends a digit to a small memory. The chip works with decimal digits, one after the other, and adds, subtracts or shifts them. A multiplication is many additions. The first ones did this with tubes, then came transistors, and since 1971 one chip has been enough.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Weight of the first one, the ANITA, about",
+      "value": 15,
+      "unit": "kg"
+     },
+     {
+      "name": "Price of the HP-35 in 1972",
+      "value": 395,
+      "unit": "US dollars"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The first one, the British ANITA of 1961, counted with gas tubes and showed the result on 12 glowing Nixie tubes. It was silent and quick, and for a while the only one of its kind.",
+     "ref": 188
+    },
+    {
+     "text": "In 1969 the Japanese company Busicom asked Intel for a set of calculator chips. The result was the Intel 4004. Busicom owned the rights to it, and shared them with Intel in 1971.",
+     "ref": 189
+    },
+    {
+     "text": "The first one that really fit in a pocket was the Busicom HANDY of 1971. It was also the first with LED digits.",
+     "ref": 188
+    },
+    {
+     "text": "The HP-35 of 1972 could do what a slide rule does. To add 8 and 5 on it, you press 8, Enter, 5, plus.",
+     "ref": 188
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "nixie-tube",
+     "vacuum-tube",
+     "integrated-circuit",
+     "microprocessor",
+     "led-display",
+     "liquid-crystal-display",
+     "vacuum-fluorescent-display"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "London, England",
+     "lat": 51.51,
+     "lon": -0.13,
+     "why": "The ANITA was shown at a business fair here in October 1961",
+     "year": 1961
+    },
+    {
+     "name": "Taito, Tokyo",
+     "lat": 35.71,
+     "lon": 139.78,
+     "why": "Seat of Busicom, which ordered the chips that became the Intel 4004"
+    }
+   ],
+   "look": "A flat calculator with glowing digits and rows of keys, turned to the viewer.",
+   "refs": [
+    188,
+    189
+   ]
+  },
+  {
+   "id": "dna-sequencing",
+   "name": "DNA sequencing",
+   "group": "computing",
+   "generation": 4,
+   "from": 1977,
+   "to": null,
+   "family": "operations",
+   "medium": "none",
+   "what": "It reads the row of letters in DNA, the molecule with the building plan of living things. Since then, biology has been a science of data.",
+   "how": "In the method of 1977, copies of the DNA stop at random places, and each copy ends with a known letter. Sorted by length, the ends spell the text. Newer machines watch millions of short pieces at once: a camera sees a flash of color for each letter, and a computer puts the pieces in order.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Letters in the human genome, about",
+      "value": 3100000000,
+      "unit": "letters"
+     },
+     {
+      "name": "Cost for one human genome in 2001, about",
+      "value": 100000000,
+      "unit": "US dollars"
+     },
+     {
+      "name": "Cost in 2011, about",
+      "value": 10000,
+      "unit": "US dollars"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Frederick Sanger won two Nobel Prizes: one for how to read proteins, and one for how to read DNA.",
+     "ref": 190
+    },
+    {
+     "text": "The first complete genome, in 1977, was that of a virus that attacks bacteria. Its name is phiX174.",
+     "ref": 190
+    },
+    {
+     "text": "One method pulls the DNA through a hole in a membrane. Each letter blocks the hole in its own way, and the current through it changes.",
+     "ref": 190
+    },
+    {
+     "text": "It is also the reading head of an experimental memory. All 16 GB of text in the English Wikipedia were written into DNA in 2019.",
+     "ref": 146
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "image-sensor"
+    ],
+    "usedBy": [
+     "dna-storage"
+    ]
+   },
+   "places": [
+    {
+     "name": "Cambridge, England",
+     "lat": 52.2,
+     "lon": 0.12,
+     "why": "Frederick Sanger found a fast way to read DNA here in 1977",
+     "year": 1977
+    }
+   ],
+   "look": "The double spiral of DNA with steps in four colors. Behind it stands a plate with four rows of bands, one for each letter.",
+   "refs": [
+    190,
+    146
    ]
   }
  ],
@@ -6933,6 +7466,76 @@
    "url": "https://en.wikipedia.org/wiki/LaserWriter",
    "year": null,
    "supports": "March 1985; 6,995 USD; 8 pages per minute; Motorola 68000; shared by up to 16 Macs; PageMaker and desktop publishing"
+  },
+  {
+   "title": "Telescope",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Telescope",
+   "year": null,
+   "supports": "Patent request of Hans Lipperhey in Middelburg, 1608; actual inventor unknown; Galileo in 1609; word of 1611 by Giovanni Demisiani at a banquet"
+  },
+  {
+   "title": "Optical telegraph",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Optical_telegraph",
+   "year": null,
+   "supports": "Operators watched the next tower through a telescope; range depended on the power of the telescope"
+  },
+  {
+   "title": "Electromagnet",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Electromagnet",
+   "year": null,
+   "supports": "William Sturgeon, 1824: 18 turns, 7 ounces lift 9 pounds, varnished iron; Joseph Henry from 1830: silk thread, many layers, hundreds of pounds; use in motors, relays, loudspeakers, hard disks; cores saturate at 1.6 to 2 tesla"
+  },
+  {
+   "title": "Electric motor",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Electric_motor",
+   "year": null,
+   "supports": "Jacobi 1834 and 1838; Davenports, patent of 1837, printing press; Sprague trolleys in Richmond 1887 to 1888; half of the electricity of the world; 800 million units in 2022; efficiency to 98 percent; above 100 megawatts for ships; watches; disk drives; regenerative braking"
+  },
+  {
+   "title": "Piezoelectricity",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Piezoelectricity",
+   "year": null,
+   "supports": "Jacques and Pierre Curie, 1880; tourmaline, quartz, topaz, cane sugar, Rochelle salt; Paul Langevin, 1917, submarine detector; lighters"
+  },
+  {
+   "title": "Quartz clock",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Quartz_clock",
+   "year": null,
+   "supports": "32,768 Hz is 2 to the power of 15; first quartz clock of 1927 at Bell Telephone Laboratories"
+  },
+  {
+   "title": "Crystal oscillator",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Crystal_oscillator",
+   "year": null,
+   "supports": "Clock signal for digital circuits; wristwatches, radios, computers and cellphones; first quartz oscillator by Cady in 1921"
+  },
+  {
+   "title": "Calculator",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Calculator",
+   "year": null,
+   "supports": "ANITA of October 1961: tubes, 12 Nixie tubes, 33 pounds; Busicom LE-120A HANDY of 1971, pocket size, LED, one chip; HP-35 of 1972, 395 dollars, reverse Polish notation; LED, VFD and LCD displays"
+  },
+  {
+   "title": "Busicom",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Busicom",
+   "year": null,
+   "supports": "Asked Intel for calculator chips in 1969; Intel 4004; exclusive rights in 1970, shared with Intel in 1971"
+  },
+  {
+   "title": "DNA sequencing",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/DNA_sequencing",
+   "year": null,
+   "supports": "Sanger, 1977, MRC in Cambridge; two Nobel Prizes; phiX174 of 1977; cameras; nanopores; 3.1 billion base pairs; 100 million dollars in 2001, 10,000 in 2011"
   }
  ]
 }
