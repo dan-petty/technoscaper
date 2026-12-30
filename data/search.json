@@ -979,6 +979,22 @@
 ["battery-rest","Wait: how a battery is made","lithium-ion, cell, cathode, anode, manufacturing The cells lie on shelves until the liquid is everywhere and the skin is firm. Gas from the first charge is let out, and then the cells are closed for good."],
 ["battery-pack","Build the battery: how a battery is made","lithium-ion, cell, cathode, anode, manufacturing One cell gives about 3.7 volts. For a car, many cells are joined one after the other, and together they give several hundred volts."]
 ]},
+{"name":"Electric power","scene":"links","items":[
+["power","How power reaches a chip","electricity, voltage, grid, power plant, transformer, substation, data center, UPS, busbar, power supply"],
+["power-steam","Steam: how power reaches a chip","electricity, voltage, grid, data center Coal, gas or split atoms make heat, and the heat makes steam. The steam turns a turbine with a generator: a magnet that spins inside coils of wire."],
+["power-water","Water: how power reaches a chip","electricity, voltage, grid, data center A dam holds a river back, and the falling water turns the generators. Three Gorges in China is the largest power station in the world."],
+["power-wind","Wind: how power reaches a chip","electricity, voltage, grid, data center The wind turns the blades slowly. In most large turbines, a gearbox makes a fast turn out of it for the generator."],
+["power-sun","Sun: how power reaches a chip","electricity, voltage, grid, data center Solar panels give direct current. Boxes called inverters turn it into the alternating current of the grid."],
+["power-up","Voltage up: how power reaches a chip","20 kV to 500 kV electricity, voltage, grid, data center A transformer lifts the voltage for the long way. At Three Gorges, it goes from 20,000 to 500,000 volts."],
+["power-line","High-voltage line: how power reaches a chip","500 kV electricity, voltage, grid, data center The wires are of aluminum, often with steel inside. They have no cover: only the air around them keeps the power in."],
+["power-substation","Substation: how power reaches a chip","500 kV to 13.8 kV electricity, voltage, grid, data center Many lines meet here. Transformers lower the voltage, and switches cut off a part with a fault, for example after lightning."],
+["power-building","At the building: how power reaches a chip","13.8 kV to 415 V electricity, voltage, grid, data center A data center has its own transformers. They make the voltage that the machines inside can use, here 415 volts."],
+["power-switch","Backup power: how power reaches a chip","415 V electricity, voltage, grid, data center When the grid fails, a switch moves the building over to its own diesel generators."],
+["power-ups","Batteries: how power reaches a chip","415 V electricity, voltage, grid, data center All the power goes through here. It becomes direct current, which charges batteries, and then alternating current again. If the grid stops, the batteries go on."],
+["power-bars","Copper bars: how power reaches a chip","415 V electricity, voltage, grid, data center Thick bars of metal carry the power through the hall. A rack can take its share at almost any place."],
+["power-supply","Power supply: how power reaches a chip","415 V to 54 V electricity, voltage, grid, data center Chips need direct current. The power supplies in the rack make it, at 54 volts in the racks for AI."],
+["power-chip","At the chip: how power reaches a chip","54 V to 1 V electricity, voltage, grid, data center The last converters stand beside the chip. They make about 1 volt, and the chip tells them which voltage it needs."]
+]},
 {"name":"Screen making","scene":"links","items":[
 ["screen","How a screen is made","LCD, OLED, display, panel, monitor, television, mother glass, thin-film transistor, TFT, liquid crystal, polarizer, backlight"],
 ["screen-pull","A sheet of glass: how a screen is made","LCD, OLED, display, panel, manufacturing Melted glass flows over both sides of a long trough. At its lower edge, the two streams meet and become one sheet. It cools in the air while it moves down."],

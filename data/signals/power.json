@@ -1,0 +1,471 @@
+{
+ "id": "power",
+ "title": "How power reaches a chip",
+ "asOf": "2026-12-30",
+ "kinds": [
+  {
+   "id": "make",
+   "name": "Make it",
+   "free": true
+  },
+  {
+   "id": "carry",
+   "name": "Carry it"
+  },
+  {
+   "id": "inside",
+   "name": "Into the chip"
+  }
+ ],
+ "notes": [
+  {
+   "name": "Up, and down again",
+   "text": "A wire loses less when the voltage is high. But a chip works at about 1 volt. So the voltage goes up once, and then down again step by step.",
+   "ref": 12
+  },
+  {
+   "name": "What else needs power",
+   "text": "The computers are not alone. In 2025, for each 100 watts that went into its computers, Google used 9 more for cooling and for losses. That is its own number. In a survey of many data centers, the average was 54.",
+   "ref": 3
+  },
+  {
+   "name": "What comes next",
+   "text": "Nvidia wants to turn the power into direct current of 800 volts at the wall of the building, from 2027 on. Some steps would then go away. The company promises up to 5% less loss.",
+   "ref": 1
+  },
+  {
+   "name": "About the numbers",
+   "ref": 1,
+   "text": "The path is an example: the start has the voltages of Three Gorges, and the end those that Nvidia describes for AI racks. Other plants and buildings have other numbers."
+  }
+ ],
+ "items": [
+  {
+   "id": "steam",
+   "kind": "make",
+   "name": "Steam",
+   "what": "Coal, gas or split atoms make heat, and the heat makes steam. The steam turns a turbine with a generator: a magnet that spins inside coils of wire.",
+   "ref": 8,
+   "more": {
+    "text": "In 2025, coal made 33.0% of the electricity of the world. Water, wind, sun and other renewable sources made 33.8%, more than coal for the first time in 100 years.",
+    "ref": 0
+   },
+   "facts": [
+    {
+     "name": "Speed",
+     "text": "3,000 turns a minute, or 3,600 in countries with 60 hertz",
+     "ref": 7
+    }
+   ],
+   "part": [
+    "assembly:reactor",
+    "Take a nuclear power plant apart"
+   ]
+  },
+  {
+   "id": "water",
+   "kind": "make",
+   "name": "Water",
+   "what": "A dam holds a river back, and the falling water turns the generators. Three Gorges in China is the largest power station in the world.",
+   "ref": 9,
+   "more": {
+    "text": "For its lake, more than a million people had to leave their homes.",
+    "ref": 9
+   },
+   "facts": [
+    {
+     "name": "Power",
+     "text": "22,500 megawatts",
+     "ref": 9
+    },
+    {
+     "name": "Speed",
+     "text": "only 75 turns a minute. So each generator has 80 magnetic poles, to reach 50 hertz",
+     "ref": 9
+    }
+   ]
+  },
+  {
+   "id": "wind",
+   "kind": "make",
+   "name": "Wind",
+   "what": "The wind turns the blades slowly. In most large turbines, a gearbox makes a fast turn out of it for the generator.",
+   "ref": 10,
+   "more": {
+    "text": "No wind turbine can take more than 59.3% of the energy of the wind. Albert Betz, a German physicist, found this limit.",
+    "ref": 10
+   },
+   "facts": [
+    {
+     "name": "In 1908",
+     "text": "72 windmills made electricity in the United States, with 25 kilowatts at most",
+     "ref": 10
+    }
+   ]
+  },
+  {
+   "id": "sun",
+   "kind": "make",
+   "name": "Sun",
+   "what": "Solar panels give direct current. Boxes called inverters turn it into the alternating current of the grid.",
+   "ref": 11,
+   "more": {
+    "text": "Sunlight made more than ten times as much electricity in 2025 as in 2015.",
+    "ref": 0
+   },
+   "facts": [
+    {
+     "name": "Largest park",
+     "text": "Talatan in China: 21,000 megawatts, on about 420 square kilometers. Sheep under the panels keep the grass short",
+     "ref": 6
+    }
+   ],
+   "tech": "solar-cell"
+  },
+  {
+   "id": "up",
+   "kind": "carry",
+   "name": "Voltage up",
+   "volt": "20 kV to 500 kV",
+   "what": "A transformer lifts the voltage for the long way. At Three Gorges, it goes from 20,000 to 500,000 volts.",
+   "ref": 9,
+   "more": {
+    "text": "Ten times the voltage needs only a tenth of the current. In the same wire, the loss is then a hundred times smaller.",
+    "ref": 12
+   },
+   "facts": [
+    {
+     "name": "In numbers",
+     "text": "25 times the voltage means 25 times less current for the same power",
+     "ref": 12
+    }
+   ],
+   "part": [
+    "assembly:transformer",
+    "Take a transformer apart"
+   ]
+  },
+  {
+   "id": "line",
+   "kind": "carry",
+   "name": "High-voltage line",
+   "volt": "500 kV",
+   "what": "The wires are of aluminum, often with steel inside. They have no cover: only the air around them keeps the power in.",
+   "ref": 12,
+   "more": {
+    "text": "On hot days, the wires get longer and hang lower. If a tree is near, the power can jump over to it.",
+    "ref": 12
+   },
+   "facts": [
+    {
+     "name": "Lost on the way",
+     "text": "about 5% in the United States, in all lines and transformers together",
+     "ref": 12
+    }
+   ],
+   "tech": "hvdc-link"
+  },
+  {
+   "id": "substation",
+   "kind": "carry",
+   "name": "Substation",
+   "volt": "500 kV to 13.8 kV",
+   "what": "Many lines meet here. Transformers lower the voltage, and switches cut off a part with a fault, for example after lightning.",
+   "ref": 14,
+   "more": {
+    "text": "Most substations are empty. People watch them and work their switches from far away.",
+    "ref": 14
+   },
+   "facts": [
+    {
+     "name": "Voltage after it",
+     "text": "35,000 volts or less",
+     "ref": 13
+    }
+   ],
+   "part": [
+    "assembly:datacenter",
+    "Take a data center with its substation apart"
+   ]
+  },
+  {
+   "id": "building",
+   "kind": "carry",
+   "name": "At the building",
+   "volt": "13.8 kV to 415 V",
+   "what": "A data center has its own transformers. They make the voltage that the machines inside can use, here 415 volts.",
+   "ref": 1,
+   "more": {
+    "text": "Such a transformer hums. Its steel core grows and shrinks a tiny bit with the magnetic field.",
+    "ref": 15
+   },
+   "facts": [
+    {
+     "name": "Loss",
+     "text": "a transformer of this kind passes on 98 to 99% of the energy",
+     "ref": 15
+    }
+   ],
+   "part": [
+    "assembly:transformer",
+    "Take a transformer apart"
+   ]
+  },
+  {
+   "id": "switch",
+   "kind": "inside",
+   "name": "Backup power",
+   "volt": "415 V",
+   "what": "When the grid fails, a switch moves the building over to its own diesel generators.",
+   "ref": 16,
+   "more": {
+    "text": "Most of these switches let go of one source before they take the other one. The batteries of the next step fill this gap.",
+    "ref": 16
+   },
+   "facts": [
+    {
+     "name": "Diesel",
+     "text": "one generator of 1,500 kilowatts burns 394 liters in an hour",
+     "ref": 4
+    }
+   ],
+   "part": [
+    "assembly:generator",
+    "Take a backup generator apart"
+   ]
+  },
+  {
+   "id": "ups",
+   "kind": "inside",
+   "name": "Batteries",
+   "volt": "415 V",
+   "what": "All the power goes through here. It becomes direct current, which charges batteries, and then alternating current again. If the grid stops, the batteries go on.",
+   "ref": 17,
+   "more": {
+    "text": "It also works as a wall: a sudden peak in the grid does not reach the computers.",
+    "ref": 17
+   },
+   "facts": [
+    {
+     "name": "Time",
+     "text": "usually 5 to 15 minutes, enough to start the generators",
+     "ref": 17
+    }
+   ],
+   "tech": "battery-ups"
+  },
+  {
+   "id": "bars",
+   "kind": "inside",
+   "name": "Copper bars",
+   "volt": "415 V",
+   "what": "Thick bars of metal carry the power through the hall. A rack can take its share at almost any place.",
+   "ref": 18,
+   "more": {
+    "text": "A lower voltage needs more copper. A rack of one megawatt at 54 volts would need up to 200 kg of it. That number comes from Nvidia.",
+    "ref": 1
+   },
+   "facts": [
+    {
+     "name": "In a fault",
+     "text": "the current pulls and pushes the bars, so they must be held firmly",
+     "ref": 18
+    }
+   ],
+   "part": [
+    "assembly:datahall",
+    "Take a data hall apart"
+   ]
+  },
+  {
+   "id": "supply",
+   "kind": "inside",
+   "name": "Power supply",
+   "volt": "415 V to 54 V",
+   "what": "Chips need direct current. The power supplies in the rack make it, at 54 volts in the racks for AI.",
+   "ref": 1,
+   "more": {
+    "text": "Google moved its racks from 12 to 48 volts from 2010 on. By its own numbers, that was at least 30% more efficient.",
+    "ref": 2
+   },
+   "facts": [
+    {
+     "name": "Loss",
+     "text": "the best grade of 80 Plus loses about 5% at half load",
+     "ref": 19
+    }
+   ],
+   "part": [
+    "assembly:rack",
+    "Take a rack apart"
+   ]
+  },
+  {
+   "id": "chip",
+   "kind": "inside",
+   "name": "At the chip",
+   "volt": "54 V to 1 V",
+   "what": "The last converters stand beside the chip. They make about 1 volt, and the chip tells them which voltage it needs.",
+   "ref": 20,
+   "more": {
+    "text": "The way at 1 volt must be very short, because the current is now so large.",
+    "ref": 5
+   },
+   "facts": [
+    {
+     "name": "Current",
+     "text": "100 watts at about 1 volt are roughly 100 amperes",
+     "ref": 5
+    }
+   ],
+   "part": [
+    "assembly:processor",
+    "Take a processor apart"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "title": "Global Electricity Review 2026",
+   "publisher": "Ember",
+   "url": "https://ember-energy.org/latest-insights/global-electricity-review-2026/",
+   "read": "2026-12-30",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "title": "NVIDIA 800 V HVDC architecture will power the next generation of AI factories",
+   "publisher": "Nvidia",
+   "url": "https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Google joins Open Compute Project to drive standards in IT infrastructure",
+   "publisher": "Google",
+   "url": "https://cloud.google.com/blog/products/gcp/google-joins-open-compute-project-to-drive-standards-in-it-infrastructure",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Efficiency of our data centers",
+   "publisher": "Google",
+   "url": "https://datacenters.google/efficiency/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Generator set C1500D6RG",
+   "publisher": "Cummins",
+   "url": "https://www.ninexpower.com/wp-content/uploads/2021/09/Cummins-C1500D6RG-1500kW-Generator.pdf",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "CPU in its socket teardown",
+   "publisher": "Hardware Theory",
+   "url": "https://hardwaretheory.net/explore/cpu-socket",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Solar park of Talatan",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gonghe_Talatan_Solar_Park",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Turbo generator",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Turbo_generator",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Electricity generation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Electricity_generation",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Three Gorges Dam",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Three_Gorges_Dam",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Wind turbine",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Wind_turbine",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Photovoltaic power station",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Photovoltaic_power_station",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Electric power transmission",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Electric_power_transmission",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Electric power distribution",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Electric_power_distribution",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Electrical substation",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Electrical_substation",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Transformer",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Transformer",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Transfer switch",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Transfer_switch",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Uninterruptible power supply",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Uninterruptible_power_supply",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Busbar",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Busbar",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "80 Plus",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/80_Plus",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Voltage regulator module",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Voltage_regulator_module",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  }
+ ]
+}
