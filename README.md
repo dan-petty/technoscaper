@@ -101,6 +101,8 @@ node --test "src/**/*.test.mjs" "tools/**/*.test.mjs"
 
 `tools/shot.sh` makes pictures of any scene. The comments at its top explain the options.
 
+`tools/pair.sh NAME.mmd` draws a Mermaid text as two pictures of 1200 x 630 pixels for a README, a light one in Axonometric and a dark one in Phosphor. It also writes the hash of the text, so that `sha256sum --check` later tells if the pictures are old.
+
 `node tools/preload.mjs` writes the list of files that the browser gets at once into `index.html`. Run it after you add or remove an `import`; a test fails when the list is old.
 
 `node tools/ways.mjs` writes `data/ways.json`: the machines, diagrams, companies and places where each technology appears. Run it after you change a door, a diagram, a company or the notes of a part. A test fails when the file is old.
