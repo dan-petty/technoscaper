@@ -60,6 +60,15 @@ export default {
     return pack(group(cyl(.58, .58, .05, { tone: .5 }), at(cyl(.52, .52, .05, { tone: .8 }), 0, .05, 0), [1, 0, 1, 0, 1].map((u, i) => seat(i, u)),
       at(cyl(.1, .1, .04, { tone: .6 }, 20), 0, .1, 0), at(cyl(.05, .045, .22, { tone: .9 }, 16), 0, .14, 0), at(cyl(.05, .12, .06, { tone: .3 }, 20), 0, .36, 0), at(ball(.09, sig(k), 16), 0, .47, 0)));
   },
+  // An own penguin, not the drawing of Larry Ewing. It stands on a floppy disk, turned to the viewer.
+  linux: k => {
+    const { group, at, turn, ball, box, slab, cyl, KIND } = k, tone = (v, accent = 0) => ({ tone: v, accent }), dark = tone(.2), white = tone(.98), beak = { kind: KIND.signal, tone: .6 };
+    const egg = (r, hint, x, y, z, sx = 1, sy = 1, sz = 1) => { const o = ball(r, hint, 36); o.scale.set(sx, sy, sz); return at(o, x, y, z); };
+    const foot = s => at(turn(group(egg(.13, beak, 0, .035, .06, .85, .3, 1.35)), 0, s * .35, 0), s * .16, 0, .14), wing = s => at(turn(group(egg(.24, dark, 0, -.2, 0, .3, 1.1, .62)), .12, 0, s * .32), s * .27, .68, 0);
+    const bird = group(egg(.33, dark, 0, .42, 0, 1, 1.25, .92), egg(.29, white, 0, .38, .085, .9, 1.18, .86), egg(.215, dark, 0, .93, 0, 1, 1.05, 1), ...[-1, 1].flatMap(s => [foot(s), wing(s), egg(.075, white, s * .078, .98, .16, .9, 1.2, .7), egg(.034, tone(.05), s * .062, .97, .212, .9, 1.2, .7)]), egg(.09, beak, 0, .875, .2, 1.15, .5, 1.25));
+    return k.pack(group(slab(1.24, .07, 1.24, .05, tone(.55, 1)), at(box(.62, .02, .36, tone(.9)), .06, .07, -.44), at(box(.13, .024, .24, tone(.3)), .2, .07, -.44), at(box(.94, .012, .3, white), 0, .07, .45), ...[0, 1, 2].map(i => at(box(.78 - i * .16, .006, .025, tone(.4)), -i * .08, .082, .37 + i * .08)),
+      at(turn(bird, 0, .5, 0), 0, .08, -.12)));
+  },
   'lamp-stack': k => {
     const { group, at, box, turn, many, pack } = k, S = .31, base = .22;
     const cube = (c, i, a) => { const paint = i % 2 ? { accent: 2, tone: .3 } : { accent: 1, tone: .5 }; return at(turn(group(box(S, S, S, { tone: .8 }), [0, H].map(r => turn(group(at(box(S * .84, S * .84, .01, { tone: .97 }), 0, S * .08, S / 2), at(letter(k, c, S * .7, .024, paint), 0, S / 2, S / 2 + .012)), 0, r, 0))), 0, a, 0), 0, base + i * S, 0); };

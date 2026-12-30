@@ -609,7 +609,7 @@
     ],
     "later": [
      "containers",
-     "lamp-stack"
+     "linux"
     ],
     "instead": [
      "mainframe-vm"
@@ -1806,6 +1806,88 @@
    ]
   },
   {
+   "id": "linux",
+   "name": "Linux",
+   "generation": 5,
+   "from": 1991,
+   "to": null,
+   "family": "operating-system",
+   "medium": "none",
+   "what": "A free operating system that works like Unix, but was written new. It runs in most web servers, in Android phones and in all of the 500 fastest supercomputers.",
+   "how": "The core, the kernel, shares the processor, the memory and the devices among the programs. More than half of its code is drivers, one for each kind of device. A distribution, such as Debian, packs the kernel with the tools that people need. Anyone may read and change the code, but who passes on a changed version must pass on its code too.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Lines of code in version 1.0, in 1994, about",
+      "value": 176250,
+      "unit": "lines"
+     },
+     {
+      "name": "Lines of code in August 2026, about",
+      "value": 41000000,
+      "unit": "lines"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "In August 1991 Linus Torvalds wrote to a news group that his free system was \"just a hobby, won't be big and professional like gnu\". He was a student in Helsinki.",
+     "ref": 216
+    },
+    {
+     "text": "It was almost called Freax. The person who kept the file server in Helsinki, Ari Lemmke, did not like that name. Lemmke called the folder \"Linux\" and did not ask first.",
+     "ref": 217
+    },
+    {
+     "text": "The penguin has a story. Torvalds says that a small penguin bit him in the zoo of Canberra, in Australia, in about 1993. Larry Ewing drew the mascot Tux in 1996.",
+     "ref": 218
+    },
+    {
+     "text": "It flew on Mars. The small helicopter Ingenuity ran Linux, and so does the rocket Falcon 9.",
+     "ref": 215
+    }
+   ],
+   "links": {
+    "earlier": [
+     "unix"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "compiler",
+     "ibm-pc",
+     "git"
+    ],
+    "usedBy": [
+     "lamp-stack",
+     "containers",
+     "kali-linux",
+     "supercomputer",
+     "smartphone",
+     "raspberry-pi"
+    ]
+   },
+   "places": [
+    {
+     "name": "Helsinki, Finland",
+     "lat": 60.17,
+     "lon": 24.94,
+     "why": "Linus Torvalds wrote the first version here as a student.",
+     "year": 1991
+    }
+   ],
+   "look": "A penguin that stands on a floppy disk. The early versions of Linux fit on such disks.",
+   "refs": [
+    215,
+    216,
+    217,
+    218
+   ]
+  },
+  {
    "id": "lamp-stack",
    "name": "LAMP stack",
    "generation": 5,
@@ -1841,7 +1923,7 @@
     ],
     "instead": [],
     "madeOf": [
-     "unix",
+     "linux",
      "relational-database",
      "world-wide-web"
     ],
@@ -2034,7 +2116,8 @@
      "unix"
     ],
     "usedBy": [
-     "infrastructure-as-code"
+     "infrastructure-as-code",
+     "linux"
     ]
    },
    "places": [
@@ -2398,7 +2481,7 @@
      "virtual-machine"
     ],
     "madeOf": [
-     "unix"
+     "linux"
     ],
     "usedBy": [
      "kubernetes",
@@ -3450,14 +3533,13 @@
     }
    ],
    "links": {
-    "earlier": [
-     "unix"
-    ],
+    "earlier": [],
     "later": [
      "artex"
     ],
     "instead": [],
     "madeOf": [
+     "linux",
      "nmap",
      "wireshark",
      "metasploit",
@@ -5241,6 +5323,34 @@
    "url": "https://en.wikipedia.org/wiki/QUIC",
    "year": null,
    "supports": "Name is not an acronym, 75% of the traffic of Facebook in October 2020"
+  },
+  {
+   "title": "Linux",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Linux",
+   "year": null,
+   "supports": "First release 17 September 1991; clone of Unix; phones, servers, all of the 500 fastest supercomputers; Ingenuity Mars helicopter"
+  },
+  {
+   "title": "Linux kernel",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Linux_kernel",
+   "year": null,
+   "supports": "Post of 1991 with 'just a hobby'; GPL in 1992; 176,250 lines in version 1.0 of March 1994; about 41 million lines in August 2026; drivers are 60 percent of the code"
+  },
+  {
+   "title": "History of Linux",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/History_of_Linux",
+   "year": null,
+   "supports": "The name Freax; Ari Lemmke named the project Linux on the server without a question to Torvalds"
+  },
+  {
+   "title": "Tux (mascot)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tux_(mascot)",
+   "year": null,
+   "supports": "The penguin of Larry Ewing, 1996; the bite in the zoo of Canberra"
   }
  ]
 }
