@@ -1,0 +1,616 @@
+{
+ "id": "towers",
+ "title": "Radio towers and antennas to scale",
+ "asOf": "2026-12-30",
+ "what": "To send far, an antenna must be high, wide or both. That gave us some of the largest things that people have built.",
+ "tall": {
+  "what": "A radio wave of television goes almost straight. The higher the antenna, the farther it sees. A mast that is held by ropes needs little steel, and a tower that stands alone needs less land.",
+  "how": "All heights are to one scale. The masts are drawn thicker than they are, and their ropes stand steeper."
+ },
+ "wide": {
+  "what": "Signals from space are very weak. A dish collects them like a bucket collects rain: a wider one gets more.",
+  "how": "All of them are to one scale. In the ring lies a soccer field of 105 m by 68 m, so that you can compare.",
+  "ref": 24
+ },
+ "waves": {
+  "what": "The size of an antenna follows the length of its wave. A simple rod works best when it is about half as long as the wave.",
+  "how": "Each line on the floor stands for ten times the length of the one before it. The long wave and its antenna start at the left. We calculated the waves from the frequency.",
+  "ref": 21
+ },
+ "items": [
+  {
+   "id": "grimeton",
+   "view": "",
+   "name": "Grimeton",
+   "size": 127,
+   "since": 1924,
+   "what": "Six steel towers in Sweden hold wires that are 2.2 km long. The station sent telegrams over the Atlantic on a wave of about 18 km.",
+   "ref": 1,
+   "fact": {
+    "text": "Its old transmitter has no radio tubes. It is a very fast machine that turns. It still runs on a few days of the year, and people all over Europe listen.",
+    "ref": 1
+   },
+   "door": "tech:vlf-submarine-radio",
+   "form": "tower"
+  },
+  {
+   "id": "cutler",
+   "view": "",
+   "name": "Cutler",
+   "size": 304,
+   "since": 1961,
+   "what": "The middle mast of a Navy station in Maine. It has a twin, and 24 lower masts stand around the two. They hold a roof of wires that talks to submarines.",
+   "ref": 2,
+   "fact": {
+    "text": "Ice on the wires is a problem, so the station can heat them. That takes 3 million watts, more than the radio itself needs.",
+    "ref": 2
+   },
+   "door": "tech:vlf-submarine-radio",
+   "form": "mast"
+  },
+  {
+   "id": "eiffel",
+   "view": "",
+   "name": "Eiffel Tower",
+   "size": 330,
+   "since": 1889,
+   "what": "Paris wanted to take it down in 1909. Radio saved it: such a high place for an antenna was too useful to lose.",
+   "ref": 3,
+   "fact": {
+    "text": "In 1914, a transmitter in the tower disturbed the radio of the German army on its way to Paris. The antenna of today came in 1957.",
+    "ref": 3
+   },
+   "door": "tech:television",
+   "form": "tower"
+  },
+  {
+   "id": "ostankino",
+   "view": "",
+   "name": "Ostankino Tower",
+   "size": 540,
+   "since": 1967,
+   "what": "A tower of concrete in Moscow for television and radio. It was the tallest tower that stands alone until the CN Tower.",
+   "ref": 4,
+   "fact": {
+    "text": "A fire in August 2000 left Moscow without television. Of 150 steel cables that hold the concrete together, only 19 were still whole.",
+    "ref": 4
+   },
+   "door": "tech:television",
+   "form": "tower"
+  },
+  {
+   "id": "cn",
+   "view": "",
+   "name": "CN Tower",
+   "size": 553,
+   "since": 1976,
+   "what": "New high houses in Toronto stood in the way of television and of radio links from roof to roof. The answer was a tower above all of them.",
+   "ref": 5,
+   "fact": {
+    "text": "A helicopter with the name Olga carried the antenna up in 36 pieces.",
+    "ref": 5
+   },
+   "door": "assembly:radiotower",
+   "form": "tower"
+  },
+  {
+   "id": "canton",
+   "view": "",
+   "name": "Canton Tower",
+   "size": 604,
+   "since": 2010,
+   "what": "A tower of steel tubes in Guangzhou that seems to turn around itself. The upper 150 m are the antenna.",
+   "ref": 6,
+   "fact": {
+    "text": "The form goes back to a Russian patent of 1899 by Vladimir Shukhov: straight bars that lean make a curved tower.",
+    "ref": 6
+   },
+   "door": "tech:television",
+   "form": "tower"
+  },
+  {
+   "id": "krdk",
+   "view": "",
+   "name": "KRDK mast",
+   "size": 628,
+   "since": 1998,
+   "what": "A television mast in the flat fields of North Dakota. No mast that stands today is taller.",
+   "ref": 7,
+   "fact": {
+    "text": "It is the third one here. A helicopter cut the ropes of the first in 1968, and four people died. Ice and wind broke the second in 1997.",
+    "ref": 7
+   },
+   "door": "tech:television",
+   "form": "mast"
+  },
+  {
+   "id": "skytree",
+   "view": "",
+   "name": "Tokyo Skytree",
+   "size": 634,
+   "since": 2012,
+   "what": "The tallest tower in the world. It sends television and radio, because high houses now stand around the older Tokyo Tower.",
+   "ref": 8,
+   "fact": {
+    "text": "For earthquakes, a pillar in the middle moves against the frame outside. Oil dampers between them take up the force.",
+    "ref": 8
+   },
+   "door": "tech:television",
+   "form": "tower"
+  },
+  {
+   "id": "warsaw",
+   "view": "",
+   "name": "Warsaw radio mast",
+   "size": 646,
+   "since": 1974,
+   "what": "The tallest mast ever built. The whole mast was the antenna: its height was half of its wave of 1,332 m.",
+   "ref": 9,
+   "fact": {
+    "text": "It fell on 8 August 1991. Workers were changing its ropes when a gust of wind twisted the mast. It broke at about half its height.",
+    "ref": 9
+   },
+   "door": "tech:am-radio",
+   "form": "mast",
+   "gone": 1991
+  },
+  {
+   "id": "burj",
+   "view": "",
+   "name": "Burj Khalifa",
+   "size": 830,
+   "since": 2010,
+   "what": "Not a radio tower, but the tallest thing that people have built. It stands here so that you can compare.",
+   "ref": 10,
+   "fact": {
+    "text": "The Warsaw mast held the record of all structures until its fall. Two houses are taller today: this one and Merdeka 118 in Malaysia.",
+    "ref": 9
+   },
+   "form": "house"
+  },
+  {
+   "id": "duga",
+   "view": "dishes",
+   "name": "Duga radar",
+   "size": 700,
+   "since": 1976,
+   "what": "A wall of antennas near Chernobyl, 700 m long and 150 m high. It looked for missiles far behind the horizon, on short waves.",
+   "ref": 11,
+   "fact": {
+    "text": "Radio listeners all over the world heard it knock ten times a second. They called it the Russian Woodpecker.",
+    "ref": 11
+   },
+   "door": "tech:radar"
+  },
+  {
+   "id": "fast",
+   "view": "dishes",
+   "name": "FAST",
+   "size": 500,
+   "since": 2016,
+   "what": "The largest single dish in the world. It lies in a natural hollow in the mountains of Guizhou, China.",
+   "ref": 12,
+   "fact": {
+    "text": "It looks at the sky with only 300 m of the dish at a time. More than 9,000 people had to move away, so that the place is free of radio noise.",
+    "ref": 12
+   },
+   "door": "assembly:earthstation"
+  },
+  {
+   "id": "ratan",
+   "view": "dishes",
+   "name": "RATAN-600",
+   "size": 576,
+   "since": 1974,
+   "what": "A ring of 895 mirrors in the south of Russia. It is wider than FAST, but the middle of the ring is empty.",
+   "ref": 13,
+   "fact": {
+    "text": "The mirrors send the waves to a cone in the middle. The ring sees details almost as fine as a full dish of 600 m would.",
+    "ref": 13
+   },
+   "door": "tech:deep-space-network"
+  },
+  {
+   "id": "arecibo",
+   "view": "dishes",
+   "name": "Arecibo",
+   "size": 305,
+   "since": 1963,
+   "what": "The largest single dish for 53 years, in a hollow in Puerto Rico. It could also send, as a radar for planets.",
+   "ref": 14,
+   "fact": {
+    "text": "Two cables broke in 2020. On 1 December, the platform of more than 800 tons fell into the dish. It will not be built again.",
+    "ref": 14
+   },
+   "door": "tech:radar",
+   "gone": 2020
+  },
+  {
+   "id": "greenbank",
+   "view": "dishes",
+   "name": "Green Bank",
+   "size": 110,
+   "since": 2000,
+   "what": "The largest dish that can point to any place in the sky. It is 100 m by 110 m, and it stands in West Virginia.",
+   "ref": 15,
+   "fact": {
+    "text": "It weighs 7,600 tons and is 148 m high. People who live there call it the Great Big Thing.",
+    "ref": 15
+   },
+   "door": "tech:deep-space-network"
+  },
+  {
+   "id": "effelsberg",
+   "view": "dishes",
+   "name": "Effelsberg",
+   "size": 100,
+   "since": 1972,
+   "what": "It stands in Germany and was the largest dish of its kind for 29 years.",
+   "ref": 16,
+   "fact": {
+    "text": "Such a dish bends under its own weight. This one was calculated by computer so that it bends from one good form into another good form.",
+    "ref": 16
+   },
+   "door": "tech:deep-space-network"
+  },
+  {
+   "id": "canberra",
+   "view": "dishes",
+   "name": "Canberra",
+   "size": 70,
+   "since": 1987,
+   "what": "A dish in Australia that talks to far spacecraft. It had 64 m at first and got 70 m in 1987. California and Spain have one of this size too.",
+   "ref": 17,
+   "fact": {
+    "text": "Between May 2025 and February 2026, it was mostly closed for work. No other antenna can send orders to the Voyager probes.",
+    "ref": 18
+   },
+   "door": "tech:deep-space-network"
+  },
+  {
+   "id": "parkes",
+   "view": "dishes",
+   "name": "Parkes",
+   "size": 64,
+   "since": 1961,
+   "what": "The Dish, in Australia. In 1969, it was one of the antennas that received live television from the Moon.",
+   "ref": 17,
+   "fact": {
+    "text": "For years, it heard strange short signals. In 2015, the source was found: staff opened the door of the microwave oven before it was done.",
+    "ref": 17
+   },
+   "door": "tech:deep-space-network"
+  },
+  {
+   "id": "vla",
+   "view": "dishes",
+   "name": "Very Large Array",
+   "size": 25,
+   "since": 1980,
+   "what": "27 dishes in New Mexico work together as one antenna. Here you see three of them. Each has a width of 25 m.",
+   "ref": 19,
+   "fact": {
+    "text": "The dishes stand on rails. The three arms are 21 km long each, so the array can be many kilometers wide.",
+    "ref": 19
+   },
+   "door": "tech:deep-space-network"
+  },
+  {
+   "id": "elf",
+   "view": "waves",
+   "name": "Through the Earth",
+   "size": 135000,
+   "since": 1989,
+   "what": "76 Hz, for submarines that stay deep. No antenna can be as long as this wave, so the Navy used lines of 135 km and the rock below them.",
+   "ref": 0,
+   "fact": {
+    "text": "The wave is about a third as long as Earth is wide. The two stations, in Wisconsin and Michigan, closed in 2004.",
+    "ref": 0
+   },
+   "door": "tech:elf-submarine-radio",
+   "wave": 3944700.0,
+   "says": [
+    "3,900 km",
+    "135 km"
+   ],
+   "how": "29 times shorter than the wave"
+  },
+  {
+   "id": "vlf",
+   "view": "waves",
+   "name": "To submarines",
+   "size": 1870,
+   "since": 1961,
+   "what": "24 kHz, the station in Cutler. The roof of wires is 1.87 km wide, and it still is much smaller than the wave.",
+   "ref": 2,
+   "fact": {
+    "text": "A mast of 304 m is far too short for this wave. The roof of wires makes it work better.",
+    "ref": 2
+   },
+   "door": "tech:vlf-submarine-radio",
+   "wave": 12491,
+   "says": [
+    "12.5 km",
+    "1.87 km"
+   ],
+   "how": "7 times shorter than the wave"
+  },
+  {
+   "id": "long",
+   "view": "waves",
+   "name": "Radio across Europe",
+   "size": 646,
+   "since": 1974,
+   "what": "Long wave from Warsaw, at 225 kHz. This is the simple rule at its largest: the mast is half as long as the wave.",
+   "ref": 9,
+   "fact": {
+    "text": "The mast itself was under a voltage of 120,000 volts. It stood on an insulator 2 m high.",
+    "ref": 9
+   },
+   "door": "tech:am-radio",
+   "wave": 1332,
+   "says": [
+    "1,332 m",
+    "646 m"
+   ],
+   "how": "half of the wave"
+  },
+  {
+   "id": "nfc",
+   "view": "waves",
+   "name": "Paying with a card",
+   "size": 0.0856,
+   "since": 2004,
+   "what": "13.56 MHz. The wave is 22 m long, but the antenna is a coil in a bank card, which is 85.6 mm long.",
+   "ref": 20,
+   "fact": {
+    "text": "It breaks the rule, because it does not need a wave that travels. Two coils close together work like a transformer.",
+    "ref": 20
+   },
+   "door": "tech:nfc",
+   "wave": 22.1,
+   "says": [
+    "22 m",
+    "under 8.6 cm"
+   ],
+   "how": "more than 250 times shorter than the wave",
+   "also": 23
+  },
+  {
+   "id": "fm",
+   "view": "waves",
+   "name": "Music in the car",
+   "size": 1.5,
+   "since": 1941,
+   "what": "100 MHz. A simple antenna for this wave is a rod of 1.5 m, or half of that above the roof of a car.",
+   "ref": 21,
+   "fact": {
+    "text": "A rod of half a wave sends well to all sides, but not in the direction of the rod.",
+    "ref": 21
+   },
+   "door": "tech:fm-radio",
+   "wave": 3,
+   "says": [
+    "3 m",
+    "1.5 m"
+   ],
+   "how": "half of the wave"
+  },
+  {
+   "id": "wifi",
+   "view": "waves",
+   "name": "Wi-Fi at home",
+   "size": 0.0625,
+   "since": 1997,
+   "what": "2.4 GHz. Half of the wave is about 6 cm. So the antennas of a router are short, and those of a phone fit inside.",
+   "ref": 21,
+   "fact": {
+    "text": "Ten times the frequency needs an antenna ten times shorter. That is one reason why radios could become small.",
+    "ref": 21
+   },
+   "door": "tech:wifi",
+   "wave": 0.1249,
+   "says": [
+    "12.5 cm",
+    "6 cm"
+   ],
+   "how": "half of the wave"
+  },
+  {
+   "id": "deep",
+   "view": "waves",
+   "name": "To Voyager",
+   "size": 70,
+   "since": 1977,
+   "what": "8.4 GHz. Here the antenna is large on purpose: a dish of 70 m, almost 2,000 times as wide as the wave.",
+   "ref": 18,
+   "fact": {
+    "text": "A dish does not have to fit the wave. The more waves fit across it, the narrower is its beam, and the more it collects.",
+    "ref": 22
+   },
+   "door": "assembly:voyager",
+   "wave": 0.0357,
+   "says": [
+    "3.6 cm",
+    "70 m"
+   ],
+   "how": "almost 2,000 times larger than the wave"
+  }
+ ],
+ "refs": [
+  {
+   "title": "ELF Station, Republic, Michigan",
+   "publisher": "Michigan Technological University",
+   "url": "https://ss.sites.mtu.edu/mhugl/2015/10/10/elf-sta-republic-mi/",
+   "read": "2026-12-30"
+  },
+  {
+   "title": "Grimeton Radio Station",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Grimeton_Radio_Station",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "VLF Transmitter Cutler",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/VLF_Transmitter_Cutler",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Eiffel Tower",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Ostankino Tower",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ostankino_Tower",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "CN Tower",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/CN_Tower",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Canton Tower",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Canton_Tower",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "KRDK-TV mast",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/KRDK-TV_mast",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Tokyo Skytree",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tokyo_Skytree",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Warsaw Radio Mast",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Warsaw_Radio_Mast",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Burj Khalifa",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Duga radar",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Duga_radar",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Five-hundred-meter Aperture Spherical Telescope",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Five-hundred-meter_Aperture_Spherical_Telescope",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "RATAN-600",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/RATAN-600",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Arecibo Telescope",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Arecibo_Telescope",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Green Bank Telescope",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Green_Bank_Telescope",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Effelsberg 100-m Radio Telescope",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Effelsberg_100-m_Radio_Telescope",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Parkes Observatory",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Parkes_Observatory",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Voyager 1",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Voyager_1",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Very Large Array",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Very_Large_Array",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Near-field communication",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Near-field_communication",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Dipole antenna",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dipole_antenna",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Aperture (antenna)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Antenna_aperture",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "ISO/IEC 7810",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/ISO/IEC_7810",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "title": "Football pitch",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Football_pitch",
+   "read": "2026-12-30",
+   "licence": "CC BY-SA 4.0"
+  }
+ ]
+}
