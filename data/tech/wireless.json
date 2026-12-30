@@ -926,7 +926,9 @@
     "madeOf": [
      "atomic-clock"
     ],
-    "usedBy": []
+    "usedBy": [
+     "voyager"
+    ]
    },
    "places": [
     {
@@ -3560,6 +3562,108 @@
     129,
     130
    ]
+  },
+  {
+   "id": "voyager",
+   "name": "Voyager 1 and 2",
+   "generation": 4,
+   "from": 1977,
+   "to": null,
+   "family": "satellite",
+   "medium": "microwave",
+   "what": "Two space probes of 1977 that still send data. They have left the bubble of the Sun, and nothing made by people is farther away than Voyager 1.",
+   "how": "A dish on the probe always points at Earth. The radio signal is so weak when it arrives that only the largest dishes can hear it. Nuclear batteries give the power, and they get weaker each year. So the team turns off one instrument after the other, to keep the radio alive.",
+   "specs": {
+    "bitrate": {
+     "value": 160,
+     "counts": "science data from the probe to Earth",
+     "year": 2026
+    },
+    "speedOfLight": 1,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Distance of Voyager 1, 18 November 2026",
+      "value": 25.9,
+      "unit": "billion km"
+     },
+     {
+      "name": "Time for a signal, one way",
+      "value": 24,
+      "unit": "hours"
+     },
+     {
+      "name": "Orders from Earth to the probe",
+      "value": 16,
+      "unit": "bit/s"
+     },
+     {
+      "name": "Electric power at launch",
+      "value": 470,
+      "unit": "W"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "On 18 November 2026, Voyager 1 was the first spacecraft that is one light-day from Earth. A question and its answer now need two days.",
+     "ref": 138
+    },
+    {
+     "text": "The outer planets stood in an order that comes about once in 175 years. So each planet could throw the probe on to the next one. Voyager 2 is still the only visitor of Uranus and Neptune.",
+     "ref": 136
+    },
+    {
+     "text": "In November 2023, Voyager 1 began to send nonsense. A memory chip was broken. The team moved the program to other places in the memory, and in April 2024 the probe was back.",
+     "ref": 135
+    },
+    {
+     "text": "In 1990, before the cameras went off for good, Voyager 1 looked back once. Carl Sagan had asked for it. Earth is a pale blue dot in the picture.",
+     "ref": 139
+    },
+    {
+     "text": "It will not come near another star for a long time. In the year 40,272, it will pass one at 1.7 light-years.",
+     "ref": 140
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "deep-space-network",
+     "nuclear-battery",
+     "magnetic-tape-reel",
+     "phonograph-record",
+     "integrated-circuit"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Cape Canaveral, Florida",
+     "lat": 28.58,
+     "lon": -80.58,
+     "why": "Both probes left from here",
+     "year": 1977
+    },
+    {
+     "name": "Pasadena, California",
+     "lat": 34.2,
+     "lon": -118.17,
+     "why": "The Jet Propulsion Laboratory built the probes"
+    }
+   ],
+   "look": "A white dish on a flat body with ten sides. Long arms stand out on three sides, with the nuclear batteries, the cameras and the sensors. A gold disk is on the body.",
+   "refs": [
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ]
   }
  ],
  "external": [
@@ -4531,6 +4635,55 @@
    "url": "https://en.wikipedia.org/wiki/Wi-Fi_7",
    "year": null,
    "supports": "Preamble puncturing, certification from 8 January 2024, final standard published on 22 July 2025"
+  },
+  {
+   "title": "Voyager 1",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Voyager_1",
+   "year": null,
+   "supports": "Launch on 5 September 1977; interstellar space on 25 August 2012; light-day on 18 November 2026; memory fault of 2023; two instruments work in 2026"
+  },
+  {
+   "title": "Voyager program",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Voyager_program",
+   "year": null,
+   "supports": "Alignment of the planets every 175 years; computers and tape recorder"
+  },
+  {
+   "title": "Voyager: Spacecraft",
+   "publisher": "NASA",
+   "url": "https://science.nasa.gov/mission/voyager/spacecraft/",
+   "year": null,
+   "supports": "160 bit/s science data, 16 bit/s commands, dish of 3.7 m"
+  },
+  {
+   "title": "Where are Voyager 1 and Voyager 2 now?",
+   "publisher": "NASA",
+   "url": "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/",
+   "year": null,
+   "supports": "25.902 billion km, one light-day, on 18 November 2026"
+  },
+  {
+   "title": "Pale Blue Dot",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pale_Blue_Dot",
+   "year": null,
+   "supports": "Last pictures of 1990; idea of Carl Sagan; Earth seen from about 6 billion km"
+  },
+  {
+   "title": "Voyager: Frequently asked questions",
+   "publisher": "NASA",
+   "url": "https://science.nasa.gov/mission/voyager/frequently-asked-questions/",
+   "year": null,
+   "supports": "40,272 AD: within 1.7 light years of a star; 4 watts less each year"
+  },
+  {
+   "title": "Voyager 2",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Voyager_2",
+   "year": null,
+   "supports": "Only spacecraft at Uranus and Neptune; interstellar space on 5 November 2018"
   }
  ]
 }

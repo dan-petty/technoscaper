@@ -91,7 +91,7 @@ All data sets were changed for this project: cut to the area, resampled, simplif
 These records quote single facts, each with a link to its source. No text or table of a source is copied.
 
 - Technology sites: 236 more sources, in `data/hubs.json`.
-- Technologies: 1037 references, in `data/tech/`.
+- Technologies: 1046 references, in `data/tech/`.
 - Generations of a technology: 30 references, in `data/generations.json`.
 - How a technology spread: 5 more sources ([United Nations](https://unstats.un.org/sdgs/dataportal), [Google](https://www.google.com/intl/en/ipv6/statistics.html), [HTTP Archive](https://httparchive.org/reports/state-of-the-web), [Stack Overflow](https://survey.stackoverflow.co/), [Cloud Native Computing Foundation](https://www.cncf.io/blog/2020/11/17/cloud-native-survey-2020-containers-in-production-jump-300-from-our-first-survey/)), in `data/adoption.json`.
 - The life of a tech company: 11 references, in `data/life.json`. Famous acquisitions: 33 references, in `data/deals.json`. Who made the money: 48 references, in `data/money.json`. Who pays for open source: 25 references, in `data/funding.json`. Is this a scam: 30 references, in `data/scams.json`. Games and 3D graphics: 33 references, in `data/games.json`. Medicine and science tools: 36 references, in `data/science.json`. Transport, cities and factories: 48 references, in `data/works.json`. Protest online: 51 references, in `data/protest.json`. Software as a service: 40 references, in `data/saas.json`. The web and its files: 36 references, in `data/web.json`; the browser shares since 2009 are from StatCounter Global Stats, CC BY-SA 3.0. How a standard is made: 37 references, in `data/standards.json`.
@@ -106,7 +106,7 @@ These records quote single facts, each with a link to its source. No text or tab
 - Incidents of the on-call game: 13 references, in `data/oncall/`. The companies and the numbers are made up.
 - Protocols, packet headers and addresses: 238 references, in `data/protocols/`.
 - Heat maps of the globe: 28 references, in `data/heat/`. Each number of the maps comes from a data set in the table.
-- Parts of the machines: 575 references, in `data/parts/`.
+- Parts of the machines: 583 references, in `data/parts/`.
 - Plugs and radio signals of the machines: 25 references, in `data/connections.json`. The signal levels are calculated.
 - Reference diagrams: 638 references, in `data/diagrams/`.
 - Diagrams at real companies: drawn for this project from the [end user architectures of the CNCF](https://endusers.cncf.io/architectures/), which the companies wrote ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The words are new, and each diagram shows only a part of its source. No picture is copied.
