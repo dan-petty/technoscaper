@@ -3363,7 +3363,8 @@
      "gps",
      "microprocessor",
      "electric-motor",
-     "motion-sensor"
+     "motion-sensor",
+     "barometer"
     ],
     "usedBy": []
    },
@@ -4830,7 +4831,9 @@
      "sim-card",
      "voyager",
      "pocket-calculator",
-     "motion-sensor"
+     "motion-sensor",
+     "magnetometer",
+     "barometer"
     ]
    },
    "places": [
@@ -4989,7 +4992,8 @@
      "microprocessor",
      "bubble-memory",
      "electroluminescent-display",
-     "fingerprint-reader"
+     "fingerprint-reader",
+     "loudspeaker"
     ],
     "usedBy": []
    },
@@ -5766,7 +5770,8 @@
      "wire-recording",
      "relay-computer",
      "flip-disc-display",
-     "winchester-disk"
+     "winchester-disk",
+     "loudspeaker"
     ]
    },
    "places": [],
@@ -6450,6 +6455,238 @@
     202,
     203,
     204
+   ]
+  },
+  {
+   "id": "loudspeaker",
+   "name": "Loudspeaker",
+   "group": "computing",
+   "generation": 2,
+   "from": 1915,
+   "to": null,
+   "family": "media",
+   "medium": "none",
+   "what": "It turns an electric signal into sound. Radios, televisions, headphones and phones all have one.",
+   "how": "A coil of wire sits in the gap of a magnet and is glued to a cone. When the signal flows through the coil, the magnet pushes it back and forth. The cone moves with it and pushes the air. That is sound.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Price of the first one with a cone in the shops, 1926",
+      "value": 250,
+      "unit": "US dollars"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "In 1915 two engineers in Napa, California, could not sell theirs to telephone companies. So they turned to radio and public address, and gave their product the name Magnavox.",
+     "ref": 205
+    },
+    {
+     "text": "Without a box, it sounds weak. The sound from the back of the cone cancels the sound from the front, above all the low notes.",
+     "ref": 205
+    },
+    {
+     "text": "The first ones with a cone had an electromagnet, because strong permanent magnets cost too much. That changed when light magnets came after World War II.",
+     "ref": 205
+    },
+    {
+     "text": "The common type also works the other way around: move the cone, and the coil makes a current. Then it is a microphone.",
+     "ref": 205
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "electromagnet"
+    ],
+    "usedBy": [
+     "am-radio",
+     "fm-radio",
+     "television",
+     "laptop",
+     "smart-speaker",
+     "smartphone"
+    ]
+   },
+   "places": [
+    {
+     "name": "Napa, California",
+     "lat": 38.3,
+     "lon": -122.29,
+     "why": "Peter Jensen and Edwin Pridham made the first practical loudspeakers with a moving coil here",
+     "year": 1915
+    }
+   ],
+   "look": "A loudspeaker without its box. A wide cone with a round cap sits in a metal frame, with the magnet behind it.",
+   "refs": [
+    205
+   ]
+  },
+  {
+   "id": "magnetometer",
+   "name": "Magnetometer",
+   "group": "computing",
+   "generation": 1,
+   "from": 1833,
+   "to": null,
+   "family": "control",
+   "medium": "none",
+   "what": "It measures how strong a magnetic field is, and often its direction. In a phone, it is the compass.",
+   "how": "The oldest type is a magnet on a thread, and the field of the Earth turns it. The type in most phones has no moving magnet. A current flows through a small piece of material, a magnetic field pushes it to one side, and the chip measures the voltage. Three of them, one for each direction, find north.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Magnetic field of the Earth, weakest",
+      "value": 20,
+      "unit": "μT"
+     },
+     {
+      "name": "Magnetic field of the Earth, strongest",
+      "value": 80,
+      "unit": "μT"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Carl Friedrich Gauss hung a bar magnet on a thread of gold and watched it swing, with and without its magnetism. He published the method in 1833.",
+     "ref": 206
+    },
+    {
+     "text": "In 2009, the price of one that measures in three directions fell below one US dollar. Now most phones have one.",
+     "ref": 206
+    },
+    {
+     "text": "Navies lay them on the sea floor near ports to notice submarines. The Soviet Union built its Alfa class of titanium, which is not magnetic, to stay hidden from them.",
+     "ref": 206
+    },
+    {
+     "text": "The processor of a phone disturbs the magnetic sensor beside it. In one study, researchers could tell from this which of 50 websites was open, right in up to 91 percent of the cases.",
+     "ref": 207
+    },
+    {
+     "text": "Archaeologists use it to find old hearths, brick walls and shipwrecks before anyone digs or dives.",
+     "ref": 206
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "integrated-circuit"
+    ],
+    "usedBy": [
+     "smartphone",
+     "voyager"
+    ]
+   },
+   "places": [
+    {
+     "name": "Göttingen, Germany",
+     "lat": 51.53,
+     "lon": 9.93,
+     "why": "Carl Friedrich Gauss described the first one while he led the observatory here",
+     "year": 1833
+    }
+   ],
+   "look": "A bar magnet hangs on a thread from a frame, over a ring with marks. The first one of 1833 worked this way.",
+   "refs": [
+    206,
+    207,
+    208,
+    209
+   ]
+  },
+  {
+   "id": "barometer",
+   "name": "Barometer",
+   "group": "computing",
+   "generation": 1,
+   "from": 1644,
+   "to": null,
+   "family": "control",
+   "medium": "none",
+   "what": "It measures how hard the air presses. It warns of storms, and it tells a phone on which floor of a building you are.",
+   "how": "In the first type, the air presses on mercury in an open bowl and holds up a column in a closed glass tube. A later type has a flat metal box with almost no air in it, and the air squeezes it. In a phone, a tiny chip of silicon changes its resistance when the air presses on it.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Height of the mercury, about",
+      "value": 76,
+      "unit": "cm"
+     },
+     {
+      "name": "The same with water, about",
+      "value": 10.3,
+      "unit": "m"
+     },
+     {
+      "name": "Error of a phone chip for a change in height, about",
+      "value": 25,
+      "unit": "cm"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Evangelista Torricelli kept his experiment secret, because his neighbors said that he did witchcraft. Mercury helped: it needs a tube of 80 cm, and water needs one of more than 10 m.",
+     "ref": 210
+    },
+    {
+     "text": "In September 1648, Florin Perier carried one up a mountain in France for Blaise Pascal. The mercury stood lower at the top. So the air has weight, and there is less of it above a mountain.",
+     "ref": 210
+    },
+    {
+     "text": "On December 5, 1660, Otto von Guericke saw that the pressure was very low, and predicted a storm. It came the next day.",
+     "ref": 210
+    },
+    {
+     "text": "A chip for phones is 2 mm wide. Its maker says that it can tell the floor of a building, and that it helps a watch to estimate the energy you use.",
+     "ref": 211
+    },
+    {
+     "text": "In 2007 the European Union limited mercury in new instruments for the public. That ended the making of new mercury barometers there.",
+     "ref": 210
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "integrated-circuit"
+    ],
+    "usedBy": [
+     "smartphone",
+     "smartwatch",
+     "drone"
+    ]
+   },
+   "places": [
+    {
+     "name": "Puy de Dôme, France",
+     "lat": 45.77,
+     "lon": 2.96,
+     "why": "Florin Perier carried a barometer up this mountain in September 1648, and the mercury stood lower at the top"
+    }
+   ],
+   "look": "A glass tube stands upside down in a bowl of mercury, beside a scale. The space above the mercury is empty.",
+   "refs": [
+    210,
+    211
    ]
   }
  ],
@@ -7957,6 +8194,55 @@
    "url": "https://en.wikipedia.org/wiki/Vibrating_structure_gyroscope",
    "year": null,
    "supports": "Works like the halteres of flies; Coriolis effect; used in smartphones, game controllers and cameras"
+  },
+  {
+   "title": "Loudspeaker",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Loudspeaker",
+   "year": null,
+   "supports": "Reis 1861 and Bell 1876; Lodge 1898; Jensen and Pridham in Napa in 1915, Magnavox; Rice and Kellogg 1925; first commercial version 250 dollars in 1926; field coils and alnico magnets; baffle; dynamic microphone in reverse"
+  },
+  {
+   "title": "Magnetometer",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Magnetometer",
+   "year": null,
+   "supports": "Gauss in Göttingen in 1833, bar magnet on a gold fibre; 20,000 to 80,000 nT; price below 1 US dollar in 2009; phones; arrays on the sea floor and the titanium Alfa class; archaeology"
+  },
+  {
+   "title": "MagneticSpy: Exploiting Magnetometer in Mobile Devices for Website and Application Fingerprinting",
+   "publisher": "Matyunin and others, arXiv",
+   "url": "https://arxiv.org/abs/1906.11117",
+   "year": 2019,
+   "supports": "Phones measure three axes, usually with the Hall effect; processor activity disturbs the sensor; up to 91 percent for 50 websites"
+  },
+  {
+   "title": "Hall effect sensor",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hall_effect_sensor",
+   "year": null,
+   "supports": "A voltage that grows with the magnetic field; use in phones, motors and wheels"
+  },
+  {
+   "title": "Position sensors",
+   "publisher": "Android Developers",
+   "url": "https://developer.android.com/develop/sensors-and-location/sensors/sensors_position",
+   "year": null,
+   "supports": "Most phones and tablets include a geomagnetic field sensor; it gives values for three axes"
+  },
+  {
+   "title": "Barometer",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Barometer",
+   "year": null,
+   "supports": "Torricelli, 1643 or more likely 1644; rumors of witchcraft; 80 cm for mercury; Perier on the Puy de Dôme in September 1648; storm of December 1660; Vidi, 1844; EU directive of 2007; chips in phones and a watch"
+  },
+  {
+   "title": "Pressure sensor BMP390",
+   "publisher": "Bosch Sensortec",
+   "url": "https://www.bosch-sensortec.com/products/environmental-sensors/pressure-sensors/bmp390/",
+   "year": null,
+   "supports": "2.0 by 2.0 by 0.75 mm; relative accuracy of 0.03 hPa, equal to 25 cm; floor detection and calories; for smartphones, wearables and drones. Numbers of the maker"
   }
  ]
 }
