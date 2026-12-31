@@ -128,7 +128,7 @@ export default {
       }
       const { earlier: a, later: b, madeOf: u, usedBy: v, instead: o } = parts, all = Object.values(parts);
       const c = {
-        root, plan: down, title: x.name, caption: apart ? apart.scene === 'links' ? 'Click a neighbor, or open the packet header of the middle one.' : 'Click a neighbor, or take the middle one apart.' : 'Every neighbor is a door: click one to go there.', start: .5, radius: 40, clear: true, view: { target: [0, .6, 0], height: 19, aspect: 1.15 },
+        root, plan: down, title: x.name, caption: apart ? apart.scene === 'links' ? 'Click a neighbor, or open the packet header of the middle one.' : 'Click a neighbor, or take the middle one apart.' : 'Every neighbor is a door: click one to go there.', start: .5, radius: 40, view: { target: [0, .6, 0], height: 19, aspect: 1.15 },
         explode(t) { const gap = .5 + 1.9 * t, flow = [], dash = [], back = HALF + gap + D / 2; // the rows are parallel; these distances keep them apart on the picture
           a?.g.position.set(-HALF - gap - a.w / 2, 0, 0); b?.g.position.set(HALF + gap + b.w / 2, 0, 0); o?.g.position.set(Math.max(1, o.w / 2 - 2.1), 0, -back); /* its first name stays clear of the machine in the middle */ const pol = (eng.content === c ? eng.style : app.style).pol ?? ISO, now = p => p.size.clone().translate(p.g.position); v?.g.position.set(0, 0, 0); v?.g.position.setY(lift(v.size, [a, b, o].filter(Boolean).map(now), Math.PI / 4, pol, lift(v.size, [body], Math.PI / 4, pol, tall, .5 + t))); // as near as the rows beside it allow
           u?.g.position.set(m ? Math.max(0, u.w / 2 - 1.4) : 0, -3.6 - 1.6 * t, 0); const plan = !!eng.flat, front = HALF + gap + D / 2;
