@@ -40,3 +40,8 @@ test('twenty labels take far less than a second', () => { // about 60 ms on a qu
   const ink = picture([300, 150, 800, 500]), items = Array.from({ length: 20 }, (_, i) => label(330 + i * 97 % 740, 180 + i * 61 % 440)), ms = [1, 2, 3].map(() => { const t = process.cpuUsage(); solve({ items, ink, bounds }); return process.cpuUsage(t).user / 1000; });
   assert.ok(Math.min(...ms) < 1000, `${ms.map(Math.round)} ms`);
 });
+test('between many lines, a number alone stays closer to its thing than a name', () => {
+  const ink = picture(...Array.from({ length: 12 }, (_, i) => [500, 300 + i * 20, 400, 3])), far = o => { const [g] = solve({ items: [{ targets: [{ x: 700, y: 410 }], w: 10, h: 14 }], ink, bounds, shelf: 4, least: 24, ...o }); return Math.hypot(g.e.x - 700, g.e.y - 410); };
+  assert.ok(far({ pull: 2.5, veil: .25 }) < far({}) * .7);
+});
+test('a thing below a button still gets its number', () => { const button = { x: 680, y: 380, w: 40, h: 40 }, [g] = solve({ items: [{ targets: [{ x: 700, y: 400 }], w: 10, h: 14 }], ink: picture(), bounds, avoid: [button], shelf: 4, least: 24, pull: 2.5, veil: .25 }); assert.ok(g.cost < 1000, `${g.cost}: above 1200 it is left out`); assert.ok(g.box.x > button.x + button.w || g.box.x + g.box.w < button.x || g.box.y > button.y + button.h || g.box.y + g.box.h < button.y); });

@@ -39,7 +39,7 @@ export function coins(app, rows) {
 function benefit(app, file) {
   const S = file.share, { line, door } = tools(app, new Map(), file), { nodes, ...drawn } = coins(app, S.rows.map(r => ({ ...r, parts: [[r.keep, r.keeper, 1], [100 - r.keep, r.rest, 0]] })));
   const li = beside(app, S.rows.map((r, i) => ({ name: r.name, nodes: () => [nodes[i]], body: [line('p', r.what, r.ref), ...(r.id === 'gould' ? [door('See the story of the laser', 'links', 'money-laser')] : [])] })), [section('Who gets the benefit?', line('p', S.what, S.ref), line('p', S.why), line('p', S.warn)), door(`See who earned with ${file.items.length} inventions`, 'links', 'money')]);
-  return { ...drawn, ...li.ways, caption: 'Each coin is one of 100 dollars that a new thing brings. The coins with the color stay with the one who made it.' };
+  return { ...drawn, ...li.ways, entire: true, caption: 'Each coin is one of 100 dollars that a new thing brings. The coins with the color stay with the one who made it.' };
 }
 
 /** One tower for each item, the highest ones at the back. items: [{ name, value }], sorted by value. part(d): the name and the note of a tower, enter(d): where the second click goes, n(d): the number on its top. Returns the drawing and the group of each tower. */

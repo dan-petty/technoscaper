@@ -6,6 +6,7 @@ import { LIB, HEAT } from './glsl.js';
 import { inkMap } from './labels.js';
 import { source, step, nearer, hold } from './wheel.js';
 import { touch } from './touch.js';
+import { toward } from './phone.js';
 
 T.ColorManagement.enabled = false;
 export const KIND = { solid: 0, cut: 1, glass: 2, ground: 3, water: 4, signal: 5, screen: 6, heat: 7 };
@@ -388,10 +389,10 @@ export class Engine {
   pan(dx, dy, ms) { return this.fly({ target: this.over(dx, dy) }, ms); }
   /** The target of a view that stands css pixels to the right and down of this one. */
   over(dx, dy) { const k = 1 / this.scale(), m = this.cam.matrixWorld.elements; return this.ctl.target.clone().add(V(m[0], m[1], m[2]).multiplyScalar(dx * k)).add(V(m[4], m[5], m[6]).multiplyScalar(-dy * k)); }
-  /** Bring the chosen things (`wish`) to the middle when they are outside the free part of the picture. */
+  /** Bring the chosen things (`wish`) to the middle when a part of them is outside the free part of the picture. */
   reveal(ms) {
     const box = new T.Box3(), [r, b, t] = this.inset || [0, 0, 0]; for (const o of [this.wish || []].flat()) box.expandByObject(o); this.wish = null; if (this.globe || box.isEmpty()) return;
-    const p = this.project(box.getCenter(V(0, 0, 0))), m = Math.min(40, (this.h - b - t) / 5); if (p.x > m && p.x < this.w - r - m && p.y > t + m && p.y < this.h - b - m) return; return this.pan(p.x - (this.w - r) / 2, p.y - (t + this.h - b) / 2, ms);
+    const { min: a, max: z } = box, { dx, dy } = toward([0, 1, 2, 3, 4, 5, 6, 7].map(i => this.project(V(i & 1 ? z.x : a.x, i & 2 ? z.y : a.y, i & 4 ? z.z : a.z))), { l: 0, t, r: this.w - r, b: this.h - b }); if (dx || dy) return this.pan(dx, dy, ms);
   }
   /** World units per css pixel at which a drawing of this size fits into the free space. */
   need({ height, aspect = 1.35 }) { const { w, h, inset: [r, b, t, gap = 0] = [0, 0, 0] } = this; return Math.max(height / (h - b - t), height * aspect / (w - r - gap)); }

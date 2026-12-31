@@ -73,7 +73,7 @@ export class Callouts {
     ink.named = new Uint8Array(65537); for (const { i } of P) if (i.node) for (const [a, z] of E.idsOf(i.node)) ink.named.fill(1, a + 1, z + 1);
     const spare = list.filter(l => l.o.i.spare && l.spot); list = list.filter(l => !l.o.i.spare); let set;
     const most = Math.max(120, Math.min(H / 2, E.scale())), long = c => !c.flat && Math.hypot(c.e.x - c.t.x, c.e.y - c.t.y) > most; // the radius of the globe on the screen
-    const place = () => { set = solve({ items: list, ink, bounds, avoid: area.avoid, shelf, least: full ? 0 : 24 }); }, fill = () => {
+    const place = () => { set = solve({ items: list, ink, bounds, avoid: area.avoid, shelf, ...(!full && { least: 24, pull: 2.5, veil: .25 }) }); }, fill = () => {
       place();
       for (let k = 0; k < 30 && list.length > 1; k++) {
         let bad = set.map((c, j) => ({ j, cost: c.cost, keep: !!list[j].o.i.keep })).filter(b => b.cost > 1200).sort((a, b) => a.keep - b.keep || b.cost - a.cost || b.j - a.j);
