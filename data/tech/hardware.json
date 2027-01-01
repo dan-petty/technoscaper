@@ -727,7 +727,8 @@
      "solar-cell"
     ],
     "madeOf": [
-     "data-diode"
+     "data-diode",
+     "transformer"
     ],
     "usedBy": [
      "hyperscale-hall"
@@ -5444,7 +5445,8 @@
    ],
    "links": {
     "earlier": [
-     "teleprinter"
+     "teleprinter",
+     "typewriter"
     ],
     "later": [
      "ibm-pc",
@@ -5773,7 +5775,8 @@
      "relay-computer",
      "flip-disc-display",
      "winchester-disk",
-     "loudspeaker"
+     "loudspeaker",
+     "transformer"
     ]
    },
    "places": [],
@@ -6689,6 +6692,297 @@
    "refs": [
     210,
     211
+   ]
+  },
+  {
+   "id": "transformer",
+   "group": "wired",
+   "name": "Transformer",
+   "generation": 1,
+   "from": 1884,
+   "to": null,
+   "family": "power",
+   "medium": "none",
+   "what": "It changes the voltage of electric current. Two coils of wire share one core of iron, and no wire goes from one coil to the other.",
+   "how": "The current in the first coil changes its direction all the time, and so does the magnetic field in the iron. This field drives a current in the second coil. The number of turns sets the voltage: with a third of the turns, a third of the voltage comes out, but three times the current can flow. So power goes far at a high voltage, where less of it is lost, and comes into the house at a low one. With direct current this does not work, because the field does not change.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Power of the first one from the factory",
+      "value": 1.4,
+      "unit": "kW"
+     },
+     {
+      "name": "Energy that one for a street passes on, about",
+      "value": "98 to 99",
+      "unit": "%"
+     },
+     {
+      "name": "Weight of a very large one, up to about",
+      "value": 370,
+      "unit": "t"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Károly Zipernowsky, Ottó Bláthy and Miksa Déri built it at the Ganz factory in Budapest. The first one left the factory on September 16, 1884. A year later, they made the iron core from thin sheets, because less energy is lost in them.",
+     "ref": 212
+    },
+    {
+     "text": "Edison's company sold direct current, but it held an option on the American rights to the design from Budapest. So its rival George Westinghouse needed another one. William Stanley made a core from a stack of iron plates in the shape of an E.",
+     "ref": 212
+    },
+    {
+     "text": "Large ones are made to order, and two are seldom alike. In 2010, a buyer in the United States waited between 5 and 16 months for one. So a power company cannot quickly replace one that burns.",
+     "ref": 213
+    },
+    {
+     "text": "On March 13, 1989, a magnetic storm drove currents through the power lines. At the Salem nuclear plant in New Jersey, a transformer burned out. A replacement was ready, and it still took 6 weeks until it was in place.",
+     "ref": 214
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "electromagnet"
+    ],
+    "usedBy": [
+     "hvdc-link",
+     "nuclear-power",
+     "hyperscale-hall",
+     "x-ray-machine"
+    ]
+   },
+   "places": [
+    {
+     "name": "Budapest",
+     "lat": 47.51,
+     "lon": 19.03,
+     "why": "The Ganz factory shipped the first transformers with little loss from here in 1884",
+     "year": 1884
+    },
+    {
+     "name": "Great Barrington, Massachusetts",
+     "lat": 42.196,
+     "lon": -73.362,
+     "why": "William Stanley lit the shops of the main street with alternating current and transformers in 1886",
+     "year": 1886
+    },
+    {
+     "name": "Salem nuclear plant, New Jersey",
+     "lat": 39.463,
+     "lon": -75.536,
+     "why": "A magnetic storm burned out a transformer here in March 1989",
+     "year": 1989
+    }
+   ],
+   "look": "A frame of iron sheets with two coils of copper wire. The left coil has 9 thin turns, and the right one 3 thick turns. Two red arrows show the magnetic field in the iron. A small lamp burns at the second coil.",
+   "refs": [
+    212,
+    213,
+    214,
+    215
+   ]
+  },
+  {
+   "id": "typewriter",
+   "group": "computing",
+   "name": "Typewriter",
+   "generation": 1,
+   "from": 1874,
+   "to": null,
+   "family": "terminal",
+   "medium": "none",
+   "what": "A machine that prints one letter for each key that you press. Everybody can read the result, whatever the writer's hand looks like.",
+   "how": "A key moves a lever, and a bar with a metal letter jumps up. It hits a ribbon with ink, and the letter lands on the paper. Then the carriage with the paper moves one step to the left. Near the end of the line, a bell rings, and the typist pushes the carriage back with a lever. The shift key moves the bars or the carriage a little, so that each bar can print two signs.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Price in 1874, about",
+      "value": 125,
+      "unit": "dollars"
+     },
+     {
+      "name": "Sold by December 1874",
+      "value": "400",
+      "unit": "machines"
+     },
+     {
+      "name": "Fast writer with a pen, 1853, at most",
+      "value": 30,
+      "unit": "words a minute"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The first one that sold well came from Remington, a maker of guns and sewing machines. It stood on the table of a sewing machine, and flowers were painted on its case. To start a new line, you pressed a pedal.",
+     "ref": 217
+    },
+    {
+     "text": "It wrote only capital letters, and the typist could not see the text while typing. Some people felt insulted by a typed letter: did the sender think that they could not read handwriting?",
+     "ref": 217
+    },
+    {
+     "text": "Nobody knows for sure why the keys start with Q, W, E, R, T and Y. One idea is that the bars of common letter pairs should not jam. Others say that telegraph operators asked for this order. Your computer still has it.",
+     "ref": 218
+    },
+    {
+     "text": "Many old machines had no key for the digit 1, so people typed a small L. An exclamation mark was a period with an apostrophe above it.",
+     "ref": 216
+    },
+    {
+     "text": "The letters “cc” in an email mean “carbon copy”. A typist put a sheet of carbon paper between two sheets of paper, and the keys wrote on both of them at once.",
+     "ref": 216
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "teleprinter",
+     "word-processor"
+    ],
+    "instead": [],
+    "madeOf": [],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Milwaukee, Wisconsin",
+     "lat": 43.04,
+     "lon": -87.91,
+     "why": "Christopher Latham Sholes and his partners got a patent for their machine in 1868",
+     "year": 1868
+    },
+    {
+     "name": "Ilion, New York",
+     "lat": 43.015,
+     "lon": -75.035,
+     "why": "Remington built the first typewriter that sold well here, from 1873",
+     "year": 1873
+    },
+    {
+     "name": "Copenhagen",
+     "lat": 55.68,
+     "lon": 12.57,
+     "why": "The Writing Ball of Rasmus Malling-Hansen was for sale from 1870, before the Remington",
+     "year": 1870
+    },
+    {
+     "name": "Mumbai",
+     "lat": 19.08,
+     "lon": 72.88,
+     "why": "Godrej and Boyce, one of the last makers of mechanical typewriters, stopped in 2011",
+     "year": 2011
+    }
+   ],
+   "look": "A black machine of iron, open at the top, with four rows of round keys. The type bars lie in a half circle like a fan. One key is down, and its bar strikes the paper on the roller. Two spools hold the ribbon.",
+   "refs": [
+    216,
+    217,
+    218
+   ]
+  },
+  {
+   "id": "x-ray-machine",
+   "group": "computing",
+   "name": "X-ray machine",
+   "generation": 1,
+   "from": 1895,
+   "to": null,
+   "family": "optics",
+   "medium": "none",
+   "what": "It shows the inside of a body without a cut. Bones and metal hold back most of the rays, so they leave a shadow.",
+   "how": "In a glass tube with almost no air, a high voltage shoots electrons at a piece of metal. X-rays come out where they hit it. The rays go through the body to a film or a sensor behind it. Soft parts let more of them through than bones. Most of the energy turns into heat, so a strong tube has a metal disk that spins, and the electrons do not always hit the same point.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Voltage of the tube",
+      "value": "30 to 150",
+      "unit": "kV"
+     },
+     {
+      "name": "Energy that turns into X-rays, about",
+      "value": 1,
+      "unit": "%"
+     },
+     {
+      "name": "Time for a picture of a hand with an early tube, about",
+      "value": 30,
+      "unit": "s"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Six weeks after his discovery, Wilhelm Röntgen took a picture of the hand of his wife, Anna Bertha. When she saw her bones, she said: “I have seen my death!”",
+     "ref": 220
+    },
+    {
+     "text": "Röntgen got the first Nobel Prize in Physics, in 1901. He refused to take a patent on his discovery, because he wanted everybody to benefit from it.",
+     "ref": 220
+    },
+    {
+     "text": "Nobody knew the danger at first. Clarence Dally, a glassblower of Thomas Edison, tested X-ray tubes on his own hands. He got cancer and lost both arms, and he died in 1904.",
+     "ref": 219
+    },
+    {
+     "text": "From the 1920s on, many shoe stores had an X-ray machine. Customers saw the bones of their feet inside the new shoes. About 10,000 of them were sold in the United States, before authorities began to warn against them.",
+     "ref": 222
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "vacuum-tube",
+     "transformer"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Würzburg",
+     "lat": 49.79,
+     "lon": 9.93,
+     "why": "Wilhelm Röntgen discovered the rays in his laboratory at the university in 1895",
+     "year": 1895
+    },
+    {
+     "name": "Birmingham",
+     "lat": 52.48,
+     "lon": -1.9,
+     "why": "John Hall-Edwards took an X-ray picture of a needle in a hand in January 1896, the first use for a patient",
+     "year": 1896
+    },
+    {
+     "name": "Buffalo, New York",
+     "lat": 42.89,
+     "lon": -78.88,
+     "why": "In 1901, an X-ray machine came for the wounded President McKinley, but nobody used it",
+     "year": 1901
+    }
+   ],
+   "look": "A glass tube hangs above a plate for photographs. On the plate, you see the picture of a hand with its bones and a ring. Red lines show the rays from the tube. Behind them stands the coil that makes the high voltage.",
+   "refs": [
+    219,
+    220,
+    221,
+    222,
+    223
    ]
   }
  ],
@@ -8245,6 +8539,90 @@
    "url": "https://www.bosch-sensortec.com/products/environmental-sensors/pressure-sensors/bmp390/",
    "year": null,
    "supports": "2.0 by 2.0 by 0.75 mm; relative accuracy of 0.03 hPa, equal to 25 cm; floor detection and calories; for smartphones, wearables and drones. Numbers of the maker"
+  },
+  {
+   "title": "Transformer",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Transformer",
+   "year": null,
+   "supports": "First high-efficiency units of the Ganz factory in autumn 1884, the first with 1,400 W shipped on September 16; core of sheets in 1885; option of the Edison company and the E-shaped plates of Westinghouse and Stanley; turns and voltage; 98 to 99 percent for distribution transformers"
+  },
+  {
+   "title": "Large Power Transformers and the U.S. Electric Grid, June 2012",
+   "publisher": "U.S. Department of Energy",
+   "url": "https://www.energy.gov/sites/default/files/Large%20Power%20Transformer%20Study%20-%20June%202012_0.pdf",
+   "year": 2012,
+   "supports": "Made to order and seldom interchangeable; lead times of 5 to 12 and 6 to 16 months in 2010; up to 410 short tons"
+  },
+  {
+   "title": "Space weather effects on technology",
+   "publisher": "Natural Resources Canada",
+   "url": "https://www.spaceweather.gc.ca/tech/index-en.php",
+   "year": null,
+   "supports": "Currents from magnetic storms in power lines; the burned transformer at Salem in March 1989 and 6 weeks for its replacement"
+  },
+  {
+   "title": "Stanley Transformer, 1886",
+   "publisher": "National High Magnetic Field Laboratory",
+   "url": "https://nationalmaglab.org/magnet-academy/history-of-electricity-magnetism/museum/stanley-transformer-1886/",
+   "year": null,
+   "supports": "Work of William Stanley for Westinghouse; lighting of Great Barrington in 1886"
+  },
+  {
+   "title": "Typewriter",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Typewriter",
+   "year": null,
+   "supports": "First commercial machines; patent of 1868 in Milwaukee; speed with a pen in 1853; bell and carriage return; shift key of 1878; missing keys for 1 and the exclamation point; carbon copies and cc; Hansen Writing Ball in 1870; end of Godrej and Boyce in Mumbai in 2011"
+  },
+  {
+   "title": "Sholes and Glidden typewriter",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sholes_and_Glidden_typewriter",
+   "year": null,
+   "supports": "On the market on July 1, 1874; case with flowers, stand of a sewing machine and a treadle; only capital letters, text not visible; price of about 125 dollars; 400 sold by December 1874; letters felt as an insult"
+  },
+  {
+   "title": "QWERTY",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/QWERTY",
+   "year": null,
+   "supports": "Two explanations for the order of the keys: jams of the type bars, and the wishes of telegraph operators"
+  },
+  {
+   "title": "X-ray",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/X-ray",
+   "year": null,
+   "supports": "First clinical use in Birmingham in January 1896; half a minute for a picture of a hand; death of Clarence Dally in 1904; the machine for President McKinley in 1901; digital detectors instead of film"
+  },
+  {
+   "title": "Wilhelm Röntgen",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Wilhelm_Röntgen",
+   "year": null,
+   "supports": "Discovery in Würzburg in 1895; picture of the hand about six weeks later and the words of Anna Bertha Röntgen; no patent; first Nobel Prize in Physics in 1901"
+  },
+  {
+   "title": "X-ray tube",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/X-ray_tube",
+   "year": null,
+   "supports": "Electrons, metal target and near vacuum; 30 to 150 kV; about 1 percent of the energy; heat and the rotating anode"
+  },
+  {
+   "title": "Shoe-fitting fluoroscope",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Shoe-fitting_fluoroscope",
+   "year": null,
+   "supports": "Machines in shoe stores from the 1920s to about the 1970s; an estimated 10,000 sold in the United States; warnings in journals from 1948"
+  },
+  {
+   "title": "Wilhelm Conrad Röntgen: Biographical",
+   "publisher": "Nobel Prize",
+   "url": "https://www.nobelprize.org/prizes/physics/1901/rontgen/biographical/",
+   "year": null,
+   "supports": "The evening of November 8, 1895; the hand of his wife, with the shadows of the bones and a ring"
   }
  ]
 }

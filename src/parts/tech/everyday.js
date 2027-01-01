@@ -97,6 +97,46 @@ export default {
     const copy = group(at(slab(.34, .008, .42, .005, t(.99)), .58, y + .21, .02), many(box(.012, .004, .3), times(5, i => [.5 + i * .05, y + .219, .02]), t(.3))), stock = group(at(box(.3, .1, .44, t(.97)), -.28, y + .1, .02));
     return k.pack(group(base(k, 1.4, 1.1), at(group(shell, glassTop, original, lid, drum, toner, heat, lamp, copy, stock), -.1, 0, 0)));
   },
+  // 9 turns on the left and 3 on the right, so a third of the voltage comes out. The arrows are the magnetic field in the iron.
+  transformer: k => {
+    const { group, at, box, cyl, many, ring, tube, ball, turn, slab } = k, y = .1, w = 1.04, h = .98, a = .21, d = .05, L = -w / 2 + a / 2, top = y + h, z = .136;
+    const frame = [[-w / 2, 0], [w / 2, 0], [w / 2, h], [-w / 2, h]], hole = [[-w / 2 + a, a], [-w / 2 + a, h - a], [w / 2 - a, h - a], [w / 2 - a, a]];
+    const arrow = (x, v, r) => at(turn(cyl(.042, .002, .1, sig(k), 12), 0, 0, r), x, v, z), run = (x, v, l, m) => at(box(l, m, .012, sig(k)), x, v - m / 2, z);
+    const post = (x, q, r, n) => group(at(cyl(r, r * .8, .05 * n, t(.97), 20), x, .05, q), many(cyl(r * 1.25, r * 1.25, .022, {}, 20), times(n, i => [x, .07 + i * .05, q]), t(.97)), at(cyl(.018, .018, .05, t(.3), 10), x, .05 + .05 * n, q));
+    const lamp = group(at(cyl(.09, .1, .05, t(.35), 24), 0, 0, 0), at(cyl(.05, .05, .08, t(.9), 20), 0, .05, 0), at(ball(.115, glass(k, .97), 28), 0, .22, 0), many(box(.012, .09, .012), [[-.17, .18, 0], [.17, .18, 0], [0, .37, 0], [-.12, .3, 0], [.12, .3, 0]], sig(k)));
+    return k.pack(group(base(k, 1.5, 1.1), many(box(.16, .05, .5), [[L, .05, 0], [-L, .05, 0]], t(.55)), ...times(5, i => at(k.extrude(frame, d, t(i % 2 ? .62 : .4), [hole]), 0, y, (i - 2) * d)),
+      many(ring(.2, .021, {}, 40), times(9, i => [L, y + .255 + i * .0585, 0]), t(.6, 1)), many(ring(.21, .046, {}, 40), times(3, i => [-L, y + .35 + i * .14, 0]), t(.6, 2)),
+      run(0, top - a / 2, .5, .022), run(0, y + a / 2, .5, .022), arrow(.2, top - a / 2, -H), arrow(-.2, y + a / 2, H),
+      post(-.62, .34, .045, 5), post(-.4, .44, .045, 5), tube([[L - .15, y + .76, .13], [-.58, .62, .3], [-.62, .36, .34]], .014, t(.5, 1), 20, 8), tube([[L + .02, y + .25, .2], [-.4, .4, .36], [-.4, .36, .44]], .014, t(.5, 1), 20, 8),
+      at(lamp, .2, .05, .46), tube([[-L - .1, y + .35, .19], [.33, .24, .3], [.3, .085, .4], [.22, .085, .45]], .02, t(.6, 2), 26, 8), tube([[-L + .02, y + .63, .215], [.52, .4, .33], [.48, .075, .46], [.34, .075, .5], [.22, .08, .48]], .02, t(.6, 2), 34, 8)));
+  },
+  // The kind that became usual around 1900: the type bars strike the front of the paper, so the typist sees the words at once.
+  typewriter: k => {
+    const { group, at, box, cyl, bar, many, turn, slab, washer } = k, rows = [[10, 0], [10, .035], [9, .055], [8, .085]], key = (r, i) => [-.36 + rows[r][1] + i * .078, .4 - r * .062, .17 + r * .095], on = [1, 6], dark = t(.1);
+    const keys = rows.flatMap(([n], r) => times(n, i => [r, i])).filter(([r, i]) => !(r === on[0] && i === on[1])), [px, py, pz] = key(...on), P = [0, .74, -.2];
+    const arm = (i, n) => { const a = (i / (n - 1) - .5) * 2.3; return bar([Math.sin(a) * .3, .5 + (1 - Math.cos(a)) * .1, -.16 + Math.cos(a) * .24], [Math.sin(a) * .1, .44, -.13 + Math.cos(a) * .07], .0125, t(.9), 5); };
+    const body = group(at(slab(1.02, .09, 1.04, .07, dark), 0, .05, 0), ...[-.47, .47].map(x => group(at(box(.07, .44, .44, dark), x, .14, -.26), at(turn(box(.07, .06, .5, dark), .5, 0, 0), x, .32, .17))), at(box(.9, .42, .06, t(.2)), 0, .14, -.45), at(box(.9, .02, .5, t(.2)), 0, .13, .25));
+    const carriage = group(at(box(1.2, .05, .2, t(.35)), 0, .6, -.24), at(turn(cyl(.078, .078, 1.02, t(.22), 32), 0, 0, H), .51, P[1], P[2]), ...[-.56, .62].map(x => at(turn(cyl(.06, .06, .06, t(.55), 24), 0, 0, H), x, P[1], P[2])), ...[-.54, .54].map(x => at(box(.03, .18, .18, t(.4)), x, .62, -.24)), bar([-.58, .72, -.14], [-.66, .8, .12], .018, t(.9), 8));
+    const page = at(turn(group(at(box(.66, .62, .008, t(.99)), 0, 0, 0), many(box(1, .016, .006), [.5, .44, .52, .48, .3].map((l, i) => [l / 2 - .27, .5 - i * .075, .008, 0, l, 1, 1]), t(.2))), -.2, 0, 0), 0, .78, -.24);
+    return k.pack(group(base(k, 1.4, 1.25), body, carriage, page, at(box(.6, .012, .012, t(.9)), 0, .815, -.115),
+      many(cyl(.034, .034, .016, {}, 20), keys.map(a => key(...a)), t(.97)), many(cyl(.01, .01, .1, {}, 6), keys.map(a => { const [x, v, q] = key(...a); return [x, v - .1, q]; }), t(.5)),
+      at(cyl(.036, .036, .016, sig(k), 20), px, py - .03, pz), at(box(.5, .022, .05, t(.9)), 0, .165, .535), ...times(15, i => arm(i, 15)), bar([.0, .46, .02], [0, .735, -.11], .016, sig(k), 6), at(box(.035, .05, .035, sig(k)), 0, .705, -.1),
+      ...[-.32, .32].map(x => group(at(cyl(.115, .115, .05, t(.3), 32), x, .56, -.02), at(cyl(.03, .03, .03, t(.9), 16), x, .61, -.02)))));
+  },
+  // The first pictures: a glass tube above a plate for photographs. The hand on it is a print: bones and the ring are its shadows.
+  'x-ray-machine': k => {
+    const { group, at, box, cyl, bar, many, turn, slab, tube, washer, revolve } = k, top = .1, finger = [[-.155, .02, -.3, .24, .05], [-.085, -.1, -.12, .3, .056], [0, -.13, .0, .33, .058], [.085, -.1, .1, .3, .054], [.16, -.03, .22, .23, .046]];
+    const along = ([x, z, a, l], s, w, h, len, hint, y) => at(turn(slab(w, h, len, w / 2, hint), 0, -a, 0), x + Math.sin(a) * s, y, z - Math.cos(a) * s);
+    const flesh = k.weld(group(at(slab(.36, .01, .36, .12, {}), 0, 0, .14), at(slab(.23, .01, .3, .04, {}), 0, 0, .36), finger.map(f => along(f, f[3] / 2, f[4] + .024, .01, f[3] + .1, {}, 0))), t(.3));
+    const bones = k.weld(group(finger.flatMap(f => [[-.16, .19], [.05, .13], [.195, .1]].filter(([v]) => v < f[3]).map(([v, l]) => along(f, v + l / 2, f[4] * .62, .008, l - .018, {}, 0))), at(slab(.2, .008, .075, .03, {}), 0, 0, .345), ...[-.05, .05].map(x => at(slab(.06, .008, .12, .02, {}), x, 0, .45))), t(.35, 1));
+    const hand = group(at(slab(.84, .05, 1.06, .02, t(.97)), 0, 0, 0), at(group(flesh, at(bones, 0, .011, 0), along(finger[3], .11, .08, .014, .04, sig(k), .014)), 0, .05, 0));
+    const pear = [[0, 0], [.1, .015], [.17, .09], [.185, .18], [.15, .32], [.075, .46], [.05, .6], [.05, .68], [0, .7]], inner = pear.slice(1, -1).map(([r, v]) => [Math.max(r - .016, 0), v]).reverse();
+    const bulb = group(revolve([...pear, [0, .684], ...inner, [0, .016]], { open: 2.2 }, glass(k, .8), 44), at(cyl(.07, .07, .018, t(.35), 28), 0, .47, 0), bar([0, .48, 0], [0, .76, 0], .012, t(.3), 8), many(bar([0, .46, 0], [0, .06, 0], .007, sig(k), 6), [[-.035, 0, 0], [.035, 0, 0]], sig(k)));
+    const coil = group(at(box(.66, .12, .3, t(.45)), 0, 0, 0), at(turn(cyl(.12, .12, .46, t(.3, 1), 36), 0, 0, H), .23, .27, 0), ...[-.25, .25].map(x => at(turn(cyl(.15, .15, .03, t(.15), 36), 0, 0, H), x + .015, .27, 0)), ...[-.16, .16].map(x => group(at(cyl(.014, .014, .14, t(.9), 10), x, .38, 0), at(k.ball(.03, t(.95), 16), x, .53, 0))));
+    const q = [-.1, .62, .08], ray = (x, z) => bar([q[0] + x * .25, q[1] - .01, q[2] + z * .25], [q[0] + x, top + .06, q[2] + z], .007, sig(k), 6);
+    return k.pack(group(base(k, 1.5, 1.35), at(hand, q[0], .05, q[2] + .04), at(bulb, ...q), at(cyl(.1, .12, .04, t(.3), 24), -.62, .05, -.3), at(cyl(.022, .022, 1.14, t(.55), 12), -.62, .09, -.3), bar([-.62, 1.16, -.3], [q[0], 1.16, q[2]], .018, t(.55), 8), at(washer(.075, .05, .06, t(.3), 24), q[0], 1.13, q[2]),
+      at(coil, .36, .05, -.46), tube([[.2, .58, -.46], [.16, .9, -.34], [.0, 1.34, -.06], [q[0], 1.38, q[2]]], .012, t(.3), 30, 8), tube([[.52, .58, -.46], [.5, .8, -.2], [.25, .84, .06], [q[0] + .17, .8, q[2]]], .012, t(.3), 30, 8), ray(-.38, .48), ray(.38, -.48)));
+  },
   // The red line of the scanner crosses all bars at once, so the package can lie in almost any way.
   barcode: k => {
     const { group, at, box, many, bar, turn, slab, extrude } = k, B = '10101100011011001100101101110100110101010111001011100110110011010001011101001101';
