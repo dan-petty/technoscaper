@@ -2,7 +2,7 @@
 // The doors are at +z. y = 0 is the underside of the pit floor. The shaft is cut open at the front and on the right. Most of its height is left out: the pit of the lowest floor is directly under the headroom of the top floor.
 // The sizes of the cabin, the pit and the headroom are published planning values. The other places are typical. Ropes, safety brake and governor are larger than real ones.
 import { icons } from './icons.js';
-import { rect, plan } from './plan.js';
+import { plan } from './plan.js';
 export const meta = {
   id: 'elevator', name: 'Elevator', tier: '2010s',
   caption: 'The motor of an elevator does not lift the whole cabin, because a counterweight on the same ropes carries most of it. If the cabin goes too fast, a brake under its floor grips the rails. That brake works without electricity, and even when the ropes break. The drawing leaves out most of the shaft.',
@@ -10,7 +10,7 @@ export const meta = {
   view: { height: 9.4, radius: 8, target: [0, 2.3, 0] },
 };
 export default k => {
-  const { KIND, at, box, cyl, many, slab, bar, turn, tube, extrude, washer, helix, assembly } = k, { flat, part } = plan(k), group = (...c) => k.group(...c.flat(3)), P = Math.PI, both = [-1, 1];
+  const { KIND, at, box, cyl, many, slab, bar, tube, extrude, washer, assembly } = k, { flat, part } = plan(k), group = (...c) => k.group(...c.flat(3)), P = Math.PI, both = [-1, 1];
   const each = (n, f) => Array.from({ length: n }, (_, i) => f(i)), b = (w, h, d, x, y, z, hint) => at(box(w, h, d, hint), x, y, z), g = (w, h, d) => box(w, h, d);
   /** A cylinder that lies along x, with its left end at x = 0. */
   const lay = (r, l, hint, seg = 40) => { const m = cyl(r, r, l, hint, seg); m.geometry.rotateZ(-P / 2); return m; };
