@@ -8,7 +8,7 @@ const all = (names, door) => Object.fromEntries(names.map(n => [n, door]));
 
 /** The technology page of each machine. */
 export const ABOUT = {
-  raspberrypi: 'raspberry-pi', printer3d: '3d-printing', arduino: 'arduino', cncmill: 'cnc-machine', humanoid: 'humanoid-robot', ecar: 'electric-car',
+  raspberrypi: 'raspberry-pi', printer3d: '3d-printing', arduino: 'arduino', cncmill: 'cnc-machine', humanoid: 'humanoid-robot', ecar: 'electric-car', elevator: 'elevator',
   opticaltower: 'optical-telegraph', radiotower: 'microwave-relay', telstar: 'telstar', voyager: 'voyager',
   cesiumclock: 'atomic-clock', ethertap: 'ethernet', cdplayer: 'optical-disc',
   delayline: 'delay-line-memory', drummemory: 'drum-memory', imp: 'arpanet',
@@ -25,7 +25,7 @@ export const APART = { 'optical-telegraph': 'opticaltower', 'microwave-relay': '
   'reusable-rocket': 'booster', 'nuclear-power': 'reactor', transformer: 'transformer', 'network-switch': 'switch', 'industrial-robot': 'robotarm', 'euv-lithography': 'scanner', 'quantum-computer': 'cryostat', 'lithium-ion-battery': 'battery', 'gpu-server': 'accelerator', 'high-bandwidth-memory': 'accelerator', dram: 'memory', 'smart-nic': 'nic',
   'electric-telegraph': 'telegraph', 'morse-code': 'telegraph-morse-key', 'copper-telephone-line': 'wallphone', 'manual-switchboard': 'switchboard', 'step-by-step-exchange': 'stepswitch', 'spark-gap-telegraphy': 'sparkgap', teleprinter: 'teleprinter', 'relay-computer': 'relay', transistor: 'transistor', 'magnetic-tape-reel': 'tapedrive',
   'ramac-disk': 'ramac', laser: 'rubylaser', minicomputer: 'minicomputer', 'transistor-mainframe': 'system360', supercomputer: 'cray', 'mainframe-today': 'mainframe',
-  'raspberry-pi': 'raspberrypi', '3d-printing': 'printer3d', arduino: 'arduino', 'cnc-machine': 'cncmill', 'humanoid-robot': 'humanoid', 'electric-car': 'ecar',
+  'raspberry-pi': 'raspberrypi', '3d-printing': 'printer3d', arduino: 'arduino', 'cnc-machine': 'cncmill', 'humanoid-robot': 'humanoid', 'electric-car': 'ecar', elevator: 'elevator',
   'cathode-ray-tube': 'terminal-picture-tube', 'indicator-lamps': 'minicomputer-front-panel', 'liquid-crystal-display': 'printer3d-display-and-knob', 'oled-display': 'phone-display', touchscreen: 'phone-cover-glass', 'led-display': 'brickphone-keypad-and-display', 'vacuum-fluorescent-display': 'cdplayer-front-panel', vga: 'towerpc-expansion-cards', hdmi: 'raspberrypi-screen-sockets' };
 /** The packet header of a technology that is a protocol. A family of protocols opens the one that carries the others. */
 export const HEADER = { 'tcp-ip': 'ipv4', ipv6: 'ipv6', 'quic-http3': 'quic', tls: 'tls', ssh: 'ssh', dns: 'dns', ntp: 'ntp', bgp: 'bgp', 'world-wide-web': 'http2', ethernet: 'ethernet', wifi: 'wifi', arpanet: 'arpanet' };
@@ -45,6 +45,7 @@ export const PARTS = {
   brickphone: { Microphone: 'tech:microphone', 'Keypad and display': 'tech:led-display', 'Logic board': 'tech:microprocessor', Antenna: 'tech:cellular-1g' }, camerachip: { ...all(['Image sensor', 'Sensor corner, enlarged'], 'tech:image-sensor') },
   airack: { 'Rack frame': 'assembly:rack', 'Management switches': 'assembly:switch', 'Processor boards': 'assembly:accelerator', 'Open compute tray': 'tech:gpu-server' },
   ecar: { 'Battery pack': 'assembly:battery', 'Electric motor': 'tech:electric-motor', Inverter: 'tech:transistor', 'Charging socket': 'diagram:aws-charging', 'Heat pump': 'tech:refrigerator', Dashboard: 'tech:head-up-display', Body: 'tech:light-emitting-diode', Radar: 'tech:radar', 'Warning loudspeaker': 'tech:loudspeaker' },
+  elevator: { Motor: 'tech:electric-motor', 'Button panel': 'tech:electroluminescent-display', 'Light curtain': 'tech:light-sensor', Controller: 'tech:microprocessor' },
   battery: { 'Car sockets': 'assembly:ecar', 'Cell monitors': 'tech:thermistor' },
   geosat: { 'Solar wing': 'tech:solar-cell' },
   gpssat: { ...all(['L-band antenna', 'Transmitters'], 'tech:gps'), 'Atomic clocks': 'tech:atomic-clock', 'Solar wing': 'tech:solar-cell' },
