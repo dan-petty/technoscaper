@@ -1329,7 +1329,10 @@
      "smartphone",
      "laser-printer",
      "pocket-calculator",
-     "elevator"
+     "elevator",
+     "cartridge-console",
+     "disc-console",
+     "desktop-pc"
     ]
    },
    "places": [
@@ -1397,7 +1400,8 @@
     "madeOf": [],
     "usedBy": [
      "home-computer",
-     "ibm-pc"
+     "ibm-pc",
+     "desktop-pc"
     ]
    },
    "places": [
@@ -1479,7 +1483,9 @@
      "electric-motor"
     ],
     "usedBy": [
-     "workstation"
+     "workstation",
+     "desktop-pc",
+     "laptop"
     ]
    },
    "places": [
@@ -1615,7 +1621,9 @@
      "ibm-pc",
      "smartphone"
     ],
-    "instead": [],
+    "instead": [
+     "cartridge-console"
+    ],
     "madeOf": [
      "microprocessor",
      "floppy-disk",
@@ -1852,7 +1860,8 @@
      "home-computer"
     ],
     "later": [
-     "rack-server"
+     "rack-server",
+     "desktop-pc"
     ],
     "instead": [
      "workstation",
@@ -1943,7 +1952,8 @@
      "laser"
     ],
     "usedBy": [
-     "ibm-pc"
+     "disc-console",
+     "desktop-pc"
     ]
    },
    "places": [
@@ -2733,7 +2743,10 @@
     "madeOf": [],
     "usedBy": [
      "rack-server",
-     "open-compute-server"
+     "open-compute-server",
+     "disc-console",
+     "desktop-pc",
+     "laptop"
     ]
    },
    "places": [],
