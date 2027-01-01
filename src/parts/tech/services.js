@@ -103,4 +103,11 @@ export default {
     return k.pack(group(box(1.2, y, 1.14, t(.45)), lane.map(([z]) => at(box(1.14, .02, .07, t(.7)), 0, y, z)), times(n, i => group(lane.map(([z], l) => at(piece(l, pick[i] === l), X(i), y + .02, z)))),
       at(box(.36, .03, .2, t(.25)), 0, y, -.33), at(box(.07, .2, .05, t(.25)), 0, y + .03, -.36), at(plate(k, 1.14, .7, .06, .04, t(.12)), 0, y + .22, -.38), at(plate(k, 1.06, .6, .012, .02, { kind: KIND.screen, tone: .35 }), 0, y + .28, -.32), at(extrude([[-.1, -.14], [.16, 0], [-.1, .14]], .03, t(.97)), 0, y + .61, -.295), at(box(.94, .022, .014, t(.6)), 0, y + .33, -.302), at(box(.34, .022, .016, sig(k)), -.3, y + .33, -.297), at(box(.03, .05, .02, t(.97)), -.12, y + .316, -.292)));
   },
+  // Five equal computers and no server in the middle. Each screen shows which of the four pieces of a file it already has; single pieces are on their way.
+  'peer-to-peer': k => {
+    const { group, at, box, cyl, bar, slab } = k, R = .46, y = .04, P = times(5, i => { const a = -3 * Math.PI / 4 + i * TAU / 5; return [Math.sin(a) * R, Math.cos(a) * R]; }), has = ['1111', '1010', '0111', '1100', '0001'];
+    const pc = s => group(slab(.27, .035, .2, .03, t(.55)), at(box(.07, .05, .05, t(.35)), 0, .035, -.03), at(plate(k, .33, .29, .05, .025, t(.3)), 0, .075, -.05), at(plate(k, .285, .245, .008, .01, t(.97)), 0, .0975, 0), ...[...s].map((c, i) => at(plate(k, .115, .095, .012, .008, c === '1' ? t(.55, 1) : t(.3)), (i % 2 - .5) * .132, .228 - (i >> 1) * .115, .006)));
+    const wire = (a, b) => bar([P[a][0], y + .012, P[a][1]], [P[b][0], y + .012, P[b][1]], .012, t(.35), 6), mid = (a, b, f) => at(box(.085, .06, .085, t(.55, 1)), P[a][0] + (P[b][0] - P[a][0]) * f, y, P[a][1] + (P[b][1] - P[a][1]) * f);
+    return k.pack(group(cyl(.68, .68, y, t(.9), 64), ...times(5, i => [wire(i, (i + 1) % 5), wire(i, (i + 2) % 5)]), mid(0, 2, .5), mid(0, 3, .62), mid(1, 4, .5), mid(2, 3, .5), ...P.map(([x, z], i) => at(pc(has[i]), x, y, z))));
+  },
 };
