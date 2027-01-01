@@ -1,7 +1,7 @@
 {
  "id": "opensource",
  "title": "Open source that runs it all",
- "asOf": "2026-12-29",
+ "asOf": "2027-01-01",
  "kinds": [
   {
    "id": "show",
@@ -421,6 +421,48 @@
     ],
     "reason": "Its reason: rivals sold products that compete with its own.",
     "ref": 63
+   }
+  },
+  {
+   "id": "openvox",
+   "kind": "ops",
+   "since": 2025,
+   "name": "OpenVox",
+   "by": "Vox Pupuli, users of Puppet",
+   "license": "Apache 2.0",
+   "what": "Brings many computers into the state that a text describes, and keeps them in it. It began as a copy of the code of Puppet.",
+   "ref": 90,
+   "used": {
+    "text": "the same work as Puppet, with the same commands and modules",
+    "ref": 90
+   },
+   "more": {
+    "text": "It began in late 2024 as a place for ready packages of Puppet. Perforce refused to let it use the name Puppet, so it got a new one.",
+    "ref": 93
+   },
+   "tech": "configuration-management",
+   "closed": {
+    "id": "puppet",
+    "name": "Puppet",
+    "says": "by Perforce. Its code is still open. But since 2025, its ready packages have a license that is not.",
+    "ref": 91
+   },
+   "call": {
+    "year": 2025,
+    "who": "Perforce",
+    "what": "locked up the packages",
+    "facts": [
+     [
+      "Everybody could load the ready packages of Puppet. Now new ones are in a private place. They cost money for more than 25 computers, and changes to the open code come out less often.",
+      91
+     ],
+     [
+      "Vox Pupuli is the community that gives the most modules to Puppet. It says that it cannot sign the new license, because its limits prevent good tests of the modules.",
+      92
+     ]
+    ],
+    "reason": "Its reason: protection against security holes. It says that it does not want to limit access to the code.",
+    "ref": 91
    }
   },
   {
@@ -2201,6 +2243,30 @@
    "publisher": "Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Systemd",
    "read": "2026-12-29"
+  },
+  {
+   "title": "First release, hot off the presses!",
+   "publisher": "Vox Pupuli",
+   "url": "https://voxpupuli.org/blog/2025/01/21/openvox-release/",
+   "read": "2027-01-01"
+  },
+  {
+   "title": "Our Plans for Open Source Puppet in 2025",
+   "publisher": "Puppet by Perforce",
+   "url": "https://www.puppet.com/blog/open-source-puppet-updates-2025",
+   "read": "2027-01-01"
+  },
+  {
+   "title": "The Perforce EULA and impact on Vox Pupuli",
+   "publisher": "Vox Pupuli",
+   "url": "https://voxpupuli.org/blog/2025/05/19/perforce-eula/",
+   "read": "2027-01-01"
+  },
+  {
+   "title": "OpenVox: The Community-Driven Fork of Puppet Has Arrived",
+   "publisher": "The New Stack",
+   "url": "https://thenewstack.io/openvox-the-community-driven-fork-of-puppet-has-arrived/",
+   "read": "2027-01-01"
   }
  ],
  "clash": {

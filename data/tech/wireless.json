@@ -198,7 +198,8 @@
      "geostationary-relay",
      "meteor-burst",
      "troposcatter",
-     "moon-relay"
+     "moon-relay",
+     "radio-telescope"
     ],
     "instead": [
      "submarine-telegraph-cable",
@@ -916,7 +917,9 @@
     }
    ],
    "links": {
-    "earlier": [],
+    "earlier": [
+     "radio-telescope"
+    ],
     "later": [
      "laser-crosslink"
     ],
@@ -3674,6 +3677,108 @@
     140,
     141
    ]
+  },
+  {
+   "id": "radio-telescope",
+   "name": "Radio telescope",
+   "generation": 2,
+   "from": 1932,
+   "to": null,
+   "family": "tracking",
+   "medium": "none",
+   "what": "An antenna that listens to the sky. It receives the radio waves of stars, gas and whole galaxies, by day and by night.",
+   "how": "Waves from space are extremely weak, so the antenna must be large and its receiver very sensitive. Most of them have a dish that leads the waves to one point. Two antennas far apart can also work as one: the farther apart they are, the finer the picture. For this, their signals must fit together exactly, so each place has an atomic clock.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Wave that the first one received, about",
+      "value": 14.6,
+      "unit": "m"
+     },
+     {
+      "name": "Width of the first one, about",
+      "value": 30,
+      "unit": "m"
+     },
+     {
+      "name": "Width of the largest single dish, in China",
+      "value": 500,
+      "unit": "m"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "There was noise in telephone calls by radio over the Atlantic. Bell Labs asked Karl Jansky to find out where it came from. His antenna drove in a circle on four wheels of a Ford Model T. People called it “Jansky's merry-go-round”.",
+     "ref": 143
+    },
+    {
+     "text": "Most of the noise was thunderstorms. But there was also a weak hiss, and it came back every 23 hours and 56 minutes. The stars need this time to return to the same place in the sky, and the Sun does not. The hiss came from the Milky Way.",
+     "ref": 143
+    },
+    {
+     "text": "Bell Labs did not pay for more research, because the hiss hardly disturbed the calls. So Grote Reber built a dish of his own in Wheaton, Illinois, in 1937. For almost ten years, he was the only radio astronomer in the world.",
+     "ref": 144
+    },
+    {
+     "text": "At the Parkes telescope in Australia, short signals were a mystery. In 2015, researchers found out where they came from: the microwave ovens on the site. Such an oven sends out a pulse when somebody opens its door too early.",
+     "ref": 145
+    }
+   ],
+   "links": {
+    "earlier": [
+     "telescope",
+     "hf-shortwave"
+    ],
+    "later": [
+     "deep-space-network"
+    ],
+    "instead": [],
+    "madeOf": [
+     "atomic-clock"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Holmdel, New Jersey",
+     "lat": 40.365,
+     "lon": -74.164,
+     "why": "Karl Jansky built an antenna for Bell Labs here, and heard the Milky Way with it",
+     "year": 1932
+    },
+    {
+     "name": "Wheaton, Illinois",
+     "lat": 41.87,
+     "lon": -88.11,
+     "why": "Grote Reber built a dish for the sky in his back yard in 1937",
+     "year": 1937
+    },
+    {
+     "name": "Very Large Array, New Mexico",
+     "lat": 34.08,
+     "lon": -107.62,
+     "why": "27 dishes on rails work together as one antenna"
+    },
+    {
+     "name": "Pingtang, China",
+     "lat": 25.65,
+     "lon": 106.86,
+     "why": "FAST, the largest single dish of the world, was completed here in 2016",
+     "year": 2016
+    }
+   ],
+   "look": "The antenna of Karl Jansky: two rows of bent metal tubes on a long frame of wood. It turns on car wheels on a round track. Beside it stands the shed with the recorder.",
+   "refs": [
+    142,
+    143,
+    144,
+    145,
+    146
+   ]
   }
  ],
  "external": [
@@ -4694,6 +4799,41 @@
    "url": "https://en.wikipedia.org/wiki/Voyager_2",
    "year": null,
    "supports": "Only spacecraft at Uranus and Neptune; interstellar space on 5 November 2018"
+  },
+  {
+   "title": "Radio telescope",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Radio_telescope",
+   "year": null,
+   "supports": "First radio telescope by Jansky in 1932, 20.5 MHz and 14.6 m, about 30 m wide, shed with a recorder; use by day; large dishes, FAST with 500 m in 2016; interferometry since 1946; VLA with 27 dishes"
+  },
+  {
+   "title": "Karl Guthe Jansky",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Karl_Guthe_Jansky",
+   "year": null,
+   "supports": "Task at Bell Labs; wheels of a Ford Model T and the nickname; thunderstorms and the hiss; 23 hours and 56 minutes; announcement in April 1933; no money from Bell Labs for more research"
+  },
+  {
+   "title": "Grote Reber",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Grote_Reber",
+   "year": null,
+   "supports": "Dish in the back yard in Wheaton in 1937; the only radio astronomer of the world for nearly a decade"
+  },
+  {
+   "title": "Identifying the source of perytons at the Parkes radio telescope",
+   "publisher": "Petroff and others, arXiv",
+   "url": "https://arxiv.org/abs/1504.02165",
+   "year": 2015,
+   "supports": "Short signals at 1.4 GHz come from a microwave oven on the site when its door is opened too early"
+  },
+  {
+   "title": "Event Horizon Telescope",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Event_Horizon_Telescope",
+   "year": null,
+   "supports": "Radio telescopes around the world work as one; an atomic clock at each place"
   }
  ]
 }

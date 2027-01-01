@@ -49,7 +49,7 @@
   "ida": {"text": "Ida gets pieces from several computers at the same time.", "ref": 2},
   "peer": {"text": "It has other pieces than Ida, so both can give something.", "ref": 2}
  },
- "doors": {"index": "links:web-sharing-napster", "near": "links:web-sharing-gnutella", "tracker": "links:web-sharing-bittorrent", "ben": "tech:mp3"},
+ "doors": {"index": "links:web-sharing-napster", "near": "links:web-sharing-gnutella", "tracker": "links:web-sharing-bittorrent", "ben": "tech:mp3", "peer": "tech:peer-to-peer"},
  "how": [
   {"text": "Napster: Ann asks the central list who has the song.", "ref": 0, "on": ["ann", "ann>index", "index"]},
   {"text": "The list names Ben, and the song comes straight from that computer.", "ref": 0, "on": ["index", "ben", "ben>ann", "ann"]},
@@ -64,7 +64,7 @@
   {"text": "Since 2005, BitTorrent can also work without a tracker: the users keep the list together.", "ref": 2}
  ],
  "see": ["how-dns", "net-crowd", "cloud-cdn"],
- "tech": ["mp3", "cdn"],
+ "tech": ["peer-to-peer", "mp3", "cdn"],
  "refs": [
   {"title": "Napster", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Napster", "licence": "CC BY-SA 4.0", "read": "2026-12-29"},
   {"title": "Gnutella", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Gnutella", "licence": "CC BY-SA 4.0", "read": "2026-12-29"},

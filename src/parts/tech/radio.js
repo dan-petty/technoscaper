@@ -74,4 +74,15 @@ export default {
     return k.pack(group(at(group(cyl(.2, .2, .05, { tone: .6 }, 36), at(cyl(.2, .15, .04, { tone: .95 }, 36), 0, .05, 0), at(washer(.1, .085, .01, { tone: .5 }, 28), 0, .09, 0), at(turn(washer(.09, .06, .02, { tone: .3 }, 20), 0, 0, 0), -.24, .01, .1)), c[0], 0, c[1]), ...[.32, .46, .6].map((r, i) => at(arc(k, r, 2.4, 1.15 - i * .12, .06, .014, sig(k)), c[0], 0, c[1])),
       at(turn(group(plate(k, .5, .98, .07, .08, { tone: .25 }), at(plate(k, .44, .9, .02, .06, screen(k)), 0, .04, .035), at(turn(arrow, 0, 0, .5), 0, .6, .05), at(box(.24, .05, .02, { tone: .95 }), 0, .27, .05), at(box(.14, .03, .02, { tone: .7 }), 0, .2, .05)), -.22, -.3, 0), .26, 0, -.24)));
   },
+  // Jansky's merry-go-round of 1932: two curtains of bent tube on a wooden frame, on four car wheels. The front curtain listens, the other one is its mirror.
+  'radio-telescope': k => {
+    const { group, at, box, cyl, bar, ring, turn, tube, extrude, washer, KIND } = k, wood = { tone: .82 }, dark = { tone: .35 }, L = .62, y0 = .2, y1 = .56, D = .1, R = .44, W = .075;
+    const curtain = (z, r, hint) => times(12, i => { const a = -L + .035 + i * .105, up = i % 2, b = [a, up ? y1 : y0, z], c = [a + .105, up ? y1 : y0, z]; return [bar([a, y0, z], [a, y1, z], r, hint, 8), i < 11 ? bar(b, c, r, hint, 8) : 0]; });
+    const side = z => [bar([-L, y0 - .035, z], [L, y0 - .035, z], .022, wood, 4), bar([-L, y1 + .035, z], [L, y1 + .035, z], .018, wood, 4), ...[-L, L].map(x => bar([x, y0 - .035, z], [x, y1 + .035, z], .02, wood, 4))];
+    const wheel = group(turn(group(ring(W, .018, dark, 28), cyl(.022, .022, .03, dark, 12)), 0, 0, H), ...times(4, i => { const a = i * H / 2, c = Math.cos(a) * W, s = Math.sin(a) * W; return bar([0, -c, -s], [0, c, s], .008, wood, 4); }));
+    const frame = group(...side(-D), ...side(D), ...[-L, 0, L].flatMap(x => [y0 - .035, y1 + .035].map(y => bar([x, y, -D], [x, y, D], .016, wood, 4))), ...curtain(-D, .013, { tone: .6 }), ...curtain(D, .024, sig(k)),
+      ...[-1, 1].flatMap(s => [-1, 1].map(z => at(wheel.clone(), s * (R - .01), W + .05, z * D))), ...[-1, 1].map(s => bar([s * (R - .01), W + .05, -D - .03], [s * (R - .01), W + .05, D + .03], .016, dark, 6)), cyl(.05, .05, .2, dark, 16));
+    const shed = group(box(.24, .17, .2, { tone: .72 }), at(turn(extrude([[-.13, 0], [.13, 0], [0, .1]], .28, { tone: .4 }), 0, H, 0), 0, .17, 0), at(box(.07, .12, .01, { tone: .25 }), -.04, 0, .1), at(box(.01, .06, .07, { tone: .2 }), .12, .07, 0));
+    return k.pack(group(box(1.26, .03, 1.26, { kind: KIND.ground, tone: .6 }), at(washer(R + .05, R - .05, .02, { tone: .92 }, 56), 0, .03, 0), at(turn(frame, 0, .42, 0), 0, .03, 0), at(shed, -.34, .03, .46), tube([[0, .04, .06], [-.06, .04, .26], [-.2, .04, .4]], .012, sig(k), 16, 6)));
+  },
 };

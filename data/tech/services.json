@@ -1529,7 +1529,8 @@
     "madeOf": [
      "public-key-cryptography",
      "consensus",
-     "graphics-card"
+     "graphics-card",
+     "peer-to-peer"
     ],
     "usedBy": []
    },
@@ -2477,6 +2478,83 @@
     107,
     108
    ]
+  },
+  {
+   "id": "peer-to-peer",
+   "group": "software",
+   "name": "Peer-to-peer network",
+   "generation": 5,
+   "from": 1999,
+   "to": null,
+   "family": "network",
+   "medium": "none",
+   "what": "A network of equal computers. Each one takes from the others and also gives to them, so it needs no large server in the middle.",
+   "how": "A computer that joins learns the addresses of some others, its peers. A file is cut into pieces, and each piece can come from another peer. A check value shows that a piece is right. Then the computer gives this piece to others. So each new member brings work, but also help. The hard part is to know who has what. Some networks keep a central list, and others share the list among all computers.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "People who used Napster, February 2001",
+      "value": 26.4,
+      "unit": "million"
+     },
+     {
+      "name": "BitTorrent, part of the data that users sent out, 2019",
+      "value": 27.6,
+      "unit": "%"
+     },
+     {
+      "name": "Content that PCs in the network of Microsoft got from each other, more than",
+      "value": 76,
+      "unit": "%"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The idea is older than file sharing. In the ARPANET, each computer could ask for content and also serve it. The servers of Usenet pass on their news as equals too.",
+     "ref": 109
+    },
+    {
+     "text": "BitTorrent often asks for the rarest piece first, so that all pieces stay available. It likes to give to those who give back. But it keeps a little for strangers, because a new member has nothing to trade.",
+     "ref": 110
+    },
+    {
+     "text": "Nobody is hidden. Everybody who takes part in a file can usually see the internet addresses of all the others. Owners of films and music collect these addresses and send notices to the internet providers.",
+     "ref": 110
+    },
+    {
+     "text": "Windows uses it too. A PC can get parts of an update from other PCs in the same network, and not each PC has to load all of it from the internet.",
+     "ref": 111
+    }
+   ],
+   "links": {
+    "earlier": [
+     "usenet"
+    ],
+    "later": [],
+    "instead": [
+     "client-server",
+     "cdn"
+    ],
+    "madeOf": [
+     "tcp-ip"
+    ],
+    "usedBy": [
+     "blockchain"
+    ]
+   },
+   "places": [],
+   "look": "Five equal computers stand in a circle, and lines connect each one with all others. The screens show which of four pieces of a file each one has already. More pieces are on their way.",
+   "refs": [
+    109,
+    110,
+    111,
+    112,
+    113
+   ]
   }
  ],
  "external": [
@@ -3301,6 +3379,41 @@
    "url": "https://en.wikipedia.org/wiki/RollerCoaster_Tycoon_(video_game)",
    "year": null,
    "supports": "99% of the code in x86 assembly language by Chris Sawyer"
+  },
+  {
+   "title": "Peer-to-peer",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Peer-to-peer",
+   "year": null,
+   "supports": "Napster in 1999; ARPANET, where every node could request and serve content; Usenet servers as peers; networks with and without order, and hybrids with a central server"
+  },
+  {
+   "title": "BitTorrent",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/BitTorrent",
+   "year": null,
+   "supports": "Pieces with a hash; rarest first; tit for tat and optimistic unchoking; visible IP addresses and takedown notices; 27.58 percent of upstream traffic in 2019"
+  },
+  {
+   "title": "What is Delivery Optimization?",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization",
+   "year": null,
+   "supports": "Windows devices load updates from other devices in the local network; more than 76 percent of content from peers in the network of Microsoft. Number of the maker"
+  },
+  {
+   "title": "Napster",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Napster",
+   "year": null,
+   "supports": "26.4 million users in February 2001; central list"
+  },
+  {
+   "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+   "publisher": "Satoshi Nakamoto",
+   "url": "https://bitcoin.org/bitcoin.pdf",
+   "year": 2008,
+   "supports": "A peer-to-peer network keeps the chain of blocks"
   }
  ]
 }
