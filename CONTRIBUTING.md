@@ -27,6 +27,8 @@ node tools/serve.mjs
 
 Then open `http://localhost:8000`.
 
+You can also open the folder in its dev container, for example with Docker and VS Code. It has Node.js, Python with uv, and Podman for `tools/shot.sh` and `tools/pair.sh`, which take pictures of the page. The dev container has full rights on your Docker host, because Podman starts containers in it. So open only a copy that you trust.
+
 ## Add a technology
 
 1. Choose the file of its group in `data/tech/`, for example `wired.json`.
