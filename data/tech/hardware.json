@@ -520,7 +520,8 @@
     ],
     "usedBy": [
      "smartphone",
-     "battery-ups"
+     "battery-ups",
+     "electric-car"
     ]
    },
    "places": [
@@ -2569,7 +2570,8 @@
     "madeOf": [],
     "usedBy": [
      "liquid-crystal-display",
-     "laptop"
+     "laptop",
+     "elevator"
     ]
    },
    "places": [],
@@ -5851,7 +5853,11 @@
      "cnc-machine",
      "winchester-disk",
      "humanoid-robot",
-     "drone"
+     "drone",
+     "refrigerator",
+     "elevator",
+     "early-electric-car",
+     "electric-car"
     ]
    },
    "places": [
@@ -6983,6 +6989,398 @@
     221,
     222,
     223
+   ]
+  },
+  {
+   "id": "refrigerator",
+   "group": "computing",
+   "name": "Refrigerator",
+   "generation": 2,
+   "from": 1913,
+   "to": null,
+   "family": "cooling",
+   "medium": "none",
+   "what": "It keeps food cold, so the food stays good for days and not for hours. Before it came, people had a box with a block of ice.",
+   "how": "A refrigerator does not make cold: it carries heat out of the box. In the pipes inside, a liquid boils at a low pressure, and that takes heat from the food. An electric pump, the compressor, presses the gas together, and it gets hot. In the pipes outside, it gives the heat to the room and becomes a liquid again. Then it goes through a narrow opening back into the box, and the round starts again.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Price of an electric one in 1922",
+      "value": 714,
+      "unit": "dollars"
+     },
+     {
+      "name": "Price of a Ford Model T in 1922, about",
+      "value": 476,
+      "unit": "dollars"
+     },
+     {
+      "name": "Energy of a new one today, against one of 1972, about",
+      "value": 25,
+      "unit": "%"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "In 1926, newspapers told of a family in Berlin that died in its sleep: poison gas had leaked from the refrigerator. So Albert Einstein and Leo Szilard designed refrigerators without moving parts that can leak. None of them came to the shops, but their pump later cooled nuclear reactors.",
+     "ref": 224
+    },
+    {
+     "text": "A new gas, Freon, seemed safe. In 1930, its inventor Thomas Midgley breathed it in and blew out a candle with it, in front of chemists. In 1974, two other chemists found that such gases destroy the ozone layer. In 1987, countries agreed in Montreal to make much less of them.",
+     "ref": 226
+    },
+    {
+     "text": "Old doors had a latch that opened only from the outside. Of 54 children who are known to have been trapped between January 1954 and June 1956, 34 died. A law of 1956 made American makers build doors that open from the inside. Today, a magnet holds the door.",
+     "ref": 227
+    },
+    {
+     "text": "In April 2025, a manager of Samsung said that it had no plans for ads on the screens of its appliances. In September, it announced a test of ads on refrigerators of more than 1,800 dollars, also on those that people already owned. Samsung says that this adds value. Owners can turn the ads off.",
+     "ref": 229
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "electric-motor"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Fort Wayne, Indiana",
+     "lat": 41.08,
+     "lon": -85.14,
+     "why": "Fred Wolf built the first electric refrigerators for homes here in 1913",
+     "year": 1913
+    },
+    {
+     "name": "Berlin",
+     "lat": 52.52,
+     "lon": 13.4,
+     "why": "Einstein and Szilard began to design safe refrigerators here in 1926",
+     "year": 1926
+    },
+    {
+     "name": "Montreal",
+     "lat": 45.5,
+     "lon": -73.57,
+     "why": "Countries agreed here in 1987 to protect the ozone layer from the gases in refrigerators",
+     "year": 1987
+    }
+   ],
+   "look": "The “Monitor-Top” of 1927, with its door open. The machine sits on the roof, with a warm pipe around it, and two arrows show the heat that leaves. People thought of the gun turret on the old warship Monitor. Inside hangs a cold box for ice.",
+   "refs": [
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231
+   ]
+  },
+  {
+   "id": "elevator",
+   "group": "computing",
+   "name": "Elevator",
+   "generation": 1,
+   "from": 1857,
+   "to": null,
+   "family": "operations",
+   "medium": "none",
+   "what": "A cabin that carries people up and down in a building. It made tall buildings useful: nobody has to climb the stairs to the top.",
+   "how": "Steel ropes run from the roof of the cabin over a wheel with grooves, and down to a counterweight. This weight is as heavy as the cabin and almost half of its load, so the motor moves only the difference. Nothing ties the ropes to the wheel: the grip of the grooves is enough. If the cabin gets too fast, a brake clamps it to its rails. A controller decides which cabin stops at which floor.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Counterweight: the cabin and this part of its full load",
+      "value": "40 to 50",
+      "unit": "%"
+     },
+     {
+      "name": "Speed of the fast kind, up to about",
+      "value": 20,
+      "unit": "m/s"
+     },
+     {
+      "name": "Time that a door in the U.S. stays open, at least",
+      "value": 3,
+      "unit": "s"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Elisha Otis worked in a factory for beds that needed a safe way to lift machines. He invented a brake that holds the cabin when the rope breaks. In 1854, he showed it himself at the Crystal Palace in New York, and then people began to buy it.",
+     "ref": 233
+    },
+    {
+     "text": "By 1900, elevators could run without an operator, but people did not trust them. What helped was a strike of the operators in New York in 1945, a button for an emergency stop, a telephone, and a calm voice that explained things.",
+     "ref": 232
+    },
+    {
+     "text": "On July 28, 1945, a bomber hit the Empire State Building. Helpers put Betty Lou Oliver, who was 20 and had burns, into an elevator. Its ropes broke, and she fell 75 floors. She lived. Nobody has survived a longer fall in an elevator.",
+     "ref": 234
+    },
+    {
+     "text": "Does the button “close door” work? In the United States, a door must stay open for at least 3 seconds, and the button cannot make this time shorter. So many people think that it is a fake. The makers say that it works as soon as the time is over.",
+     "ref": 235
+    },
+    {
+     "text": "A hard disk can read its data with the “elevator algorithm”. The arm goes on in one direction and reads all that waits on its way. Only then does it turn around, like an elevator that picks up people on each floor.",
+     "ref": 237
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "electric-motor",
+     "electroluminescent-display"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "488 Broadway, New York",
+     "lat": 40.722,
+     "lon": -74.0,
+     "why": "The first safe elevator for passengers began to run in this shop in 1857",
+     "year": 1857
+    },
+    {
+     "name": "Mannheim",
+     "lat": 49.49,
+     "lon": 8.47,
+     "why": "Werner von Siemens showed the first electric elevator here in 1880",
+     "year": 1880
+    },
+    {
+     "name": "Empire State Building, New York",
+     "lat": 40.748,
+     "lon": -73.986,
+     "why": "Betty Lou Oliver survived a fall of 75 floors here in 1945",
+     "year": 1945
+    }
+   ],
+   "look": "A person stands in the open cabin. The ropes run from its roof over a large wheel and down to the counterweight, a stack of plates. A motor turns the wheel. Two arrows show that one goes up when the other goes down.",
+   "refs": [
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238
+   ]
+  },
+  {
+   "id": "early-electric-car",
+   "group": "computing",
+   "name": "Early electric car",
+   "generation": 1,
+   "from": 1888,
+   "to": 1939,
+   "family": "operations",
+   "medium": "none",
+   "what": "A quiet car with heavy batteries of lead. In 1900, more than a quarter of the cars in the United States were electric.",
+   "how": "The batteries stand in a box at the front or at the back. They feed an electric motor under the floor, and it turns the wheels. The driver steers with a lever, the tiller, and sets the speed in a few steps. There are no gears to change, there is no smoke, and nobody has to start the engine with a crank. But the car does not go far, and outside of the cities there are few places with electricity.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Range of a Detroit Electric, as its ads said, about",
+      "value": 130,
+      "unit": "km"
+     },
+     {
+      "name": "Price of an electric car with two seats, 1912",
+      "value": "1,750",
+      "unit": "dollars"
+     },
+     {
+      "name": "Price of a car with gasoline, 1912",
+      "value": 650,
+      "unit": "dollars"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The first car that went faster than 100 kilometers an hour was electric. Camille Jenatzy drove it on April 29, 1899, near Paris. It had the shape of a rocket, and its name was “La Jamais Contente”: the one that is never satisfied.",
+     "ref": 240
+    },
+    {
+     "text": "The first driver in the United States who was caught for speeding sat in an electric taxi. In May 1899, Jacob German drove at 12 miles an hour through New York, where 8 were allowed. A policeman on a bicycle arrested him.",
+     "ref": 241
+    },
+    {
+     "text": "In 1908, Henry Ford began to sell the Model T, the cheap car with gasoline that pushed the electric ones away. In the same year, he bought an electric car for his wife, Clara. She drove cars of this make until the late 1930s.",
+     "ref": 242
+    },
+    {
+     "text": "From 1910 to 1924, drivers of electric trucks in Hartford did not wait for the battery to charge: they changed it for a full one. Their trucks went more than 6 million miles this way. In 2013, a company that tried the same idea with cars went bankrupt.",
+     "ref": 239
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "electric-car"
+    ],
+    "instead": [],
+    "madeOf": [
+     "electric-motor"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Coburg",
+     "lat": 50.26,
+     "lon": 10.96,
+     "why": "Andreas Flocken built his electric car here in 1888",
+     "year": 1888
+    },
+    {
+     "name": "Achères, near Paris",
+     "lat": 48.96,
+     "lon": 2.07,
+     "why": "An electric car went faster than 100 kilometers an hour for the first time in 1899",
+     "year": 1899
+    },
+    {
+     "name": "Hartford, Connecticut",
+     "lat": 41.76,
+     "lon": -72.68,
+     "why": "Trucks changed an empty battery for a full one here from 1910",
+     "year": 1910
+    },
+    {
+     "name": "Detroit, Michigan",
+     "lat": 42.33,
+     "lon": -83.05,
+     "why": "Detroit Electric built about 13,000 cars from 1907 to 1939",
+     "year": 1907
+    }
+   ],
+   "look": "A high, black city car of about 1910 with thin wheels and large windows. The front box is open, and you see nine batteries. A cable runs from them to the motor under the floor. Inside, a light lever takes the place of the steering wheel.",
+   "refs": [
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245
+   ]
+  },
+  {
+   "id": "electric-car",
+   "group": "computing",
+   "name": "Electric car",
+   "generation": 6,
+   "from": 2008,
+   "to": null,
+   "family": "operations",
+   "medium": "none",
+   "what": "A car that runs only on a battery. In 2025, 96 of 100 new cars in Norway were electric.",
+   "how": "The battery lies flat under the floor. It is heavy and the most expensive part. An inverter turns its direct current into alternating current for the motor. The motor is small, pulls hard from the first moment and needs only one gear. When the car brakes, the motor works as a generator and puts a part of the energy back into the battery.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Energy from the battery that reaches the wheels, over",
+      "value": 77,
+      "unit": "%"
+     },
+     {
+      "name": "The same for an engine with gasoline, only",
+      "value": 15,
+      "unit": "%"
+     },
+     {
+      "name": "New cars in the world with a plug in 2025, about",
+      "value": 25,
+      "unit": "%"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "From 1996, General Motors leased an electric car, the EV1, but did not sell it. In 2002, 58 drivers sent checks to keep theirs. GM sent the money back, took the cars and crushed most of them. Its reason: too few customers for a business. Critics said that it feared for its sales of spare parts.",
+     "ref": 246
+    },
+    {
+     "text": "The first car that people drove on the Moon was electric. Apollo 15 took it along in 1971. Each wheel had its own motor. Three of these cars are still parked up there.",
+     "ref": 239
+    },
+    {
+     "text": "In February 2018, Elon Musk’s own electric car was the load on the first flight of the rocket Falcon Heavy. It now goes around the Sun, and a dummy in a space suit sits at the wheel.",
+     "ref": 247
+    },
+    {
+     "text": "At low speed, an electric car is so quiet that blind people may not hear it. So the United States and the European Union have a rule: it must make a sound when it drives slowly. Designers now invent how a car sounds.",
+     "ref": 248
+    }
+   ],
+   "links": {
+    "earlier": [
+     "early-electric-car"
+    ],
+    "later": [],
+    "instead": [],
+    "madeOf": [
+     "lithium-ion-battery",
+     "electric-motor"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Lansing, Michigan",
+     "lat": 42.73,
+     "lon": -84.55,
+     "why": "General Motors built 1,117 electric cars of the type EV1 here"
+    },
+    {
+     "name": "Kennedy Space Center, Florida",
+     "lat": 28.61,
+     "lon": -80.6,
+     "why": "An electric car flew into space from here in 2018",
+     "year": 2018
+    },
+    {
+     "name": "Oslo",
+     "lat": 59.91,
+     "lon": 10.75,
+     "why": "Norway reached 96 electric cars among 100 new ones in 2025",
+     "year": 2025
+    }
+   ],
+   "look": "A car of today, cut in half along its length. The blocks of the battery fill the floor between the wheels. The motor sits at the rear axle, with the inverter on it. A short cable joins them.",
+   "refs": [
+    246,
+    239,
+    247,
+    248,
+    244,
+    249
    ]
   }
  ],
@@ -8623,6 +9021,188 @@
    "url": "https://www.nobelprize.org/prizes/physics/1901/rontgen/biographical/",
    "year": null,
    "supports": "The evening of November 8, 1895; the hand of his wife, with the shadows of the bones and a ring"
+  },
+  {
+   "title": "Patent granted for Einstein-Szilard refrigerator",
+   "publisher": "APS News",
+   "url": "https://www.aps.org/publications/apsnews/201011/physicshistory.cfm",
+   "year": 2010,
+   "supports": "The family in Berlin in 1926, more than 45 patent applications, no consumer product, and the pump for breeder reactors"
+  },
+  {
+   "title": "Refrigerator",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Refrigerator",
+   "year": null,
+   "supports": "DOMELRE by Fred W. Wolf in Fort Wayne in 1913; 714 dollars against 476 for a Model T in 1922; the Monitor-Top of 1927, over a million made; magnetic door seal; the cooling cycle"
+  },
+  {
+   "title": "Chlorofluorocarbon",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chlorofluorocarbon",
+   "year": null,
+   "supports": "Midgley blew out a candle in 1930; Rowland and Molina in 1974; Montreal Protocol of 1987"
+  },
+  {
+   "title": "Refrigerator Regulation: Unlocking Safety",
+   "publisher": "California Department of Consumer Affairs",
+   "url": "https://thedcapage.blog/2020/08/06/tbt-with-dca-refrigerator-regulation-unlocking-safety/",
+   "year": 2020,
+   "supports": "Locking latches; 34 of 54 trapped children died; Refrigerator Safety Act of 1956; magnets today"
+  },
+  {
+   "title": "Refrigerators and Freezers",
+   "publisher": "Appliance Standards Awareness Project",
+   "url": "https://appliance-standards.org/product/refrigerators-and-freezers",
+   "year": null,
+   "supports": "New ones use on average one quarter of the energy of those of 1972"
+  },
+  {
+   "title": "Samsung confirms it will begin showing you advertisements on your refrigerator’s screen",
+   "publisher": "Fortune",
+   "url": "https://fortune.com/2025/09/19/samsung-family-hub-refrigerators-advertisements",
+   "year": 2025,
+   "supports": "Pilot program with ads in the United States, the price of more than 1,800 dollars, the statement of Samsung, and its words of April 2025: no plans for ads"
+  },
+  {
+   "title": "Samsung Family Hub 2025 Update",
+   "publisher": "Samsung",
+   "url": "https://news.samsung.com/us/samsung-family-hub-2025-update-elevates-smart-home-ecosystem/",
+   "year": 2025,
+   "supports": "Ads on the cover screen; owners can turn them off in the settings"
+  },
+  {
+   "title": "Einstein refrigerator",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Einstein_refrigerator",
+   "year": null,
+   "supports": "No moving parts, so that no seal can fail; work from 1926 to 1934; pump for breeder reactors"
+  },
+  {
+   "title": "Elevator",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Elevator",
+   "year": null,
+   "supports": "Traction, counterweight with 40 to 50 percent of the load, governor and rail brakes; 4,000 feet a minute; first passenger elevator at 488 Broadway on March 23, 1857; automatic ones by 1900 and the strike of 1945; first electric one by Werner von Siemens in 1880"
+  },
+  {
+   "title": "Elisha Otis",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Elisha_Otis",
+   "year": null,
+   "supports": "Bedstead factory in Yonkers in 1852, the brake, the show at the Crystal Palace in 1854, and the demand after it"
+  },
+  {
+   "title": "How an elevator attendant survived a 1,000-ft fall down the Empire State Building",
+   "publisher": "Guinness World Records",
+   "url": "https://www.guinnessworldrecords.com/news/2023/10/how-an-elevator-attendant-survived-a-1-000-ft-fall-down-the-empire-state-building-759670",
+   "year": 2023,
+   "supports": "Betty Lou Oliver, 20 years old, 75 floors on July 28, 1945, the longest fall survived"
+  },
+  {
+   "title": "Guide to the ADA Accessibility Standards: Elevators",
+   "publisher": "U.S. Access Board",
+   "url": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/",
+   "year": null,
+   "supports": "Doors stay open for at least 3 seconds, and the button to close them cannot reduce this time"
+  },
+  {
+   "title": "Does the elevator “close door” button really work?",
+   "publisher": "ABC7 San Francisco",
+   "url": "https://abc7news.com/elevator-buttons-does-the-close-door-button-work/3187917/",
+   "year": 2018,
+   "supports": "The association of the makers: not a placebo, it works after the waiting time"
+  },
+  {
+   "title": "Elevator algorithm",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Elevator_algorithm",
+   "year": null,
+   "supports": "The arm of a disk serves all requests in one direction before it turns around"
+  },
+  {
+   "title": "Werner von Siemens Historical Marker",
+   "publisher": "The Historical Marker Database",
+   "url": "https://www.hmdb.org/m.asp?m=241730",
+   "year": null,
+   "supports": "First electric elevator shown in Mannheim on July 11, 1880"
+  },
+  {
+   "title": "History of the electric vehicle",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_electric_vehicle",
+   "year": null,
+   "supports": "28 percent of the cars in the United States in 1900; over 100 km/h on April 29, 1899; tiller and controller; battery service in Hartford from 1910 to 1924; few power lines outside of the cities"
+  },
+  {
+   "title": "Camille Jenatzy",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Camille_Jenatzy",
+   "year": null,
+   "supports": "Records at Achères near Paris in 1899; La Jamais Contente, the first record over 100 km/h"
+  },
+  {
+   "title": "May 20, 1899: the first U.S. speeding ticket",
+   "publisher": "This Day in Automotive History",
+   "url": "https://automotivehistory.org/may-20-1899-the-first-us-speed-ticket/",
+   "year": null,
+   "supports": "Jacob German, an electric taxi, 12 miles an hour where 8 were allowed, and a policeman on a bicycle"
+  },
+  {
+   "title": "Detroit Electric",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Detroit_Electric",
+   "year": null,
+   "supports": "Lead-acid batteries; 80 miles as advertised; about 13,000 cars from 1907 to 1939; the cars of Clara Ford from 1908 to the late 1930s"
+  },
+  {
+   "title": "The History of the Electric Car",
+   "publisher": "U.S. Department of Energy",
+   "url": "https://www.energy.gov/articles/history-electric-car",
+   "year": 2014,
+   "supports": "Popular around 1900; the Model T of 1908; 650 dollars for a gasoline car and 1,750 for an electric one in 1912; the electric starter"
+  },
+  {
+   "title": "Electric car",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Electric_car",
+   "year": null,
+   "supports": "Better Place and its battery swapping, bankrupt in 2013; the car of Andreas Flocken in 1888"
+  },
+  {
+   "title": "Flocken Elektrowagen",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Flocken_Elektrowagen",
+   "year": null,
+   "supports": "Built in Coburg in 1888; regarded as the first electric production car"
+  },
+  {
+   "title": "General Motors EV1",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/General_Motors_EV1",
+   "year": null,
+   "supports": "Lease only; 1,117 made from 1996 to 1999; 58 drivers and 22,000 dollars in checks; about 40 to museums, most crushed; the reason of GM and the view of its critics"
+  },
+  {
+   "title": "Elon Musk's Tesla Roadster",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Elon_Musk%27s_Tesla_Roadster",
+   "year": null,
+   "supports": "Load of the test flight of Falcon Heavy on February 6, 2018, from Kennedy Space Center; in an orbit around the Sun"
+  },
+  {
+   "title": "Electric vehicle warning sounds",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Electric_vehicle_warning_sounds",
+   "year": null,
+   "supports": "Hard to hear below 30 km/h; rules of the United States and of the European Union"
+  },
+  {
+   "title": "Norway new car sales hit 96% electric in 2025",
+   "publisher": "CNBC",
+   "url": "https://www.cnbc.com/2026/01/02/evs-norway-new-car-sales-hit-96percent-electric-in-2025-as-tesla-dominates.html",
+   "year": 2026,
+   "supports": "95.9 percent of the new cars of 2025, with data from OFV"
   }
  ]
 }

@@ -44,7 +44,7 @@
   "flow": { "text":"AWS Step Functions runs a workflow, one step after the other. It reads the message, applies the rules of the business and sends an answer.","ref":6 },
   "db": { "text":"Amazon DynamoDB is one of the data stores for the messages and measurements. The original drawing also has files in S3 and tools for charts.","ref":0 }
  },
- "doors": { "handler":"tech:containers","beat":"tech:serverless","db":"tech:distributed-database","queue":"diagram:cloud-events" },
+ "doors": { "car":"tech:electric-car","handler":"tech:containers","beat":"tech:serverless","db":"tech:distributed-database","queue":"diagram:cloud-events" },
  "how": [
   { "text":"The charge point opens a WebSocket through the load balancer to one container of the handler. The handler checks who it is and opens an MQTT connection to IoT Core in its name.","ref":0,"on":["cp","cp>lb","lb>handler","handler","broker"] },
   { "text":"A driver plugs in the cable and swipes a card. No power flows yet: the charge point sends a question over the open connection.","ref":0,"on":["card","card>cp","cp","car","cp>lb"] },
@@ -68,7 +68,7 @@
   { "text":"OCPP 1.6 from 2015 and OCPP 2.0.1 from 2020 are not compatible, and the old one is still widely used. The second one is also an international standard, IEC 63584. OCPP 2.1 from 2025 builds on it. A company with old and new charge points must speak more than one version.","ref":1 }
  ],
  "see": ["aws-vehicle","cloud-events","cloud-serverless","aws-jobs"],
- "tech": ["containers","serverless","distributed-database","tls"],
+ "tech": ["electric-car","containers","serverless","distributed-database","tls"],
  "refs": [
   { "title":"Electric Vehicle Charging OCPP Handler","publisher":"AWS","url":"https://docs.aws.amazon.com/reference-architecture-diagrams/latest/automotive/electric-vehicle-charging-ocpp-handler.html","licence":"CC BY-SA 4.0","read":"2026-12-24" },
   { "title":"Open Charge Point Protocol","publisher":"Open Charge Alliance","url":"https://openchargealliance.org/protocols/open-charge-point-protocol/","licence":null,"read":"2026-12-24" },
