@@ -44,6 +44,7 @@ export const PARTS = {
   imp: { 'Control panel': 'tech:indicator-lamps', 'Core memory': 'assembly:corememory', 'Processor drawer': 'assembly:minicomputer', 'Modem and host interfaces': 'tech:arpanet', 'Line and host cables': 'tech:leased-line', 'Tape reader': 'tech:punched-tape' },
   brickphone: { Microphone: 'tech:microphone', 'Keypad and display': 'tech:led-display', 'Logic board': 'tech:microprocessor', Antenna: 'tech:cellular-1g' }, camerachip: { ...all(['Image sensor', 'Sensor corner, enlarged'], 'tech:image-sensor') },
   airack: { 'Rack frame': 'assembly:rack', 'Management switches': 'assembly:switch', 'Processor boards': 'assembly:accelerator', 'Open compute tray': 'tech:gpu-server' },
+  battery: { 'Car sockets': 'tech:electric-car', 'Cell monitors': 'tech:thermistor' },
   geosat: { 'Solar wing': 'tech:solar-cell' },
   gpssat: { ...all(['L-band antenna', 'Transmitters'], 'tech:gps'), 'Atomic clocks': 'tech:atomic-clock', 'Solar wing': 'tech:solar-cell' },
   leosat: { 'Phased arrays': 'tech:starlink-leo', 'Gateway antenna': 'assembly:earthstation', 'Laser terminal': 'tech:laser-crosslink', 'Solar array': 'tech:solar-cell' },
