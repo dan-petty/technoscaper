@@ -21,7 +21,7 @@ test('a technology leads to a network that the globe has', () => { const nets = 
 test('the 2U server belongs to the 2U servers of the rack', () => { assert.equal(PARTS.rack['2U servers'], 'assembly:server'); assert.equal(json('data/ways.json').machines.server.inside[0][1], 'Server rack: 2U servers'); });
 test('a machine with a display leads to the technology of the display', () => {
   const display = new Set(readdirSync(at('data/tech')).filter(f => f.endsWith('.json')).flatMap(f => { const d = json(`data/tech/${f}`); return d.techs ?? d.items ?? []; }).filter(t => t.family === 'display').map(t => `tech:${t.id}`));
-  for (const id of ['arduino', 'brickphone', 'cdplayer', 'cesiumclock', 'chiller', 'cncmill', 'datacenter', 'datahall', 'eniac', 'enigma', 'generator', 'imp', 'mainframe', 'minicomputer', 'modem', 'nic', 'phone', 'printer3d', 'rack', 'robotarm', 'router', 'system360', 'terminal', 'towerpc', 'transformer']) assert.ok(Object.values(PARTS[id] ?? {}).some(d => display.has(d)), id);
+  for (const id of ['arduino', 'brickphone', 'cdplayer', 'cesiumclock', 'chiller', 'cncmill', 'datacenter', 'datahall', 'ecar', 'eniac', 'enigma', 'generator', 'imp', 'mainframe', 'minicomputer', 'modem', 'nic', 'phone', 'printer3d', 'rack', 'robotarm', 'router', 'system360', 'terminal', 'towerpc', 'transformer']) assert.ok(Object.values(PARTS[id] ?? {}).some(d => display.has(d)), id);
 });
 test('a part does not lead back to its own machine', () => { for (const [id, list] of Object.entries(PARTS)) for (const [k, door] of Object.entries(list)) assert.notEqual(door, `assembly:${id}`, k); });
 test('a box in a diagram leads to the technology that its text names, or to the machine that it shows', () => {
