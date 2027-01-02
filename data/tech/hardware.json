@@ -295,7 +295,8 @@
      "rack-server",
      "smartphone",
      "memory-cache",
-     "high-bandwidth-memory"
+     "high-bandwidth-memory",
+     "desktop-pc"
     ]
    },
    "places": [
@@ -979,7 +980,8 @@
     "usedBy": [
      "smartphone",
      "rack-server",
-     "zip-disk"
+     "zip-disk",
+     "desktop-pc"
     ]
    },
    "places": [],
@@ -1040,7 +1042,8 @@
      "nvme-ssd",
      "gpu-server",
      "smart-nic",
-     "rack-server"
+     "rack-server",
+     "desktop-pc"
     ]
    },
    "places": [],
@@ -3722,7 +3725,7 @@
    "to": null,
    "family": "flash",
    "medium": "none",
-   "what": "A plastic case with a memory chip that holds one program. You push it into a game console or a home computer, and it starts at once.",
+   "what": "A plastic case with a memory chip that holds one game. You push it into a game console, and the game starts at once.",
    "how": "The contacts of the case connect the chip directly to the processor. So the processor reads the program from the case and need not copy it first. Many cases also have a small battery, so that a saved game stays when the power is off.",
    "specs": {
     "bitrate": null,
@@ -3749,6 +3752,10 @@
     {
      "text": "A cartridge cost more to make than a floppy disk and held less. But it was fast, and it was hard to copy.",
      "ref": 132
+    },
+    {
+     "text": "Some home computers of the 1980s, such as the Commodore 64, had a slot for cartridges too, next to the cassette and the floppy disk.",
+     "ref": 132
     }
    ],
    "links": {
@@ -3767,7 +3774,7 @@
      "integrated-circuit"
     ],
     "usedBy": [
-     "home-computer"
+     "cartridge-console"
     ]
    },
    "places": [],
@@ -4408,7 +4415,9 @@
      "video-compression"
     ],
     "usedBy": [
-     "television"
+     "television",
+     "disc-console",
+     "desktop-pc"
     ]
    },
    "places": [
@@ -4625,7 +4634,8 @@
      "video-compression"
     ],
     "usedBy": [
-     "television"
+     "television",
+     "disc-console"
     ]
    },
    "places": [],
@@ -4916,7 +4926,8 @@
     "usedBy": [
      "workstation",
      "neural-network",
-     "blockchain"
+     "blockchain",
+     "desktop-pc"
     ]
    },
    "places": [],
@@ -4988,7 +4999,9 @@
     "later": [
      "smartphone"
     ],
-    "instead": [],
+    "instead": [
+     "desktop-pc"
+    ],
     "madeOf": [
      "liquid-crystal-display",
      "lithium-ion-battery",
@@ -4996,7 +5009,9 @@
      "bubble-memory",
      "electroluminescent-display",
      "fingerprint-reader",
-     "loudspeaker"
+     "loudspeaker",
+     "nvme-ssd",
+     "winchester-disk"
     ],
     "usedBy": []
    },
@@ -7385,6 +7400,291 @@
     244,
     249
    ]
+  },
+  {
+   "id": "cartridge-console",
+   "group": "computing",
+   "name": "Cartridge console",
+   "generation": 4,
+   "from": 1976,
+   "to": null,
+   "family": "computer",
+   "medium": "none",
+   "what": "A computer that only plays games, joined to the television. Each game comes in a plastic case with a memory chip. The NES of Nintendo and the Mega Drive of Sega work this way, and so does the Switch of today.",
+   "how": "Push the case in, and its chip joins the processor of the console. The processor reads the game straight from the case, so the game starts almost at once and the console needs little memory of its own. Another chip builds the picture out of small tiles. Later cases held more than the game: chips that switch between parts of a larger game, and a battery that keeps the saved one.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Work memory of the NES",
+      "value": 2,
+      "unit": "KB"
+     },
+     {
+      "name": "Sold: NES and its Japanese twin, the Famicom",
+      "value": 61.91,
+      "unit": "million"
+     },
+     {
+      "name": "Sold: Nintendo Switch, by September 2026",
+      "value": 157.2,
+      "unit": "million"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "The red light of the NES blinked when a chip in the console did not find its partner chip in the case. With the two chips, Nintendo kept out games that it had not approved. But dirty contacts confused them too: then the console started again once per second.",
+     "ref": 251
+    },
+    {
+     "text": "People blew into the case when a game did not start. That made things worse, because moisture dulls the metal contacts. The slot was the problem: it was built to look like the one of a video recorder, and each game that went in bent its pins a little.",
+     "ref": 250
+    },
+    {
+     "text": "After the crash of 1983, American shops were afraid to sell game consoles. So Nintendo called its own an “Entertainment System”, gave it the look of a video recorder, and sold it with a small robot.",
+     "ref": 250
+    },
+    {
+     "text": "From 1991, the Genesis of Sega looked for the word SEGA in each game and then showed a message that Sega had made or licensed it. Accolade took programs of Sega apart to learn this, and Sega went to court. In 1992, the judges called this study of the code fair use.",
+     "ref": 252
+    }
+   ],
+   "links": {
+    "earlier": [],
+    "later": [
+     "disc-console"
+    ],
+    "instead": [
+     "home-computer"
+    ],
+    "madeOf": [
+     "rom-cartridge",
+     "microprocessor",
+     "television"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Kyoto",
+     "lat": 35.01,
+     "lon": 135.77,
+     "why": "Nintendo of Kyoto began to sell the Family Computer, later the NES, in 1983",
+     "year": 1983
+    },
+    {
+     "name": "New York City",
+     "lat": 40.71,
+     "lon": -74.01,
+     "why": "Shops here were the first in the United States to sell the NES, in October 1985",
+     "year": 1985
+    }
+   ],
+   "look": "A flat gray box lies in front of a television. Its flap is open, and a game goes into the slot. A controller with two red buttons lies at the front, and three more games stand beside it.",
+   "refs": [
+    250,
+    251,
+    252,
+    253,
+    254
+   ]
+  },
+  {
+   "id": "disc-console",
+   "group": "computing",
+   "name": "Disc console",
+   "generation": 4,
+   "from": 1988,
+   "to": null,
+   "family": "computer",
+   "medium": "none",
+   "what": "A game console that reads its games from an optical disc. First these were CDs, then DVDs, and today they are Blu-ray discs. NEC was the first, in Japan in 1988. PlayStation and Xbox are the names that most people know.",
+   "how": "A laser reads the disc, and the console copies the next part of the game into its memory. This takes time, and the player waits. But a disc holds much more than a cartridge and costs less to make. Newer consoles first copy the game to a hard disk or to flash storage inside. Many games now come over the internet, without any disc.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "Memory of the first PlayStation",
+      "value": 2,
+      "unit": "MB"
+     },
+     {
+      "name": "PlayStation 2 consoles sold, more than",
+      "value": 160,
+      "unit": "million"
+     },
+     {
+      "name": "A disc of the PlayStation 5, up to",
+      "value": 100,
+      "unit": "GB"
+     },
+     {
+      "name": "Its flash storage reads, per second",
+      "value": 5.5,
+      "unit": "GB"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Nintendo asked Sony for a CD drive for its console. Then it made a deal with Philips and did not tell Sony. Sony was angry and built a console of its own: the PlayStation.",
+     "ref": 255
+    },
+    {
+     "text": "A long elevator ride in a game can have a reason: the console loads the next place. Mark Cerny, who led the design of the PlayStation 5, gave this example. With a hard disk, a big change of scene took about 20 seconds. So his console has fast flash storage.",
+     "ref": 258
+    },
+    {
+     "text": "In 2010, the Air Force of the United States joined about 1,700 PlayStation 3 consoles into a supercomputer. A console cost about 400 dollars, and other parts that could do the same cost about 10,000.",
+     "ref": 259
+    },
+    {
+     "text": "Sony sold the PlayStation 3 with a function to install Linux. In April 2010, an update removed it, and Sony named security as the reason. Owners had to go without the update or lose what they had paid for. Users sued, and in 2018 those who were part of the case got 10.07 dollars each.",
+     "ref": 260
+    },
+    {
+     "text": "When the PlayStation 2 came out in Japan, the best-selling disc for it was not a game, says a manager of Sony. It was a film on DVD: The Matrix. Other DVD players were still expensive.",
+     "ref": 256
+    }
+   ],
+   "links": {
+    "earlier": [
+     "cartridge-console"
+    ],
+    "later": [],
+    "instead": [
+     "desktop-pc"
+    ],
+    "madeOf": [
+     "optical-disc",
+     "dvd",
+     "blu-ray",
+     "nvme-ssd",
+     "microprocessor"
+    ],
+    "usedBy": []
+   },
+   "places": [
+    {
+     "name": "Tokyo",
+     "lat": 35.68,
+     "lon": 139.69,
+     "why": "Sony began to sell the first PlayStation in Japan in December 1994",
+     "year": 1994
+    },
+    {
+     "name": "Rome, New York",
+     "lat": 43.21,
+     "lon": -75.46,
+     "why": "The Air Force built a supercomputer from PlayStation 3 consoles here in 2010",
+     "year": 2010
+    }
+   ],
+   "look": "The first PlayStation with its lid open and a disc inside. At the front lies a controller with two grips. Behind it stands a tall console of today, with a disc halfway in its slot.",
+   "refs": [
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    253
+   ]
+  },
+  {
+   "id": "desktop-pc",
+   "group": "computing",
+   "name": "Desktop PC",
+   "generation": 5,
+   "from": 1995,
+   "to": null,
+   "family": "computer",
+   "medium": "none",
+   "what": "The computer on or under the desk, at home and at work. Its case has room for several kinds of storage and for cards, and the owner can change each part. This form goes back to a standard of 1995.",
+   "how": "Each kind of storage has its job. Floppy disks and optical discs carried programs from one computer to another. The hard disk inside keeps the system and the files on spinning plates. Today a flash drive does this work: it has no moving parts and is much faster. The main board joins all of them with the processor and the memory. The ATX standard fixes the sizes, so parts of different makers fit together.",
+   "specs": {
+    "bitrate": null,
+    "speedOfLight": null,
+    "hopKm": null,
+    "other": [
+     {
+      "name": "A floppy disk of 3.5 inches",
+      "value": "1.44",
+      "unit": "MB"
+     },
+     {
+      "name": "Hard disk of the IBM PC XT, 1983",
+      "value": 10,
+      "unit": "MB"
+     },
+     {
+      "name": "Main board of the ATX standard",
+      "value": "305 × 244",
+      "unit": "mm"
+     }
+    ]
+   },
+   "quirks": [
+    {
+     "text": "Why does the hard disk of a Windows PC have the name C:? The letters A: and B: belonged to two floppy drives. New PCs have no floppy drives, but the hard disk never moved up to A:.",
+     "ref": 265
+    },
+    {
+     "text": "Early PCs lay flat under their screens. In the 1990s, the screens got larger every year and needed the space on the desk. So the case stood up, became a tower and moved to the floor.",
+     "ref": 264
+    },
+    {
+     "text": "In the summer of 2008, companies shipped more laptops than desktop computers for the first time: 38.6 million against 38.5 million.",
+     "ref": 264
+    },
+    {
+     "text": "A PC that is off still uses a little electricity. With the ATX standard, the button at the front only asks the main board to start. So a small part of the board must always be awake.",
+     "ref": 263
+    },
+    {
+     "text": "In 2004, Intel announced a new standard, BTX, to replace ATX. Some makers used it, but two years later Intel gave up. So PCs of today are still built by the rules of 1995.",
+     "ref": 263
+    }
+   ],
+   "links": {
+    "earlier": [
+     "ibm-pc"
+    ],
+    "later": [],
+    "instead": [
+     "laptop",
+     "disc-console"
+    ],
+    "madeOf": [
+     "floppy-disk",
+     "winchester-disk",
+     "optical-disc",
+     "nvme-ssd",
+     "microprocessor",
+     "dram",
+     "graphics-card",
+     "pci-express",
+     "usb",
+     "dvd"
+    ],
+    "usedBy": []
+   },
+   "places": [],
+   "look": "A tower with four drives that come out at the front. From top to bottom: an optical disc on its tray, a floppy disk, an open hard disk, and a flash drive with no moving part. A screen, a keyboard and a mouse stand beside it.",
+   "refs": [
+    263,
+    264,
+    265,
+    266,
+    267
+   ]
   }
  ],
  "external": [
@@ -9206,6 +9506,132 @@
    "url": "https://www.cnbc.com/2026/01/02/evs-norway-new-car-sales-hit-96percent-electric-in-2025-as-tesla-dominates.html",
    "year": 2026,
    "supports": "95.9 percent of the new cars of 2025, with data from OFV"
+  },
+  {
+   "title": "Nintendo Entertainment System",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Nintendo_Entertainment_System",
+   "year": null,
+   "supports": "Japan July 15, 1983, New York October 18, 1985; 2 KB of work RAM; slot like a video recorder that bends the pins; blowing speeds up the tarnish; wary shops after the crash, the name and the robot R.O.B.; mapper chips and battery in the case"
+  },
+  {
+   "title": "CIC (Nintendo)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/CIC_(Nintendo)",
+   "year": null,
+   "supports": "Lock in the console and key in the game; without the key the console resets again and again"
+  },
+  {
+   "title": "Sega Genesis",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sega_Genesis",
+   "year": null,
+   "supports": "Mega Drive in Japan on October 29, 1988; the check for the word SEGA from 1991; Sega v. Accolade: fair use, October 20, 1992"
+  },
+  {
+   "title": "Video game console",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Video_game_console",
+   "year": null,
+   "supports": "First console with cartridges, the Fairchild Channel F of 1976; cartridges still in the Switch; storage of newer consoles"
+  },
+  {
+   "title": "Dedicated Video Game Sales Units",
+   "publisher": "Nintendo",
+   "url": "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html",
+   "year": 2026,
+   "supports": "61.91 million Family Computer and NES, and 157.20 million Nintendo Switch, as of September 30, 2026"
+  },
+  {
+   "title": "PlayStation (console)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/PlayStation_(console)",
+   "year": null,
+   "supports": "The plan with Nintendo and its end; Japan on December 3, 1994; 2 MB of RAM; discs cheaper and faster to make than cartridges"
+  },
+  {
+   "title": "PlayStation 2",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/PlayStation_2",
+   "year": null,
+   "supports": "Built-in DVD player; according to Yoshida, the best seller at the launch in Japan was a DVD of The Matrix"
+  },
+  {
+   "title": "TurboGrafx-16",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/TurboGrafx-16",
+   "year": null,
+   "supports": "PC Engine of NEC: first console with CD-ROM, as an add-on, in Japan on December 4, 1988"
+  },
+  {
+   "title": "PlayStation 5: Mark Cerny’s deep dive into SSD memory",
+   "publisher": "GamesBeat",
+   "url": "https://gamesbeat.com/playstation-5-mark-cernys-deep-dive-into-ssd-memory/",
+   "year": 2020,
+   "supports": "About 20 seconds for big transitions with a hard disk; the elevator ride that hides the loading; flash with 5.5 GB/s"
+  },
+  {
+   "title": "US Air Force connects 1,760 PlayStation 3's to build supercomputer",
+   "publisher": "Phys.org",
+   "url": "https://phys.org/news/2010-12-air-playstation-3s-supercomputer.html",
+   "year": 2010,
+   "supports": "The Condor Cluster in Rome, New York; 400 dollars for a console against 10,000 for comparable technology. The news of the Air Force itself gives 1,716 consoles"
+  },
+  {
+   "title": "OtherOS",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/OtherOS",
+   "year": null,
+   "supports": "Linux on the PlayStation 3, removed by update 3.21 on April 1, 2010 for security concerns; the lawsuit and the payments of 10.07 dollars in November 2018"
+  },
+  {
+   "title": "Unveiling New Details of PlayStation 5: Hardware Technical Specs",
+   "publisher": "PlayStation Blog",
+   "url": "https://blog.playstation.com/2020/03/18/unveiling-new-details-of-playstation-5-hardware-technical-specs/",
+   "year": 2020,
+   "supports": "Ultra HD Blu-ray, up to 100 GB a disc; flash storage with 5.5 GB/s; a slot for an NVMe drive"
+  },
+  {
+   "title": "Business Data & Sales",
+   "publisher": "Sony Interactive Entertainment",
+   "url": "https://sonyinteractive.com/en/our-company/business-data-sales/",
+   "year": 2026,
+   "supports": "PlayStation 2: more than 160 million; PlayStation: more than 102.4 million; PlayStation 5: more than 100 million as of November 10, 2026"
+  },
+  {
+   "title": "ATX",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/ATX",
+   "year": null,
+   "supports": "Published by Intel in July 1995; 305 by 244 mm; soft power and the standby supply; BTX of 2004, given up in 2006; still the standard in 2026"
+  },
+  {
+   "title": "Desktop computer",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Desktop_computer",
+   "year": null,
+   "supports": "Flat cases under the screen, towers from the 1990s, more room for cards and larger monitors; third quarter of 2008: 38.6 million notebooks against 38.5 million desktops"
+  },
+  {
+   "title": "Drive letter assignment",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Drive_letter_assignment",
+   "year": null,
+   "supports": "A: and B: for the floppy drives, C: for the first hard disk, under MS-DOS"
+  },
+  {
+   "title": "IBM Personal Computer XT",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/IBM_Personal_Computer_XT",
+   "year": null,
+   "supports": "March 8, 1983; most versions with a hard disk of 10 MB"
+  },
+  {
+   "title": "M.2",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/M.2",
+   "year": null,
+   "supports": "Flash drives as small cards on the main board, since 2013"
   }
  ]
 }
