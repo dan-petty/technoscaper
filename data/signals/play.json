@@ -1,0 +1,854 @@
+{
+ "id": "play",
+ "title": "How we play: from Pong to GTA VI",
+ "asOf": "2027-01-02",
+ "what": "Pong had no software at all: the game was the machine, and it stood in a bar. GTA VI is sold in a box with no game inside. In between, play moved from the bar to the sofa, into the pocket, into the network and into the phone.",
+ "quote": {
+  "text": "It was a way you could play games, you were sitting shoulder to shoulder, you could talk, you could laugh, you could challenge each other",
+  "by": "Nolan Bushnell of Atari, about Pong",
+  "ref": 0
+ },
+ "levels": [
+  {
+   "id": "things",
+   "name": "Level 1: the game is a thing",
+   "from": 0
+  },
+  {
+   "id": "friends",
+   "name": "Level 2: the game finds friends",
+   "from": 4
+  },
+  {
+   "id": "places",
+   "name": "Level 3: the game is everywhere",
+   "from": 8
+  }
+ ],
+ "items": [
+  {
+   "id": "bar",
+   "name": "The bar",
+   "when": "1972",
+   "since": 1972,
+   "full": "A quarter in the bar",
+   "texts": [
+    {
+     "text": "In August 1972, Atari put its first Pong machine into a bar in California. One game cost a quarter of a dollar, and you needed a second person to play.",
+     "ref": 0
+    },
+    {
+     "text": "It had no software. Each part of the game, such as the ball or the score, had its own circuit.",
+     "ref": 2
+    },
+    {
+     "text": "Soon the machine stopped. The coin box was jammed full of quarters.",
+     "ref": 1
+    }
+   ],
+   "where": "In a bar",
+   "who": "The person beside you",
+   "pay": "A quarter for each game",
+   "kept": "In the circuits of the machine",
+   "short": [
+    "each game",
+    "circuits"
+   ],
+   "doors": [
+    [
+     "links:games-pong",
+     "Pong, and what came of it"
+    ],
+    [
+     "tech:cathode-ray-tube",
+     "Cathode-ray tube"
+    ]
+   ]
+  },
+  {
+   "id": "sofa",
+   "name": "The sofa",
+   "when": "1972",
+   "since": 1972,
+   "full": "Three dots on the family television",
+   "texts": [
+    {
+     "text": "The Magnavox Odyssey of September 1972 was the first game console that people could buy for their home. It showed three square dots and one line, without sound and without a score.",
+     "ref": 3
+    },
+    {
+     "text": "The rest came in the box: plastic sheets that stick to the screen as the playing field, dice, score sheets and play money.",
+     "ref": 3
+    },
+    {
+     "text": "You changed the game with a card. But no game was on the card: it only changed the connections inside the console.",
+     "ref": 3
+    }
+   ],
+   "where": "At the television",
+   "who": "Two players on the sofa",
+   "pay": "Once: $99.95",
+   "kept": "In the console, the sheets and the rules",
+   "short": [
+    "once",
+    "circuits"
+   ],
+   "doors": [
+    [
+     "tech:cathode-ray-tube",
+     "Cathode-ray tube"
+    ]
+   ]
+  },
+  {
+   "id": "typed",
+   "name": "Typed in",
+   "when": "1980s",
+   "since": 1982,
+   "full": "A game printed on paper",
+   "texts": [
+    {
+     "text": "Magazines for home computers printed whole programs, line by line. You typed one in, for up to several hours, and saved it on a cassette.",
+     "ref": 4
+    },
+    {
+     "text": "One mistake could crash the computer. So most magazines had a program that checked what you typed.",
+     "ref": 4
+    },
+    {
+     "text": "Readers who knew the language could also change the game.",
+     "ref": 4
+    }
+   ],
+   "where": "At a home computer",
+   "who": "Often alone",
+   "pay": "The price of a magazine",
+   "kept": "On paper, then on a cassette",
+   "short": [
+    "a magazine",
+    "paper"
+   ],
+   "doors": [
+    [
+     "tech:home-computer",
+     "Home computer"
+    ],
+    [
+     "tech:cassette-tape",
+     "Cassette tape"
+    ]
+   ]
+  },
+  {
+   "id": "cartridge",
+   "name": "Cartridges",
+   "when": "1985",
+   "since": 1985,
+   "full": "A game that you can hold",
+   "texts": [
+    {
+     "text": "Super Mario Bros. of 1985 is 40 kilobytes: 32 for the program and 8 for the pictures, on two chips in a cartridge.",
+     "ref": 5
+    },
+    {
+     "text": "A cartridge can go from hand to hand. Video shops rented them out for a few days, and Nintendo earned nothing from that.",
+     "ref": 6
+    },
+    {
+     "text": "Nintendo went to court against the rental chain Blockbuster. A court only banned the copies of the instruction booklets, so other shops also went on with the rental.",
+     "ref": 6
+    }
+   ],
+   "where": "At the television",
+   "who": "Friends on the floor",
+   "pay": "For each cartridge",
+   "kept": "On chips in the cartridge",
+   "short": [
+    "each game",
+    "cartridge"
+   ],
+   "doors": [
+    [
+     "tech:cartridge-console",
+     "Cartridge console"
+    ],
+    [
+     "tech:rom-cartridge",
+     "Game cartridge"
+    ]
+   ]
+  },
+  {
+   "id": "pocket",
+   "name": "In the pocket",
+   "when": "1989",
+   "since": 1989,
+   "full": "Two players and one cable",
+   "texts": [
+    {
+     "text": "The Game Boy of 1989 ran for up to 30 hours on four small batteries. In North America and Europe, Tetris was in the box.",
+     "ref": 7
+    },
+    {
+     "text": "Pokémon made the cable a part of the game. Red and Blue each lack some of the 151 creatures, so you must trade with another player to get them all.",
+     "ref": 8
+    },
+    {
+     "text": "Number 151 began as a prank. The test tools came out of the finished game, 300 bytes were free, and a programmer put in Mew.",
+     "ref": 9
+    }
+   ],
+   "where": "Anywhere",
+   "who": "A friend at the other end of the cable",
+   "pay": "For each cartridge",
+   "kept": "On a chip of one megabyte (Pokémon Red)",
+   "short": [
+    "each game",
+    "cartridge"
+   ],
+   "doors": [
+    [
+     "tech:rom-cartridge",
+     "Game cartridge"
+    ],
+    [
+     "links:games-sold",
+     "The best-sold games"
+    ]
+   ]
+  },
+  {
+   "id": "network",
+   "name": "The network",
+   "when": "1993",
+   "since": 1993,
+   "full": "Your friends in the same corridor",
+   "texts": [
+    {
+     "text": "Two to four players, each at a computer, meet in the same corridors of Doom. One of its makers called this mode deathmatch.",
+     "ref": 10
+    },
+    {
+     "text": "The first of its three episodes was free, and players passed it on. Within hours of the release, universities began to ban the network game, because it flooded their networks.",
+     "ref": 10
+    },
+    {
+     "text": "People still carry their own computers to a LAN party. The record is 22,810 visitors, at DreamHack in Jönköping, Sweden.",
+     "ref": 12
+    }
+   ],
+   "where": "At a desk",
+   "who": "Up to four on one network",
+   "pay": "The first part is free, then you buy the rest",
+   "kept": "On floppy disks and in the network",
+   "short": [
+    "part free",
+    "disks"
+   ],
+   "doors": [
+    [
+     "links:games-doom",
+     "Doom, and what came of it"
+    ],
+    [
+     "tech:desktop-pc",
+     "Desktop PC"
+    ],
+    [
+     "tech:ethernet",
+     "Coax Ethernet"
+    ]
+   ]
+  },
+  {
+   "id": "disc",
+   "name": "Discs",
+   "when": "1997",
+   "since": 1997,
+   "full": "Films, and a whole city",
+   "texts": [
+    {
+     "text": "Final Fantasy VII came on three CDs. Most of the space went to its films, which run for about 40 minutes.",
+     "ref": 14
+    },
+    {
+     "text": "In 2001, Grand Theft Auto III showed a whole city in 3D. You could follow the story, or just drive around.",
+     "ref": 15
+    },
+    {
+     "text": "A disc cannot keep your place in the game. A small memory card does, an idea that became popular with the PlayStation.",
+     "ref": 16
+    }
+   ],
+   "where": "On the sofa",
+   "who": "One plays, others can watch",
+   "pay": "For each game",
+   "kept": "On discs, and your place on a small card",
+   "short": [
+    "each game",
+    "3 CDs"
+   ],
+   "doors": [
+    [
+     "tech:disc-console",
+     "Disc console"
+    ],
+    [
+     "tech:optical-disc",
+     "Compact disc (CD)"
+    ]
+   ]
+  },
+  {
+   "id": "online",
+   "name": "Online",
+   "when": "2002",
+   "since": 2002,
+   "full": "Alone at home, and together",
+   "texts": [
+    {
+     "text": "Xbox Live started on November 15, 2002. You had one name and one list of friends in all games, and you talked with a headset.",
+     "ref": 17
+    },
+    {
+     "text": "It worked only with broadband. Critics mocked that, because few homes had it at that time.",
+     "ref": 17
+    },
+    {
+     "text": "Five years later, it had more than 8 million subscribers.",
+     "ref": 17
+    }
+   ],
+   "where": "At home",
+   "who": "Friends and strangers, by voice",
+   "pay": "For each game, and a subscription",
+   "kept": "On a disc, and on servers",
+   "short": [
+    "subscription",
+    "disc"
+   ],
+   "doors": [
+    [
+     "tech:disc-console",
+     "Disc console"
+    ],
+    [
+     "tech:dsl",
+     "DSL"
+    ],
+    [
+     "links:games-wow",
+     "World of Warcraft"
+    ]
+   ]
+  },
+  {
+   "id": "body",
+   "name": "With the body",
+   "when": "2006",
+   "since": 2006,
+   "full": "Grandparents win, too",
+   "texts": [
+    {
+     "text": "With the Wii of 2006, you swing your arm, and the bowler on the screen does the same. In most regions, Wii Sports came with the console.",
+     "ref": 18
+    },
+    {
+     "text": "A year later, each retirement community of one chain in the US had at least one Wii. Bowling was the favorite.",
+     "ref": 19
+    },
+    {
+     "text": "Players said that the controller slipped out of their hands and broke things. Nintendo sent out stronger wrist straps for free.",
+     "ref": 18
+    }
+   ],
+   "where": "In the living room, standing up",
+   "who": "The whole family",
+   "pay": "Once, with the console",
+   "kept": "On a disc",
+   "short": [
+    "once",
+    "disc"
+   ],
+   "doors": [
+    [
+     "tech:motion-sensor",
+     "Motion sensor"
+    ],
+    [
+     "links:senses-push",
+     "How a phone feels a push"
+    ]
+   ]
+  },
+  {
+   "id": "phone",
+   "name": "On the phone",
+   "when": "2008",
+   "since": 2008,
+   "full": "Free, and it asks for money",
+   "texts": [
+    {
+     "text": "Apple opened the App Store in July 2008. In three days, people downloaded 10 million apps. Of the 800 apps, more than 200 were free.",
+     "ref": 20
+    },
+    {
+     "text": "A game that costs nothing sells small things instead: another look, faster progress, or an advantage over others.",
+     "ref": 21
+    },
+    {
+     "text": "In 2023, a US agency, the FTC, fined Epic Games 245 million dollars. It said that the maker of Fortnite used design tricks to lead players into purchases.",
+     "ref": 22
+    },
+    {
+     "text": "In 2016, Pokémon Go sent players out into the street. People downloaded it 130 million times in about a month.",
+     "ref": 23
+    }
+   ],
+   "where": "Anywhere, for two minutes",
+   "who": "Alone in a crowd",
+   "pay": "Nothing at first, then in small steps",
+   "kept": "A download",
+   "short": [
+    "small steps",
+    "download"
+   ],
+   "doors": [
+    [
+     "tech:smartphone",
+     "Multi-touch smartphone"
+    ],
+    [
+     "tech:touchscreen",
+     "Touchscreen"
+    ],
+    [
+     "links:privacy",
+     "Who follows you"
+    ]
+   ]
+  },
+  {
+   "id": "stage",
+   "name": "On a stage",
+   "when": "2014",
+   "since": 2014,
+   "full": "Ten play, and millions watch",
+   "texts": [
+    {
+     "text": "In 2014, 27 million people watched the finals of League of Legends over the internet. In the stadium, 40,000 cheered, says the maker.",
+     "ref": 24
+    },
+    {
+     "text": "Twitch began in 2011 as the games part of another site. By 2015, more than 100 million people a month watched others play there.",
+     "ref": 25
+    }
+   ],
+   "where": "In a stadium, or at any screen",
+   "who": "Two teams, and millions who watch",
+   "pay": "Nothing to watch, or a subscription without ads",
+   "kept": "A live stream",
+   "short": [
+    "to watch: free",
+    "stream"
+   ],
+   "doors": [
+    [
+     "tech:video-streaming",
+     "Video streaming"
+    ],
+    [
+     "tech:cdn",
+     "Content delivery network (CDN)"
+    ]
+   ]
+  },
+  {
+   "id": "city",
+   "name": "An open city",
+   "when": "2026",
+   "since": 2026,
+   "full": "A box without a game in it",
+   "texts": [
+    {
+     "text": "Grand Theft Auto VI came out on November 19, 2026. You follow two people through a story of crime, or go your own way in a state that is modeled on Florida.",
+     "ref": 26
+    },
+    {
+     "text": "The box in the shop holds no disc, only a code for a download.",
+     "ref": 28
+    },
+    {
+     "text": "The console needs up to 212 gigabytes of free space for it.",
+     "ref": 29
+    },
+    {
+     "text": "The maker counts sales of 3.79 billion dollars on the first day. That is its own estimate.",
+     "ref": 27
+    }
+   ],
+   "where": "At the television",
+   "who": "Alone, at the start",
+   "pay": "$79.99, and more for the large edition",
+   "kept": "A download of up to 212 GB",
+   "short": [
+    "each game",
+    "download"
+   ],
+   "doors": [
+    [
+     "tech:disc-console",
+     "Disc console"
+    ],
+    [
+     "tech:nvme-ssd",
+     "NVMe flash drive"
+    ],
+    [
+     "links:play-size",
+     "How big is a game?"
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "name": "Who owns the game?",
+   "texts": [
+    {
+     "text": "Ubisoft switched off the servers of its racing game The Crew. After that, nobody who had bought it could play it.",
+     "ref": 30
+    },
+    {
+     "text": "More than 1.29 million citizens of the European Union signed for a law against this. In June 2026, the European Commission said no: such a duty would go too far, because of the rights and the costs of the publishers.",
+     "ref": 30
+    },
+    {
+     "text": "A French consumer group is suing Ubisoft. It says that the company misled the buyers.",
+     "ref": 30
+    }
+   ],
+   "doors": [
+    [
+     "links:play-cartridge",
+     "Compare: a game that you can hold"
+    ]
+   ]
+  },
+  {
+   "name": "A game in a data center",
+   "texts": [
+    {
+     "text": "With Google Stadia, the game ran in a data center, and only the picture came to you. Too few players came, so it ended on January 18, 2023. Google paid back the games and the hardware.",
+     "ref": 31
+    }
+   ],
+   "doors": [
+    [
+     "tech:video-streaming",
+     "Video streaming"
+    ],
+    [
+     "tech:cdn",
+     "Content delivery network (CDN)"
+    ]
+   ]
+  },
+  {
+   "name": "The pocket and the television become one",
+   "texts": [
+    {
+     "text": "A Nintendo Switch stands at the television, or you take it with you.",
+     "ref": 32
+    },
+    {
+     "text": "Nintendo had sold 157.20 million of them by September 30, 2026.",
+     "ref": 33
+    }
+   ],
+   "doors": [
+    [
+     "tech:rom-cartridge",
+     "Game cartridge"
+    ]
+   ]
+  }
+ ],
+ "size": {
+  "title": "How big is a game?",
+  "what": "Each cube is as large as the data of its game. An edge that is twice as long means eight times as much data.",
+  "small": "The first four are too small to see well. So they also stand in front, with edges that are 20 times longer.",
+  "warn": "The numbers do not measure quite the same thing: chips in a cartridge, a packed file, the sum of three discs, a game on the drive, and the free space that a maker asks for.",
+  "items": [
+   {
+    "id": "pong",
+    "name": "Pong",
+    "year": 1972,
+    "bytes": 0,
+    "say": "no data",
+    "what": "There is no program and no data: the circuits are the game.",
+    "ref": 2
+   },
+   {
+    "id": "mario",
+    "name": "Super Mario Bros.",
+    "year": 1985,
+    "bytes": 40960,
+    "say": "40 KB",
+    "what": "Two chips in a cartridge: 32,768 bytes of program and 8,192 bytes of pictures.",
+    "ref": 5
+   },
+   {
+    "id": "pokemon",
+    "name": "Pokémon Red",
+    "year": 1998,
+    "bytes": 1048576,
+    "say": "1 MB",
+    "what": "One chip in a cartridge, in the version for America and Europe. Of its bytes, 45 percent hold nothing at all.",
+    "ref": 9
+   },
+   {
+    "id": "doom",
+    "name": "Doom",
+    "year": 1993,
+    "bytes": 2411725,
+    "say": "2.3 MB",
+    "what": "The free first part in its last version, packed for the download.",
+    "ref": 11
+   },
+   {
+    "id": "fantasy",
+    "name": "Final Fantasy VII",
+    "year": 1997,
+    "bytes": 1317000000,
+    "say": "1.3 GB",
+    "what": "Three CDs of around 450 MB each. They add up to 1,317 MB.",
+    "ref": 13
+   },
+   {
+    "id": "five",
+    "name": "GTA V",
+    "year": 2013,
+    "bytes": 86837000000,
+    "say": "87 GB",
+    "what": "The version for the PlayStation 5 of March 2022. The disc of 2013 for the PlayStation 3 put 8 GB on the drive.",
+    "ref": 29
+   },
+   {
+    "id": "six",
+    "name": "GTA VI",
+    "year": 2026,
+    "bytes": 212000000000,
+    "say": "212 GB",
+    "what": "The maker asks for up to 212 GB of free space.",
+    "ref": 29
+   }
+  ]
+ },
+ "refs": [
+  {
+   "title": "Pong",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pong",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "The Lies that Powered the Invention of Pong",
+   "publisher": "IEEE Spectrum",
+   "url": "https://spectrum.ieee.org/pong",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Pong debuted on this day in 1972: Atari's pioneering CPU-less video arcade game",
+   "publisher": "Tom's Hardware",
+   "url": "https://www.tomshardware.com/video-games/retro-gaming/pong-debuted-on-this-day-in-1972-ataris-pioneering-cpu-less-video-arcade-games-creation-was-the-result-of-an-engineer-training-exercise",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Magnavox Odyssey",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Magnavox_Odyssey",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Type-in program",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Type-in_program",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Let's reverse Super Mario Bros (NES)",
+   "publisher": "RetroReversing",
+   "url": "https://www.retroreversing.com/super-mario-bros",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Nintendo Entertainment System",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Nintendo_Entertainment_System",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Game Boy",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Game_Boy",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Pokémon Red, Blue, and Yellow",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red,_Blue,_and_Yellow",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "How Big Is Pokémon Red? Every Byte in One Picture",
+   "publisher": "Game Shop Enter",
+   "url": "https://gameshopenter.com/en/inside-pokemon-red",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Doom (1993 video game)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Doom_(1993_video_game)",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Index of /pub/idgames/idstuff/doom",
+   "publisher": "gamers.org",
+   "url": "https://www.gamers.org/pub/idgames/idstuff/doom/",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "LAN party",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/LAN_party",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "The File Size Of Every Core Final Fantasy Game",
+   "publisher": "TheGamer",
+   "url": "https://www.thegamer.com/final-fantasy-file-size-core-game/",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Why FF7 Remake Released On Fewer Discs Than The Original",
+   "publisher": "Screen Rant",
+   "url": "https://screenrant.com/final-fantasy-7-remake-original-ff7-disc-size/",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Grand Theft Auto III",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_III",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Video game console",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Video_game_console",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Xbox network",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Xbox_network",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Wii",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Wii",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "To Nintendo's surprise, Wii is hot with seniors",
+   "publisher": "The Christian Science Monitor",
+   "url": "https://www.csmonitor.com/2007/1127/p01s05-ussc.html",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "iPhone App Store Downloads Top 10 Million in First Weekend",
+   "publisher": "Apple",
+   "url": "https://www.apple.com/newsroom/2008/07/14iPhone-App-Store-Downloads-Top-10-Million-in-First-Weekend/",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Free-to-play",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Free-to-play",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Dark pattern",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dark_pattern",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Pokémon Go catches five new world records",
+   "publisher": "Guinness World Records",
+   "url": "https://www.guinnessworldrecords.com/news/2016/8/pokemon-go-catches-five-world-records-439327",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "27m viewers watched the 2014 League of Legends final",
+   "publisher": "MCV/DEVELOP",
+   "url": "https://mcvuk.com/esports/27m-viewers-watched-the-2014-league-of-legends-final/",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Twitch (service)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Twitch_(service)",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Grand Theft Auto VI",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "‘Grand Theft Auto VI’ sets record with $3.79B in first-day retail sales, Rockstar Games reports",
+   "publisher": "Associated Press",
+   "url": "https://ca.finance.yahoo.com/news/sales-grand-theft-auto-vi-160451917.html",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Does GTA 6 Come With a Disc? What the Physical Copy Includes",
+   "publisher": "Technobezz",
+   "url": "https://www.technobezz.com/does-gta-6-come-with-a-disc",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "GTA 6 Install Size: GTA 1–6 & GTA 5 PS3, PS4, PS5",
+   "publisher": "TechTrendInsight",
+   "url": "https://www.techtrendinsight.com/2026/11/gta-install-size-comparison-gta-1-to-6-ps3-ps4-ps5.html",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "European Commission rejects petition to stop publishers killing video games",
+   "publisher": "Geek Native",
+   "url": "https://www.geeknative.com/238148/european-commission-rejects-petition-to-stop-publishers-killing-video-games/",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "A message about Stadia and our long term streaming strategy",
+   "publisher": "Google",
+   "url": "https://blog.google/products/stadia/message-on-stadia-streaming-strategy/",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Handheld game console",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Handheld_game_console",
+   "read": "2027-01-02"
+  },
+  {
+   "title": "Dedicated Video Game Sales Units",
+   "publisher": "Nintendo",
+   "url": "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html",
+   "read": "2027-01-02"
+  }
+ ]
+}
