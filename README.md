@@ -82,6 +82,7 @@ Technoscaper is a 3D world of technology that you can explore in a browser. It s
 
 **Technology and people**
 
+- How we play, from Pong to GTA VI: twelve rooms from a bar in 1972 to an open city in 2026, and seven games as cubes at one scale.
 - Games and 3D graphics: 23 stories from 1958 to today, the same teapot in six steps from lines to ray tracing, and the best-sold games.
 - Medicine and science tools: 28 stories, from the first X-ray to a drug for one baby, how CRISPR cuts DNA in six steps, and the cost of reading a genome next to Moore's law.
 - Transport, cities and factories: 31 stories, from the loom of Jacquard to the rocket that lands, a street cut open to show nine things that lie under it, and six container ships at one scale.

@@ -36,6 +36,7 @@ export function ways() {
   for (const [k, list] of [['web', json('web').formats.items], ['web-sharing', json('web').sharing.items]]) for (const x of list) if (x.tech) put(`tech:${x.tech}`, 'signals', `links:${k}-${x.id}`, `${x.name}: the web and its files`);
   put('tech:web-browser', 'signals', 'links:web-wars', 'The browser wars');
   for (const x of json('games').items) if (x.tech) put(`tech:${x.tech}`, 'signals', `links:games-${x.id}`, `${x.name}: games and 3D graphics`);
+  for (const x of json('signals/play').items) for (const [to] of x.doors) if (to.startsWith('tech:')) put(to, 'signals', `links:play-${x.id}`, `${x.full}: how we play`);
   for (const x of json('signals/towers').items) if (x.door) put(x.door, 'signals', `links:towers-${x.view ? `${x.view}-` : ''}${x.id}`, `${x.name}: ${x.view === 'waves' ? 'antenna and wave' : 'antennas to scale'}`);
   for (const x of json('signals/leaving').items) for (const to of new Set([x.door, ...(x.door === 'assembly:voyager' ? ['tech:voyager'] : [])])) put(to, 'signals', `links:leaving-${x.id}`, `${x.name}: leaving the solar system`);
   for (const x of json('science').items) if (x.tech) put(`tech:${x.tech}`, 'signals', `links:science-${x.id}`, `${x.name}: medicine and science tools`);
