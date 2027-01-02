@@ -74,7 +74,7 @@ export default {
       else if (g.tone < .36) c = mix(c, uInk, .85 * rule(g, axis, 2.6, mix(1.2, .45, g.tone / .36)));
     }
     if (g.kind == GROUND) c = mix(c, uInk, max(.26 * rule(g, vec3(0., 1., 0.), 8., .5), .5 * rule(g, vec3(0., 1., 0.), 32., .5)));
-    if (g.kind == WATER) c = mix(vec3(.885, .9, .915) * mix(.93, 1., g.sun), uInk, .17 * rule(g, g.n.y > .9995 ? vec3(0., 0., 1.) : vec3(0., 1., 0.), 5., .45));
+    if (g.kind == WATER) c = g.accent > 0 ? tint(spot(g.accent, c), face) : mix(vec3(.885, .9, .915) * mix(.93, 1., g.sun), uInk, .17 * rule(g, g.n.y > .9995 ? vec3(0., 0., 1.) : vec3(0., 1., 0.), 5., .45));
     if (g.kind == GLASS) c = mix(vec3(.95, .965, .98), uInk, .3 * rule(g, vec3(.5, 1., -.5), 9., .5));
     c = mix(c, uInk, grain(px, .62 * dark * dark + .14 * dark + .1 * smoothstep(.45, -.55, key) * float(g.kind == SOLID || g.kind == GROUND)));
     if (g.kind == CUT) { c = deep(px) ? mix(uInk, uPaper, .5 * rule(g, vec3(0., 1., 0.), 9., .5)) : uInk; if (h.x + h.y > 0.) { pen = uPaper; line = .75; } }

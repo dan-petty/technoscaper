@@ -8,7 +8,7 @@ const all = (names, door) => Object.fromEntries(names.map(n => [n, door]));
 
 /** The technology page of each machine. */
 export const ABOUT = {
-  raspberrypi: 'raspberry-pi', printer3d: '3d-printing', arduino: 'arduino', cncmill: 'cnc-machine', humanoid: 'humanoid-robot', ecar: 'electric-car', elevator: 'elevator',
+  raspberrypi: 'raspberry-pi', printer3d: '3d-printing', arduino: 'arduino', cncmill: 'cnc-machine', humanoid: 'humanoid-robot', ecar: 'electric-car', elevator: 'elevator', refrigerator: 'refrigerator',
   opticaltower: 'optical-telegraph', radiotower: 'microwave-relay', telstar: 'telstar', voyager: 'voyager',
   cesiumclock: 'atomic-clock', ethertap: 'ethernet', cdplayer: 'optical-disc',
   delayline: 'delay-line-memory', drummemory: 'drum-memory', imp: 'arpanet',
@@ -25,7 +25,7 @@ export const APART = { 'optical-telegraph': 'opticaltower', 'microwave-relay': '
   'reusable-rocket': 'booster', 'nuclear-power': 'reactor', transformer: 'transformer', 'network-switch': 'switch', 'industrial-robot': 'robotarm', 'euv-lithography': 'scanner', 'quantum-computer': 'cryostat', 'lithium-ion-battery': 'battery', 'gpu-server': 'accelerator', 'high-bandwidth-memory': 'accelerator', dram: 'memory', 'smart-nic': 'nic',
   'electric-telegraph': 'telegraph', 'morse-code': 'telegraph-morse-key', 'copper-telephone-line': 'wallphone', 'manual-switchboard': 'switchboard', 'step-by-step-exchange': 'stepswitch', 'spark-gap-telegraphy': 'sparkgap', teleprinter: 'teleprinter', 'relay-computer': 'relay', transistor: 'transistor', 'magnetic-tape-reel': 'tapedrive',
   'ramac-disk': 'ramac', laser: 'rubylaser', minicomputer: 'minicomputer', 'transistor-mainframe': 'system360', supercomputer: 'cray', 'mainframe-today': 'mainframe',
-  'raspberry-pi': 'raspberrypi', '3d-printing': 'printer3d', arduino: 'arduino', 'cnc-machine': 'cncmill', 'humanoid-robot': 'humanoid', 'electric-car': 'ecar', elevator: 'elevator',
+  'raspberry-pi': 'raspberrypi', '3d-printing': 'printer3d', arduino: 'arduino', 'cnc-machine': 'cncmill', 'humanoid-robot': 'humanoid', 'electric-car': 'ecar', elevator: 'elevator', refrigerator: 'refrigerator',
   'cathode-ray-tube': 'terminal-picture-tube', 'indicator-lamps': 'minicomputer-front-panel', 'liquid-crystal-display': 'printer3d-display-and-knob', 'oled-display': 'phone-display', touchscreen: 'phone-cover-glass', 'led-display': 'brickphone-keypad-and-display', 'vacuum-fluorescent-display': 'cdplayer-front-panel', vga: 'towerpc-expansion-cards', hdmi: 'raspberrypi-screen-sockets' };
 /** The packet header of a technology that is a protocol. A family of protocols opens the one that carries the others. */
 export const HEADER = { 'tcp-ip': 'ipv4', ipv6: 'ipv6', 'quic-http3': 'quic', tls: 'tls', ssh: 'ssh', dns: 'dns', ntp: 'ntp', bgp: 'bgp', 'world-wide-web': 'http2', ethernet: 'ethernet', wifi: 'wifi', arpanet: 'arpanet' };
@@ -44,8 +44,9 @@ export const PARTS = {
   imp: { 'Control panel': 'tech:indicator-lamps', 'Core memory': 'assembly:corememory', 'Processor drawer': 'assembly:minicomputer', 'Modem and host interfaces': 'tech:arpanet', 'Line and host cables': 'tech:leased-line', 'Tape reader': 'tech:punched-tape' },
   brickphone: { Microphone: 'tech:microphone', 'Keypad and display': 'tech:led-display', 'Logic board': 'tech:microprocessor', Antenna: 'tech:cellular-1g' }, camerachip: { ...all(['Image sensor', 'Sensor corner, enlarged'], 'tech:image-sensor') },
   airack: { 'Rack frame': 'assembly:rack', 'Management switches': 'assembly:switch', 'Processor boards': 'assembly:accelerator', 'Open compute tray': 'tech:gpu-server' },
-  ecar: { 'Battery pack': 'assembly:battery', 'Electric motor': 'tech:electric-motor', Inverter: 'tech:transistor', 'Charging socket': 'diagram:aws-charging', 'Heat pump': 'tech:refrigerator', Dashboard: 'tech:head-up-display', Body: 'tech:light-emitting-diode', Radar: 'tech:radar', 'Warning loudspeaker': 'tech:loudspeaker' },
+  ecar: { 'Battery pack': 'assembly:battery', 'Electric motor': 'tech:electric-motor', Inverter: 'tech:transistor', 'Charging socket': 'diagram:aws-charging', 'Heat pump': 'assembly:refrigerator', Dashboard: 'tech:head-up-display', Body: 'tech:light-emitting-diode', Radar: 'tech:radar', 'Warning loudspeaker': 'tech:loudspeaker' },
   elevator: { Motor: 'tech:electric-motor', 'Button panel': 'tech:electroluminescent-display', 'Light curtain': 'tech:light-sensor', Controller: 'tech:microprocessor' },
+  refrigerator: { 'Motor and pump': 'tech:electric-motor', 'Control and light': 'tech:thermistor', 'Hot coil': 'assembly:chiller' },
   battery: { 'Car sockets': 'assembly:ecar', 'Cell monitors': 'tech:thermistor' },
   geosat: { 'Solar wing': 'tech:solar-cell' },
   gpssat: { ...all(['L-band antenna', 'Transmitters'], 'tech:gps'), 'Atomic clocks': 'tech:atomic-clock', 'Solar wing': 'tech:solar-cell' },
@@ -62,7 +63,7 @@ export const PARTS = {
   phone: { 'Cover glass': 'tech:touchscreen', Display: 'tech:oled-display', 'Main board': 'assembly:processor' },
   towerpc: { 'CD-ROM drive': 'tech:optical-disc', 'Floppy drive': 'assembly:floppy', 'Hard disk': 'assembly:harddisk', Mainboard: 'assembly:processor', ...all(['Picture tube', 'Monitor case'], 'tech:cathode-ray-tube'), 'Expansion cards': 'tech:vga' },
   cncmill: { 'Control panel': 'tech:liquid-crystal-display' }, printer3d: { 'Display and knob': 'tech:liquid-crystal-display' }, robotarm: { 'Teach pendant': 'tech:liquid-crystal-display' },
-  chiller: { 'Control box': 'tech:touchscreen' }, generator: { 'Control cabinet': 'tech:liquid-crystal-display' }, transformer: { ...all(['Steel core', 'Upper yoke'], 'tech:transformer'), 'Copper windings': 'tech:electromagnet', 'Control cabinet': 'tech:liquid-crystal-display' }, enigma: { 'Lamp board': 'tech:indicator-lamps' },
+  chiller: { 'Control box': 'tech:touchscreen', 'Screw compressors': 'assembly:refrigerator-motor-and-pump' }, generator: { 'Control cabinet': 'tech:liquid-crystal-display' }, transformer: { ...all(['Steel core', 'Upper yoke'], 'tech:transformer'), 'Copper windings': 'tech:electromagnet', 'Control cabinet': 'tech:liquid-crystal-display' }, enigma: { 'Lamp board': 'tech:indicator-lamps' },
   harddisk: all(['Top platter', 'Middle platter', 'Bottom platter', 'Head stack'], 'tech:winchester-disk'),
   modem: { Speaker: 'tech:loudspeaker', 'Line transformer': 'tech:transformer', ...all(['Status lights', 'Front lens'], 'tech:indicator-lamps'), 'Signal processor': 'tech:modem', ...all(['Phone jacks', 'Phone cord'], 'tech:copper-telephone-line') },
   manhole: { ...all(['Sea cable', 'Sea ducts'], 'assembly:cable'), ...all(['Land cable', 'Splice closure'], 'assembly:streetduct') },
